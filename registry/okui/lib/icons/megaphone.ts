@@ -14,18 +14,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.25 10.18A0.68 0.68 0 0 1 3.93 9.5L8 9.5L17.35 4.83A0.45 0.45 0 0 1 18 5.23L18 18.77A0.45 0.45 0 0 1 17.35 19.17L8 14.5L3.93 14.5A0.68 0.68 0 0 1 3.25 13.82Z",
-        role: "shape",
-      },
-      { d: "M6.5 14.5 8 19.5h2.5", role: "out", sec: true },
-      { d: "M21 10v4", role: "out", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -36,7 +24,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const MegaphoneIcon: IconData = {
-  name: "megaphone",
-  families: { rounded, standard, sharp },
-};
+export const MegaphoneIcon: IconData = { name: "megaphone", families: { rounded, sharp } };

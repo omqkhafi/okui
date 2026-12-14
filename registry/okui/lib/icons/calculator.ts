@@ -18,22 +18,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M5.6 2.75h12.8a1.35 1.35 0 0 1 1.35 1.35v15.8a1.35 1.35 0 0 1 -1.35 1.35h-12.8a1.35 1.35 0 0 1 -1.35 -1.35v-15.8a1.35 1.35 0 0 1 1.35 -1.35Z",
-        role: "shape",
-      },
-      { d: "M7.75 6.25h8.5v3h-8.5Z", role: "in" },
-      {
-        d: "M8.25 13.5h.01M12 13.5h.01M15.75 13.5h.01M8.25 17.25h.01M12 17.25h.01M15.75 17.25h.01",
-        role: "in",
-        sec: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -48,7 +32,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const CalculatorIcon: IconData = {
-  name: "calculator",
-  families: { rounded, standard, sharp },
-};
+export const CalculatorIcon: IconData = { name: "calculator", families: { rounded, sharp } };

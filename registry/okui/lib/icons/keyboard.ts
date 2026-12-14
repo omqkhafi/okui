@@ -18,22 +18,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.37 6.25h17.26a1.12 1.12 0 0 1 1.12 1.12v9.26a1.12 1.12 0 0 1 -1.12 1.12h-17.26a1.12 1.12 0 0 1 -1.12 -1.12v-9.26a1.12 1.12 0 0 1 1.12 -1.12Z",
-        role: "shape",
-      },
-      {
-        d: "M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M6 13.75h.01M18 13.75h.01",
-        role: "in",
-        sec: true,
-      },
-      { d: "M9 13.75h6", role: "in" },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -48,4 +32,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const KeyboardIcon: IconData = { name: "keyboard", families: { rounded, standard, sharp } };
+export const KeyboardIcon: IconData = { name: "keyboard", families: { rounded, sharp } };

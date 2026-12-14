@@ -16,5 +16,5 @@ const rounded: IconData["families"]["rounded"] = [
 export const ArrowDoubleRightIcon: IconData = {
   name: "arrow-double-right",
   rtl: "mirror",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

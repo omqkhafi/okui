@@ -15,7 +15,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const SignatureIcon: IconData = {
-  name: "signature",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const SignatureIcon: IconData = { name: "signature", families: { rounded, sharp: rounded } };

@@ -13,15 +13,6 @@
         "lineOnly": true
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M17.5 7.5a6.75 6.75 0 1 0 1 5.5H13", "role": "out" },
-          { "d": "M12 3.25v17.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
     "sharp": [
       {
         "layers": [

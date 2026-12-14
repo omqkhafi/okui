@@ -13,7 +13,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const WrenchIcon: IconData = {
-  name: "wrench",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const WrenchIcon: IconData = { name: "wrench", families: { rounded, sharp: rounded } };

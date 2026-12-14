@@ -3,39 +3,51 @@
   "category": "arrows",
   "subcategory": "arrows",
   "tags": { "en": ["collapse"], "ar": ["طي"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M13.5 5L13.5 10.5L19 10.5", "role": "out" },
-          { "d": "M20 4L14.5 9.5", "role": "out" },
-          { "d": "M5 13.5L10.5 13.5L10.5 19", "role": "out", "sec": true },
-          { "d": "M4 20L9.5 14.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M13.5 5L13.5 10.5L19 10.5", "role": "out" },
-          { "d": "M20 4L14.5 9.5", "role": "out" },
-          { "d": "M5 13.5L10.5 13.5L10.5 19", "role": "out", "sec": true },
-          { "d": "M4 20L9.5 14.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M13.5 5L13.5 10.5L19 10.5", "role": "out" },
-          { "d": "M20 4L14.5 9.5", "role": "out" },
-          { "d": "M5 13.5L10.5 13.5L10.5 19", "role": "out", "sec": true },
-          { "d": "M4 20L9.5 14.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M6.502 13.264C7.347 13.252 10.143 12.671 10.736 13.264C11.329 13.856 10.748 16.653 10.736 17.497",
+          "role": "out"
+        },
+        {
+          "d": "M13.268 6.497C13.257 7.342 12.676 10.138 13.268 10.731C13.861 11.324 16.658 10.743 17.502 10.731",
+          "role": "out"
+        },
+        {
+          "d": "M20.999 2.999L13.61 10.381",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10.369 13.624L3 21.001",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M6.5 13.25L10.75 13.25L10.75 17.5",
+          "role": "out"
+        },
+        {
+          "d": "M13.25 6.5L13.25 10.75L17.5 10.75",
+          "role": "out"
+        },
+        {
+          "d": "M21 3L13.5 10.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M10.25 13.5L3 21",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

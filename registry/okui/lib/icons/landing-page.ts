@@ -20,24 +20,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.65 4h16.7a0.9 0.9 0 0 1 0.9 0.9v14.2a0.9 0.9 0 0 1 -0.9 0.9h-16.7a0.9 0.9 0 0 1 -0.9 -0.9v-14.2a0.9 0.9 0 0 1 0.9 -0.9Z",
-        role: "shape",
-      },
-      { d: "M2.750 8h18.500", role: "in" },
-      { d: "M5.500 6h.01M7.750 6h.01", role: "in", sec: true },
-      { d: "M6.500 11.750h5.500M6.500 14.750h3.500", role: "in" },
-      {
-        d: "M14.48 10.5h3.54a0.23 0.23 0 0 1 0.23 0.23v5.54a0.23 0.23 0 0 1 -0.23 0.23h-3.54a0.23 0.23 0 0 1 -0.23 -0.23v-5.54a0.23 0.23 0 0 1 0.23 -0.23Z",
-        role: "in",
-        sec: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -50,7 +32,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const LandingPageIcon: IconData = {
-  name: "landing-page",
-  families: { rounded, standard, sharp },
-};
+export const LandingPageIcon: IconData = { name: "landing-page", families: { rounded, sharp } };

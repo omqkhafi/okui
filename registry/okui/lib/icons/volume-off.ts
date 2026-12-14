@@ -14,18 +14,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3 10.18A0.68 0.68 0 0 1 3.68 9.5L7 9.5L11.25 5.68A0.45 0.45 0 0 1 12 6.01L12 17.99A0.45 0.45 0 0 1 11.25 18.32L7 14.5L3.68 14.5A0.68 0.68 0 0 1 3 13.82Z",
-        role: "shape",
-      },
-      { d: "M15.5 9a4.25 4.25 0 0 1 0 6", role: "out", sec: true },
-      { d: "M3.5 3.5l17 17", role: "cross" },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -36,7 +24,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const VolumeOffIcon: IconData = {
-  name: "volume-off",
-  families: { rounded, standard, sharp },
-};
+export const VolumeOffIcon: IconData = { name: "volume-off", families: { rounded, sharp } };

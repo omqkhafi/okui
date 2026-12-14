@@ -17,21 +17,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M4.1 6h9.8a1.35 1.35 0 0 1 1.35 1.35v9.3a1.35 1.35 0 0 1 -1.35 1.35h-9.8a1.35 1.35 0 0 1 -1.35 -1.35v-9.3a1.35 1.35 0 0 1 1.35 -1.35Z",
-        role: "shape",
-      },
-      {
-        d: "M15.25 10.76A0.45 0.45 0 0 1 15.47 10.37L20.57 7.39A0.45 0.45 0 0 1 21.25 7.78L21.25 16.22A0.45 0.45 0 0 1 20.57 16.61L15.47 13.63A0.45 0.45 0 0 1 15.25 13.24Z",
-        role: "shape",
-        sec: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -41,4 +26,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const VideoIcon: IconData = { name: "video", families: { rounded, standard, sharp } };
+export const VideoIcon: IconData = { name: "video", families: { rounded, sharp } };

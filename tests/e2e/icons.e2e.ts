@@ -80,7 +80,7 @@ test.describe("lab controls", () => {
     await expect(count).not.toHaveText(all!);
   });
 
-  test("an icon opens in fifteen combinations and copies its SVG", async ({
+  test("an icon opens in ten combinations and copies its SVG", async ({
     page,
     context,
     browserName,
@@ -89,7 +89,7 @@ test.describe("lab controls", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.locator('button[data-icon="folder"]').click();
     const dialog = page.getByRole("dialog", { name: "folder" });
-    await expect(dialog.getByRole("button", { name: /^Copy SVG/ })).toHaveCount(15);
+    await expect(dialog.getByRole("button", { name: /^Copy SVG/ })).toHaveCount(10);
     await dialog.getByRole("button", { name: "Copy SVG: sharp solid" }).click();
     await expect(dialog.getByRole("status")).toHaveText("Copied sharp solid");
     const svg = await page.evaluate(() => navigator.clipboard.readText());

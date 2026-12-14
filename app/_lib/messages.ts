@@ -272,7 +272,7 @@ const en = {
     category: "Category",
     allCategories: "All categories",
     shape: "Shape",
-    shapes: { sharp: "Sharp", rounded: "Rounded", standard: "Standard" },
+    shapes: { sharp: "Sharp", rounded: "Rounded" },
     style: "Style",
     styles: {
       stroke: "Stroke",
@@ -654,7 +654,7 @@ const ar: SiteMessages = {
     category: "التصنيف",
     allCategories: "كل التصنيفات",
     shape: "الشكل",
-    shapes: { sharp: "حادّ", rounded: "مستدير", standard: "قياسي" },
+    shapes: { sharp: "حادّ", rounded: "مستدير" },
     style: "النمط",
     styles: {
       stroke: "خطّي",

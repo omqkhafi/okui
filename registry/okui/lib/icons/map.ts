@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3 6.31A0.45 0.45 0 0 1 3.29 5.89L8.84 3.81A0.45 0.45 0 0 1 9.16 3.81L14.84 5.94A0.45 0.45 0 0 0 15.16 5.94L20.39 3.98A0.45 0.45 0 0 1 21 4.4L21 17.69A0.45 0.45 0 0 1 20.71 18.11L15.16 20.19A0.45 0.45 0 0 1 14.84 20.19L9.16 18.06A0.45 0.45 0 0 0 8.84 18.06L3.61 20.02A0.45 0.45 0 0 1 3 19.6Z",
-        role: "shape",
-      },
-      { d: "M9 3.75V18M15 6v14.25", role: "in", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -33,4 +22,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const MapIcon: IconData = { name: "map", families: { rounded, standard, sharp } };
+export const MapIcon: IconData = { name: "map", families: { rounded, sharp } };

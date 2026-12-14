@@ -15,5 +15,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const TextDirectionRtlIcon: IconData = {
   name: "text-direction-rtl",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

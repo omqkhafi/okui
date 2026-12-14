@@ -13,15 +13,6 @@
         ]
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M12 3.5V2.5", "role": "out", "sec": true },
-          { "d": "M3 12.5a9 9 0 0 1 18 0Z", "role": "shape" },
-          { "d": "M12 12.5v6a2.25 2.25 0 0 0 4.5 0", "role": "out" }
-        ]
-      }
-    ],
     "sharp": [
       {
         "layers": [

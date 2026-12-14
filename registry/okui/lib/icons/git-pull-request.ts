@@ -14,18 +14,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M4.25 5.5a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", role: "shape", b1: true },
-      { d: "M4.25 18.5a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", role: "shape", b1: true },
-      { d: "M15.25 18.5a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", role: "shape", b1: true },
-      { d: "M6.5 7.75v8.5", role: "out", sec: true },
-      { d: "M12 5.5L16.15 5.5A1.35 1.35 0 0 1 17.5 6.85L17.5 16.25", role: "out", sec: true },
-      { d: "M14 3L11.5 5.5L14 8", role: "out" },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -41,5 +29,5 @@ const sharp: IconData["families"]["sharp"] = [
 
 export const GitPullRequestIcon: IconData = {
   name: "git-pull-request",
-  families: { rounded, standard, sharp },
+  families: { rounded, sharp },
 };

@@ -13,15 +13,6 @@
         "lineOnly": true
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6.5 3v6a3 3 0 0 0 6 0V3M9.5 3v18", "role": "out" },
-          { "d": "M17.5 21V3c-2 1.5-3 4-3 7.5V13h3", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
     "sharp": [
       {
         "layers": [

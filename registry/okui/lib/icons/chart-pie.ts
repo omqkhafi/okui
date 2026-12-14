@@ -11,7 +11,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const ChartPieIcon: IconData = {
-  name: "chart-pie",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const ChartPieIcon: IconData = { name: "chart-pie", families: { rounded, sharp: rounded } };

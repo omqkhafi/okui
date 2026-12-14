@@ -13,7 +13,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const EqualizerIcon: IconData = {
-  name: "equalizer",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const EqualizerIcon: IconData = { name: "equalizer", families: { rounded, sharp: rounded } };

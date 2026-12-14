@@ -18,22 +18,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M6.12 3h11.76a1.12 1.12 0 0 1 1.12 1.12v15.76a1.12 1.12 0 0 1 -1.12 1.12h-11.76a1.12 1.12 0 0 1 -1.12 -1.12v-15.76a1.12 1.12 0 0 1 1.12 -1.12Z",
-        role: "shape",
-      },
-      {
-        d: "M9.45 7.5h5.1a0.45 0.45 0 0 1 0.45 0.45v8.1a0.45 0.45 0 0 1 -0.45 0.45h-5.1a0.45 0.45 0 0 1 -0.45 -0.45v-8.1a0.45 0.45 0 0 1 0.45 -0.45Z",
-        role: "in",
-      },
-      { d: "M9 12h6", role: "in", sec: true },
-      { d: "M12 9.75h.01", role: "in" },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -45,7 +29,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const PowerSwitchIcon: IconData = {
-  name: "power-switch",
-  families: { rounded, standard, sharp },
-};
+export const PowerSwitchIcon: IconData = { name: "power-switch", families: { rounded, sharp } };

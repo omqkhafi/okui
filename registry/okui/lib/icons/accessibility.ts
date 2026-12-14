@@ -13,5 +13,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const AccessibilityIcon: IconData = {
   name: "accessibility",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

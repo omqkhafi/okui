@@ -3,54 +3,35 @@
   "category": "navigation",
   "subcategory": "interface-components",
   "tags": { "en": ["radio", "button"], "ar": ["راديو", "زر"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M3.25 12a8.75 8.75 0 1 0 17.5 0a8.75 8.75 0 1 0 -17.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          {
-            "d": "M8.75 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z",
-            "role": "hole",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M3.25 12a8.75 8.75 0 1 0 17.5 0a8.75 8.75 0 1 0 -17.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          {
-            "d": "M8.75 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z",
-            "role": "hole",
-            "sec": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M3.25 12a8.75 8.75 0 1 0 17.5 0a8.75 8.75 0 1 0 -17.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          {
-            "d": "M8.75 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z",
-            "role": "hole",
-            "sec": true
-          }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 12A9 9 0 0 0 21 12A9 9 0 0 0 3 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 12A4 4 0 0 0 16 12A4 4 0 0 0 8 12Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 12A9 9 0 0 0 21 12A9 9 0 0 0 3 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 12A4 4 0 0 0 16 12A4 4 0 0 0 8 12Z",
+          "role": "hole",
+          "sec": true
+        }
+      ]
+    }
   }
 }

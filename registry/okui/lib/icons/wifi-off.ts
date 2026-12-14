@@ -14,7 +14,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const WifiOffIcon: IconData = {
-  name: "wifi-off",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const WifiOffIcon: IconData = { name: "wifi-off", families: { rounded, sharp: rounded } };

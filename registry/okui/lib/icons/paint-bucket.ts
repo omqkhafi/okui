@@ -19,23 +19,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M8 7.500 6 3.500", role: "out", sec: true },
-      {
-        d: "M10.77 5.51A0.68 0.68 0 0 1 11.73 5.51L17.49 11.27A0.68 0.68 0 0 1 17.49 12.23L11.73 17.99A0.68 0.68 0 0 1 10.77 17.99L5.01 12.23A0.68 0.68 0 0 1 5.01 11.27Z",
-        role: "shape",
-      },
-      { d: "M5 11.75L17.5 11.75", role: "in", sec: true },
-      {
-        d: "M19.75 16.3c0.98 1.2 1.5 2.1 1.5 2.78a1.5 1.5 0 0 1 -3 0c0 -0.68 0.52 -1.58 1.5 -2.78Z",
-        role: "shape",
-        sec: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -51,7 +34,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const PaintBucketIcon: IconData = {
-  name: "paint-bucket",
-  families: { rounded, standard, sharp },
-};
+export const PaintBucketIcon: IconData = { name: "paint-bucket", families: { rounded, sharp } };

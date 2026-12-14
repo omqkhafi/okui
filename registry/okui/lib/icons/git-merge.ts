@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M4.25 5.5a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", role: "shape", b1: true },
-      { d: "M4.25 18.5a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", role: "shape", b1: true },
-      { d: "M15.25 13a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0Z", role: "shape", b1: true },
-      { d: "M6.5 7.75v8.5", role: "out", sec: true },
-      { d: "M6.5 7.75L6.5 11.65A1.35 1.35 0 0 0 7.85 13L15.25 13", role: "out", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -36,4 +25,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const GitMergeIcon: IconData = { name: "git-merge", families: { rounded, standard, sharp } };
+export const GitMergeIcon: IconData = { name: "git-merge", families: { rounded, sharp } };

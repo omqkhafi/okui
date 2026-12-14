@@ -13,7 +13,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const PhoneIcon: IconData = {
-  name: "phone",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const PhoneIcon: IconData = { name: "phone", families: { rounded, sharp: rounded } };

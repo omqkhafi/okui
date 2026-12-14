@@ -20,7 +20,7 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
+const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
       { d: "M2.5 3.5L5.5 3.5L6 6.75", role: "out" },
@@ -36,7 +36,4 @@ const standard: IconData["families"]["standard"] = [
   },
 ];
 
-export const CartIcon: IconData = {
-  name: "cart",
-  families: { rounded, standard, sharp: standard },
-};
+export const CartIcon: IconData = { name: "cart", families: { rounded, sharp } };

@@ -17,19 +17,6 @@
         "lineOnly": true
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M12 21V10.500", "role": "out" },
-          {
-            "d": "M7 3.500v4a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-4M12 3.500v7",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
     "sharp": [
       {
         "layers": [

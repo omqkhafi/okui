@@ -21,25 +21,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.28 4.5A0.34 0.34 0 0 1 3.57 4L20.43 4A0.34 0.34 0 0 1 20.72 4.5L18.6 8.33A0.34 0.34 0 0 1 18.3 8.5L5.7 8.5A0.34 0.34 0 0 1 5.4 8.33Z",
-        role: "shape",
-      },
-      {
-        d: "M6.76 11A0.34 0.34 0 0 1 7.06 10.5L16.94 10.5A0.34 0.34 0 0 1 17.24 11L15.35 14.57A0.34 0.34 0 0 1 15.05 14.75L8.95 14.75A0.34 0.34 0 0 1 8.65 14.57Z",
-        role: "shape",
-        sec: true,
-      },
-      {
-        d: "M9.84 17.09A0.27 0.27 0 0 1 10.1 16.75L13.9 16.75A0.27 0.27 0 0 1 14.16 17.09L13.3 20.3A0.27 0.27 0 0 1 13.04 20.5L10.96 20.5A0.27 0.27 0 0 1 10.7 20.3Z",
-        role: "shape",
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -50,7 +31,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const SalesFunnelIcon: IconData = {
-  name: "sales-funnel",
-  families: { rounded, standard, sharp },
-};
+export const SalesFunnelIcon: IconData = { name: "sales-funnel", families: { rounded, sharp } };

@@ -6,7 +6,7 @@
 // There are two kinds of family drawing while the set is redrawn batch by batch: parts (`IconPart[]`,
 // sections 1 to 4 of the guidelines) and a sketch (`{ layers }`, section 8). A sketch has its own roles.
 
-export const ICON_FAMILIES = ["rounded", "standard", "sharp"] as const;
+export const ICON_FAMILIES = ["rounded", "sharp"] as const;
 export const ICON_VARIANTS = ["stroke", "twotone", "duotone", "solid", "bulk"] as const;
 
 export type IconFamily = (typeof ICON_FAMILIES)[number];
@@ -84,8 +84,7 @@ export type IconDrawing = readonly IconPart[] | IconSketch;
 /** One icon as the drawing functions take it. Each module in `lib/okui/icons/` exports one. */
 export type IconData = {
   name: string;
-  /** Without a `standard` drawing the family draws as `rounded`. */
-  families: { rounded: IconDrawing; sharp: IconDrawing; standard?: IconDrawing };
+  families: Record<IconFamily, IconDrawing>;
   /** The icon points along the reading direction, so it flips in RTL. */
   rtl?: "mirror";
   /** A style drawn by hand in place of the derived one. */
@@ -100,30 +99,21 @@ export const WIDTH = { lineOnlyHeavy: 1.5, crossCut: 3 } as const;
 
 type IconLines = { linecap: "round" | "square" | "butt"; linejoin: "round" | "miter" };
 
-const ROUND: IconLines = { linecap: "round", linejoin: "round" };
 const ICON_LINES: Record<IconFamily, IconLines> = {
-  rounded: ROUND,
-  standard: ROUND,
+  rounded: { linecap: "round", linejoin: "round" },
   sharp: { linecap: "square", linejoin: "miter" },
 };
 
 const isSketch = (drawing: IconDrawing): drawing is IconSketch => !Array.isArray(drawing);
-
-/** The drawing a family shows, and the family it was drawn for. */
-function drawingOf(icon: IconData, family: IconFamily): [IconFamily, IconDrawing] {
-  const drawing = icon.families[family];
-  return drawing ? [family, drawing] : ["rounded", icon.families.rounded];
-}
 
 /** How the lines of one family of an icon end and join. */
 export function iconLines(
   icon: IconData,
   family: IconFamily,
 ): IconLines & { miterlimit: number | undefined } {
-  const [drawn, drawing] = drawingOf(icon, family);
-  if (drawn === "sharp" && isSketch(drawing))
-    return { linecap: "butt", linejoin: "miter", miterlimit: 10 };
-  return { ...ICON_LINES[drawn], miterlimit: undefined };
+  if (family === "sharp" && isSketch(icon.families.sharp))
+    return { linecap: "butt", linejoin: "miter", miterlimit: 4 };
+  return { ...ICON_LINES[family], miterlimit: undefined };
 }
 
 /** An SVG attribute, or a CSS declaration that goes into the element's `style`. */
@@ -493,8 +483,8 @@ export function renderIcon(
   const hand = icon.override?.[family]?.[variant];
   if (hand) return `<path d="${hand}" fill="currentColor" stroke="none"/>`;
   const marks = paint ?? numericPaint(strokeWidth);
-  const [drawn, drawing] = drawingOf(icon, family);
-  if (isSketch(drawing)) return renderSketch(drawing, drawn, variant, strokeWidth, marks, id);
+  const drawing = icon.families[family];
+  if (isSketch(drawing)) return renderSketch(drawing, family, variant, strokeWidth, marks, id);
   return drawing
     .map((part, index) => renderPart(part, variant, strokeWidth, marks, `${id}-${index}`))
     .join("");

@@ -17,19 +17,6 @@
         ]
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M3 9.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true },
-          { "d": "M10 9.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true },
-          { "d": "M17 9.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z", "role": "shape", "b1": true },
-          { "d": "M2.25 17v-1a2.75 2.75 0 0 1 5.5 0v1Z", "role": "shape", "sec": true },
-          { "d": "M9.25 17v-1a2.75 2.75 0 0 1 5.5 0v1Z", "role": "shape", "sec": true },
-          { "d": "M16.25 17v-1a2.75 2.75 0 0 1 5.5 0v1Z", "role": "shape", "sec": true },
-          { "d": "M3 20.5h17M18 18.75l2 1.75-2 1.75", "role": "out" }
-        ]
-      }
-    ],
     "sharp": [
       {
         "layers": [

@@ -12,14 +12,6 @@
         ]
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z", "role": "shape" },
-          { "d": "M15.81 7.38A10.5 3 -25 1 1 6.01 11.96", "role": "cross", "sec": true }
-        ]
-      }
-    ],
     "sharp": [
       {
         "layers": [

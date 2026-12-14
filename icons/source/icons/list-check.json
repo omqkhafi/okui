@@ -4,45 +4,59 @@
   "subcategory": "text-editor",
   "tags": { "en": ["list", "check"], "ar": ["قائمة", "صح", "تحقق"] },
   "rtl": "mirror",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M10 6.5h10M10 12h10M10 17.5h10", "role": "out" },
-          {
-            "d": "M3.25 6.5 4.5 7.75l2.25-2.5M3.25 12l1.25 1.25 2.25-2.5M3.25 17.5l1.25 1.25 2.25-2.5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M10 6.5h10M10 12h10M10 17.5h10", "role": "out" },
-          {
-            "d": "M3.25 6.5 4.5 7.75l2.25-2.5M3.25 12l1.25 1.25 2.25-2.5M3.25 17.5l1.25 1.25 2.25-2.5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M10 6.5h10M10 12h10M10 17.5h10", "role": "out" },
-          {
-            "d": "M3.25 6.5 4.5 7.75l2.25-2.5M3.25 12l1.25 1.25 2.25-2.5M3.25 17.5l1.25 1.25 2.25-2.5",
-            "role": "out",
-            "sec": true
-          }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M11 6L21 6",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M11 12L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 18L21 18",
+          "role": "out"
+        },
+        {
+          "d": "M3 7.393C3 7.393 4 8.045 4.5 9C4.5 9 6 5.25 8 4",
+          "role": "out"
+        },
+        {
+          "d": "M3 18.393C3 18.393 4 19.045 4.5 20C4.5 20 6 16.25 8 15",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M11 6L21 6",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M11 12L21 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 18L21 18",
+          "role": "out"
+        },
+        {
+          "d": "M3 7.393C3 7.393 4 8.045 4.5 9C4.5 9 6 5.25 8 4",
+          "role": "out"
+        },
+        {
+          "d": "M3 18.393C3 18.393 4 19.045 4.5 20C4.5 20 6 16.25 8 15",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

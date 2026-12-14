@@ -12,7 +12,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const MoonIcon: IconData = {
-  name: "moon",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const MoonIcon: IconData = { name: "moon", families: { rounded, sharp: rounded } };

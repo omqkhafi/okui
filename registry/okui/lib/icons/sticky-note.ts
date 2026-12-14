@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.75 4.88A1.12 1.12 0 0 1 4.88 3.75L19.12 3.75A1.12 1.12 0 0 1 20.25 4.88L20.25 14L14 20.25L4.88 20.25A1.12 1.12 0 0 1 3.75 19.12Z",
-        role: "shape",
-      },
-      { d: "M14 20.25V14h6.25", role: "in", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -33,7 +22,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const StickyNoteIcon: IconData = {
-  name: "sticky-note",
-  families: { rounded, standard, sharp },
-};
+export const StickyNoteIcon: IconData = { name: "sticky-note", families: { rounded, sharp } };

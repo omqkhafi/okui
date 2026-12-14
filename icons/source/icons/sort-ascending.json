@@ -3,36 +3,75 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["sort", "ascending"], "ar": ["ترتيب", "فرز", "تصاعدي"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6.5 19.5V5.5", "role": "out" },
-          { "d": "M3 8L6.5 4.5L10 8", "role": "out" },
-          { "d": "M13 7h3M13 12h5.5M13 17h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6.5 19.5V5.5", "role": "out" },
-          { "d": "M3 8L6.5 4.5L10 8", "role": "out" },
-          { "d": "M13 7h3M13 12h5.5M13 17h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6.5 19.5V5.5", "role": "out" },
-          { "d": "M3 8L6.5 4.5L10 8", "role": "out" },
-          { "d": "M13 7h3M13 12h5.5M13 17h8", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M11 12L19 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 8L16 8",
+          "role": "out"
+        },
+        {
+          "d": "M11 4L14 4",
+          "role": "out"
+        },
+        {
+          "d": "M11 16L21 16",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 21L5.5 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5.5 21C4.8 21 3.492 19.006 3 18.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 21C6.2 21 7.508 19.006 8 18.5",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M11 12L19 12",
+          "role": "out"
+        },
+        {
+          "d": "M11 8L16 8",
+          "role": "out"
+        },
+        {
+          "d": "M11 4L14 4",
+          "role": "out"
+        },
+        {
+          "d": "M11 16L21 16",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 21L5.5 3",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M5.5 21L3 18.5",
+          "role": "out"
+        },
+        {
+          "d": "M5.5 21L8 18.5",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

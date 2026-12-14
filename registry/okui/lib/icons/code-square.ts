@@ -14,18 +14,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M5.98 3.75h12.041a2.23 2.23 0 0 1 2.23 2.23v12.041a2.23 2.23 0 0 1 -2.23 2.23h-12.041a2.23 2.23 0 0 1 -2.23 -2.23v-12.041a2.23 2.23 0 0 1 2.23 -2.23Z",
-        role: "shape",
-        sec: true,
-      },
-      { d: "M10 9 7 12l3 3M14 9l3 3-3 3", role: "in" },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -35,7 +23,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const CodeSquareIcon: IconData = {
-  name: "code-square",
-  families: { rounded, standard, sharp },
-};
+export const CodeSquareIcon: IconData = { name: "code-square", families: { rounded, sharp } };

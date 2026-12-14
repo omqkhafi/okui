@@ -15,17 +15,6 @@
         ]
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M3.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
-          { "d": "M15.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z", "role": "shape", "b1": true },
-          { "d": "M10 8h4M12.250 6.250 14 8l-1.750 1.750", "role": "out" },
-          { "d": "M2 17.500a4 4 0 0 1 8 0Z", "role": "shape", "sec": true },
-          { "d": "M14 17.500a4 4 0 0 1 8 0Z", "role": "shape", "sec": true }
-        ]
-      }
-    ],
     "sharp": [
       {
         "layers": [

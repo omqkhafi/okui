@@ -17,7 +17,7 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
+const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
       {
@@ -33,7 +33,4 @@ const standard: IconData["families"]["standard"] = [
   },
 ];
 
-export const ShieldLockIcon: IconData = {
-  name: "shield-lock",
-  families: { rounded, standard, sharp: standard },
-};
+export const ShieldLockIcon: IconData = { name: "shield-lock", families: { rounded, sharp } };

@@ -14,18 +14,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M5 21V3.5", role: "out" },
-      {
-        d: "M5 4.5L18.61 4.5A0.45 0.45 0 0 1 18.97 5.22L16 9.25L18.97 13.28A0.45 0.45 0 0 1 18.61 14L5 14Z",
-        role: "shape",
-        sec: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -35,4 +23,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const FlagIcon: IconData = { name: "flag", families: { rounded, standard, sharp } };
+export const FlagIcon: IconData = { name: "flag", families: { rounded, sharp } };

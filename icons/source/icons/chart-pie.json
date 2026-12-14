@@ -17,19 +17,6 @@
         ]
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M10.5 5a8.5 8.5 0 1 0 8.5 8.5h-8.5V5Z", "role": "shape" },
-          {
-            "d": "M13.5 2.75a7.75 7.75 0 0 1 7.75 7.75H13.5V2.75Z",
-            "role": "shape",
-            "sec": true,
-            "b1": true
-          }
-        ]
-      }
-    ],
     "sharp": [
       {
         "layers": [

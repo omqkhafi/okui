@@ -13,5 +13,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const ProgressCircleIcon: IconData = {
   name: "progress-circle",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

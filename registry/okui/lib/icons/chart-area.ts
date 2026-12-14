@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M3.5 3.5L3.5 19.38A1.12 1.12 0 0 0 4.62 20.5L20.5 20.5", role: "out", sec: true },
-      {
-        d: "M7.2 17.25A0.45 0.45 0 0 1 6.75 16.8L6.75 13.69A0.45 0.45 0 0 1 6.89 13.37L10.71 9.77A0.45 0.45 0 0 1 11.31 9.76L13.69 11.74A0.45 0.45 0 0 0 14.29 11.72L18.99 7.23A0.45 0.45 0 0 1 19.75 7.55L19.75 16.8A0.45 0.45 0 0 1 19.3 17.25Z",
-        role: "shape",
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -33,7 +22,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const ChartAreaIcon: IconData = {
-  name: "chart-area",
-  families: { rounded, standard, sharp },
-};
+export const ChartAreaIcon: IconData = { name: "chart-area", families: { rounded, sharp } };

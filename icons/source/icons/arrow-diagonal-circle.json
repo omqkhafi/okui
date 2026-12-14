@@ -3,42 +3,75 @@
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
   "tags": { "en": ["arrow", "diagonal", "circle"], "ar": ["سهم", "قطري", "دائرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8.75 15.25L15.25 8.75M11 8L16 8L16 13M8 11L8 16L13 16", "role": "in" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8.75 15.25L15.25 8.75M11 8L16 8L16 13M8 11L8 16L13 16", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8.75 15.25L15.25 8.75M11 8L16 8L16 13M8 11L8 16L13 16", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M8.242 15.758L15.758 8.242",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.242 15.758C8.663 16.179 10.499 15.916 11.06 15.946",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.242 15.758C7.821 15.337 8.084 13.501 8.054 12.94",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.758 8.242C16.179 8.663 15.916 10.499 15.946 11.06",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.758 8.242C15.337 7.821 13.501 8.084 12.94 8.054",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M8.25 15.75L15.75 8.25",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8.25 16L11 16",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M8 15.75L8 13",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M16 8.25L16 11",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15.75 8L13 8",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    }
   }
 }

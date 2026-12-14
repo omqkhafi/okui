@@ -18,5 +18,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const SpeedometerIcon: IconData = {
   name: "speedometer",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

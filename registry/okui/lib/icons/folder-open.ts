@@ -17,21 +17,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M20 10.25L20 7.85A1.35 1.35 0 0 0 18.65 6.5L12 6.5L9.5 3.75L4.1 3.75A1.35 1.35 0 0 0 2.75 5.1L2.75 19",
-        role: "out",
-        sec: true,
-      },
-      {
-        d: "M5.56 10.89A0.9 0.9 0 0 1 6.42 10.25L20.85 10.25A0.9 0.9 0 0 1 21.72 11.37L19.67 19.57A0.9 0.9 0 0 1 18.8 20.25L3.96 20.25A0.9 0.9 0 0 1 3.1 19.09Z",
-        role: "shape",
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -41,7 +26,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const FolderOpenIcon: IconData = {
-  name: "folder-open",
-  families: { rounded, standard, sharp },
-};
+export const FolderOpenIcon: IconData = { name: "folder-open", families: { rounded, sharp } };

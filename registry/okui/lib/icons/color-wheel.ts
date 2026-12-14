@@ -14,5 +14,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const ColorWheelIcon: IconData = {
   name: "color-wheel",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

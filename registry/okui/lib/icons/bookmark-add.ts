@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M6 4.25A1.5 1.5 0 0 1 7.5 2.75L16.5 2.75A1.5 1.5 0 0 1 18 4.25L18 21L12 17L6 21Z",
-        role: "shape",
-      },
-      { d: "M12 8L12 12.75M9.75 10.5L14.25 10.5", role: "in", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -33,7 +22,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const BookmarkAddIcon: IconData = {
-  name: "bookmark-add",
-  families: { rounded, standard, sharp },
-};
+export const BookmarkAddIcon: IconData = { name: "bookmark-add", families: { rounded, sharp } };

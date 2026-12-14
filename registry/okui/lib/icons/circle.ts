@@ -6,7 +6,4 @@ const rounded: IconData["families"]["rounded"] = [
   { layers: [{ d: "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z", role: "shape" }] },
 ];
 
-export const CircleIcon: IconData = {
-  name: "circle",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const CircleIcon: IconData = { name: "circle", families: { rounded, sharp: rounded } };

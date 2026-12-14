@@ -12,7 +12,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const CutIcon: IconData = {
-  name: "cut",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const CutIcon: IconData = { name: "cut", families: { rounded, sharp: rounded } };

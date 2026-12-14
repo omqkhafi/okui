@@ -4,36 +4,51 @@
   "subcategory": "text-editor",
   "tags": { "en": ["indent", "increase"], "ar": ["إزاحة", "زيادة"] },
   "rtl": "mirror",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 5.5h16M4 19h16", "role": "out" },
-          { "d": "M11 10h9M11 14.5h9", "role": "out", "sec": true },
-          { "d": "M4 9.5L7 12.25L4 15", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 5.5h16M4 19h16", "role": "out" },
-          { "d": "M11 10h9M11 14.5h9", "role": "out", "sec": true },
-          { "d": "M4 9.5L7 12.25L4 15", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 5.5h16M4 19h16", "role": "out" },
-          { "d": "M11 10h9M11 14.5h9", "role": "out", "sec": true },
-          { "d": "M4 9.5L7 12.25L4 15", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M11 12L21 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M11 19L21 19",
+          "role": "out"
+        },
+        {
+          "d": "M11 5L21 5",
+          "role": "out"
+        },
+        {
+          "d": "M3 16C3 16 7 13.054 7 12C7 10.946 3 8 3 8",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M11 12L21 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M11 19L21 19",
+          "role": "out"
+        },
+        {
+          "d": "M11 5L21 5",
+          "role": "out"
+        },
+        {
+          "d": "M3 16C3 16 7 13.054 7 12C7 10.946 3 8 3 8",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

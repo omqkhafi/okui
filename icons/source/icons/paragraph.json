@@ -3,33 +3,67 @@
   "category": "text",
   "subcategory": "text-editor",
   "tags": { "en": ["paragraph"], "ar": ["فقرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M18 4.5h-8a4 4 0 0 0 0 8h2.5", "role": "out" },
-          { "d": "M12.5 4.5v15M16.5 4.5v15", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M18 4.5h-8a4 4 0 0 0 0 8h2.5", "role": "out" },
-          { "d": "M12.5 4.5v15M16.5 4.5v15", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M18 4.5h-8a4 4 0 0 0 0 8h2.5", "role": "out" },
-          { "d": "M12.5 4.5v15M16.5 4.5v15", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M15 3L15 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15 3L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M15 3L21 3",
+          "role": "out"
+        },
+        {
+          "d": "M10 12L7.5 12C5.015 12 3 9.985 3 7.5C3 5.015 5.015 3 7.5 3L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M10 12L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M10 12L10 21",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M15 3L15 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15 3L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M15 3L21 3",
+          "role": "out"
+        },
+        {
+          "d": "M10 12L7.5 12C5.015 12 3 9.985 3 7.5C3 5.015 5.015 3 7.5 3L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M10 12L10 3",
+          "role": "out"
+        },
+        {
+          "d": "M10 12L10 21",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

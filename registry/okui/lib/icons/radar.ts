@@ -13,7 +13,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const RadarIcon: IconData = {
-  name: "radar",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const RadarIcon: IconData = { name: "radar", families: { rounded, sharp: rounded } };

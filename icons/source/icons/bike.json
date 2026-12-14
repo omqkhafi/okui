@@ -14,16 +14,6 @@
         "lineOnly": true
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M2.25 16a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z", "role": "out" },
-          { "d": "M14.25 16a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z", "role": "out" },
-          { "d": "M6 16l4-8h6l2 8M10 8l4.5 8M9 5.5h2.5", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
     "sharp": [
       {
         "layers": [

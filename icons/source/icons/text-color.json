@@ -3,40 +3,43 @@
   "category": "text",
   "subcategory": "text-editor",
   "tags": { "en": ["text", "color"], "ar": ["نص", "لون"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M6.5 15 12 3.5 17.5 15M8.75 11h6.5", "role": "out" },
-          {
-            "d": "M5.2 18h13.6a1.2 1.2 0 0 1 1.2 1.2v0.85a1.2 1.2 0 0 1 -1.2 1.2h-13.6a1.2 1.2 0 0 1 -1.2 -1.2v-0.85a1.2 1.2 0 0 1 1.2 -1.2Z",
-            "role": "shape",
-            "sec": true,
-            "b1": true
-          }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M6.5 15 12 3.5 17.5 15M8.75 11h6.5", "role": "out" },
-          {
-            "d": "M4.54 18h14.92a0.54 0.54 0 0 1 0.54 0.54v2.17a0.54 0.54 0 0 1 -0.54 0.54h-14.92a0.54 0.54 0 0 1 -0.54 -0.54v-2.17a0.54 0.54 0 0 1 0.54 -0.54Z",
-            "role": "shape",
-            "sec": true,
-            "b1": true
-          }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M6.5 15 12 3.5 17.5 15M8.75 11h6.5", "role": "out" },
-          { "d": "M4 18h16v3.25h-16Z", "role": "shape", "sec": true, "b1": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 21L21 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M19 18L15.625 9.158C14.057 5.053 13.274 3 12 3C10.726 3 9.943 5.053 8.375 9.158L5 18",
+          "role": "out"
+        },
+        {
+          "d": "M8 11L16 11",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 21L21 21",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M19 18L15.5 9.25L12 0.75L8.5 9.25L5 18",
+          "role": "out"
+        },
+        {
+          "d": "M8 11L16 11",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

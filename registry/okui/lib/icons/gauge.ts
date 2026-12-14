@@ -14,7 +14,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const GaugeIcon: IconData = {
-  name: "gauge",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const GaugeIcon: IconData = { name: "gauge", families: { rounded, sharp: rounded } };

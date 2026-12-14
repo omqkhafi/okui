@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M9.11 2.75h5.78a2.36 2.36 0 0 1 2.36 2.36v13.78a2.36 2.36 0 0 1 -2.36 2.36h-5.78a2.36 2.36 0 0 1 -2.36 -2.36v-13.78a2.36 2.36 0 0 1 2.36 -2.36Z",
-        role: "shape",
-      },
-      { d: "M12 6.5V10", role: "in", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -33,4 +22,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const MouseIcon: IconData = { name: "mouse", families: { rounded, standard, sharp } };
+export const MouseIcon: IconData = { name: "mouse", families: { rounded, sharp } };

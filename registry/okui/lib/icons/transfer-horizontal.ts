@@ -16,5 +16,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const TransferHorizontalIcon: IconData = {
   name: "transfer-horizontal",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

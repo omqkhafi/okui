@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: An OKUI icon in one of three families and five styles, or an element of your own, with a token stroke width, accessible naming and RTL mirroring.
+description: An OKUI icon in one of two families and five styles, or an element of your own, with a token stroke width, accessible naming and RTL mirroring.
 kind: component
 group: components
 order: 33
@@ -66,7 +66,7 @@ These work with `icon` only, and are a type error with a child.
 
 | Prop                  | Type                                                      | Default    | Description                                                 |
 | --------------------- | --------------------------------------------------------- | ---------- | ----------------------------------------------------------- |
-| `family`              | `"rounded" \| "standard" \| "sharp"`                      | from shape | Which drawing of the icon to use. See [Family](#family).    |
+| `family`              | `"rounded" \| "sharp"`                                    | from shape | Which drawing of the icon to use. See [Family](#family).    |
 | `variant`             | `"stroke" \| "twotone" \| "duotone" \| "solid" \| "bulk"` | `"stroke"` | The style, derived from the drawing.                        |
 | `secondaryColor`      | `string`                                                  | faded      | The color of the second tone in Twotone, Duotone and Bulk.  |
 | `absoluteStrokeWidth` | `boolean`                                                 | `false`    | Keeps the stroke the same number of pixels at every `size`. |
@@ -83,7 +83,7 @@ Each icon with the prop that makes it behave as it does: one that mirrors, one t
 
 ## Family {/* #family */}
 
-Every icon is drawn three times. Without `family` the nearest `data-ok-shape` decides: inside `sharp` the icon is sharp, and anywhere else it is rounded. It works in server-rendered HTML with no script, and a different shape nested inside wins. `standard` is used only when you ask for it. Without `family` the markup holds the rounded and the sharp drawing and CSS shows one of them; with it, only that drawing.
+Every icon is drawn twice. Without `family` the nearest `data-ok-shape` decides: inside `sharp` the icon is sharp, and anywhere else it is rounded. It works in server-rendered HTML with no script, and a different shape nested inside wins. Without `family` the markup holds the rounded and the sharp drawing and CSS shows one of them; with it, only that drawing.
 
 <ComponentPreview name="icon/family" />
 
@@ -197,7 +197,7 @@ Previous and next buttons with a pair of arrows. In an Arabic page both mirror, 
 
 ### Which icons does OKUI use? {/* #faq-1 */}
 
-Its own set, drawn in three families with five styles each. The components import the icons they use from lib/okui/icons, and you pass one to the icon prop.
+Its own set, drawn in two families with five styles each. The components import the icons they use from lib/okui/icons, and you pass one to the icon prop.
 
 ### Can I use Lucide or another library? {/* #faq-2 */}
 

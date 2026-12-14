@@ -987,7 +987,7 @@
       "name": "icon",
       "type": "registry:component",
       "title": "Icon",
-      "description": "OKUI icons in three families and five styles, or an element of your own, with token stroke width, accessible naming and RTL mirroring.",
+      "description": "OKUI icons in two families and five styles, or an element of your own, with token stroke width, accessible naming and RTL mirroring.",
       "meta": {
         "license": "Apache-2.0"
       },

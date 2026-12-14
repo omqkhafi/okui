@@ -12,7 +12,4 @@ const rounded: IconData["families"]["rounded"] = [
   },
 ];
 
-export const DividerIcon: IconData = {
-  name: "divider",
-  families: { rounded, standard: rounded, sharp: rounded },
-};
+export const DividerIcon: IconData = { name: "divider", families: { rounded, sharp: rounded } };

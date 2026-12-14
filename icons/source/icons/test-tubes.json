@@ -14,16 +14,6 @@
         ]
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M10.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape", "sec": true },
-          { "d": "M16.5 3.5v10.5a1.5 1.5 0 0 0 3 0V3.5", "role": "shape" },
-          { "d": "M3 18v2.5h18V18M3 20.5h18", "role": "out" }
-        ]
-      }
-    ],
     "sharp": [
       {
         "layers": [

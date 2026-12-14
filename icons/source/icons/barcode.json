@@ -13,15 +13,6 @@
         "lineOnly": true
       }
     ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 5.5v13M10.5 5.5v13M16.5 5.5v13M20 5.5v13", "role": "out" },
-          { "d": "M7.25 5.5v10M13.5 5.5v10", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
     "sharp": [
       {
         "layers": [

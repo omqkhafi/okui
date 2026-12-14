@@ -18,22 +18,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M12 2.750v3M12 8v3M12 13v3M12 18.250v3", role: "out", sec: true },
-      {
-        d: "M8.86 6.78A0.34 0.34 0 0 1 9.5 6.93L9.5 18.16A0.34 0.34 0 0 1 9.16 18.5L3.55 18.5A0.34 0.34 0 0 1 3.24 18.01Z",
-        role: "shape",
-      },
-      {
-        d: "M15.14 6.78A0.34 0.34 0 0 0 14.5 6.93L14.5 18.16A0.34 0.34 0 0 0 14.84 18.5L20.45 18.5A0.34 0.34 0 0 0 20.76 18.01Z",
-        role: "shape",
-        sec: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -46,5 +30,5 @@ const sharp: IconData["families"]["sharp"] = [
 
 export const FlipHorizontalIcon: IconData = {
   name: "flip-horizontal",
-  families: { rounded, standard, sharp },
+  families: { rounded, sharp },
 };

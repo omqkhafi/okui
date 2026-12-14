@@ -14,18 +14,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.5 8L3.5 4.62A1.12 1.12 0 0 1 4.62 3.5L8 3.5M16 3.5L19.38 3.5A1.12 1.12 0 0 1 20.5 4.62L20.5 8M20.5 16L20.5 19.38A1.12 1.12 0 0 1 19.38 20.5L16 20.5M8 20.5L4.62 20.5A1.12 1.12 0 0 1 3.5 19.38L3.5 16",
-        role: "out",
-        sec: true,
-      },
-      { d: "M8.75 12a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0Z", role: "shape", b1: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -39,4 +27,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const FocusIcon: IconData = { name: "focus", families: { rounded, standard, sharp } };
+export const FocusIcon: IconData = { name: "focus", families: { rounded, sharp } };

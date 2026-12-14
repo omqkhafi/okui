@@ -28,32 +28,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M3.9 13.5h5.7a0.9 0.9 0 0 1 0.9 0.9v5.7a0.9 0.9 0 0 1 -0.9 0.9h-5.7a0.9 0.9 0 0 1 -0.9 -0.9v-5.7a0.9 0.9 0 0 1 0.9 -0.9Z",
-        role: "shape",
-        sec: true,
-      },
-      {
-        d: "M14.4 13.5h5.7a0.9 0.9 0 0 1 0.9 0.9v5.7a0.9 0.9 0 0 1 -0.9 0.9h-5.7a0.9 0.9 0 0 1 -0.9 -0.9v-5.7a0.9 0.9 0 0 1 0.9 -0.9Z",
-        role: "shape",
-        sec: true,
-      },
-      {
-        d: "M3.9 3h5.7a0.9 0.9 0 0 1 0.9 0.9v5.7a0.9 0.9 0 0 1 -0.9 0.9h-5.7a0.9 0.9 0 0 1 -0.9 -0.9v-5.7a0.9 0.9 0 0 1 0.9 -0.9Z",
-        role: "shape",
-        sec: true,
-      },
-      {
-        d: "M16.87 2.88A0.54 0.54 0 0 1 17.63 2.88L21.62 6.87A0.54 0.54 0 0 1 21.62 7.63L17.63 11.62A0.54 0.54 0 0 1 16.87 11.62L12.88 7.63A0.54 0.54 0 0 1 12.88 6.87Z",
-        role: "shape",
-        b1: true,
-      },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -65,7 +39,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const ComponentIcon: IconData = {
-  name: "component",
-  families: { rounded, standard, sharp },
-};
+export const ComponentIcon: IconData = { name: "component", families: { rounded, sharp } };

@@ -22,11 +22,11 @@
     "sharp": {
       "layers": [
         {
-          "d": "M12 4v16",
+          "d": "M12 4L12 20",
           "role": "out"
         },
         {
-          "d": "M4 12h16",
+          "d": "M20 12L4 12",
           "role": "out",
           "sec": true,
           "fade": true

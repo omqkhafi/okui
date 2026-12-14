@@ -11,15 +11,6 @@ const rounded: IconData["families"]["rounded"] = [
     lineOnly: true,
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      { d: "M6.5 2.5L6.5 16.6A0.9 0.9 0 0 0 7.4 17.5L21.5 17.5", role: "out" },
-      { d: "M2.5 6.5L16.6 6.5A0.9 0.9 0 0 1 17.5 7.4L17.5 21.5", role: "out", sec: true },
-    ],
-    lineOnly: true,
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -30,4 +21,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const CropIcon: IconData = { name: "crop", families: { rounded, standard, sharp } };
+export const CropIcon: IconData = { name: "crop", families: { rounded, sharp } };

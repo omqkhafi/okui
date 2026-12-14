@@ -14,5 +14,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const AlignCenterIcon: IconData = {
   name: "align-center",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };

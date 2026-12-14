@@ -3,36 +3,35 @@
   "category": "text",
   "subcategory": "text-editor",
   "tags": { "en": ["code"], "ar": ["كود", "برمجة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M8.5 7L3.5 12L8.5 17", "role": "out" },
-          { "d": "M15.5 7L20.5 12L15.5 17", "role": "out" },
-          { "d": "M13.5 5l-3 14", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M8.5 7L3.5 12L8.5 17", "role": "out" },
-          { "d": "M15.5 7L20.5 12L15.5 17", "role": "out" },
-          { "d": "M13.5 5l-3 14", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M8.5 7L3.5 12L8.5 17", "role": "out" },
-          { "d": "M15.5 7L20.5 12L15.5 17", "role": "out" },
-          { "d": "M13.5 5l-3 14", "role": "out", "sec": true }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16 7L19.066 9.643C20.355 10.754 21 11.31 21 12C21 12.69 20.355 13.246 19.066 14.357L16 17",
+          "role": "out"
+        },
+        {
+          "d": "M8 7L4.934 9.643C3.645 10.754 3 11.31 3 12C3 12.69 3.645 13.246 4.934 14.357L8 17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16 7L19 9.75C20.355 10.754 21 11.31 21 12C21 12.69 20.355 13.246 19.066 14.357L16 17",
+          "role": "out"
+        },
+        {
+          "d": "M8 7L5 9.75C3.645 10.754 3 11.31 3 12C3 12.69 3.645 13.246 4.934 14.357L8 17",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

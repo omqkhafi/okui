@@ -13,17 +13,6 @@ const rounded: IconData["families"]["rounded"] = [
     ],
   },
 ];
-const standard: IconData["families"]["standard"] = [
-  {
-    layers: [
-      {
-        d: "M5 6.01A0.54 0.54 0 0 1 5.84 5.56L14.83 11.55A0.54 0.54 0 0 1 14.83 12.45L5.84 18.44A0.54 0.54 0 0 1 5 17.99Z",
-        role: "shape",
-      },
-      { d: "M19 5v14", role: "out", sec: true },
-    ],
-  },
-];
 const sharp: IconData["families"]["sharp"] = [
   {
     layers: [
@@ -33,7 +22,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const SkipForwardIcon: IconData = {
-  name: "skip-forward",
-  families: { rounded, standard, sharp },
-};
+export const SkipForwardIcon: IconData = { name: "skip-forward", families: { rounded, sharp } };

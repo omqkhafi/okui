@@ -25,7 +25,4 @@ const sharp: IconData["families"]["sharp"] = [
   },
 ];
 
-export const GlobeIcon: IconData = {
-  name: "globe",
-  families: { rounded, standard: rounded, sharp },
-};
+export const GlobeIcon: IconData = { name: "globe", families: { rounded, sharp } };

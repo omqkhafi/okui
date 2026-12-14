@@ -20,5 +20,5 @@ const rounded: IconData["families"]["rounded"] = [
 
 export const ChartDonutIcon: IconData = {
   name: "chart-donut",
-  families: { rounded, standard: rounded, sharp: rounded },
+  families: { rounded, sharp: rounded },
 };
