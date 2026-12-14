@@ -4,28 +4,53 @@
   "subcategory": "hospitality-tourism",
   "tags": { "en": ["cocktail"], "ar": ["مشروب"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M15.75 2.5 13 7.5", "role": "out", "sec": true },
-          {
-            "d": "M5.59 6.19A1 1 0 0 1 6.31 4.5L17.69 4.5A1 1 0 0 1 18.41 6.19L12.73 12.23A1 1 0 0 1 11.27 12.23Z",
-            "role": "shape"
-          },
-          { "d": "M7 7.75h10", "role": "in", "sec": true },
-          { "d": "M12 13v7.5M8 20.5h8", "role": "out" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M15.75 2.5 13 7.5", "role": "out", "sec": true },
-          { "d": "M4 4.5L20 4.5L12 13Z", "role": "shape" },
-          { "d": "M7 7.75h10", "role": "in", "sec": true },
-          { "d": "M12 13v7.5M8 20.5h8", "role": "out" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M5 4.5h14l-7 8.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 13v7.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8 20.5h8",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M12 8h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 4.5L19 4.5L12 13L5 4.5Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 13L12 20.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8 20.5L16 20.5",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M12 8h.01",
+          "role": "in",
+          "dot": true
+        }
+      ]
+    }
   }
 }

@@ -4,33 +4,71 @@
   "subcategory": "sports-fitness",
   "tags": { "en": ["goal"], "ar": ["هدف"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M3 19.5L3 7A1 1 0 0 1 4 6L20 6A1 1 0 0 1 21 7L21 19.5", "role": "out" },
-          {
-            "d": "M7.5 6v13.5M12 6v13.5M16.5 6v13.5M3 10.5h18M3 15h18",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M1.75 19.5h20.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3 19.5L3 6L21 6L21 19.5", "role": "out" },
-          {
-            "d": "M7.5 6v13.5M12 6v13.5M16.5 6v13.5M3 10.5h18M3 15h18",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M1.75 19.5h20.5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3 20V5h18v15",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M9 5v11.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15 5v11.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 11h18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 16.5h18",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 20L3 5L21 5L21 20",
+          "role": "out",
+          "duo": true
+        },
+        {
+          "d": "M9 5L9 16.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M15 5L15 16.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 11L21 11",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M3 16.5L21 16.5",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

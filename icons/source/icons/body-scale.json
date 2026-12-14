@@ -4,26 +4,41 @@
   "subcategory": "healthcare-medical",
   "tags": { "en": ["body", "scale"], "ar": ["جسم", "ميزان"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M6.5 4.5h11a3 3 0 0 1 3 3v9.5a3 3 0 0 1 -3 3h-11a3 3 0 0 1 -3 -3v-9.5a3 3 0 0 1 3 -3Z",
-            "role": "shape"
-          },
-          { "d": "M8 11a4 4 0 0 1 8 0Z", "role": "in" },
-          { "d": "M12 11l1.25-2", "role": "in", "sec": true }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M3.5 4.5h17v15.5h-17Z", "role": "shape" },
-          { "d": "M8 11a4 4 0 0 1 8 0Z", "role": "in" },
-          { "d": "M12 11l1.25-2", "role": "in", "sec": true }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 3H17A4 4 0 0 1 21 7V17A4 4 0 0 1 17 21H7A4 4 0 0 1 3 17V7A4 4 0 0 1 7 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7.5 11a4.5 4.5 0 0 1 9 0",
+          "role": "in"
+        },
+        {
+          "d": "M12 11l1.75-2.75",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3 3L21 3L21 21L3 21L3 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M7.5 11A4.5 4.5 0 0 1 16.5 11",
+          "role": "in"
+        },
+        {
+          "d": "M12 11L13.75 8.25",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

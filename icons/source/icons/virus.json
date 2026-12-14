@@ -4,31 +4,123 @@
   "subcategory": "healthcare-medical",
   "tags": { "en": ["virus"], "ar": ["فيروس"] },
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M12 3L12 6.5M12 17.5L12 21M3 12L6.5 12M17.5 12L21 12M5.5 5.5L8 8M16 16L18.5 18.5M5.5 18.5L8 16M16 8L18.5 5.5",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M6.5 12a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z", "role": "shape" },
-          { "d": "M10.25 10.5h.01M13.75 13.5h.01", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M12 3L12 6.5M12 17.5L12 21M3 12L6.5 12M17.5 12L21 12M5.5 5.5L8 8M16 16L18.5 18.5M5.5 18.5L8 16M16 8L18.5 5.5",
-            "role": "out",
-            "sec": true
-          },
-          { "d": "M6.5 12a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z", "role": "shape" },
-          { "d": "M10.25 10.5h.01M13.75 13.5h.01", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.5 11h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M13.5 13.25h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M12 7V3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M12 17v4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M7 12H3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M17 12h4",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.46 8.46L6 6",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.54 8.46L18 6",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.46 15.54L6 18",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.54 15.54L18 18",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7 12A5 5 0 0 0 17 12A5 5 0 0 0 7 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10.5 11h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M13.5 13.25h.01",
+          "role": "in",
+          "dot": true
+        },
+        {
+          "d": "M12 7L12 3",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M12 17L12 21",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M7 12L3 12",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M17 12L21 12",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.46 8.46L6 6",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.54 8.46L18 6",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M8.46 15.54L6 18",
+          "role": "out",
+          "sec": true
+        },
+        {
+          "d": "M15.54 15.54L18 18",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
   }
 }
