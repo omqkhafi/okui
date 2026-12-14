@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The background of the top of the home page: a grid of dots that is strongest behind the headline.
-// A pointer pushes the dots aside and lights them, and a press, or a change of language, sends a
-// ring through the grid. At rest nothing is redrawn.
+// A pointer pushes the dots aside and lights them, and a press sends a ring through the grid. At
+// rest nothing is redrawn.
 
 type Dot = {
   x: number;
@@ -19,8 +19,6 @@ type Dot = {
 type Ripple = { x: number; y: number; radius: number };
 
 export type DotField = {
-  /** A ring from a point given as a share of the stage's width and height. */
-  ripple: (x: number, y: number) => void;
   destroy: () => void;
 };
 
@@ -222,11 +220,6 @@ export function createDotField(
   draw();
 
   return {
-    ripple: (x, y) => {
-      if (!live) return;
-      ripples.push({ x: x * width, y: y * height, radius: 0 });
-      wake();
-    },
     destroy: () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(late);

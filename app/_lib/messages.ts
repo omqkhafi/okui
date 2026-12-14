@@ -190,12 +190,12 @@ const en = {
   manualNote:
     "Also add the CSS the item contributes to your global stylesheet; the CLI does it for you.",
   // Home
-  heroTitle: "Arabic-first components that arrive finished.",
-  heroTitleTail: "Copied into your project, yours to change.",
+  heroTitle: "Not another starting point.",
+  heroTitleTail: "Finished components, code you own.",
   heroChecks: [
     "Full RTL",
     "Arabic and English strings",
-    "Keyboard and focus built in",
+    "Keyboard and focus",
     "Contrast-safe themes",
     "Ready for agents",
   ],
@@ -205,7 +205,6 @@ const en = {
   comingSoonLead: "The first stage of components. Listed here, no pages yet.",
   studio: {
     label: "Live components",
-    language: "Language of the wall",
     copy: "Copy the install command for these components",
     copied: "Copied",
   },
@@ -572,12 +571,12 @@ const ar: SiteMessages = {
   lines: "سطرًا",
   manualNote:
     "أضف أيضًا ما يضيفه العنصر من CSS إلى ورقة الأنماط العامة؛ تفعل أداة سطر الأوامر ذلك عنك.",
-  heroTitle: "مكوّنات وُلدت عربية، وتصلك مكتملة.",
-  heroTitleTail: "تُنسخ إلى مشروعك، وتغيّرها كما تشاء.",
+  heroTitle: "ليست نقطة بداية أخرى.",
+  heroTitleTail: "مكوّنات منتهية، وشيفرة تملكها.",
   heroChecks: [
     "دعم RTL كامل",
     "نصوص عربية وإنجليزية",
-    "لوحة المفاتيح والتركيز جاهزان",
+    "لوحة المفاتيح والتركيز",
     "سمات بتباين مضمون",
     "جاهزة للوكلاء",
   ],
@@ -587,7 +586,6 @@ const ar: SiteMessages = {
   comingSoonLead: "المرحلة الأولى من المكوّنات. مدرجة هنا ولا صفحات لها بعد.",
   studio: {
     label: "مكوّنات حية",
-    language: "لغة الجدار",
     copy: "انسخ أمر تثبيت هذه المكوّنات",
     copied: "نُسخ",
   },

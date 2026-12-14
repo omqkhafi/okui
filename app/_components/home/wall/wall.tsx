@@ -2,18 +2,16 @@
 "use client";
 
 import { useState, type ComponentType, type CSSProperties } from "react";
-import { flushSync } from "react-dom";
 
 import { Icon } from "@/components/okui/icon";
-import { Segmented } from "@/components/okui/segmented";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 import { CheckIcon } from "@/lib/okui/icons/check";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { CopyIcon } from "@/lib/okui/icons/copy";
 
 import { DIRECTION, localePath, type Locale } from "../../../_lib/locale";
 import { siteMessages } from "../../../_lib/messages";
 import { usePreviewSettings } from "../../../_lib/preview-settings";
-import { BUTTON_PRIMARY } from "../../control";
 import { IntentLink as Link } from "../../layout/intent-link";
 import { WorksWith } from "../works-with";
 
@@ -55,9 +53,8 @@ export type WallTile = {
 
 const INSTALL = "bunx --bun shadcn@latest add";
 
-// The top of the home page: one claim, the two languages as big as the claim, and the wall under
-// them, pieces of a product running on the page's own surface. The switch turns all of it between
-// English and Arabic: the words, the direction and the place of every tile.
+// The top of the home page: one claim, what it stands on, and the wall under them, pieces of a
+// product running on the page's own surface. All of it is in the page's language and direction.
 export function Wall({
   locale,
   count,
@@ -69,33 +66,16 @@ export function Wall({
   tiles: WallTile[];
 }) {
   const settings = usePreviewSettings();
-  const [chosen, setChosen] = useState<SceneLang | null>(null);
-  // Until the switch is used, the wall follows the page, or the direction of the preview settings.
-  const lang: SceneLang = chosen ?? ((settings.dir ?? DIRECTION[locale]) === "rtl" ? "ar" : "en");
+  // The wall follows the page: its language, or the direction chosen in the preview settings.
+  const lang: SceneLang = (settings.dir ?? DIRECTION[locale]) === "rtl" ? "ar" : "en";
   const site = siteMessages[lang];
   const m = site.studio;
   const dir = lang === "ar" ? "rtl" : "ltr";
 
-  // Where the browser can, each tile travels to its mirrored place.
-  const turn = (next: SceneLang) => {
-    const root = document.documentElement;
-    if (
-      !document.startViewTransition ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setChosen(next);
-      return;
-    }
-    root.setAttribute("data-wall-turn", "");
-    void document
-      .startViewTransition(() => flushSync(() => setChosen(next)))
-      .finished.finally(() => root.removeAttribute("data-wall-turn"));
-  };
-
   return (
     <>
       <div className="hero-stage">
-        <HeroDots turn={lang} />
+        <HeroDots />
         <div className="hero-copy" lang={lang} dir={dir}>
           <h1 id="hero-title" className="hero-title ok-text">
             {site.heroTitle} <span className="hero-title-tail">{site.heroTitleTail}</span>
@@ -108,25 +88,6 @@ export function Wall({
               </li>
             ))}
           </ul>
-          <div className="hero-ways">
-            <Link href={localePath(lang, "/docs/components")} className={BUTTON_PRIMARY}>
-              {site.browseComponents.replace("{count}", String(count))}
-            </Link>
-            {/* The languages keep their places while the page turns around them. */}
-            <div dir="ltr">
-              <Segmented
-                size="lg"
-                aria-label={m.language}
-                value={lang}
-                onValueChange={(value) => value && turn(value as SceneLang)}
-                // Each language names itself, in itself.
-                options={[
-                  { value: "en", label: <span lang="en">English</span> },
-                  { value: "ar", label: <span lang="ar">العربية</span> },
-                ]}
-              />
-            </div>
-          </div>
           <WorksWith label={site.worksWith} />
         </div>
       </div>
@@ -140,7 +101,7 @@ export function Wall({
                   key={tile.scene}
                   className="tile"
                   data-span={tile.span}
-                  style={{ "--i": index, "--vt": `wall-${tile.scene}` } as CSSProperties}
+                  style={{ "--i": index } as CSSProperties}
                 >
                   <div className="tile-stage">
                     {/* A new language is a new scene, so no half-finished state is carried over. */}
@@ -163,6 +124,18 @@ export function Wall({
             })}
           </div>
         </MessagesProvider>
+        {/* The wall ends where the rest of the components begin. */}
+        <Link
+          href={localePath(lang, "/docs/components")}
+          className="showcase-more ok-focus-ring"
+          lang={lang}
+          dir={dir}
+        >
+          <span>
+            {site.browseComponents.replace("{count}", String(count))}
+            <Icon icon={ChevronRightIcon} size={16} />
+          </span>
+        </Link>
       </section>
     </>
   );

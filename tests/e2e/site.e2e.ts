@@ -488,7 +488,7 @@ test.describe("home", () => {
   }) => {
     await open(page, "/en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Arabic-first components that arrive finished.",
+      "Not another starting point.",
     );
     await expect(page.getByText("Full RTL")).toBeVisible();
     await expect(page.getByText("Works with")).toBeVisible();
@@ -505,15 +505,6 @@ test.describe("home", () => {
     );
     await expect(wall.getByRole("button", { name: /Hold to deploy/ })).toBeVisible();
 
-    // The page turns: the same claim and pieces in Arabic, right to left, without leaving.
-    await page.getByRole("radio", { name: "العربية" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "مكوّنات وُلدت عربية، وتصلك مكتملة.",
-    );
-    await expect(wall.getByRole("button", { name: /اضغط مطولًا للنشر/ })).toBeVisible();
-    await expect(wall.locator(".wall")).toHaveAttribute("dir", "rtl");
-    await expect(page).toHaveURL(/\/en$/);
-
     // The page, header included, sits in the box that wears the theme, and ends with the wall.
     const look = page.locator(".site-look");
     await expect(look.getByRole("banner")).toBeVisible();
@@ -523,6 +514,12 @@ test.describe("home", () => {
     await expect(page.getByText("Arabic-first")).toHaveCount(0);
     await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);
     await expect(page.getByText("Coming soon")).toHaveCount(0);
+
+    // The Arabic page has the same claim and pieces in its own language, right to left.
+    await open(page, "/ar");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("ليست نقطة بداية أخرى.");
+    await expect(page.getByRole("button", { name: /اضغط مطولًا للنشر/ })).toBeVisible();
+    await expect(page.locator(".wall")).toHaveAttribute("dir", "rtl");
   });
 });
 
