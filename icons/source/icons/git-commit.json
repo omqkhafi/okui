@@ -3,22 +3,43 @@
   "category": "data",
   "subcategory": "development",
   "tags": { "en": ["git", "commit"], "ar": ["جيت", "إيداع"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M2.75 12h5.5M15.75 12h5.5", "role": "out", "sec": true },
-          { "d": "M8.25 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z", "role": "shape" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M2.75 12h5.5M15.75 12h5.5", "role": "out", "sec": true },
-          { "d": "M8.25 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0Z", "role": "shape" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12 3L12 8.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 21L12 15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M9 12A3 3 0 0 0 15 12A3 3 0 0 0 9 12Z",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 3L12 8.5",
+          "role": "out"
+        },
+        {
+          "d": "M12 21L12 15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M9 12A3 3 0 0 0 15 12A3 3 0 0 0 9 12Z",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

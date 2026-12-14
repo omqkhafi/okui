@@ -3,26 +3,83 @@
   "category": "education",
   "subcategory": "science-lab-math",
   "tags": { "en": ["test", "tube"], "ar": ["اختبار", "أنبوب"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M7.75 3.5h8.5", "role": "out" },
-          { "d": "M9 3.5v13a3 3 0 0 0 6 0v-13", "role": "shape" },
-          { "d": "M9 11.5h6", "role": "in", "sec": true },
-          { "d": "M12 15.5h.01", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M7.75 3.5h8.5", "role": "out" },
-          { "d": "M9 3.5v13a3 3 0 0 0 6 0v-13", "role": "shape" },
-          { "d": "M9 11.5h6", "role": "in", "sec": true },
-          { "d": "M12 15.5h.01", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16 2L16 18C16 20.209 14.209 22 12 22C9.791 22 8 20.209 8 18L8 2",
+          "role": "out"
+        },
+        {
+          "d": "M8 8.556C8.889 7.403 10.311 8.234 12 9.318C14.222 10.744 15.556 9.65 16 8.615",
+          "role": "out"
+        },
+        {
+          "d": "M7 2L17 2",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13.062 14h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M13 14h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M11.062 18h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M11 18h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M16 2L16 18C16 20.209 14.209 22 12 22C9.791 22 8 20.209 8 18L8 2",
+          "role": "out"
+        },
+        {
+          "d": "M8 8.556C8.889 7.403 10.311 8.234 12 9.318C14.222 10.744 15.556 9.65 16 8.615",
+          "role": "out"
+        },
+        {
+          "d": "M7 2L17 2",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13.062 14h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M13 14h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M11.062 18h.01",
+          "role": "out",
+          "dot": true
+        },
+        {
+          "d": "M11 18h.01",
+          "role": "out",
+          "dot": true
+        }
+      ]
+    }
   }
 }

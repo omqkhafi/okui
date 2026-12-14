@@ -3,22 +3,51 @@
   "category": "devices",
   "subcategory": "telecom-smart-home",
   "tags": { "en": ["signal", "high"], "ar": ["إشارة", "مرتفع"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M5 20L5 17M9.75 20L9.75 13M14.25 20L14.25 9M19 20L19 5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M5 20L5 17M9.75 20L9.75 13M14.25 20L14.25 9M19 20L19 5", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M4.492 18L4.492 20",
+          "role": "out"
+        },
+        {
+          "d": "M9.492 14L9.492 20",
+          "role": "out"
+        },
+        {
+          "d": "M14.492 9L14.492 20",
+          "role": "out"
+        },
+        {
+          "d": "M19.492 4L19.492 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4.5 18L4.5 20",
+          "role": "out"
+        },
+        {
+          "d": "M9.5 14L9.5 20",
+          "role": "out"
+        },
+        {
+          "d": "M14.5 9L14.5 20",
+          "role": "out"
+        },
+        {
+          "d": "M19.5 4L19.5 20",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }
