@@ -12,6 +12,8 @@ export type SourceIcon = IconData & {
   tags: { en: string[]; ar: string[] };
   status?: "review";
   note?: string;
+  /** The set the drawing is adapted from, whose notice its module keeps. */
+  adapted?: "hugeicons";
 };
 
 export const sourceDir = join(import.meta.dir, "..", "source");

@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Icon, SourceIcon } from "../../registry/okui/components/icon";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { AiSearchIcon } from "@/lib/okui/icons/ai-search";
+import { ArrowLeftIcon } from "@/lib/okui/icons/arrow-left";
 import { ArrowRightIcon } from "@/lib/okui/icons/arrow-right";
 import { ArrowUpIcon } from "@/lib/okui/icons/arrow-up";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -19,13 +20,28 @@ import { SearchIcon } from "@/lib/okui/icons/search";
 import { SendIcon } from "@/lib/okui/icons/send";
 import { SkipForwardIcon } from "@/lib/okui/icons/skip-forward";
 import { UndoIcon } from "@/lib/okui/icons/undo";
-import type { IconVariant } from "../../registry/okui/lib/icon-render";
+import {
+  toSvg,
+  type IconData,
+  type IconDrawing,
+  type IconPart,
+  type IconVariant,
+} from "../../registry/okui/lib/icon-render";
 import { root } from "./helpers/files";
 
 const html = renderToStaticMarkup;
 /** The opening tag of the outermost svg. */
 const tag = (markup: string) => markup.slice(0, markup.indexOf(">") + 1);
 const count = (markup: string, part: string) => markup.split(part).length - 1;
+/** A drawing of parts, or of a redrawn icon the sketch. */
+const parts = (drawing: IconDrawing) => {
+  if (!Array.isArray(drawing)) throw new Error("expected a drawing of parts");
+  return drawing as readonly IconPart[];
+};
+const sketch = (drawing: IconDrawing) => {
+  if (Array.isArray(drawing)) throw new Error("expected a sketch");
+  return drawing as Exclude<IconDrawing, readonly unknown[]>;
+};
 
 describe("Icon with OKUI data", () => {
   test("is aria-hidden when it has no label", () => {
@@ -99,7 +115,7 @@ describe("Icon with OKUI data", () => {
   });
 
   test("without family both shaped drawings are there, and the shape properties show one", () => {
-    const markup = html(<Icon icon={HomeIcon} />);
+    const markup = html(<Icon icon={LinkIcon} />);
     expect(count(markup, "<g ")).toBe(2);
     expect(markup).toContain(
       '<g stroke-linecap="round" stroke-linejoin="round" style="display:var(--ok-icon-rounded,inline)">',
@@ -111,22 +127,22 @@ describe("Icon with OKUI data", () => {
 
   test("with family only that drawing is in the markup", () => {
     for (const family of ["rounded", "standard", "sharp"] as const) {
-      const markup = html(<Icon icon={HomeIcon} family={family} />);
+      const markup = html(<Icon icon={LinkIcon} family={family} />);
       expect(markup).not.toContain("<g ");
-      expect(markup).toContain(HomeIcon.families[family][0]!.layers[0]!.d);
+      expect(markup).toContain(parts(LinkIcon.families[family]!)[0]!.layers[0]!.d);
       expect(tag(markup)).toContain(`stroke-linecap="${family === "sharp" ? "square" : "round"}"`);
     }
   });
 
-  const draw = (icon: typeof HomeIcon, variant: IconVariant) =>
+  const draw = (icon: IconData, variant: IconVariant) =>
     html(<Icon icon={icon} variant={variant} family="rounded" />);
 
   test("a body icon fills its shape in duotone, solid and bulk", () => {
-    expect(draw(HomeIcon, "stroke")).not.toContain('fill="currentColor"');
-    expect(draw(HomeIcon, "twotone")).toContain("var(--ok-icon-secondary-opacity,0.4)");
-    expect(draw(HomeIcon, "duotone")).toContain("var(--ok-icon-secondary-opacity,0.28)");
-    expect(draw(HomeIcon, "solid")).toContain("<mask ");
-    expect(draw(HomeIcon, "bulk")).toContain('fill="currentColor"');
+    expect(draw(AiSearchIcon, "stroke")).not.toContain('fill="currentColor"');
+    expect(draw(AiSearchIcon, "twotone")).toContain("var(--ok-icon-secondary-opacity,0.4)");
+    expect(draw(AiSearchIcon, "duotone")).toContain("var(--ok-icon-secondary-opacity,0.28)");
+    expect(draw(AiSearchIcon, "solid")).toContain("<mask ");
+    expect(draw(AiSearchIcon, "bulk")).toContain('fill="currentColor"');
   });
 
   test("a line-only icon is drawn heavier in solid and bulk, never filled", () => {
@@ -143,7 +159,7 @@ describe("Icon with OKUI data", () => {
       expect(markup).toMatch(/<circle cx="18\.5" cy="5\.5" r="5\.85"/);
       expect(markup).toContain('<g mask="url(#');
     }
-    const [body] = AiSearchIcon.families.rounded;
+    const [body] = parts(AiSearchIcon.families.rounded);
     const shortened = body!.layers.find((layer) => layer.line !== undefined)!;
     for (const variant of ["stroke", "twotone"] as const) {
       const markup = draw(AiSearchIcon, variant);
@@ -185,6 +201,55 @@ describe("Icon with OKUI data", () => {
     expect(html(<Icon icon={HomeIcon} variant="bulk" />)).toContain(
       "color:var(--ok-icon-secondary,currentColor)",
     );
+  });
+});
+
+describe("Icon with a redrawn sketch", () => {
+  const draw = (icon: IconData, variant: IconVariant) =>
+    html(<Icon icon={icon} variant={variant} family="rounded" />);
+
+  test("has no standard drawing, so that family draws as rounded", () => {
+    expect(HomeIcon.families.standard).toBeUndefined();
+    expect(html(<Icon icon={HomeIcon} family="standard" />)).toContain(
+      sketch(HomeIcon.families.rounded).layers[0]!.d,
+    );
+  });
+
+  test("ends its sharp lines butt, in a page and in a file", () => {
+    expect(html(<Icon icon={HomeIcon} />)).toContain(
+      '<g stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" style="display:var(--ok-icon-sharp,none)">',
+    );
+    expect(tag(html(<Icon icon={HomeIcon} family="sharp" />))).toContain('stroke-linecap="butt"');
+    expect(toSvg(HomeIcon, "sharp", "stroke")).toContain('stroke-miterlimit="10"');
+    expect(toSvg(HomeIcon, "rounded", "stroke")).not.toContain("miterlimit");
+  });
+
+  test("fills at the secondary tone in duotone", () => {
+    expect(draw(HomeIcon, "stroke")).not.toContain('fill="currentColor"');
+    expect(draw(HomeIcon, "duotone")).toContain("var(--ok-icon-secondary-opacity,0.4)");
+    expect(draw(HomeIcon, "solid")).toContain('fill="currentColor"');
+  });
+
+  test("draws its heavy lines as a multiple of the token", () => {
+    expect(draw(ArrowLeftIcon, "solid")).toContain(
+      "stroke-width:calc(var(--ok-icon-stroke,1.5) * 1.333px)",
+    );
+    const big = html(
+      <Icon icon={ArrowLeftIcon} variant="solid" size={48} absoluteStrokeWidth family="sharp" />,
+    );
+    expect(big).toContain("stroke-width:calc(var(--ok-icon-stroke,1.5) * 0.667px)");
+  });
+
+  test("mask ids are unique in a page", () => {
+    const markup = html(
+      <>
+        <Icon icon={HomeIcon} variant="solid" />
+        <Icon icon={HomeIcon} variant="solid" />
+      </>,
+    );
+    const ids = [...markup.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
 

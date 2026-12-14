@@ -8,6 +8,7 @@ license; the full upstream notice is kept in any file adapted from that source.
 
 - shadcn/ui (https://ui.shadcn.com) - MIT. Adapted: button, button group, label, input, input group, textarea, field, checkbox, radio group, switch, toggle, toggle group, separator, badge, avatar, card, skeleton, tooltip.
 - motion (https://motion.dev) - MIT
+- Hugeicons, free icons (https://hugeicons.com) - MIT, Copyright (c) 2025 Hugeicons. Adapted: the Rounded drawings of the icons marked `adapted` in icons/source. The full upstream notice is kept in icons/THIRD-PARTY-NOTICE.md and at the top of each of their modules.
 - Tailwind CSS (https://tailwindcss.com) - MIT. The color palette (OKLCH values of each step), read from tailwindcss/theme.css into the theme generator and the theme items; no Tailwind source is distributed.
 - DayPicker (https://daypicker.dev; @daypicker/react and the @daypicker/hijri, persian, buddhist, ethiopic and hebrew add-ons 10.0.2) - MIT. Used as a dependency, not copied: the calendar item draws the calendars of other systems with it.
 - Tiptap (https://tiptap.dev; @tiptap/core, pm, starter-kit, extensions, extension-list, link, image, table, subscript and superscript 3.35.2) and ProseMirror (https://prosemirror.net, shipped inside @tiptap/pm) - MIT. Used as dependencies, not copied: the rich text editor item loads them when an editor first mounts.

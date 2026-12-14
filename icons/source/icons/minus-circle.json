@@ -3,42 +3,35 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["minus", "circle"], "ar": ["ناقص", "طرح", "دائرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8 12h8", "role": "in" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8 12h8", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M8 12h8", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M16 12L8 12",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z",
+          "role": "shape",
+          "duo": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8 12h8",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

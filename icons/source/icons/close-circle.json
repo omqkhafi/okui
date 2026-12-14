@@ -3,42 +3,55 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["close", "circle"], "ar": ["إغلاق", "دائرة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M9 9l6 6M15 9l-6 6", "role": "in" }
-        ]
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M9 9l6 6M15 9l-6 6", "role": "in" }
-        ]
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          {
-            "d": "M2.75 12a9.25 9.25 0 1 0 18.5 0a9.25 9.25 0 1 0 -18.5 0Z",
-            "role": "shape",
-            "sec": true
-          },
-          { "d": "M9 9l6 6M15 9l-6 6", "role": "in" }
-        ]
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M22 12C22 6.477 17.523 2 12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M14.999 15L12 12",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12L9 9",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12L9.001 15",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 12L15 9",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9 9l6 6",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M15 9l-6 6",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
   }
 }

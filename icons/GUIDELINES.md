@@ -2,6 +2,8 @@
 
 The icon set is drawn once per family and derived into five styles by rule. This file is the contract for anyone who draws, changes or renders an icon.
 
+**The set is being redrawn batch by batch.** A redrawn icon is a _sketch_ (section 8): two families, `rounded` and `sharp`, with other roles and keylines. Sections 1 to 4 and 7 describe the icons that are not redrawn yet, drawn as _parts_.
+
 - **Families (3):** `rounded`, `standard`, `sharp`. A family is a separate drawing of the same icon.
 - **Styles (5):** `stroke`, `twotone`, `duotone`, `solid`, `bulk`. A style is never drawn; it is derived from the family drawing.
 - **Controls every icon must survive:** size, stroke width, color.
@@ -112,7 +114,7 @@ Rules for `line` (the generator applies them; follow them when you write one by 
 
 Whenever a layer is drawn only as a line (everything in Stroke and Twotone, the outline in Duotone, `out` and `cross` in Solid, the strokes in Bulk, line-only icons), its `line` path is used when it has one. Whenever it is filled, `d` is used and the part's `cut` circle masks the fill. The `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
 
-`reference/render.mjs` is these rules as code. `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
+`reference/render.mjs` is these rules as code (it draws parts, not sketches). `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
 
 ## 4. Derived icons
 
@@ -182,3 +184,34 @@ Known results on the current set (measured on a 26-icon sample, both `rounded` a
 6. Regenerate `reference/golden.json` in the same change. A golden that changes for an icon you did not touch is a bug.
 
 Changing an existing icon follows steps 3 to 6. Remove `status` and `note` when a reviewed icon is fixed.
+
+## 8. Sketches (the redraw)
+
+A family of a redrawn icon is `{ "layers": [...] }`: the stroke drawing, split into paths, each with a role. The rules as code are `renderSketch` in `registry/okui/lib/icon-render.ts`, and `golden.json` holds its output.
+
+There is no `standard` drawing: the family draws as `rounded`. `standard` goes away when the last batch is in.
+
+**Keylines.** Content inside 2 – 22; circle diameter 20; square 19 (2.5 – 21.5). `sharp` is a redraw with butt ends and miter joins (limit 10): true circles stay circles, organic outlines keep their curves and only their vertices become sharp.
+
+| Role     | What it is                                     | Solid                           | Bulk                       |
+| -------- | ---------------------------------------------- | ------------------------------- | -------------------------- |
+| `shape`  | the closed mass of the icon                    | filled                          | 40 %, or 100 % with `b1`   |
+| `out`    | a frame you look through, a free line, a badge | line at 4/3 of the stroke       | the same; 40 % with `fade` |
+| `in`     | a mark on a body                               | cut out, 7/6 of the stroke      | dark line, 7/6             |
+| `hole`   | a closed inner shape                           | cut out                         | filled                     |
+| `gap`    | a divider across a body (`wide` for a stripe)  | cut out, 1.5 (2)                | the same                   |
+| `region` | the area a line encloses with the body (`rd`)  | cut out, set in by 1.25         | dark, unless `white`       |
+| `mix`    | a line that starts on a body and leaves it     | light on the body, dark outside | dark                       |
+
+| Flag             | Meaning                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| `sec`, `halfsec` | faded in Twotone: these paths, or the second half of an outline       |
+| `duo`, `duoCut`  | takes the 40 % fill of Duotone; an area that fill leaves empty        |
+| `b1`, `b1clip`   | a body, or an area of one, that stays solid in Bulk                   |
+| `halo`, `slash`  | cuts a margin out of the bodies under it; the "off" line              |
+| `solid`, `clip`  | a closed path for the filled styles; cuts the filled path to a frame  |
+| `thin`, `dot`    | an `out` line that is not heavier; a mark that stays round in `sharp` |
+| `e`, `free`      | how far a region is set in; not set in from the body                  |
+| `styles`         | `"line"` or `"fill"`: drawn only in those styles                      |
+
+The secondary tone and the Duotone fill are both 40 %. Check a sketch at strokes 1, 1.5 and 2 and at 16 and 24 px, as in section 6.

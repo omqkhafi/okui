@@ -4,33 +4,35 @@
   "subcategory": "arrows",
   "tags": { "en": ["arrow", "right"], "ar": ["سهم", "يمين"] },
   "rtl": "mirror",
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [
-          { "d": "M4 12L19 12", "role": "out", "sec": true },
-          { "d": "M14 6L20 12L14 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [
-          { "d": "M4 12L19 12", "role": "out", "sec": true },
-          { "d": "M14 6L20 12L14 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [
-          { "d": "M4 12L19 12", "role": "out", "sec": true },
-          { "d": "M14 6L20 12L14 18", "role": "out" }
-        ],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M18.5 12L5 12",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M13 18C13 18 19 13.581 19 12C19 10.419 13 6 13 6",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 12h15",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        },
+        {
+          "d": "M14 6l6 6l-6 6",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

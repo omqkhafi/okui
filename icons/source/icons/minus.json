@@ -3,24 +3,23 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["minus"], "ar": ["ناقص", "طرح"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M4.5 12h15", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [{ "d": "M4.5 12h15", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M4.5 12h15", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M20 12L4 12",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M4 12h16",
+          "role": "out"
+        }
+      ]
+    }
   }
 }

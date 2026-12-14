@@ -3,24 +3,35 @@
   "category": "actions",
   "subcategory": "actions",
   "tags": { "en": ["add"], "ar": ["إضافة"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M12 4.5v15M4.5 12h15", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [{ "d": "M12 4.5v15M4.5 12h15", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M12 4.5v15M4.5 12h15", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M12.001 4.001L12.001 20.001",
+          "role": "out"
+        },
+        {
+          "d": "M20.001 12.001L4.001 12.001",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M12 4v16",
+          "role": "out"
+        },
+        {
+          "d": "M4 12h16",
+          "role": "out",
+          "sec": true,
+          "fade": true
+        }
+      ]
+    }
   }
 }

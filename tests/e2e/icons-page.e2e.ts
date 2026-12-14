@@ -38,7 +38,7 @@ test.describe("the Icons page", () => {
   test("the controls redraw the icons and are held in the address", async ({ page }) => {
     await openIcons(page, "/en/icons");
     await page.getByRole("radio", { name: "Sharp" }).check();
-    await expect(drawing(page, "arrow-up")).toHaveAttribute("stroke-linecap", "square");
+    await expect(drawing(page, "arrow-up")).toHaveAttribute("stroke-linecap", "butt");
     await page.getByRole("radio", { name: "Solid" }).check();
     const [size, stroke] = [
       page.getByRole("slider", { name: "Size" }),

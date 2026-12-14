@@ -3,24 +3,23 @@
   "category": "arrows",
   "subcategory": "arrows",
   "tags": { "en": ["chevron", "down"], "ar": ["سهم زاوية", "أسفل"] },
+  "adapted": "hugeicons",
   "families": {
-    "rounded": [
-      {
-        "layers": [{ "d": "M18.5 9L12 15.5L5.5 9", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "standard": [
-      {
-        "layers": [{ "d": "M18.5 9L12 15.5L5.5 9", "role": "out" }],
-        "lineOnly": true
-      }
-    ],
-    "sharp": [
-      {
-        "layers": [{ "d": "M18.5 9L12 15.5L5.5 9", "role": "out" }],
-        "lineOnly": true
-      }
-    ]
+    "rounded": {
+      "layers": [
+        {
+          "d": "M18 9C18 9 13.581 15 12 15C10.419 15 6 9 6 9",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M5 9l7 7l7-7",
+          "role": "out"
+        }
+      ]
+    }
   }
 }
