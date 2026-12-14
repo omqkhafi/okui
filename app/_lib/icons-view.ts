@@ -23,8 +23,23 @@ export type SetIcon = Omit<IconData, "name"> & {
 };
 
 type Named = { en: string; ar: string };
-export type SetSubcategory = { id: string; name: Named; icons: string[] };
-export type SetCategory = { id: string; name: Named; subcategories: SetSubcategory[] };
+export type SetSubcategory = {
+  id: string;
+  name: Named;
+  icons: string[];
+  /** The group of a category's `related` icons, which installs as no item. */
+  related?: true;
+};
+export type SetCategory = {
+  id: string;
+  name: Named;
+  subcategories: SetSubcategory[];
+  /** Icons listed in other categories that also fit this one. */
+  related?: { name: Named; icons: string[] };
+};
+
+/** The id of the group `filterSet` makes of a category's `related` icons. */
+export const RELATED_GROUP = "related";
 
 /** The whole set, as `/icons.json` serves it. */
 export type IconSet = { categories: SetCategory[]; icons: Record<string, SetIcon> };
@@ -160,8 +175,13 @@ export const iconCount = (categories: readonly Pick<SetCategory, "subcategories"
 export const matchesWords = (text: string, words: string[][]) =>
   words.every((forms) => forms.some((form) => text.includes(form)));
 
+/** A category's own groups, then the group of its related icons. */
+const withRelated = ({ subcategories, related }: SetCategory): SetSubcategory[] =>
+  related ? [...subcategories, { id: RELATED_GROUP, ...related, related: true }] : subcategories;
+
 /**
- * The categories with the icons that hold every word of the query. Empty groups are left out.
+ * The categories with the icons that hold every word of the query. Empty groups are left out. Only
+ * a chosen category lists its related icons: in the whole set each icon is shown once.
  * `texts` holds `searchText` of each icon, so typing does not normalize the whole set again; an
  * icon that is not in it is left out, which narrows the set.
  */
@@ -176,7 +196,7 @@ export function filterSet(
     .filter((entry) => !category || entry.id === category)
     .map((entry) => ({
       ...entry,
-      subcategories: entry.subcategories
+      subcategories: (category ? withRelated(entry) : entry.subcategories)
         .map((sub) => ({
           ...sub,
           icons: sub.icons.filter((name) => {

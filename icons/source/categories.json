@@ -2197,7 +2197,62 @@
           },
           "icons": ["no-smoking", "no-alcohol", "toothbrush", "sunscreen", "posture"]
         }
-      ]
+      ],
+      "related": {
+        "name": {
+          "en": "Related",
+          "ar": "ذات صلة"
+        },
+        "icons": [
+          "accessibility",
+          "apple",
+          "bacteria",
+          "bed",
+          "bed-double",
+          "bike",
+          "bowl",
+          "brain",
+          "bread",
+          "carrot",
+          "chef-hat",
+          "coffee",
+          "corn",
+          "cup-to-go",
+          "dna",
+          "drop",
+          "drumstick",
+          "eggs",
+          "fire",
+          "fish",
+          "glass",
+          "heart",
+          "hot-spring",
+          "knife",
+          "leaf",
+          "lotus",
+          "medal",
+          "microscope",
+          "moon",
+          "pan",
+          "plate",
+          "pot",
+          "salt-shaker",
+          "shield-heart",
+          "smile",
+          "sun",
+          "sunbed",
+          "sunrise",
+          "tape-measure",
+          "target",
+          "thermometer",
+          "timer",
+          "trophy",
+          "user-heart",
+          "watch",
+          "weight",
+          "wheat"
+        ]
+      }
     },
     {
       "id": "education",

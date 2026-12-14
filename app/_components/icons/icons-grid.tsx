@@ -37,8 +37,8 @@ const GROUP_GAP = 16;
 const OVERSCAN = 400;
 
 type Row =
-  /** The heading of a group, which also installs it. */
-  | { kind: "group"; key: string; title: string; count: number; group: string }
+  /** The heading of a group, which also installs it when the group is an item. */
+  | { kind: "group"; key: string; title: string; count: number; group?: string }
   | { kind: "icons"; key: string; names: string[] };
 
 /** The rows of the grid: a heading for each group of icons, then the icons. */
@@ -55,7 +55,7 @@ export function gridRows(
         key: `${category.id}/${sub.id}`,
         title: sub.name[locale],
         count: sub.icons.length,
-        group: sub.id,
+        group: sub.related ? undefined : sub.id,
       });
       for (let at = 0; at < sub.icons.length; at += columns) {
         rows.push({
@@ -335,13 +335,15 @@ export const IconsGrid = memo(function IconsGrid({
                     {head.title} <span className="icons-head-count">{head.count}</span>
                   </h2>
                   <span aria-hidden="true" className="icons-rule" />
-                  <CopyButton
-                    text={`${INSTALL_COMMAND} ${installToken(iconGroupName(head.group))}`}
-                    label={fill(m.copyGroup, { group: head.title })}
-                    done={m.groupCopied}
-                    failed={m.copyFailed}
-                    className="size-8! min-h-8! border-transparent!"
-                  />
+                  {head.group ? (
+                    <CopyButton
+                      text={`${INSTALL_COMMAND} ${installToken(iconGroupName(head.group))}`}
+                      label={fill(m.copyGroup, { group: head.title })}
+                      done={m.groupCopied}
+                      failed={m.copyFailed}
+                      className="size-8! min-h-8! border-transparent!"
+                    />
+                  ) : null}
                 </div>
               </div>
               {group.rows.map((index) => {
