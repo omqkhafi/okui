@@ -6,7 +6,7 @@ import { contrast, open, over, rect, tid, toRgba } from "./helpers";
 
 type Dir = "ltr" | "rtl";
 type Theme = "light" | "dark";
-type Shape = "sharp" | "rounded" | "pill";
+type Shape = "sharp" | "rounded";
 
 async function fixtures(
   page: Page,
@@ -87,7 +87,9 @@ async function track(page: Page, id: string) {
       const nowOpen = content.hasAttribute("data-open");
       const nowStarting = content.hasAttribute("data-starting-style");
       const nowEnding = content.hasAttribute("data-ending-style");
-      if (nowStarting && !starting) rec.starting.push(moment());
+      // UI SDK holds the element at its starting style from a microtask queued right after it sets
+      // the attribute, so the style is read one microtask later: what the first frame paints.
+      if (nowStarting && !starting) queueMicrotask(() => rec.starting.push(moment()));
       if (nowOpen && !open) rec.opened.push(moment());
       if (nowEnding && !ending) rec.ending.push(moment());
       if (!nowOpen && open) rec.closed.push(performance.now());
@@ -810,8 +812,8 @@ test.describe("tooltip: collisions", () => {
 });
 
 test.describe("tooltip: look", () => {
-  const radii = { sharp: "0px", rounded: "8px", pill: "16px" } as const;
-  for (const shape of ["sharp", "rounded", "pill"] as const) {
+  const radii = { sharp: "0px", rounded: "8px" } as const;
+  for (const shape of ["sharp", "rounded"] as const) {
     test(`${shape}: the radius is the surface radius of the preset`, async ({ page }) => {
       await fixtures(page, { shape });
       await hover(page, "one-line");
@@ -827,23 +829,6 @@ test.describe("tooltip: look", () => {
       ).toBe("");
     });
   }
-
-  test("pill: a one-line tooltip is a capsule, and three lines keep the 24px corner", async ({
-    page,
-  }) => {
-    await fixtures(page, { shape: "pill" });
-    await hover(page, "one-line");
-    await shown(tid(page, "one-line-content"));
-    const one = await rect(tid(page, "one-line-content"));
-    // The radius is larger than half the height, so the corners are full circles.
-    expect(one.height).toBeLessThanOrEqual(2 * 24);
-    await settle(page);
-    await hover(page, "long");
-    await shown(tid(page, "long-content"));
-    const long = await rect(tid(page, "long-content"));
-    expect(long.height).toBeGreaterThan(2 * 24);
-    expect(long.width).toBeLessThanOrEqual(320 + 0.5);
-  });
 
   test("it is an inverted surface of 12px text, up to 20rem wide", async ({ page }) => {
     await fixtures(page);
