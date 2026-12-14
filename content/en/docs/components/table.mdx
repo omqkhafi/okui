@@ -1,0 +1,137 @@
+---
+title: Table
+description: "A table family that grows from a plain semantic table to a data table, a keyboard grid, a tree, server rows, row editing and a spreadsheet, all on one column model."
+kind: component
+group: components
+category: display
+order: 33.5
+status: beta
+item: table
+example: table/basic
+---
+
+## Usage {/* #usage */}
+
+`Table` and its parts are a native table: a header, a body, a footer and a caption. Use them when you write the rows yourself. Name the table with `aria-label` or a `TableCaption`.
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/okui/table";
+
+<Table aria-label="Invoices">
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead numeric>Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableHead scope="row">INV-104</TableHead>
+      <TableCell numeric>1,240.00</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>;
+```
+
+When the rows come from data, describe the columns once and pick the table that does the job. Each has a page of its own and installs on its own.
+
+| Component                                         | Use it when                                                                                    |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Data table](/docs/components/table/data-table)   | A list to read: sort, search, filter, page, choose rows.                                       |
+| [Data grid](/docs/components/table/data-grid)     | Cells to work in: keyboard movement, ranges, copy and paste, editing in place, very many rows. |
+| [Tree table](/docs/components/table/tree)         | Rows that hold other rows.                                                                     |
+| [Async table](/docs/components/table/async)       | A server sorts, filters and pages.                                                             |
+| [Editable table](/docs/components/table/editable) | Rows that are added, edited and deleted one at a time.                                         |
+| [Spreadsheet](/docs/components/table/spreadsheet) | A free sheet of cells.                                                                         |
+
+### Columns {/* #columns */}
+
+A column says where its value is and what kind of value it is. Sorting, filters, alignment, formatting, editors and export all follow from that.
+
+```tsx
+import type { TableColumn } from "@/lib/okui/table-core";
+
+const columns: TableColumn<Person>[] = [
+  { id: "name", label: "Name", rowHeader: true },
+  { id: "role", label: "Team", type: "enum", options: ROLES },
+  { id: "salary", label: "Salary", type: "number", aggregate: "sum" },
+  { id: "start", label: "Start date", type: "date" },
+];
+```
+
+`label` is the name in plain text, used by menus, cards, screen readers and export. `rowHeader` marks the column that names its row. Numbers, dates and choices are written in the language of the page.
+
+## Examples {/* #examples */}
+
+### Density and stripes {/* #density */}
+
+`density` sets the row height and `striped` fills every other row. The table draws no lines: the header is a band of fill, and a row answers the pointer with a step of its own.
+
+<ComponentPreview name="table/density" />
+
+### Sticky header and pinned column {/* #sticky */}
+
+`stickyHeader` keeps the header at the top while the rows scroll, so give the box a height with `containerClassName`. `pin="start"` keeps a column at the start while the table scrolls sideways. A table that scrolls takes the keyboard focus, so the arrow keys move it.
+
+<ComponentPreview name="table/sticky" />
+
+## Accessibility {/* #accessibility */}
+
+- The parts are native elements, so a screen reader reads rows and columns and says the headers of each cell.
+- Name the table with `aria-label` or `TableCaption`. Use `scope="row"` on the cell that names its row.
+- When the table is wider or taller than its box, the box becomes a named region that takes focus.
+- A selected row is filled, and the fill is not the only sign: the control that selects it says so.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the columns start at the right, `start` pinning holds the right side, and text aligns to the start. Numbers stay at the end of their column.
+
+## API reference {/* #api */}
+
+### Table {/* #api-table */}
+
+<PropsTable>
+
+| Prop                 | Type                                      | Default     | Description                                         |
+| -------------------- | ----------------------------------------- | ----------- | --------------------------------------------------- |
+| `density`            | `"compact" \| "default" \| "comfortable"` | `"default"` | How tall the rows are.                              |
+| `striped`            | `boolean`                                 | `false`     | A step of fill on every other row.                  |
+| `hover`              | `boolean`                                 | `true`      | A step of fill on the row under the pointer.        |
+| `stickyHeader`       | `boolean`                                 | `false`     | The header stays at the top while the rows scroll.  |
+| `containerClassName` | `string`                                  | none        | Classes of the scrolling box, such as a `max-h-96`. |
+| `bare`               | `boolean`                                 | `false`     | Leaves the scrolling box out.                       |
+
+</PropsTable>
+
+### TableHead and TableCell {/* #api-cell */}
+
+<PropsTable>
+
+| Prop        | Type                           | Default   | Description                                                |
+| ----------- | ------------------------------ | --------- | ---------------------------------------------------------- |
+| `align`     | `"start" \| "center" \| "end"` | `"start"` | Where the content sits.                                    |
+| `numeric`   | `boolean`                      | `false`   | Figures of one width, at the end.                          |
+| `pin`       | `"start" \| "end"`             | none      | Keeps the cell at a side while the table scrolls sideways. |
+| `pinOffset` | `number`                       | `0`       | Distance from that side, for a second pinned column.       |
+| `scope`     | `"col" \| "row"`               | `"col"`   | On `TableHead`: whether it heads a column or a row.        |
+
+</PropsTable>
+
+`TableRow` takes `selected`. `TableContainer`, `TableHeader`, `TableBody`, `TableFooter` and `TableCaption` take the props of their elements.
+
+## FAQ {/* #faq */}
+
+### Which table should I start with? {/* #faq-1 */}
+
+Start with the data table for a list that people read and act on. Move to the data grid when they work inside the cells, with the keyboard or with copy and paste.
+
+### Does the family need a table library? {/* #faq-2 */}
+
+No. Sorting, filtering, grouping, trees and selection are written in the source you install, so you can read and change them.

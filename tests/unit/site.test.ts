@@ -354,6 +354,13 @@ describe("navigation and search", () => {
         "/docs/components/carousel",
         "/docs/components/waterfall",
         "/docs/components/icon",
+        "/docs/components/table",
+        "/docs/components/table/data-table",
+        "/docs/components/table/data-grid",
+        "/docs/components/table/tree",
+        "/docs/components/table/async",
+        "/docs/components/table/editable",
+        "/docs/components/table/spreadsheet",
         "/docs/components/badge",
         "/docs/components/kbd",
         "/docs/components/code-block",
@@ -605,7 +612,10 @@ describe("install instructions", () => {
       collect(item);
       expect(plan.items).toEqual(expected);
       const files = expected.flatMap((name) => find(name).files ?? []);
-      expect(plan.files.map((file) => file.target)).toEqual(files.map((file) => file.target));
+      // A helper two items ship is listed once.
+      expect(plan.files.map((file) => file.target)).toEqual([
+        ...new Set(files.map((file) => file.target)),
+      ]);
       for (const file of plan.files) {
         const source = readFileSync(join(root, file.source), "utf8");
         expect(file.lines).toBe(source.replace(/\n$/, "").split("\n").length);

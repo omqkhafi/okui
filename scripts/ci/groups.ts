@@ -27,7 +27,7 @@ export type HostsGroup = {
  * another, so any split is valid.
  */
 export const E2E_GROUPS: readonly E2eGroup[] = [
-  // a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), sankey-chart (not yet timed), create 17, icons, icons-page (not yet timed), aeo (request API only, no browser; not yet timed)
+  // a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), sankey-chart (not yet timed), create 17, icons, icons-page (not yet timed), aeo (request API only, no browser; not yet timed), table (not yet timed)
   {
     id: "a11y-field",
     label: "a11y, field, aeo",
@@ -51,6 +51,7 @@ export const E2E_GROUPS: readonly E2eGroup[] = [
       "slider",
       "radar-chart",
       "sankey-chart",
+      "table",
     ],
   },
   // radial-chart, ring-chart (not yet timed)
@@ -123,6 +124,14 @@ export const specFile = (spec: string) => `tests/e2e/${spec}.e2e.ts`;
  * entry that misses a spec that opens a page with the component fails it too.
  */
 export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">> = {
+  "async-table": ["table"],
+  "data-grid": ["table"],
+  "data-table": ["table"],
+  "editable-table": ["table"],
+  spreadsheet: ["table"],
+  table: ["table"],
+  "table-tools": ["table"],
+  "tree-table": ["table"],
   accordion: ["a11y"],
   alert: ["a11y", "looks"],
   "announcement-bar": ["a11y"],
@@ -446,6 +455,7 @@ export const LAB_SPECS: Readonly<Record<string, readonly string[]>> = {
   looks: ["looks"],
   separators: ["separator"],
   shapes: ["shape"],
+  table: ["table"],
   "tag-inputs": ["tag-input"],
   text: ["estedad"],
   toggles: ["switch-toggle"],

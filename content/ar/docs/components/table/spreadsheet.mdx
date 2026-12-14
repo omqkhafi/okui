@@ -1,0 +1,51 @@
+---
+title: ورقة الحساب
+description: "ورقة خلايا تُسمى بحرف العمود ورقم الصف، بشريط قيمة ونطاقات ونسخ ولصق مع جداول أخرى وتعبئة وتراجع ومجاميع المختار."
+kind: component
+group: components
+category: display
+order: 6
+status: beta
+parent: /docs/components/table
+item: spreadsheet
+example: spreadsheet/basic
+---
+
+## الاستخدام {/* #usage */}
+
+```tsx
+import { Spreadsheet } from "@/components/okui/spreadsheet";
+
+<Spreadsheet aria-label="Budget" value={cells} onValueChange={setCells} />;
+```
+
+القيمة نص، صفًا صفًا: `string[][]`. والنص الذي هو رقم يُعرض رقمًا ويُحسب في المجاميع. تحمل الورقة قيمًا، وليس فيها صيغ.
+
+هي [شبكة بيانات](/docs/components/table/data-grid)، فلوحة المفاتيح والنطاقات والحافظة والتعبئة والتراجع تعمل بالطريقة نفسها. والشريط فوقها يعرض الخلية النشطة ويتسع للنص الطويل.
+
+## إمكانية الوصول {/* #accessibility */}
+
+- هي `role="grid"`، أعمدتها مسماة بالأحرف وصفوفها بالأرقام.
+- شريط القيمة مسمى بالخلية التي يعدلها. Enter يحفظ ويعود إلى الخلية، وEscape يلغي.
+- مجاميع النطاق في سطر حالة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+يبدأ العمود `A` من اليمين في صفحة من اليمين إلى اليسار، وتتبعه الأسهم. وتبقى أسماء الخلايا مكتوبة من اليسار إلى اليمين. وتُقرأ الأرقام العربية أرقامًا.
+
+## مرجع الواجهة {/* #api */}
+
+<PropsTable>
+
+| الخاصية                                                   | النوع             | الافتراضي | الوصف                                  |
+| --------------------------------------------------------- | ----------------- | --------- | -------------------------------------- |
+| `value`، `defaultValue`                                   | `string[][]`      | `[]`      | نصوص الخلايا.                          |
+| `onValueChange`                                           | `(value) => void` | لا شيء    | بعد كل تعديل أو لصق أو تعبئة أو تراجع. |
+| `rows`، `columns`                                         | `number`          | `20`، `8` | أصغر حجم للورقة، وتنمو لتسع القيمة.    |
+| `formulaBar`                                              | `boolean`         | `true`    | شريط القيمة.                           |
+| `addRows`                                                 | `boolean`         | `false`   | زر يضيف صفًا.                           |
+| `fillHandle`، `statusBar`                                 | `boolean`         | `true`    | كما في شبكة البيانات.                  |
+| `readOnly`                                                | `boolean`         | `false`   | بلا تعديل.                             |
+| `maxHeight`، `height`، `density`، `exportable`، `toolbar` |                   |           | كما في شبكة البيانات.                  |
+
+</PropsTable>

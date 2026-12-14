@@ -1,0 +1,116 @@
+---
+title: جدول البيانات
+nav: بيانات
+description: "جدول يُبنى من بيانات وأعمدة، بفرز وبحث وتصفية وصفحات واختيار وتجميع وصفوف تفاصيل وتحكم بالأعمدة وتصدير وتخطيط بطاقات على الشاشات الضيقة."
+kind: component
+group: components
+category: display
+order: 1
+status: beta
+parent: /docs/components/table
+item: data-table
+example: data-table/basic
+---
+
+## الاستخدام {/* #usage */}
+
+```tsx
+import { DataTable } from "@/components/okui/data-table";
+
+<DataTable aria-label="People" data={people} columns={columns} searchable paginate />;
+```
+
+أعطِ كل صف معرفًا ثابتًا: يُستعمل `id` الصف، أو مرر `getRowId`. الأعمدة موصوفة في [الجدول](/docs/components/table#columns).
+
+حين تحتاج الحالة خارج الجدول، احملها بـ `useTable` وارسمها بـ `DataTableView`.
+
+```tsx
+import { DataTableView } from "@/components/okui/data-table";
+import { useTable } from "@/hooks/okui/use-table";
+
+const table = useTable({ data: people, columns, selectionMode: "multiple" });
+
+<DataTableView table={table} aria-label="People" />;
+```
+
+## أمثلة {/* #examples */}
+
+### الاختيار والإجراءات {/* #selection */}
+
+`selectionMode` يضيف مربع اختيار لكل صف، و`bulkActions` تظهر فوق الجدول ما دامت صفوف مختارة. و`rowActions` تضع عناصر `MenuItem` خلف زر في نهاية كل صف. الضغط مع Shift على مربع يأخذ الصفوف التي بينهما.
+
+<ComponentPreview name="data-table/selection" />
+
+### التجميع والمجاميع {/* #grouped */}
+
+`groupBy` يجمع الصفوف بقيمة عمود. والعمود الذي له `aggregate` يعرض مجموعه أو متوسطه أو عدده أو أصغره أو أكبره على كل مجموعة وتحت الجدول.
+
+<ComponentPreview name="data-table/grouped" />
+
+### صفوف التفاصيل {/* #detail */}
+
+`renderDetail` تضيف زرًا في بداية كل صف يفتح لوحة تحته.
+
+<ComponentPreview name="data-table/detail" />
+
+### التحميل والفراغ والأخطاء {/* #states */}
+
+`loading` يرسم صفوفًا نائبة للتحميل الأول، و`refreshing` يخفت الصفوف ريثما تصل الأحدث، و`error` مع `onRetry` يعرض المحاولة من جديد. وبلا صفوف يقول الجدول ذلك، وبلا مطابقة يعرض مسح التصفية.
+
+<ComponentPreview name="data-table/states" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- ترويسة العمود القابل للفرز زر، وخليتها تحمل `aria-sort`. والضغط مع Shift يضيف العمود إلى الفرز.
+- كل مربع اختيار وزر مسمى باسم الصف أو العمود الذي يعمل عليه.
+- يسمع قارئ الشاشة عدد الصفوف المطابقة بعد البحث أو التصفية، والترتيب الجديد بعد الفرز، وعدد الصفوف المختارة.
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+تتبع الأعمدة وجهات التثبيت والقوائم وأزرار الصفحات اتجاه الصفحة. ويطابق البحث النص العربي دون اعتبار للتشكيل أو شكل الألف، ويعدّ الأرقام العربية والغربية سواء.
+
+## مرجع الواجهة {/* #api */}
+
+يأخذ `DataTable` خيارات `useTable` والخصائص التالية.
+
+<PropsTable>
+
+| الخاصية                 | النوع                                | الافتراضي | الوصف                                                              |
+| ----------------------- | ------------------------------------ | --------- | ------------------------------------------------------------------ |
+| `searchable`            | `boolean`                            | `false`   | حقل بحث فوق الصفوف.                                                |
+| `filterable`            | `boolean`                            | `false`   | تصفية لكل عمود له خيارات أو أرقام أو تواريخ، أو يقول `filterable`. |
+| `columnsMenu`           | `boolean`                            | `false`   | قائمة تظهر الأعمدة وتخفيها.                                        |
+| `densityMenu`           | `boolean`                            | `false`   | قائمة تغير ارتفاع الصف.                                            |
+| `exportable`            | `boolean \| string`                  | `false`   | زر يحفظ الصفوف بصيغة CSV، والنص اسم الملف.                         |
+| `toolbar`               | `ReactNode \| (table) => ReactNode`  | لا شيء    | عناصرك في شريط الأدوات.                                            |
+| `columnMenu`            | `boolean`                            | `true`    | تعرض كل ترويسة فرز عمودها وتثبيته ونقله وإخفاءه.                   |
+| `pageSizes`             | `number[]`                           | لا شيء    | أحجام الصفحة التي يختارها الشخص.                                   |
+| `bulkActions`           | `(rows, table) => ReactNode`         | لا شيء    | إجراءات على الصفوف المختارة.                                       |
+| `rowActions`            | `(row, table) => ReactNode`          | لا شيء    | عناصر `MenuItem` لصف واحد.                                         |
+| `renderDetail`          | `(row) => ReactNode`                 | لا شيء    | لوحة تحت الصف.                                                     |
+| `onRowOpen`             | `(row) => void`                      | لا شيء    | يجعل اسم كل صف زرًا يفتحه.                                          |
+| `maxHeight`             | `number \| string`                   | لا شيء    | الارتفاع الذي تمرَّر الصفوف بعده تحت ترويسة ثابتة.                   |
+| `layout`                | `"table" \| "cards" \| "responsive"` | `"table"` | `responsive` يعرض بطاقات في صندوق أضيق من 560 بكسل.                |
+| `loading`، `refreshing` | `boolean`                            | `false`   | التحميل الأول، وبيانات أحدث في الطريق.                             |
+| `error`، `onRetry`      | `ReactNode`، `() => void`            | لا شيء    | تحميل فشل، وإعادة المحاولة.                                        |
+| `empty`                 | `ReactNode`                          | رسالة     | ما يظهر حين لا صفوف.                                               |
+
+</PropsTable>
+
+### useTable {/* #api-use-table */}
+
+<PropsTable>
+
+| الخيار                                                          | النوع                              | الافتراضي     | الوصف                                                                    |
+| --------------------------------------------------------------- | ---------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| `data`، `columns`                                               | `T[]`، `TableColumn<T>[]`          | مطلوبان       | الصفوف وكيف تُقرأ.                                                        |
+| `getRowId`                                                      | `(row) => string`                  | `id` الصف     | معرف ثابت للصف.                                                          |
+| `sorting`، `filters`، `search`                                  | حالة                               | فارغة         | لكل منها `default…` و`on…Change`.                                        |
+| `paginate`، `defaultPageSize`                                   | `boolean`، `number`                | `false`، `10` | يقسم الصفوف إلى صفحات.                                                   |
+| `selectionMode`                                                 | `"none" \| "single" \| "multiple"` | `"none"`      | ما يُختار من الصفوف، مع `selection` و`onSelectionChange`.                 |
+| `groupBy`                                                       | `string[]`                         | لا شيء        | أعمدة تجمع قيمها الصفوف.                                                 |
+| `expanded`، `defaultExpanded`                                   | `string[] \| true`                 | لا شيء        | الصفوف المفتوحة.                                                         |
+| `hiddenColumns`، `columnOrder`، `columnPinning`، `columnWidths` | حالة                               | من الأعمدة    | تخطيط الأعمدة، لكل منها `default…` و`on…Change`. احفظها لتستعيد التخطيط. |
+| `manual`، `rowCount`                                            | `boolean`، `number`                | `false`       | الخادم بحث وفرز وقسم الصفحات من قبل.                                     |
+
+</PropsTable>

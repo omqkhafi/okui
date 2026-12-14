@@ -1,0 +1,51 @@
+---
+title: Spreadsheet
+description: "A sheet of cells named by column letter and row number, with a value bar, ranges, copy and paste with other spreadsheets, fill, undo and totals of what is chosen."
+kind: component
+group: components
+category: display
+order: 6
+status: beta
+parent: /docs/components/table
+item: spreadsheet
+example: spreadsheet/basic
+---
+
+## Usage {/* #usage */}
+
+```tsx
+import { Spreadsheet } from "@/components/okui/spreadsheet";
+
+<Spreadsheet aria-label="Budget" value={cells} onValueChange={setCells} />;
+```
+
+The value is text, row by row: `string[][]`. Text that is a number is shown as a number and counted in the totals. The sheet holds values; it has no formulas.
+
+It is a [data grid](/docs/components/table/data-grid), so the keyboard, ranges, clipboard, fill and undo work the same way. The bar above it shows the active cell and takes long text comfortably.
+
+## Accessibility {/* #accessibility */}
+
+- It is a `role="grid"`, with columns named by letter and rows by number.
+- The value bar is named with the cell it edits. Enter saves it and returns to the cell, and Escape gives up.
+- The totals of a range are in a status line.
+
+## RTL {/* #rtl */}
+
+Column `A` starts at the right in a right-to-left page and the arrows follow. Cell names stay written left to right. Arabic digits are read as numbers.
+
+## API reference {/* #api */}
+
+<PropsTable>
+
+| Prop                                                      | Type              | Default   | Description                                              |
+| --------------------------------------------------------- | ----------------- | --------- | -------------------------------------------------------- |
+| `value`, `defaultValue`                                   | `string[][]`      | `[]`      | The text of the cells.                                   |
+| `onValueChange`                                           | `(value) => void` | none      | After every edit, paste, fill or undo.                   |
+| `rows`, `columns`                                         | `number`          | `20`, `8` | The least size of the sheet; it grows to hold the value. |
+| `formulaBar`                                              | `boolean`         | `true`    | The value bar.                                           |
+| `addRows`                                                 | `boolean`         | `false`   | A button that adds a row.                                |
+| `fillHandle`, `statusBar`                                 | `boolean`         | `true`    | As in the data grid.                                     |
+| `readOnly`                                                | `boolean`         | `false`   | No edits.                                                |
+| `maxHeight`, `height`, `density`, `exportable`, `toolbar` |                   |           | As in the data grid.                                     |
+
+</PropsTable>

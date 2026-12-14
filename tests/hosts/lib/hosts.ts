@@ -162,6 +162,14 @@ export const ITEMS = [
   "announcement-bar",
   "marquee",
   "drawer",
+  "table",
+  "table-tools",
+  "data-table",
+  "data-grid",
+  "tree-table",
+  "async-table",
+  "editable-table",
+  "spreadsheet",
   "sounds",
 ] as const;
 
@@ -371,6 +379,14 @@ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTri
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "${h.alias}components/okui/collapsible";
 import { Tree } from "${h.alias}components/okui/tree";
 import { Waterfall } from "${h.alias}components/okui/waterfall";
+import { AsyncTable } from "${h.alias}components/okui/async-table";
+import { DataGrid } from "${h.alias}components/okui/data-grid";
+import { DataTable } from "${h.alias}components/okui/data-table";
+import { EditableTable } from "${h.alias}components/okui/editable-table";
+import { Spreadsheet } from "${h.alias}components/okui/spreadsheet";
+import { Table, TableBody, TableCell, TableRow } from "${h.alias}components/okui/table";
+import { TreeTable } from "${h.alias}components/okui/tree-table";
+import type { TableColumn } from "${h.alias}lib/okui/table-core";
 import { Loader } from "${h.alias}components/okui/loader";
 import { Skeleton, SkeletonText } from "${h.alias}components/okui/skeleton";
 import { SkeletonRegion } from "${h.alias}components/okui/skeleton-region";
@@ -410,6 +426,15 @@ import { SoundProvider } from "${h.alias}lib/okui/sound";
 import { sounds } from "${h.alias}lib/okui/sounds";
 
 const handlers = {};
+
+type ProbeRow = { id: string; name: string; size: number };
+
+const ROWS: ProbeRow[] = [{ id: "a", name: "a", size: 1 }];
+
+const COLUMNS: TableColumn<ProbeRow>[] = [
+  { id: "name", label: "Name", editable: true },
+  { id: "size", label: "Size", type: "number" },
+];
 
 function Probe() {
   const messages = useMessages("ar");
@@ -709,6 +734,30 @@ function Probe() {
         ]}
         defaultExpanded={["a"]}
       />
+      <Table aria-label="Probe rows">
+        <TableBody>
+          <TableRow>
+            <TableCell>One</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+      <DataTable aria-label="Probe data" data={ROWS} columns={COLUMNS} searchable filterable />
+      <DataGrid aria-label="Probe grid" data={ROWS} columns={COLUMNS} onCellsChange={() => {}} />
+      <TreeTable aria-label="Probe branches" data={ROWS} columns={COLUMNS} getRowId={(row) => row.id} />
+      <AsyncTable
+        aria-label="Probe server"
+        columns={COLUMNS}
+        getRowId={(row) => row.id}
+        load={async () => ({ rows: ROWS, rowCount: ROWS.length })}
+      />
+      <EditableTable
+        aria-label="Probe edits"
+        data={ROWS}
+        columns={COLUMNS}
+        getRowId={(row) => row.id}
+        onDataChange={() => {}}
+      />
+      <Spreadsheet aria-label="Probe sheet" rows={3} columns={3} />
       <Badge variant="success">Ready</Badge>
       <Badge animated contentKey="draft" variant="warning">
         Draft

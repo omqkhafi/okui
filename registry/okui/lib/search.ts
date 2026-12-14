@@ -79,6 +79,9 @@ function fold(source: string): Folded {
   return result;
 }
 
+/** A text as a search reads it: folded, so two spellings of one word compare equal. */
+export const foldText = (text: string): string => fold(text).text;
+
 type Range = { start: number; end: number };
 
 const WORD_BREAK = /[\s\-_./:,;()[\]{}"'«»،؛؟]/;

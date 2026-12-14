@@ -1,0 +1,39 @@
+"use client";
+
+import { DataGrid } from "@/components/okui/data-grid";
+import type { TableColumn } from "@/lib/okui/table-core";
+
+type Reading = { id: string; station: string; taken: string; value: number; checked: boolean };
+
+const STATIONS = ["North", "South", "East", "West"];
+
+// Ten thousand rows: only those in view are drawn.
+const READINGS: Reading[] = Array.from({ length: 10_000 }, (_, at) => ({
+  id: String(at + 1),
+  station: STATIONS[at % STATIONS.length]!,
+  taken: new Date(Date.UTC(2025, 0, 1 + (at % 365))).toISOString().slice(0, 10),
+  value: ((at * 7919) % 1000) / 10,
+  checked: at % 3 === 0,
+}));
+
+const COLUMNS: TableColumn<Reading>[] = [
+  { id: "station", label: "Station", rowHeader: true },
+  { id: "taken", label: "Date", type: "date" },
+  { id: "value", label: "Reading", type: "number", aggregate: "average" },
+  { id: "checked", label: "Checked", type: "boolean" },
+];
+
+export default function DataGridLargeExample() {
+  return (
+    <DataGrid
+      aria-label="Readings"
+      data={READINGS}
+      columns={COLUMNS}
+      getRowId={(row) => row.id}
+      rowNumbers
+      striped
+      searchable
+      maxHeight={360}
+    />
+  );
+}
