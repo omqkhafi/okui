@@ -478,7 +478,9 @@ function Code({
       className={cn(
         "@container/code group/code relative w-full max-w-full min-w-0 overflow-hidden bg-muted text-start",
         panel
-          ? "rounded-[calc(var(--ok-radius-surface)+0.5rem)] p-2"
+          ? // Concentric with the panel inside it, and square when the theme is: the extra 0.5rem (the padding) only
+            // counts when the surface radius is above zero.
+            "rounded-[calc(var(--ok-radius-surface)+min(var(--ok-radius-surface)*100,0.5rem))] p-2"
           : "rounded-(--ok-radius-surface)",
         className,
       )}
