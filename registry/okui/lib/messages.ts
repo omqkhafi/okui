@@ -311,6 +311,8 @@ export type Messages = {
   codeCopy: string;
   codeCopied: string;
   codeCopyFailed: string;
+  codeCopyAdded: string;
+  codeCopiedAdded: string;
   codeSource: string;
   codeLabel: (name: string) => string;
   codeShowAll: (lines: number) => string;
@@ -1612,6 +1614,8 @@ export const en: Messages = {
   codeCopy: "Copy code",
   codeCopied: "Code copied",
   codeCopyFailed: "Could not copy the code",
+  codeCopyAdded: "Copy added lines",
+  codeCopiedAdded: "Added lines copied",
   codeSource: "Source code",
   codeLabel: (name) => `${name} source code`,
   codeShowAll: (lines) => `Show all ${enCount.format(lines)} lines`,
@@ -2434,6 +2438,8 @@ export const ar: Messages = {
   codeCopy: "نسخ الكود",
   codeCopied: "تم نسخ الكود",
   codeCopyFailed: "تعذّر نسخ الكود",
+  codeCopyAdded: "نسخ الأسطر المضافة",
+  codeCopiedAdded: "تم نسخ الأسطر المضافة",
   codeSource: "الكود المصدري",
   codeLabel: (name) => `الكود المصدري: ${name}`,
   codeShowAll: (lines) => `عرض كل الأسطر (${arCount.format(lines)})`,

@@ -5,6 +5,7 @@
 export const ICON_LIST: readonly string[] = [
   "accessibility",
   "add",
+  "add-square",
   "ai-search",
   "alert",
   "alert-circle",

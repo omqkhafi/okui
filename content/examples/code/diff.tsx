@@ -26,6 +26,7 @@ export default function CodeDiffExample() {
         language="ts"
         lineNumbers
         diff={{ removed: [3], added: [4] }}
+        copyAdded
       />
       <Code code={PATCH} filename="save.patch" language="diff" variant="soft" />
     </div>

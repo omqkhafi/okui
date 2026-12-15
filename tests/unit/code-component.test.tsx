@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Code } from "../../registry/okui/components/code";
 import { CodeCommand } from "../../registry/okui/components/code-command";
 import { highlightCode, splitCodeLines } from "../../registry/okui/lib/code-highlight";
+import { en } from "../../registry/okui/lib/messages";
 import { convertNpmCommand } from "../../registry/okui/lib/package-command";
 
 const text = (tokens: { value: string }[]) => tokens.map((token) => token.value).join("");
@@ -257,5 +258,25 @@ describe("CodeCommand", () => {
     );
     expect(html).toContain("Add zod.");
     expect(html).not.toContain('data-kind="command"');
+  });
+
+  test("focusLines dims the other lines and lifts it under hover, focus and more contrast", () => {
+    const html = renderToStaticMarkup(<Code code={"a\nb\nc"} focusLines={[2]} />);
+    expect(html.match(/data-dimmed="true"/g)?.length).toBe(2);
+    expect(html).toContain("group-hover/code:data-dimmed:opacity-100");
+    expect(html).toContain("contrast-more:data-dimmed:opacity-100");
+    expect(renderToStaticMarkup(<Code code={"a\nb"} />)).not.toContain("data-dimmed");
+  });
+
+  test("copyAdded adds a button only when there is something added", () => {
+    const code = "keep\nold\nnew";
+    const on = renderToStaticMarkup(<Code code={code} diff={{ added: [3] }} copyAdded />);
+    expect(on).toContain(en.codeCopyAdded);
+    expect(renderToStaticMarkup(<Code code={code} diff={{ added: [3] }} />)).not.toContain(
+      en.codeCopyAdded,
+    );
+    expect(renderToStaticMarkup(<Code code={code} copyAdded />)).not.toContain(en.codeCopyAdded);
+    const patch = renderToStaticMarkup(<Code code={"-old\n+new"} language="diff" copyAdded />);
+    expect(patch).toContain(en.codeCopyAdded);
   });
 });

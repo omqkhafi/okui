@@ -4,6 +4,7 @@ import ExampleActions from "./actions.ar";
 import ExampleBasic from "./basic.ar";
 import ExampleCollapse from "./collapse.ar";
 import ExampleDiff from "./diff.ar";
+import ExampleFocus from "./focus.ar";
 import ExampleLineNumbers from "./line-numbers.ar";
 import ExampleStreaming from "./streaming.ar";
 import ExampleTabs from "./tabs.ar";
@@ -14,6 +15,7 @@ export const examples = {
   basic: ExampleBasic,
   collapse: ExampleCollapse,
   diff: ExampleDiff,
+  focus: ExampleFocus,
   "line-numbers": ExampleLineNumbers,
   streaming: ExampleStreaming,
   tabs: ExampleTabs,

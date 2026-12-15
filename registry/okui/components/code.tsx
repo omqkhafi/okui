@@ -38,6 +38,7 @@ import {
   splitCodeLines,
   type CodeTokenKind,
 } from "@/lib/okui/code-highlight";
+import { AddSquareIcon } from "@/lib/okui/icons/add-square";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { CopyIcon } from "@/lib/okui/icons/copy";
@@ -99,6 +100,11 @@ function lineSet(lines: readonly CodeLineRange[] | undefined) {
   return set;
 }
 
+// A line outside the focus: dimmed and slightly blurred, back in full while the pointer is over the
+// block or something in it has the focus. A reader who asked for more contrast sees every line.
+const DIM =
+  "transition-[opacity,filter] duration-200 motion-reduce:transition-none data-dimmed:opacity-40 data-dimmed:blur-[1.5px] group-hover/code:data-dimmed:opacity-100 group-hover/code:data-dimmed:blur-none group-focus-within/code:data-dimmed:opacity-100 group-focus-within/code:data-dimmed:blur-none contrast-more:data-dimmed:opacity-100 contrast-more:data-dimmed:blur-none forced-colors:data-dimmed:opacity-100 forced-colors:data-dimmed:blur-none";
+
 type LineKind = "added" | "removed" | "marked" | "command" | undefined;
 
 // The fill of a line that is marked, added or removed.
@@ -152,6 +158,13 @@ type CodeProps = Omit<React.ComponentProps<"section">, "children" | "onCopy"> & 
   highlightLines?: readonly CodeLineRange[];
   /** Marks lines as added or removed with a `+` or a `−` in the margin, which is not copied. */
   diff?: { added?: readonly CodeLineRange[]; removed?: readonly CodeLineRange[] };
+  /**
+   * Focuses these lines (by their number in the gutter): the rest is dimmed and a little blurred
+   * until the pointer is over the block or it has the focus. Nothing is dimmed under more contrast.
+   */
+  focusLines?: readonly CodeLineRange[];
+  /** Adds a button that copies only the added lines, without their signs. Needs `diff` or a patch. */
+  copyAdded?: boolean;
   /** Puts `$` before each command of a shell source. A string is used in its place. */
   prompt?: boolean;
   /** Wraps long lines instead of scrolling them. */
@@ -185,6 +198,8 @@ function Code({
   startLine = 1,
   highlightLines,
   diff,
+  focusLines,
+  copyAdded = false,
   prompt = false,
   wrap = false,
   wrapToggle = false,
@@ -238,6 +253,16 @@ function Code({
       ? entry
       : undefined;
   const margin = kinds.some((entry) => signOf(entry));
+  const focused = React.useMemo(() => (focusLines ? lineSet(focusLines) : undefined), [focusLines]);
+
+  // The lines that were added, as they would be written without the margin: a patch loses its `+`.
+  const addedText = React.useMemo(() => {
+    const text = source.split("\n");
+    return text
+      .filter((_, at) => kinds[at] === "added")
+      .map((line) => (name === "diff" ? line.slice(1) : line))
+      .join("\n");
+  }, [source, kinds, name]);
 
   // The outcome belongs to the text that was copied: other code has not been copied.
   const [copied, setCopied] = React.useState<{ code: string; ok: boolean }>();
@@ -254,6 +279,23 @@ function Code({
       setCopied({ code, ok: false });
     }
     hold.current = setTimeout(() => setCopied(undefined), COPIED_MS);
+  }
+
+  const [addedCopy, setAddedCopy] = React.useState<{ text: string; ok: boolean }>();
+  const addedState = addedCopy?.text === addedText ? (addedCopy.ok ? "done" : "failed") : "idle";
+  React.useEffect(() => {
+    if (!addedCopy) return;
+    const timer = setTimeout(() => setAddedCopy(undefined), COPIED_MS);
+    return () => clearTimeout(timer);
+  }, [addedCopy]);
+  async function copyAddedLines() {
+    try {
+      await navigator.clipboard.writeText(addedText);
+      setAddedCopy({ text: addedText, ok: true });
+      onCopy?.(addedText);
+    } catch {
+      setAddedCopy({ text: addedText, ok: false });
+    }
   }
 
   function downloadCode() {
@@ -346,6 +388,16 @@ function Code({
         </span>
       ) : null}
       {actions}
+      {copyAdded && addedText ? (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={messages.codeCopyAdded}
+          onClick={copyAddedLines}
+        >
+          <Icon icon={addedState === "done" ? CheckIcon : AddSquareIcon} />
+        </Button>
+      ) : null}
       {wrapToggle ? (
         <Toggle
           size="sm"
@@ -375,7 +427,13 @@ function Code({
         <Icon icon={copy === "done" ? CheckIcon : CopyIcon} />
       </Button>
       <span role="status" className="sr-only">
-        {copy === "done" ? messages.codeCopied : copy === "failed" ? messages.codeCopyFailed : ""}
+        {addedState === "done"
+          ? messages.codeCopiedAdded
+          : copy === "done"
+            ? messages.codeCopied
+            : copy === "failed" || addedState === "failed"
+              ? messages.codeCopyFailed
+              : ""}
       </span>
     </>
   );
@@ -497,17 +555,20 @@ function Code({
                 {lines.map((tokens, at) => {
                   const entry = kinds[at];
                   const sign = signOf(entry);
+                  const dimmed = focused !== undefined && !focused.has(startLine + at);
                   return (
                     <span
                       // oxlint-disable-next-line react/no-array-index-key -- lines of one string, in order
                       key={at}
                       data-slot="code-line"
                       data-kind={entry}
+                      data-dimmed={dimmed || undefined}
                       className={cn(
                         "relative block pe-3 ps-[calc(0.75rem+var(--ok-gutter)+var(--ok-lead)+var(--ok-margin))]",
                         lineNumbers &&
                           "[counter-increment:line] before:absolute before:top-0 before:start-3 before:w-(--ok-gutter) before:text-end before:text-muted-foreground before:tabular-nums before:select-none before:content-[counter(line)]",
                         entry && TINT[entry],
+                        focused && DIM,
                         sign && [
                           SIGN[sign],
                           "after:absolute after:top-0 after:start-[calc(0.75rem+var(--ok-gutter)+var(--ok-lead))] after:select-none",

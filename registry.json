@@ -5543,6 +5543,7 @@
         "@okui/foundation",
         "@okui/icon",
         "@okui/toggle",
+        "@okui/icon-add-square",
         "@okui/icon-check",
         "@okui/icon-chevron-down",
         "@okui/icon-copy",

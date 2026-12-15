@@ -4,6 +4,7 @@ import ExampleActions from "./actions";
 import ExampleBasic from "./basic";
 import ExampleCollapse from "./collapse";
 import ExampleDiff from "./diff";
+import ExampleFocus from "./focus";
 import ExampleLineNumbers from "./line-numbers";
 import ExampleStreaming from "./streaming";
 import ExampleTabs from "./tabs";
@@ -14,6 +15,7 @@ export const examples = {
   basic: ExampleBasic,
   collapse: ExampleCollapse,
   diff: ExampleDiff,
+  focus: ExampleFocus,
   "line-numbers": ExampleLineNumbers,
   streaming: ExampleStreaming,
   tabs: ExampleTabs,

@@ -40,6 +40,8 @@ import { Code } from "@/components/okui/code";
 | `startLine`      | `number`                                                 | `1`         | The number of the first line.                                                               |
 | `highlightLines` | `(number \| "3-5")[]`                                    | none        | Marks lines by the number in the gutter.                                                    |
 | `diff`           | `{ added?: CodeLineRange[]; removed?: CodeLineRange[] }` | none        | Marks lines as added or removed, with a `+` or a `−` in the margin that is not copied.      |
+| `copyAdded`      | `boolean`                                                | `false`     | Adds a button that copies only the added lines, without their signs.                        |
+| `focusLines`     | `CodeLineRange[]`                                        | none        | Dims and blurs every other line until the pointer is over the block or it has the focus.    |
 | `prompt`         | `boolean`                                                | `false`     | Puts `$` before each command of a shell source, not before a comment or a continued line.   |
 | `maxLines`       | `number`                                                 | none        | Cuts a longer source to this many lines, with a button that shows the rest.                 |
 | `maxHeight`      | `number \| string`                                       | none        | Stops the block at this height and scrolls the rest.                                        |
@@ -75,6 +77,14 @@ The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS
 Mark the lines of any language with `diff`: an added line has a `+` and a green fill, a removed line a `−` and a red one. The signs are in the margin, not in the text, and a screen reader hears "Added" or "Removed" before the line. A patch is read as it is written, with `language="diff"`: its header, its hunks and its `+` and `-` lines get colors, and the signs stay in the text, so the copy is a patch that applies.
 
 <ComponentPreview name="code/diff" />
+
+With `copyAdded`, a diffed block gets a second copy button for the green part only: the added lines, written without their signs, so what you paste is the new code and nothing of the old. A patch loses the `+` at the start of each added line.
+
+## Focus {/* #focus */}
+
+`focusLines` names the lines that matter and dims and blurs the rest, so the eye goes where you point it. The block shows everything again while the pointer is over it or something in it has the focus, so the lines are never hidden from anyone who wants to read them, and with more contrast, in forced colors and for a screen reader nothing is dimmed at all. The dimming is a look: every line is still in the text, in the copy and in the page.
+
+<ComponentPreview name="code/focus" />
 
 ## Actions {/* #actions */}
 
