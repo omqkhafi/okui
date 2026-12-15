@@ -242,6 +242,17 @@ export type PromptInputMessages = {
   stop: string;
 };
 
+export type AttachmentMessages = {
+  /** The name of the list of attached files. */
+  list: string;
+  /** The name of a file's remove button. */
+  remove: (name: string) => string;
+  /** The name of the progress of an upload. */
+  uploading: (name: string) => string;
+  /** Said under a file whose upload failed, when no reason is given. */
+  failed: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1187,6 +1198,7 @@ export type Messages = {
   message: MessageMessages;
   messageScroller: MessageScrollerMessages;
   promptInput: PromptInputMessages;
+  attachment: AttachmentMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2257,6 +2269,12 @@ export const en: Messages = {
   },
   messageScroller: { label: "Conversation", jumpToLatest: "Jump to latest" },
   promptInput: { label: "Message", placeholder: "Write a message", send: "Send", stop: "Stop" },
+  attachment: {
+    list: "Attachments",
+    remove: (name) => `Remove ${name}`,
+    uploading: (name) => `Uploading ${name}`,
+    failed: "Upload failed",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3169,6 +3187,12 @@ export const ar: Messages = {
   },
   messageScroller: { label: "المحادثة", jumpToLatest: "الانتقال إلى الأحدث" },
   promptInput: { label: "الرسالة", placeholder: "اكتب رسالة", send: "إرسال", stop: "إيقاف" },
+  attachment: {
+    list: "المرفقات",
+    remove: (name) => `إزالة ${name}`,
+    uploading: (name) => `جارٍ رفع ${name}`,
+    failed: "فشل الرفع",
+  },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

@@ -436,6 +436,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   message: ["a11y"],
   "message-scroller": ["a11y"],
   "prompt-input": ["a11y"],
+  attachment: ["a11y"],
   waterfall: ["a11y"],
 };
 

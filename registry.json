@@ -5766,6 +5766,46 @@
           "target": "components/okui/prompt-input.tsx"
         }
       ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:component",
+      "title": "Attachment",
+      "description": "A file attached to a message, in three sizes: a chip for the header of a Prompt Input, a row for a list and a tile for pictures. A picture previews itself and other files show the icon of their kind, with the name kept in its own direction, the type and size written in the unit that fits, a remove button, upload progress, and a failure that says why.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-close",
+        "@okui/icon-file",
+        "@okui/icon-file-code",
+        "@okui/icon-file-doc",
+        "@okui/icon-file-pdf",
+        "@okui/icon-file-ppt",
+        "@okui/icon-file-txt",
+        "@okui/icon-file-xls",
+        "@okui/icon-file-zip",
+        "@okui/icon-image",
+        "@okui/icon-music",
+        "@okui/icon-video"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/attachment.tsx",
+          "type": "registry:component",
+          "target": "components/okui/attachment.tsx"
+        },
+        {
+          "path": "registry/okui/lib/attachment.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/attachment.ts"
+        }
+      ]
     }
   ]
 }

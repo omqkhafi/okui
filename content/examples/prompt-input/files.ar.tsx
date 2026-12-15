@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 
-import { Button } from "@/components/okui/button";
+import { AttachmentFile, Attachments } from "@/components/okui/attachment";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
-import { Icon } from "@/components/okui/icon";
 import {
   PromptInput,
   PromptInputFooter,
@@ -12,7 +11,6 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
 } from "@/components/okui/prompt-input";
-import { CloseIcon } from "@/lib/okui/icons/close";
 
 // الملف الملصوق أو المُسقَط يذهب إلى `onFiles`. ومع `allowEmpty` يمكن أن تكون الرسالة مرفقات فقط.
 export default function PromptInputFilesExample() {
@@ -38,24 +36,15 @@ export default function PromptInputFilesExample() {
         >
           {files.length > 0 ? (
             <PromptInputHeader>
-              {files.map((file, index) => (
-                <span
-                  key={`${file.name}-${index}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-secondary ps-3 text-xs text-secondary-foreground"
-                >
-                  <bdi>{file.name}</bdi>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-xs"
-                    agentConfirm={false}
-                    aria-label={`إزالة ${file.name}`}
-                    onClick={() => setFiles((all) => all.filter((_, at) => at !== index))}
-                  >
-                    <Icon icon={CloseIcon} />
-                  </Button>
-                </span>
-              ))}
+              <Attachments variant="inline">
+                {files.map((file, index) => (
+                  <AttachmentFile
+                    key={`${file.name}-${index}`}
+                    file={file}
+                    onRemove={() => setFiles((all) => all.filter((_, at) => at !== index))}
+                  />
+                ))}
+              </Attachments>
             </PromptInputHeader>
           ) : null}
           <PromptInputTextarea placeholder="اكتب رسالة، أو أرسل ملفات فقط" />
