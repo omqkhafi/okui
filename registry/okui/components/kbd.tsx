@@ -261,7 +261,14 @@ function Cap({
   const isPressed = pressed ?? group.pressed;
   const silent = label !== undefined || group.silent === true;
   const hidden = ariaHidden ?? (decorative ? true : undefined);
-  const face = legend ?? children;
+  // Estedad has no ↵ or ⌫, so the browser draws them from another font, a size larger than the
+  // letters and arrows beside them. Drawn a little smaller they sit as even as the rest.
+  const face =
+    legend !== undefined && /^[↵⌫⌦⇥⇞⇟]$/.test(legend) ? (
+      <span className="text-[0.85em]">{legend}</span>
+    ) : (
+      (legend ?? children)
+    );
   return (
     <kbd
       data-slot="kbd"
