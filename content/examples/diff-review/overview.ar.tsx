@@ -1,10 +1,8 @@
 "use client";
 
-import * as React from "react";
-
-import { DiffReview, type DiffReviewResult } from "@/components/okui/diff-review";
-import { Marker } from "@/components/okui/marker";
+import { DiffReview } from "@/components/okui/diff-review";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const PATCH = `--- a/src/auth/session.ts
 +++ b/src/auth/session.ts
@@ -33,7 +31,7 @@ const PATCH = `--- a/src/auth/session.ts
 `;
 
 export default function DiffReviewOverviewExample() {
-  const [result, setResult] = React.useState<DiffReviewResult>();
+  const outcome = useOutcome(); // @outcome
   return (
     <Card className="w-full max-w-2xl">
       <CardHeader>
@@ -43,12 +41,10 @@ export default function DiffReviewOverviewExample() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <DiffReview patch={PATCH} onApply={setResult} />
-        <Marker variant="soft">
-          {result
-            ? `طُبّق: ${result.kept.map((entry) => entry.hunk.id).join(", ")}`
-            : "لم يُطبَّق شيء بعد."}
-        </Marker>
+        <DiffReview
+          patch={PATCH}
+          onApply={(r) => outcome({ kept: r.kept.length, rejected: r.rejected.length })} // @outcome
+        />
       </CardContent>
     </Card>
   );

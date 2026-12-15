@@ -1,10 +1,10 @@
 "use client";
 
 import { useAnimationFrame, useMotionValue } from "motion/react";
-import { useState } from "react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { VoiceNote } from "@/components/okui/voice-note";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 function voiceAt(seconds: number) {
   const word = Math.sin(seconds * 1.3) > -0.2 ? 1 : 0;
@@ -15,7 +15,7 @@ function voiceAt(seconds: number) {
 
 // يقول `reason` لماذا أُرسلت: `send` للزر، و`limit` للساعة.
 export default function VoiceNoteLimitExample() {
-  const [note, setNote] = useState("لا رسالة بعد.");
+  const outcome = useOutcome(); // @outcome
   const level = useMotionValue(0);
   useAnimationFrame((time) => {
     level.set(voiceAt(time / 1000));
@@ -33,18 +33,9 @@ export default function VoiceNoteLimitExample() {
           numerals="arabic"
           level={level}
           maxDuration={5}
-          onSend={(details) =>
-            setNote(
-              details.reason === "limit"
-                ? `أنهاها الحد وأُرسلت بعد ${details.duration} ثانية.`
-                : `أُرسلت رسالة صوتية مدتها ${details.duration} ثانية.`,
-            )
-          }
-          onDiscard={() => setNote("تم التجاهل.")}
+          onSend={(details) => outcome({ reason: details.reason, duration: details.duration })} // @outcome
+          onDiscard={() => outcome("discarded")} // @outcome
         />
-        <p role="status" className="text-sm text-muted-foreground">
-          {note}
-        </p>
       </CardContent>
     </Card>
   );

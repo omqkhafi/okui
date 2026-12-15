@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import {
   PromptInput,
@@ -9,6 +7,7 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
 } from "@/components/okui/prompt-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const COMMANDS = [
   { value: "review", label: "review" },
@@ -26,7 +25,7 @@ const FILES = [
 
 // `triggers` opens a list at the caret: `/` at the start for commands, `@` anywhere for files.
 export default function PromptInputTriggersExample() {
-  const [note, setNote] = useState("");
+  const outcome = useOutcome(); // @outcome
 
   return (
     <Card className="w-full max-w-lg">
@@ -38,7 +37,9 @@ export default function PromptInputTriggersExample() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <PromptInput onSubmit={(text) => setNote(`أُرسل: ${text}`)}>
+        <PromptInput
+          onSubmit={outcome} // @outcome
+        >
           <PromptInputTextarea
             placeholder="اكتب رسالة، أو / للأوامر، أو @ لملف"
             triggers={[
@@ -51,9 +52,6 @@ export default function PromptInputTriggersExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {note}
-        </p>
       </CardContent>
     </Card>
   );

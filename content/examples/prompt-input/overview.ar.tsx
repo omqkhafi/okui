@@ -14,16 +14,17 @@ import {
   type PromptInputStatus,
 } from "@/components/okui/prompt-input";
 import { AttachmentIcon } from "@/lib/okui/icons/attachment";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // يرسل Enter ويكتب Shift+Enter سطرًا (وعلى شاشة اللمس يكتب Enter سطرًا ويرسل الزر). وما دام الردّ في الطريق يبقى الحقل قابلًا للكتابة، ويوقفه الزر نفسه.
 export default function PromptInputOverviewExample() {
+  const outcome = useOutcome(); // @outcome
   const [status, setStatus] = useState<PromptInputStatus>("ready");
-  const [sent, setSent] = useState("");
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   function send(text: string) {
-    setSent(text);
+    outcome(text); // @outcome
     setStatus("submitted");
     timers.current = [
       setTimeout(() => setStatus("streaming"), 900),
@@ -53,9 +54,6 @@ export default function PromptInputOverviewExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {sent ? `أرسلتَ: ${sent}` : "لم يُرسل شيء بعد"}
-        </p>
       </CardContent>
     </Card>
   );

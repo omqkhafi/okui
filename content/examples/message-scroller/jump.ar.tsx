@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { Button } from "@/components/okui/button";
 import {
   Card,
@@ -17,13 +15,14 @@ import {
   MessageScrollerItem,
   useMessageScroller,
 } from "@/components/okui/message-scroller";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const TURNS = Array.from({ length: 14 }, (_, index) => index + 1);
 
 // للأدوار معرّفات ثابتة، فيمكن الانتقال إلى أي منها، ويُبلَّغ بالذي في الأعلى.
 export default function MessageScrollerJumpExample() {
+  const outcome = useOutcome(); // @outcome
   const scroller = useMessageScroller();
-  const [current, setCurrent] = useState<string | null>(null);
 
   return (
     <Card className="w-full max-w-lg">
@@ -37,7 +36,7 @@ export default function MessageScrollerJumpExample() {
           label="محادثة عن البثّ"
           controller={scroller}
           initial="end"
-          onCurrentChange={setCurrent}
+          onCurrentChange={(id) => outcome({ atTheTop: id })} // @outcome
         >
           {TURNS.map((n) => (
             <MessageScrollerItem key={n} id={`j${n}`}>
@@ -56,9 +55,6 @@ export default function MessageScrollerJumpExample() {
             اذهب إلى الدور {n}
           </Button>
         ))}
-        <span className="text-sm text-muted-foreground" aria-live="polite">
-          في الأعلى: {current?.slice(1) ?? "-"}
-        </span>
       </CardFooter>
     </Card>
   );

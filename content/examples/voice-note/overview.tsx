@@ -1,10 +1,10 @@
 "use client";
 
 import { useAnimationFrame, useMotionValue } from "motion/react";
-import { useState } from "react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { VoiceNote } from "@/components/okui/voice-note";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // A made-up voice: words are bursts of a few syllables with a pause between them.
 function voiceAt(seconds: number) {
@@ -16,7 +16,7 @@ function voiceAt(seconds: number) {
 
 // The level is a `MotionValue` the page updates, so the bars follow it without rendering the page again.
 export default function VoiceNoteOverviewExample() {
-  const [note, setNote] = useState("No message yet.");
+  const outcome = useOutcome(); // @outcome
   const level = useMotionValue(0);
   useAnimationFrame((time) => {
     level.set(voiceAt(time / 1000));
@@ -33,12 +33,9 @@ export default function VoiceNoteOverviewExample() {
         <VoiceNote
           numerals="latin"
           level={level}
-          onSend={(details) => setNote(`Sent a voice message of ${details.duration} seconds.`)}
-          onDiscard={() => setNote("Discarded.")}
+          onSend={(details) => outcome({ sent: details.duration })} // @outcome
+          onDiscard={() => outcome("discarded")} // @outcome
         />
-        <p role="status" className="text-sm text-muted-foreground">
-          {note}
-        </p>
       </CardContent>
     </Card>
   );

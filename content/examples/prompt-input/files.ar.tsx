@@ -11,11 +11,12 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
 } from "@/components/okui/prompt-input";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // الملف الملصوق أو المُسقَط يذهب إلى `onFiles`. ومع `allowEmpty` يمكن أن تكون الرسالة مرفقات فقط.
 export default function PromptInputFilesExample() {
+  const outcome = useOutcome(); // @outcome
   const [files, setFiles] = useState<File[]>([]);
-  const [note, setNote] = useState("");
 
   return (
     <Card className="w-full max-w-lg">
@@ -28,9 +29,7 @@ export default function PromptInputFilesExample() {
           allowEmpty={files.length > 0}
           onFiles={(added) => setFiles((all) => [...all, ...added])}
           onSubmit={(text) => {
-            setNote(
-              `أُرسل مع {n} ملفات`.replace("{n}", String(files.length)) + (text ? `: ${text}` : ""),
-            );
+            outcome({ text, files: files.length }); // @outcome
             setFiles([]);
           }}
         >
@@ -55,9 +54,6 @@ export default function PromptInputFilesExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {note}
-        </p>
       </CardContent>
     </Card>
   );

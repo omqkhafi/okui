@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { Button } from "@/components/okui/button";
 import {
   Card,
@@ -17,13 +15,14 @@ import {
   MessageScrollerItem,
   useMessageScroller,
 } from "@/components/okui/message-scroller";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const TURNS = Array.from({ length: 14 }, (_, index) => index + 1);
 
 // Turns have stable ids, so any of them can be scrolled to, and the one at the top is reported.
 export default function MessageScrollerJumpExample() {
+  const outcome = useOutcome(); // @outcome
   const scroller = useMessageScroller();
-  const [current, setCurrent] = useState<string | null>(null);
 
   return (
     <Card className="w-full max-w-lg">
@@ -39,7 +38,7 @@ export default function MessageScrollerJumpExample() {
           label="Conversation about streaming"
           controller={scroller}
           initial="end"
-          onCurrentChange={setCurrent}
+          onCurrentChange={(id) => outcome({ atTheTop: id })} // @outcome
         >
           {TURNS.map((n) => (
             <MessageScrollerItem key={n} id={`j${n}`}>
@@ -58,9 +57,6 @@ export default function MessageScrollerJumpExample() {
             Go to turn {n}
           </Button>
         ))}
-        <span className="text-sm text-muted-foreground" aria-live="polite">
-          At the top: {current?.slice(1) ?? "-"}
-        </span>
       </CardFooter>
     </Card>
   );

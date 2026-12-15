@@ -1,20 +1,12 @@
 "use client";
 
-import { useState } from "react";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/okui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Suggestion, Suggestions } from "@/components/okui/suggestions";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `children` is the label; `suggestion` is what `onSelect` receives.
 export default function SuggestionsLabelsExample() {
-  const [sent, setSent] = useState("Press a suggestion");
+  const outcome = useOutcome(); // @outcome
   return (
     <Card className="w-full max-w-lg">
       <CardHeader>
@@ -24,7 +16,9 @@ export default function SuggestionsLabelsExample() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Suggestions onSelect={setSent}>
+        <Suggestions
+          onSelect={outcome} // @outcome
+        >
           <Suggestion suggestion="Write release notes for the changes since the last tag, grouped by area.">
             Release notes
           </Suggestion>
@@ -36,11 +30,6 @@ export default function SuggestionsLabelsExample() {
           </Suggestion>
         </Suggestions>
       </CardContent>
-      <CardFooter>
-        <p className="text-sm text-muted-foreground" dir="auto" aria-live="polite">
-          {sent}
-        </p>
-      </CardFooter>
     </Card>
   );
 }
