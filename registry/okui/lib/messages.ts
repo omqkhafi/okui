@@ -424,6 +424,16 @@ export type QuestionMessages = {
   answer: string;
   /** Joins several answers in the line that keeps them: ", " */
   join: string;
+  /** How risky a choice is, said in words beside its icon. */
+  risk: Record<"low" | "medium" | "high", string>;
+  /** Marks the choice the model suggests. */
+  recommended: string;
+  /** The name of the button that takes an answer back. */
+  undo: string;
+  /** Said as a status when a person answers with one press: "You chose Merge now". */
+  chose: (label: string) => string;
+  /** Said as a status when a person takes the answer back. */
+  undone: string;
 };
 
 export type AgentStatusMessages = {
@@ -441,19 +451,6 @@ export type AgentStatusMessages = {
   overBudget: string;
   /** How long a finished run took: "Took 42 seconds". */
   tookSeconds: (seconds: number) => string;
-};
-
-export type CheckpointMessages = {
-  /** How risky a way is, said in words beside its icon. */
-  risk: Record<"low" | "medium" | "high", string>;
-  /** Marks the way the agent suggests. */
-  recommended: string;
-  /** The name of the button that takes a choice back. */
-  undo: string;
-  /** Said as a status when a person chooses: "You chose Merge now". */
-  chose: (label: string) => string;
-  /** Said as a status when a person takes the choice back. */
-  undone: string;
 };
 
 export type ActivityMessages = {
@@ -1502,7 +1499,6 @@ export type Messages = {
   voice: VoiceMessages;
   voiceNote: VoiceNoteMessages;
   agentStatus: AgentStatusMessages;
-  checkpoint: CheckpointMessages;
   activity: ActivityMessages;
   diffReview: DiffReviewMessages;
 };
@@ -2710,6 +2706,11 @@ export const en: Messages = {
     skipped: "Skipped",
     answer: "Answer",
     join: ", ",
+    risk: { low: "Low risk", medium: "Medium risk", high: "High risk" },
+    recommended: "Recommended",
+    undo: "Undo",
+    chose: (label) => `You chose ${label}`,
+    undone: "Answer undone",
   },
   voice: {
     states: { idle: "Idle", listening: "Listening", speaking: "Speaking", processing: "Thinking" },
@@ -2736,13 +2737,6 @@ export const en: Messages = {
     nearBudget: "Close to the budget",
     overBudget: "Over the budget",
     tookSeconds: (seconds) => `Took ${seconds} ${seconds === 1 ? "second" : "seconds"}`,
-  },
-  checkpoint: {
-    risk: { low: "Low risk", medium: "Medium risk", high: "High risk" },
-    recommended: "Recommended",
-    undo: "Undo",
-    chose: (label) => `You chose ${label}`,
-    undone: "Choice undone",
   },
   activity: {
     label: "Activity",
@@ -3818,6 +3812,11 @@ export const ar: Messages = {
     skipped: "تم التخطي",
     answer: "الإجابة",
     join: "، ",
+    risk: { low: "خطر منخفض", medium: "خطر متوسط", high: "خطر مرتفع" },
+    recommended: "موصى به",
+    undo: "تراجع",
+    chose: (label) => `اخترت ${label}`,
+    undone: "جرى التراجع عن الإجابة",
   },
   voice: {
     states: { idle: "في الانتظار", listening: "يستمع", speaking: "يتحدث", processing: "يفكّر" },
@@ -3844,13 +3843,6 @@ export const ar: Messages = {
     nearBudget: "قريب من الميزانية",
     overBudget: "تجاوز الميزانية",
     tookSeconds: (seconds) => `استغرق ${seconds} ثانية`,
-  },
-  checkpoint: {
-    risk: { low: "خطر منخفض", medium: "خطر متوسط", high: "خطر مرتفع" },
-    recommended: "موصى به",
-    undo: "تراجع",
-    chose: (label) => `اخترت ${label}`,
-    undone: "جرى التراجع عن الاختيار",
   },
   activity: {
     label: "النشاط",

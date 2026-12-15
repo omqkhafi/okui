@@ -111,11 +111,95 @@ describe("Question", () => {
   });
 });
 
+describe("Question as a decision", () => {
+  const WAYS: QuestionOption[] = [
+    { value: "merge", label: "Merge now", description: "Runs it.", risk: "high" },
+    { value: "pr", label: "Open a pull request", risk: "low", recommended: true },
+    { value: "later", label: "Not yet" },
+  ];
+
+  test("with instant, each way is a button with its number and no Send button", () => {
+    const out = html(<Question instant title="Merge it?" options={WAYS} />);
+    expect(out).toContain('aria-keyshortcuts="1"');
+    expect(out).toContain('aria-keyshortcuts="3"');
+    expect(out).not.toContain('aria-keyshortcuts="4"');
+    expect(out).not.toContain(en.question.submit);
+    expect(out).not.toContain('role="radiogroup"');
+  });
+
+  test("every instant way is for a person, so it carries the agent mark", () => {
+    const out = html(<Question instant title="x" options={WAYS} />);
+    expect(out.match(/data-agent-confirm=/g)?.length).toBe(3);
+  });
+
+  test("risk is said in words, and a recommended way says so", () => {
+    const out = html(<Question instant title="x" options={WAYS} />);
+    expect(out).toContain("High risk");
+    expect(out).toContain("Low risk");
+    expect(out).toContain('data-risk="high"');
+    expect(out).toContain("Recommended");
+  });
+
+  test("a plain choice also writes its risk and recommendation", () => {
+    const out = html(<Question title="x" options={WAYS} />);
+    expect(out).toContain("High risk");
+    expect(out).toContain("Recommended");
+    expect(out).toContain('role="radiogroup"');
+  });
+
+  test("the answered line keeps the answer with its highest risk", () => {
+    const out = html(
+      <Question
+        title="x"
+        options={WAYS}
+        state="answered"
+        answer={{ values: ["pr", "merge"] }}
+        instant
+      />,
+    );
+    expect(out).toContain('data-state="answered"');
+    expect(out).toContain('data-risk="high"');
+    expect(out).not.toContain('data-risk="low"');
+  });
+
+  test("Undo is offered only with onUndo, shows the seconds, and only once answered", () => {
+    const answered = { state: "answered" as const, answer: { values: ["pr"] } };
+    const plain = html(<Question title="x" options={WAYS} {...answered} onUndo={() => {}} />);
+    expect(plain).toContain("Undo");
+    expect(plain).not.toContain("tabular-nums");
+    const counting = html(
+      <Question title="x" options={WAYS} {...answered} onUndo={() => {}} undoSeconds={10} />,
+    );
+    expect(counting).toContain("10");
+    expect(
+      html(<Question title="x" options={WAYS} {...answered} undoSeconds={10} />),
+    ).not.toContain("Undo");
+    expect(html(<Question title="x" options={WAYS} onUndo={() => {}} />)).not.toContain("Undo");
+  });
+
+  test("a status region stays on the page in both states when it can speak", () => {
+    expect(html(<Question instant title="x" options={WAYS} />)).toContain("question-status");
+    expect(
+      html(<Question title="x" options={WAYS} state="answered" onUndo={() => {}} />),
+    ).toContain("question-status");
+    expect(html(<Question title="x" options={WAYS} />)).not.toContain("question-status");
+  });
+
+  test("the words exist in both languages", () => {
+    expect(en.question.chose("A")).toBe("You chose A");
+    expect(ar.question.chose("أ")).toMatch(/[؀-ۿ]/);
+    expect(ar.question.risk.high).toMatch(/[؀-ۿ]/);
+    expect(ar.question.undone).toMatch(/[؀-ۿ]/);
+  });
+});
+
 describe("messages", () => {
   test("both languages say every part", () => {
     for (const key of Object.keys(en.question) as (keyof typeof en.question)[]) {
-      expect(typeof en.question[key]).toBe("string");
-      expect(ar.question[key]).toMatch(/[؀-ۿ]|^$/);
+      const word = ar.question[key];
+      const said = typeof word === "function" ? word("x") : word;
+      const words = typeof said === "object" ? Object.values(said) : [said];
+      for (const one of words) expect(one).toMatch(/[؀-ۿ]|^$/);
     }
   });
 });

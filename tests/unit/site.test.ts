@@ -408,7 +408,6 @@ describe("navigation and search", () => {
         "/docs/components/voice",
         "/docs/components/voice-note",
         "/docs/components/agent-status",
-        "/docs/components/checkpoint",
         "/docs/components/activity",
         "/docs/components/diff-review",
         "/docs/components/table",

@@ -1,6 +1,6 @@
 ---
 title: Question
-description: "Question is a question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed, sent with a button, skippable, and folded into one quiet line that keeps the answer once it is answered, sitting in the conversation and not in a trace and deciding nothing itself."
+description: "Question is a question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed, sent with a button or answered with one press, each choice able to carry a risk and a recommendation, skippable, and folded into one quiet line that keeps the answer, with an Undo that can expire, sitting in the conversation and not in a trace and deciding nothing itself."
 kind: component
 group: components
 order: 37.5
@@ -54,18 +54,21 @@ It takes the props of `div`, and these.
 
 <PropsTable>
 
-| Prop          | Type                                  | Default    | Description                                                                  |
-| ------------- | ------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
-| `title`       | `ReactNode`                           | required   | The question.                                                                |
-| `description` | `ReactNode`                           | none       | Why it is asked or what each choice leads to.                                |
-| `options`     | `QuestionOption[]`                    | `[]`       | The choices: `{ value, label, description? }`. With none, the person writes. |
-| `multiple`    | `boolean`                             | `false`    | Checkboxes instead of a radio group.                                         |
-| `other`       | `boolean`                             | `false`    | A last choice that opens a field for the person's own words.                 |
-| `state`       | `"asking" \| "answered" \| "skipped"` | `"asking"` | Asks, or shows how it ended as a line.                                       |
-| `answer`      | `{ values: string[]; text?: string }` | none       | The answer to show once `state` is `answered`.                               |
-| `onSubmit`    | `(answer) => void`                    | none       | Called with the answer when the person sends it.                             |
-| `onSkip`      | `() => void`                          | none       | Called when the person skips. The Skip button is drawn only with this.       |
-| `disabled`    | `boolean`                             | `false`    | Turns every control off, such as while your answer is on its way.            |
+| Prop          | Type                                  | Default    | Description                                                                                       |
+| ------------- | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------- |
+| `title`       | `ReactNode`                           | required   | The question.                                                                                     |
+| `description` | `ReactNode`                           | none       | Why it is asked or what each choice leads to.                                                     |
+| `options`     | `QuestionOption[]`                    | `[]`       | The choices: `{ value, label, description?, risk?, recommended? }`. With none, the person writes. |
+| `multiple`    | `boolean`                             | `false`    | Checkboxes instead of a radio group.                                                              |
+| `other`       | `boolean`                             | `false`    | A last choice that opens a field for the person's own words.                                      |
+| `state`       | `"asking" \| "answered" \| "skipped"` | `"asking"` | Asks, or shows how it ended as a line.                                                            |
+| `answer`      | `{ values: string[]; text?: string }` | none       | The answer to show once `state` is `answered`.                                                    |
+| `onSubmit`    | `(answer) => void`                    | none       | Called with the answer when the person sends it.                                                  |
+| `onSkip`      | `() => void`                          | none       | Called when the person skips. The Skip button is drawn only with this.                            |
+| `disabled`    | `boolean`                             | `false`    | Turns every control off, such as while your answer is on its way.                                 |
+| `instant`     | `boolean`                             | `false`    | One press, or the number of a choice, is the answer, with no Send button.                         |
+| `onUndo`      | `(answer) => void`                    | none       | Shows Undo in the answered line and calls this when a person presses it.                          |
+| `undoSeconds` | `number`                              | none       | How long Undo stays. Without it, Undo stays as long as the line is shown.                         |
 
 </PropsTable>
 
@@ -87,6 +90,12 @@ With no `options` the person writes the answer. Ctrl or Cmd with Enter sends it.
 
 <ComponentPreview name="question/free" />
 
+## A decision to make {/* #decide */}
+
+For a point where the model stops and a person has to choose a way to go, give each choice a `risk` (`low`, `medium` or `high`) and mark the one it suggests with `recommended`. Risk is written in words beside an icon, so color is never the only sign. With `instant`, each choice is a button with its number, a press or the key 1 to 9 inside the question answers at once, and `onSubmit` is told as usual. The answered line keeps the answer with its highest risk, and `onUndo` with `undoSeconds` adds an Undo that counts down and then goes away. Undoing is yours to carry out: set `state` back to `asking`.
+
+<ComponentPreview name="question/decide" />
+
 ## How it ends {/* #states */}
 
 An answered question keeps the question and, under it, the labels of the choices picked and the words written. A skipped one keeps only the question.
@@ -99,6 +108,7 @@ An answered question keeps the question and, under it, the labels of the choices
 - One choice is a radio group with one tab stop and arrow keys; several are checkboxes, each its own stop. Every choice has its label and its description.
 - Choosing Other moves focus to the field that opens, named "Your answer". Leaving it empty keeps Send answer off.
 - The buttons are real buttons, off until there is an answer, and Skip is there only when you handle it.
+- With `instant`, every choice is a real button with `aria-keyshortcuts` and carries `data-agent-confirm`, so an agent that drives the page does not choose for the person. A polite status says "You chose Merge now" and, after Undo, "Answer undone". The countdown on Undo is not announced each second.
 - An answered question is plain text in its place, with the answer under the question, so it reads in order in the history.
 
 ## RTL {/* #rtl */}
@@ -122,3 +132,7 @@ Not in the component: once `state` is `answered` it is a line. To let a person c
 ### Why can the person not send an empty answer? {/* #faq-4 */}
 
 A question with no answer is a skip. Pass `onSkip` for that, and the button is there beside Send answer.
+
+### Is there a separate component for a decision with risks? {/* #faq-5 */}
+
+No. Question is that component. Add `risk` and `recommended` to the choices, and `instant` if one press should answer, and Question is the point where an agent stops for a decision.

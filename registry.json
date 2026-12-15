@@ -6524,7 +6524,7 @@
       "name": "question",
       "type": "registry:component",
       "title": "Question",
-      "description": "A question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed. Sent with a button, skippable, and folded into one quiet line that keeps the answer once it is answered. It sits in the conversation, not in a trace, and it decides nothing: you hear the answer in a callback.",
+      "description": "A question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed. Sent with a button, skippable, and folded into one quiet line that keeps the answer once it is answered. It sits in the conversation, not in a trace, and it decides nothing: you hear the answer in a callback. It also covers a decision that is not a yes or a no: each choice can carry a risk and a recommendation, one press or its number key can answer, and the line that keeps the answer can offer Undo for a few seconds.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -6536,8 +6536,12 @@
         "@okui/icon",
         "@okui/radio",
         "@okui/textarea",
+        "@okui/icon-alert",
+        "@okui/icon-alert-circle",
         "@okui/icon-check",
-        "@okui/icon-help-circle"
+        "@okui/icon-help-circle",
+        "@okui/icon-shield-check",
+        "@okui/icon-undo"
       ],
       "files": [
         {
@@ -6637,33 +6641,6 @@
           "path": "registry/okui/components/agent-status.tsx",
           "type": "registry:component",
           "target": "components/okui/agent-status.tsx"
-        }
-      ]
-    },
-    {
-      "name": "checkpoint",
-      "type": "registry:component",
-      "title": "Checkpoint",
-      "description": "A point where an agent stops for a decision that is not a yes or a no: ways to go that each carry a risk and a recommendation, a number key for each, and a receipt that keeps what was chosen and how risky it was, with an Undo that can expire after a few seconds. A status announces the choice, and only a person decides. It carries nothing out: you hear the choice and the undo.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "registryDependencies": [
-        "@okui/foundation",
-        "@okui/button",
-        "@okui/icon",
-        "@okui/icon-alert",
-        "@okui/icon-alert-circle",
-        "@okui/icon-check-circle",
-        "@okui/icon-flag",
-        "@okui/icon-shield-check",
-        "@okui/icon-undo"
-      ],
-      "files": [
-        {
-          "path": "registry/okui/components/checkpoint.tsx",
-          "type": "registry:component",
-          "target": "components/okui/checkpoint.tsx"
         }
       ]
     },
