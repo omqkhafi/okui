@@ -1,0 +1,140 @@
+---
+title: Chat
+description: "Chat is a conversation with a model built from Message, Message Scroller, Prompt Input, Attachment and Markdown, with the question kept near the top while the reply streams in, one status shared by the field and the log, files pasted or attached and shown again on the turn, a stop for a reply under way, and a retry for one that failed."
+kind: doc
+group: patterns
+order: 1
+related:
+  - /docs/components/message
+  - /docs/components/message-scroller
+  - /docs/components/prompt-input
+  - /docs/components/attachment
+  - /docs/components/markdown
+---
+
+## Overview {/* #overview */}
+
+A chat is five components and one piece of state. Try it: ask something, attach a file from the paperclip or paste one into the field, stop a reply while it arrives, or type `error` to see a failed turn and its retry. The model here is made up, so the page needs no server; the section on [a real model](#model) shows what replaces it.
+
+<ComponentPreview name="chat/overview" />
+
+## Installation {/* #installation */}
+
+Install the five components. Each is its own item, so a project that needs only a log, or only the field, takes only those.
+
+<InstallBlock items="markdown,message,message-scroller,prompt-input,attachment" />
+
+## The parts {/* #parts */}
+
+| Part                                                  | What it does in a chat                                                                                                                    |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [Message Scroller](/docs/components/message-scroller) | Holds the turns. Puts a new question near the top, follows the end only while the reader is at it, and offers the way back to the latest. |
+| [Message](/docs/components/message)                   | One turn: who spoke, its status, and its actions (copy, feedback, try again).                                                             |
+| [Markdown](/docs/components/markdown)                 | Draws the model's reply while it is still being written, without a flash of half-written syntax.                                          |
+| [Prompt Input](/docs/components/prompt-input)         | The field. Enter sends, Shift+Enter makes a line, and the same button becomes Stop.                                                       |
+| [Attachment](/docs/components/attachment)             | The files, as chips above the field and again on the turn that sent them.                                                                 |
+
+## The state {/* #state */}
+
+Nothing in these components talks to a model. What joins them is a list of turns and one status, and you own both.
+
+```tsx
+type Turn = {
+  id: string;
+  from: "user" | "assistant";
+  text: string;
+  status: MessageStatus; // pending, streaming, done, error, stopped
+  files?: File[];
+};
+
+const [turns, setTurns] = useState<Turn[]>([]);
+const [status, setStatus] = useState<PromptInputStatus>("ready"); // ready, submitted, streaming, error
+```
+
+- `status` is for the field and the log: it turns the send button into Stop and marks the scroller busy.
+- Each turn's own `status` is for its `Message`: `pending` shows three dots, `streaming` marks the text as still arriving, `error` and `stopped` say what happened beneath it.
+- A turn is marked `anchor` in the scroller when it is the person's, so the view goes to the question and the reply fills in below it.
+
+## Rules the pattern keeps {/* #rules */}
+
+1. **The reply never moves the reader.** The question goes near the top; the answer grows below it. If the reader scrolls up, the view stays and a button offers the latest.
+2. **The field stays writable.** A person can write the next message while the reply arrives. Enter does not send until the reply ends; the button is Stop.
+3. **Stopping keeps what arrived.** The turn ends as `stopped` with its text, so nothing is thrown away.
+4. **A failure is said, and can be retried.** The turn shows an alert beneath whatever arrived, and the retry sends the same question again.
+5. **Files are shown twice.** As chips above the field before sending, with a remove button; on the person's turn after, without one.
+6. **Nothing is read by color alone.** The state of a turn is a role, a label and words, so a screen reader hears it.
+
+## A real model {/* #model */}
+
+Replace the made-up reply with your request. Keep the statuses the same: `submitted` from the moment of sending, `streaming` on the first chunk, back to `ready` at the end, and `error` on a failure. An `AbortController` is the stop.
+
+```tsx
+const controller = useRef<AbortController | null>(null);
+
+async function respond(id: string, messages: Turn[]) {
+  controller.current = new AbortController();
+  setStatus("submitted");
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages }),
+      signal: controller.current.signal,
+    });
+    if (!response.ok || !response.body) throw new Error("request failed");
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let text = "";
+    setStatus("streaming");
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+      patch(id, { text, status: "streaming" });
+    }
+    patch(id, { status: "done" });
+    setStatus("ready");
+  } catch (error) {
+    if (controller.current?.signal.aborted) return; // stop() already set the state
+    patch(id, { status: "error" });
+    setStatus("error");
+  }
+}
+
+function stop() {
+  controller.current?.abort();
+  patch(lastId, { status: "stopped" });
+  setStatus("ready");
+}
+```
+
+The four field statuses are the ones most chat hooks report, so a hook's `status` can go to `PromptInput` as it is.
+
+## Accessibility {/* #accessibility */}
+
+- The scroller is a `role="log"` named "Conversation", marked busy while a reply arrives, so a screen reader waits for the end instead of reading every word.
+- Each turn is an `article` named for who spoke: "You" or "Assistant".
+- The field has a label, and the send button is named "Send" or "Stop" as it changes.
+- A failure is an alert; a stop is a status. Both are words, with an icon for the failure.
+- Every control, including the three actions of a reply and the remove button of a file, has an accessible name.
+
+## RTL {/* #rtl */}
+
+Everything flips with the page: the person's turn sits at the end, so it is on the left in Arabic; the tools of the field are at the start and the send button at the end. Each block of a reply takes the direction of its own first letter, so an English paragraph inside an Arabic chat reads left to right. Code is always left to right, and a file's name keeps its own order.
+
+## FAQ {/* #faq */}
+
+### Is there a Chat component to install? {/* #faq-1 */}
+
+No. A chat is how you join five components, and what joins them is your own state, so it is a pattern and not an item. Copy the example and change what is made up.
+
+### Does it work with a model SDK? {/* #faq-2 */}
+
+Yes. The components take plain props: text, a status and callbacks. Map your SDK's messages to turns, and its status to the field's status.
+
+### How do I add history that loads above? {/* #faq-3 */}
+
+Add older turns to the start of the list. Message Scroller keeps what the reader sees where it was.
+
+### How do I show a reasoning step or a tool call in a turn? {/* #faq-4 */}
+
+Put it inside the turn's `Message`, before the content. OKUI has no component for them yet, so until it does, draw your own.

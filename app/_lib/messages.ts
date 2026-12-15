@@ -33,6 +33,7 @@ const en = {
   groups: {
     introduction: "Introduction",
     components: "Components",
+    patterns: "Patterns",
   },
   overview: "Overview",
   available: "Available",
@@ -428,7 +429,7 @@ const ar: SiteMessages = {
     overlays: "الطبقات المنبثقة",
     effects: "المؤثرات",
   },
-  groups: { introduction: "مقدمة", components: "المكوّنات" },
+  groups: { introduction: "مقدمة", components: "المكوّنات", patterns: "الأنماط" },
   overview: "نظرة عامة",
   available: "المتاح",
   soon: "قريبًا",

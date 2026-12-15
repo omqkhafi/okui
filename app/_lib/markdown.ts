@@ -109,12 +109,13 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
       ];
     }
     case "InstallBlock": {
-      const item = attribute(node, "item");
-      const plan = getInstallPlan(item);
+      const items = attribute(node, "items");
+      const names = items ? items.split(",").map((name) => name.trim()) : [attribute(node, "item")];
+      const files = names.flatMap((name) => getInstallPlan(name).files);
       return [
-        code(`${INSTALL_COMMAND} ${installToken(item)}`, "bash"),
+        code(`${INSTALL_COMMAND} ${names.map(installToken).join(" ")}`, "bash"),
         text(`${m.manual}: ${m.copyFiles}.`),
-        list(fileLines(plan.files, m).map((line) => [text(line)])),
+        list(fileLines(files, m).map((line) => [text(line)])),
       ];
     }
     case "CommandBlock":

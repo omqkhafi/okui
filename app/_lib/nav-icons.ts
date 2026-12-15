@@ -56,6 +56,7 @@ import { LoadingIcon } from "@/lib/okui/icons/loading";
 import { MapIcon } from "@/lib/okui/icons/map";
 import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
 import { MenuIcon } from "@/lib/okui/icons/menu";
+import { MessagesIcon } from "@/lib/okui/icons/messages";
 import { MessageDotsIcon } from "@/lib/okui/icons/message-dots";
 import { MessageIcon } from "@/lib/okui/icons/message";
 import { MessageTextIcon } from "@/lib/okui/icons/message-text";
@@ -182,4 +183,6 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/dialog": WindowIcon,
   "/docs/components/drawer": PanelBottomIcon,
   "/docs/components/float": PinIcon,
+  "/docs/patterns": LayersIcon,
+  "/docs/patterns/chat": MessagesIcon,
 };

@@ -164,6 +164,7 @@ export const ICON_LIST: readonly string[] = [
   "message",
   "message-dots",
   "message-text",
+  "messages",
   "mic",
   "minimize",
   "minus",

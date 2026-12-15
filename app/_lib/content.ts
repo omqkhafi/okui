@@ -11,7 +11,8 @@ import { getFaq, type FaqItem } from "./faq";
 import type { Locale } from "./locale";
 import { parseBody, type OutlineHeading, type TemplateOptions } from "./mdx";
 
-export const GROUPS = ["introduction", "components"] as const;
+// `patterns` are pages that put several components together into one working thing, such as a chat.
+export const GROUPS = ["introduction", "components", "patterns"] as const;
 export type Group = (typeof GROUPS)[number];
 // The sub-groups of the Components section in the sidebar, in the order they appear.
 export const CATEGORIES = [
