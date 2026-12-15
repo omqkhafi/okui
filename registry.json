@@ -6006,6 +6006,33 @@
           "target": "components/okui/suggestions.tsx"
         }
       ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model Picker",
+      "description": "Which model a chat talks to and how hard it thinks: a button with the chosen model that opens a searchable list of models grouped by provider, each with what it can do as badges and a line about it, and an effort control under the list when the models have levels. Choosing closes the panel. It decides nothing and calls no model: you pass the list and keep the choice.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/badge",
+        "@okui/button",
+        "@okui/command",
+        "@okui/icon",
+        "@okui/popover",
+        "@okui/segmented",
+        "@okui/icon-check",
+        "@okui/icon-chevrons-up-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/model-picker.tsx"
+        }
+      ]
     }
   ]
 }

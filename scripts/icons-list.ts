@@ -49,6 +49,7 @@ export const ICON_LIST: readonly string[] = [
   "chart-line",
   "chart-pie",
   "check",
+  "chip",
   "check-circle",
   "check-square",
   "chevron-down",

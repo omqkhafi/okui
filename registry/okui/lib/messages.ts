@@ -379,6 +379,21 @@ export type SuggestionsMessages = {
   label: string;
 };
 
+export type ModelPickerMessages = {
+  /** The name of the button, with the model's name already written: "Model: Sonnet". */
+  label: (name: string) => string;
+  /** On the button when no model is chosen. */
+  choose: string;
+  /** The placeholder of the search field, and its name. */
+  search: string;
+  /** The name of the effort control. */
+  effort: string;
+  /** Said for a screen reader after the model that is chosen. */
+  selected: string;
+  /** The names of the usual effort levels. Any other value is written as it is. */
+  efforts: { minimal: string; low: string; medium: string; high: string; max: string };
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1334,6 +1349,7 @@ export type Messages = {
   context: ContextMessages;
   citation: CitationMessages;
   suggestions: SuggestionsMessages;
+  modelPicker: ModelPickerMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2507,6 +2523,14 @@ export const en: Messages = {
     opensInNewTab: "(opens in a new tab)",
   },
   suggestions: { label: "Suggested prompts" },
+  modelPicker: {
+    label: (name) => `Model: ${name}`,
+    choose: "Choose a model",
+    search: "Search models",
+    effort: "Effort",
+    selected: "Selected",
+    efforts: { minimal: "Minimal", low: "Low", medium: "Medium", high: "High", max: "Max" },
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3501,6 +3525,14 @@ export const ar: Messages = {
     opensInNewTab: "(يفتح في تبويب جديد)",
   },
   suggestions: { label: "اقتراحات جاهزة" },
+  modelPicker: {
+    label: (name) => `النموذج: ${name}`,
+    choose: "اختر نموذجًا",
+    search: "ابحث في النماذج",
+    effort: "الجهد",
+    selected: "المحدّد",
+    efforts: { minimal: "أدنى", low: "منخفض", medium: "متوسط", high: "مرتفع", max: "أقصى" },
+  },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

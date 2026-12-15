@@ -446,6 +446,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   context: ["a11y"],
   citation: ["a11y"],
   suggestions: ["a11y"],
+  "model-picker": ["a11y"],
   waterfall: ["a11y"],
 };
 

@@ -89,6 +89,7 @@ import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UserCircleIcon } from "@/lib/okui/icons/user-circle";
 import { WindowIcon } from "@/lib/okui/icons/window";
 import { ShieldLockIcon } from "@/lib/okui/icons/shield-lock";
+import { ChipIcon } from "@/lib/okui/icons/chip";
 import { SparklesIcon } from "@/lib/okui/icons/sparkles";
 import { QuoteIcon } from "@/lib/okui/icons/quote";
 import { DatabaseIcon } from "@/lib/okui/icons/database";
@@ -191,6 +192,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/context": DatabaseIcon,
   "/docs/components/citation": QuoteIcon,
   "/docs/components/suggestions": SparklesIcon,
+  "/docs/components/model-picker": ChipIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,
