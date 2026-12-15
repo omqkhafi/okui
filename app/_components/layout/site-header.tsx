@@ -44,14 +44,6 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
       within: current === "/docs" || Boolean(current?.startsWith("/docs/")),
       links,
     },
-    // Create is a page of its own, outside the docs: a link and not a panel.
-    {
-      id: "create",
-      label: m.nav.create,
-      icon: MagicWandIcon,
-      within: current === "/create",
-      href: localePath(locale, "/create"),
-    },
     {
       id: "colors",
       label: m.nav.colors,
@@ -65,6 +57,14 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
       icon: AppsIcon,
       within: current === "/icons",
       href: localePath(locale, "/icons"),
+    },
+    // Create is a page of its own, outside the docs: a link and not a panel.
+    {
+      id: "create",
+      label: m.nav.create,
+      icon: MagicWandIcon,
+      within: current === "/create",
+      href: localePath(locale, "/create"),
     },
   ];
 }
