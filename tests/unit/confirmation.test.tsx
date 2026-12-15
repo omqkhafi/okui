@@ -2,7 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { Confirmation } from "../../registry/okui/components/confirmation";
+import { Confirmation, ConfirmationGrants } from "../../registry/okui/components/confirmation";
 import { ar, en } from "../../registry/okui/lib/messages";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
@@ -112,8 +112,58 @@ describe("Confirmation, answered", () => {
 describe("messages", () => {
   test("both languages say every part, and end the question their own way", () => {
     for (const key of Object.keys(en.confirmation) as (keyof typeof en.confirmation)[]) {
-      expect(ar.confirmation[key]).toMatch(/[؀-ۿ]/);
+      const word = ar.confirmation[key];
+      expect(typeof word === "function" ? word("x") : word).toMatch(/[؀-ۿ]/);
     }
     expect(ar.confirmation.question).toBe("؟");
+  });
+});
+
+describe("ConfirmationGrants", () => {
+  const GRANTS = [
+    { id: "a", name: "read_file", description: "Reads files" },
+    { id: "b", name: "run_tests" },
+  ];
+
+  test("lists each grant with its name and a Revoke button named for it", () => {
+    const out = html(<ConfirmationGrants grants={GRANTS} onRevoke={() => {}} />);
+    expect(out).toContain("read_file");
+    expect(out).toContain("Reads files");
+    expect(out.match(/data-action="revoke"/g)?.length).toBe(2);
+    expect(out).toContain('Revoke<span class="sr-only">: read_file</span>');
+  });
+
+  test("the title names the section, and a tool name stays left to right", () => {
+    const out = html(<ConfirmationGrants grants={GRANTS} />);
+    expect(out).toContain("<section");
+    expect(out).toContain("Always allowed");
+    expect(out).toContain('<bdi dir="ltr"');
+  });
+
+  test("with none it says every call will ask", () => {
+    const out = html(<ConfirmationGrants grants={[]} />);
+    expect(out).toContain("Nothing is allowed for good");
+    expect(out).not.toContain("data-action");
+  });
+
+  test("Revoke all shows only with two or more and a handler", () => {
+    expect(html(<ConfirmationGrants grants={GRANTS} onRevokeAll={() => {}} />)).toContain(
+      'data-action="revoke-all"',
+    );
+    expect(html(<ConfirmationGrants grants={GRANTS} />)).not.toContain("revoke-all");
+    expect(html(<ConfirmationGrants grants={[GRANTS[0]!]} onRevokeAll={() => {}} />)).not.toContain(
+      "revoke-all",
+    );
+  });
+
+  test("revoking is open to an agent: it only makes the agent ask again", () => {
+    const out = html(<ConfirmationGrants grants={GRANTS} onRevokeAll={() => {}} />);
+    expect(out).not.toContain("data-agent-confirm");
+  });
+
+  test("both languages say it", () => {
+    expect(en.confirmation.revoked("x")).toBe("Revoked: x");
+    expect(ar.confirmation.revoke).toMatch(/[؀-ۿ]/);
+    expect(ar.confirmation.revokedAll).toMatch(/[؀-ۿ]/);
   });
 });

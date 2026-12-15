@@ -296,6 +296,18 @@ export type ConfirmationMessages = {
   answerAllowed: string;
   /** The same for a denial: "Denied". */
   answerDenied: string;
+  /** The title of the list of what was allowed for good: "Always allowed". */
+  grants: string;
+  /** Said in the list when nothing was allowed for good. */
+  noGrants: string;
+  /** The button that takes one permission back. */
+  revoke: string;
+  /** The button that takes all of them back. */
+  revokeAll: string;
+  /** Said as a status after one was taken back, with the tool's name. */
+  revoked: (name: string) => string;
+  /** Said as a status after all were taken back. */
+  revokedAll: string;
 };
 
 export type PlanMessages = {
@@ -2618,6 +2630,12 @@ export const en: Messages = {
     alwaysAllowed: "Always allowed",
     answerAllowed: "Allowed",
     answerDenied: "Denied",
+    grants: "Always allowed",
+    noGrants: "Nothing is allowed for good. Each call will ask.",
+    revoke: "Revoke",
+    revokeAll: "Revoke all",
+    revoked: (name) => `Revoked: ${name}`,
+    revokedAll: "All permissions revoked",
   },
   plan: {
     title: "Plan",
@@ -3720,6 +3738,12 @@ export const ar: Messages = {
     alwaysAllowed: "مسموح دائمًا",
     answerAllowed: "سُمح",
     answerDenied: "رُفض",
+    grants: "مسموح دائمًا",
+    noGrants: "لا شيء مسموح دائمًا. كل استدعاء سيسأل.",
+    revoke: "سحب",
+    revokeAll: "سحب الكل",
+    revoked: (name) => `سُحب الإذن: ${name}`,
+    revokedAll: "سُحبت كل الأذونات",
   },
   plan: {
     title: "الخطة",

@@ -82,6 +82,23 @@ The model asks to delete files. Allow it and the question folds into a line whil
 
 <ComponentPreview name="confirmation/always" />
 
+## What was allowed {/* #grants */}
+
+`ConfirmationGrants` lists what a person allowed for good, so they can take it back. It keeps nothing, like the question: you hold the list, pass it as `grants`, and remove one when `onRevoke` is called. With more than one, `onRevokeAll` adds "Revoke all". Taking a permission back only makes the agent ask again, so its buttons are open to an agent.
+
+<ComponentPreview name="confirmation/grants" />
+
+<PropsTable>
+
+| Prop          | Type                           | Default          | Description                                                             |
+| ------------- | ------------------------------ | ---------------- | ----------------------------------------------------------------------- |
+| `grants`      | `{ id, name, description? }[]` | required         | What was allowed for good. With none it says every call will ask.       |
+| `onRevoke`    | `(grant) => void`              | none             | Called when a person takes one permission back.                         |
+| `onRevokeAll` | `(grants) => void`             | none             | Called when a person takes all back. The button shows with two or more. |
+| `title`       | `ReactNode`                    | "Always allowed" | Replaces the title.                                                     |
+
+</PropsTable>
+
 ## The states {/* #states */}
 
 <ComponentPreview name="confirmation/states" />
@@ -92,6 +109,7 @@ The model asks to delete files. Allow it and the question folds into a line whil
 - The title is an `alert` while asking, so it is announced when it appears. Once answered it is a plain line.
 - Allow, Always allow and Deny are buttons with visible names, in that order in the page.
 - It does not take focus by itself. If a call blocks the whole turn, move focus to Allow yourself when it appears.
+- The list of grants is a section named by its title. Each button says "Revoke" and, for a screen reader, which tool; a status then says "Revoked: read_file" or "All permissions revoked".
 - The state is never told by color alone: an answer says "Allowed" or "Denied" in words.
 
 ## RTL {/* #rtl */}

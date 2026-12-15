@@ -184,5 +184,123 @@ function Confirmation({
   );
 }
 
-export { Confirmation };
-export type { ConfirmationProps, ConfirmationScope, ConfirmationState };
+/** One permission a person allowed for good: the tool's name, and what it may do. */
+type ConfirmationGrant = {
+  /** A stable id, such as the tool's name. */
+  id: string;
+  /** The tool's own name, such as `read_file`. Shown as written, always left to right. */
+  name: string;
+  /** What it may do, in a sentence. */
+  description?: React.ReactNode;
+};
+
+type ConfirmationGrantsProps = Omit<React.ComponentProps<"section">, "title" | "children"> & {
+  /** What was allowed for good. Remove one from the list when it is revoked. */
+  grants: readonly ConfirmationGrant[];
+  /** Called when a person takes one permission back. */
+  onRevoke?: (grant: ConfirmationGrant) => void;
+  /** Called when a person takes all of them back. The button shows when there is more than one. */
+  onRevokeAll?: (grants: readonly ConfirmationGrant[]) => void;
+  /** Replaces the title, "Always allowed". */
+  title?: React.ReactNode;
+};
+
+/**
+ * The permissions a person allowed with "Always allow", where they can take each one back. It keeps
+ * nothing: you hold the list, pass it in `grants`, and remove a grant when `onRevoke` is called.
+ * Taking a permission back only makes the agent ask again, so it is safe for an agent to press.
+ */
+function ConfirmationGrants({
+  grants,
+  onRevoke,
+  onRevokeAll,
+  title,
+  className,
+  ...props
+}: ConfirmationGrantsProps) {
+  const messages = useMessages();
+  const copy = messages.confirmation;
+  const id = React.useId();
+  const [note, setNote] = React.useState("");
+  return (
+    <section
+      aria-labelledby={`${id}-title`}
+      data-slot="confirmation-grants"
+      className={cn("flex min-w-0 flex-col gap-2 text-sm", className)}
+      {...props}
+    >
+      <span role="status" className="sr-only">
+        {note}
+      </span>
+      <div className="flex min-w-0 items-center justify-between gap-2">
+        <h3 id={`${id}-title`} className="ok-text font-medium">
+          {title ?? copy.grants}
+        </h3>
+        {onRevokeAll && grants.length > 1 ? (
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            agentConfirm={false}
+            data-action="revoke-all"
+            onClick={() => {
+              setNote(copy.revokedAll);
+              onRevokeAll(grants);
+            }}
+          >
+            {copy.revokeAll}
+          </Button>
+        ) : null}
+      </div>
+      {grants.length === 0 ? (
+        <p data-slot="confirmation-grants-empty" className="ok-text text-muted-foreground">
+          {copy.noGrants}
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-1">
+          {grants.map((grant) => (
+            <li
+              key={grant.id}
+              data-slot="confirmation-grant"
+              className="flex min-w-0 items-center gap-2 rounded-(--ok-radius-control) bg-muted px-3 py-2"
+            >
+              <div className="flex min-w-0 flex-1 flex-col">
+                <bdi dir="ltr" className="font-mono text-[0.9em]">
+                  {grant.name}
+                </bdi>
+                {grant.description ? (
+                  <span dir="auto" className="ok-text text-muted-foreground">
+                    {grant.description}
+                  </span>
+                ) : null}
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                agentConfirm={false}
+                data-action="revoke"
+                onClick={() => {
+                  setNote(copy.revoked(grant.name));
+                  onRevoke?.(grant);
+                }}
+              >
+                {copy.revoke}
+                <span className="sr-only">: {grant.name}</span>
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export { Confirmation, ConfirmationGrants };
+export type {
+  ConfirmationGrant,
+  ConfirmationGrantsProps,
+  ConfirmationProps,
+  ConfirmationScope,
+  ConfirmationState,
+};
