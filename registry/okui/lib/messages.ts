@@ -374,6 +374,11 @@ export type CitationMessages = {
   opensInNewTab: string;
 };
 
+export type SuggestionsMessages = {
+  /** The name of the group of prompts. */
+  label: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1328,6 +1333,7 @@ export type Messages = {
   stackTrace: StackTraceMessages;
   context: ContextMessages;
   citation: CitationMessages;
+  suggestions: SuggestionsMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2500,6 +2506,7 @@ export const en: Messages = {
     more: (count) => `+${enCount.format(count)}`,
     opensInNewTab: "(opens in a new tab)",
   },
+  suggestions: { label: "Suggested prompts" },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3493,6 +3500,7 @@ export const ar: Messages = {
     more: (count) => `+${arCount.format(count)}`,
     opensInNewTab: "(يفتح في تبويب جديد)",
   },
+  suggestions: { label: "اقتراحات جاهزة" },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

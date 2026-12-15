@@ -445,6 +445,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   "stack-trace": ["a11y"],
   context: ["a11y"],
   citation: ["a11y"],
+  suggestions: ["a11y"],
   waterfall: ["a11y"],
 };
 

@@ -5989,6 +5989,23 @@
           "target": "components/okui/citation.tsx"
         }
       ]
+    },
+    {
+      "name": "suggestions",
+      "type": "registry:component",
+      "title": "Suggestions",
+      "description": "Ready-made prompts as a row of buttons, for an empty chat or under an answer: the text on a button is the message it hands over unless it has a shorter label, the row scrolls sideways with a fade at the edge that continues or wraps onto lines, the whole group can be turned off while a reply is written, and nothing is sent by the component itself.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/scroll-area"],
+      "files": [
+        {
+          "path": "registry/okui/components/suggestions.tsx",
+          "type": "registry:component",
+          "target": "components/okui/suggestions.tsx"
+        }
+      ]
     }
   ]
 }
