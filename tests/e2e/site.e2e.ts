@@ -689,7 +689,7 @@ test.describe("examples are loaded per page", () => {
 });
 
 test.describe("header menu", () => {
-  test("the Components panel is as wide as the header and lists every component by category", async ({
+  test("the Components panel is as wide as the header and shows one category of components at a time", async ({
     page,
   }) => {
     await open(page, "/en/docs/installation");
@@ -699,9 +699,15 @@ test.describe("header menu", () => {
     await nav.getByRole("button", { name: "Components" }).click();
     const panel = page.locator('[data-slot="navigation-menu-viewport"]');
     await expect(panel).toBeVisible();
-    for (const heading of ["Actions", "Form controls", "AI", "Charts", "Effects"]) {
-      await expect(panel.getByRole("heading", { level: 3, name: heading })).toBeVisible();
+    // One category at a time: the list is at the start, the links of the chosen one beside it.
+    for (const category of ["Actions", "Form controls", "AI", "Charts", "Effects"]) {
+      await expect(panel.getByRole("button", { name: new RegExp(`^${category}`) })).toBeVisible();
     }
+    await expect(panel.getByRole("link", { name: "Line Chart" })).toHaveCount(0);
+    await panel.getByRole("button", { name: /^Charts/ }).hover();
+    await expect(panel.getByRole("link", { name: "Line Chart" })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Button", exact: true })).toHaveCount(0);
+    await panel.getByRole("button", { name: /^Actions/ }).click();
     await expect(panel.getByRole("link", { name: "Button", exact: true })).toHaveAttribute(
       "href",
       "/en/docs/components/button",

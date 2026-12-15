@@ -84,6 +84,60 @@ const WITHIN = [
   "in-data-[look-variant=bare]:underline in-data-[look-variant=bare]:decoration-2 in-data-[look-variant=bare]:underline-offset-8",
 ].join(" ");
 
+// A wide panel with many links: the categories are a list at the start and the links of the one
+// chosen are a grid beside it, so the reader sees one category at a time instead of all at once.
+// A category is chosen by pointing, by focus or by a press, and the one with the current page is
+// open first. The panel keeps one height, so it does not jump between a short category and a long one.
+function SectionPanel({ id, sections }: { id: string; sections: NavSection[] }) {
+  const home = sections.find((section) => section.links.some((link) => link.current));
+  const [chosen, setChosen] = useState((home ?? sections[0])?.id);
+  const open = sections.find((section) => section.id === chosen) ?? sections[0];
+  if (!open) return null;
+  return (
+    <div className="flex h-[min(30.5rem,calc(100dvh-10rem))] gap-4 p-1">
+      <ul className="m-0 flex w-48 shrink-0 list-none flex-col gap-0.5 overflow-y-auto p-0">
+        {sections.map((section) => {
+          const on = section.id === open.id;
+          return (
+            <li key={section.id}>
+              <button
+                type="button"
+                id={`nav-${id}-${section.id}`}
+                aria-pressed={on}
+                aria-controls={`nav-${id}-panel`}
+                onPointerEnter={() => setChosen(section.id)}
+                onFocus={() => setChosen(section.id)}
+                onClick={() => setChosen(section.id)}
+                className="ok-text flex w-full items-center justify-between gap-2 rounded-(--ok-row-radius) px-2.5 py-2 text-start text-sm font-medium text-popover-foreground outline-transparent select-none hover:bg-(--nav-hover) focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--ok-ring-color,var(--foreground)) aria-pressed:bg-(--nav-hover) contrast-more:focus-visible:outline-2"
+              >
+                {section.label}
+                <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                  {section.links.length}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <section
+        id={`nav-${id}-panel`}
+        aria-labelledby={`nav-${id}-${open.id}`}
+        className="min-w-0 flex-1 overflow-y-auto ps-4 [border-inline-start:1px_solid_var(--border)]"
+      >
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] content-start gap-x-2 gap-y-0.5 p-0">
+          {open.links.map((link) => (
+            <li key={link.href}>
+              <NavigationMenuLink render={<Link href={link.href} />} current={link.current}>
+                {link.label}
+              </NavigationMenuLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
 // The main links of the site, as the Navigation Menu of the library: each section is a trigger
 // that opens a panel of its places, by pointing, a press or the keyboard. The links of a panel
 // are the router's, so a choice is a client-side move and the menu closes after it.
@@ -130,37 +184,7 @@ export function NavLinks({ label, items }: { label: string; items: NavItem[] }) 
                   {item.label}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="w-(--anchor-width,min(72rem,calc(100vw-2rem)))">
-                  {/* The categories flow in columns, so a long one (AI, forms) and a short one
-                      (effects) sit side by side without gaps. The panel scrolls when the window
-                      is short. */}
-                  <div className="columns-[11.5rem] gap-x-6 p-1">
-                    {item.sections.map((section) => (
-                      <section
-                        key={section.id}
-                        aria-labelledby={`nav-${item.id}-${section.id}`}
-                        className="mb-4 break-inside-avoid"
-                      >
-                        <h3
-                          id={`nav-${item.id}-${section.id}`}
-                          className="ok-text px-2.5 pb-1 text-xs font-medium text-muted-foreground"
-                        >
-                          {section.label}
-                        </h3>
-                        <ul className="grid gap-0.5">
-                          {section.links.map((link) => (
-                            <li key={link.href}>
-                              <NavigationMenuLink
-                                render={<Link href={link.href} />}
-                                current={link.current}
-                              >
-                                {link.label}
-                              </NavigationMenuLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    ))}
-                  </div>
+                  <SectionPanel id={item.id} sections={item.sections} />
                   {item.all ? (
                     <div className="mt-1 border-t border-border pt-1">
                       <NavigationMenuLink
