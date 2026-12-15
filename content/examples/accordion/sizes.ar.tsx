@@ -16,7 +16,7 @@ export default function AccordionSizesExample() {
         <Accordion
           onValueChange={outcome} // @outcome
           key={size}
-          variant="outline"
+          variant="cards"
           size={size}
           defaultValue={["shipping"]}
         >

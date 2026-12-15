@@ -35,7 +35,7 @@ export default function AccordionControllerExample() {
       <Accordion
         onValueChange={outcome} // @outcome
         multiple
-        variant="outline"
+        variant="cards"
         controller={controller}
       >
         <AccordionItem value="notifications">

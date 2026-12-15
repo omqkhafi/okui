@@ -13,7 +13,7 @@ export default function AccordionNestedExample() {
   return (
     <Accordion
       onValueChange={(value) => outcome(value, "accordion")} // @outcome
-      variant="outline"
+      variant="cards"
       className="w-full max-w-md"
       defaultValue={["docs"]}
     >

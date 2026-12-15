@@ -18,7 +18,7 @@ export default function AccordionHeadingLevelExample() {
       </h2>
       <Accordion
         onValueChange={outcome} // @outcome
-        variant="outline"
+        variant="cards"
       >
         <AccordionItem value="one">
           <AccordionHeader as="h3">
