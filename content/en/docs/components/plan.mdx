@@ -1,0 +1,120 @@
+---
+title: Plan
+description: "Plan is the steps an agent decides on before it starts and how far along they are, a line that says Plan, 2 of 4, which opens to the steps, each waiting, in progress, done or failed and said in words for a screen reader, with details a step can open to, open while work remains, folded when every step is done, keeping the reader's choice, and able to split the steps into To do and Completed."
+kind: component
+group: components
+order: 38.4
+category: display
+status: beta
+item: plan
+example: plan/overview
+related:
+  - /docs/components/trace
+  - /docs/components/tool
+  - /docs/components/reasoning
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+For longer work, an agent first decides what it is going to do, then does it. Plan shows that: a line, "Plan, 2 of 4", that opens to the steps, each with its own state. A person can see what is coming, where it is, and what already happened, without reading the work.
+
+The plan is known up front, so every step has a state: waiting, in progress, done or failed. That is the difference from a [Trace](/docs/components/trace) of what an agent did, where steps appear as they are taken and there are none that are waiting.
+
+Pass the whole list in `steps`, with a stable `id` for each, and send it again, with the same ids, as the states change. The plan is open while work remains and folds when every step is done. If the reader opens or folds it, their choice stays.
+
+Installing it also installs Foundation and [Trace](/docs/components/trace), which draws the lines, the status and the collapsible. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Plan } from "@/components/okui/plan";
+
+<Plan
+  description="Fix the failing login test."
+  steps={[
+    { id: "read", title: "Read the tests", status: "done" },
+    { id: "fix", title: "Change the expiry check", status: "running" },
+    { id: "test", title: "Run the test suite", status: "pending" },
+  ]}
+/>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type         | Default  | Description                                                                                 |
+| ------------------------------------- | ------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `steps`                               | `PlanStep[]` | required | The steps, in order.                                                                        |
+| `title`                               | `ReactNode`  | "Plan"   | The title of the plan, in the page's language by default.                                   |
+| `description`                         | `ReactNode`  | none     | What the plan is for, above the steps.                                                      |
+| `grouped`                             | `boolean`    | `false`  | Splits the steps into "To do" and "Completed". The step being worked on is among the first. |
+| `open`, `defaultOpen`, `onOpenChange` |              |          | The open state, as on Collapsible. Without them it follows the work.                        |
+
+</PropsTable>
+
+Each step:
+
+<PropsTable>
+
+| Field         | Type                                          | Description                                                                        |
+| ------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `id`          | `string`                                      | A stable id. A step sent again while it streams is the same step.                  |
+| `title`       | `ReactNode`                                   | What the step is.                                                                  |
+| `description` | `ReactNode`                                   | After the title: a count, a duration, a file.                                      |
+| `status`      | `"pending" \| "running" \| "done" \| "error"` | Where the step is.                                                                 |
+| `details`     | `ReactNode`                                   | More about the step. A step that has it opens, and follows the work while it runs. |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+The plan is shown with every step waiting, each takes its turn, and the plan folds when they are all done. Open it again at any time and your choice stays.
+
+<ComponentPreview name="plan/overview" />
+
+## To do and completed {/* #grouped */}
+
+`grouped` splits the steps in two, which suits a long plan where what is left matters more than what was done. An empty group is left out.
+
+<ComponentPreview name="plan/grouped" />
+
+## Details and failure {/* #details */}
+
+A step can open to more about it, and follows the work while it runs. A failed step keeps the whole plan open, so it is not folded away unread.
+
+<ComponentPreview name="plan/details" />
+
+## Accessibility {/* #accessibility */}
+
+- The plan is a button, with `aria-expanded` saying whether the steps show, and its progress, "2 of 4", is read with its title.
+- Every step says its state in words before its title for a screen reader ("Done: Read the tests"). The icon, the dot and the shimmer are decoration.
+- Put the turn in a [Message](/docs/components/message) with `status="streaming"` while it works, so a screen reader waits and does not announce each step as it changes.
+- Numbers are written with Western digits in both languages.
+
+## RTL {/* #rtl */}
+
+The lines and their chevron flip with the page, and the progress is written in the page's language. The step titles take the direction of their own text.
+
+## FAQ {/* #faq */}
+
+### What is the difference between Plan and Trace? {/* #faq-1 */}
+
+A plan is known before the work and has steps that wait. A Trace lists what was done, as it was done. A plan is made of Trace lines, so the two read alike.
+
+### Does Plan run the steps? {/* #faq-2 */}
+
+No. It shows a list you keep up to date. Send it again as the states change.
+
+### Can the agent change the plan while it works? {/* #faq-3 */}
+
+Yes. Send a different list. Steps that keep their `id` keep their place and their open choice, and new ones appear.
+
+### Is there a separate queue? {/* #faq-4 */}
+
+`grouped` is the queue: a list of what is still to do and what is completed, with the current step among the first.

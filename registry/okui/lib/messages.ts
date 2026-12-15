@@ -298,6 +298,22 @@ export type ConfirmationMessages = {
   answerDenied: string;
 };
 
+export type PlanMessages = {
+  /** The title when none is given. */
+  title: string;
+  /** How far the plan is, with the numbers already written: "2 of 4". */
+  progress: (done: string, total: string) => string;
+  /** The heading of the steps still to do, when the plan is grouped. */
+  todo: string;
+  /** The heading of the steps already done, when the plan is grouped. */
+  completed: string;
+  /** Said before a step's title for a screen reader, so its state is in words. */
+  pending: string;
+  running: string;
+  done: string;
+  error: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1247,6 +1263,7 @@ export type Messages = {
   reasoning: ReasoningMessages;
   tool: ToolMessages;
   confirmation: ConfirmationMessages;
+  plan: PlanMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2352,6 +2369,16 @@ export const en: Messages = {
     answerAllowed: "Allowed",
     answerDenied: "Denied",
   },
+  plan: {
+    title: "Plan",
+    progress: (done, total) => `${done} of ${total}`,
+    todo: "To do",
+    completed: "Completed",
+    pending: "Not started",
+    running: "In progress",
+    done: "Done",
+    error: "Failed",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3298,6 +3325,16 @@ export const ar: Messages = {
     alwaysAllowed: "مسموح دائمًا",
     answerAllowed: "سُمح",
     answerDenied: "رُفض",
+  },
+  plan: {
+    title: "الخطة",
+    progress: (done, total) => `${done} من ${total}`,
+    todo: "للتنفيذ",
+    completed: "المكتمل",
+    pending: "لم تبدأ",
+    running: "جارية",
+    done: "تمت",
+    error: "فشلت",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

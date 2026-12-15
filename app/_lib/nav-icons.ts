@@ -51,6 +51,7 @@ import { KeyboardIcon } from "@/lib/okui/icons/keyboard";
 import { LandingPageIcon } from "@/lib/okui/icons/landing-page";
 import { LayersIcon } from "@/lib/okui/icons/layers";
 import { LayoutDashboardIcon } from "@/lib/okui/icons/layout-dashboard";
+import { ListCheckIcon } from "@/lib/okui/icons/list-check";
 import { ListIcon } from "@/lib/okui/icons/list";
 import { ListTreeIcon } from "@/lib/okui/icons/list-tree";
 import { LoadingIcon } from "@/lib/okui/icons/loading";
@@ -179,6 +180,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/reasoning": BrainIcon,
   "/docs/components/tool": ToolboxIcon,
   "/docs/components/confirmation": ShieldLockIcon,
+  "/docs/components/plan": ListCheckIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,
