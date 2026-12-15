@@ -25,7 +25,8 @@ import { useSilent } from "./sound-toggle";
 
 // The tools at the end of the header, as one Toolbar of the library with expanding labels: six
 // icons, and the one pointed at or reached with the arrow keys opens its name while the others make
-// room. No name is open at rest, so the bar is as narrow as the icons. It is one tab stop.
+// room. The settings come first and keep their name open at rest, so a reader sees where the look
+// is changed; pointing at another item moves the open name there. It is one tab stop.
 // Search opens the palette, which Ctrl+K or ⌘K also does; the language and the repository are
 // links; the theme and the sound change in place, and the settings open their sheet.
 export function HeaderTools({ locale, languageHref }: { locale: Locale; languageHref: string }) {
@@ -37,7 +38,20 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
 
   return (
     <div className="site-tools">
-      <Toolbar aria-label={m.siteTools} surface="bare" expandLabels spacing={0}>
+      <Toolbar
+        aria-label={m.siteTools}
+        surface="bare"
+        expandLabels
+        defaultExpanded="settings"
+        spacing={0}
+      >
+        <ToolbarButton
+          label={m.previewControls}
+          value="settings"
+          onClick={() => settings.current?.open()}
+        >
+          <Icon icon={SettingsIcon} />
+        </ToolbarButton>
         <ToolbarButton label={m.search} shortcut={SEARCH_SHORTCUT} onClick={openSearch}>
           <Icon icon={SearchIcon} />
         </ToolbarButton>
@@ -64,12 +78,9 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
         </ToolbarButton>
         <ToolbarLink label={m.repository} href={REPO_URL}>
           <Icon>
-            <GithubMark />
+            <GithubMark outline />
           </Icon>
         </ToolbarLink>
-        <ToolbarButton label={m.previewControls} onClick={() => settings.current?.open()}>
-          <Icon icon={SettingsIcon} />
-        </ToolbarButton>
       </Toolbar>
       <PreviewSettingsMenu locale={locale} ref={settings} />
     </div>
