@@ -1,0 +1,117 @@
+---
+title: Confirmation
+description: "Confirmation is the question a model asks a person before it runs a tool, what it wants to do and Allow, Always allow or Deny, which folds into one quiet line that keeps the answer, where Allow is marked so an agent that drives the page does not press it for the person, and nothing is decided or run until you hear the answer."
+kind: component
+group: components
+order: 38.3
+category: display
+status: beta
+item: confirmation
+example: confirmation/overview
+related:
+  - /docs/components/tool
+  - /docs/components/message
+  - /docs/components/button/confirm
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+Some calls should not run until a person says so: deleting files, sending an email, spending money. Confirmation is the question the model asks before that: what it wants to do, in a sentence a person can decide on, and the buttons to allow or deny it.
+
+It is not a step the agent takes, so it is not part of a [Trace](/docs/components/trace): it sits in the conversation, as a block of its own. When the person answers, set `state` to `approved` or `denied`. It folds into one quiet line that keeps the answer, and the call itself, if it runs, is a [Tool](/docs/components/tool).
+
+It decides nothing and runs nothing. It calls `onApprove` or `onDeny`, and you carry the answer out: send it to your agent, start the tool, update `state`.
+
+Installing it also installs Foundation, Button and Icon. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Confirmation } from "@/components/okui/confirmation";
+
+<Confirmation
+  name="delete_files"
+  state={answer ?? "requested"}
+  description="Deletes 14 files from the build folder."
+  destructive
+  onApprove={() => setAnswer("approved")}
+  onDeny={() => setAnswer("denied")}
+/>;
+```
+
+## Made for a person {/* #agents */}
+
+An answer here is a person's. Allow and Always allow carry `data-agent-confirm`, the same mark a destructive Button has, so an agent that drives the page, such as a browser agent, sees that a person must confirm and does not press it. Deny does not carry it: refusing is always safe.
+
+The question is also announced: its title is an `alert`, so a screen reader says it when it appears, even though the person was not looking at that part of the page.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop          | Type                                    | Default       | Description                                                                          |
+| ------------- | --------------------------------------- | ------------- | ------------------------------------------------------------------------------------ |
+| `name`        | `string`                                | required      | The tool's own name, such as `delete_files`. Shown as written, always left to right. |
+| `state`       | `"requested" \| "approved" \| "denied"` | `"requested"` | `requested` asks. `approved` and `denied` show the answer as a line.                 |
+| `title`       | `ReactNode`                             | none          | Replaces the question, such as "Delete 14 files from the project?".                  |
+| `description` | `ReactNode`                             | none          | What it will do, in a sentence a person can decide on.                               |
+| `children`    | `ReactNode`                             | none          | What it will use, such as its input as a Code block. Shown while asking.             |
+| `onApprove`   | `(scope: "once" \| "always") => void`   | none          | Called when a person allows it.                                                      |
+| `onDeny`      | `() => void`                            | none          | Called when a person denies it.                                                      |
+| `always`      | `boolean`                               | `false`       | Offers "Always allow" beside "Allow".                                                |
+| `destructive` | `boolean`                               | `false`       | For a call that cannot be undone: Allow is a destructive button.                     |
+| `scope`       | `"once" \| "always"`                    | none          | Once it is `approved`, says which way, so the line can say "Always allowed".         |
+| `disabled`    | `boolean`                               | `false`       | Turns the buttons off, such as while your answer is on its way.                      |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+The model asks to delete files. Allow it and the question folds into a line while the call shows as a Tool; deny it and the call is shown as denied.
+
+<ComponentPreview name="confirmation/overview" />
+
+## Always allow {/* #always */}
+
+`always` adds "Always allow", and `onApprove` is told `once` or `always`. The component keeps nothing: remembering that a tool is allowed, and for how long and where, is a decision that belongs to your app. Here the second request is not asked.
+
+<ComponentPreview name="confirmation/always" />
+
+## The states {/* #states */}
+
+<ComponentPreview name="confirmation/states" />
+
+## Accessibility {/* #accessibility */}
+
+- The question is a `group` named by its title, and described by the description when there is one.
+- The title is an `alert` while asking, so it is announced when it appears. Once answered it is a plain line.
+- Allow, Always allow and Deny are buttons with visible names, in that order in the page.
+- It does not take focus by itself. If a call blocks the whole turn, move focus to Allow yourself when it appears.
+- The state is never told by color alone: an answer says "Allowed" or "Denied" in words.
+
+## RTL {/* #rtl */}
+
+The block, its icon and its buttons flip with the page. The tool's name is code and keeps its own order inside an Arabic question; the question mark is the page language's own.
+
+## FAQ {/* #faq */}
+
+### Why is the question not part of the Tool line? {/* #faq-1 */}
+
+A Tool line is something the agent did. The question is addressed to a person, who has to read and answer it, so it needs room, a clear title and buttons, and it should not be folded away. After the answer, the Tool line carries on from there.
+
+### Does "Always allow" remember my choice? {/* #faq-2 */}
+
+No. It tells you the person chose it, with `onApprove("always")`. Store that where it belongs, for this chat, this person or this project, and do not ask again.
+
+### Is this the same as Confirm Button? {/* #faq-3 */}
+
+No. [Confirm Button](/docs/components/button/confirm) makes a person confirm one button of theirs, in place. Confirmation is the model's question about a call it wants to make, with a sentence to read.
+
+### Can an agent approve it? {/* #faq-4 */}
+
+It should not: the buttons that approve are marked `data-agent-confirm`. That is a request to honor the marking, and it is not a lock. Anything that really must be protected also needs a check where it runs.

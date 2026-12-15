@@ -5852,6 +5852,30 @@
           "target": "components/okui/tool.tsx"
         }
       ]
+    },
+    {
+      "name": "confirmation",
+      "type": "registry:component",
+      "title": "Confirmation",
+      "description": "The question a model asks a person before it runs a tool: what it wants to do, and Allow, Always allow or Deny, then one quiet line that keeps the answer. Allow carries data-agent-confirm so an agent that drives the page does not press it for the person. It decides nothing and runs nothing: you hear the answer in a callback.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-close-circle",
+        "@okui/icon-shield-lock"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/confirmation.tsx",
+          "type": "registry:component",
+          "target": "components/okui/confirmation.tsx"
+        }
+      ]
     }
   ]
 }

@@ -278,6 +278,26 @@ export type ToolMessages = {
   errorLabel: string;
 };
 
+export type ConfirmationMessages = {
+  /** Before the tool's name while a person is asked: "Allow running search_files". */
+  requested: string;
+  /** The same once it was allowed. */
+  approved: string;
+  /** The same once it was denied. */
+  denied: string;
+  /** Ends the question: "?" */
+  question: string;
+  allow: string;
+  alwaysAllow: string;
+  deny: string;
+  /** Said under an answer that allowed it for good. */
+  alwaysAllowed: string;
+  /** The answer in one word, said after a title of your own: "Allowed". */
+  answerAllowed: string;
+  /** The same for a denial: "Denied". */
+  answerDenied: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1226,6 +1246,7 @@ export type Messages = {
   attachment: AttachmentMessages;
   reasoning: ReasoningMessages;
   tool: ToolMessages;
+  confirmation: ConfirmationMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2319,6 +2340,18 @@ export const en: Messages = {
     outputLabel: "Output",
     errorLabel: "Error",
   },
+  confirmation: {
+    requested: "Allow running",
+    approved: "Allowed running",
+    denied: "Denied running",
+    question: "?",
+    allow: "Allow",
+    alwaysAllow: "Always allow",
+    deny: "Deny",
+    alwaysAllowed: "Always allowed",
+    answerAllowed: "Allowed",
+    answerDenied: "Denied",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3253,6 +3286,18 @@ export const ar: Messages = {
     inputLabel: "المدخل",
     outputLabel: "المخرج",
     errorLabel: "الخطأ",
+  },
+  confirmation: {
+    requested: "السماح بتشغيل",
+    approved: "سُمح بتشغيل",
+    denied: "رُفض تشغيل",
+    question: "؟",
+    allow: "سماح",
+    alwaysAllow: "السماح دائمًا",
+    deny: "رفض",
+    alwaysAllowed: "مسموح دائمًا",
+    answerAllowed: "سُمح",
+    answerDenied: "رُفض",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

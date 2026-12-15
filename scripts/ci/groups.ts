@@ -439,6 +439,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   attachment: ["a11y"],
   reasoning: ["a11y"],
   tool: ["a11y"],
+  confirmation: ["a11y"],
   waterfall: ["a11y"],
 };
 
