@@ -5679,6 +5679,38 @@
           "target": "lib/okui/markdown.ts"
         }
       ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "One turn of a conversation: a person's turn as a fill at the end of the line and the reply of a model flat and full width, each in the direction of its own text, with an avatar, a header and footer, actions that show on hover or focus and always on touch, copy, good and bad response, a pending dots indicator, a notice for a failed or stopped turn, and a picker between versions of a turn.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/avatar",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/toggle",
+        "@okui/tooltip",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right",
+        "@okui/icon-copy",
+        "@okui/icon-thumbs-down",
+        "@okui/icon-thumbs-up"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/message.tsx",
+          "type": "registry:component",
+          "target": "components/okui/message.tsx"
+        }
+      ]
     }
   ]
 }

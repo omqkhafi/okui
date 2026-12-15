@@ -370,6 +370,7 @@ describe("navigation and search", () => {
         "/docs/components/timeline",
         "/docs/components/trace",
         "/docs/components/markdown",
+        "/docs/components/message",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",

@@ -1,0 +1,137 @@
+---
+title: Message
+description: "Message is one turn of a conversation: a person's turn as a fill at the end of the line and the reply of a model flat and full width, each in the direction of its own text, with an avatar, a header and footer, actions that show on hover or focus and always on touch, copy, good and bad response, a pending indicator, a notice for a failed or stopped turn, and a picker between versions of a turn."
+kind: component
+group: components
+order: 37.7
+category: display
+status: beta
+item: message
+example: message/overview
+related:
+  - /docs/components/markdown
+  - /docs/components/trace
+  - /docs/components/avatar
+---
+
+## Usage {/* #usage */}
+
+Message is one turn of a conversation, and the pieces around it. It does not hold the list of turns, the field you type in or the logic of a chat; it draws one turn, and what belongs to it, well. Put a `Message` for each turn in a list you own, and a `MessageContent` in it.
+
+A person's turn (`from="user"`) is a fill that sits at the end of the line and is at most 80% wide. The reply of a model (`from="assistant"`) is flat and takes the whole width, because it is long and holds blocks: Markdown, a Trace, code. Each takes the direction of its own text, so an Arabic question and an English answer each sit on their own side of one page.
+
+Around the content there are a header (`MessageHeader` with a `MessageAvatar` and a name), a footer, and `MessageActions`, which holds icon buttons: `MessageCopy`, `MessageFeedback`, `MessageBranches`, and any `MessageAction` you give it. Actions show while the pointer is over the turn or focus is in it, and always on a touch screen.
+
+Installing Message also installs Foundation, Avatar, Button, Icon, Loader, Toggle and Tooltip. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Markdown } from "@/components/okui/markdown";
+import {
+  Message,
+  MessageActions,
+  MessageContent,
+  MessageCopy,
+  MessageFeedback,
+} from "@/components/okui/message";
+
+<Message from="assistant" status={status}>
+  <MessageContent>
+    <Markdown streaming={status === "streaming"}>{reply}</Markdown>
+  </MessageContent>
+  <MessageActions>
+    <MessageCopy text={reply} />
+    <MessageFeedback onValueChange={send} />
+  </MessageActions>
+</Message>;
+```
+
+## API reference {/* #api */}
+
+### Message {/* #api-message */}
+
+The turn. It is an `article`, and also takes the props of `article`.
+
+<PropsTable>
+
+| Prop         | Type                                                         | Default   | Description                                                                                                                 |
+| ------------ | ------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `from`       | `"user" \| "assistant"`                                      | required  | Whose turn it is. A person's is a fill at the end; a model's is flat and full width.                                        |
+| `status`     | `"pending" \| "streaming" \| "done" \| "error" \| "stopped"` | `"done"`  | Where it stands. `pending` and `streaming` set `aria-busy`; every value is `data-status`.                                   |
+| `aria-label` | `string`                                                     | by `from` | The name a screen reader hears for the turn. Defaults to "You" or "Assistant" in the page's language; pass a person's name. |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+| Part              | What it is                                                                                                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MessageContent`  | The text of the turn. A person's is a fill with the direction of its own letters; a model's is flat. Holds text, Markdown or any block.                          |
+| `MessageHeader`   | A row for a `MessageAvatar` and a name.                                                                                                                          |
+| `MessageAvatar`   | An Avatar of the person or the model: `name` (required, gives the initials and the name) and `src`.                                                              |
+| `MessageFooter`   | A row of small text under the turn, such as the time or the model used.                                                                                          |
+| `MessageActions`  | The group of icon buttons. `reveal`: `hover` (default) shows them on hover and focus, and always on touch; `always` keeps them in view. `label` names the group. |
+| `MessageAction`   | One icon button. `label` (required) is its tooltip and its name; the child is an `Icon`. It takes the props of `Button`.                                         |
+| `MessageCopy`     | Copies `text`, shows a check for a moment and says "Copied". `onCopy` is called with the text.                                                                   |
+| `MessageFeedback` | "Good response" and "Bad response", two toggles of which at most one is on. `value`, `defaultValue` (`"up"`, `"down"` or `null`), `onValueChange`.               |
+| `MessageBranches` | "‹ 2 / 3 ›" between versions of a turn. `count`, `index` (from 0), `defaultIndex`, `onIndexChange`. It shows nothing for one version.                            |
+| `MessagePending`  | Three dots, announced once as "Waiting for a reply", for a turn that has nothing yet.                                                                            |
+| `MessageNotice`   | Says a turn failed (an alert) or was stopped (a status), from `status`. It draws nothing for another status. Children replace the text.                          |
+
+## Overview {/* #overview */}
+
+A conversation of two turns: the question as a fill at the end, the answer flat, with Markdown in it.
+
+<ComponentPreview name="message/overview" />
+
+## Actions {/* #actions */}
+
+Hover the reply or tab into it. Every action is an icon named by a tooltip, and the group is named "Message actions". Copy shows a check for a moment, and the feedback toggles say whether they are on with `aria-pressed`. For the last turn, `reveal="always"` keeps the actions in view.
+
+<ComponentPreview name="message/actions" />
+
+## Versions {/* #versions */}
+
+A turn that was regenerated or edited has versions. `MessageBranches` moves between them; its arrows face the direction of reading, the first version has no way back and the last no way on, and the position is said as "Version 2 of 3" when it changes.
+
+<ComponentPreview name="message/versions" />
+
+## States {/* #states */}
+
+Set `status` as the turn moves. While it is `pending` or `streaming` the turn is busy for a screen reader. `MessagePending` shows three dots before the first words, and `MessageNotice` says that a turn failed or was stopped, keeping the words it had.
+
+<ComponentPreview name="message/states" />
+
+## Accessibility {/* #accessibility */}
+
+- A turn is an `article` named "You" or "Assistant" (or the name you pass), so a screen reader moving by article hears whose turn it is.
+- A turn that is `pending` or `streaming` has `aria-busy`. Message itself announces nothing while text arrives; in a chat, the list that holds the turns is the one live region.
+- Every action is a button with a name, given by its tooltip on hover and on keyboard focus. Actions stay in the tab order while hidden, and showing on focus means a keyboard user never loses them.
+- Hover is never the only way: on a touch screen the actions are always shown.
+- The feedback toggles say whether they are on with `aria-pressed`. A copy says "Copied" once, to a screen reader as well.
+- A failed turn is an alert, and a stopped one is a status.
+
+## RTL {/* #rtl */}
+
+A person's turn sits at the end of the line, which is the left in Arabic, and takes the direction of its own letters, so an English message in an Arabic page reads left to right inside its fill. A model's reply is full width and its blocks take their own direction (see Markdown). The arrows of the versions face the direction of reading, and every space between parts is logical.
+
+## FAQ {/* #faq */}
+
+### Does Message hold the list of turns or the field to type in? {/* #faq-1 */}
+
+No. It draws one turn and what belongs to it. The list that holds the turns, with its scrolling, and the field that sends are separate parts of a chat.
+
+### How do I show a streaming reply? {/* #faq-2 */}
+
+Put a `Markdown` in `MessageContent`, pass it the text so far with `streaming`, and set the turn's `status` to `streaming`. When the reply ends, set the status to `done`.
+
+### Why does a person's turn have a fill and a model's not? {/* #faq-3 */}
+
+A person's turn is short and its fill tells whose it is at a glance. A model's reply is long and holds blocks, so it takes the whole width with no fill behind it.
+
+### Can the actions always show? {/* #faq-4 */}
+
+Yes: `reveal="always"`. They always show on a touch screen without it, and on hover or focus elsewhere.

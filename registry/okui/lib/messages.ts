@@ -204,6 +204,29 @@ export type MarkdownMessages = {
   taskTodo: string;
 };
 
+export type MessageMessages = {
+  /** The names of the two kinds of turn, for a screen reader moving by article. */
+  you: string;
+  assistant: string;
+  /** The name of the group of actions under a turn. */
+  actions: string;
+  copy: string;
+  copied: string;
+  goodResponse: string;
+  badResponse: string;
+  /** The group of arrows and the position that moves between versions of a turn. */
+  versions: string;
+  previousVersion: string;
+  nextVersion: string;
+  /** "2 of 3": the version that is shown. */
+  versionOf: (position: number, total: number) => string;
+  /** Said once while a turn waits for its first words. */
+  pending: string;
+  /** The notices of a turn that did not finish. */
+  error: string;
+  stopped: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1146,6 +1169,7 @@ export type Messages = {
   table: TableMessages;
   trace: TraceMessages;
   markdown: MarkdownMessages;
+  message: MessageMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2198,6 +2222,22 @@ export const en: Messages = {
     taskDone: "Done",
     taskTodo: "Not done",
   },
+  message: {
+    you: "You",
+    assistant: "Assistant",
+    actions: "Message actions",
+    copy: "Copy",
+    copied: "Copied",
+    goodResponse: "Good response",
+    badResponse: "Bad response",
+    versions: "Versions",
+    previousVersion: "Previous version",
+    nextVersion: "Next version",
+    versionOf: (position, total) => `Version ${position} of ${total}`,
+    pending: "Waiting for a reply",
+    error: "Something went wrong.",
+    stopped: "Stopped.",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3091,6 +3131,22 @@ export const ar: Messages = {
     table: "جدول",
     taskDone: "تمت",
     taskTodo: "لم تتم",
+  },
+  message: {
+    you: "أنت",
+    assistant: "المساعد",
+    actions: "إجراءات الرسالة",
+    copy: "نسخ",
+    copied: "تم النسخ",
+    goodResponse: "ردّ جيد",
+    badResponse: "ردّ سيئ",
+    versions: "النسخ",
+    previousVersion: "النسخة السابقة",
+    nextVersion: "النسخة التالية",
+    versionOf: (position, total) => `النسخة ${position} من ${total}`,
+    pending: "في انتظار الردّ",
+    error: "حدث خطأ ما.",
+    stopped: "تم الإيقاف.",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
