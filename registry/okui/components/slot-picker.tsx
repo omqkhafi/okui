@@ -52,14 +52,14 @@ type SlotPickerProps = {
   "aria-describedby"?: string;
 };
 
-// A day or a time is a card the size of its content, with the edge every choice has. The chosen one
-// takes the text color for its edge and the accent for its fill, so it shows on any surface.
+// A day or a time is a card the size of its content: a flat fill with no edge. The chosen one takes
+// the text color as its fill, with its text inverted.
 const TILE = [
-  "ok-text ok-focus-ring ok-press relative flex min-w-0 flex-col items-center justify-center gap-1",
-  "rounded-(--ok-radius-control) border border-(--ok-edge) bg-transparent p-2 text-center text-foreground outline-transparent",
+  "group/tile ok-text ok-focus-ring ok-press relative flex min-w-0 flex-col items-center justify-center gap-1",
+  "rounded-(--ok-radius-control) border border-transparent bg-muted p-2 text-center text-foreground outline-transparent contrast-more:border-(--ok-edge)",
   "[--ok-edge:var(--border-strong,var(--border))]",
   "transition-[transform,background-color,border-color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "not-data-checked:hover:bg-accent data-checked:border-foreground data-checked:bg-accent data-checked:ring-1 data-checked:ring-foreground",
+  "not-data-checked:hover:bg-accent data-checked:bg-foreground data-checked:text-background data-checked:[&_*]:text-background",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
 ].join(" ");
 
@@ -308,12 +308,12 @@ function SlotPicker({
                   {ratio === undefined ? null : (
                     <span
                       aria-hidden="true"
-                      className="h-1 w-full overflow-hidden rounded-full bg-foreground/10"
+                      className="h-1 w-full overflow-hidden rounded-full bg-foreground/10 group-data-checked/tile:bg-background/25"
                     >
                       <span
                         data-low={ratio <= 1 / 3 ? "" : undefined}
                         data-enter={enter}
-                        className="ok-grow block h-full rounded-full bg-foreground transition-[inline-size] duration-(--ok-dur-draw) ease-(--ok-ease-out) data-low:bg-destructive"
+                        className="ok-grow block h-full rounded-full bg-foreground transition-[inline-size] duration-(--ok-dur-draw) ease-(--ok-ease-out) group-data-checked/tile:bg-background data-low:bg-destructive group-data-checked/tile:data-low:bg-destructive"
                         style={{ inlineSize: `${Math.round(ratio * 100)}%` }}
                       />
                     </span>
