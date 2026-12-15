@@ -167,6 +167,8 @@ type CodeProps = Omit<React.ComponentProps<"section">, "children" | "onCopy"> & 
   icon?: IconSource | false;
   /** Cuts a longer source to this many lines, with a button that shows the rest. */
   maxLines?: number;
+  /** A button at the end of the header that folds the block to its header, and opens it again. */
+  foldable?: boolean;
   /** Stops the block at this height (pixels, or any CSS length) and scrolls the rest. */
   maxHeight?: number | string;
   /** Takes the place of the file name, for tabs of your own. `false` leaves the header out. */
@@ -223,6 +225,7 @@ function Code({
   language = "tsx",
   icon,
   maxLines,
+  foldable = false,
   maxHeight,
   header,
   toolbar,
@@ -263,6 +266,7 @@ function Code({
   const collapsible = maxLines !== undefined && maxLines > 0 && lines.length > maxLines;
   const [expanded, setExpanded] = React.useState(false);
   const open = !collapsible || expanded;
+  const [folded, setFolded] = React.useState(false);
   const [wrapState, setWrapState] = React.useState<boolean>();
   const wrapped = wrapState ?? wrap;
 
@@ -456,6 +460,28 @@ function Code({
       >
         <Icon icon={copy === "done" ? CheckIcon : CopyIcon} />
       </Hint>
+      {foldable ? (
+        <Hint
+          label={folded ? messages.codeUnfold : messages.codeFold}
+          control={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-expanded={!folded}
+              aria-controls={id}
+              onClick={() => setFolded((value) => !value)}
+            />
+          }
+        >
+          <Icon
+            icon={ChevronDownIcon}
+            className={cn(
+              "transition-transform motion-reduce:transition-none",
+              !folded && "rotate-180",
+            )}
+          />
+        </Hint>
+      ) : null}
       <span role="status" className="sr-only">
         {addedState === "done"
           ? messages.codeCopiedAdded
@@ -502,7 +528,8 @@ function Code({
           className={cn(
             "flex items-center justify-between gap-2",
             // The row is as tall as its buttons, with a little air; a taller one only pushes the code down.
-            panel ? "min-h-7 pb-1.5 ps-2" : "min-h-9 py-1 ps-3 pe-1",
+            panel ? "min-h-7 ps-2" : "min-h-9 py-1 ps-3 pe-1",
+            panel && !folded && "pb-1.5",
           )}
         >
           {header ?? (
@@ -539,19 +566,23 @@ function Code({
         </header>
       )}
       {toolbar ? (
-        <div data-slot="code-toolbar" className={panel ? "pb-2" : "px-1.5 pt-1.5"}>
+        <div data-slot="code-toolbar" hidden={folded} className={panel ? "pb-2" : "px-1.5 pt-1.5"}>
           {toolbar}
         </div>
       ) : null}
       <div
         data-slot="code-panel"
-        className={cn(panel && "overflow-hidden rounded-(--ok-radius-surface) bg-background")}
+        hidden={folded}
+        className={cn(
+          "relative",
+          panel && "overflow-hidden rounded-(--ok-radius-surface) bg-background",
+        )}
       >
         <motion.div
           className={cn(
             "overflow-hidden",
             small ? "text-xs" : "text-[0.8125rem]",
-            !open && "[mask-image:linear-gradient(to_bottom,black_calc(100%-1.25rem),transparent)]",
+            !open && "[mask-image:linear-gradient(to_bottom,black_calc(100%-3.5rem),transparent)]",
           )}
           style={{ height }}
         >
@@ -636,28 +667,35 @@ function Code({
           </pre>
         </motion.div>
         {collapsible ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            fullWidth
-            aria-expanded={expanded}
-            aria-controls={id}
-            className="rounded-none aria-expanded:bg-transparent"
-            onClick={() => setExpanded((value) => !value)}
+          // A pill over the faded end of the source while it is cut, and under it once it is open.
+          <div
+            className={cn(
+              "flex justify-center",
+              expanded ? "pb-3" : "pointer-events-none absolute inset-x-0 bottom-3",
+            )}
           >
-            {expanded ? messages.codeShowLess : messages.codeShowAll(lines.length)}
-            <Icon
-              icon={ChevronDownIcon}
-              className={cn(
-                "transition-transform motion-reduce:transition-none",
-                expanded && "rotate-180",
-              )}
-            />
-          </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-expanded={expanded}
+              aria-controls={id}
+              className="pointer-events-auto"
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? messages.codeShowLess : messages.codeShowAll(lines.length)}
+              <Icon
+                icon={ChevronDownIcon}
+                className={cn(
+                  "transition-transform motion-reduce:transition-none",
+                  expanded && "rotate-180",
+                )}
+              />
+            </Button>
+          </div>
         ) : null}
       </div>
       {footer ? (
-        <div data-slot="code-footer" className={panel ? "px-2 pt-2" : "px-3 pb-3"}>
+        <div data-slot="code-footer" hidden={folded} className={panel ? "px-2 pt-2" : "px-3 pb-3"}>
           {footer}
         </div>
       ) : null}

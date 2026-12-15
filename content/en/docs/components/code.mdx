@@ -191,6 +191,7 @@ The header and the tabs follow the direction of the page. The source, its number
 | `focusLines`     | `CodeLineRange[]`                                        | none        | Dims and blurs every other line until the pointer is over the block or it has the focus.    |
 | `prompt`         | `boolean`                                                | `false`     | Puts `$` before each command of a shell source, not before a comment or a continued line.   |
 | `maxLines`       | `number`                                                 | none        | Cuts a longer source to this many lines, with a button that shows the rest.                 |
+| `foldable`       | `boolean`                                                | `false`     | A button at the end of the header that folds the block to its header and opens it again.    |
 | `maxHeight`      | `number \| string`                                       | none        | Stops the block at this height and scrolls the rest.                                        |
 | `status`         | `"streaming" \| "complete"`                              | none        | `streaming` while the code is being written: the header says so and the end is followed.    |
 | `wrap`           | `boolean`                                                | `false`     | Wraps long lines instead of scrolling them.                                                 |

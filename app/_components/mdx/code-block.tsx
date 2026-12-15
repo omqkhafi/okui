@@ -13,6 +13,7 @@ export function CodeBlock({
   title,
   lines,
   maxLines,
+  foldable = false,
   panel = false,
   className,
 }: {
@@ -22,6 +23,8 @@ export function CodeBlock({
   lines?: string;
   /** Longer than this, the block is cut with a button that shows the rest. */
   maxLines?: number;
+  /** A button in the header that folds the block to the header. */
+  foldable?: boolean;
   /** A card with the code on a panel, as the examples show it. */
   panel?: boolean;
   className?: string;
@@ -31,9 +34,11 @@ export function CodeBlock({
       code={code}
       language={lang}
       filename={title}
-      header={title !== undefined}
+      // `false` puts the actions in the corner; `undefined` is the default header with the file name.
+      header={title === undefined ? false : undefined}
       highlightLines={lines ? lines.split(",").map(Number) : undefined}
       maxLines={maxLines}
+      foldable={foldable}
       variant={panel ? "panel" : "soft"}
       className={cn("my-5", className)}
     />

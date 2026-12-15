@@ -317,6 +317,8 @@ export type Messages = {
   codeLabel: (name: string) => string;
   codeShowAll: (lines: number) => string;
   codeShowLess: string;
+  codeFold: string;
+  codeUnfold: string;
   codeDownload: string;
   codeWrap: string;
   codeWriting: string;
@@ -1620,6 +1622,8 @@ export const en: Messages = {
   codeLabel: (name) => `${name} source code`,
   codeShowAll: (lines) => `Show all ${enCount.format(lines)} lines`,
   codeShowLess: "Show fewer lines",
+  codeFold: "Hide code",
+  codeUnfold: "Show code",
   codeDownload: "Download code",
   codeWrap: "Wrap lines",
   codeWriting: "Writing",
@@ -2444,6 +2448,8 @@ export const ar: Messages = {
   codeLabel: (name) => `الكود المصدري: ${name}`,
   codeShowAll: (lines) => `عرض كل الأسطر (${arCount.format(lines)})`,
   codeShowLess: "عرض أسطر أقل",
+  codeFold: "إخفاء الكود",
+  codeUnfold: "إظهار الكود",
   codeDownload: "تنزيل الكود",
   codeWrap: "التفاف الأسطر",
   codeWriting: "قيد الكتابة",

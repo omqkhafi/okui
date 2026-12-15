@@ -353,4 +353,11 @@ describe("CodeCommand", () => {
     expect(custom).not.toBe(on);
     expect(none).not.toContain("size-4 shrink-0 text-muted-foreground");
   });
+
+  test("foldable adds a button that names itself and controls the source", () => {
+    const html = renderToStaticMarkup(<Code code="a" foldable />);
+    expect(html).toContain(">Hide code</div>");
+    expect(html).toMatch(/aria-expanded="true"[^>]*aria-controls="/);
+    expect(renderToStaticMarkup(<Code code="a" />)).not.toContain("Hide code");
+  });
 });

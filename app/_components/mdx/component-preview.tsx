@@ -63,6 +63,7 @@ export function ComponentPreview({
           lang="tsx"
           title={exampleFile(name, locale).split("/")[1]!}
           maxLines={COLLAPSE_AFTER}
+          foldable
           panel
           className="my-0"
         />
