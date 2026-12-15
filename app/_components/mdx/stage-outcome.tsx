@@ -6,7 +6,11 @@ import { createContext, useContext } from "react";
 import { Button } from "@/components/okui/button";
 import { Code } from "@/components/okui/code";
 import { Icon } from "@/components/okui/icon";
+import { useMessages } from "@/hooks/okui/use-messages";
+import { useCopy } from "@/hooks/okui/use-micro-interaction";
+import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
+import { CopyIcon } from "@/lib/okui/icons/copy";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
@@ -29,6 +33,8 @@ export function StageOutcome({ locale, title }: { locale: Locale; title: string 
   const state = useContext(StageOutcomeContext);
   if (!state) return null;
   const m = siteMessages[locale];
+  const messages = useMessages();
+  const { copied, copy } = useCopy();
   const { open, setOpen, result } = state;
   return (
     <div
@@ -39,21 +45,33 @@ export function StageOutcome({ locale, title }: { locale: Locale; title: string 
     >
       <div className="flex min-h-9 items-center justify-between py-1 ps-3 pe-1">
         <span className="text-sm font-medium">{m.outcome}</span>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-expanded={open}
-          aria-label={open ? m.hideOutcome : m.showOutcome}
-          onClick={() => setOpen(!open)}
-        >
-          <Icon
-            icon={ChevronDownIcon}
-            className={cn(
-              "transition-transform motion-reduce:transition-none",
-              open && "rotate-180",
-            )}
-          />
-        </Button>
+        <div className="flex items-center gap-1">
+          {result === null ? null : (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={copied ? messages.codeCopied : messages.codeCopy}
+              onClick={() => void copy(result)}
+            >
+              <Icon icon={copied ? CheckIcon : CopyIcon} />
+            </Button>
+          )}
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-expanded={open}
+            aria-label={open ? m.hideOutcome : m.showOutcome}
+            onClick={() => setOpen(!open)}
+          >
+            <Icon
+              icon={ChevronDownIcon}
+              className={cn(
+                "transition-transform motion-reduce:transition-none",
+                open && "rotate-180",
+              )}
+            />
+          </Button>
+        </div>
       </div>
       {open ? (
         <output className="block">
@@ -67,7 +85,7 @@ export function StageOutcome({ locale, title }: { locale: Locale; title: string 
               size="sm"
               wrap
               header={false}
-              className="bg-transparent"
+              className="bg-transparent [&_[data-slot=code-actions]]:hidden"
             />
           )}
         </output>
