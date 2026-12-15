@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { iconImports, iconOfItem, ownDependencies } from "../../app/_lib/icon-items";
 import { themeItems } from "../../app/_lib/theme-gen";
-import { syncRegistry } from "../../scripts/registry-sync";
+import { packageVersions, pinDependencies, syncRegistry } from "../../scripts/registry-sync";
 import { root } from "./helpers/files";
 
 type Item = {
@@ -18,6 +18,9 @@ type Item = {
   css?: unknown;
   cssVars?: unknown;
 };
+
+const manifest = await Bun.file(`${root}/package.json`).json();
+const MOTION = `motion@${manifest.dependencies.motion}`;
 
 const registry: { items: Item[] } = await Bun.file(`${root}/registry.json`).json();
 // The icons an item draws are dependencies of their own, checked for every item in one test below; the
@@ -261,7 +264,7 @@ describe("registry items", () => {
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
     expect(sdk("checkbox")).toEqual(["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"]);
     expect(sdk("radio")).toEqual(sdk("checkbox"));
-    expect(byName["radio"]?.dependencies).toContain("motion@15.0.1");
+    expect(byName["radio"]?.dependencies).toContain(MOTION);
     expect(byName["checkbox"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(
       false,
     );
@@ -278,7 +281,7 @@ describe("registry items", () => {
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
     expect(sdk("switch")).toEqual(["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"]);
     expect(sdk("toggle")).toEqual(sdk("switch"));
-    expect(byName["switch"]?.dependencies).toContain("motion@15.0.1");
+    expect(byName["switch"]?.dependencies).toContain(MOTION);
     expect(byName["toggle"]?.dependencies).toContain("class-variance-authority@0.7.1");
     // The toggle is CSS only: no motion in its item.
     expect(byName["toggle"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(false);
@@ -298,7 +301,7 @@ describe("registry items", () => {
     expect(sdk("separator")).toEqual(["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"]);
     expect(sdk("badge")).toEqual(sdk("separator"));
     expect(byName["badge"]?.dependencies).toContain("class-variance-authority@0.7.1");
-    expect(byName["badge"]?.dependencies).toContain("motion@15.0.1");
+    expect(byName["badge"]?.dependencies).toContain(MOTION);
     // Separator has nothing to animate or to vary.
     expect(byName["separator"]?.dependencies).toEqual(sdk("separator"));
   });
@@ -308,7 +311,7 @@ describe("registry items", () => {
       "@okui/foundation",
       "@okui/feedback",
     ]);
-    expect(byName["countdown"]?.dependencies).toEqual(["motion@15.0.1"]);
+    expect(byName["countdown"]?.dependencies).toEqual([MOTION]);
     expect(byName["countdown"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/countdown.tsx",
       "components/okui/countdown-animated.tsx",
@@ -447,7 +450,7 @@ describe("registry items", () => {
     expect(byName["expanding-search"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
-      "motion@15.0.1",
+      MOTION,
     ]);
     expect(byName["expanding-search"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/expanding-search.tsx",
@@ -524,10 +527,7 @@ describe("registry items", () => {
       "@okui/icon",
       "@okui/button",
     ]);
-    expect(byName["alert"]?.dependencies).toEqual([
-      "class-variance-authority@0.7.1",
-      "motion@15.0.1",
-    ]);
+    expect(byName["alert"]?.dependencies).toEqual(["class-variance-authority@0.7.1", MOTION]);
     expect(byName["alert"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/alert.tsx",
     ]);
@@ -544,7 +544,7 @@ describe("registry items", () => {
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
       "class-variance-authority@0.7.1",
-      "motion@15.0.1",
+      MOTION,
     ]);
     expect(byName["announcement-bar"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/announcement-bar.tsx",
@@ -580,7 +580,7 @@ describe("registry items", () => {
       "@okui/icon",
       "@okui/button",
     ]);
-    expect(byName["confirm-button"]?.dependencies).toEqual(["motion@15.0.1"]);
+    expect(byName["confirm-button"]?.dependencies).toEqual([MOTION]);
     expect(byName["confirm-button"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/confirm-button.tsx",
       "lib/okui/confirm-button.ts",
@@ -598,7 +598,7 @@ describe("registry items", () => {
     expect(byName["morph-select"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
-      "motion@15.0.1",
+      MOTION,
     ]);
     expect(byName["morph-select"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/morph-select.tsx",
@@ -612,10 +612,7 @@ describe("registry items", () => {
       "@okui/icon",
       "@okui/button",
     ]);
-    expect(byName["empty-state"]?.dependencies).toEqual([
-      "class-variance-authority@0.7.1",
-      "motion@15.0.1",
-    ]);
+    expect(byName["empty-state"]?.dependencies).toEqual(["class-variance-authority@0.7.1", MOTION]);
     expect(byName["empty-state"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/empty-state.tsx",
     ]);
@@ -631,7 +628,7 @@ describe("registry items", () => {
     expect(byName["tag-input"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
-      "motion@15.0.1",
+      MOTION,
     ]);
     expect(byName["tag-input"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/tag-input.tsx",
@@ -648,10 +645,7 @@ describe("registry items", () => {
       "@okui/select",
       "@okui/loader",
     ]);
-    expect(byName["inline-edit"]?.dependencies).toEqual([
-      "@ui-sdk/core@0.1.0-beta.25",
-      "motion@15.0.1",
-    ]);
+    expect(byName["inline-edit"]?.dependencies).toEqual(["@ui-sdk/core@0.1.0-beta.25", MOTION]);
     expect(byName["inline-edit"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/inline-edit.tsx",
       "lib/okui/inline-edit.ts",
@@ -725,7 +719,7 @@ describe("registry items", () => {
     expect(byName["segmented"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
-      "motion@15.0.1",
+      MOTION,
     ]);
     expect(byName["segmented"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/segmented.tsx",
@@ -742,7 +736,7 @@ describe("registry items", () => {
     expect(byName["waterfall"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
-      "motion@15.0.1",
+      MOTION,
     ]);
     expect(byName["waterfall"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/waterfall.tsx",
@@ -876,5 +870,30 @@ describe("registry.json is in sync with registry/okui/styles", () => {
 
   test("the foundation item carries the ui-sdk layer line first", () => {
     expect(Object.keys(byName["foundation"]?.css as object)[0]).toBe("@layer ui-sdk, ok");
+  });
+
+  test("every pinned dependency is the version package.json holds", () => {
+    const versions = packageVersions();
+    const pinned = registry.items.flatMap((item) =>
+      (item.dependencies ?? []).map((entry) => ({ item: item.name, entry })),
+    );
+    expect(pinned.length).toBeGreaterThan(0);
+    for (const { item, entry } of pinned) {
+      const at = entry.lastIndexOf("@");
+      const name = entry.slice(0, at);
+      if (versions[name] === undefined) continue;
+      expect(`${item}: ${entry}`).toBe(`${item}: ${name}@${versions[name]}`);
+    }
+  });
+
+  test("pinDependencies takes the version of package.json, keeps what it does not list and refuses a range", () => {
+    expect(
+      pinDependencies(["motion@1.0.0", "other@2.0.0", "@scope/pkg@1.0.0"], {
+        motion: "1.2.3",
+        "@scope/pkg": "4.5.6-beta.1",
+      }),
+    ).toEqual(["motion@1.2.3", "other@2.0.0", "@scope/pkg@4.5.6-beta.1"]);
+    expect(pinDependencies(undefined, {})).toBeUndefined();
+    expect(() => pinDependencies(["motion@1.0.0"], { motion: "^1.2.3" })).toThrow("exact");
   });
 });

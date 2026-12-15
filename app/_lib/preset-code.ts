@@ -20,15 +20,23 @@
 // decodes. Under sharp, which draws no radius, `max` is written as `xlarge`.
 //
 // Version 2 adds depth. It is version 1 with `2` in front, and says that the depth is the opposite of
-// the variant's own (only soft has it). A look that keeps the variant's own depth is still written as
-// version 1, so no earlier code changes.
+// the variant's own as it was when the version was made: only soft had depth, so a v2 soft code is
+// depth off and a v2 bare code is depth on. That rule is frozen (V2_OWN_DEPTH below) and no longer
+// written: the flat style gave no variant a depth of its own, so `hasOwnDepth` cannot say what a v2
+// code meant. Version 3 says the depth is on. A look without depth is version 1, so no earlier code
+// changes.
 import { DEFAULT_LOOK } from "../../registry/okui/lib/look";
 import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { SITE_URL } from "./site";
 
 export const PRESET_VERSION = 1;
-/** The version of a code whose depth is not the variant's own. */
-export const DEPTH_VERSION = 2;
+/** Frozen: the codes of this version flip the depth the variants had before the flat style. */
+export const OPPOSITE_DEPTH_VERSION = 2;
+/** The version of a code whose depth is on. */
+export const DEPTH_VERSION = 3;
+
+/** What version 2 meant by a variant's own depth, when only soft had one. Never changes. */
+const V2_OWN_DEPTH = (variant: string): boolean => variant === "soft";
 
 export type PresetShape = "rounded" | "sharp";
 export type PresetRadius = "small" | "medium" | "large" | "xlarge" | "max";
@@ -177,7 +185,7 @@ export function encodePreset(choice: PresetLook): string {
   let core = 0;
   for (let i = digits.length - 1; i >= 0; i--) core = core * CORE_RADICES[i]! + digits[i]!;
   const own = hasOwnDepth(V1.variant[index(V1.variant, choice.variant)]!);
-  const version = (choice.depth ?? own) === own ? PRESET_VERSION : DEPTH_VERSION;
+  const version = choice.depth === true && !own ? DEPTH_VERSION : PRESET_VERSION;
   let body = `${version}${toDigits(core, CORE_LENGTH)}`;
   if (choice.tint) {
     const hue = Math.min(Math.max(Math.round(choice.tint.hue), 0), 360);
@@ -203,7 +211,7 @@ export function decodePreset(input: string): DecodeResult {
   }
   if (!/^[0-9a-z]+$/.test(code)) return fail("not an OKUI preset code");
   const version = Number(code[0]);
-  if (version !== PRESET_VERSION && version !== DEPTH_VERSION) {
+  if (![PRESET_VERSION, OPPOSITE_DEPTH_VERSION, DEPTH_VERSION].includes(version)) {
     return fail(`unsupported preset version "${code[0]}"`);
   }
   const body = code.slice(0, -1);
@@ -254,7 +262,12 @@ export function decodePreset(input: string): DecodeResult {
       radius: shape === MAX_SHAPE ? "max" : V1.radius[radius]!,
       variant: variantOf(variant),
       ring: V1.ring[ring]!,
-      depth: version === DEPTH_VERSION ? !hasOwnDepth(variantOf(variant)) : null,
+      depth:
+        version === DEPTH_VERSION
+          ? true
+          : version === OPPOSITE_DEPTH_VERSION
+            ? !V2_OWN_DEPTH(variantOf(variant))
+            : null,
       theme: null,
       dir: null,
       base: tint ? DEFAULT_PRESET.base : V1.base[baseIndex]!,
