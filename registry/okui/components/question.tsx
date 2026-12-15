@@ -276,7 +276,7 @@ function Question({
           aria-keyshortcuts={index < 9 ? String(index + 1) : undefined}
           data-agent-confirm={messages.confirmByPerson}
           data-recommended={option.recommended ? "" : undefined}
-          className="h-auto min-h-9 w-full min-w-0 justify-start gap-3 py-2 text-start font-normal"
+          className="h-auto min-h-9 w-full min-w-0 justify-start gap-3 py-2 text-start font-normal *:data-[slot=button-content]:w-full *:data-[slot=button-content]:justify-start *:data-[slot=button-content]:gap-3"
           onClick={() => choose(option)}
         >
           {index < 9 ? (
