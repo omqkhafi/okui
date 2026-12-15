@@ -89,8 +89,13 @@ for (const locale of LOCALES) {
     await open(page, `/${locale}`);
     await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog", { name: t.search });
+    await expect(dialog.getByRole("option").first()).toBeVisible();
+    expect(await violations(page)).toEqual([]);
     await dialog.getByRole("combobox").fill(locale === "en" ? "icon" : "الأيقونة");
     await expect(dialog.getByRole("option").first()).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await dialog.getByRole("combobox").fill("zzzz");
+    await expect(dialog.getByRole("option")).toHaveCount(0);
     expect(await violations(page)).toEqual([]);
   });
 

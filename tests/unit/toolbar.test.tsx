@@ -38,6 +38,24 @@ const classes = (element: string) =>
   attr(element, "class")!.replaceAll("&amp;", "&").replaceAll("&gt;", ">");
 
 describe("Toolbar", () => {
+  test("a shortcut draws key caps after the open label and sets aria-keyshortcuts", () => {
+    const html = server(
+      <Toolbar aria-label="Actions" expandLabels>
+        <ToolbarButton label="Search" shortcut="mod+k">
+          s
+        </ToolbarButton>
+        <ToolbarButton label="Reply">r</ToolbarButton>
+      </Toolbar>,
+    );
+    const search = control(html, "Search");
+    expect(search).toMatch(/aria-keyshortcuts="[^"]*K[^"]*"/i);
+    expect(control(html, "Reply")).not.toContain("aria-keyshortcuts");
+    // The caps are drawn once, inside the button that has them, and are hidden from screen readers
+    // (the button says them in aria-keyshortcuts).
+    expect(html.match(/<kbd\b/g)?.length).toBeGreaterThan(0);
+    expect(html).toMatch(/<kbd[^>]*aria-hidden="true"/);
+  });
+
   test("is a named toolbar with its orientation, and one tab stop", () => {
     const html = server(
       <Toolbar aria-label="Editor">

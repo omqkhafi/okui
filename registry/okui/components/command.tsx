@@ -380,6 +380,25 @@ function CommandStatus({ className, children, ...props }: CommandStatusProps) {
   );
 }
 
+/**
+ * A band under the list for what helps the person using it, such as the keys that move, open and
+ * close it, drawn with `Kbd`. It is a step off the surface's fill, with no line, and a line returns
+ * under more contrast. Put it last in the Command, outside the list, so it stays while the list
+ * scrolls. It is not part of the search or of the arrow keys.
+ */
+function CommandFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="command-footer"
+      {...props}
+      className={cn(
+        "flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 bg-foreground/[0.04] px-(--ok-command-gutter) py-2 text-xs text-muted-foreground contrast-more:border-t contrast-more:border-foreground forced-colors:border-t",
+        className,
+      )}
+    />
+  );
+}
+
 /** A group of commands, hidden while none of them shows. Name it with a `CommandGroupLabel`. */
 function CommandGroup(props: React.ComponentProps<typeof CommandGroupPrimitive>) {
   return <CommandGroupPrimitive {...props} />;
@@ -860,6 +879,7 @@ export {
   CommandBreadcrumb,
   CommandDialog,
   CommandEmpty,
+  CommandFooter,
   CommandGroup,
   CommandGroupLabel,
   CommandInput,

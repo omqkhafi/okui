@@ -10,6 +10,7 @@ import {
   CommandBreadcrumb,
   CommandDialog,
   CommandEmpty,
+  CommandFooter,
   CommandGroup,
   CommandGroupLabel,
   CommandInput,
@@ -174,6 +175,29 @@ describe("Command on the server (the real UI SDK)", () => {
     expect(classesOf(tag(server(basic()), "command-empty"))).toContain("empty:hidden");
     expect(source).toContain("messages.noResults");
     expect(source).toContain("messages.loading");
+  });
+
+  test("a footer is a band outside the list, with no line until more contrast", () => {
+    const html = server(
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandItem value="a">A</CommandItem>
+        </CommandList>
+        <CommandFooter aria-hidden="true">keys</CommandFooter>
+      </Command>,
+    );
+    const footer = tag(html, "command-footer");
+    expect(footer).toContain('aria-hidden="true"');
+    const classes = classesOf(footer);
+    expect(classes).toContain("shrink-0");
+    expect(classes).toContain("contrast-more:border-t");
+    // Flat: a step of fill, never a border at rest.
+    expect(classes.join(" ")).not.toMatch(/(^| )border(-t)?( |$)/);
+    // After the list, so the list scrolls above it.
+    expect(html.indexOf('data-slot="command-footer"')).toBeGreaterThan(
+      html.indexOf('data-slot="command-list"'),
+    );
   });
 
   test("the options reach the SDK", () => {

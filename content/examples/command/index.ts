@@ -10,6 +10,7 @@ import ExampleDialog from "./dialog";
 import ExampleDialogController from "./dialog-controller";
 import ExampleDialogSheet from "./dialog-sheet";
 import ExampleFilter from "./filter";
+import ExampleFooter from "./footer";
 import ExampleLinks from "./links";
 import ExampleMultiple from "./multiple";
 import ExampleNormalize from "./normalize";
@@ -32,6 +33,7 @@ export const examples = {
   "dialog-controller": ExampleDialogController,
   "dialog-sheet": ExampleDialogSheet,
   filter: ExampleFilter,
+  footer: ExampleFooter,
   links: ExampleLinks,
   multiple: ExampleMultiple,
   normalize: ExampleNormalize,

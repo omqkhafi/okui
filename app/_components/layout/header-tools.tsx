@@ -19,7 +19,7 @@ import { siteMessages } from "../../_lib/messages";
 import { REPO_URL } from "../../_lib/site";
 import { setSiteSound, useSiteSound } from "../../_lib/site-sound";
 import { setPageTheme, usePageTheme } from "../../_lib/use-theme";
-import { openSearch } from "./search";
+import { openSearch, SEARCH_SHORTCUT } from "./search";
 import { PreviewSettingsMenu, type PreviewSettingsHandle } from "./preview-settings";
 import { useSilent } from "./sound-toggle";
 
@@ -38,7 +38,7 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
   return (
     <div className="site-tools">
       <Toolbar aria-label={m.siteTools} surface="bare" expandLabels spacing={0}>
-        <ToolbarButton label={m.search} onClick={openSearch}>
+        <ToolbarButton label={m.search} shortcut={SEARCH_SHORTCUT} onClick={openSearch}>
           <Icon icon={SearchIcon} />
         </ToolbarButton>
         <ToolbarLink label={m.languageName} href={languageHref}>
