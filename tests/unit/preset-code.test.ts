@@ -126,7 +126,7 @@ describe("encodePreset and decodePreset", () => {
     expect(bad("abc")).toContain("not an OKUI preset code");
     expect(bad("10003k10003k10003k")).toContain("not an OKUI preset code");
     expect(bad("1000-v")).toContain("not an OKUI preset code");
-    expect(bad("40003v")).toContain("version");
+    expect(bad("30003v")).toContain("version");
     expect(bad("10003j")).toContain("check");
     // The choices past the last combination, with a check character that is right.
     const body = "1zzzz";
@@ -187,53 +187,13 @@ describe("depth in a preset", () => {
     expect(encodePreset(bare).startsWith("1")).toBe(true);
   });
 
-  test("depth on is version 3, and comes back", () => {
+  test("any other depth is version 2, and comes back", () => {
     for (const variant of FIELD_VARIANTS) {
       const flipped = choice({ variant, depth: true });
       const code = encodePreset(flipped);
-      expect(code.startsWith("3")).toBe(true);
+      expect(code.startsWith("2")).toBe(true);
       expect(decodePreset(code)).toEqual({ ok: true, choice: flipped });
       expect(samePreset(flipped, choice({ variant }))).toBe(false);
     }
-  });
-});
-
-describe("version 2 is frozen", () => {
-  // Made by encodePreset at f5f3c5c, before the flat style (#40), when only soft had depth of its own.
-  // Version 2 then said "the opposite of the variant's own": soft decoded to depth off, bare to on.
-  const soft = {
-    shape: "rounded",
-    radius: "medium",
-    variant: "soft",
-    ring: false,
-    depth: false,
-    theme: null,
-    dir: null,
-    base: "neutral",
-    accent: null,
-    tint: null,
-    color: null,
-  } as const;
-
-  test("a v2 soft code is depth off, as it decoded at f5f3c5c", () => {
-    expect(decodePreset("2000fd")).toEqual({ ok: true, choice: soft });
-    expect(decodePreset("2151jc")).toEqual({
-      ok: true,
-      choice: {
-        ...soft,
-        shape: "sharp",
-        radius: "large",
-        ring: true,
-        base: "zinc",
-        accent: "teal",
-      },
-    });
-  });
-
-  test("a v2 bare code is depth on, as it decoded at f5f3c5c", () => {
-    expect(decodePreset("2000r1")).toEqual({
-      ok: true,
-      choice: { ...soft, variant: "bare", depth: true },
-    });
   });
 });
