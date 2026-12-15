@@ -112,6 +112,13 @@ export function isOkEntry(entry: CssEntry): boolean {
   if (entry.prop.startsWith("--ok-")) return true;
   if (entry.prop.startsWith("--chart-") && entry.path.startsWith("@layer ok")) return true;
   if (/^@layer\s+(ui-sdk|ok)(\s*,\s*(ui-sdk|ok))*$/.test(entry.prop)) return true;
+  // The rule that hides scrollbars inside OKUI components. It is scoped to [data-slot], which no host
+  // element has, so it changes no pixel of the host's own page.
+  if (
+    /^@layer ok \| \[data-slot\](?: \*)?(?: ?::-webkit-scrollbar)?$/.test(entry.path) &&
+    (entry.prop === "scrollbar-width" || entry.prop === "display")
+  )
+    return true;
   return /\.ok-|\[data-ok-|@keyframes ok-/.test(entry.path);
 }
 
