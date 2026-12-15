@@ -3,9 +3,11 @@
 import ExampleMany from "./many.ar";
 import ExampleNumbered from "./numbered.ar";
 import ExampleOverview from "./overview.ar";
+import ExampleQuote from "./quote.ar";
 
 export const examples = {
   many: ExampleMany,
   numbered: ExampleNumbered,
   overview: ExampleOverview,
+  quote: ExampleQuote,
 } as const;

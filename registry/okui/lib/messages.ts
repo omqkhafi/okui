@@ -372,6 +372,8 @@ export type CitationMessages = {
   more: (count: number) => string;
   /** Said for a screen reader after a link that leaves the page. */
   opensInNewTab: string;
+  /** Said before the passage a claim rests on, for a screen reader. */
+  quoted: string;
 };
 
 export type SuggestionsMessages = {
@@ -2652,6 +2654,7 @@ export const en: Messages = {
     heading: (count) => enSources(count),
     more: (count) => `+${enCount.format(count)}`,
     opensInNewTab: "(opens in a new tab)",
+    quoted: "Quoted passage",
   },
   suggestions: { label: "Suggested prompts" },
   modelPicker: {
@@ -3747,6 +3750,7 @@ export const ar: Messages = {
     heading: (count) => arSources(count),
     more: (count) => `+${arCount.format(count)}`,
     opensInNewTab: "(يفتح في تبويب جديد)",
+    quoted: "المقطع المقتبس",
   },
   suggestions: { label: "اقتراحات جاهزة" },
   modelPicker: {

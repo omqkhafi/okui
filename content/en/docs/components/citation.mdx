@@ -51,10 +51,11 @@ It takes the props of `span`, and these.
 | `sources`     | `CitationSource[]` | required | The sources behind the claim. The same address twice is listed once. With none it draws nothing. |
 | `label`       | `ReactNode`        | the site | Replaces the name and the count on the button, such as `1`. The card is the same.                |
 | `openOnHover` | `boolean`          | `true`   | Opens the card when the pointer rests on the button. Pressing it always opens it.                |
+| `markQuote`   | `boolean`          | `true`   | Adds a source's `quote` to its link as a text fragment, so the page opens with it marked.        |
 
 </PropsTable>
 
-A source is `{ url, title?, description? }`. Without a `title` the card shows the site's name.
+A source is `{ url, title?, description?, quote? }`. Without a `title` the card shows the site's name. `description` is a line about the page, and `quote` is the passage the claim rests on, word for word.
 
 ## Overview {/* #overview */}
 
@@ -74,11 +75,18 @@ When more than one source backs a claim, the button says so with a count, and th
 
 <ComponentPreview name="citation/numbered" />
 
+## The passage behind a claim {/* #quote */}
+
+A source's `quote` is shown in the card as a quotation, and its link ends in a text fragment (`#:~:text=`) made from it, so a browser that supports them opens the page with the passage marked. A long passage is cut to its first and last words in the fragment. An address that already has a fragment is left alone, and `markQuote={false}` turns this off.
+
+<ComponentPreview name="citation/quote" />
+
 ## Accessibility {/* #accessibility */}
 
 - The button is named from what it holds: "Source: example.com" or "3 sources: a.com, b.com, c.com", whatever `label` says, so a number alone is never the whole name.
 - The card is a popover: it opens by a press, Enter or Space, closes with Escape, and returns focus to the button. Opening by the pointer only adds to that.
 - A link that leaves the page opens in a new tab with `noopener noreferrer`, and says "(opens in a new tab)" for a screen reader.
+- A quote is read after "Quoted passage", and is drawn on a soft fill with italics, so it is told from the description by words and not only by style.
 - The site and the title are in their own direction, so an Arabic title next to an English site reads in order.
 
 ## RTL {/* #rtl */}

@@ -21,8 +21,13 @@ type CitationSource = {
   url: string;
   /** The title of the page. Without one the card shows the site's name. */
   title?: string;
-  /** A line of what the page says, such as the passage the claim rests on. */
+  /** A line of what the page says, such as the page's own summary. */
   description?: string;
+  /**
+   * The passage the claim rests on, word for word. It is drawn as a quotation, and the link opens the
+   * page with the passage marked where the browser can (a text fragment).
+   */
+  quote?: string;
 };
 
 type CitationProps = Omit<React.ComponentProps<"span">, "children"> & {
@@ -32,6 +37,8 @@ type CitationProps = Omit<React.ComponentProps<"span">, "children"> & {
   label?: React.ReactNode;
   /** Opens the card when the pointer rests on the button. Pressing it always opens it. */
   openOnHover?: boolean;
+  /** Adds the quote to the link as a text fragment, so the page opens with it marked. On by default. */
+  markQuote?: boolean;
 };
 
 /** The site of an address, without `www.`; the address itself when it is not one. */
@@ -53,12 +60,37 @@ function linkOf(url: string): string | undefined {
   }
 }
 
+/** Encodes a word of a text directive: a dash, a comma and an ampersand have a meaning in one. */
+const directive = (text: string) =>
+  encodeURIComponent(text).replace(/-/g, "%2D").replace(/'/g, "%27");
+
+/**
+ * The address with the quote marked: `#:~:text=` and the passage, or its first and last words when
+ * it is long. An address that already has a fragment, or has no quote, is returned as it is.
+ */
+function quoteLink(url: string, quote: string | undefined): string {
+  const words = quote?.trim().split(/\s+/).filter(Boolean) ?? [];
+  if (words.length === 0 || url.includes("#")) return url;
+  const passage =
+    words.length <= 16
+      ? directive(words.join(" "))
+      : `${directive(words.slice(0, 6).join(" "))},${directive(words.slice(-6).join(" "))}`;
+  return `${url}#:~:text=${passage}`;
+}
+
 /**
  * A source written in the sentence. Put it right after the claim it backs, inside the text:
  * `...in 2019. <Citation sources={[...]} />` The button names the site (and "+2" for more), the card
  * lists each source with its title, site and a line of what it says.
  */
-function Citation({ sources, label, openOnHover = true, className, ...props }: CitationProps) {
+function Citation({
+  sources,
+  label,
+  openOnHover = true,
+  markQuote = true,
+  className,
+  ...props
+}: CitationProps) {
   const messages = useMessages();
   const unique = sources.filter(
     (source, at) => sources.findIndex((other) => other.url === source.url) === at,
@@ -107,7 +139,8 @@ function Citation({ sources, label, openOnHover = true, className, ...props }: C
           </span>
           <span role="list" className="flex flex-col gap-3">
             {unique.map((source, at) => {
-              const href = linkOf(source.url);
+              const base = linkOf(source.url);
+              const href = base && markQuote ? quoteLink(base, source.quote) : base;
               const title = source.title || names[at];
               return (
                 <span
@@ -141,6 +174,16 @@ function Citation({ sources, label, openOnHover = true, className, ...props }: C
                   >
                     {names[at]}
                   </span>
+                  {source.quote ? (
+                    <q
+                      data-slot="citation-quote"
+                      dir="auto"
+                      className="ok-text line-clamp-4 mt-1 block rounded-(--ok-radius-control) bg-muted px-2 py-1 text-sm leading-5 italic"
+                    >
+                      <span className="sr-only">{messages.citation.quoted}: </span>
+                      {source.quote}
+                    </q>
+                  ) : null}
                   {source.description ? (
                     <span
                       dir="auto"
@@ -159,5 +202,5 @@ function Citation({ sources, label, openOnHover = true, className, ...props }: C
   );
 }
 
-export { Citation, linkOf, siteOf };
+export { Citation, linkOf, quoteLink, siteOf };
 export type { CitationProps, CitationSource };

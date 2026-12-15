@@ -2,7 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { Citation, linkOf, siteOf } from "../../registry/okui/components/citation";
+import { Citation, linkOf, quoteLink, siteOf } from "../../registry/okui/components/citation";
 import { ar, en } from "../../registry/okui/lib/messages";
 
 const html = (node: React.ReactElement) => renderToStaticMarkup(node);
@@ -103,5 +103,30 @@ describe("messages", () => {
     expect(ar.citation.heading(12)).toBe("12 مصدرًا");
     expect(ar.citation.more(2)).toBe("+2");
     expect(ar.citation.opensInNewTab).toMatch(/[؀-ۿ]/);
+  });
+
+  test("a quote becomes a text fragment on the link", () => {
+    expect(quoteLink("https://a.com/x", "Honey never spoils")).toBe(
+      "https://a.com/x#:~:text=Honey%20never%20spoils",
+    );
+    expect(quoteLink("https://a.com/x", "  ")).toBe("https://a.com/x");
+    expect(quoteLink("https://a.com/x", undefined)).toBe("https://a.com/x");
+    expect(quoteLink("https://a.com/x#top", "Honey")).toBe("https://a.com/x#top");
+    expect(quoteLink("https://a.com/x", "a-b, c&d")).toBe(
+      "https://a.com/x#:~:text=a%2Db%2C%20c%26d",
+    );
+  });
+
+  test("a long quote is cut to its first and last words", () => {
+    const words = Array.from({ length: 30 }, (_, at) => `w${at}`);
+    const link = quoteLink("https://a.com/", words.join(" "));
+    expect(link).toBe(
+      "https://a.com/#:~:text=w0%20w1%20w2%20w3%20w4%20w5,w24%20w25%20w26%20w27%20w28%20w29",
+    );
+  });
+
+  test("it says the passage out loud in both languages", () => {
+    expect(en.citation.quoted).toBe("Quoted passage");
+    expect(ar.citation.quoted).toBe("المقطع المقتبس");
   });
 });
