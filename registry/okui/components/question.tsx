@@ -323,7 +323,7 @@ function Question({
     <Field
       key={value}
       orientation="horizontal"
-      className="relative rounded-(--ok-radius-control) bg-background p-3 transition-colors has-data-checked:bg-foreground/20 contrast-more:has-data-checked:ring-2 contrast-more:has-data-checked:ring-foreground"
+      className="relative rounded-(--ok-radius-control) bg-background p-3 transition-colors has-data-checked:bg-foreground/35 has-data-checked:*:data-[slot=field-content]:*:data-[slot=field-description]:text-foreground contrast-more:has-data-checked:ring-2 contrast-more:has-data-checked:ring-foreground"
     >
       {multiple ? (
         <Checkbox value={value} disabled={disabled} />
