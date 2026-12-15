@@ -407,6 +407,7 @@ describe("navigation and search", () => {
         "/docs/components/context",
         "/docs/components/voice",
         "/docs/components/voice-note",
+        "/docs/components/agent-status",
         "/docs/components/table",
         "/docs/components/table/data-table",
         "/docs/components/table/data-grid",

@@ -402,6 +402,23 @@ export type QuestionMessages = {
   join: string;
 };
 
+export type AgentStatusMessages = {
+  /** What the agent is doing, said in the status. */
+  phases: Record<"idle" | "thinking" | "working" | "waiting" | "paused" | "done" | "error", string>;
+  /** Whose move it is. */
+  turn: Record<"agent" | "you", string>;
+  /** The name of the button that stops the run. */
+  stop: string;
+  /** The name of the button that resumes a paused run. */
+  resume: string;
+  /** Said when the cost is close to the budget. */
+  nearBudget: string;
+  /** Said when the cost is over the budget. */
+  overBudget: string;
+  /** How long a finished run took: "Took 42 seconds". */
+  tookSeconds: (seconds: number) => string;
+};
+
 export type VoiceNoteMessages = {
   /** The name of the button that starts a recording. */
   record: string;
@@ -1392,6 +1409,7 @@ export type Messages = {
   question: QuestionMessages;
   voice: VoiceMessages;
   voiceNote: VoiceNoteMessages;
+  agentStatus: AgentStatusMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2594,6 +2612,24 @@ export const en: Messages = {
     discard: "Discard recording",
     send: "Send voice message",
   },
+  agentStatus: {
+    phases: {
+      idle: "Idle",
+      thinking: "Thinking",
+      working: "Working",
+      waiting: "Waiting for you",
+      paused: "Paused",
+      done: "Done",
+      error: "Failed",
+    },
+    turn: { agent: "Agent's move", you: "Your move" },
+    stop: "Stop",
+    resume: "Resume",
+    nearBudget: "Close to the budget",
+    overBudget: "Over the budget",
+    tookSeconds: (seconds) => `Took ${seconds} ${seconds === 1 ? "second" : "seconds"}`,
+  },
+
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3617,6 +3653,24 @@ export const ar: Messages = {
     discard: "تجاهل التسجيل",
     send: "إرسال الرسالة الصوتية",
   },
+  agentStatus: {
+    phases: {
+      idle: "في الانتظار",
+      thinking: "يفكّر",
+      working: "يعمل",
+      waiting: "ينتظرك",
+      paused: "متوقف مؤقتًا",
+      done: "اكتمل",
+      error: "تعذّر",
+    },
+    turn: { agent: "دور الوكيل", you: "دورك" },
+    stop: "إيقاف",
+    resume: "استئناف",
+    nearBudget: "قريب من الميزانية",
+    overBudget: "تجاوز الميزانية",
+    tookSeconds: (seconds) => `استغرق ${seconds} ثانية`,
+  },
+
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

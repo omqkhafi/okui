@@ -451,6 +451,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   question: ["a11y"],
   voice: ["a11y"],
   "voice-note": ["a11y"],
+  "agent-status": ["a11y"],
   waterfall: ["a11y"],
 };
 

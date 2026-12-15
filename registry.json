@@ -6603,6 +6603,35 @@
           "target": "lib/okui/voice.ts"
         }
       ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:component",
+      "title": "Agent Status",
+      "description": "One pill that says what an agent is doing and whose move it is: seven phases, a line about the work, a clock that counts while the run is live and stops when it ends, a cost against a budget that warns and then errors, tokens in a compact form, stop and resume buttons, and a status region that announces the phase and the length of a finished run. It draws a status and never runs the agent.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check-circle",
+        "@okui/icon-circle-dashed",
+        "@okui/icon-message-dots",
+        "@okui/icon-pause",
+        "@okui/icon-play",
+        "@okui/icon-stop"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/agent-status.tsx",
+          "type": "registry:component",
+          "target": "components/okui/agent-status.tsx"
+        }
+      ]
     }
   ]
 }
