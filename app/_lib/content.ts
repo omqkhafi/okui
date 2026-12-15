@@ -22,6 +22,8 @@ export const CATEGORIES = [
   "navigation",
   "layout",
   "display",
+  "ai",
+  "data",
   "charts",
   "feedback",
   "overlays",

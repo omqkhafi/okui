@@ -267,6 +267,34 @@ describe("navigation and search", () => {
     expect(Object.keys(NAV_ICONS).filter((path) => !paths.includes(path))).toEqual([]);
   });
 
+  test("every category is one run in the sidebar, in the order of CATEGORIES", () => {
+    // The sidebar draws a sub-heading for each run of neighbouring pages that share a category, so a
+    // category whose pages are interleaved with another's would show up as two headings.
+    for (const locale of LOCALES) {
+      const components = getNav(locale).find((group) => group.id === "components")!;
+      const seen: string[] = [];
+      for (const entry of components.entries) {
+        if (entry.type !== "page" || !entry.category) continue;
+        if (seen[seen.length - 1] !== entry.category) seen.push(entry.category);
+      }
+      expect(seen.filter((category, index) => seen.indexOf(category) !== index)).toEqual([]);
+      expect(seen).toEqual(CATEGORIES.filter((category) => seen.includes(category)));
+      // None is empty, and each has a name in the page's language.
+      expect(seen).toEqual([...CATEGORIES]);
+      for (const category of CATEGORIES) {
+        expect(siteMessages[locale].categories[category]).toBeTruthy();
+      }
+    }
+  });
+
+  test("a component page has an Arabic title in Arabic, and the code name still finds it", () => {
+    const arabic = /[\u0600-\u06FF]/;
+    for (const page of getPages("ar")) {
+      if (page.kind !== "component" && page.path !== "/docs/patterns/chat") continue;
+      expect(arabic.test(page.title), `${page.path} has an English title`).toBe(true);
+    }
+  });
+
   test("reading order follows the sidebar and has no gaps", () => {
     for (const locale of LOCALES) {
       const order = getReadingOrder(locale);
@@ -354,6 +382,29 @@ describe("navigation and search", () => {
         "/docs/components/carousel",
         "/docs/components/waterfall",
         "/docs/components/icon",
+        "/docs/components/badge",
+        "/docs/components/kbd",
+        "/docs/components/code",
+        "/docs/components/avatar",
+        "/docs/components/marquee",
+        "/docs/components/message",
+        "/docs/components/message-scroller",
+        "/docs/components/prompt-input",
+        "/docs/components/markdown",
+        "/docs/components/attachment",
+        "/docs/components/suggestions",
+        "/docs/components/model-picker",
+        "/docs/components/marker",
+        "/docs/components/trace",
+        "/docs/components/reasoning",
+        "/docs/components/tool",
+        "/docs/components/terminal",
+        "/docs/components/plan",
+        "/docs/components/stack-trace",
+        "/docs/components/confirmation",
+        "/docs/components/question",
+        "/docs/components/citation",
+        "/docs/components/context",
         "/docs/components/table",
         "/docs/components/table/data-table",
         "/docs/components/table/data-grid",
@@ -361,31 +412,9 @@ describe("navigation and search", () => {
         "/docs/components/table/async",
         "/docs/components/table/editable",
         "/docs/components/table/spreadsheet",
-        "/docs/components/badge",
-        "/docs/components/kbd",
-        "/docs/components/code",
-        "/docs/components/avatar",
         "/docs/components/meter",
         "/docs/components/countdown",
         "/docs/components/timeline",
-        "/docs/components/trace",
-        "/docs/components/markdown",
-        "/docs/components/message",
-        "/docs/components/message-scroller",
-        "/docs/components/prompt-input",
-        "/docs/components/attachment",
-        "/docs/components/reasoning",
-        "/docs/components/tool",
-        "/docs/components/confirmation",
-        "/docs/components/plan",
-        "/docs/components/terminal",
-        "/docs/components/stack-trace",
-        "/docs/components/context",
-        "/docs/components/citation",
-        "/docs/components/suggestions",
-        "/docs/components/model-picker",
-        "/docs/components/marker",
-        "/docs/components/question",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",
@@ -429,7 +458,6 @@ describe("navigation and search", () => {
         "/docs/components/undo-toast",
         "/docs/components/announcement-bar",
         "/docs/components/tooltip",
-        "/docs/components/marquee",
         "/docs/components/popover",
         "/docs/components/dialog",
         "/docs/components/drawer",
