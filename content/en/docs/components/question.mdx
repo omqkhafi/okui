@@ -1,0 +1,124 @@
+---
+title: Question
+description: "Question is a question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed, sent with a button, skippable, and folded into one quiet line that keeps the answer once it is answered, sitting in the conversation and not in a trace and deciding nothing itself."
+kind: component
+group: components
+order: 39.15
+category: display
+status: beta
+item: question
+example: question/overview
+related:
+  - /docs/components/confirmation
+  - /docs/components/radio
+  - /docs/components/checkbox
+  - /docs/components/textarea
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+Sometimes the model cannot go on without a decision: which framework, which checks to run, what to call a file. Burying the question in a reply makes the person hunt for it and answer in free text. Question puts it in front of them as a form: the question, the choices, and a button.
+
+Pass the `title` and the `options`, each with a `value` and a `label`, and an optional `description` to tell a choice from its neighbor. One choice is a radio group; `multiple` makes them checkboxes. `other` adds a last choice that opens a field for the person's own words. With no `options` at all, the person just writes. `description` on the question says why it is asked.
+
+The person sends it with the button, which waits until there is something to send, and you hear `onSubmit({ values, text })`: the `value` of each choice picked, and the words if they wrote any. `onSkip` adds a Skip button. In a field, Ctrl or Cmd with Enter sends the answer.
+
+It decides nothing. When you have the answer, set `state` to `answered` and pass the `answer`: the form folds into one quiet line with the question and the labels picked. `skipped` keeps only the question. A new question is a new `key`, so its choices start empty.
+
+It is not a step the agent takes, so it sits in the conversation and not in a Trace. To ask whether a tool may run, use [Confirmation](/docs/components/confirmation).
+
+Installing it also installs Foundation, Button, Checkbox, Field, Icon, Radio and Textarea. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Question } from "@/components/okui/question";
+
+<Question
+  title="Which framework should I use?"
+  options={[
+    { value: "next", label: "Next.js" },
+    { value: "vite", label: "Vite" },
+  ]}
+  other
+  onSubmit={({ values, text }) => reply(values, text)}
+/>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop          | Type                                  | Default    | Description                                                                  |
+| ------------- | ------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `title`       | `ReactNode`                           | required   | The question.                                                                |
+| `description` | `ReactNode`                           | none       | Why it is asked or what each choice leads to.                                |
+| `options`     | `QuestionOption[]`                    | `[]`       | The choices: `{ value, label, description? }`. With none, the person writes. |
+| `multiple`    | `boolean`                             | `false`    | Checkboxes instead of a radio group.                                         |
+| `other`       | `boolean`                             | `false`    | A last choice that opens a field for the person's own words.                 |
+| `state`       | `"asking" \| "answered" \| "skipped"` | `"asking"` | Asks, or shows how it ended as a line.                                       |
+| `answer`      | `{ values: string[]; text?: string }` | none       | The answer to show once `state` is `answered`.                               |
+| `onSubmit`    | `(answer) => void`                    | none       | Called with the answer when the person sends it.                             |
+| `onSkip`      | `() => void`                          | none       | Called when the person skips. The Skip button is drawn only with this.       |
+| `disabled`    | `boolean`                             | `false`    | Turns every control off, such as while your answer is on its way.            |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+The model needs one decision. Pick a choice, or write your own, and send it. Then ask again to see the form return.
+
+<ComponentPreview name="question/overview" />
+
+## Several choices {/* #multiple */}
+
+`multiple` turns the choices into checkboxes, and the answer holds every value picked, in the order of the options. `onSkip` adds a Skip button.
+
+<ComponentPreview name="question/multiple" />
+
+## In their own words {/* #free */}
+
+With no `options` the person writes the answer. Ctrl or Cmd with Enter sends it.
+
+<ComponentPreview name="question/free" />
+
+## How it ends {/* #states */}
+
+An answered question keeps the question and, under it, the labels of the choices picked and the words written. A skipped one keeps only the question.
+
+<ComponentPreview name="question/states" />
+
+## Accessibility {/* #accessibility */}
+
+- The form is a group named by the question, and the question is announced when it appears, as a status the person did not ask for. The description is read with it.
+- One choice is a radio group with one tab stop and arrow keys; several are checkboxes, each its own stop. Every choice has its label and its description.
+- Choosing Other moves focus to the field that opens, named "Your answer". Leaving it empty keeps Send answer off.
+- The buttons are real buttons, off until there is an answer, and Skip is there only when you handle it.
+- An answered question is plain text in its place, with the answer under the question, so it reads in order in the history.
+
+## RTL {/* #rtl */}
+
+The form, the choices and the buttons flip with the page. The question and the labels follow the direction of their own text, and the field follows what is typed.
+
+## FAQ {/* #faq */}
+
+### Does Question stop the model? {/* #faq-1 */}
+
+No. It shows the form and reports the answer. Pausing the work until the answer arrives, and sending it back, is yours.
+
+### How is it different from Confirmation? {/* #faq-2 */}
+
+Confirmation asks whether a tool may run, with Allow and Deny. Question asks for information, with choices or words. Use Confirmation for permission and Question for a decision.
+
+### Can an answer be changed after it is sent? {/* #faq-3 */}
+
+Not in the component: once `state` is `answered` it is a line. To let a person change it, set `state` back to `asking` with a new `key`, as the first example does.
+
+### Why can the person not send an empty answer? {/* #faq-4 */}
+
+A question with no answer is a skip. Pass `onSkip` for that, and the button is there beside Send answer.

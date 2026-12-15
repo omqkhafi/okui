@@ -379,6 +379,29 @@ export type SuggestionsMessages = {
   label: string;
 };
 
+export type QuestionMessages = {
+  /** Names the group while a person is asked. */
+  asking: string;
+  /** The button that sends the answer. */
+  submit: string;
+  /** The button that leaves it unanswered. */
+  skip: string;
+  /** The last choice, which opens a field for the person's own words. */
+  other: string;
+  /** Names the field for the person's own words. */
+  otherLabel: string;
+  /** Said in the field while it is empty. */
+  otherPlaceholder: string;
+  /** Said before the answer once it is given: "Answered". */
+  answered: string;
+  /** Said once it was left unanswered. */
+  skipped: string;
+  /** Names the answer in the line that keeps it. */
+  answer: string;
+  /** Joins several answers in the line that keeps them: ", " */
+  join: string;
+};
+
 export type ModelPickerMessages = {
   /** The name of the button, with the model's name already written: "Model: Sonnet". */
   label: (name: string) => string;
@@ -1350,6 +1373,7 @@ export type Messages = {
   citation: CitationMessages;
   suggestions: SuggestionsMessages;
   modelPicker: ModelPickerMessages;
+  question: QuestionMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2531,6 +2555,18 @@ export const en: Messages = {
     selected: "Selected",
     efforts: { minimal: "Minimal", low: "Low", medium: "Medium", high: "High", max: "Max" },
   },
+  question: {
+    asking: "Question",
+    submit: "Send answer",
+    skip: "Skip",
+    other: "Other",
+    otherLabel: "Your answer",
+    otherPlaceholder: "Write your answer",
+    answered: "Answered",
+    skipped: "Skipped",
+    answer: "Answer",
+    join: ", ",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3532,6 +3568,18 @@ export const ar: Messages = {
     effort: "الجهد",
     selected: "المحدّد",
     efforts: { minimal: "أدنى", low: "منخفض", medium: "متوسط", high: "مرتفع", max: "أقصى" },
+  },
+  question: {
+    asking: "سؤال",
+    submit: "إرسال الإجابة",
+    skip: "تخطّي",
+    other: "غير ذلك",
+    otherLabel: "إجابتك",
+    otherPlaceholder: "اكتب إجابتك",
+    answered: "تمت الإجابة",
+    skipped: "تم التخطي",
+    answer: "الإجابة",
+    join: "، ",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

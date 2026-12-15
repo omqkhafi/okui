@@ -6050,6 +6050,33 @@
           "target": "components/okui/marker.tsx"
         }
       ]
+    },
+    {
+      "name": "question",
+      "type": "registry:component",
+      "title": "Question",
+      "description": "A question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed. Sent with a button, skippable, and folded into one quiet line that keeps the answer once it is answered. It sits in the conversation, not in a trace, and it decides nothing: you hear the answer in a callback.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/checkbox",
+        "@okui/field",
+        "@okui/icon",
+        "@okui/radio",
+        "@okui/textarea",
+        "@okui/icon-check",
+        "@okui/icon-help-circle"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/question.tsx",
+          "type": "registry:component",
+          "target": "components/okui/question.tsx"
+        }
+      ]
     }
   ]
 }

@@ -184,6 +184,7 @@ describe("registry items", () => {
         "suggestions",
         "model-picker",
         "marker",
+        "question",
         "announcement-bar",
         "marquee",
         "beam",

@@ -385,6 +385,7 @@ describe("navigation and search", () => {
         "/docs/components/suggestions",
         "/docs/components/model-picker",
         "/docs/components/marker",
+        "/docs/components/question",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",
