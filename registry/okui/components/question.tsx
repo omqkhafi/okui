@@ -323,7 +323,7 @@ function Question({
     <Field
       key={value}
       orientation="horizontal"
-      className="relative rounded-(--ok-radius-control) bg-card p-3 transition-colors not-has-data-checked:hover:bg-muted dark:bg-foreground/6 dark:not-has-data-checked:hover:bg-foreground/10 has-data-checked:bg-foreground has-data-checked:text-background has-data-checked:*:data-[slot=field-content]:*:data-[slot=field-description]:text-background has-data-checked:*:data-checked:border-background! has-data-checked:*:data-checked:bg-background! has-data-checked:*:data-checked:[--primary-foreground:var(--foreground)]"
+      className="relative rounded-(--ok-radius-control) bg-card p-3 dark:bg-background transition-colors has-data-checked:bg-foreground has-data-checked:text-background has-data-checked:*:data-[slot=field-content]:*:data-[slot=field-description]:text-background has-data-checked:*:data-checked:border-background! has-data-checked:*:data-checked:bg-background! has-data-checked:*:data-checked:[--primary-foreground:var(--foreground)]"
     >
       {multiple ? (
         <Checkbox value={value} disabled={disabled} />
@@ -361,7 +361,7 @@ function Question({
         data-slot="question"
         data-state={state}
         className={cn(
-          "flex min-w-0 flex-col gap-3 rounded-(--ok-radius-surface) bg-muted/70 p-3 text-sm dark:bg-muted",
+          "flex min-w-0 flex-col gap-3 rounded-(--ok-radius-surface) bg-muted p-3 text-sm",
           className,
         )}
         onKeyDown={keys}
