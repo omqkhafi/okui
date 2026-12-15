@@ -53,7 +53,7 @@ const SWITCH_SIZE = {
 
 type Size = keyof typeof SWITCH_SIZE;
 
-// The track: a 1 px edge, a fill that changes color over ~200 ms, and a padding that leaves the
+// The track: a flat fill with no edge (a transparent border keeps the size, and under more contrast the edge returns), a fill that changes color over ~200 ms, and a padding that leaves the
 // thumb centered whatever the size (none at 24x14 and 32x18, 3 px at 48x28). The press target is
 // the choice one: at least 24 px, 44 px on a coarse pointer, around a track that stays compact.
 // There is no press scale here: the thumb answers the press, below.
@@ -61,11 +61,11 @@ const TRACK = [
   "group/switch ok-nudge relative inline-flex shrink-0 items-center outline-transparent",
   "h-(--ok-switch-height) w-(--ok-switch-width) rounded-(--ok-radius-full)",
   "p-[calc((var(--ok-switch-height)-var(--ok-switch-thumb)-2px)/2)]",
-  "[--ok-edge:var(--border-strong,var(--border))] border border-(--ok-edge) bg-input/30",
+  "[--ok-edge:var(--border-strong,var(--border))] border border-transparent bg-foreground/45 contrast-more:border-(--ok-edge)",
   "transition-[background-color,border-color,box-shadow] duration-(--ok-dur-switch) ease-(--ok-ease-out)",
   CHOICE_HIT,
   "data-checked:border-primary data-checked:bg-primary",
-  "not-data-readonly:hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",
+  "not-data-readonly:hover:bg-foreground/55",
   "not-data-readonly:data-checked:hover:border-primary/90 not-data-readonly:data-checked:hover:bg-primary/90",
   CHOICE_INVALID,
   CHOICE_DISABLED,
@@ -77,7 +77,7 @@ const TRACK = [
 // auto margin. Read-only and disabled switches do not squish, since they will not change.
 const THUMB = [
   "pointer-events-none flex items-center justify-center h-(--ok-switch-thumb) w-(--ok-switch-thumb) shrink-0 rounded-(--ok-radius-full)",
-  "data-unchecked:me-auto data-unchecked:bg-muted-foreground data-checked:ms-auto data-checked:bg-primary-foreground",
+  "data-unchecked:me-auto data-unchecked:bg-background data-checked:ms-auto data-checked:bg-primary-foreground",
   "[transition:width_var(--ok-dur-press)_var(--ok-ease-out),background-color_var(--ok-dur-switch)_var(--ok-ease-out)]",
   "group-not-data-readonly/switch:group-not-data-disabled/switch:group-active/switch:w-[calc(var(--ok-switch-thumb)*var(--ok-switch-squish))]",
 ].join(" ");

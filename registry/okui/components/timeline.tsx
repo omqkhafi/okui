@@ -95,15 +95,15 @@ const ITEM_COMMON = [
   "[&>:not([data-slot^='timeline-'])]:col-(--ok-tl-content-col) [&>:not([data-slot^='timeline-'])]:mt-2",
 ].join(" ");
 
-// The marker is a ring of a status color. With nothing inside it draws a dot; an icon replaces
+// The marker is a flat disc, told apart by its fill. With nothing inside it draws a dot; an icon replaces
 // the dot. A vertical marker is centered on the first line of the title.
 const MARKER = [
   "relative z-1 col-(--ok-tl-marker-col) row-(--ok-tl-marker-row) grid size-(--ok-tl-marker) shrink-0 place-items-center",
-  "rounded-(--ok-radius-avatar) border-2 border-border-strong bg-background text-foreground",
+  "rounded-(--ok-radius-avatar) border-2 border-transparent bg-muted text-foreground",
   "[&_svg]:size-(--ok-tl-icon) empty:after:size-[calc(var(--ok-tl-marker)/3)] empty:after:rounded-(--ok-radius-avatar) empty:after:bg-current",
-  "data-complete:border-primary data-complete:bg-primary data-complete:text-primary-foreground",
-  "data-current:border-primary data-current:text-primary data-current:ring-4 data-current:ring-primary/20",
-  "data-upcoming:border-border data-upcoming:text-muted-foreground",
+  "data-complete:bg-primary data-complete:text-primary-foreground",
+  "data-current:bg-foreground/25 data-current:text-foreground",
+  "data-upcoming:text-muted-foreground",
   "forced-colors:border-[CanvasText] forced-colors:data-complete:bg-[Highlight] forced-colors:data-current:border-[Highlight]",
 ].join(" ");
 

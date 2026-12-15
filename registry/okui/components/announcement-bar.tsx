@@ -88,8 +88,8 @@ const barVariants = cva(
   {
     variants: {
       variant: {
-        // A faint wash of the tone over the page, and an edge of the tone.
-        soft: "border-(--ok-ab-edge) bg-[color-mix(in_oklab,var(--ok-ab-tone)_8%,var(--background))]",
+        // A faint wash of the tone over the page, with no edge.
+        soft: "border-transparent bg-[color-mix(in_oklab,var(--ok-ab-tone)_8%,var(--background))]",
         // The page's own surface and the edge at full strength.
         outline: "border-(--ok-ab-edge) bg-background",
         // The tone as a fill, with its paired text color on it.

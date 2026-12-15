@@ -93,16 +93,15 @@ const INDICATOR = [
   "data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
 ].join(" ");
 
-// The thumb: a ring in the primary color around the page background, so it reads on the fill and on
-// the rail. Its focus is drawn on it, from the native input inside; a drag lifts it a little. The
+// The thumb: a solid disc in the primary color, with no edge, a little larger than the rail. Its focus is drawn on it, from the native input inside; a drag lifts it a little. The
 // scale is its own property, so it never fights the transform that puts the thumb on its value.
 const THUMB = [
   "group/thumb relative block shrink-0 touch-none rounded-(--ok-radius-control)",
-  "size-(--ok-slider-thumb) border-2 border-primary bg-background",
+  "size-(--ok-slider-thumb) bg-primary in-data-invalid:bg-destructive",
   "transition-[scale,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:[outline-offset:var(--ok-ring-offset)]",
   "not-data-disabled:not-data-readonly:data-dragging:scale-110",
-  "in-data-invalid:border-destructive in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
+  "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
 // The thumb with depth: it rests lit and lifted, and rises as it is pointed at and dragged.
