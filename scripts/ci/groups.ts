@@ -438,6 +438,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   "prompt-input": ["a11y"],
   attachment: ["a11y"],
   reasoning: ["a11y"],
+  tool: ["a11y"],
   waterfall: ["a11y"],
 };
 

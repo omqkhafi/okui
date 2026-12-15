@@ -375,6 +375,7 @@ describe("navigation and search", () => {
         "/docs/components/prompt-input",
         "/docs/components/attachment",
         "/docs/components/reasoning",
+        "/docs/components/tool",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",

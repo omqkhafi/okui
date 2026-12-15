@@ -87,6 +87,7 @@ import { TimerIcon } from "@/lib/okui/icons/timer";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UserCircleIcon } from "@/lib/okui/icons/user-circle";
 import { WindowIcon } from "@/lib/okui/icons/window";
+import { ToolboxIcon } from "@/lib/okui/icons/toolbox";
 import { WrenchIcon } from "@/lib/okui/icons/wrench";
 
 export const NAV_ICONS: Readonly<Record<string, IconData>> = {
@@ -175,6 +176,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/prompt-input": SendIcon,
   "/docs/components/attachment": AttachmentIcon,
   "/docs/components/reasoning": BrainIcon,
+  "/docs/components/tool": ToolboxIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,

@@ -5828,6 +5828,30 @@
           "target": "components/okui/reasoning.tsx"
         }
       ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:component",
+      "title": "Tool",
+      "description": "A call the model makes to a tool, from what it sent to what came back: one line that names the tool and says in words where the call stands (preparing, waiting for approval, running, ran, failed or denied), which opens to the input, the output or the error as code, follows the work while it runs, opens on a failure, and keeps the reader's choice. Tied to no SDK.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/code",
+        "@okui/icon",
+        "@okui/trace",
+        "@okui/icon-close-circle",
+        "@okui/icon-wrench"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/tool.tsx",
+          "type": "registry:component",
+          "target": "components/okui/tool.tsx"
+        }
+      ]
     }
   ]
 }

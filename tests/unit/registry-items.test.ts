@@ -174,6 +174,7 @@ describe("registry items", () => {
         "prompt-input",
         "attachment",
         "reasoning",
+        "tool",
         "announcement-bar",
         "marquee",
         "beam",

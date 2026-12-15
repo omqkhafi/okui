@@ -264,6 +264,20 @@ export type ReasoningMessages = {
   answerNow: string;
 };
 
+export type ToolMessages = {
+  /** Before the tool starts, such as while its input is still being written. Said before the name. */
+  pending: string;
+  /** A person has to allow it. Said before the name. */
+  approval: string;
+  running: string;
+  done: string;
+  error: string;
+  denied: string;
+  inputLabel: string;
+  outputLabel: string;
+  errorLabel: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1211,6 +1225,7 @@ export type Messages = {
   promptInput: PromptInputMessages;
   attachment: AttachmentMessages;
   reasoning: ReasoningMessages;
+  tool: ToolMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2293,6 +2308,17 @@ export const en: Messages = {
     thoughtFor: (duration) => `Thought for ${duration}`,
     answerNow: "Answer now",
   },
+  tool: {
+    pending: "Preparing",
+    approval: "Wants to run",
+    running: "Running",
+    done: "Ran",
+    error: "Failed to run",
+    denied: "Denied running",
+    inputLabel: "Input",
+    outputLabel: "Output",
+    errorLabel: "Error",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3216,6 +3242,17 @@ export const ar: Messages = {
     thought: "فكّر",
     thoughtFor: (duration) => `فكّر لمدة ${duration}`,
     answerNow: "أجب الآن",
+  },
+  tool: {
+    pending: "يجهّز",
+    approval: "يريد تشغيل",
+    running: "يشغّل",
+    done: "شغّل",
+    error: "فشل تشغيل",
+    denied: "رُفض تشغيل",
+    inputLabel: "المدخل",
+    outputLabel: "المخرج",
+    errorLabel: "الخطأ",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
