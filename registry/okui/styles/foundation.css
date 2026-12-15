@@ -903,14 +903,12 @@
       inline-size: 0;
     }
   }
-}
 
-/* No scrollbar is drawn by default inside an OKUI component: the wheel, touch, the keyboard and find
-   in page still scroll, and a component says when something continues past an edge. The page itself
-   and your own elements are left as they are. A component that supports a scrollbar takes a
-   `scrollbar` prop, and any scrolling element can take it back with the `ok-scrollbar` class.
-   Utilities sit in a later layer, so any class of yours beats this rule. */
-@layer ok {
+  /* No scrollbar is drawn by default inside an OKUI component: the wheel, touch, the keyboard and find
+     in page still scroll, and a component says when something continues past an edge. The page itself
+     and your own elements are left as they are. A component that supports a scrollbar takes a
+     `scrollbar` prop, and any scrolling element can take it back with the `ok-scrollbar` class.
+     Utilities sit in a later layer, so any class of yours beats this rule. */
   [data-slot],
   [data-slot] * {
     scrollbar-width: none;

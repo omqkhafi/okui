@@ -497,6 +497,9 @@ function Code({
   return (
     <section
       data-slot="code"
+      // A group, not the region a named section would be: a page holds many code blocks, and
+      // landmarks must be told apart by name.
+      role="group"
       data-variant={variant}
       data-size={size}
       aria-label={label ?? messages.codeLabel(filename ?? kind)}
