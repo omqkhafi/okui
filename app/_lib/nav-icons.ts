@@ -3,6 +3,7 @@
 // page. Only pages that are not listed below another page have one: the pages below a page (a
 // component's icon, group or float page) read as part of it. `tests/unit/site.test.ts` fails when
 // a page has no icon or an entry names a page that is gone, so a new page gets one with its file.
+import { FileCodeIcon } from "@/lib/okui/icons/file-code";
 import type { IconData } from "@/lib/okui/icon-render";
 import { AlertIcon } from "@/lib/okui/icons/alert";
 import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
@@ -199,6 +200,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/marker": FlagIcon,
   "/docs/components/question": HelpCircleIcon,
   "/docs/components/voice": MicIcon,
+  "/docs/components/diff-review": FileCodeIcon,
   "/docs/components/activity": TimelineIcon,
   "/docs/components/checkpoint": FlagIcon,
   "/docs/components/agent-status": TimerIcon,

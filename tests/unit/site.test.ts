@@ -410,6 +410,7 @@ describe("navigation and search", () => {
         "/docs/components/agent-status",
         "/docs/components/checkpoint",
         "/docs/components/activity",
+        "/docs/components/diff-review",
         "/docs/components/table",
         "/docs/components/table/data-table",
         "/docs/components/table/data-grid",

@@ -454,6 +454,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   "agent-status": ["a11y"],
   checkpoint: ["a11y"],
   activity: ["a11y"],
+  "diff-review": ["a11y"],
   waterfall: ["a11y"],
 };
 

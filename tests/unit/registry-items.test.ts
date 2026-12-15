@@ -190,6 +190,7 @@ describe("registry items", () => {
         "agent-status",
         "checkpoint",
         "activity",
+        "diff-review",
         "announcement-bar",
         "marquee",
         "beam",

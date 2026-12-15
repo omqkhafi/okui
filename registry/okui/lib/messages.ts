@@ -457,6 +457,36 @@ export type ActivityMessages = {
   noMatch: string;
 };
 
+export type DiffReviewMessages = {
+  /** The name of the region. */
+  label: string;
+  /** The name of the button that keeps a change, and the word for one that was kept. */
+  keep: string;
+  reject: string;
+  kept: string;
+  rejected: string;
+  undecided: string;
+  keepAll: string;
+  rejectAll: string;
+  /** The name of the button that keeps every change in one file. */
+  keepFile: string;
+  /** The count of all the changes: "Changes: 5". The number is already written. */
+  changes: (count: string) => string;
+  keptCount: (count: string) => string;
+  rejectedCount: (count: string) => string;
+  /** The name of the Apply button: "Apply 3 of 5". */
+  apply: (kept: string, total: string) => string;
+  /** The name of one change: "Change 2 of 5 in src/app.ts". */
+  hunk: (place: string, total: string, path: string) => string;
+  /** Said before the text of a line that was added or removed, for a screen reader. */
+  added: string;
+  removed: string;
+  /** Read once for a screen reader: the keys. */
+  hint: string;
+  /** Said when there is nothing to review. */
+  empty: string;
+};
+
 export type VoiceNoteMessages = {
   /** The name of the button that starts a recording. */
   record: string;
@@ -1450,6 +1480,7 @@ export type Messages = {
   agentStatus: AgentStatusMessages;
   checkpoint: CheckpointMessages;
   activity: ActivityMessages;
+  diffReview: DiffReviewMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2703,6 +2734,26 @@ export const en: Messages = {
     empty: "Nothing has happened yet.",
     noMatch: "No actions match the filters.",
   },
+  diffReview: {
+    label: "Review changes",
+    keep: "Keep",
+    reject: "Reject",
+    kept: "Kept",
+    rejected: "Rejected",
+    undecided: "Not decided",
+    keepAll: "Keep all",
+    rejectAll: "Reject all",
+    keepFile: "Keep this file",
+    changes: (count) => `Changes: ${count}`,
+    keptCount: (count) => `Kept: ${count}`,
+    rejectedCount: (count) => `Rejected: ${count}`,
+    apply: (kept, total) => `Apply ${kept} of ${total}`,
+    hunk: (place, total, path) => `Change ${place} of ${total} in ${path}`,
+    added: "Added",
+    removed: "Removed",
+    hint: "On a change, press Y to keep it, N to reject it, and J or K to move to the next or the one before.",
+    empty: "No changes to review.",
+  },
 
   ganttWeek: "Week",
   ganttMonth: "Month",
@@ -3777,6 +3828,26 @@ export const ar: Messages = {
     undo: "تراجع",
     empty: "لم يحدث شيء بعد.",
     noMatch: "لا إجراء يطابق المرشحات.",
+  },
+  diffReview: {
+    label: "مراجعة التغييرات",
+    keep: "أبقِ",
+    reject: "ارفض",
+    kept: "مُبقى",
+    rejected: "مرفوض",
+    undecided: "لم يُحسم",
+    keepAll: "أبقِ الكل",
+    rejectAll: "ارفض الكل",
+    keepFile: "أبقِ هذا الملف",
+    changes: (count) => `التغييرات: ${count}`,
+    keptCount: (count) => `المُبقاة: ${count}`,
+    rejectedCount: (count) => `المرفوضة: ${count}`,
+    apply: (kept, total) => `طبّق ${kept} من ${total}`,
+    hunk: (place, total, path) => `التغيير ${place} من ${total} في ${path}`,
+    added: "مضاف",
+    removed: "محذوف",
+    hint: "على أي تغيير، اضغط Y لإبقائه وN لرفضه وJ أو K للانتقال إلى التالي أو السابق.",
+    empty: "لا تغييرات للمراجعة.",
   },
 
   ganttWeek: "أسبوع",

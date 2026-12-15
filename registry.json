@@ -6690,6 +6690,29 @@
           "target": "components/okui/activity.tsx"
         }
       ]
+    },
+    {
+      "name": "diff-review",
+      "type": "registry:component",
+      "title": "Diff Review",
+      "description": "The review of the changes an agent proposes, one change at a time, read from a unified diff or from files and hunks: line numbers on both sides, a keep and a reject for each change on the mouse and on Y, N, J and K, keep all and reject all, a count of what was kept and rejected, and an Apply that hands back only what was kept. It writes to no file: you apply what it gives you.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-close"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/diff-review.tsx",
+          "type": "registry:component",
+          "target": "components/okui/diff-review.tsx"
+        }
+      ]
     }
   ]
 }
