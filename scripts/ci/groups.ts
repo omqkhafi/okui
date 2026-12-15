@@ -429,8 +429,8 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   tree: ["a11y"],
   "trigger-menu": ["a11y", "looks"],
   "undo-toast": ["a11y"],
-  "code-block": ["a11y", "icons-page"],
-  "code-block-command": ["a11y", "icons-page"],
+  code: ["a11y", "icons-page"],
+  "code-command": ["a11y", "icons-page"],
   waterfall: ["a11y"],
 };
 

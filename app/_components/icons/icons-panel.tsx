@@ -7,7 +7,7 @@
 import { memo, useState, type ElementType } from "react";
 
 import { Button } from "@/components/okui/button";
-import { CodeBlock } from "@/components/okui/code-block";
+import { Code } from "@/components/okui/code";
 import { Icon } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";
@@ -188,14 +188,14 @@ export const IconDetails = memo(function IconDetails({
         ))}
       </Segmented>
 
-      <CodeBlock
+      <Code
         code={source.code}
         language={SOURCES[kind]}
         copyLabel={source.copy}
         aria-label={m.code}
         variant="soft"
         wrap
-        className="icons-code-block"
+        className="icons-code"
         header={
           <Segmented
             size="sm"

@@ -1,0 +1,95 @@
+---
+title: Code Command
+nav: Command
+description: An install command with a tab for each package manager, written from one npm command, with a tab of words for an agent, a copy button that copies the tab in view, and the reader's choice kept for every command on the site.
+kind: component
+group: components
+order: 34.7
+category: display
+status: beta
+parent: /docs/components/code
+item: code-command
+example: code-command/basic
+related:
+  - /docs/components/code
+  - /docs/components/segmented
+---
+
+## Usage {/* #usage */}
+
+Use a Code Command wherever a page tells the reader to run something: an install, a script, a scaffold. Write the command once in the npm form and every other manager is written from it.
+
+Installing it also installs [Code](/docs/components/code) and [Segmented](/docs/components/segmented).
+
+```tsx
+import { CodeCommand } from "@/components/okui/code-command";
+
+<CodeCommand command="npx shadcn@latest add @okui/button" />;
+```
+
+The tabs are `bun`, `npm`, `pnpm` and `yarn`, in that order. The one the reader picks is kept in `localStorage`, so every Code Command on the site and the next visit start on it. The `$` before a command is drawn, not text, so the copy is the command alone.
+
+## API reference {/* #api */}
+
+<PropsTable>
+
+| Prop            | Type                                             | Default                  | Description                                                                                          |
+| --------------- | ------------------------------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `command`       | `string`                                         | none                     | One command in the npm form. The others are written from it (see below).                             |
+| `bun`           | `string`                                         | none                     | The command for one manager, in place of the one written from `command`. Also `pnpm`, `npm`, `yarn`. |
+| `agentPrompt`   | `string`                                         | none                     | Words for an agent to follow, as one more tab. It wraps and has no `$`.                              |
+| `managers`      | `PackageManager[]`                               | all four                 | The managers to show, in this order.                                                                 |
+| `value`         | `"bun" \| "pnpm" \| "npm" \| "yarn" \| "prompt"` | none                     | The tab shown, when it is yours to say.                                                              |
+| `defaultValue`  | the same                                         | the first tab            | The tab shown until the reader has chosen one.                                                       |
+| `onValueChange` | `(tab) => void`                                  | none                     | Called when the reader picks a tab.                                                                  |
+| `storageKey`    | `string \| false`                                | `"okui-package-manager"` | Where the choice is kept in `localStorage`. `false` keeps none.                                      |
+| `onCopy`        | `(command: string, tab) => void`                 | none                     | Called after the command has been copied, with the tab it was on.                                    |
+
+</PropsTable>
+
+The props of [Code](/docs/components/code) that fit pass through: `variant`, `size`, `wrap`, `maxLines`, `footer`, `className` and the rest.
+
+## From one command {/* #convert */}
+
+`convertNpmCommand` (in `lib/okui/package-command.ts`) reads the command in the npm form and says what the others call it. A command it does not know is the same in all four tabs, so nothing is guessed wrong.
+
+| npm form                       | bun                                   | pnpm                                | yarn                                |
+| ------------------------------ | ------------------------------------- | ----------------------------------- | ----------------------------------- |
+| `npm install zod`              | `bun add zod`                         | `pnpm add zod`                      | `yarn add zod`                      |
+| `npm i -D typescript`          | `bun add -d typescript`               | `pnpm add -D typescript`            | `yarn add -D typescript`            |
+| `npm uninstall zod`            | `bun remove zod`                      | `pnpm remove zod`                   | `yarn remove zod`                   |
+| `npm ci`                       | `bun install --frozen-lockfile`       | `pnpm install --frozen-lockfile`    | `yarn install --immutable`          |
+| `npm run dev -- --port 3000`   | `bun run dev --port 3000`             | `pnpm run dev --port 3000`          | `yarn dev --port 3000`              |
+| `npx shadcn@latest add button` | `bunx --bun shadcn@latest add button` | `pnpm dlx shadcn@latest add button` | `yarn dlx shadcn@latest add button` |
+| `npx create-next-app@latest`   | `bunx --bun create-next-app@latest`   | `pnpm create next-app@latest`       | `yarn create next-app@latest`       |
+
+Give a manager its own command (`pnpm="..."`) when the conversion is not what you want.
+
+<ComponentPreview name="code-command/manual" />
+
+## A tab for an agent {/* #prompt */}
+
+`agentPrompt` adds a tab of words, for a reader who hands the step to a coding agent: the same step, written as an instruction. It copies like a command.
+
+<ComponentPreview name="code-command/prompt" />
+
+## Accessibility {/* #accessibility */}
+
+- The tabs are a radio group named "Package manager": one tab stop, arrow keys that move between them (swapped in right-to-left pages), Home and End.
+- The copy button copies the command of the tab in view, and a status region says whether it worked.
+- The `$` is drawn by CSS: it is not selected, copied or read.
+- Under reduced motion the tab surface and the new command do not glide or fade.
+
+## RTL {/* #rtl */}
+
+The tabs follow the direction of the page. The command is always left to right, as it is typed.
+
+## FAQ {/* #faq */}
+
+### Where is the reader's choice kept? {/* #faq-1 */}
+
+In `localStorage`, under `okui-package-manager`, and nowhere else: it is not sent to a server. Give `storageKey` another name to keep a group of commands apart, or `false` to keep nothing. When the browser blocks storage the choice lasts for the page.
+
+### What if the kept manager is not one of my tabs? {/* #faq-2 */}
+
+The first tab is shown, and the choice is left as it was.

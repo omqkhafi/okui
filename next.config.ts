@@ -83,6 +83,20 @@ const config: NextConfig = {
           ];
         }),
       ),
+      // Code Block became Code, and its command page Code Command.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        [
+          ["code-block/command", "code/command"],
+          ["code-block", "code"],
+        ].flatMap(([from, to]) => {
+          const source = `${prefix}/docs/components/${from}`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/${to}`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
       // Confirm moved under Button.
       ...[
         "/:locale(en|ar)/docs/components/confirm-morph",

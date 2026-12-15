@@ -1,0 +1,136 @@
+---
+title: Code
+description: Source code under a header that names it, copies it, downloads it and wraps it, with light syntax colors, numbered, marked and diffed lines, long sources cut to a few lines, and code that is followed as it is written.
+kind: component
+group: components
+order: 34.6
+category: display
+status: beta
+item: code
+example: code/basic
+related:
+  - /docs/components/code/command
+  - /docs/components/button
+  - /docs/components/segmented
+  - /docs/components/kbd
+---
+
+## Usage {/* #usage */}
+
+Use a Code for a snippet in documentation, a file in a settings screen, a patch under review, a model's answer as it is written, or a command that the reader copies. For an install command with a tab for each package manager use [Code Command](/docs/components/code/command).
+
+Installing Code also installs Foundation, Button, Toggle, Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load.
+
+```tsx
+import { Code } from "@/components/okui/code";
+
+<Code code={source} filename="hello.ts" language="ts" />;
+```
+
+## API reference {/* #api */}
+
+<PropsTable>
+
+| Prop             | Type                                                     | Default     | Description                                                                                 |
+| ---------------- | -------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `code`           | `string`                                                 | none        | Shown, and copied by the button.                                                            |
+| `filename`       | `string`                                                 | none        | The name in the header. Without one the header says "Source code".                          |
+| `language`       | `string`                                                 | `"tsx"`     | Named in the header and used to color the source. See the languages below. `text` is plain. |
+| `lineNumbers`    | `boolean`                                                | `false`     | Numbers the lines in a gutter that is not text, so a copy never has the numbers.            |
+| `startLine`      | `number`                                                 | `1`         | The number of the first line.                                                               |
+| `highlightLines` | `(number \| "3-5")[]`                                    | none        | Marks lines by the number in the gutter.                                                    |
+| `diff`           | `{ added?: CodeLineRange[]; removed?: CodeLineRange[] }` | none        | Marks lines as added or removed, with a `+` or a `−` in the margin that is not copied.      |
+| `prompt`         | `boolean`                                                | `false`     | Puts `$` before each command of a shell source, not before a comment or a continued line.   |
+| `maxLines`       | `number`                                                 | none        | Cuts a longer source to this many lines, with a button that shows the rest.                 |
+| `maxHeight`      | `number \| string`                                       | none        | Stops the block at this height and scrolls the rest.                                        |
+| `status`         | `"streaming" \| "complete"`                              | none        | `streaming` while the code is being written: the header says so and the end is followed.    |
+| `wrap`           | `boolean`                                                | `false`     | Wraps long lines instead of scrolling them.                                                 |
+| `wrapToggle`     | `boolean`                                                | `false`     | Adds a button that turns wrapping on and off, starting from `wrap`.                         |
+| `scrollbar`      | `boolean`                                                | `false`     | Draws a thin scrollbar on the code. Off by default, as everywhere in OKUI.                  |
+| `download`       | `boolean \| string`                                      | `false`     | Adds a button that saves the code as a file. A string is the name of the file.              |
+| `header`         | `ReactNode \| false`                                     | none        | Takes the place of the file name, for tabs of your own. `false` leaves the header out.      |
+| `toolbar`        | `ReactNode`                                              | none        | A row between the header and the source.                                                    |
+| `footer`         | `ReactNode`                                              | none        | A row under the source.                                                                     |
+| `actions`        | `ReactNode`                                              | none        | Controls before the copy button.                                                            |
+| `copyLabel`      | `string`                                                 | "Copy code" | The name of the icon-only copy button, such as what it copies.                              |
+| `variant`        | `"panel" \| "soft"`                                      | `"panel"`   | A muted card with the code on a panel of the page's fill, or one muted surface.             |
+| `size`           | `"default" \| "sm"`                                      | `"default"` | `sm` is for a block inside a card or a message.                                             |
+| `onCopy`         | `(code: string) => void`                                 | none        | Called after the code has been copied.                                                      |
+| `className`      | `string`                                                 | none        | Merged last.                                                                                |
+
+</PropsTable>
+
+Other props of a `section` pass through. `CodeLineRange` is a number or a run written `"3-5"`, counted as the gutter counts, so with `startLine={12}` the first line is `12`.
+
+The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS, markup (`html`, `svg`, `xml`), shell (`bash`, `sh`), Python (`py`), YAML (`yml`), SQL and patches (`diff`). Any other language is shown, with fewer colors.
+
+## Line numbers and marked lines {/* #lines */}
+
+`lineNumbers` draws the numbers with CSS counters, so they are never in the text that is copied or selected. `startLine` begins the count elsewhere, for an excerpt of a longer file, and the gutter grows to fit the largest number. `highlightLines` fills the lines you name, by their number in the gutter.
+
+<ComponentPreview name="code/line-numbers" />
+
+## Diffs {/* #diff */}
+
+Mark the lines of any language with `diff`: an added line has a `+` and a green fill, a removed line a `−` and a red one. The signs are in the margin, not in the text, and a screen reader hears "Added" or "Removed" before the line. A patch is read as it is written, with `language="diff"`: its header, its hunks and its `+` and `-` lines get colors, and the signs stay in the text, so the copy is a patch that applies.
+
+<ComponentPreview name="code/diff" />
+
+## Actions {/* #actions */}
+
+`wrapToggle` adds a button that wraps long lines, `download` one that saves the code as a file named after `filename` (or the string you give). With `header={false}` the block has no header and its buttons float over the top corner, shown while the pointer is over the block or a button has the focus, and always on a touch screen.
+
+<ComponentPreview name="code/actions" />
+
+## Code that is being written {/* #streaming */}
+
+Give `status="streaming"` while the code grows, such as a model's answer, and `"complete"` when it is done. The header shows a spinner and "Writing", then a check and "Ready". The block is `aria-busy` meanwhile, a status region says when it is ready and not at each chunk, and the view follows the end of the code until the reader scrolls up. Give it a `maxHeight` so there is something to scroll, and the block resizes at once instead of on a spring. The new text does not fade in again at each chunk.
+
+<ComponentPreview name="code/streaming" />
+
+## Long sources {/* #collapse */}
+
+With `maxLines` a longer source is cut to that many lines, its last line fades out, and a button under it shows the rest in place. The height moves on a spring, and jumps under reduced motion. `maxHeight` scrolls instead of cutting.
+
+<ComponentPreview name="code/collapse" />
+
+## Tabs of your own {/* #tabs */}
+
+`header` replaces the file name. Put a [Segmented](/docs/components/segmented) there and change `code` with it: the new source fades in and the block follows its height. For package managers, [Code Command](/docs/components/code/command) does it for you.
+
+<ComponentPreview name="code/tabs" />
+
+## Variants {/* #variants */}
+
+`panel` is a muted card: the header sits on the card and the code on a panel of the page's fill, set in a rounded frame. `soft` is one muted surface with the header and the code together, for a block that already sits on a card of its own. Neither draws a line.
+
+<ComponentPreview name="code/variants" />
+
+## Accessibility {/* #accessibility */}
+
+- The block is a `section` named after the file or the language. Pass `aria-label` for a name of your own.
+- The source is a focusable `pre`, so a keyboard can scroll it.
+- The copy button keeps its name when the block is narrow and only the icon shows. A status region says whether the copy worked, and also when it failed.
+- The wrap button is a toggle that says whether it is pressed, and the download button has a name.
+- The button that opens a long source has `aria-expanded` and `aria-controls`.
+- Line numbers and signs are decoration drawn by CSS. A line that is added or removed carries its meaning in text for a screen reader, and a color never stands alone.
+- While `status="streaming"` the block is `aria-busy`, and only the end of the stream is announced.
+- Color supports the text and never replaces it. Every syntax color has 4.5:1 or more in light and dark. A marked line is a fill and, under more contrast, an edge.
+
+## RTL {/* #rtl */}
+
+The header follows the direction of the page. The source, its numbers and its signs are always left to right, as code is written.
+
+## FAQ {/* #faq */}
+
+### Does it support every language? {/* #faq-1 */}
+
+No. The colors cover JavaScript and TypeScript, JSON, CSS, markup, shell lines, Python, YAML, SQL and patches. Another language is still shown, with fewer colors. A page that needs a full grammar should use a highlighter library.
+
+### Is the copied text what is shown? {/* #faq-2 */}
+
+Yes. The button copies `code` as you gave it, whole, also while the block is cut. Line numbers and the signs of `diff` are not text, so they are never in it.
+
+### Can it show code that is still being written? {/* #faq-3 */}
+
+Yes. Give it `status="streaming"` and the code so far, and it follows the end. A partly written line is colored as far as it goes and corrected when the rest arrives.

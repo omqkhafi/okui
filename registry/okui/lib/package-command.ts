@@ -6,7 +6,7 @@
 
 export type PackageManager = "bun" | "pnpm" | "npm" | "yarn";
 
-export const PACKAGE_MANAGERS: readonly PackageManager[] = ["bun", "pnpm", "npm", "yarn"];
+export const PACKAGE_MANAGERS: readonly PackageManager[] = ["bun", "npm", "pnpm", "yarn"];
 
 export type PackageCommands = Record<PackageManager, string>;
 

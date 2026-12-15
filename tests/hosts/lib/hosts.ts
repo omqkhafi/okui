@@ -158,7 +158,7 @@ export const ITEMS = [
   "kbd",
   "toast",
   "undo-toast",
-  "code-block",
+  "code",
   "announcement-bar",
   "marquee",
   "drawer",

@@ -5530,9 +5530,9 @@
       }
     },
     {
-      "name": "code-block",
+      "name": "code",
       "type": "registry:component",
-      "title": "Code Block",
+      "title": "Code",
       "description": "Source code under a header that names it, copies it, downloads it and wraps it: light syntax colors with no highlighter bundle, line numbers, marked and added or removed lines, a patch view, long sources cut to a few lines that open in place on a spring, code that is still being written and followed to its end, tabs or controls of your own in the header, an edged or a soft look, always left to right in a right-to-left page.",
       "meta": {
         "license": "Apache-2.0"
@@ -5553,9 +5553,9 @@
       ],
       "files": [
         {
-          "path": "registry/okui/components/code-block.tsx",
+          "path": "registry/okui/components/code.tsx",
           "type": "registry:component",
-          "target": "components/okui/code-block.tsx"
+          "target": "components/okui/code.tsx"
         },
         {
           "path": "registry/okui/lib/code-highlight.ts",
@@ -5565,19 +5565,19 @@
       ]
     },
     {
-      "name": "code-block-command",
+      "name": "code-command",
       "type": "registry:component",
-      "title": "Code Block Command",
+      "title": "Code Command",
       "description": "An install command with a tab for each package manager (bun, pnpm, npm, yarn) written from one npm command, an optional prompt tab for an agent, a copy button that copies the tab in view, and the reader's choice kept in the browser for every command on the site.",
       "meta": {
         "license": "Apache-2.0"
       },
-      "registryDependencies": ["@okui/code-block", "@okui/segmented", "@okui/icon-sparkles"],
+      "registryDependencies": ["@okui/code", "@okui/segmented", "@okui/icon-sparkles"],
       "files": [
         {
-          "path": "registry/okui/components/code-block-command.tsx",
+          "path": "registry/okui/components/code-command.tsx",
           "type": "registry:component",
-          "target": "components/okui/code-block-command.tsx"
+          "target": "components/okui/code-command.tsx"
         },
         {
           "path": "registry/okui/lib/package-command.ts",

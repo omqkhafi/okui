@@ -26,11 +26,9 @@ describe("scrollbars are off by default", () => {
     }
   });
 
-  test("Scroll Area native, and the scrollbar of Code Block and Gantt Chart, use ok-scrollbar", () => {
+  test("Scroll Area native, and the scrollbar of Code and Gantt Chart, use ok-scrollbar", () => {
     expect(read("registry/okui/components/scroll-area.tsx")).toContain('native && "ok-scrollbar"');
-    expect(read("registry/okui/components/code-block.tsx")).toContain(
-      'scrollbar && "ok-scrollbar"',
-    );
+    expect(read("registry/okui/components/code.tsx")).toContain('scrollbar && "ok-scrollbar"');
     expect(read("registry/okui/components/gantt-chart.tsx")).toContain("ok-scrollbar");
   });
 });
