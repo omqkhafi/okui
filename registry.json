@@ -6206,7 +6206,7 @@
       "name": "prompt-input",
       "type": "registry:component",
       "title": "Prompt Input",
-      "description": "The field a person writes to a model in: an Input Group with a Textarea that grows, a header for attachments and a footer for tools and a send button that becomes Stop while a reply is on its way. Enter sends and Shift+Enter makes a line, never during input-method composition and not on a touch screen, files pasted or dropped are handed on, and the text is cleared when it goes.",
+      "description": "The field a person writes to a model in: an Input Group with a Textarea that grows, a header for attachments and a footer for tools and a send button that becomes Stop while a reply is on its way. Enter sends and Shift+Enter makes a line, never during input-method composition and not on a touch screen, files pasted or dropped are handed on, and the text is cleared when it goes, and it can open a list of commands or files at the caret when a trigger such as / or @ is typed.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -6218,6 +6218,7 @@
         "@okui/loader",
         "@okui/textarea",
         "@okui/tooltip",
+        "@okui/trigger-menu",
         "@okui/icon-arrow-up",
         "@okui/icon-stop"
       ],

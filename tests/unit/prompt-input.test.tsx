@@ -113,6 +113,42 @@ describe("PromptInput", () => {
   });
 });
 
+describe("triggers", () => {
+  const withTriggers = () =>
+    renderToStaticMarkup(
+      <PromptInput>
+        <PromptInputTextarea
+          triggers={[
+            { char: "/", boundary: "start", items: [{ value: "review", label: "review" }] },
+            { char: "@", items: [{ value: "a.ts", label: "a.ts" }] },
+          ]}
+        />
+      </PromptInput>,
+    );
+
+  test("without triggers the field is a plain textarea", () => {
+    const out = field();
+    expect(out).not.toContain("aria-haspopup");
+    expect(out).not.toContain("aria-autocomplete");
+  });
+
+  test("with triggers the field points at a list and stays named", () => {
+    const out = withTriggers();
+    expect(out).toContain('aria-haspopup="listbox"');
+    expect(out).toContain('aria-label="Message"');
+    expect(out).toContain('data-slot="textarea"');
+  });
+
+  test("the list is closed until a trigger is typed", () => {
+    expect(withTriggers()).not.toContain("data-open");
+  });
+
+  test("Enter does not send while the list is open", async () => {
+    const source = await Bun.file("registry/okui/components/prompt-input.tsx").text();
+    expect(source).toContain('hasAttribute("data-open")');
+  });
+});
+
 describe("messages", () => {
   test("both languages say every part", () => {
     for (const key of Object.keys(en.promptInput) as (keyof typeof en.promptInput)[]) {

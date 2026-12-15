@@ -72,15 +72,15 @@ The form and the group around the parts. It also takes the props of Input Group,
 
 ### The parts {/* #api-parts */}
 
-| Part                  | What it is                                                                                                                                                                       |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PromptInputTextarea` | The text. It grows with what is written, takes the direction of its own letters, and is named "Message" with a placeholder unless you give them. It takes the props of Textarea. |
-| `PromptInputHeader`   | A row above the text, for attachment chips. It wraps.                                                                                                                            |
-| `PromptInputFooter`   | A row under the text with the tools at one end and the send button at the other.                                                                                                 |
-| `PromptInputTools`    | A group of tools at the start of the footer.                                                                                                                                     |
-| `PromptInputAction`   | One icon button in the footer. `label` (required) is its tooltip and its name; the child is an `Icon`. It takes the props of Button, and `render` for a trigger.                 |
-| `PromptInputSubmit`   | Sends, and while a request is on its way stops it. Disabled when there is nothing to send. `sendLabel` and `stopLabel` replace the names.                                        |
-| `usePromptInput()`    | The state for a part of your own: `value`, `setValue`, `status`, `submit()`, `stop()`, `canSend`.                                                                                |
+| Part                  | What it is                                                                                                                                                                                                                                               |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PromptInputTextarea` | The text. It grows with what is written, takes the direction of its own letters, and is named "Message" with a placeholder unless you give them. It takes the props of Textarea, and `triggers` and `onSelect` for suggestions (see Commands and files). |
+| `PromptInputHeader`   | A row above the text, for attachment chips. It wraps.                                                                                                                                                                                                    |
+| `PromptInputFooter`   | A row under the text with the tools at one end and the send button at the other.                                                                                                                                                                         |
+| `PromptInputTools`    | A group of tools at the start of the footer.                                                                                                                                                                                                             |
+| `PromptInputAction`   | One icon button in the footer. `label` (required) is its tooltip and its name; the child is an `Icon`. It takes the props of Button, and `render` for a trigger.                                                                                         |
+| `PromptInputSubmit`   | Sends, and while a request is on its way stops it. Disabled when there is nothing to send. `sendLabel` and `stopLabel` replace the names.                                                                                                                |
+| `usePromptInput()`    | The state for a part of your own: `value`, `setValue`, `status`, `submit()`, `stop()`, `canSend`.                                                                                                                                                        |
 
 ## Overview {/* #overview */}
 
@@ -100,6 +100,12 @@ For writing at length, `submitOn="mod-enter"` makes Enter a new line and sends o
 
 <ComponentPreview name="prompt-input/mod-enter" />
 
+## Commands and files {/* #triggers */}
+
+Pass `triggers` to `PromptInputTextarea` and typing a trigger opens a list at the caret, as in [Trigger Menu](/docs/components/trigger-menu): `/` at the start of the text for commands, `@` anywhere for files or people. Each trigger is `{ char, items }`, with an optional `boundary`, `type` and `filter`, and `onSelect` is told which suggestion was chosen. While the list is open Enter and Tab choose from it and nothing is sent; once it closes, Enter sends as before. Escape closes it and keeps the text, and Control+Space opens it again.
+
+<ComponentPreview name="prompt-input/triggers" />
+
 ## Accessibility {/* #accessibility */}
 
 - The textarea is named ("Message") and its placeholder is a hint, not the name.
@@ -107,6 +113,7 @@ For writing at length, `submitOn="mod-enter"` makes Enter a new line and sends o
 - On a touch screen Enter makes a line and the button sends, as on a phone's own messaging apps.
 - The icon buttons are named by a tooltip on hover and on keyboard focus. The send button says "Send", then "Stop" while a reply is on its way, so its name always says what it will do.
 - The button is disabled when there is nothing to send, and stays out of the way of a keyboard user who is typing: Enter sends from the text.
+- With `triggers`, the list is a listbox the field points at, and a polite status says how many suggestions there are and which keys choose. Focus never leaves the text.
 - A file dropped on the field is announced by what you do with it: show the files in the header, and say how many are attached.
 
 ## RTL {/* #rtl */}

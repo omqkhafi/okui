@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
+import type { TriggerDefinition } from "@ui-sdk/react/trigger-menu";
 import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
@@ -8,6 +9,11 @@ import { Icon } from "@/components/okui/icon";
 import { InputGroup, InputGroupAddon } from "@/components/okui/input";
 import { Loader } from "@/components/okui/loader";
 import { Textarea, type TextareaProps } from "@/components/okui/textarea";
+import {
+  TriggerMenu,
+  TriggerMenuInput,
+  type TriggerMenuProps,
+} from "@/components/okui/trigger-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider, useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
@@ -210,7 +216,16 @@ function PromptInput({
 type PromptInputTextareaProps = Omit<
   TextareaProps,
   "value" | "defaultValue" | "variant" | "focusRing" | "fullWidth"
->;
+> & {
+  /**
+   * Suggestions that open at the caret when a trigger is typed: `/` for commands and `@` for
+   * files or people, for example. Each is `{ char, items }` as on Trigger Menu. While the list is
+   * open Enter and Tab choose a suggestion and nothing is sent; once it is closed Enter sends.
+   */
+  triggers?: TriggerDefinition<string>[];
+  /** Called when a suggestion is chosen, with its value and the details Trigger Menu gives. */
+  onSelect?: TriggerMenuProps<string>["onSelect"];
+};
 
 function isComposing(event: React.KeyboardEvent) {
   return event.nativeEvent.isComposing || event.keyCode === 229;
@@ -226,41 +241,54 @@ function PromptInputTextarea({
   onKeyDown,
   onPaste,
   className,
+  triggers,
+  onSelect,
   ...props
 }: PromptInputTextareaProps) {
   const messages = useMessages();
   const { value, setValue, submit, submitOn, onFiles, disabled } = usePromptInput();
-  return (
-    <Textarea
-      fullWidth
-      value={value}
-      disabled={disabled}
-      aria-label={ariaLabel ?? messages.promptInput.label}
-      placeholder={placeholder ?? messages.promptInput.placeholder}
-      className={cn("min-h-12", className)}
-      onChange={(event) => setValue(event.target.value)}
-      onKeyDown={(event) => {
-        onKeyDown?.(event);
-        if (event.defaultPrevented || event.key !== "Enter" || isComposing(event)) return;
-        const modifier = event.metaKey || event.ctrlKey;
-        // On a touch screen Enter is a new line and the button sends.
-        const touch = window.matchMedia("(pointer: coarse)").matches;
-        const sends = submitOn === "enter" ? !event.shiftKey && !modifier && !touch : modifier;
-        if (!sends) return;
-        event.preventDefault();
-        submit();
-      }}
-      onPaste={(event) => {
-        onPaste?.(event);
-        if (event.defaultPrevented || !onFiles) return;
-        const files = Array.from(event.clipboardData.files);
-        if (!files.length) return;
-        event.preventDefault();
-        onFiles(files);
-      }}
-      {...props}
-    />
-  );
+  const shared = {
+    fullWidth: true,
+    value,
+    disabled,
+    "aria-label": ariaLabel ?? messages.promptInput.label,
+    placeholder: placeholder ?? messages.promptInput.placeholder,
+    className: cn("min-h-12", className),
+    onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => setValue(event.target.value),
+    onKeyDown: (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      onKeyDown?.(event);
+      if (event.defaultPrevented || event.key !== "Enter" || isComposing(event)) return;
+      // While a list of suggestions is open at the caret, Enter chooses from it (Trigger Menu marks
+      // the field with data-open), so it must not also send.
+      if (event.currentTarget.hasAttribute("data-open")) return;
+      const modifier = event.metaKey || event.ctrlKey;
+      // On a touch screen Enter is a new line and the button sends.
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      const sends = submitOn === "enter" ? !event.shiftKey && !modifier && !touch : modifier;
+      if (!sends) return;
+      event.preventDefault();
+      submit();
+    },
+    onPaste: (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
+      onPaste?.(event);
+      if (event.defaultPrevented || !onFiles) return;
+      const files = Array.from(event.clipboardData.files);
+      if (!files.length) return;
+      event.preventDefault();
+      onFiles(files);
+    },
+    ...props,
+  };
+  if (triggers && triggers.length > 0) {
+    // The field's own submit event is not Trigger Menu's: the form sends, and Enter is handled above.
+    const { onSubmit: _own, ...field } = shared as typeof shared & { onSubmit?: unknown };
+    return (
+      <TriggerMenu<string> triggers={triggers} onSelect={onSelect} autoHighlight>
+        <TriggerMenuInput {...(field as React.ComponentProps<typeof TriggerMenuInput>)} />
+      </TriggerMenu>
+    );
+  }
+  return <Textarea {...shared} />;
 }
 
 function PromptInputHeader({ className, ...props }: React.ComponentProps<"div">) {

@@ -3,9 +3,11 @@
 import ExampleFiles from "./files.ar";
 import ExampleModEnter from "./mod-enter.ar";
 import ExampleOverview from "./overview.ar";
+import ExampleTriggers from "./triggers.ar";
 
 export const examples = {
   files: ExampleFiles,
   "mod-enter": ExampleModEnter,
   overview: ExampleOverview,
+  triggers: ExampleTriggers,
 } as const;
