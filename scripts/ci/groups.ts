@@ -431,6 +431,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   "undo-toast": ["a11y"],
   code: ["a11y", "icons-page"],
   "code-command": ["a11y", "icons-page"],
+  trace: ["a11y"],
   waterfall: ["a11y"],
 };
 

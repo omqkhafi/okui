@@ -1008,6 +1008,37 @@
     --ok-slide-sign: 1;
   }
 
+  /* ok-text-shimmer: a title that is still being worked on. A band of the full text color crosses
+     the muted text along the reading direction (the animation runs backwards in right-to-left),
+     and this block is only for readers who have not asked for less motion, so the others keep the
+     plain muted text. */
+  .ok-text-shimmer {
+    color: transparent;
+    background-image: linear-gradient(
+      100deg,
+      var(--muted-foreground) 40%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 60%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: ok-text-shimmer 1.8s linear infinite;
+  }
+
+  .ok-text-shimmer:dir(rtl) {
+    animation-direction: reverse;
+  }
+
+  @keyframes ok-text-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+
   /* ok-timer: the fill of the shown slide's indicator while a carousel rotates. It takes the time of
      the interval, and stops while the carousel is paused (hovered, hidden, held). */
   .ok-timer {

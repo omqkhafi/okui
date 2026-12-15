@@ -368,6 +368,7 @@ describe("navigation and search", () => {
         "/docs/components/meter",
         "/docs/components/countdown",
         "/docs/components/timeline",
+        "/docs/components/trace",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",

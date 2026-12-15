@@ -189,6 +189,11 @@ export type TableMessages = {
   highest: string;
 };
 
+export type TraceMessages = {
+  /** Said after the title of a link that opens in a new tab, for a screen reader. */
+  opensInNewTab: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1129,6 +1134,7 @@ export type Messages = {
   ganttSelected: (name: string) => string;
   ganttTableWindow: (from: number, to: number, total: number) => string;
   table: TableMessages;
+  trace: TraceMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2174,6 +2180,7 @@ export const en: Messages = {
   ganttPreviousWeek: "previous week",
   ganttScaleLabel: "Time scale",
   table: enTable,
+  trace: { opensInNewTab: "(opens in a new tab)" },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3061,6 +3068,7 @@ export const ar: Messages = {
   ganttPreviousWeek: "الأسبوع السابق",
   ganttScaleLabel: "مقياس الزمن",
   table: arTable,
+  trace: { opensInNewTab: "(يفتح في تبويب جديد)" },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

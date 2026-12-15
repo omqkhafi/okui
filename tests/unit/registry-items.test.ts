@@ -167,6 +167,7 @@ describe("registry items", () => {
         "undo-toast",
         "code",
         "code-command",
+        "trace",
         "announcement-bar",
         "marquee",
         "beam",

@@ -195,6 +195,25 @@
           ".ok-slide[data-flow=\"earlier\"]:dir(rtl)": {
             "--ok-slide-sign": "1"
           },
+          ".ok-text-shimmer": {
+            "color": "transparent",
+            "background-image": "linear-gradient( 100deg, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60% )",
+            "background-size": "250% 100%",
+            "background-clip": "text",
+            "-webkit-background-clip": "text",
+            "animation": "ok-text-shimmer 1.8s linear infinite"
+          },
+          ".ok-text-shimmer:dir(rtl)": {
+            "animation-direction": "reverse"
+          },
+          "@keyframes ok-text-shimmer": {
+            "from": {
+              "background-position": "100% 0"
+            },
+            "to": {
+              "background-position": "0 0"
+            }
+          },
           ".ok-timer": {
             "animation": "ok-bar-grow var(--carousel-interval, 5000ms) linear both"
           },
@@ -5609,6 +5628,33 @@
           "path": "registry/okui/lib/package-command.ts",
           "type": "registry:lib",
           "target": "lib/okui/package-command.ts"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:component",
+      "title": "Trace",
+      "description": "A list of lines for the steps an agent takes, such as a thought, a tool call, a source or a command: each line has an icon, a title and a detail, a status (running, error or pending) that the title also says, a row that opens to show more and follows the work while it runs, links that leave the page, and lines that open a dialog.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/collapsible",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-arrow-up-right",
+        "@okui/icon-circle-dashed"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/trace.tsx",
+          "type": "registry:component",
+          "target": "components/okui/trace.tsx"
         }
       ]
     }
