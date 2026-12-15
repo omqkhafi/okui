@@ -65,7 +65,7 @@ Accordion
 
 | Prop               | Type                                       | Default     | Description                                                                                                                            |
 | ------------------ | ------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`          | `"default" \| "outline" \| "cards"`        | `"default"` | Lines between items, one edge around the set, or a card for each item.                                                                 |
+| `variant`          | `"default" \| "outline" \| "cards"`        | `"default"` | Plain rows, one edge around the set, or a card for each item.                                                                          |
 | `size`             | `"sm" \| "default" \| "lg"`                | `"default"` | The text size and the padding of every trigger and panel.                                                                              |
 | `motion`           | `"spring" \| "bouncy" \| "ease" \| "none"` | `"spring"`  | How the height of a panel travels, and with it the items below. A closing panel always uses the quick ease-out.                        |
 | `items`            | `AccordionItemData[]`                      | none        | The items as data, rendered in place of `children`.                                                                                    |
@@ -198,11 +198,11 @@ const [controller] = useState(createAccordionController);
 
 ## Variants {/* #variants */}
 
-Three looks for the same parts: lines between items, one edge around the set, or a card for each item. `variant` sets it on the Accordion.
+Three looks for the same parts: plain rows, one edge around the set, or a card for each item. `variant` sets it on the Accordion.
 
 ### Default {/* #variant-default */}
 
-A line between items and no surface. The list sits in the flow of the page, flush with the text around it. Use it inside a Card or a page that already has a surface.
+Plain rows with no line and no surface. The list sits in the flow of the page, flush with the text around it. Use it inside a Card or a page that already has a surface.
 
 <ComponentPreview name="accordion/variant-default" />
 
@@ -306,7 +306,7 @@ A weighted, bouncy list: one section open at a time, a card for each, the open o
 
 ### In a card {/* #settings */}
 
-The default look inside a Card, where the lines between items are all the accordion adds. `multiple` lets a person open several groups at once.
+The default look inside a Card, where the rows are all the accordion adds. `multiple` lets a person open several groups at once.
 
 <ComponentPreview name="accordion/settings" />
 

@@ -173,9 +173,8 @@ type AccordionItemProps = Omit<
 
 const ITEM = [
   "group/accordion-item",
-  "group-data-[variant=default]/accordion:border-b group-data-[variant=default]/accordion:border-(--ok-edge) group-data-[variant=default]/accordion:last:border-b-0",
   "group-data-[variant=outline]/accordion:not-last:border-b group-data-[variant=outline]/accordion:border-(--ok-edge) group-data-[variant=outline]/accordion:first:rounded-t-(--ok-radius-surface) group-data-[variant=outline]/accordion:last:rounded-b-(--ok-radius-surface)",
-  "group-data-[variant=cards]/accordion:rounded-(--ok-radius-surface) group-data-[variant=cards]/accordion:border group-data-[variant=cards]/accordion:border-(--ok-edge)",
+  "group-data-[variant=cards]/accordion:rounded-(--ok-radius-surface) group-data-[variant=cards]/accordion:bg-muted/50",
   "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   "group-data-[variant=cards]/accordion:data-open:bg-muted",
 ].join(" ");

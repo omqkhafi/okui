@@ -140,12 +140,12 @@ describe("Accordion on the server (the real UI SDK)", () => {
 });
 
 describe("Accordion looks", () => {
-  test("the default is lines between items, with no sides to the padding", () => {
+  test("the default is plain rows with no line, and no sides to the padding", () => {
     const html = server(basic());
     expect(html).toContain('data-variant="default"');
     expect(html).toContain('data-size="default"');
     expect(html).toContain("[--ok-ac-x:0px]");
-    expect(html).toContain("group-data-[variant=default]/accordion:border-b");
+    expect(html).not.toContain("group-data-[variant=default]/accordion:border-b");
   });
 
   test("outline puts one edge around the set, cards a card for each", () => {
