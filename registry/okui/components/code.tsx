@@ -31,6 +31,7 @@ import * as React from "react";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   highlightCode,
@@ -121,6 +122,25 @@ const SIGN = {
   removed: "after:text-rose-800 dark:after:text-rose-300 after:content-['−']",
   command: "after:text-muted-foreground after:content-['$']",
 } as const;
+
+// An icon on its own is named by a tooltip, on hover and on keyboard focus. The tooltip is the
+// control's name (`type="label"`), so the control carries no `aria-label` of its own.
+function Hint({
+  label,
+  control,
+  children,
+}: {
+  label: string;
+  control: React.ReactElement;
+  children: React.ReactNode;
+}) {
+  return (
+    <Tooltip type="label">
+      <TooltipTrigger render={control}>{children}</TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  );
+}
 
 type CodeProps = Omit<React.ComponentProps<"section">, "children" | "onCopy"> & {
   /** Shown, and copied by the button. */
@@ -389,43 +409,35 @@ function Code({
       ) : null}
       {actions}
       {copyAdded && addedText ? (
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={messages.codeCopyAdded}
-          onClick={copyAddedLines}
+        <Hint
+          label={messages.codeCopyAdded}
+          control={<Button variant="ghost" size="icon-sm" onClick={copyAddedLines} />}
         >
           <Icon icon={addedState === "done" ? CheckIcon : AddSquareIcon} />
-        </Button>
+        </Hint>
       ) : null}
       {wrapToggle ? (
-        <Toggle
-          size="sm"
-          aria-label={messages.codeWrap}
-          pressed={wrapped}
-          onPressedChange={setWrapState}
+        <Hint
+          label={messages.codeWrap}
+          control={<Toggle size="sm" pressed={wrapped} onPressedChange={setWrapState} />}
         >
           <Icon icon={TextWrapIcon} />
-        </Toggle>
+        </Hint>
       ) : null}
       {download ? (
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={messages.codeDownload}
-          onClick={downloadCode}
+        <Hint
+          label={messages.codeDownload}
+          control={<Button variant="ghost" size="icon-sm" onClick={downloadCode} />}
         >
           <Icon icon={DownloadIcon} />
-        </Button>
+        </Hint>
       ) : null}
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label={copyLabel ?? messages.codeCopy}
-        onClick={copyCode}
+      <Hint
+        label={copyLabel ?? messages.codeCopy}
+        control={<Button variant="ghost" size="icon-sm" onClick={copyCode} />}
       >
         <Icon icon={copy === "done" ? CheckIcon : CopyIcon} />
-      </Button>
+      </Hint>
       <span role="status" className="sr-only">
         {addedState === "done"
           ? messages.codeCopiedAdded

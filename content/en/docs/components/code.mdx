@@ -24,7 +24,7 @@ import { Code } from "@/components/okui/code";
 <Code code={source} filename="hello.ts" language="ts" />;
 ```
 
-Installing Code also installs Foundation, Button, Toggle, Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load. For a command with a tab for each package manager, use [Code Command](#command) below. It is its own item, `@okui/code-command`, so a page that only shows code does not carry the tabs.
+Installing Code also installs Foundation, Button, Toggle, [Tooltip](/docs/components/tooltip), Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load. For a command with a tab for each package manager, use [Code Command](#command) below. It is its own item, `@okui/code-command`, so a page that only shows code does not carry the tabs.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
@@ -130,7 +130,7 @@ The conversions are in [the table below](#api-convert).
 
 - The block is a `section` named after the file or the language. Pass `aria-label` for a name of your own.
 - The source is a focusable `pre`, so a keyboard can scroll it.
-- The copy button keeps its name, since only its icon shows. A status region says whether the copy worked, and also when it failed. `copyAdded` has its own name and its own message.
+- Each icon button is named by its tooltip, on hover and on keyboard focus, and the name is in the HTML the server sends. A status region says whether the copy worked, and also when it failed. `copyAdded` has its own name and its own message.
 - The wrap button is a toggle that says whether it is pressed, and the download button has a name.
 - The button that opens a long source has `aria-expanded` and `aria-controls`.
 - Line numbers and signs are decoration drawn by CSS. A line that is added or removed carries its meaning in text for a screen reader, and a color never stands alone.

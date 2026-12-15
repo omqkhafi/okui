@@ -24,7 +24,7 @@ import { Code } from "@/components/okui/code";
 <Code code={source} filename="hello.ts" language="ts" />;
 ```
 
-تثبيت Code يثبّت معه Foundation وButton وToggle وIcon والأيقونات التي يرسمها، ويضيف `motion`. التلوين في `lib/okui/code-highlight.ts`، بمرور واحد ونمط واحد، فلا حزمة لغات تُحمَّل. وللأمر الذي له تبويب لكل مدير حزم استخدم [Code Command](#command) أدناه. وهو عنصر قائم بذاته، `@okui/code-command`، فلا تحمل الصفحة التي تعرض كودًا فقط تبويباته.
+تثبيت Code يثبّت معه Foundation وButton وToggle و[Tooltip](/docs/components/tooltip) وIcon والأيقونات التي يرسمها، ويضيف `motion`. التلوين في `lib/okui/code-highlight.ts`، بمرور واحد ونمط واحد، فلا حزمة لغات تُحمَّل. وللأمر الذي له تبويب لكل مدير حزم استخدم [Code Command](#command) أدناه. وهو عنصر قائم بذاته، `@okui/code-command`، فلا تحمل الصفحة التي تعرض كودًا فقط تبويباته.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
@@ -130,7 +130,7 @@ import { CodeCommand } from "@/components/okui/code-command";
 
 - الكتلة `section` تحمل اسم الملف أو اللغة. مرّر `aria-label` لاسم من عندك.
 - الكود `pre` يقبل التركيز، فتمرره لوحة المفاتيح.
-- يبقى لزر النسخ اسمه وإن لم يظهر إلا رمزه. وتقول منطقة حالة هل نجح النسخ، وهل فشل. ولـ`copyAdded` اسمه ورسالته.
+- لكل زر أيقونة اسمه في تلميح (Tooltip) يظهر عند المرور وعند تركيز لوحة المفاتيح، والاسم في HTML الذي يرسله الخادم. وتقول منطقة حالة هل نجح النسخ، وهل فشل. ولـ`copyAdded` اسمه ورسالته.
 - زر اللفّ زرّ تبديل يقول هل هو مضغوط، ولزر التنزيل اسم.
 - لزر عرض الملف الطويل `aria-expanded` و`aria-controls`.
 - الأرقام والعلامات زينة ترسمها CSS. والسطر المضاف أو المحذوف يحمل معناه نصًّا لقارئ الشاشة، ولا يقف اللون وحده.

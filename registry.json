@@ -5533,7 +5533,7 @@
       "name": "code",
       "type": "registry:component",
       "title": "Code",
-      "description": "Source code under a header that names it, copies it, downloads it and wraps it: light syntax colors with no highlighter bundle, line numbers, marked and added or removed lines, a patch view, long sources cut to a few lines that open in place on a spring, code that is still being written and followed to its end, tabs or controls of your own in the header, an edged or a soft look, always left to right in a right-to-left page.",
+      "description": "Source code under a header that names it, copies it, downloads it and wraps it: light syntax colors with no highlighter bundle, line numbers, marked and added or removed lines, a patch view, long sources cut to a few lines that open in place on a spring, code that is still being written and followed to its end, tabs or controls of your own in the header, a card or a soft look, always left to right in a right-to-left page.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -5543,6 +5543,7 @@
         "@okui/foundation",
         "@okui/icon",
         "@okui/toggle",
+        "@okui/tooltip",
         "@okui/icon-add-square",
         "@okui/icon-check",
         "@okui/icon-chevron-down",

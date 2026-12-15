@@ -145,7 +145,8 @@ describe("Code", () => {
   test("is named after its file, with a button that copies and a source that takes focus", () => {
     const html = renderToStaticMarkup(<Code code={code} filename="a.ts" language="ts" />);
     expect(html).toContain('aria-label="a.ts source code"');
-    expect(html).toContain('aria-label="Copy code"');
+    expect(html).toContain('role="tooltip"');
+    expect(html).toContain(">Copy code</div>");
     expect(html).toContain('dir="ltr"');
     expect(html).toContain('tabindex="0"');
     expect(html).not.toContain('aria-expanded="');
@@ -163,7 +164,7 @@ describe("Code", () => {
       <Code code={code} header={<nav>tabs</nav>} copyLabel="Copy the command" />,
     );
     expect(html).toContain("<nav>tabs</nav>");
-    expect(html).toContain('aria-label="Copy the command"');
+    expect(html).toContain(">Copy the command</div>");
     expect(html).not.toContain("·");
   });
 
@@ -208,8 +209,8 @@ describe("Code", () => {
     const html = renderToStaticMarkup(<Code code={code} header={false} download wrapToggle />);
     expect(html).not.toContain("<header");
     expect(html).toContain('data-slot="code-actions"');
-    expect(html).toContain('aria-label="Download code"');
-    expect(html).toContain('aria-label="Wrap lines"');
+    expect(html).toContain(">Download code</div>");
+    expect(html).toContain(">Wrap lines</div>");
   });
 
   test("code that is being written says so, and is busy until it is done", () => {
