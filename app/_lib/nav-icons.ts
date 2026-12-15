@@ -8,6 +8,7 @@ import { AlertIcon } from "@/lib/okui/icons/alert";
 import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
 import { AlphabetIcon } from "@/lib/okui/icons/alphabet";
 import { AppsIcon } from "@/lib/okui/icons/apps";
+import { ArrowDownIcon } from "@/lib/okui/icons/arrow-down";
 import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
 import { BadgeCheckIcon } from "@/lib/okui/icons/badge-check";
 import { BellRingIcon } from "@/lib/okui/icons/bell-ring";
@@ -166,6 +167,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/trace": StepsIcon,
   "/docs/components/markdown": Heading1Icon,
   "/docs/components/message": MessageDotsIcon,
+  "/docs/components/message-scroller": ArrowDownIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,

@@ -227,6 +227,13 @@ export type MessageMessages = {
   stopped: string;
 };
 
+export type MessageScrollerMessages = {
+  /** The name of the log that holds a conversation. */
+  label: string;
+  /** The button that goes back to the newest turn. */
+  jumpToLatest: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1170,6 +1177,7 @@ export type Messages = {
   trace: TraceMessages;
   markdown: MarkdownMessages;
   message: MessageMessages;
+  messageScroller: MessageScrollerMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2238,6 +2246,7 @@ export const en: Messages = {
     error: "Something went wrong.",
     stopped: "Stopped.",
   },
+  messageScroller: { label: "Conversation", jumpToLatest: "Jump to latest" },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3148,6 +3157,7 @@ export const ar: Messages = {
     error: "حدث خطأ ما.",
     stopped: "تم الإيقاف.",
   },
+  messageScroller: { label: "المحادثة", jumpToLatest: "الانتقال إلى الأحدث" },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

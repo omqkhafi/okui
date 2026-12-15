@@ -5711,6 +5711,34 @@
           "target": "components/okui/message.tsx"
         }
       ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:component",
+      "title": "Message Scroller",
+      "description": "The scrolling of a chat: a new turn goes near the top with a peek of the one before while the reply arrives below, the live edge is followed only while the view is at it, history added above leaves the reader's place alone, a conversation opens at its last anchor, any turn can be scrolled to by id, and it is a busy log with a button back to the latest.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/scroll-area",
+        "@okui/icon-chevron-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/message-scroller.tsx",
+          "type": "registry:component",
+          "target": "components/okui/message-scroller.tsx"
+        },
+        {
+          "path": "registry/okui/lib/message-scroller.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/message-scroller.ts"
+        }
+      ]
     }
   ]
 }

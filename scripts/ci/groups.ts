@@ -434,6 +434,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   trace: ["a11y"],
   markdown: ["a11y"],
   message: ["a11y"],
+  "message-scroller": ["a11y"],
   waterfall: ["a11y"],
 };
 
