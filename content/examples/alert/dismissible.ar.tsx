@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
-
 import { Alert, AlertDescription, AlertTitle } from "@/components/okui/alert";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function AlertDismissibleExample() {
-  const [status, setStatus] = useState("");
+  const outcome = useOutcome(); // @outcome
 
   return (
     <div className="flex w-xl max-w-full flex-col gap-3">
-      <Alert tone="info" dismissible onOpenChange={() => setStatus("أُغلق بالزر.")}>
+      <Alert
+        tone="info"
+        dismissible
+        onOpenChange={(open) => outcome({ open })} // @outcome
+      >
         <AlertTitle>نصيحة: اضغط / للبحث</AlertTitle>
         <AlertDescription>أغلق هذا التنبيه فيصعد النص أسفله ليملأ مكانه.</AlertDescription>
       </Alert>
@@ -18,9 +21,6 @@ export default function AlertDismissibleExample() {
         <AlertDescription>أغلقه متى شئت: يتبع الزر ألوان التعبئة.</AlertDescription>
       </Alert>
       <p className="text-sm text-muted-foreground">هذا النص جزء من الصفحة، يقع تحت التنبيه.</p>
-      <p className="text-xs text-muted-foreground" aria-live="polite">
-        {status}
-      </p>
     </div>
   );
 }

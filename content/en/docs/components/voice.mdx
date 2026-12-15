@@ -1,0 +1,136 @@
+---
+title: Voice
+description: "Voice is the picture of a voice conversation, a liquid orb, a ring of light strands or the same ring in the text color, with four states, a level from a number, a motion value or an analyser you own, a mood that tints it, a lean toward whoever speaks, and a flat version where WebGL is missing, and it never opens a microphone."
+kind: component
+group: components
+order: 37.8
+category: ai
+status: beta
+item: voice
+example: voice/overview
+related:
+  - /docs/components/message
+  - /docs/components/loader
+  - /docs/components/context
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+In a voice conversation there is nothing to read while the model talks, and nothing to show while it listens. Voice is that picture. It has three shapes, set by `type`:
+
+- `orb`, a grainy liquid sphere whose surface folds and whose edge ripples with the voice.
+- `ring`, a bundle of thin loops of light, a spectrum running round them, that bends and glows with the voice.
+- `mono`, two thin loops in the grey of the text, which the voice opens into a turning globe, for a page that wants no color.
+
+It draws, and nothing else. It never opens a microphone and never plays a sound. You give it the level of the voice, from 0 to 1, in one of two ways. `activity` takes a number, or a `MotionValue` that you update, so the picture follows without rendering the page again. `analyser` takes an `AnalyserNode` that you own, and it reads the loudness every frame while the state is `listening` or `speaking`. If you pass both, the analyser wins.
+
+`state` says what the conversation is doing: `idle` breathes slowly, `listening` and `speaking` follow the level, and `processing` ignores it and turns on its own: the strands gather and a bright head runs round them. Changing the state eases between the two, it does not jump.
+
+`emotion` tints the colors, from -1 (red, negative) to 1 (green, positive), or the words `"positive"`, `"negative"` and `"neutral"`. `direction` leans the picture from -1 to 1, to the left or the right of the screen, toward whoever is speaking. Neither is detected: a model that reads the mood of the words, or two microphones that hear a side, can feed them.
+
+`colors` takes three `#RGB` or `#RRGGBB` colors: pigment, highlight and shadow of the orb, or the three lights of the ring. `active` set to false holds the surface still but leaves it on the page. `speed` sets how fast it moves, and `0` holds it still. `size` is 64, 128 or 256 px, and a class of yours sets any other.
+
+Where the canvas it needs is missing (WebGL for the orb, a 2D canvas for the ring), or when you set `flat`, it draws a flat version in the theme's ink instead, and `onError` hears about a failure once.
+
+Installing it also installs Foundation, and adds `motion` to your project. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Voice } from "@/components/okui/voice";
+
+<Voice type="ring" state="speaking" activity={level} size="lg" />;
+```
+
+## Playground {/* #overview */}
+
+Pick a shape and a state. The voice is made up, like someone saying words.
+
+<ComponentPreview name="voice/overview" />
+
+## Orb, ring and mono {/* #types */}
+
+The same props draw all three. Mono is two loops of tube in the text color, with no glow.
+
+<ComponentPreview name="voice/types" />
+
+## Four states {/* #states */}
+
+Idle breathes, listening and speaking follow the voice, thinking turns on its own.
+
+<ComponentPreview name="voice/states" />
+
+## Mood and lean {/* #mood */}
+
+A mood tints the colors, green when positive and red when negative. A lean moves the ring toward whoever is speaking.
+
+<ComponentPreview name="voice/mood" />
+
+## From the microphone {/* #microphone */}
+
+Pass an analyser you own and the picture follows your voice. This example asks the browser for the microphone when you press the button, and nothing leaves your device.
+
+<ComponentPreview name="voice/microphone" />
+
+## Accessibility {/* #accessibility */}
+
+- It is an image named after its state ("Listening", "Speaking", "Thinking", "Idle"), in the language of the page. Give it an `aria-label` for your own name, or `labels` for your own names of the states.
+- `decorative` hides it from assistive technology. Use it when words beside it already say the state.
+- It does not announce changes. A state a person must hear belongs in a status line of yours.
+- Under reduced motion, and when `active` is false, nothing moves: the surface is drawn once at rest. The state is still in its name.
+- It stops drawing while it is off screen or the tab is hidden.
+- The flat version is drawn in the theme's ink and, in forced colors, in the text color.
+
+## RTL {/* #rtl */}
+
+The picture is a circle, so the direction of the page changes nothing about it. `direction` is the side of the screen, not of the writing: -1 is always the left, so give it the side your microphones heard.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop         | Type                                                  | Default       | Description                                                                         |
+| ------------ | ----------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------- |
+| `type`       | `"orb" \| "ring" \| "mono"`                           | `"orb"`       | The shape. Mono is two loops in the text color with no glow.                        |
+| `state`      | `"idle" \| "listening" \| "speaking" \| "processing"` | `"listening"` | What the conversation is doing.                                                     |
+| `activity`   | `number \| MotionValue<number>`                       | `0`           | How loud the voice is now, from 0 to 1. A motion value follows without rendering.   |
+| `analyser`   | `AnalyserNode \| null`                                | `null`        | An analyser you own, read every frame. It wins over `activity`.                     |
+| `active`     | `boolean`                                             | `true`        | Off, the surface holds still and stays on the page.                                 |
+| `speed`      | `number`                                              | `1`           | How fast it moves. `0` holds it still.                                              |
+| `colors`     | `[string, string, string]`                            | by type       | Three `#RGB` or `#RRGGBB` colors. Mono ignores them.                                |
+| `emotion`    | `number \| "positive" \| "negative" \| "neutral"`     | `0`           | The mood, from -1 (red) to 1 (green). It tints the colors.                          |
+| `direction`  | `number`                                              | `0`           | The lean, from -1 (left of the screen) to 1 (right).                                |
+| `flat`       | `boolean`                                             | `false`       | Draw the flat version in the theme's ink, with no WebGL.                            |
+| `decorative` | `boolean`                                             | `false`       | Hide it from assistive technology.                                                  |
+| `size`       | `"sm" \| "default" \| "lg"`                           | `"default"`   | 64, 128 or 256 px.                                                                  |
+| `labels`     | `{ idle?: string; … }`                                | none          | Your own names for the states.                                                      |
+| `onError`    | `(error: Error) => void`                              | none          | Called once when WebGL fails or a color is invalid. It draws the flat version then. |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Does Voice record or play audio? {/* #faq-1 */}
+
+No. It only draws a level that you give it. Opening the microphone, reading it and playing the reply are yours.
+
+### Why a level and not the audio itself? {/* #faq-2 */}
+
+It needs one number per frame. A number or a motion value is cheap to produce and works with any source: a microphone, the audio stream of a model, or a made-up level while you design.
+
+### How does it know the mood or the side? {/* #faq-3 */}
+
+It does not. `emotion` and `direction` are yours to give: a model that reads the mood of what is said, or a pair of microphones that hear which side a voice comes from.
+
+### What if the device has no WebGL? {/* #faq-4 */}
+
+It draws a flat version in the theme's ink that swells with the level, and calls `onError` once. You can ask for it with `flat`.
+
+### Can I change the colors? {/* #faq-5 */}
+
+Yes, with `colors`. The orb and the ring have their own defaults, and mono follows the text color of the page, so it changes with the theme and the dark mode.

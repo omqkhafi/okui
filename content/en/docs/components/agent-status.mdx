@@ -1,0 +1,118 @@
+---
+title: Agent Status
+description: "Agent Status is one pill that says what an agent is doing and whose move it is, with seven phases, a line about the work, a clock that counts while the run is live and stops when it ends, a cost against a budget that warns and then errors, tokens in a compact form, stop and resume buttons, and a status region that announces the phase and the length of a finished run."
+kind: component
+group: components
+order: 37.92
+category: ai
+status: beta
+item: agent-status
+example: agent-status/overview
+related:
+  - /docs/components/context
+  - /docs/components/reasoning
+  - /docs/components/tool
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+A person who starts an agent wants to know three things without opening anything: is it working, is it waiting for me, and what has it cost so far. Agent Status is that line, in one pill.
+
+`phase` is one of `idle`, `thinking`, `working`, `waiting`, `paused`, `done` and `error`. A running phase shows a spinner. `waiting` means the agent needs you, and `paused` waits for you to resume, so the move is yours in both; the other running phases are the agent's. `turn` overrides that when your product knows better. `label` is a line about the work, such as "Editing src/app.ts", and it follows the direction of its own text.
+
+The clock is yours, and the pill only reads it. Give `startedAt` and it counts every second while the phase is `thinking`, `working` or `waiting`. Give `endedAt` and it stops there. If you keep the time yourself, `elapsed` in seconds wins over both.
+
+`cost` takes a number in the `currency` you name, and `tokens` a count that is shown in a compact form. With a `budget`, the cost turns to a warning from 80% of it and to an error over it, and a screen reader hears that too, so color is never the only sign.
+
+`onStop` adds a stop button while the phase runs, and `onResume` a resume button while it is `paused`. Stopping is not destructive here, since a run can be resumed, so neither button asks for a person to confirm.
+
+Installing it also installs Foundation, Button, Icon and Loader. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { AgentStatus } from "@/components/okui/agent-status";
+
+<AgentStatus
+  phase="working"
+  label="Editing src/app.ts"
+  startedAt={run.startedAt}
+  cost={run.cost}
+  budget={1}
+  onStop={run.stop}
+/>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop        | Type                                                                              | Default     | Description                                                                      |
+| ----------- | --------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `phase`     | `"idle" \| "thinking" \| "working" \| "waiting" \| "paused" \| "done" \| "error"` | `"idle"`    | What the agent is doing.                                                         |
+| `label`     | `ReactNode`                                                                       | none        | A line about the work.                                                           |
+| `turn`      | `"agent" \| "you"`                                                                | by phase    | Whose move it is. Yours while `waiting` or `paused`, the agent's while it works. |
+| `startedAt` | `Date \| number`                                                                  | none        | When the run began. The clock counts from it while the phase runs.               |
+| `endedAt`   | `Date \| number`                                                                  | none        | When it ended. The clock stops there.                                            |
+| `elapsed`   | `number`                                                                          | none        | The time in seconds when you keep the clock. It wins over `startedAt`.           |
+| `cost`      | `number`                                                                          | none        | What the run has cost so far.                                                    |
+| `currency`  | `string`                                                                          | `"USD"`     | An ISO 4217 code for `cost`.                                                     |
+| `budget`    | `number`                                                                          | none        | The most you will spend. The cost warns from 80% and errors over it.             |
+| `tokens`    | `number`                                                                          | none        | Tokens used, in a compact form.                                                  |
+| `onStop`    | `() => void`                                                                      | none        | Shows a stop button while the phase runs.                                        |
+| `onResume`  | `() => void`                                                                      | none        | Shows a resume button while the phase is `paused`.                               |
+| `size`      | `"sm" \| "default"`                                                               | `"default"` | A smaller, quieter pill.                                                         |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+The seven phases, each with a line about the work and the time it took.
+
+<ComponentPreview name="agent-status/overview" />
+
+## A run {/* #run */}
+
+The phase, the clock and the cost belong to your product. This run is made up: the clock counts while it runs, stops when it is done, and stop pauses it until you resume.
+
+<ComponentPreview name="agent-status/run" />
+
+## A budget {/* #budget */}
+
+Move the cost. From 80% of the budget it turns to a warning and over it to an error, and the status adds a sentence for a screen reader.
+
+<ComponentPreview name="agent-status/budget" />
+
+## Accessibility {/* #accessibility */}
+
+- The pill is a status (`role="status"`): a screen reader hears the phase, whose move it is and, once the run is over, how long it took, when any of those change.
+- The clock, the cost and the tokens are hidden from assistive technology as they change. A ticking clock read out every second would make the page unusable, so only the length of a finished run is spoken.
+- A budget state is said in words ("Close to the budget", "Over the budget"), not only in color.
+- The stop and resume buttons are icon buttons with names, and reach the keyboard like any button.
+
+## RTL {/* #rtl */}
+
+The pill follows the page's direction. Times and prices keep their Western digits and read left to right inside it, and the line of the work follows the direction of its own text.
+
+## FAQ {/* #faq */}
+
+### Does Agent Status run the agent? {/* #faq-1 */}
+
+No. It draws a status. The agent, its phase, its start time and its price come from your product.
+
+### Why does the clock stop when the run is paused? {/* #faq-2 */}
+
+The clock counts only while the phase is `thinking`, `working` or `waiting`. If your product counts paused time differently, keep the time yourself and pass `elapsed`.
+
+### Why does the stop button not ask for confirmation? {/* #faq-3 */}
+
+Stopping a run can be undone by resuming it, so it is not a destructive action. For something that cannot be undone, use a Confirmation.
+
+### Can it show a currency other than dollars? {/* #faq-4 */}
+
+Yes. Pass an ISO 4217 code in `currency`, and the price is written in the language of the page with Western digits.

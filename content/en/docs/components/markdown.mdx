@@ -1,0 +1,126 @@
+---
+title: Markdown
+description: "Markdown draws text written in Markdown, such as the reply of a model, while it is still being written: headings, paragraphs, lists and tasks, quotes, tables and rules in OKUI's own type, fenced code in Code, links that lead only to safe addresses, HTML shown as text, every block in the direction of its own first letter, and an unfinished marker, fence or link that never shows its marks."
+kind: component
+group: components
+order: 36.3
+category: ai
+status: beta
+item: markdown
+example: markdown/overview
+related:
+  - /docs/components/code
+  - /docs/components/trace
+  - /docs/components/rich-text-editor
+---
+
+## Usage {/* #usage */}
+
+Markdown draws the reply of a model, a note or any text that is written in Markdown. It reads a common subset: headings, paragraphs, bullet, numbered and task lists with nesting, quotes, tables, rules, emphasis, strong text, strikethrough, inline code and links, and gives fenced code to Code. It reads every other mark as text, and it never reads HTML as HTML.
+
+It is made for text that arrives in pieces. Pass what you have so far and `streaming`: the last block is drawn as if what is open in it were closed, so a `**bold` that has not ended yet is already bold, a half-typed link shows its text until the address is there, a marker with nothing after it is not drawn, and a code block that has not been closed says that it is still being written. The blocks that are finished are not drawn again while later ones arrive.
+
+Use it for text a person did not write by hand and that you cannot trust. For text a person edits, use the Rich Text Editor, which can also read and write Markdown.
+
+Installing Markdown also installs Foundation, Button and Code. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is `markdown.tsx` and the reader it draws from, `lib/okui/markdown.ts`.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Markdown } from "@/components/okui/markdown";
+
+<Markdown streaming={status === "streaming"}>{reply}</Markdown>;
+```
+
+The reader is separate from the component, so you can use it without drawing anything: `parseMarkdown(text, { streaming })` returns the blocks, `parseInline` the inline part of one, and `safeHref` tells whether an address may be a link.
+
+## API reference {/* #api */}
+
+### Markdown {/* #api-markdown */}
+
+The props of Markdown. It also takes the props of `div`.
+
+<PropsTable>
+
+| Prop        | Type                | Default     | Description                                                                                                                                                                                                  |
+| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`  | `string`            | required    | The Markdown text.                                                                                                                                                                                           |
+| `streaming` | `boolean`           | `false`     | The text is still arriving. The last block is drawn as if what is open in it were closed.                                                                                                                    |
+| `size`      | `"sm" \| "default"` | `"default"` | 14 px or 16 px. Use `sm` inside a card or a narrow panel.                                                                                                                                                    |
+| `codeProps` | `CodeProps`         | none        | Props for each code block (all of `CodeProps` but `code` and `language`), such as `foldable`, `maxLines` or `lineNumbers`. The file name comes from the fence (`ts title="a.ts"`) unless you set `filename`. |
+| `className` | `string`            | none        | Added to the root.                                                                                                                                                                                           |
+
+</PropsTable>
+
+### What it reads {/* #api-reads */}
+
+| Markdown                                       | Drawn as                                                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `# Title` to `###### Title`                    | Headings, six sizes.                                                                          |
+| A paragraph                                    | A paragraph. A line that ends in two spaces or a backslash breaks the line.                   |
+| `- a`, `* a`, `1. a`, `- [x] a`                | A bullet, numbered or task list. A list inside an item is a nested list, whatever its indent. |
+| `> text`                                       | A quote on a muted fill.                                                                      |
+| A fence of backticks or tildes                 | A Code block. The first word is the language.                                                 |
+| Rows with `\|` and a row of dashes             | A table. `:--`, `:-:` and `--:` align a column to its start, center and end.                  |
+| `---`                                          | A rule.                                                                                       |
+| `**a**`, `*a*`, `~~a~~`, `` `a` ``             | Strong, emphasis, strikethrough and inline code.                                              |
+| `[text](address)`, `<address>`, a bare address | A link.                                                                                       |
+
+An image is not drawn: its text becomes a link, so a reply cannot make the page load an address you did not choose.
+
+## Overview {/* #overview */}
+
+A reply as a model writes it: a heading, a list with a link, a code block and a quote.
+
+<ComponentPreview name="markdown/overview" />
+
+## Streaming {/* #streaming */}
+
+Pass the text so far and `streaming` while it arrives, and drop `streaming` when it ends. Nothing flashes: an open marker is closed for you at the end of the text and never shows as a character, and a half-typed link is only its text. Do not animate the text letter by letter: Arabic letters join, and wrapping each one in its own element cuts the joining. Animate by block, or not at all.
+
+<ComponentPreview name="markdown/streaming" />
+
+## Tables and tasks {/* #tables */}
+
+A table scrolls sideways inside a region of its own that the keyboard can focus, and a column is aligned to `start`, `center` or `end`. A task shows whether it is done and cannot be changed here.
+
+<ComponentPreview name="markdown/tables" />
+
+## Text you cannot trust {/* #safe */}
+
+A link leads only to a web, mail, phone or relative address; one with another scheme, such as `javascript:`, is drawn as its text. HTML in the text is shown as text. A link to another site opens in a new tab, with `rel="noopener noreferrer"`, and a screen reader hears "(opens in a new tab)" after it.
+
+<ComponentPreview name="markdown/safe" />
+
+## Accessibility {/* #accessibility */}
+
+- Headings, paragraphs, lists, quotes and tables are the elements of those names, so a screen reader can move by heading, list and table.
+- A table sits in a focusable region named "Table", so the keyboard can scroll a wide one; its first row is made of column headers.
+- A task's box is disabled and named "Done" or "Not done".
+- A link that opens in a new tab says so after its text, in the language of the page.
+- Code is read by Code: it is left to right, and its header and copy button have names.
+- Nothing is announced by Markdown itself. In a chat, the list that holds the replies announces what is added, not each piece of a reply as it arrives.
+
+## RTL {/* #rtl */}
+
+Every block of text takes the direction of its own first letter (`dir="auto"`), and the direction of the page decides only where the block sits. So an Arabic paragraph, an English one and a list of either read right in one reply, the bullets and numbers of a list stand on the side the list reads from, and a table column aligned to `start` follows. Inline code is always left to right and isolated, so a command in an Arabic sentence is not scrambled.
+
+## FAQ {/* #faq */}
+
+### Does it run HTML or scripts in the text? {/* #faq-1 */}
+
+No. HTML in the text is shown as text, an image is only a link, and a link with an address that is not safe is only its text.
+
+### Why is there no letter-by-letter animation? {/* #faq-2 */}
+
+Arabic letters take their shape from the letters around them. Wrapping each letter of a streaming reply in its own element cuts the joining and the text reads wrong until it ends. Markdown draws the text as it is, and the blocks that are finished do not change.
+
+### Which Markdown does it read? {/* #faq-3 */}
+
+The common subset a chat needs, as the table above shows. It does not read footnotes, raw HTML, math or definition lists. Give such text to a reader of your own, or pass it through the Rich Text Editor.
+
+### How do I know the text is done? {/* #faq-4 */}
+
+You do: stop passing `streaming` when your stream ends. The component only draws what it is given.

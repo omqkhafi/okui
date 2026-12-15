@@ -657,6 +657,25 @@
           ".ok-slide[data-flow=\"earlier\"]:dir(rtl)": {
             "--ok-slide-sign": "1"
           },
+          ".ok-text-shimmer": {
+            "color": "transparent",
+            "background-image": "linear-gradient( 100deg, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60% )",
+            "background-size": "250% 100%",
+            "background-clip": "text",
+            "-webkit-background-clip": "text",
+            "animation": "ok-text-shimmer 1.8s linear infinite"
+          },
+          ".ok-text-shimmer:dir(rtl)": {
+            "animation-direction": "reverse"
+          },
+          "@keyframes ok-text-shimmer": {
+            "from": {
+              "background-position": "100% 0"
+            },
+            "to": {
+              "background-position": "0 0"
+            }
+          },
           ".ok-timer": {
             "animation": "ok-bar-grow var(--carousel-interval, 5000ms) linear both"
           },
@@ -6071,6 +6090,611 @@
           "path": "registry/okui/lib/package-command.ts",
           "type": "registry:lib",
           "target": "lib/okui/package-command.ts"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:component",
+      "title": "Trace",
+      "description": "A list of lines for the steps an agent takes, such as a thought, a tool call, a source or a command: each line has an icon, a title and a detail, a status (running, error or pending) that the title also says, a row that opens to show more and follows the work while it runs, links that leave the page, and lines that open a dialog.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/collapsible",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-arrow-up-right",
+        "@okui/icon-circle-dashed"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/trace.tsx",
+          "type": "registry:component",
+          "target": "components/okui/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:component",
+      "title": "Markdown",
+      "description": "Draws Markdown, such as the reply of a model, while it is still being written: headings, paragraphs, lists and tasks, quotes, tables and rules in OKUI's own type, fenced code in Code, links that lead only to safe addresses, HTML shown as text, every block in the direction of its own first letter, and an unfinished marker, fence or link that never shows its marks.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/code"],
+      "files": [
+        {
+          "path": "registry/okui/components/markdown.tsx",
+          "type": "registry:component",
+          "target": "components/okui/markdown.tsx"
+        },
+        {
+          "path": "registry/okui/lib/markdown.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/markdown.ts"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "One turn of a conversation: a person's turn as a fill at the end of the line and the reply of a model flat and full width, each in the direction of its own text, with an avatar, a header and footer, actions that show on hover or focus and always on touch, copy, good and bad response, a pending dots indicator, a notice for a failed or stopped turn, and a picker between versions of a turn.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/avatar",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/toggle",
+        "@okui/tooltip",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check",
+        "@okui/icon-chevron-left",
+        "@okui/icon-chevron-right",
+        "@okui/icon-copy",
+        "@okui/icon-thumbs-down",
+        "@okui/icon-thumbs-up"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/message.tsx",
+          "type": "registry:component",
+          "target": "components/okui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:component",
+      "title": "Message Scroller",
+      "description": "The scrolling of a chat: a new turn goes near the top with a peek of the one before while the reply arrives below, the live edge is followed only while the view is at it, history added above leaves the reader's place alone, a conversation opens at its last anchor, any turn can be scrolled to by id, and it is a busy log with a button back to the latest.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/scroll-area",
+        "@okui/icon-chevron-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/message-scroller.tsx",
+          "type": "registry:component",
+          "target": "components/okui/message-scroller.tsx"
+        },
+        {
+          "path": "registry/okui/lib/message-scroller.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/message-scroller.ts"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "The field a person writes to a model in: an Input Group with a Textarea that grows, a header for attachments and a footer for tools and a send button that becomes Stop while a reply is on its way. Enter sends and Shift+Enter makes a line, never during input-method composition and not on a touch screen, files pasted or dropped are handed on, and the text is cleared when it goes, and it can open a list of commands or files at the caret when a trigger such as / or @ is typed.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/textarea",
+        "@okui/tooltip",
+        "@okui/trigger-menu",
+        "@okui/icon-arrow-up",
+        "@okui/icon-stop"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:component",
+      "title": "Attachment",
+      "description": "A file attached to a message, in three sizes: a chip for the header of a Prompt Input, a row for a list and a tile for pictures. A picture previews itself and other files show the icon of their kind, with the name kept in its own direction, the type and size written in the unit that fits, a remove button, upload progress, and a failure that says why.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-close",
+        "@okui/icon-file",
+        "@okui/icon-file-code",
+        "@okui/icon-file-doc",
+        "@okui/icon-file-pdf",
+        "@okui/icon-file-ppt",
+        "@okui/icon-file-txt",
+        "@okui/icon-file-xls",
+        "@okui/icon-file-zip",
+        "@okui/icon-image",
+        "@okui/icon-music",
+        "@okui/icon-video"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/attachment.tsx",
+          "type": "registry:component",
+          "target": "components/okui/attachment.tsx"
+        },
+        {
+          "path": "registry/okui/lib/attachment.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/attachment.ts"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "The line a model writes while it thinks: Thinking while it works and Thought for 12 sec when it is done, with the thinking itself inside for a reader who wants it. Nothing opens before the model has written something, the line opens while text arrives and folds when it ends, what the reader chose stays, and a button asks the model to answer now.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/trace",
+        "@okui/icon-brain"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/reasoning.tsx",
+          "type": "registry:component",
+          "target": "components/okui/reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:component",
+      "title": "Tool",
+      "description": "A call the model makes to a tool, from what it sent to what came back: one line that names the tool and says in words where the call stands (preparing, waiting for approval, running, ran, failed or denied), which opens to the input, the output or the error as code, follows the work while it runs, opens on a failure, and keeps the reader's choice. Tied to no SDK.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/code",
+        "@okui/icon",
+        "@okui/trace",
+        "@okui/icon-close-circle",
+        "@okui/icon-wrench"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/tool.tsx",
+          "type": "registry:component",
+          "target": "components/okui/tool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "type": "registry:component",
+      "title": "Confirmation",
+      "description": "The question a model asks a person before it runs a tool: what it wants to do, and Allow, Always allow or Deny, then one quiet line that keeps the answer. Allow carries data-agent-confirm so an agent that drives the page does not press it for the person. It decides nothing and runs nothing: you hear the answer in a callback.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-close-circle",
+        "@okui/icon-shield-lock"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/confirmation.tsx",
+          "type": "registry:component",
+          "target": "components/okui/confirmation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "registry:component",
+      "title": "Plan",
+      "description": "The steps an agent decides on before it starts and how far along they are: a line that says Plan, 2 of 4, which opens to the steps, each waiting, in progress, done or failed and said in words for a screen reader, with details a step can open to. It is open while work remains, folds when every step is done, keeps the reader's choice, and can split the steps into To do and Completed. It can also let a person reorder and remove the steps that have not started, run the next one on a press, and draw a thin progress bar.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/trace",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-arrow-down",
+        "@okui/icon-arrow-up",
+        "@okui/icon-check",
+        "@okui/icon-close",
+        "@okui/icon-list-check",
+        "@okui/icon-play"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/plan.tsx",
+          "type": "registry:component",
+          "target": "components/okui/plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "A shell command an agent ran and what it wrote: one line that says what ran and how it ended, which opens once there is output, follows the end of it while it arrives with ANSI colors kept, folds when it is done and stays open for a command that failed. It runs nothing: you pass the text as it comes and the exit code when it ends.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/code",
+        "@okui/trace",
+        "@okui/icon-terminal"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/terminal.tsx",
+          "type": "registry:component",
+          "target": "components/okui/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stack-trace",
+      "type": "registry:component",
+      "title": "Stack Trace",
+      "description": "An error and where it came from: one line with its name and message that opens to the frames of its stack, your own frames in full, the ones from packages, the runtime and the bundler folded into a line each, a frame that can lead to its file and line, and a button that copies the whole stack. It reads V8, Firefox and Safari stacks and runs nothing.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/trace",
+        "@okui/icon-check",
+        "@okui/icon-copy"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/stack-trace.tsx",
+          "type": "registry:component",
+          "target": "components/okui/stack-trace.tsx"
+        },
+        {
+          "path": "registry/okui/lib/stack-trace.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/stack-trace.ts"
+        }
+      ]
+    },
+    {
+      "name": "context",
+      "type": "registry:component",
+      "title": "Context",
+      "description": "How much of a model's context window a conversation has used: a small ring or bar with the percentage, which turns to a warning and then an error and is always written, and which opens a panel with the tokens used out of the window, the share left, and where they went, input, output, reasoning and the cache, with an optional cost. It measures nothing: you pass the numbers the model reported.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/meter", "@okui/popover"],
+      "files": [
+        {
+          "path": "registry/okui/components/context.tsx",
+          "type": "registry:component",
+          "target": "components/okui/context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:component",
+      "title": "Citation",
+      "description": "Where a claim in an answer comes from, written in the sentence: a small button with the name of the site and +2 when more than one source backs the claim, which opens a card with each source's title, site and a line of what it says, by a press, by focus or by resting the pointer. It fetches nothing, lists an address once, and only links http and https addresses.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/popover",
+        "@okui/icon-arrow-up-right"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/citation.tsx",
+          "type": "registry:component",
+          "target": "components/okui/citation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "suggestions",
+      "type": "registry:component",
+      "title": "Suggestions",
+      "description": "Ready-made prompts as a row of buttons, for an empty chat or under an answer: the text on a button is the message it hands over unless it has a shorter label, the row scrolls sideways with a fade at the edge that continues or wraps onto lines, the whole group can be turned off while a reply is written, and nothing is sent by the component itself.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/scroll-area"],
+      "files": [
+        {
+          "path": "registry/okui/components/suggestions.tsx",
+          "type": "registry:component",
+          "target": "components/okui/suggestions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model Picker",
+      "description": "Which model a chat talks to and how hard it thinks: a button with the chosen model that opens a searchable list of models grouped by provider, each with what it can do as badges and a line about it, and an effort control under the list when the models have levels. Choosing closes the panel. It decides nothing and calls no model: you pass the list and keep the choice.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/badge",
+        "@okui/button",
+        "@okui/command",
+        "@okui/icon",
+        "@okui/popover",
+        "@okui/segmented",
+        "@okui/icon-check",
+        "@okui/icon-chevrons-up-down"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/model-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:component",
+      "title": "Marker",
+      "description": "A line in the middle of a conversation that is not a message: a day, new messages, you switched model, the connection came back. A quiet note, a note on a soft fill, or a divider with words in it, with an optional icon colored by tone, placed at the start, middle or end, and announced as a status when it is added while people read. It has no words of its own.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/marker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/marker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "type": "registry:component",
+      "title": "Question",
+      "description": "A question the model asks a person in the middle of its work, with choices to pick from, one or several, and words of their own if allowed. Sent with a button, skippable, and folded into one quiet line that keeps the answer once it is answered. It sits in the conversation, not in a trace, and it decides nothing: you hear the answer in a callback. It also covers a decision that is not a yes or a no: each choice can carry a risk and a recommendation, one press or its number key can answer, and the line that keeps the answer can offer Undo for a few seconds.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/checkbox",
+        "@okui/field",
+        "@okui/icon",
+        "@okui/radio",
+        "@okui/textarea",
+        "@okui/icon-alert",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check",
+        "@okui/icon-help-circle",
+        "@okui/icon-shield-check",
+        "@okui/icon-undo"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/question.tsx",
+          "type": "registry:component",
+          "target": "components/okui/question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice",
+      "type": "registry:component",
+      "title": "Voice",
+      "description": "The picture of a voice conversation in three shapes: a liquid orb, a ring of light strands, and the same ring in the text color. It has four states (idle, listening, speaking, thinking), follows a level you give it, a number or a motion value, or an analyser you own, and never opens a microphone. A mood tints its colors, a lean moves it toward whoever speaks, and it draws a flat version where WebGL is missing. Off or under reduced motion, it holds still.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "dependencies": ["motion@15.0.1"],
+      "files": [
+        {
+          "path": "registry/okui/components/voice.tsx",
+          "type": "registry:component",
+          "target": "components/okui/voice.tsx"
+        },
+        {
+          "path": "registry/okui/lib/voice.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice.ts"
+        },
+        {
+          "path": "registry/okui/lib/voice-renderer.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice-renderer.ts"
+        },
+        {
+          "path": "registry/okui/lib/voice-ring-renderer.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice-ring-renderer.ts"
+        }
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:component",
+      "title": "Voice Note",
+      "description": "The bar of a voice message: a microphone button that turns into a recording bar with the waveform of the last moments, a timer, and the two ways out, send or discard. Escape discards, and a limit in seconds ends and sends it. It never opens a microphone and keeps no audio: you start your recorder when it says so, give it a level or an analyser, and take the length when it sends.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/tooltip",
+        "@okui/icon-arrow-up",
+        "@okui/icon-mic",
+        "@okui/icon-trash"
+      ],
+      "dependencies": ["motion@15.0.1"],
+      "files": [
+        {
+          "path": "registry/okui/components/voice-note.tsx",
+          "type": "registry:component",
+          "target": "components/okui/voice-note.tsx"
+        },
+        {
+          "path": "registry/okui/lib/voice.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice.ts"
+        }
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:component",
+      "title": "Agent Status",
+      "description": "One pill that says what an agent is doing and whose move it is: seven phases, a line about the work, a clock that counts while the run is live and stops when it ends, a cost against a budget that warns and then errors, tokens in a compact form, stop and resume buttons, and a status region that announces the phase and the length of a finished run. It draws a status and never runs the agent.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check-circle",
+        "@okui/icon-circle-dashed",
+        "@okui/icon-message-dots",
+        "@okui/icon-pause",
+        "@okui/icon-play",
+        "@okui/icon-stop"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/agent-status.tsx",
+          "type": "registry:component",
+          "target": "components/okui/agent-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "activity",
+      "type": "registry:component",
+      "title": "Activity",
+      "description": "The record of one agent run, one line for each thing it did: reading a file, writing one, running a command, searching or fetching. Counts, filters by kind and for only what went wrong, a time that reads as how far into the run it was, lines that open to show their detail, an Undo for a change that can be taken back, and a log that announces the lines added while it is read. It records nothing itself: you give it the entries.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/trace",
+        "@okui/toggle",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-close-circle",
+        "@okui/icon-file",
+        "@okui/icon-file-edit",
+        "@okui/icon-globe",
+        "@okui/icon-search",
+        "@okui/icon-terminal",
+        "@okui/icon-undo",
+        "@okui/icon-wrench"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/activity.tsx",
+          "type": "registry:component",
+          "target": "components/okui/activity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diff-review",
+      "type": "registry:component",
+      "title": "Diff Review",
+      "description": "The review of the changes an agent proposes, one change at a time, read from a unified diff or from files and hunks: line numbers on both sides, a keep and a reject for each change on the mouse and on Y, N, J and K, keep all and reject all, a count of what was kept and rejected, and an Apply that hands back only what was kept. It writes to no file: you apply what it gives you.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-check",
+        "@okui/icon-close"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/diff-review.tsx",
+          "type": "registry:component",
+          "target": "components/okui/diff-review.tsx"
         }
       ]
     }

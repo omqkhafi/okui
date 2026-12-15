@@ -1,0 +1,95 @@
+---
+title: Terminal
+description: "Terminal is a shell command an agent ran and what it wrote, one line that says what ran and how it ended, which opens once there is output, follows the end of it while it arrives with its ANSI colors kept, folds when the command is done, and stays open for one that failed, showing its exit code, while running nothing itself."
+kind: component
+group: components
+order: 37.1
+category: ai
+status: beta
+item: terminal
+example: terminal/overview
+related:
+  - /docs/components/trace
+  - /docs/components/tool
+  - /docs/components/code
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+An agent runs commands: tests, installs, builds. Terminal shows one of them as a quiet line, "Ran bun test", that opens to what the command wrote. Most readers only need to know that it passed; the one who needs the output is a press away, and a command that failed shows its output at once.
+
+You pass `command`, the `output` as it arrives, `running` until it ends, and the `exitCode` when it does. It runs nothing and is tied to no shell or SDK.
+
+Before the command has written anything it is a plain line, so nothing opens on nothing. When the first output arrives it becomes a line that opens: open while it runs, with the end of the output followed, folded when it finishes well, and open when it fails. If the reader opens or folds it, their choice stays.
+
+Installing it also installs Foundation, Code and [Trace](/docs/components/trace). It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Terminal } from "@/components/okui/terminal";
+
+<Terminal command="bun test" running={!finished} exitCode={code} output={text} />;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type        | Default  | Description                                                                          |
+| ------------------------------------- | ----------- | -------- | ------------------------------------------------------------------------------------ |
+| `command`                             | `string`    | required | The command as it was typed. Shown as written, always left to right.                 |
+| `output`                              | `string`    | none     | What it wrote so far, with ANSI colors if it has them. Pass nothing until it writes. |
+| `running`                             | `boolean`   | `false`  | Still running: the title shimmers and the output follows its end.                    |
+| `exitCode`                            | `number`    | none     | How it ended. Not 0 is a failure. A command that is still `running` is never one.    |
+| `title`                               | `ReactNode` | none     | Replaces the title, such as "Installed the packages".                                |
+| `maxHeight`                           | `number`    | `280`    | The tallest the output grows before it scrolls, in pixels.                           |
+| `open`, `defaultOpen`, `onOpenChange` |             |          | The open state, as on Collapsible. Without them it follows the work.                 |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+Run the command. The line opens with the first output, follows the end while it grows, and folds when it finishes well. Scroll up inside the output and it stops following until you come back to the end.
+
+<ComponentPreview name="terminal/overview" />
+
+## How it ended {/* #states */}
+
+A failed command opens by itself and shows its exit code, so the reason is in view. A command that wrote nothing is a plain line that says so.
+
+<ComponentPreview name="terminal/states" />
+
+## Accessibility {/* #accessibility */}
+
+- The line is a button when there is output, with `aria-expanded` saying whether it shows. Without output it is text, not a control.
+- The title says the state in words ("Running", "Ran", "Failed"), and the exit code is written, "exit 1". Color and the shimmer are decoration.
+- The output is marked busy while it streams. Put the turn in a [Message](/docs/components/message) with `status="streaming"` so a screen reader waits for the end.
+- ANSI colors are never the only meaning, and the escape codes are not part of the text that is read or copied.
+
+## RTL {/* #rtl */}
+
+The line and its chevron flip with the page. The command and its output are always left to right, even in an Arabic page.
+
+## FAQ {/* #faq */}
+
+### Does Terminal run the command? {/* #faq-1 */}
+
+No. It shows a command that something else ran. You pass the output as it comes and the exit code when it ends.
+
+### Is it an interactive terminal? {/* #faq-2 */}
+
+No. It shows what was written, as text with colors. It takes no input and draws no cursor or full-screen programs.
+
+### What about a command that writes a lot? {/* #faq-3 */}
+
+The output stops at `maxHeight` and scrolls inside, so the page does not grow. Send the whole text as it grows, or only its tail if you would rather not keep it all.
+
+### How is it different from Tool? {/* #faq-4 */}
+
+[Tool](/docs/components/tool) shows any call with a structured input and output. Terminal is for a command, whose output is a stream of text and which ends with an exit code.

@@ -267,6 +267,34 @@ describe("navigation and search", () => {
     expect(Object.keys(NAV_ICONS).filter((path) => !paths.includes(path))).toEqual([]);
   });
 
+  test("every category is one run in the sidebar, in the order of CATEGORIES", () => {
+    // The sidebar draws a sub-heading for each run of neighbouring pages that share a category, so a
+    // category whose pages are interleaved with another's would show up as two headings.
+    for (const locale of LOCALES) {
+      const components = getNav(locale).find((group) => group.id === "components")!;
+      const seen: string[] = [];
+      for (const entry of components.entries) {
+        if (entry.type !== "page" || !entry.category) continue;
+        if (seen[seen.length - 1] !== entry.category) seen.push(entry.category);
+      }
+      expect(seen.filter((category, index) => seen.indexOf(category) !== index)).toEqual([]);
+      expect(seen).toEqual(CATEGORIES.filter((category) => seen.includes(category)));
+      // None is empty, and each has a name in the page's language.
+      expect(seen).toEqual([...CATEGORIES]);
+      for (const category of CATEGORIES) {
+        expect(siteMessages[locale].categories[category]).toBeTruthy();
+      }
+    }
+  });
+
+  test("a component page has an Arabic title in Arabic, and the code name still finds it", () => {
+    const arabic = /[\u0600-\u06FF]/;
+    for (const page of getPages("ar")) {
+      if (page.kind !== "component" && page.path !== "/docs/patterns/chat") continue;
+      expect(arabic.test(page.title), `${page.path} has an English title`).toBe(true);
+    }
+  });
+
   test("reading order follows the sidebar and has no gaps", () => {
     for (const locale of LOCALES) {
       const order = getReadingOrder(locale);
@@ -354,6 +382,34 @@ describe("navigation and search", () => {
         "/docs/components/carousel",
         "/docs/components/waterfall",
         "/docs/components/icon",
+        "/docs/components/badge",
+        "/docs/components/kbd",
+        "/docs/components/code",
+        "/docs/components/avatar",
+        "/docs/components/marquee",
+        "/docs/components/message",
+        "/docs/components/message-scroller",
+        "/docs/components/prompt-input",
+        "/docs/components/markdown",
+        "/docs/components/attachment",
+        "/docs/components/suggestions",
+        "/docs/components/model-picker",
+        "/docs/components/marker",
+        "/docs/components/trace",
+        "/docs/components/reasoning",
+        "/docs/components/tool",
+        "/docs/components/terminal",
+        "/docs/components/plan",
+        "/docs/components/stack-trace",
+        "/docs/components/confirmation",
+        "/docs/components/question",
+        "/docs/components/citation",
+        "/docs/components/context",
+        "/docs/components/voice",
+        "/docs/components/voice-note",
+        "/docs/components/agent-status",
+        "/docs/components/activity",
+        "/docs/components/diff-review",
         "/docs/components/table",
         "/docs/components/table/data-table",
         "/docs/components/table/data-grid",
@@ -361,10 +417,6 @@ describe("navigation and search", () => {
         "/docs/components/table/async",
         "/docs/components/table/editable",
         "/docs/components/table/spreadsheet",
-        "/docs/components/badge",
-        "/docs/components/kbd",
-        "/docs/components/code",
-        "/docs/components/avatar",
         "/docs/components/meter",
         "/docs/components/countdown",
         "/docs/components/timeline",
@@ -411,13 +463,14 @@ describe("navigation and search", () => {
         "/docs/components/undo-toast",
         "/docs/components/announcement-bar",
         "/docs/components/tooltip",
-        "/docs/components/marquee",
         "/docs/components/popover",
         "/docs/components/dialog",
         "/docs/components/drawer",
         "/docs/components/float",
         "/docs/components/beam",
         "/docs/components/wave",
+        "/docs/patterns",
+        "/docs/patterns/chat",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
@@ -449,7 +502,8 @@ describe("navigation and search", () => {
       for (const [index, path] of foundationChain.slice(0, -1).entries()) {
         expect(getNeighbours(locale, path).next?.path).toBe(foundationChain[index + 1]);
       }
-      expect(getNeighbours(locale, "/docs/components/wave").next).toBeUndefined();
+      expect(getNeighbours(locale, "/docs/components/wave").next?.path).toBe("/docs/patterns");
+      expect(getNeighbours(locale, "/docs/patterns/chat").next).toBeUndefined();
     }
   });
 
@@ -494,7 +548,7 @@ describe("navigation and search", () => {
   test("every page of Foundation is listed below it, in the order of the groups on its page", () => {
     for (const locale of LOCALES) {
       const nav = getNav(locale);
-      expect(nav.map((group) => group.id)).toEqual(["introduction", "components"]);
+      expect(nav.map((group) => group.id)).toEqual(["introduction", "components", "patterns"]);
       const foundation = nav
         .find((group) => group.id === "introduction")!
         .entries.find((entry) => entry.type === "page" && entry.page.path === "/docs/foundation");

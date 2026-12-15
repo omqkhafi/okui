@@ -1,0 +1,148 @@
+---
+title: Message Scroller
+description: "Message Scroller is the scrolling of a chat: a new turn goes near the top with a peek of the one before while the reply arrives below, the live edge is followed only while the view is at it, history added above leaves the reader's place alone, a conversation opens at its last anchor, any turn can be scrolled to by id, and it is a busy log with a button back to the latest."
+kind: component
+group: components
+order: 36.1
+category: ai
+status: beta
+item: message-scroller
+example: message-scroller/overview
+related:
+  - /docs/components/message
+  - /docs/components/markdown
+  - /docs/components/scroll-area
+---
+
+## Usage {/* #usage */}
+
+A chat scrolls differently from a page. When a person sends a question, the view should not jump to the bottom of a growing answer and lose the question: it should put the question near the top and let the answer fill in below it. While the answer arrives, the view should follow it only if the reader is at the edge, and let go the moment they scroll up, select text or move into the conversation to read. When older turns load above, what is on screen should not move.
+
+Message Scroller does this. Put a `MessageScrollerItem` for each turn inside it, give each a stable `id`, and mark the person's turns with `anchor`. It is built on Scroll Area, so the edges, the ring and the browser's own scrolling are the same. Give it a height, such as `className="h-96"` or `flex-1` inside a column.
+
+Installing it also installs Foundation, Button, Icon and Scroll Area. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is `message-scroller.tsx` and `lib/okui/message-scroller.ts`, which holds the arithmetic and the controller.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Message, MessageContent } from "@/components/okui/message";
+import { MessageScroller, MessageScrollerItem } from "@/components/okui/message-scroller";
+
+<MessageScroller className="h-96" busy={status === "streaming"}>
+  {turns.map((turn) => (
+    <MessageScrollerItem key={turn.id} id={turn.id} anchor={turn.from === "user"}>
+      <Message from={turn.from}>
+        <MessageContent>{turn.text}</MessageContent>
+      </Message>
+    </MessageScrollerItem>
+  ))}
+</MessageScroller>;
+```
+
+## The rules {/* #rules */}
+
+1. **It moves only when it should.** For a new anchor, for the live edge while the reader is at it, and when the reader asks (the jump button, the controller). Nothing else moves the view.
+2. **A new anchor goes near the top.** With a peek of the turn before it (48 px, or `peek`), so the reader sees where the turn came from. What arrives after it comes in below the view. A tail of empty room, as tall as what is missing, keeps the question at the top; it shrinks as the answer grows into it.
+3. **The live edge is followed only while the view is at it.** Scrolling away, selecting text, and moving focus into the conversation each stop the following. The jump button or reaching the bottom starts it again.
+4. **A conversation opens at its last anchor**, not at the bottom of a long answer (`initial="anchor"`, the default). With no anchor it opens at the end. `initial="end"` opens at the end always.
+5. **History above leaves the place alone.** Turns added before the one in view, or an image that grows, keep what the reader sees where it was.
+6. **Any turn can be scrolled to by id**, and the id of the turn at the top is reported.
+7. **Scrolling does not render React.** The work is on the element, and a state changes only when the jump button must show or hide. Turns far from the end skip layout until they are near (`content-visibility`).
+8. **It is a log.** `role="log"` with a name, `aria-relevant="additions"`, `aria-busy` while a reply arrives, reachable by keyboard.
+
+## API reference {/* #api */}
+
+### MessageScroller {/* #api-message-scroller */}
+
+The scrolling area. It also takes the props of `div`, which go on its box.
+
+<PropsTable>
+
+| Prop               | Type                           | Default        | Description                                                                                   |
+| ------------------ | ------------------------------ | -------------- | --------------------------------------------------------------------------------------------- |
+| `busy`             | `boolean`                      | `false`        | A reply is arriving. Sets `aria-busy`, so a screen reader waits for the end.                  |
+| `initial`          | `"anchor" \| "end"`            | `"anchor"`     | Where a conversation opens: at its last anchor, or at the live edge.                          |
+| `peek`             | `number`                       | `48`           | Pixels of the turn before an anchor kept in view above it, never more than that turn is tall. |
+| `anchorBehavior`   | `"smooth" \| "instant"`        | `"smooth"`     | How the view moves to a new anchor. It is always instant with reduced motion.                 |
+| `controller`       | `MessageScrollerController`    | own            | A handle from `useMessageScroller()`, to scroll from outside.                                 |
+| `onCurrentChange`  | `(id: string \| null) => void` | none           | Called with the id of the turn at the top of the view when it changes.                        |
+| `label`            | `string`                       | "Conversation" | The name of the log, in the page's language.                                                  |
+| `gap`              | `string`                       | `"1.5rem"`     | The space between turns, any CSS length.                                                      |
+| `jumpButton`       | `boolean`                      | `true`         | The button that goes back to the latest while there is more below.                            |
+| `contentClassName` | `string`                       | none           | Added to the content inside the view, such as padding.                                        |
+
+</PropsTable>
+
+### MessageScrollerItem {/* #api-item */}
+
+One turn. It also takes the props of `div`.
+
+<PropsTable>
+
+| Prop     | Type      | Default | Description                                                                                           |
+| -------- | --------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `id`     | `string`  | none    | A stable id, for `scrollToItem` and `onCurrentChange`. Keep it the same when the turn is drawn again. |
+| `anchor` | `boolean` | `false` | Marks the turn a new exchange begins at, the person's. When one is added the view goes to it.         |
+
+</PropsTable>
+
+### The controller {/* #api-controller */}
+
+`useMessageScroller()` returns a handle that lives as long as the component. Pass it as `controller`.
+
+| Method                       | Does                                                                                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scrollToItem(id, options?)` | Scrolls to the turn with that id (`block: "start"` or `"center"`, `behavior`). Returns `false` when there is none, and stops following the end. |
+| `scrollToEnd(options?)`      | Goes to the live edge and starts following it again.                                                                                            |
+| `scrollToAnchor(options?)`   | Goes to the last anchor with its peek.                                                                                                          |
+| `getCurrent()`               | The id of the turn at the top, or `null`.                                                                                                       |
+
+## Overview {/* #overview */}
+
+Press Ask. The question goes near the top and the answer streams in under it, with the live edge followed only while the view is there. Scroll up during the answer and it lets go; the button brings you back.
+
+<ComponentPreview name="message-scroller/overview" />
+
+## History above {/* #history */}
+
+Turns loaded above the one you are reading leave it where it is.
+
+<ComponentPreview name="message-scroller/history" />
+
+## Jump to a turn {/* #jump */}
+
+Turns have stable ids, so any of them can be scrolled to, and the one at the top is reported through `onCurrentChange`.
+
+<ComponentPreview name="message-scroller/jump" />
+
+## Accessibility {/* #accessibility */}
+
+- The scroller is a `log` with a name, so a screen reader announces what is added to it. While `busy` it is marked `aria-busy`, so the reader waits for the end of a reply instead of hearing each piece.
+- It takes keyboard focus, and arrows, Page Up, Page Down, Home and End scroll it. Those keys also stop the following of the live edge.
+- The button back to the latest is out of the tab order and the accessibility tree while there is nothing below, and named "Jump to latest" when there is.
+- Motion follows `prefers-reduced-motion`: moves to a new anchor are instant.
+- Moving to a new anchor never takes focus, and the following of the live edge stops when focus moves into a turn, so a link or a button inside a reply is not carried away from under the reader.
+
+## RTL {/* #rtl */}
+
+There is no left or right in it: the content's padding and the space between turns are logical, the jump button is centered, and scrolling is vertical. The log, the button and their names are in the page's language.
+
+## FAQ {/* #faq */}
+
+### Why does the question stay at the top instead of the view following the answer? {/* #faq-1 */}
+
+Following the bottom of a growing answer pushes the question out of sight, and the reader loses what they asked. Keeping the question at the top and letting the answer fill in below shows both. Once the answer is longer than the view, the live edge is followed as usual.
+
+### How do I load older turns without the view jumping? {/* #faq-2 */}
+
+Add the turns before the first one, with stable ids. The place the reader sees is kept. If the browser does the same on its own, nothing is moved twice.
+
+### Do I have to use Message? {/* #faq-3 */}
+
+No. Any content works inside a `MessageScrollerItem`; Message is the usual choice.
+
+### Is it virtualized? {/* #faq-4 */}
+
+No. Turns far from the end skip layout until they are near, which is enough for long conversations. For many thousands of turns, window the list yourself and keep the ids stable.

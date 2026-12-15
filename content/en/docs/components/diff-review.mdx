@@ -1,0 +1,104 @@
+---
+title: Diff Review
+description: "Diff Review is the review of the changes an agent proposes, one change at a time, read from a unified diff or from files and hunks, with line numbers on both sides, a keep and a reject for each change on the mouse and on Y, N, J and K, keep all and reject all, a count of what was kept and rejected, an Apply that hands back only what was kept, and nothing written to any file."
+kind: component
+group: components
+order: 37.98
+category: ai
+status: beta
+item: diff-review
+example: diff-review/overview
+related:
+  - /docs/components/code
+  - /docs/components/activity
+  - /docs/components/question
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+An agent that edits code should not change a project in one step a person cannot see. Diff Review shows what it wants to change and lets a person say, change by change, which ones to keep.
+
+Give it `files`, each with a `path` and its `hunks`, or a `patch`, which is a unified diff such as the output of `git diff` and is read with `parseDiff`. A hunk has an `id`, an optional `title` and starting lines, and `lines` of type `context`, `add` or `remove`. The lines are numbered on both sides, always left to right, and read as "Added" or "Removed" by a screen reader.
+
+Every change has Keep and Reject. A change that is focused answers to the keyboard: `Y` keeps it, `N` rejects it, `J` goes to the next and `K` to the one before. A decision is taken back by pressing the same button again. Above the list are Keep all and Reject all, the counts, and the lines added and removed. In a file with several changes there is a Keep this file button.
+
+With `onApply` there is an Apply button, named "Apply 3 of 5". It calls you with the `kept`, `rejected` and `undecided` changes, each as the path and the hunk. Only the kept ones are meant to be applied, and the undecided ones are not. Writing them to the files is yours: Diff Review never touches one.
+
+Decisions are by hunk id. Pass `decisions` with `onDecisionsChange` to keep them in your own state, or `defaultDecisions` to start with some made.
+
+Applying is for a person, so Apply carries `data-agent-confirm` and an agent that drives the page does not press it. To read one file's code, use [Code](/docs/components/code); for the record of a whole run, [Activity](/docs/components/activity).
+
+Installing it also installs Foundation, Button and Icon. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { DiffReview } from "@/components/okui/diff-review";
+
+<DiffReview patch={proposal.patch} onApply={({ kept }) => applyHunks(kept)} />;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                | Type                                 | Default | Description                                                                   |
+| ------------------- | ------------------------------------ | ------- | ----------------------------------------------------------------------------- |
+| `files`             | `DiffFile[]`                         | none    | The changes by file. Each has a `path` and its `hunks`.                       |
+| `patch`             | `string`                             | none    | A unified diff, read with `parseDiff`. Used when there are no `files`.        |
+| `decisions`         | `Record<string, "keep" \| "reject">` | none    | What has been decided, by hunk id. Controlled.                                |
+| `defaultDecisions`  | `Record<string, "keep" \| "reject">` | `{}`    | What has been decided, when you do not control it.                            |
+| `onDecisionsChange` | `(decisions) => void`                | none    | Called with all the decisions each time one changes.                          |
+| `onApply`           | `(result) => void`                   | none    | Shows Apply, and calls this with the `kept`, `rejected` and `undecided` ones. |
+| `disabled`          | `boolean`                            | `false` | Turns the buttons off, such as while the changes are being applied.           |
+
+</PropsTable>
+
+`parseDiff(patch)` returns the files, and `diffStats(source)` how many lines a hunk, a file or a list of files adds and removes.
+
+## Overview {/* #overview */}
+
+A patch read into files and hunks. Keep or reject each change, then apply the ones that were kept.
+
+<ComponentPreview name="diff-review/overview" />
+
+## Decisions you control {/* #controlled */}
+
+With `files` and `decisions` the page owns both. Here the first change starts kept.
+
+<ComponentPreview name="diff-review/controlled" />
+
+## Accessibility {/* #accessibility */}
+
+- The review is a region with a name, and every change is a group named "Change 2 of 5 in src/app.ts", which takes the focus. `Y`, `N`, `J` and `K` work only while the group itself is focused, so typing in a button or a field is never taken as a command.
+- Keep and Reject are buttons that say whether they are pressed (`aria-pressed`). The state of a change is written too: Kept, Rejected or Not decided, and a rejected change is also dimmed, so no state rests on color or on dimming.
+- A line is read as "Added: …" or "Removed: …". The `+` and `−` signs and the line numbers are hidden from assistive technology.
+- Added and removed lines use a fill and a sign, and the sign carries the meaning.
+- The keys are described once in text for a screen reader and set as `aria-keyshortcuts`.
+
+## RTL {/* #rtl */}
+
+The page's direction governs the buttons and the counts. Code, paths and line numbers stay left to right, since code reads that way in every language, and a long line scrolls sideways inside its change.
+
+## FAQ {/* #faq */}
+
+### Does Diff Review change my files? {/* #faq-1 */}
+
+No. It records which changes were kept and hands them to `onApply`. Applying them is yours.
+
+### What happens to a change nobody decided on? {/* #faq-2 */}
+
+It is reported as `undecided` and is not in `kept`. Use Keep all first if you want the opposite.
+
+### Why does Apply carry data-agent-confirm? {/* #faq-3 */}
+
+Because applying code is for a person to do. An agent that drives the page asks instead of pressing it.
+
+### Does it highlight the syntax? {/* #faq-4 */}
+
+No. It draws plain lines so that the signs and the fills carry the meaning. To read a whole file with colors, use Code.

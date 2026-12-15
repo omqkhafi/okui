@@ -1,0 +1,123 @@
+---
+title: Tool
+description: "Tool is a call the model makes to a tool, from what it sent to what came back, as one line that names the tool and says in words where the call stands, preparing, waiting for approval, running, ran, failed or denied, and opens to the input, the output or the error, follows the work while it runs, opens on a failure, and keeps the reader's choice."
+kind: component
+group: components
+order: 37
+category: ai
+status: beta
+item: tool
+example: tool/overview
+related:
+  - /docs/components/trace
+  - /docs/components/reasoning
+  - /docs/components/code
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+An agent does its work through tools: it searches, reads a file, runs a query. Tool shows one such call as a quiet line, "Ran search_files", that opens to what the model sent and what came back. Most readers only need to know that it happened, and the few who need more are one press away.
+
+You tell it where the call stands with `state`, and give what you have: the `input`, then the `output` or the `error`. It runs nothing and is tied to no SDK, so the states are its own: map whatever your SDK reports to the six below.
+
+Installing it also installs Foundation, Code and [Trace](/docs/components/trace), which draws the line, the status and the collapsible. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Tool } from "@/components/okui/tool";
+
+<Tool
+  name="search_files"
+  state="done"
+  description="0.4 s"
+  input={{ query: "refund policy" }}
+  output={results}
+/>;
+```
+
+## The states {/* #states */}
+
+| State      | Means                                                       | The line says  |
+| ---------- | ----------------------------------------------------------- | -------------- |
+| `pending`  | Not started, such as while the input is still being written | Preparing      |
+| `approval` | A person has to allow it                                    | Wants to run   |
+| `running`  | Working now                                                 | Running        |
+| `done`     | It ran                                                      | Ran            |
+| `error`    | It ran and failed                                           | Failed to run  |
+| `denied`   | The person said no, so it never ran                         | Denied running |
+
+The state is said in the title, in words, and never by the color or the shimmer alone. A line that runs opens, so the input is in view while it works; one that fails opens, so the reason is in view; one that is done folds. When the reader opens or folds a line, their choice stays.
+
+An answer the model waits for on the page itself, such as a tool that runs in the browser, is `pending`, not `error`: it is a wait and not a failure.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type                                                                    | Default  | Description                                                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `name`                                | `string`                                                                | required | The tool's own name, such as `search_files`. Shown as written, always left to right.        |
+| `state`                               | `"pending" \| "approval" \| "running" \| "done" \| "error" \| "denied"` | required | Where the call stands. The title says it in words.                                          |
+| `title`                               | `ReactNode`                                                             | none     | Replaces the whole title, for a sentence of your own such as "Searched 12 files".           |
+| `description`                         | `ReactNode`                                                             | none     | After the title: how long it took, how many results.                                        |
+| `icon`                                | OKUI icon                                                               | wrench   | The icon of a finished call. The other states have their own.                               |
+| `input`                               | `unknown`                                                               | none     | What the model sent. Text shows as it is, any other value as indented JSON.                 |
+| `output`                              | `unknown`                                                               | none     | What came back. Text shows as it is, an element is drawn as it is, any other value as JSON. |
+| `error`                               | `string`                                                                | none     | Why it failed.                                                                              |
+| `children`                            | `ReactNode`                                                             | none     | More detail under the output.                                                               |
+| `open`, `defaultOpen`, `onOpenChange` |                                                                         |          | The open state, as on Collapsible. Without them it follows the work.                        |
+
+</PropsTable>
+
+With none of `input`, `output`, `error` or `children` it is a plain line and not a button, so nothing opens on nothing.
+
+## Overview {/* #overview */}
+
+Run the call: it is prepared, runs, and is done. The line opens while it works and folds after. Open it again to read the input and the output.
+
+<ComponentPreview name="tool/overview" />
+
+## The states, side by side {/* #states-example */}
+
+<ComponentPreview name="tool/states" />
+
+## Your own title {/* #title */}
+
+The written title is the state and the tool's name. When you would rather say it as a sentence, give a `title`; the line still opens to the same detail.
+
+<ComponentPreview name="tool/title" />
+
+## Accessibility {/* #accessibility */}
+
+- The line is a button when it has detail, with `aria-expanded` saying whether it shows. Without detail it is text, not a control.
+- The title says the state in words. Color, the spinner and the shimmer are decoration.
+- Put the turn in a [Message](/docs/components/message) with `status="streaming"` while calls are running, so a screen reader waits and does not read each line as it changes.
+- The input and output are code blocks you can reach by keyboard, and long ones scroll inside a fixed height rather than pushing the page.
+
+## RTL {/* #rtl */}
+
+The line and its chevron flip with the page. The tool's name is code and keeps its own order in an Arabic line, and the input and output are always left to right.
+
+## FAQ {/* #faq */}
+
+### Does Tool call the tool? {/* #faq-1 */}
+
+No. It shows a call that something else makes. You pass the state and what you have, and update them as the call goes on.
+
+### How do I ask a person before a tool runs? {/* #faq-2 */}
+
+Show the question with a confirmation, not inside the line: it is a question for a person and not a step the agent took. While it waits, the line can be `approval`; when it is answered, `running` or `denied`.
+
+### What about very long output? {/* #faq-3 */}
+
+Each block stops at a fixed height and scrolls inside. For a result that is really a document, pass an element as `output` and draw it the way it deserves.
+
+### Can I show several calls in a turn? {/* #faq-4 */}
+
+Yes. Put one Tool for each call, one after another. Each keeps its own state and its own open choice.

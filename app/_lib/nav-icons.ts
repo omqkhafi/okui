@@ -3,11 +3,15 @@
 // page. Only pages that are not listed below another page have one: the pages below a page (a
 // component's icon, group or float page) read as part of it. `tests/unit/site.test.ts` fails when
 // a page has no icon or an entry names a page that is gone, so a new page gets one with its file.
+import { FileCodeIcon } from "@/lib/okui/icons/file-code";
 import type { IconData } from "@/lib/okui/icon-render";
 import { AlertIcon } from "@/lib/okui/icons/alert";
 import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
 import { AlphabetIcon } from "@/lib/okui/icons/alphabet";
 import { AppsIcon } from "@/lib/okui/icons/apps";
+import { ArrowDownIcon } from "@/lib/okui/icons/arrow-down";
+import { BrainIcon } from "@/lib/okui/icons/brain";
+import { AttachmentIcon } from "@/lib/okui/icons/attachment";
 import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
 import { BadgeCheckIcon } from "@/lib/okui/icons/badge-check";
 import { BellRingIcon } from "@/lib/okui/icons/bell-ring";
@@ -48,12 +52,15 @@ import { KeyboardIcon } from "@/lib/okui/icons/keyboard";
 import { LandingPageIcon } from "@/lib/okui/icons/landing-page";
 import { LayersIcon } from "@/lib/okui/icons/layers";
 import { LayoutDashboardIcon } from "@/lib/okui/icons/layout-dashboard";
+import { ListCheckIcon } from "@/lib/okui/icons/list-check";
 import { ListIcon } from "@/lib/okui/icons/list";
 import { ListTreeIcon } from "@/lib/okui/icons/list-tree";
 import { LoadingIcon } from "@/lib/okui/icons/loading";
 import { MapIcon } from "@/lib/okui/icons/map";
 import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
 import { MenuIcon } from "@/lib/okui/icons/menu";
+import { MessagesIcon } from "@/lib/okui/icons/messages";
+import { MessageDotsIcon } from "@/lib/okui/icons/message-dots";
 import { MessageIcon } from "@/lib/okui/icons/message";
 import { MessageTextIcon } from "@/lib/okui/icons/message-text";
 import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
@@ -64,6 +71,9 @@ import { PowerSwitchIcon } from "@/lib/okui/icons/power-switch";
 import { ProgressCircleIcon } from "@/lib/okui/icons/progress-circle";
 import { RadarIcon } from "@/lib/okui/icons/radar";
 import { RouteIcon } from "@/lib/okui/icons/route";
+import { Heading1Icon } from "@/lib/okui/icons/heading-1";
+import { SendIcon } from "@/lib/okui/icons/send";
+import { StepsIcon } from "@/lib/okui/icons/steps";
 import { SalesFunnelIcon } from "@/lib/okui/icons/sales-funnel";
 import { SignatureIcon } from "@/lib/okui/icons/signature";
 import { SpeedometerIcon } from "@/lib/okui/icons/speedometer";
@@ -79,6 +89,17 @@ import { TimerIcon } from "@/lib/okui/icons/timer";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UserCircleIcon } from "@/lib/okui/icons/user-circle";
 import { WindowIcon } from "@/lib/okui/icons/window";
+import { ShieldLockIcon } from "@/lib/okui/icons/shield-lock";
+import { FlagIcon } from "@/lib/okui/icons/flag";
+import { HelpCircleIcon } from "@/lib/okui/icons/help-circle";
+import { MicIcon } from "@/lib/okui/icons/mic";
+import { ChipIcon } from "@/lib/okui/icons/chip";
+import { SparklesIcon } from "@/lib/okui/icons/sparkles";
+import { QuoteIcon } from "@/lib/okui/icons/quote";
+import { DatabaseIcon } from "@/lib/okui/icons/database";
+import { BugIcon } from "@/lib/okui/icons/bug";
+import { TerminalIcon } from "@/lib/okui/icons/terminal";
+import { ToolboxIcon } from "@/lib/okui/icons/toolbox";
 import { WrenchIcon } from "@/lib/okui/icons/wrench";
 
 export const NAV_ICONS: Readonly<Record<string, IconData>> = {
@@ -160,6 +181,29 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/toast": BellRingIcon,
   "/docs/components/undo-toast": UndoIcon,
   "/docs/components/code": CodeIcon,
+  "/docs/components/trace": StepsIcon,
+  "/docs/components/markdown": Heading1Icon,
+  "/docs/components/message": MessageDotsIcon,
+  "/docs/components/message-scroller": ArrowDownIcon,
+  "/docs/components/prompt-input": SendIcon,
+  "/docs/components/attachment": AttachmentIcon,
+  "/docs/components/reasoning": BrainIcon,
+  "/docs/components/tool": ToolboxIcon,
+  "/docs/components/confirmation": ShieldLockIcon,
+  "/docs/components/plan": ListCheckIcon,
+  "/docs/components/terminal": TerminalIcon,
+  "/docs/components/stack-trace": BugIcon,
+  "/docs/components/context": DatabaseIcon,
+  "/docs/components/citation": QuoteIcon,
+  "/docs/components/suggestions": SparklesIcon,
+  "/docs/components/model-picker": ChipIcon,
+  "/docs/components/marker": FlagIcon,
+  "/docs/components/question": HelpCircleIcon,
+  "/docs/components/voice": MicIcon,
+  "/docs/components/diff-review": FileCodeIcon,
+  "/docs/components/activity": TimelineIcon,
+  "/docs/components/agent-status": TimerIcon,
+  "/docs/components/voice-note": MicIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,
@@ -170,4 +214,6 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/dialog": WindowIcon,
   "/docs/components/drawer": PanelBottomIcon,
   "/docs/components/float": PinIcon,
+  "/docs/patterns": LayersIcon,
+  "/docs/patterns/chat": MessagesIcon,
 };

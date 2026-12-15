@@ -3,11 +3,12 @@ import { useState } from "react";
 import { Label } from "@/components/okui/label";
 import { Pagination } from "@/components/okui/pagination";
 import { Switch } from "@/components/okui/switch";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 // `details.cancel()` keeps the page, and a link does not follow its address.
 export default function PaginationGuardExample() {
+  const outcome = useOutcome(); // @outcome
   const [dirty, setDirty] = useState(true);
-  const [blocked, setBlocked] = useState(0);
   return (
     <div className="flex flex-col items-start gap-3">
       <Label>
@@ -20,12 +21,9 @@ export default function PaginationGuardExample() {
         onPageChange={(_page, details) => {
           if (!dirty) return;
           details.cancel();
-          setBlocked((count) => count + 1);
+          outcome({ refusedPage: _page }); // @outcome
         }}
       />
-      <p className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
-        Changes of page refused: {blocked}
-      </p>
     </div>
   );
 }

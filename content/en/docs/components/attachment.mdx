@@ -1,0 +1,135 @@
+---
+title: Attachment
+description: "Attachment is a file attached to a message, in three sizes: a chip for the header of a Prompt Input, a row for a list and a tile for pictures, where a picture previews itself and other files show the icon of their kind, with the name kept in its own direction, the type and size written in the unit that fits, a remove button, upload progress, and a failure that says why."
+kind: component
+group: components
+order: 36.4
+category: ai
+status: beta
+item: attachment
+example: attachment/overview
+related:
+  - /docs/components/prompt-input
+  - /docs/components/message
+  - /docs/components/file-dropzone
+---
+
+## Usage {/* #usage */}
+
+Attachment shows a file that belongs to a message: one a person is about to send, one they sent, or one a model sends back. It shows what the file is at a glance (a thumbnail for a picture, the icon of its kind for anything else), its name, its type and its size, and a way to remove it while it can still be removed.
+
+Put `Attachment`s in an `Attachments` list, which is a named `ul`, and choose the size with `variant`: `inline` for the chips in the header of a Prompt Input, `list` for rows, `grid` for tiles when the files are mostly pictures.
+
+For a `File` the person chose, pasted or dropped, use `AttachmentFile`: it reads the name, type and size, and previews a picture, with the preview address made and let go of for you.
+
+Installing Attachment also installs Foundation, Button, Icon and Loader. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is `attachment.tsx` and `lib/okui/attachment.ts`, which holds the kinds, the icons and the size formatting.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { AttachmentFile, Attachments } from "@/components/okui/attachment";
+
+<Attachments variant="inline">
+  {files.map((file, index) => (
+    <AttachmentFile key={index} file={file} onRemove={() => remove(index)} />
+  ))}
+</Attachments>;
+```
+
+## API reference {/* #api */}
+
+### Attachments {/* #api-attachments */}
+
+The list. It is a `ul`, and also takes the props of `ul`.
+
+<PropsTable>
+
+| Prop      | Type                           | Default       | Description                                                                        |
+| --------- | ------------------------------ | ------------- | ---------------------------------------------------------------------------------- |
+| `variant` | `"inline" \| "list" \| "grid"` | `"list"`      | Chips that wrap, a column of rows, or tiles that wrap. Each `Attachment` reads it. |
+| `label`   | `string`                       | "Attachments" | The name of the list, in the page's language.                                      |
+
+</PropsTable>
+
+### Attachment {/* #api-attachment */}
+
+One file. It is a `li`, and also takes the props of `li`.
+
+<PropsTable>
+
+| Prop       | Type                                | Default   | Description                                                                                    |
+| ---------- | ----------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| `name`     | `string`                            | required  | The file's name, shown as it is and never translated.                                          |
+| `type`     | `string`                            | none      | The media type (`image/png`). With the extension it chooses the icon and tells a picture.      |
+| `size`     | `number`                            | none      | The size in bytes, written in the unit that fits, in the page's language.                      |
+| `src`      | `string`                            | none      | The address of a picture, for the thumbnail. Without one a picture shows the icon of its kind. |
+| `status`   | `"ready" \| "uploading" \| "error"` | `"ready"` | `uploading` shows progress; `error` shows why.                                                 |
+| `progress` | `number`                            | none      | How far an upload is, 0 to 100, as a bar. Without it an upload is a spinner.                   |
+| `error`    | `string`                            | none      | Says why it failed, in place of "Upload failed".                                               |
+| `href`     | `string`                            | none      | Makes the name a link, for a file that can be opened or downloaded.                            |
+| `onRemove` | `() => void`                        | none      | Called when the person removes it. Without it there is no remove button.                       |
+| `meta`     | `ReactNode`                         | none      | Replaces the type and size.                                                                    |
+| `variant`  | `"inline" \| "list" \| "grid"`      | from list | Overrides the list's variant for this file.                                                    |
+
+</PropsTable>
+
+### AttachmentFile {/* #api-file */}
+
+An `Attachment` of a `File`: it takes `file` and the same props, except those it reads from the file. `useFilePreview(file)` is the hook it uses, and returns a local address for a picture that it lets go of when the file changes or the component leaves.
+
+## Overview {/* #overview */}
+
+A picture shows itself and every other file shows the icon of its kind. The name keeps its own direction inside an Arabic line, and the size is written in the unit that fits.
+
+<ComponentPreview name="attachment/overview" />
+
+## Three sizes {/* #variants */}
+
+A chip for the header of a Prompt Input, a row for a list, and a tile for pictures. The remove button of a tile shows while the pointer is over it or focus is in it, and always on a touch screen.
+
+<ComponentPreview name="attachment/variants" />
+
+## Uploads {/* #upload */}
+
+An upload shows a bar when you know how far it is, and a spinner when you do not. A failed file keeps its remove button and says why it failed, as an alert.
+
+<ComponentPreview name="attachment/upload" />
+
+## With a Prompt Input {/* #prompt-input */}
+
+Put chips in the header of a Prompt Input and keep the files in your state: paste or drop a file on the field and it appears.
+
+<ComponentPreview name="prompt-input/files" />
+
+## Accessibility {/* #accessibility */}
+
+- The list is a `ul` named "Attachments", so a screen reader says how many files there are.
+- The thumbnail is decorative (`alt=""`): the name and the type say what the file is.
+- The remove button is named for its file ("Remove report.pdf"), so several of them are told apart.
+- An upload with progress is a `progressbar` named "Uploading report.pdf" with its value; one without is a status. A failure is an alert.
+- A file that can be opened is a link made with Button, and the name is its text.
+- State is never told by color alone: a failure has an icon and words.
+
+## RTL {/* #rtl */}
+
+The name is wrapped in `<bdi>`, so a Latin name inside an Arabic chip, or an Arabic one inside an English page, keeps its own order. The type and the size are also isolated and written with Western digits, with the unit in the page's language. Chips and rows put the remove button at the end, tiles put it in the end corner, and all of it flips with the page.
+
+## FAQ {/* #faq */}
+
+### Does Attachment upload files? {/* #faq-1 */}
+
+No. It shows a file and its state. You upload the file, and pass `status`, `progress` and `error` as they change.
+
+### How do I show a preview of a picture the person chose? {/* #faq-2 */}
+
+Use `AttachmentFile`, or `useFilePreview(file)` for the address. The address is made for the picture and let go of when it changes, so the browser does not keep it.
+
+### Why is the size 2.4 MB and not 2.3 MiB? {/* #faq-3 */}
+
+Units are 1000 apart, as a file manager on most systems shows them. The unit is written in the page's language, and the digits are Western in both languages.
+
+### Can I show an Attachment inside a Message? {/* #faq-4 */}
+
+Yes. Put an `Attachments` before or after the `MessageContent`; for a sent turn leave out `onRemove`.

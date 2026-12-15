@@ -61,7 +61,7 @@ export default function CodeUseStreamingExample() {
       </CardContent>
       <CardFooter className="justify-end">
         <Button
-          variant="secondary"
+          variant="ghost"
           onClick={() => {
             setLength(0);
             setRun((value) => value + 1);

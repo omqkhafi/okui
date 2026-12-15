@@ -1,0 +1,101 @@
+---
+title: Reasoning
+description: "Reasoning is the line a model writes while it thinks, Thinking while it works and Thought for 12 sec when it is done, with the thinking itself inside for a reader who wants it, where nothing opens before the model has written something, the line opens while text arrives and folds when it ends, what the reader chose stays, and a button asks the model to answer now."
+kind: component
+group: components
+order: 36.9
+category: ai
+status: beta
+item: reasoning
+example: reasoning/overview
+related:
+  - /docs/components/trace
+  - /docs/components/message
+  - /docs/components/markdown
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+Some models write out their thinking before they answer. Reasoning shows that as one quiet line, "Thinking" while it works and "Thought for 12 sec" after, and keeps the thinking itself inside, one press away, for a reader who wants it. Most readers do not, so it is folded when the answer arrives.
+
+Pass the text as children while it arrives, and set `running` until it ends. When it ends, pass how long it took as `duration`, in seconds. Reasoning does not measure time itself: the time worth showing is the model's, measured where the reply is made, and not the time a page took to draw.
+
+Installing it also installs Foundation, Button and [Trace](/docs/components/trace), which draws the line, the status and the collapsible. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Reasoning } from "@/components/okui/reasoning";
+
+<Reasoning running={status === "thinking"} duration={seconds}>
+  {thinking}
+</Reasoning>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop          | Type         | Default | Description                                                                                                                 |
+| ------------- | ------------ | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `children`    | `ReactNode`  | none    | The thinking: text, or Markdown drawn with Markdown. Pass nothing until the model starts to write it, not an empty element. |
+| `running`     | `boolean`    | `false` | The model is thinking. The title shimmers and the line opens while it has text.                                             |
+| `duration`    | `number`     | none    | How long it thought, in seconds, once it is done. Without it the title says only "Thought".                                 |
+| `onAnswerNow` | `() => void` | none    | Shows a button that asks the model to stop thinking and answer. It shows only while `running`.                              |
+| `title`       | `ReactNode`  | none    | Replaces the written title. Say it in the page's language.                                                                  |
+
+</PropsTable>
+
+`formatReasoningDuration(seconds, locale)` is exported: the same `12 sec` or `1 min 5 sec`, in the page's language and with Western digits, for a place that shows the time elsewhere.
+
+## Overview {/* #overview */}
+
+The line opens while the thinking arrives and folds when it ends. Press it at any time and your choice stays, even while the model is still writing.
+
+<ComponentPreview name="reasoning/overview" />
+
+## Answer now {/* #answer-now */}
+
+While the model thinks, `onAnswerNow` shows a button that asks it to stop and answer. What the model had written stays in the line. The button goes when `running` ends.
+
+<ComponentPreview name="reasoning/answer-now" />
+
+## The states {/* #states */}
+
+With no text yet the line is plain and nothing opens, so there is never an empty panel. With text it is a line that opens. A finished line names how long it took, or only that it thought when you do not know.
+
+<ComponentPreview name="reasoning/states" />
+
+## Accessibility {/* #accessibility */}
+
+- The line is a button when it has text, with `aria-expanded` saying whether the thinking shows. Without text it is plain text, not a control.
+- The title says the state in words ("Thinking", "Thought for 12 sec"). The shimmer and the spinner are decoration.
+- Put the whole turn in a [Message](/docs/components/message) with `status="streaming"`, so a screen reader hears that it is busy and waits, instead of reading the thinking word by word.
+- The "Answer now" button has a visible name.
+
+## RTL {/* #rtl */}
+
+The line and its chevron flip with the page. The thinking takes the direction of its own first letter, so English thinking in an Arabic page reads left to right. The time uses Western digits with the unit in the page's language.
+
+## FAQ {/* #faq */}
+
+### Why is there no timer while it thinks? {/* #faq-1 */}
+
+The honest time is the model's, measured where the reply is made, and it only means something once it is done. A running count in the browser would include the network and the page. Pass `duration` when it ends.
+
+### Does it open on its own? {/* #faq-2 */}
+
+While `running` and only once there is text, so it never opens on nothing. It folds when `running` ends. If the reader opens or folds it, their choice is kept for good.
+
+### Can I show several thoughts in a turn? {/* #faq-3 */}
+
+Yes. Use one Reasoning for each block the model writes, one after another. Each keeps its own choice.
+
+### Is the thinking always safe to show? {/* #faq-4 */}
+
+That is up to you. Some models send a summary of the thinking and not the thinking itself. Show what your model gives you for this, and keep the line folded when you would rather not draw attention to it.

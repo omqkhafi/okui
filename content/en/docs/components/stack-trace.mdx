@@ -1,0 +1,122 @@
+---
+title: Stack Trace
+description: "Stack Trace is an error and where it came from, one line with its name and message that opens to the frames of its stack, your own frames listed in full, the ones from packages, the runtime and the bundler folded into a line each, a frame that can lead to its file and line, and a button that copies the whole stack, reading V8, Firefox and Safari stacks while running nothing itself."
+kind: component
+group: components
+order: 37.3
+category: ai
+status: beta
+item: stack-trace
+example: stack-trace/overview
+related:
+  - /docs/components/trace
+  - /docs/components/tool
+  - /docs/components/terminal
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+When a tool fails, its error comes with a stack, and a stack is long: most of it is React, Node and the bundler, and the one frame that matters is somewhere in the middle. Stack Trace shows the error as a line, "TypeError: Cannot read properties of undefined", and keeps the frames behind a press. Open it and your own frames are listed in full, each run of frames from libraries is one line ("Show 4 library frames"), and a frame of yours can lead to its file.
+
+You pass the `error`: the text of its `stack`, or the error with a `name`, a `message` and a `stack`. Nothing is run and nothing is fetched. The first lines of the text, before the first frame, are the name and the message; a message of several lines is shown whole when the line is open.
+
+Which frames are not yours is decided by `internal`. By default a frame in `node_modules`, in `node:` or `bun:` modules, in the bundler's own files or in native code is not yours. A stack with none of yours is listed whole, so it is never an empty list that hides what there is.
+
+Installing it also installs Foundation, Button, Icon and [Trace](/docs/components/trace), which draws the line and the collapsible, and the parser in `lib/okui/stack-trace.ts`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="warning" title="Send stacks only where they are safe">
+  A stack names the files and folders of your server. Send it to the page in development, or to
+  people who are meant to see it, and send a short message in production.
+</Callout>
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { StackTrace } from "@/components/okui/stack-trace";
+
+<StackTrace error={error.stack ?? String(error)} />;
+```
+
+The parser can be used alone:
+
+```ts
+import { parseStack } from "@/lib/okui/stack-trace";
+
+const { name, message, frames } = parseStack(error.stack ?? "");
+// frames[0]: { fn: "getUser", file: "/app/src/users.ts", line: 42, column: 17, internal: false }
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type                                    | Default  | Description                                                                               |
+| ------------------------------------- | --------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `error`                               | `string \| { name?, message?, stack? }` | required | The `stack` text, with its first line, or the error. A given `name` or `message` wins.    |
+| `frameHref`                           | `(frame) => string \| undefined`        | none     | The address a frame of yours leads to, such as an editor link. A frame with none is text. |
+| `onFrameClick`                        | `(frame) => void`                       | none     | Called when a frame of yours is pressed, if `frameHref` gave no address for it.           |
+| `internal`                            | `(frame) => boolean`                    | built in | Which frames are not yours. Replaces the default rule.                                    |
+| `foldInternal`                        | `boolean`                               | `true`   | Folds each run of frames that are not yours. Off lists every frame.                       |
+| `open`, `defaultOpen`, `onOpenChange` |                                         |          | The open state, as on Collapsible. It starts closed.                                      |
+
+</PropsTable>
+
+A frame is `{ raw, fn?, file?, line?, column?, native, internal }`. `parseStack(text, internal?)` returns `{ name, message, frames }` and `isInternalFrame(frame)` is the default rule.
+
+## Overview {/* #overview */}
+
+The error is the line, with how many frames there are. Open it: the frames of your own code are in full, the libraries' are folded, and there is a button that copies the whole stack.
+
+<ComponentPreview name="stack-trace/overview" />
+
+## Frames that lead somewhere {/* #links */}
+
+Give `frameHref` and each frame of yours becomes a link, which is how an editor link or your own source viewer fits in. `onFrameClick` does the same with a button. Frames from libraries stay plain text, because their files are not where you would fix anything.
+
+<ComponentPreview name="stack-trace/links" />
+
+## Every frame {/* #all */}
+
+Set `foldInternal` to false to list every frame in order, or give `internal` to decide for yourself which are not yours.
+
+<ComponentPreview name="stack-trace/all" />
+
+## Browser stacks {/* #browsers */}
+
+Firefox and Safari write `name@file:line:column` where V8 writes `at name (file:line:column)`. Both are read, and a frame of native code is marked and folded.
+
+<ComponentPreview name="stack-trace/browsers" />
+
+## Accessibility {/* #accessibility */}
+
+- The line is a button with `aria-expanded`, and its title starts with "Error:" for a screen reader, so the failure is in words and not only in the icon.
+- A run of library frames is a button with `aria-expanded` that says how many frames it holds.
+- Frames are a list. A frame that leads somewhere is a link or a button with its file and line as its name.
+- The copy button says "Copied" or "Could not copy" in its own label, so the outcome is read.
+
+## RTL {/* #rtl */}
+
+The line and its chevron flip with the page, and the message follows the direction of its own text. Frames are always left to right, with their paths, even in an Arabic page.
+
+## FAQ {/* #faq */}
+
+### Does Stack Trace catch errors? {/* #faq-1 */}
+
+No. It shows the text of an error that you already have. Pass what the error carries.
+
+### How does it decide which frames are mine? {/* #faq-2 */}
+
+By their file: packages, the runtime and the bundler are not yours. Pass `internal` for a rule of your own, such as one that keeps a package of your team visible.
+
+### Can it show source code around a frame? {/* #faq-3 */}
+
+Not by itself, because the stack has no source. Link the frame to your editor or viewer with `frameHref`, or show the code beside it with Code.
+
+### Is it only for errors an agent met? {/* #faq-4 */}
+
+No. It reads any error. It is made for a tool that failed in a conversation, next to [Tool](/docs/components/tool), but it fits a page that shows an error as well.

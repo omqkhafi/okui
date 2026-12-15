@@ -1,0 +1,119 @@
+---
+title: Model Picker
+description: "Model Picker chooses which model a chat talks to and how hard it thinks, a button with the chosen model that opens a searchable list of models grouped by provider, each with what it can do as badges and a line about it, and an effort control under the list when the models have levels, closing when one is chosen and deciding nothing itself."
+kind: component
+group: components
+order: 36.6
+category: ai
+status: beta
+item: model-picker
+example: model-picker/overview
+related:
+  - /docs/components/command
+  - /docs/components/popover
+  - /docs/components/segmented
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+A chat often has more than one model behind it: a large one for hard problems, a small one for quick answers, and sometimes a setting for how long it should think. Model Picker puts that choice next to the prompt box, as a button with the name of the model in use.
+
+Pressing it opens a panel: a search field, the models grouped by who makes them, and under the list an effort control, "Low, Medium, High". Each model has a name, an optional line about it (`description`), and what it can do as badges (`badges`): "Vision", "1M". Choosing a model closes the panel.
+
+You pass the `models`, each with an `id`, a `name` and a `provider`. The providers appear as groups in the order their first model appears. A model with `disabled` is listed and cannot be chosen, which is how a plan shows what an upgrade would give. Typing in the search narrows the list by name and provider, ignoring case, accents and Arabic diacritics.
+
+The choice is yours: `value` and `onValueChange` keep the model, `effort` and `onEffortChange` the effort. Without `efforts`, the effort control is not drawn. It calls no model and stores nothing.
+
+Installing it also installs Foundation, Badge, Button, Command, Icon, Popover and Segmented. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { ModelPicker } from "@/components/okui/model-picker";
+
+<ModelPicker
+  models={[
+    { id: "atlas-large", name: "Atlas Large", provider: "Atlas", badges: ["Vision"] },
+    { id: "borealis-2", name: "Borealis 2", provider: "Borealis" },
+  ]}
+  value={model}
+  onValueChange={setModel}
+  efforts={["low", "medium", "high"]}
+/>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                        | Type                              | Default     | Description                                                                        |
+| ------------------------------------------- | --------------------------------- | ----------- | ---------------------------------------------------------------------------------- |
+| `models`                                    | `ModelOption[]`                   | required    | The models. A model is `{ id, name, provider, description?, badges?, disabled? }`. |
+| `value`, `defaultValue`, `onValueChange`    | `string`, `(id, model) => void`   | none        | The id of the chosen model. With none chosen the button asks to choose.            |
+| `efforts`                                   | `(string \| { value, label? })[]` | none        | The effort levels. Without them the control is not drawn.                          |
+| `effort`, `defaultEffort`, `onEffortChange` | `string`, `(effort) => void`      | first level | The chosen level.                                                                  |
+| `disabled`                                  | `boolean`                         | `false`     | Turns the button off, such as while a reply is being written.                      |
+| `align`                                     | `"start" \| "end"`                | `"start"`   | Which edge of the button the panel lines up with.                                  |
+
+</PropsTable>
+
+A level given as a string is written in the page's language when it is `minimal`, `low`, `medium`, `high` or `max`; any other string is written as it is, and `{ value, label }` says it in your own words.
+
+## Overview {/* #overview */}
+
+Search, pick a model from its group, and set how hard it thinks. The model unavailable on this plan is listed and cannot be chosen.
+
+<ComponentPreview name="model-picker/overview" />
+
+## Without effort {/* #simple */}
+
+Leave out `efforts` for models that have no levels, and the panel is only the search and the list.
+
+<ComponentPreview name="model-picker/simple" />
+
+## While it answers {/* #disabled */}
+
+`disabled` turns the button off, so the model does not change in the middle of a reply.
+
+<ComponentPreview name="model-picker/disabled" />
+
+## Controlled {/* #controlled */}
+
+`value` and `effort` with their callbacks let a store of yours hold the choice, such as one saved per conversation.
+
+<ComponentPreview name="model-picker/controlled" />
+
+## Accessibility {/* #accessibility */}
+
+- The button is named "Model: Atlas Fast", with the model's name read once. The panel is a popover: it opens by a press, Enter or Space, closes with Escape, and focus returns to the button.
+- Focus goes to the search. The arrow keys move through the models, Home and End jump, and Enter chooses; focus stays in the search while the highlight moves.
+- Groups are named by their provider. The model in use is said as "(Selected)" after its name, and a check mark is only decoration.
+- Effort is a radio group with a name: one stop, arrow keys to change it.
+- A disabled model is skipped by the arrow keys and read as unavailable.
+
+## RTL {/* #rtl */}
+
+The button, the panel and the effort control flip with the page, and the arrow keys of the effort control swap. Names and descriptions follow the direction of their own text; badges are short words written as you give them.
+
+## FAQ {/* #faq */}
+
+### Does Model Picker call the model or remember the choice? {/* #faq-1 */}
+
+No. It reports the choice and you keep it, for the conversation or for the account.
+
+### Can the effort depend on the model? {/* #faq-2 */}
+
+Not inside the component: one control serves the whole list. If only some models have levels, pass `efforts` for the one chosen, as your state knows it.
+
+### How do I show prices or limits? {/* #faq-3 */}
+
+Put them in `badges` or `description` as text you have already formatted, such as "1M" or "$3 per million". The component does not know currencies or units.
+
+### Why a popover and not a select? {/* #faq-4 */}
+
+A model list is long, grouped, searchable and has more to say about each item than a select can, and it holds a second control for effort. A select suits a short list of one-word choices.

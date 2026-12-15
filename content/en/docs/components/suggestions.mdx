@@ -1,0 +1,121 @@
+---
+title: Suggestions
+description: "Suggestions are ready-made prompts as a row of buttons, for an empty chat or under an answer, where the text on a button is the message it hands over unless it has a shorter label, the row scrolls sideways with a fade at the edge that continues or wraps onto lines, the whole group can be turned off while a reply is written, and nothing is sent by the component itself."
+kind: component
+group: components
+order: 36.5
+category: ai
+status: beta
+item: suggestions
+example: suggestions/overview
+related:
+  - /docs/components/prompt-input
+  - /docs/components/scroll-area
+  - /docs/components/message
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+A blank prompt box asks a lot of a person: they have to know what to ask. Suggestions gives them a way in: a few buttons, each a question worth asking. On an empty chat they sit in the middle of the screen; once there are answers, they sit above the prompt box as follow-ups.
+
+`Suggestions` is the group and `Suggestion` is a button. Each `Suggestion` has a `suggestion`, the text it hands over, and that is also what the button says, so what a person sees is what is sent. Give the button children for a shorter label, and the whole prompt becomes its title.
+
+Pressing a suggestion calls `onSelect` with its text, on the group or on the button. It does not send anything: put it in the prompt box and let the person edit it, or send it at once, as your product does.
+
+The default is one row that scrolls sideways, with a fade at the edge where there is more, for the narrow space above a prompt box. `layout="wrap"` breaks onto as many lines as it needs, for a screen with room. `disabled` turns the whole group off, such as while a reply is being written.
+
+Installing it also installs Foundation, Button and Scroll Area. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Suggestion, Suggestions } from "@/components/okui/suggestions";
+
+<Suggestions onSelect={(text) => setDraft(text)}>
+  <Suggestion suggestion="Summarize this file" />
+  <Suggestion suggestion="Find the bug in my last commit" />
+</Suggestions>;
+```
+
+## API reference {/* #api */}
+
+`Suggestions` takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop       | Type                           | Default             | Description                                                                      |
+| ---------- | ------------------------------ | ------------------- | -------------------------------------------------------------------------------- |
+| `onSelect` | `(suggestion: string) => void` | none                | Called with the text of the suggestion pressed. A `Suggestion` can have its own. |
+| `disabled` | `boolean`                      | `false`             | Turns every suggestion off.                                                      |
+| `layout`   | `"scroll" \| "wrap"`           | `"scroll"`          | One row that scrolls sideways, or as many lines as it needs.                     |
+| `label`    | `string`                       | "Suggested prompts" | Names the group for a screen reader, in the page's language by default.          |
+
+</PropsTable>
+
+`Suggestion` takes the props of `Button`, except `variant` and `size`, and these.
+
+<PropsTable>
+
+| Prop         | Type                           | Default  | Description                                                               |
+| ------------ | ------------------------------ | -------- | ------------------------------------------------------------------------- |
+| `suggestion` | `string`                       | required | The text it hands over. It is also what the button says without children. |
+| `children`   | `ReactNode`                    | none     | A shorter label for the button. The message is still `suggestion`.        |
+| `onSelect`   | `(suggestion: string) => void` | none     | Called when pressed, in place of the group's.                             |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+Press a suggestion to put it in the box. The row scrolls sideways, and the edge fades where there is more.
+
+<ComponentPreview name="suggestions/overview" />
+
+## An empty chat {/* #wrap */}
+
+`layout="wrap"` is for a screen with room, such as the one before the first message. Centre the group with a class if you want it centred.
+
+<ComponentPreview name="suggestions/wrap" />
+
+## A shorter label {/* #labels */}
+
+A button can say less than the message it sends. What is sent is `suggestion`, and the whole prompt is the button's title, so a person can see what they are about to send.
+
+<ComponentPreview name="suggestions/labels" />
+
+## While it answers {/* #disabled */}
+
+`disabled` on the group turns every suggestion off, which is what a chat wants while a reply is being written.
+
+<ComponentPreview name="suggestions/disabled" />
+
+## Accessibility {/* #accessibility */}
+
+- The group is `role="group"` with a name, and every suggestion is a real button, reached by Tab and pressed with Enter or Space.
+- A button scrolls into view when it takes focus, so the keyboard can reach a suggestion that is past the edge. The fade is decoration.
+- A short label is the button's name, and the full prompt is its title, so a screen reader can still say what is sent.
+- Nothing moves or sends by itself. Pressing a suggestion hands over the text and the page decides.
+
+## RTL {/* #rtl */}
+
+The row starts at the inline start, scrolls toward the inline end, and the fade follows the side where there is more. Each button takes the direction of its own text.
+
+## FAQ {/* #faq */}
+
+### Does a suggestion send the message? {/* #faq-1 */}
+
+No. It calls `onSelect` with its text. Put the text in the prompt box, or send it, as your product wants.
+
+### Where do the suggestions come from? {/* #faq-2 */}
+
+From you: a fixed list for an empty chat, or follow-ups your model proposed for the last answer. Suggestions only draws them.
+
+### Why is it a row that scrolls and not a wrapped list? {/* #faq-3 */}
+
+Above a prompt box there is room for one line. A wrapped list would push the conversation up. Use `layout="wrap"` where there is room.
+
+### Can a suggestion be longer than the button shows? {/* #faq-4 */}
+
+Yes. Give the button children for the short label and `suggestion` for the whole prompt.

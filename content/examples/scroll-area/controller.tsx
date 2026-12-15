@@ -4,14 +4,15 @@ import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { createScrollAreaController, ScrollArea } from "@/components/okui/scroll-area";
+import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const tags = Array.from({ length: 50 }, (_, index) => `v1.2.0-beta.${50 - index}`);
 
 // A controller, from `createScrollAreaController()`, scrolls the area from anywhere and reads where
 // it is. `smooth` eases there, and is instant under reduced motion.
 export default function ScrollAreaControllerExample() {
+  const outcome = useOutcome(); // @outcome
   const [controller] = useState(createScrollAreaController);
-  const [edge, setEdge] = useState("At the start");
   return (
     <div className="flex w-56 max-w-full flex-col gap-3">
       <div className="flex gap-2">
@@ -35,15 +36,7 @@ export default function ScrollAreaControllerExample() {
         label="Tags"
         surface
         className="h-64"
-        onScroll={() =>
-          setEdge(
-            controller.isAtEnd()
-              ? "At the end"
-              : controller.isAtStart()
-                ? "At the start"
-                : "In between",
-          )
-        }
+        onScroll={() => outcome({ start: controller.isAtStart(), end: controller.isAtEnd() })} // @outcome
       >
         <ul className="p-4">
           {tags.map((tag) => (
@@ -53,9 +46,6 @@ export default function ScrollAreaControllerExample() {
           ))}
         </ul>
       </ScrollArea>
-      <p className="text-sm text-muted-foreground" aria-live="polite">
-        {edge}
-      </p>
     </div>
   );
 }

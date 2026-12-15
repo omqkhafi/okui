@@ -1,0 +1,125 @@
+---
+title: Voice Note
+description: "Voice Note is the bar of a voice message, a microphone button that turns into a recording bar with the waveform of the last moments, a timer, and a discard and a send button, which never opens a microphone or keeps audio and leaves the recorder to you."
+kind: component
+group: components
+order: 37.9
+category: ai
+status: beta
+item: voice-note
+example: voice-note/overview
+related:
+  - /docs/components/voice
+  - /docs/components/prompt-input
+  - /docs/components/message
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+A voice message is a small ritual: press the microphone, speak, then send it or throw it away. Voice Note is the control for it. Idle, it is a microphone button. Recording, it is a bar with a discard button, a pulsing dot and the timer, the waveform of the last moments, and a send button.
+
+It draws, and nothing else. It never opens a microphone and keeps no audio. You start your recorder when `onRecordingChange` says `true`, you give the bar the level of the voice, and you take the length in `onSend`.
+
+The level comes from `level`, a number from 0 to 1 or a `MotionValue` that you update, or from `analyser`, an `AnalyserNode` that you own. The analyser wins. The bars show the last two seconds or so of it.
+
+`recording` makes it controlled: set it from your state, and hide your text field while it is on, since the bar is as wide as its container. Without it, the component holds the state itself, and `defaultRecording` starts it recording.
+
+The three ways it ends are all calls you hear: `onSend({ duration, reason })` with `reason` `"send"` when the person pressed send and `"limit"` when `maxDuration` ended it, and `onDiscard({ duration })` for the trash button and the Escape key. Each is followed by `onRecordingChange(false)`.
+
+`numerals` writes the timer in the digits of your page: `latin`, `arabic`, `persian`, `devanagari` or `bengali`. `labels` replaces the four built-in names. `disabled` stops a new recording from starting.
+
+Installing it also installs Button, Icon, Tooltip and Foundation, and adds `motion` to your project. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { VoiceNote } from "@/components/okui/voice-note";
+
+<VoiceNote
+  recording={recording}
+  onRecordingChange={setRecording}
+  analyser={analyser}
+  onSend={({ duration }) => upload(duration)}
+/>;
+```
+
+## Overview {/* #overview */}
+
+Press the microphone, speak, then send or discard. The voice here is made up.
+
+<ComponentPreview name="voice-note/overview" />
+
+## In a composer {/* #composer */}
+
+The bar takes the place of the text field while it records, and the field comes back after.
+
+<ComponentPreview name="voice-note/composer" />
+
+## With a limit {/* #limit */}
+
+`maxDuration` ends the recording and sends it, and `reason` tells you which it was.
+
+<ComponentPreview name="voice-note/limit" />
+
+## A real recording {/* #microphone */}
+
+This example opens your microphone and records in your browser with `MediaRecorder`, and plays the message back. Nothing leaves your device.
+
+<ComponentPreview name="voice-note/microphone" />
+
+## Accessibility {/* #accessibility */}
+
+- Each button has a name, shown as a tooltip and read by a screen reader: record, discard and send.
+- When it starts, focus moves to the send button, and when it ends it returns to the microphone button, so a keyboard user is never left on nothing.
+- It says "Recording" once, as a status, when recording starts. The timer is not announced every second.
+- Escape discards the recording. The event stops there, so it does not also close a dialog around the bar.
+- Discard carries `data-agent-confirm`, so an agent asks a person before it throws a recording away.
+- The waveform is decoration and is hidden from assistive technology. Under reduced motion it updates more slowly and does not animate between steps, and the pulsing dot stops.
+- The pulse and the bars use the page's colors, and they are visible in forced colors.
+
+## RTL {/* #rtl */}
+
+The bar mirrors: discard sits at the start and send at the end, and the newest bars are at the end of the waveform, as time flows in the writing direction. The timer stays left to right, so `0:07` never reads backwards.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                | Type                                                            | Default   | Description                                                                                          |
+| ------------------- | --------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| `recording`         | `boolean`                                                       | none      | Whether it is recording. Controlled.                                                                 |
+| `defaultRecording`  | `boolean`                                                       | `false`   | Whether it starts recording, when it holds the state itself.                                         |
+| `onRecordingChange` | `(recording: boolean) => void`                                  | none      | Called when a person starts, sends or discards, or the limit ends it. Start your recorder on `true`. |
+| `level`             | `number \| MotionValue<number>`                                 | `0`       | How loud the voice is now, from 0 to 1.                                                              |
+| `analyser`          | `AnalyserNode \| null`                                          | `null`    | An analyser you own, read every frame. It wins over `level`.                                         |
+| `maxDuration`       | `number`                                                        | none      | Ends and sends the recording after this many seconds.                                                |
+| `onSend`            | `(details: { duration; reason }) => void`                       | none      | Called on send, with the length in seconds and `reason` `"send"` or `"limit"`.                       |
+| `onDiscard`         | `(details: { duration }) => void`                               | none      | Called on the trash button and the Escape key, with the length in seconds.                           |
+| `disabled`          | `boolean`                                                       | `false`   | Stops a new recording from starting.                                                                 |
+| `numerals`          | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `"latin"` | The digits of the timer.                                                                             |
+| `labels`            | `{ record?; recording?; discard?; send? }`                      | none      | Your own words for the four names.                                                                   |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Does Voice Note record audio? {/* #faq-1 */}
+
+No. It draws the bar and keeps the time. Opening the microphone, recording and keeping the audio are yours, as the last example shows with `MediaRecorder`.
+
+### How do I start and stop my recorder? {/* #faq-2 */}
+
+Start it when `onRecordingChange` is called with `true`, and stop it in `onSend` and `onDiscard`. In the controlled form, you set `recording` yourself, so you can start it later, for example after the person has allowed the microphone.
+
+### Why is there no pause button? {/* #faq-3 */}
+
+A voice message is short: send it or throw it away. If your product needs a pause, you can keep the recorder paused and still show the bar.
+
+### Can it show a preview before sending? {/* #faq-4 */}
+
+Not in the bar. When it sends, you have the recording: show it with a player in the message, as the last example does.

@@ -189,6 +189,356 @@ export type TableMessages = {
   highest: string;
 };
 
+export type TraceMessages = {
+  /** Said after the title of a link that opens in a new tab, for a screen reader. */
+  opensInNewTab: string;
+};
+
+export type MarkdownMessages = {
+  /** Said after the text of a link that opens in a new tab, for a screen reader. */
+  opensInNewTab: string;
+  /** The name of the region that scrolls a wide table. */
+  table: string;
+  /** The names of the box of a task in a list, which cannot be changed. */
+  taskDone: string;
+  taskTodo: string;
+};
+
+export type MessageMessages = {
+  /** The names of the two kinds of turn, for a screen reader moving by article. */
+  you: string;
+  assistant: string;
+  /** The name of the group of actions under a turn. */
+  actions: string;
+  copy: string;
+  copied: string;
+  goodResponse: string;
+  badResponse: string;
+  /** The group of arrows and the position that moves between versions of a turn. */
+  versions: string;
+  previousVersion: string;
+  nextVersion: string;
+  /** "2 of 3": the version that is shown. */
+  versionOf: (position: number, total: number) => string;
+  /** Said once while a turn waits for its first words. */
+  pending: string;
+  /** The notices of a turn that did not finish. */
+  error: string;
+  stopped: string;
+};
+
+export type MessageScrollerMessages = {
+  /** The name of the log that holds a conversation. */
+  label: string;
+  /** The button that goes back to the newest turn. */
+  jumpToLatest: string;
+};
+
+export type PromptInputMessages = {
+  /** The name of the field, for a screen reader. */
+  label: string;
+  placeholder: string;
+  send: string;
+  stop: string;
+};
+
+export type AttachmentMessages = {
+  /** The name of the list of attached files. */
+  list: string;
+  /** The name of a file's remove button. */
+  remove: (name: string) => string;
+  /** The name of the progress of an upload. */
+  uploading: (name: string) => string;
+  /** Said under a file whose upload failed, when no reason is given. */
+  failed: string;
+};
+
+export type ReasoningMessages = {
+  /** The title while the model is thinking. */
+  thinking: string;
+  /** The title when it is done and no duration is known. */
+  thought: string;
+  /** The title when it is done, with how long it took already written (`12 sec`). */
+  thoughtFor: (duration: string) => string;
+  /** The button that stops the thinking and asks for the answer. */
+  answerNow: string;
+};
+
+export type ToolMessages = {
+  /** Before the tool starts, such as while its input is still being written. Said before the name. */
+  pending: string;
+  /** A person has to allow it. Said before the name. */
+  approval: string;
+  running: string;
+  done: string;
+  error: string;
+  denied: string;
+  inputLabel: string;
+  outputLabel: string;
+  errorLabel: string;
+};
+
+export type ConfirmationMessages = {
+  /** Before the tool's name while a person is asked: "Allow running search_files". */
+  requested: string;
+  /** The same once it was allowed. */
+  approved: string;
+  /** The same once it was denied. */
+  denied: string;
+  /** Ends the question: "?" */
+  question: string;
+  allow: string;
+  alwaysAllow: string;
+  deny: string;
+  /** Said under an answer that allowed it for good. */
+  alwaysAllowed: string;
+  /** The answer in one word, said after a title of your own: "Allowed". */
+  answerAllowed: string;
+  /** The same for a denial: "Denied". */
+  answerDenied: string;
+  /** The title of the list of what was allowed for good: "Always allowed". */
+  grants: string;
+  /** Said in the list when nothing was allowed for good. */
+  noGrants: string;
+  /** The button that takes one permission back. */
+  revoke: string;
+  /** The button that takes all of them back. */
+  revokeAll: string;
+  /** Said as a status after one was taken back, with the tool's name. */
+  revoked: (name: string) => string;
+  /** Said as a status after all were taken back. */
+  revokedAll: string;
+};
+
+export type PlanMessages = {
+  /** The title when none is given. */
+  title: string;
+  /** How far the plan is, with the numbers already written: "2 of 4". */
+  progress: (done: string, total: string) => string;
+  /** The heading of the steps still to do, when the plan is grouped. */
+  todo: string;
+  /** The heading of the steps already done, when the plan is grouped. */
+  completed: string;
+  /** Said before a step's title for a screen reader, so its state is in words. */
+  pending: string;
+  running: string;
+  done: string;
+  error: string;
+  /** The name of the button that runs the next step. */
+  run: string;
+  /** The names of the buttons that move a step and take it out of the plan. */
+  moveUp: string;
+  moveDown: string;
+  remove: string;
+  /** Said as a status after a step was moved: "Moved to 2 of 4". The numbers are already written. */
+  moved: (place: string, total: string) => string;
+  /** Said as a status after a step was taken out. */
+  removed: string;
+};
+
+export type TerminalMessages = {
+  /** Before the command while it runs. */
+  running: string;
+  /** Before the command once it finished well. */
+  done: string;
+  /** Before the command once it exited with an error. */
+  error: string;
+  /** How it ended, with the code already written: "exit 1". */
+  exit: (code: string) => string;
+  /** Said when it ended and wrote nothing. */
+  noOutput: string;
+};
+
+export type StackTraceMessages = {
+  /** After the error's title: "12 frames". */
+  frames: (count: number) => string;
+  /** The button that shows a run of frames from packages and the runtime. */
+  showInternal: (count: number) => string;
+  /** The same button once they show. */
+  hideInternal: (count: number) => string;
+  /** The button that copies the whole stack, and what it says after. */
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  /** Said for a screen reader before the error: the title does not say it failed. */
+  error: string;
+  /** Said when the text had no frames. */
+  noFrames: string;
+};
+
+export type ContextMessages = {
+  /** The title of the panel. */
+  title: string;
+  /** The name of the button, with the numbers already written: "Context window, 42% used". */
+  label: (percent: string) => string;
+  /** What is used out of what there is, in tokens, already written: "84K of 200K tokens". */
+  of: (used: string, limit: string) => string;
+  /** Under the bar: "42% used". */
+  usedShare: (percent: string) => string;
+  /** Under the bar: "116K left". */
+  left: (remaining: string) => string;
+  /** Said under the bar when the window is full or past it. */
+  full: string;
+  input: string;
+  output: string;
+  reasoning: string;
+  cachedInput: string;
+  cacheWrite: string;
+  cost: string;
+};
+
+export type CitationMessages = {
+  /** The title of the panel and the start of the button's name: "Source", "3 sources". */
+  heading: (count: number) => string;
+  /** After the first name on the button when there are more: "+2". */
+  more: (count: number) => string;
+  /** Said for a screen reader after a link that leaves the page. */
+  opensInNewTab: string;
+  /** Said before the passage a claim rests on, for a screen reader. */
+  quoted: string;
+};
+
+export type SuggestionsMessages = {
+  /** The name of the group of prompts. */
+  label: string;
+};
+
+export type QuestionMessages = {
+  /** Names the group while a person is asked. */
+  asking: string;
+  /** The button that sends the answer. */
+  submit: string;
+  /** The button that leaves it unanswered. */
+  skip: string;
+  /** The last choice, which opens a field for the person's own words. */
+  other: string;
+  /** Names the field for the person's own words. */
+  otherLabel: string;
+  /** Said in the field while it is empty. */
+  otherPlaceholder: string;
+  /** Said before the answer once it is given: "Answered". */
+  answered: string;
+  /** Said once it was left unanswered. */
+  skipped: string;
+  /** Names the answer in the line that keeps it. */
+  answer: string;
+  /** Joins several answers in the line that keeps them: ", " */
+  join: string;
+  /** How risky a choice is, said in words beside its icon. */
+  risk: Record<"low" | "medium" | "high", string>;
+  /** Marks the choice the model suggests. */
+  recommended: string;
+  /** The name of the button that takes an answer back. */
+  undo: string;
+  /** Said as a status when a person answers with one press: "You chose Merge now". */
+  chose: (label: string) => string;
+  /** Said as a status when a person takes the answer back. */
+  undone: string;
+};
+
+export type AgentStatusMessages = {
+  /** What the agent is doing, said in the status. */
+  phases: Record<"idle" | "thinking" | "working" | "waiting" | "paused" | "done" | "error", string>;
+  /** Whose move it is. */
+  turn: Record<"agent" | "you", string>;
+  /** The name of the button that stops the run. */
+  stop: string;
+  /** The name of the button that resumes a paused run. */
+  resume: string;
+  /** Said when the cost is close to the budget. */
+  nearBudget: string;
+  /** Said when the cost is over the budget. */
+  overBudget: string;
+  /** How long a finished run took: "Took 42 seconds". */
+  tookSeconds: (seconds: number) => string;
+};
+
+export type ActivityMessages = {
+  /** The name of the log. */
+  label: string;
+  /** The verb of a line, before what it acted on: "Read src/app.ts". */
+  verbs: Record<"read" | "write" | "command" | "search" | "network" | "other", string>;
+  /** The names of the filters, one for each kind. */
+  kinds: Record<"read" | "write" | "command" | "search" | "network" | "other", string>;
+  /** Said on a line that is not simply done. */
+  status: Record<"running" | "error" | "denied" | "undone", string>;
+  /** The count of all the lines: "Actions: 12". The number is already written. */
+  total: (count: string) => string;
+  /** The count of the failed ones: "Failed: 1". */
+  failed: (count: string) => string;
+  /** The count of the ones taken back: "Undone: 2". */
+  undone: (count: string) => string;
+  /** The name of the filter that shows only what went wrong. */
+  problemsOnly: string;
+  /** The name of the button that takes a change back. */
+  undo: string;
+  /** Said when there is nothing in the list. */
+  empty: string;
+  /** Said when the filters hide every line. */
+  noMatch: string;
+};
+
+export type DiffReviewMessages = {
+  /** The name of the region. */
+  label: string;
+  /** The name of the button that keeps a change, and the word for one that was kept. */
+  keep: string;
+  reject: string;
+  kept: string;
+  rejected: string;
+  undecided: string;
+  keepAll: string;
+  rejectAll: string;
+  /** The name of the button that keeps every change in one file. */
+  keepFile: string;
+  /** The count of all the changes: "Changes: 5". The number is already written. */
+  changes: (count: string) => string;
+  keptCount: (count: string) => string;
+  rejectedCount: (count: string) => string;
+  /** The name of the Apply button: "Apply 3 of 5". */
+  apply: (kept: string, total: string) => string;
+  /** The name of one change: "Change 2 of 5 in src/app.ts". */
+  hunk: (place: string, total: string, path: string) => string;
+  /** Said before the text of a line that was added or removed, for a screen reader. */
+  added: string;
+  removed: string;
+  /** Read once for a screen reader: the keys. */
+  hint: string;
+  /** Said when there is nothing to review. */
+  empty: string;
+};
+
+export type VoiceNoteMessages = {
+  /** The name of the button that starts a recording. */
+  record: string;
+  /** Said once, as a status, when recording starts. */
+  recording: string;
+  /** The name of the button that throws the recording away. */
+  discard: string;
+  /** The name of the button that sends it. */
+  send: string;
+};
+
+export type VoiceMessages = {
+  /** The name of the picture for each state, read by a screen reader when you give no name. */
+  states: Record<"idle" | "listening" | "speaking" | "processing", string>;
+};
+
+export type ModelPickerMessages = {
+  /** The name of the button, with the model's name already written: "Model: Sonnet". */
+  label: (name: string) => string;
+  /** On the button when no model is chosen. */
+  choose: string;
+  /** The placeholder of the search field, and its name. */
+  search: string;
+  /** The name of the effort control. */
+  effort: string;
+  /** Said for a screen reader after the model that is chosen. */
+  selected: string;
+  /** The names of the usual effort levels. Any other value is written as it is. */
+  efforts: { minimal: string; low: string; medium: string; high: string; max: string };
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1129,6 +1479,28 @@ export type Messages = {
   ganttSelected: (name: string) => string;
   ganttTableWindow: (from: number, to: number, total: number) => string;
   table: TableMessages;
+  trace: TraceMessages;
+  markdown: MarkdownMessages;
+  message: MessageMessages;
+  messageScroller: MessageScrollerMessages;
+  promptInput: PromptInputMessages;
+  attachment: AttachmentMessages;
+  reasoning: ReasoningMessages;
+  tool: ToolMessages;
+  confirmation: ConfirmationMessages;
+  plan: PlanMessages;
+  terminal: TerminalMessages;
+  stackTrace: StackTraceMessages;
+  context: ContextMessages;
+  citation: CitationMessages;
+  suggestions: SuggestionsMessages;
+  modelPicker: ModelPickerMessages;
+  question: QuestionMessages;
+  voice: VoiceMessages;
+  voiceNote: VoiceNoteMessages;
+  agentStatus: AgentStatusMessages;
+  activity: ActivityMessages;
+  diffReview: DiffReviewMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -1147,6 +1519,27 @@ const count = (locale: "ar" | "en") => {
 
 const arCount = count("ar");
 const enCount = count("en");
+
+// "1 frame", "12 frames", with the Arabic forms of one, two, three to ten, and eleven and more.
+const enFrames = (n: number) => `${enCount.format(n)} ${n === 1 ? "frame" : "frames"}`;
+// `object` is for a noun that is the object of a verb ("show two frames"), where two is "إطارين".
+const arFrames = (n: number, object = false) => {
+  const category = arCount.category(n);
+  if (category === "one") return "إطار واحد";
+  if (category === "two") return object ? "إطارين" : "إطاران";
+  if (category === "few") return `${arCount.format(n)} إطارات`;
+  return `${arCount.format(n)} إطارًا`;
+};
+
+// "Source", "3 sources", with the Arabic forms of one, two, three to ten, and eleven and more.
+const enSources = (n: number) => (n === 1 ? "Source" : `${enCount.format(n)} sources`);
+const arSources = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "مصدر";
+  if (category === "two") return "مصدران";
+  if (category === "few") return `${arCount.format(n)} مصادر`;
+  return `${arCount.format(n)} مصدرًا`;
+};
 
 // "1 task", "3 tasks", with the Arabic forms of one, two, three to ten, and eleven and more.
 const enTasks = (n: number) => `${enCount.format(n)} ${n === 1 ? "task" : "tasks"}`;
@@ -2174,6 +2567,225 @@ export const en: Messages = {
   ganttPreviousWeek: "previous week",
   ganttScaleLabel: "Time scale",
   table: enTable,
+  trace: { opensInNewTab: "(opens in a new tab)" },
+  markdown: {
+    opensInNewTab: "(opens in a new tab)",
+    table: "Table",
+    taskDone: "Done",
+    taskTodo: "Not done",
+  },
+  message: {
+    you: "You",
+    assistant: "Assistant",
+    actions: "Message actions",
+    copy: "Copy",
+    copied: "Copied",
+    goodResponse: "Good response",
+    badResponse: "Bad response",
+    versions: "Versions",
+    previousVersion: "Previous version",
+    nextVersion: "Next version",
+    versionOf: (position, total) => `Version ${position} of ${total}`,
+    pending: "Waiting for a reply",
+    error: "Something went wrong.",
+    stopped: "Stopped.",
+  },
+  messageScroller: { label: "Conversation", jumpToLatest: "Jump to latest" },
+  promptInput: { label: "Message", placeholder: "Write a message", send: "Send", stop: "Stop" },
+  attachment: {
+    list: "Attachments",
+    remove: (name) => `Remove ${name}`,
+    uploading: (name) => `Uploading ${name}`,
+    failed: "Upload failed",
+  },
+  reasoning: {
+    thinking: "Thinking",
+    thought: "Thought",
+    thoughtFor: (duration) => `Thought for ${duration}`,
+    answerNow: "Answer now",
+  },
+  tool: {
+    pending: "Preparing",
+    approval: "Wants to run",
+    running: "Running",
+    done: "Ran",
+    error: "Failed to run",
+    denied: "Denied running",
+    inputLabel: "Input",
+    outputLabel: "Output",
+    errorLabel: "Error",
+  },
+  confirmation: {
+    requested: "Allow running",
+    approved: "Allowed running",
+    denied: "Denied running",
+    question: "?",
+    allow: "Allow",
+    alwaysAllow: "Always allow",
+    deny: "Deny",
+    alwaysAllowed: "Always allowed",
+    answerAllowed: "Allowed",
+    answerDenied: "Denied",
+    grants: "Always allowed",
+    noGrants: "Nothing is allowed for good. Each call will ask.",
+    revoke: "Revoke",
+    revokeAll: "Revoke all",
+    revoked: (name) => `Revoked: ${name}`,
+    revokedAll: "All permissions revoked",
+  },
+  plan: {
+    title: "Plan",
+    progress: (done, total) => `${done} of ${total}`,
+    todo: "To do",
+    completed: "Completed",
+    pending: "Not started",
+    running: "In progress",
+    done: "Done",
+    error: "Failed",
+    run: "Run",
+    moveUp: "Move up",
+    moveDown: "Move down",
+    remove: "Remove",
+    moved: (place, total) => `Moved to ${place} of ${total}`,
+    removed: "Step removed",
+  },
+  terminal: {
+    running: "Running",
+    done: "Ran",
+    error: "Failed",
+    exit: (code) => `exit ${code}`,
+    noOutput: "No output",
+  },
+  stackTrace: {
+    frames: (count) => enFrames(count),
+    showInternal: (count) => `Show ${enFrames(count)} from libraries`,
+    hideInternal: (count) => `Hide ${enFrames(count)} from libraries`,
+    copy: "Copy stack",
+    copied: "Copied",
+    copyFailed: "Could not copy",
+    error: "Error",
+    noFrames: "No frames were written",
+  },
+  context: {
+    title: "Context window",
+    label: (percent) => `Context window, ${percent} used`,
+    of: (used, limit) => `${used} of ${limit} tokens`,
+    usedShare: (percent) => `${percent} used`,
+    left: (remaining) => `${remaining} left`,
+    full: "The window is full",
+    input: "Input",
+    output: "Output",
+    reasoning: "Reasoning",
+    cachedInput: "Cached input",
+    cacheWrite: "Cache write",
+    cost: "Cost",
+  },
+  citation: {
+    heading: (count) => enSources(count),
+    more: (count) => `+${enCount.format(count)}`,
+    opensInNewTab: "(opens in a new tab)",
+    quoted: "Quoted passage",
+  },
+  suggestions: { label: "Suggested prompts" },
+  modelPicker: {
+    label: (name) => `Model: ${name}`,
+    choose: "Choose a model",
+    search: "Search models",
+    effort: "Effort",
+    selected: "Selected",
+    efforts: { minimal: "Minimal", low: "Low", medium: "Medium", high: "High", max: "Max" },
+  },
+  question: {
+    asking: "Question",
+    submit: "Send answer",
+    skip: "Skip",
+    other: "Other",
+    otherLabel: "Your answer",
+    otherPlaceholder: "Write your answer",
+    answered: "Answered",
+    skipped: "Skipped",
+    answer: "Answer",
+    join: ", ",
+    risk: { low: "Low risk", medium: "Medium risk", high: "High risk" },
+    recommended: "Recommended",
+    undo: "Undo",
+    chose: (label) => `You chose ${label}`,
+    undone: "Answer undone",
+  },
+  voice: {
+    states: { idle: "Idle", listening: "Listening", speaking: "Speaking", processing: "Thinking" },
+  },
+  voiceNote: {
+    record: "Record a voice message",
+    recording: "Recording",
+    discard: "Discard recording",
+    send: "Send voice message",
+  },
+  agentStatus: {
+    phases: {
+      idle: "Idle",
+      thinking: "Thinking",
+      working: "Working",
+      waiting: "Waiting for you",
+      paused: "Paused",
+      done: "Done",
+      error: "Failed",
+    },
+    turn: { agent: "Agent's move", you: "Your move" },
+    stop: "Stop",
+    resume: "Resume",
+    nearBudget: "Close to the budget",
+    overBudget: "Over the budget",
+    tookSeconds: (seconds) => `Took ${seconds} ${seconds === 1 ? "second" : "seconds"}`,
+  },
+  activity: {
+    label: "Activity",
+    verbs: {
+      read: "Read",
+      write: "Wrote",
+      command: "Ran",
+      search: "Searched",
+      network: "Fetched",
+      other: "Used",
+    },
+    kinds: {
+      read: "Reads",
+      write: "Writes",
+      command: "Commands",
+      search: "Searches",
+      network: "Requests",
+      other: "Other",
+    },
+    status: { running: "Running", error: "Failed", denied: "Denied", undone: "Undone" },
+    total: (count) => `Actions: ${count}`,
+    failed: (count) => `Failed: ${count}`,
+    undone: (count) => `Undone: ${count}`,
+    problemsOnly: "Problems only",
+    undo: "Undo",
+    empty: "Nothing has happened yet.",
+    noMatch: "No actions match the filters.",
+  },
+  diffReview: {
+    label: "Review changes",
+    keep: "Keep",
+    reject: "Reject",
+    kept: "Kept",
+    rejected: "Rejected",
+    undecided: "Not decided",
+    keepAll: "Keep all",
+    rejectAll: "Reject all",
+    keepFile: "Keep this file",
+    changes: (count) => `Changes: ${count}`,
+    keptCount: (count) => `Kept: ${count}`,
+    rejectedCount: (count) => `Rejected: ${count}`,
+    apply: (kept, total) => `Apply ${kept} of ${total}`,
+    hunk: (place, total, path) => `Change ${place} of ${total} in ${path}`,
+    added: "Added",
+    removed: "Removed",
+    hint: "On a change, press Y to keep it, N to reject it, and J or K to move to the next or the one before.",
+    empty: "No changes to review.",
+  },
+
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3061,6 +3673,225 @@ export const ar: Messages = {
   ganttPreviousWeek: "الأسبوع السابق",
   ganttScaleLabel: "مقياس الزمن",
   table: arTable,
+  trace: { opensInNewTab: "(يفتح في تبويب جديد)" },
+  markdown: {
+    opensInNewTab: "(يفتح في تبويب جديد)",
+    table: "جدول",
+    taskDone: "تمت",
+    taskTodo: "لم تتم",
+  },
+  message: {
+    you: "أنت",
+    assistant: "المساعد",
+    actions: "إجراءات الرسالة",
+    copy: "نسخ",
+    copied: "تم النسخ",
+    goodResponse: "ردّ جيد",
+    badResponse: "ردّ سيئ",
+    versions: "النسخ",
+    previousVersion: "النسخة السابقة",
+    nextVersion: "النسخة التالية",
+    versionOf: (position, total) => `النسخة ${position} من ${total}`,
+    pending: "في انتظار الردّ",
+    error: "حدث خطأ ما.",
+    stopped: "تم الإيقاف.",
+  },
+  messageScroller: { label: "المحادثة", jumpToLatest: "الانتقال إلى الأحدث" },
+  promptInput: { label: "الرسالة", placeholder: "اكتب رسالة", send: "إرسال", stop: "إيقاف" },
+  attachment: {
+    list: "المرفقات",
+    remove: (name) => `إزالة ${name}`,
+    uploading: (name) => `جارٍ رفع ${name}`,
+    failed: "فشل الرفع",
+  },
+  reasoning: {
+    thinking: "يفكّر",
+    thought: "فكّر",
+    thoughtFor: (duration) => `فكّر لمدة ${duration}`,
+    answerNow: "أجب الآن",
+  },
+  tool: {
+    pending: "يجهّز",
+    approval: "يريد تشغيل",
+    running: "يشغّل",
+    done: "شغّل",
+    error: "فشل تشغيل",
+    denied: "رُفض تشغيل",
+    inputLabel: "المدخل",
+    outputLabel: "المخرج",
+    errorLabel: "الخطأ",
+  },
+  confirmation: {
+    requested: "السماح بتشغيل",
+    approved: "سُمح بتشغيل",
+    denied: "رُفض تشغيل",
+    question: "؟",
+    allow: "سماح",
+    alwaysAllow: "السماح دائمًا",
+    deny: "رفض",
+    alwaysAllowed: "مسموح دائمًا",
+    answerAllowed: "سُمح",
+    answerDenied: "رُفض",
+    grants: "مسموح دائمًا",
+    noGrants: "لا شيء مسموح دائمًا. كل استدعاء سيسأل.",
+    revoke: "سحب",
+    revokeAll: "سحب الكل",
+    revoked: (name) => `سُحب الإذن: ${name}`,
+    revokedAll: "سُحبت كل الأذونات",
+  },
+  plan: {
+    title: "الخطة",
+    progress: (done, total) => `${done} من ${total}`,
+    todo: "للتنفيذ",
+    completed: "المكتمل",
+    pending: "لم تبدأ",
+    running: "جارية",
+    done: "تمت",
+    error: "فشلت",
+    run: "شغّل",
+    moveUp: "انقل لأعلى",
+    moveDown: "انقل لأسفل",
+    remove: "أزل",
+    moved: (place, total) => `نُقلت إلى الموضع ${place} من ${total}`,
+    removed: "أُزيلت الخطوة",
+  },
+  terminal: {
+    running: "يشغّل",
+    done: "شغّل",
+    error: "فشل",
+    exit: (code) => `رمز الخروج ${code}`,
+    noOutput: "لا مخرجات",
+  },
+  stackTrace: {
+    frames: (count) => arFrames(count),
+    showInternal: (count) => `إظهار ${arFrames(count, true)} من المكتبات`,
+    hideInternal: (count) => `إخفاء ${arFrames(count, true)} من المكتبات`,
+    copy: "نسخ المكدّس",
+    copied: "نُسخ",
+    copyFailed: "تعذّر النسخ",
+    error: "خطأ",
+    noFrames: "لم تُكتب إطارات",
+  },
+  context: {
+    title: "نافذة السياق",
+    label: (percent) => `نافذة السياق، مستخدم ${percent}`,
+    of: (used, limit) => `${used} من ${limit} رمز`,
+    usedShare: (percent) => `مستخدم ${percent}`,
+    left: (remaining) => `بقي ${remaining}`,
+    full: "امتلأت النافذة",
+    input: "المدخلات",
+    output: "المخرجات",
+    reasoning: "التفكير",
+    cachedInput: "مدخلات مخزّنة",
+    cacheWrite: "كتابة التخزين المؤقت",
+    cost: "التكلفة",
+  },
+  citation: {
+    heading: (count) => arSources(count),
+    more: (count) => `+${arCount.format(count)}`,
+    opensInNewTab: "(يفتح في تبويب جديد)",
+    quoted: "المقطع المقتبس",
+  },
+  suggestions: { label: "اقتراحات جاهزة" },
+  modelPicker: {
+    label: (name) => `النموذج: ${name}`,
+    choose: "اختر نموذجًا",
+    search: "ابحث في النماذج",
+    effort: "الجهد",
+    selected: "المحدّد",
+    efforts: { minimal: "أدنى", low: "منخفض", medium: "متوسط", high: "مرتفع", max: "أقصى" },
+  },
+  question: {
+    asking: "سؤال",
+    submit: "إرسال الإجابة",
+    skip: "تخطّي",
+    other: "غير ذلك",
+    otherLabel: "إجابتك",
+    otherPlaceholder: "اكتب إجابتك",
+    answered: "تمت الإجابة",
+    skipped: "تم التخطي",
+    answer: "الإجابة",
+    join: "، ",
+    risk: { low: "خطر منخفض", medium: "خطر متوسط", high: "خطر مرتفع" },
+    recommended: "موصى به",
+    undo: "تراجع",
+    chose: (label) => `اخترت ${label}`,
+    undone: "جرى التراجع عن الإجابة",
+  },
+  voice: {
+    states: { idle: "في الانتظار", listening: "يستمع", speaking: "يتحدث", processing: "يفكّر" },
+  },
+  voiceNote: {
+    record: "تسجيل رسالة صوتية",
+    recording: "جارٍ التسجيل",
+    discard: "تجاهل التسجيل",
+    send: "إرسال الرسالة الصوتية",
+  },
+  agentStatus: {
+    phases: {
+      idle: "في الانتظار",
+      thinking: "يفكّر",
+      working: "يعمل",
+      waiting: "ينتظرك",
+      paused: "متوقف مؤقتًا",
+      done: "اكتمل",
+      error: "تعذّر",
+    },
+    turn: { agent: "دور الوكيل", you: "دورك" },
+    stop: "إيقاف",
+    resume: "استئناف",
+    nearBudget: "قريب من الميزانية",
+    overBudget: "تجاوز الميزانية",
+    tookSeconds: (seconds) => `استغرق ${seconds} ثانية`,
+  },
+  activity: {
+    label: "النشاط",
+    verbs: {
+      read: "قرأ",
+      write: "كتب",
+      command: "شغّل",
+      search: "بحث عن",
+      network: "جلب",
+      other: "استعمل",
+    },
+    kinds: {
+      read: "القراءات",
+      write: "الكتابات",
+      command: "الأوامر",
+      search: "عمليات البحث",
+      network: "الطلبات",
+      other: "أخرى",
+    },
+    status: { running: "جارٍ", error: "تعذّر", denied: "رُفض", undone: "جرى التراجع" },
+    total: (count) => `الإجراءات: ${count}`,
+    failed: (count) => `المتعذّرة: ${count}`,
+    undone: (count) => `المتراجع عنها: ${count}`,
+    problemsOnly: "المشكلات فقط",
+    undo: "تراجع",
+    empty: "لم يحدث شيء بعد.",
+    noMatch: "لا إجراء يطابق المرشحات.",
+  },
+  diffReview: {
+    label: "مراجعة التغييرات",
+    keep: "أبقِ",
+    reject: "ارفض",
+    kept: "مُبقى",
+    rejected: "مرفوض",
+    undecided: "لم يُحسم",
+    keepAll: "أبقِ الكل",
+    rejectAll: "ارفض الكل",
+    keepFile: "أبقِ هذا الملف",
+    changes: (count) => `التغييرات: ${count}`,
+    keptCount: (count) => `المُبقاة: ${count}`,
+    rejectedCount: (count) => `المرفوضة: ${count}`,
+    apply: (kept, total) => `طبّق ${kept} من ${total}`,
+    hunk: (place, total, path) => `التغيير ${place} من ${total} في ${path}`,
+    added: "مضاف",
+    removed: "محذوف",
+    hint: "على أي تغيير، اضغط Y لإبقائه وN لرفضه وJ أو K للانتقال إلى التالي أو السابق.",
+    empty: "لا تغييرات للمراجعة.",
+  },
+
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,
