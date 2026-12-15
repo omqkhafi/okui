@@ -5966,6 +5966,29 @@
           "target": "components/okui/context.tsx"
         }
       ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:component",
+      "title": "Citation",
+      "description": "Where a claim in an answer comes from, written in the sentence: a small button with the name of the site and +2 when more than one source backs the claim, which opens a card with each source's title, site and a line of what it says, by a press, by focus or by resting the pointer. It fetches nothing, lists an address once, and only links http and https addresses.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/popover",
+        "@okui/icon-arrow-up-right"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/citation.tsx",
+          "type": "registry:component",
+          "target": "components/okui/citation.tsx"
+        }
+      ]
     }
   ]
 }

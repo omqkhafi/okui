@@ -381,6 +381,7 @@ describe("navigation and search", () => {
         "/docs/components/terminal",
         "/docs/components/stack-trace",
         "/docs/components/context",
+        "/docs/components/citation",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",

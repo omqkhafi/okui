@@ -180,6 +180,7 @@ describe("registry items", () => {
         "terminal",
         "stack-trace",
         "context",
+        "citation",
         "announcement-bar",
         "marquee",
         "beam",

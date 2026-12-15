@@ -365,6 +365,15 @@ export type ContextMessages = {
   cost: string;
 };
 
+export type CitationMessages = {
+  /** The title of the panel and the start of the button's name: "Source", "3 sources". */
+  heading: (count: number) => string;
+  /** After the first name on the button when there are more: "+2". */
+  more: (count: number) => string;
+  /** Said for a screen reader after a link that leaves the page. */
+  opensInNewTab: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1318,6 +1327,7 @@ export type Messages = {
   terminal: TerminalMessages;
   stackTrace: StackTraceMessages;
   context: ContextMessages;
+  citation: CitationMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -1346,6 +1356,16 @@ const arFrames = (n: number, object = false) => {
   if (category === "two") return object ? "إطارين" : "إطاران";
   if (category === "few") return `${arCount.format(n)} إطارات`;
   return `${arCount.format(n)} إطارًا`;
+};
+
+// "Source", "3 sources", with the Arabic forms of one, two, three to ten, and eleven and more.
+const enSources = (n: number) => (n === 1 ? "Source" : `${enCount.format(n)} sources`);
+const arSources = (n: number) => {
+  const category = arCount.category(n);
+  if (category === "one") return "مصدر";
+  if (category === "two") return "مصدران";
+  if (category === "few") return `${arCount.format(n)} مصادر`;
+  return `${arCount.format(n)} مصدرًا`;
 };
 
 // "1 task", "3 tasks", with the Arabic forms of one, two, three to ten, and eleven and more.
@@ -2475,6 +2495,11 @@ export const en: Messages = {
     cacheWrite: "Cache write",
     cost: "Cost",
   },
+  citation: {
+    heading: (count) => enSources(count),
+    more: (count) => `+${enCount.format(count)}`,
+    opensInNewTab: "(opens in a new tab)",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3462,6 +3487,11 @@ export const ar: Messages = {
     cachedInput: "مدخلات مخزّنة",
     cacheWrite: "كتابة التخزين المؤقت",
     cost: "التكلفة",
+  },
+  citation: {
+    heading: (count) => arSources(count),
+    more: (count) => `+${arCount.format(count)}`,
+    opensInNewTab: "(يفتح في تبويب جديد)",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

@@ -1,0 +1,104 @@
+---
+title: Citation
+description: "Citation is where a claim in an answer comes from, written in the sentence, a small button with the name of the site and +2 when more than one source backs the claim, which opens a card with each source's title, site and a line of what it says by a press, by focus or by resting the pointer, listing an address once, linking only http and https addresses and fetching nothing."
+kind: component
+group: components
+order: 38.8
+category: display
+status: beta
+item: citation
+example: citation/overview
+related:
+  - /docs/components/popover
+  - /docs/components/markdown
+  - /docs/components/message
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+An answer that says something about the world should say where it learned it. Citation puts that right after the claim, inside the sentence: a small button with the name of the site, "example.com". When more than one source backs the claim, it says "example.com +2". Pressing it, focusing it, or resting the pointer on it opens a card: for each source its title, its site and a line of what the page says.
+
+You pass `sources`, a list of `{ url, title?, description? }`. The site's name is taken from the address, without `www.`. The same address given twice is listed once. Pass `label` to write something else on the button, such as a number, for an answer that lists its sources underneath.
+
+It works by press, by keyboard and by touch, and resting the pointer only adds to that (`openOnHover={false}` turns it off). It fetches nothing: no icons from the sites and no previews, so showing a citation tells the site nothing. An address that is not `http` or `https` is shown as text and never as a link.
+
+Put it in the text, right after the claim. In a Markdown answer, turn your own marker, such as `[1]`, into a Citation when you render.
+
+Installing it also installs Foundation, Button, Icon and Popover. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Citation } from "@/components/okui/citation";
+
+<p>
+  Honey does not spoil when it is sealed.
+  <Citation sources={[{ url: "https://example.com/honey", title: "Why honey never spoils" }]} />
+</p>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `span`, and these.
+
+<PropsTable>
+
+| Prop          | Type               | Default  | Description                                                                                      |
+| ------------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------ |
+| `sources`     | `CitationSource[]` | required | The sources behind the claim. The same address twice is listed once. With none it draws nothing. |
+| `label`       | `ReactNode`        | the site | Replaces the name and the count on the button, such as `1`. The card is the same.                |
+| `openOnHover` | `boolean`          | `true`   | Opens the card when the pointer rests on the button. Pressing it always opens it.                |
+
+</PropsTable>
+
+A source is `{ url, title?, description? }`. Without a `title` the card shows the site's name.
+
+## Overview {/* #overview */}
+
+Each claim has its source right after it. Rest the pointer on one, or press it.
+
+<ComponentPreview name="citation/overview" />
+
+## Several sources {/* #many */}
+
+When more than one source backs a claim, the button says so with a count, and the card lists them all. A repeated address is listed once.
+
+<ComponentPreview name="citation/many" />
+
+## Numbered {/* #numbered */}
+
+`label` writes a number on the button, for an answer that lists its sources underneath. The card and the name a screen reader hears stay the same.
+
+<ComponentPreview name="citation/numbered" />
+
+## Accessibility {/* #accessibility */}
+
+- The button is named from what it holds: "Source: example.com" or "3 sources: a.com, b.com, c.com", whatever `label` says, so a number alone is never the whole name.
+- The card is a popover: it opens by a press, Enter or Space, closes with Escape, and returns focus to the button. Opening by the pointer only adds to that.
+- A link that leaves the page opens in a new tab with `noopener noreferrer`, and says "(opens in a new tab)" for a screen reader.
+- The site and the title are in their own direction, so an Arabic title next to an English site reads in order.
+
+## RTL {/* #rtl */}
+
+The button sits in the text where the claim ends, in the page's direction. The card flips with the page, titles and descriptions follow the direction of their own text, and sites are always left to right.
+
+## FAQ {/* #faq */}
+
+### Does Citation check that a source says what the answer claims? {/* #faq-1 */}
+
+No. It shows what you pass. Whether the page supports the claim is for the model, and for the reader to judge from the line you show.
+
+### Why are there no icons of the sites? {/* #faq-2 */}
+
+Getting them means asking another server for each site, which tells it what your reader is looking at. If you want icons, pass a `label` with your own, served from your own host.
+
+### Can I list all the sources of an answer at the end? {/* #faq-3 */}
+
+Yes. Number the citations with `label`, and list the sources below with [Trace](/docs/components/trace) links or plain text. Citation does not draw that list.
+
+### What happens with an address that is not a web page? {/* #faq-4 */}
+
+If it is not `http` or `https`, such as a `javascript:` address, it is shown as text and never becomes a link.
