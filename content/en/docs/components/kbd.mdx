@@ -45,17 +45,17 @@ A cap is a `kbd` element with `data-slot="kbd"`. A combination is a `kbd` with `
 
 <PropsTable>
 
-| Prop         | Type                                          | Default     | Description                                                                                                                                                          |
-| ------------ | --------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `keys`       | `string \| readonly string[]`                 | none        | A shortcut in the syntax of the UI SDK: `"mod+shift+k"`. `"g then i"` is a sequence. An array is the keys of one shortcut. Without `keys`, the children are one cap. |
-| `size`       | `"sm" \| "md" \| "lg" \| "inherit"`           | `"md"`      | 18, 22 or 28 px high. `inherit` scales with the text around it.                                                                                                      |
-| `variant`    | `"outline" \| "soft" \| "solid" \| "inherit"` | `"outline"` | A face with a strong edge, a wash, the inverted cap, or the color of the container.                                                                                  |
-| `separator`  | `"none" \| "plus"`                            | `"none"`    | Between the caps of one shortcut.                                                                                                                                    |
-| `platform`   | `"auto" \| "mac" \| "pc"`                     | `"auto"`    | Which symbols to draw. `auto` is the platform of the reader.                                                                                                         |
-| `pressed`    | `boolean`                                     | `false`     | Draws the cap down: the face moves onto its ledge.                                                                                                                   |
-| `label`      | `string`                                      | none        | What a screen reader says in place of the keys.                                                                                                                      |
-| `decorative` | `boolean`                                     | `false`     | Hides the cap from assistive technology.                                                                                                                             |
-| `className`  | `string`                                      | none        | Merged last.                                                                                                                                                         |
+| Prop         | Type                                          | Default  | Description                                                                                                                                                          |
+| ------------ | --------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `keys`       | `string \| readonly string[]`                 | none     | A shortcut in the syntax of the UI SDK: `"mod+shift+k"`. `"g then i"` is a sequence. An array is the keys of one shortcut. Without `keys`, the children are one cap. |
+| `size`       | `"sm" \| "md" \| "lg" \| "inherit"`           | `"md"`   | 18, 22 or 28 px high. `inherit` scales with the text around it.                                                                                                      |
+| `variant`    | `"outline" \| "soft" \| "solid" \| "inherit"` | `"soft"` | A face with a strong edge, a wash, the inverted cap, or the color of the container.                                                                                  |
+| `separator`  | `"none" \| "plus"`                            | `"none"` | Between the caps of one shortcut.                                                                                                                                    |
+| `platform`   | `"auto" \| "mac" \| "pc"`                     | `"auto"` | Which symbols to draw. `auto` is the platform of the reader.                                                                                                         |
+| `pressed`    | `boolean`                                     | `false`  | Draws the cap down: the face moves onto its ledge.                                                                                                                   |
+| `label`      | `string`                                      | none     | What a screen reader says in place of the keys.                                                                                                                      |
+| `decorative` | `boolean`                                     | `false`  | Hides the cap from assistive technology.                                                                                                                             |
+| `className`  | `string`                                      | none     | Merged last.                                                                                                                                                         |
 
 </PropsTable>
 

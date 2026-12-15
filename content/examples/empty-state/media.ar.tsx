@@ -12,19 +12,19 @@ import { FolderAddIcon } from "@/lib/okui/icons/folder-add";
 export default function EmptyStateMediaExample() {
   return (
     <div className="grid w-xl max-w-full grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-4">
-      <EmptyState variant="outline" size="sm">
+      <EmptyState variant="soft" size="sm">
         <EmptyStateMedia>
           <Icon icon={FolderAddIcon} />
         </EmptyStateMedia>
         <EmptyStateTitle>أيقونتك الخاصة</EmptyStateTitle>
         <EmptyStateDescription>أي أيقونة، داخل صندوق بحجم الحالة.</EmptyStateDescription>
       </EmptyState>
-      <EmptyState variant="outline" size="sm">
+      <EmptyState variant="soft" size="sm">
         <EmptyStateMedia shape="circle" />
         <EmptyStateTitle>دائرة</EmptyStateTitle>
         <EmptyStateDescription>المجلد هو الأيقونة الافتراضية.</EmptyStateDescription>
       </EmptyState>
-      <EmptyState variant="outline" size="sm">
+      <EmptyState variant="soft" size="sm">
         <EmptyStateMedia shape="none">
           <svg viewBox="0 0 96 64" className="h-16 w-24 text-muted-foreground" fill="none">
             <rect

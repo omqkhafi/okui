@@ -10,7 +10,7 @@ import {
 // الإجراء الأول هو الرئيسي ويأخذ الشكل الافتراضي. وغيره `outline` أو `ghost`، والرابط زر مع `render`.
 export default function EmptyStateActionsExample() {
   return (
-    <EmptyState variant="outline" className="w-xl max-w-full">
+    <EmptyState variant="soft" className="w-xl max-w-full">
       <EmptyStateMedia />
       <EmptyStateTitle>لا توجد فواتير بعد</EmptyStateTitle>
       <EmptyStateDescription>

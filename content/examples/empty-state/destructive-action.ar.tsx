@@ -11,7 +11,7 @@ import {
 // قبل أن ينفذه.
 export default function EmptyStateDestructiveActionExample() {
   return (
-    <EmptyState preset="error" variant="outline" size="sm" live="off" className="w-xl max-w-full">
+    <EmptyState preset="error" variant="soft" size="sm" live="off" className="w-xl max-w-full">
       <EmptyStateMedia />
       <EmptyStateTitle>لم تتم مزامنة تغييراتك</EmptyStateTitle>
       <EmptyStateDescription>

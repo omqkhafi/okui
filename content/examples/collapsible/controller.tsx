@@ -35,7 +35,7 @@ export default function CollapsibleControllerExample() {
       </div>
       <Collapsible
         onOpenChange={outcome} // @outcome
-        variant="outline"
+        variant="soft"
         controller={controller}
       >
         <CollapsibleTrigger>Release notes</CollapsibleTrigger>

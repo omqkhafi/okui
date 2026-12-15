@@ -91,7 +91,7 @@ const HANDLE = [
 // The grip: a small raised tab on the line with three rows of dots (two columns of three for a
 // handle that runs up and down, and the same turned a quarter for one across).
 const GRIP = [
-  "pointer-events-none z-10 flex shrink-0 items-center justify-center rounded-(--ok-radius-control-xs) border border-(--ok-edge) bg-background text-muted-foreground shadow-xs",
+  "pointer-events-none z-10 flex shrink-0 items-center justify-center rounded-(--ok-radius-control-xs) bg-secondary text-secondary-foreground",
   "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "group-data-[orientation=horizontal]/handle:h-6 group-data-[orientation=horizontal]/handle:w-4",
   "group-data-[orientation=vertical]/handle:h-4 group-data-[orientation=vertical]/handle:w-6 group-data-[orientation=vertical]/handle:[&>svg]:rotate-90",

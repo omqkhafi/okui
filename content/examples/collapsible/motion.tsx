@@ -11,7 +11,7 @@ export default function CollapsibleMotionExample() {
         <Collapsible
           onOpenChange={outcome} // @outcome
           key={motion}
-          variant="outline"
+          variant="soft"
           motion={motion}
         >
           <CollapsibleTrigger>{motion}</CollapsibleTrigger>

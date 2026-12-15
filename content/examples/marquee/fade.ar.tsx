@@ -11,7 +11,7 @@ export default function MarqueeFadeExample() {
           {words.map((word) => (
             <div
               key={word}
-              className="flex h-10 items-center rounded-(--ok-radius-control) border border-border bg-card px-5 text-sm text-card-foreground"
+              className="flex h-10 items-center rounded-(--ok-radius-control) bg-muted px-5 text-sm text-card-foreground"
             >
               {word}
             </div>

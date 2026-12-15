@@ -7,7 +7,7 @@ export default function EmptyStateLayoutExample() {
     <div className="flex w-xl max-w-full flex-col gap-4">
       <EmptyState
         preset="first-use"
-        variant="outline"
+        variant="soft"
         align="start"
         live="off"
         actions={<EmptyStateAction>إنشاء مشروع</EmptyStateAction>}

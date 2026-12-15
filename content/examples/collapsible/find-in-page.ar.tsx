@@ -14,7 +14,7 @@ export default function CollapsibleFindInPageExample() {
   return (
     <Collapsible
       onOpenChange={outcome} // @outcome
-      variant="outline"
+      variant="soft"
       className="w-full max-w-sm"
     >
       <CollapsibleTrigger>

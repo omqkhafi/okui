@@ -104,7 +104,7 @@ const emptyStateVariants = cva(
         dashed:
           "border border-dashed border-(--ok-empty-edge) [--ok-empty-edge:var(--border-strong,var(--border))] [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent]",
         // A quiet surface, like a muted Card. The media sits on the page color so it reads on it.
-        soft: "border border-transparent bg-muted/50 [--ok-empty-media-bg:var(--background)] [--ok-empty-media-edge:var(--border)]",
+        soft: "border border-transparent bg-muted/50 [--ok-empty-media-bg:var(--background)] [--ok-empty-media-edge:transparent]",
       },
       size: {
         sm: "[--ok-empty-px:1rem] [--ok-empty-py:1.5rem] [--ok-empty-gap:0.75rem] [--ok-empty-media:2.5rem] [--ok-empty-icon:1.25rem]",

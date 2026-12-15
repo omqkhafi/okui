@@ -12,14 +12,14 @@ export default function CollapsibleIndicatorExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Collapsible
         onOpenChange={(value) => outcome(value, "collapsible")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <CollapsibleTrigger indicatorPosition="start">Indicator at the start</CollapsibleTrigger>
         <CollapsiblePanel>The chevron comes first, on the side the page starts.</CollapsiblePanel>
       </Collapsible>
       <Collapsible
         onOpenChange={(value) => outcome(value, "collapsible 2")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <CollapsibleTrigger indicator={false}>No indicator</CollapsibleTrigger>
         <CollapsiblePanel>
@@ -28,7 +28,7 @@ export default function CollapsibleIndicatorExample() {
       </Collapsible>
       <Collapsible
         onOpenChange={(value) => outcome(value, "collapsible 3")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <CollapsibleTrigger
           indicator={

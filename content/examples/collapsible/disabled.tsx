@@ -14,7 +14,7 @@ export default function CollapsibleDisabledExample() {
   return (
     <Collapsible
       onOpenChange={outcome} // @outcome
-      variant="outline"
+      variant="soft"
       disabled
       className="w-full max-w-sm"
     >
