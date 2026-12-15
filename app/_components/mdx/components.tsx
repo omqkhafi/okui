@@ -156,9 +156,7 @@ export function mdxComponents(page: Page) {
     PropsTable,
     ExampleTabs,
     ExampleTab,
-    CodeBlock: (props: Omit<ComponentProps<typeof CodeBlock>, "locale">) => (
-      <CodeBlock {...props} locale={locale} />
-    ),
+    CodeBlock,
     ComponentPreview: ({ name }: { name: string; option?: string; group?: string }) => (
       <ComponentPreview name={name} locale={locale} subject={page.title} />
     ),

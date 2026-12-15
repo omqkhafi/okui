@@ -56,9 +56,17 @@ export function ComponentPreview({
       outcome={exampleHasOutcome(name, locale)}
       colorSwitch={hasColorSwitch(item, name)}
       fullView={FULL_VIEW.test(name)}
-      collapsible={source.split("\n").length > COLLAPSE_AFTER}
       preview={<LazyExample name={name} locale={locale} />}
-      code={<CodeBlock code={source} lang="tsx" locale={locale} />}
+      code={
+        <CodeBlock
+          code={source}
+          lang="tsx"
+          title={exampleFile(name, locale).split("/")[1]!}
+          maxLines={COLLAPSE_AFTER}
+          panel
+          className="my-0"
+        />
+      }
     />
   );
 }
