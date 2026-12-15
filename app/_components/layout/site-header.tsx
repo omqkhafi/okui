@@ -12,6 +12,7 @@ import { IntentLink as Link } from "./intent-link";
 import { localePath, otherLocale, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { getNav } from "../../_lib/nav";
+import { NAV_ICONS } from "../../_lib/nav-icons";
 import { Logo } from "../logo";
 import { HEADER_ICON } from "../control";
 import { HeaderLook } from "./header-look";
@@ -31,6 +32,9 @@ function componentSections(locale: Locale, current?: string): NavSection[] {
   const link = (entry: (typeof pages)[number]): NavLink => ({
     href: localePath(locale, entry.page.path),
     label: entry.label,
+    // A page below another (Button's family) wears its parent's icon.
+    icon:
+      NAV_ICONS[entry.page.path] ?? (entry.page.parent ? NAV_ICONS[entry.page.parent] : undefined),
     current: entry.page.path === current,
   });
   return (Object.keys(m.categories) as (keyof typeof m.categories)[]).flatMap((id) => {
@@ -69,6 +73,7 @@ function mainNav(locale: Locale, current?: string): NavItem[] {
       all: {
         href: localePath(locale, "/docs/components"),
         label: m.nav.allComponents,
+        icon: AppsIcon,
         current: current === "/docs/components",
       },
     },

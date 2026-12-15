@@ -128,6 +128,11 @@ function SectionPanel({ id, sections }: { id: string; sections: NavSection[] }) 
           {open.links.map((link) => (
             <li key={link.href}>
               <NavigationMenuLink render={<Link href={link.href} />} current={link.current}>
+                {link.icon ? (
+                  <NavigationMenuLinkIcon>
+                    <Icon icon={link.icon} size={16} />
+                  </NavigationMenuLinkIcon>
+                ) : null}
                 {link.label}
               </NavigationMenuLink>
             </li>
@@ -191,6 +196,11 @@ export function NavLinks({ label, items }: { label: string; items: NavItem[] }) 
                         render={<Link href={item.all.href} />}
                         current={item.all.current}
                       >
+                        {item.all.icon ? (
+                          <NavigationMenuLinkIcon>
+                            <Icon icon={item.all.icon} size={16} />
+                          </NavigationMenuLinkIcon>
+                        ) : null}
                         {item.all.label}
                       </NavigationMenuLink>
                     </div>
