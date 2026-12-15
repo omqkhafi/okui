@@ -432,6 +432,31 @@ export type CheckpointMessages = {
   undone: string;
 };
 
+export type ActivityMessages = {
+  /** The name of the log. */
+  label: string;
+  /** The verb of a line, before what it acted on: "Read src/app.ts". */
+  verbs: Record<"read" | "write" | "command" | "search" | "network" | "other", string>;
+  /** The names of the filters, one for each kind. */
+  kinds: Record<"read" | "write" | "command" | "search" | "network" | "other", string>;
+  /** Said on a line that is not simply done. */
+  status: Record<"running" | "error" | "denied" | "undone", string>;
+  /** The count of all the lines: "Actions: 12". The number is already written. */
+  total: (count: string) => string;
+  /** The count of the failed ones: "Failed: 1". */
+  failed: (count: string) => string;
+  /** The count of the ones taken back: "Undone: 2". */
+  undone: (count: string) => string;
+  /** The name of the filter that shows only what went wrong. */
+  problemsOnly: string;
+  /** The name of the button that takes a change back. */
+  undo: string;
+  /** Said when there is nothing in the list. */
+  empty: string;
+  /** Said when the filters hide every line. */
+  noMatch: string;
+};
+
 export type VoiceNoteMessages = {
   /** The name of the button that starts a recording. */
   record: string;
@@ -1424,6 +1449,7 @@ export type Messages = {
   voiceNote: VoiceNoteMessages;
   agentStatus: AgentStatusMessages;
   checkpoint: CheckpointMessages;
+  activity: ActivityMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2650,6 +2676,33 @@ export const en: Messages = {
     chose: (label) => `You chose ${label}`,
     undone: "Choice undone",
   },
+  activity: {
+    label: "Activity",
+    verbs: {
+      read: "Read",
+      write: "Wrote",
+      command: "Ran",
+      search: "Searched",
+      network: "Fetched",
+      other: "Used",
+    },
+    kinds: {
+      read: "Reads",
+      write: "Writes",
+      command: "Commands",
+      search: "Searches",
+      network: "Requests",
+      other: "Other",
+    },
+    status: { running: "Running", error: "Failed", denied: "Denied", undone: "Undone" },
+    total: (count) => `Actions: ${count}`,
+    failed: (count) => `Failed: ${count}`,
+    undone: (count) => `Undone: ${count}`,
+    problemsOnly: "Problems only",
+    undo: "Undo",
+    empty: "Nothing has happened yet.",
+    noMatch: "No actions match the filters.",
+  },
 
   ganttWeek: "Week",
   ganttMonth: "Month",
@@ -3697,6 +3750,33 @@ export const ar: Messages = {
     undo: "تراجع",
     chose: (label) => `اخترت ${label}`,
     undone: "جرى التراجع عن الاختيار",
+  },
+  activity: {
+    label: "النشاط",
+    verbs: {
+      read: "قرأ",
+      write: "كتب",
+      command: "شغّل",
+      search: "بحث عن",
+      network: "جلب",
+      other: "استعمل",
+    },
+    kinds: {
+      read: "القراءات",
+      write: "الكتابات",
+      command: "الأوامر",
+      search: "عمليات البحث",
+      network: "الطلبات",
+      other: "أخرى",
+    },
+    status: { running: "جارٍ", error: "تعذّر", denied: "رُفض", undone: "جرى التراجع" },
+    total: (count) => `الإجراءات: ${count}`,
+    failed: (count) => `المتعذّرة: ${count}`,
+    undone: (count) => `المتراجع عنها: ${count}`,
+    problemsOnly: "المشكلات فقط",
+    undo: "تراجع",
+    empty: "لم يحدث شيء بعد.",
+    noMatch: "لا إجراء يطابق المرشحات.",
   },
 
   ganttWeek: "أسبوع",

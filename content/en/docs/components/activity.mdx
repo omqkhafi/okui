@@ -1,0 +1,120 @@
+---
+title: Activity
+description: "Activity is the record of one agent run, one line for each thing it did, such as reading a file, writing one, running a command, searching or fetching, with counts, filters by kind and for only what went wrong, a time that reads as how far into the run it was, lines that open to show their detail, an Undo for a change that can be taken back, and a log that announces the lines added while it is read."
+kind: component
+group: components
+order: 37.96
+category: ai
+status: beta
+item: activity
+example: activity/overview
+related:
+  - /docs/components/trace
+  - /docs/components/tool
+  - /docs/components/agent-status
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+While an agent works, a person reads a few lines about it. Afterwards, they want to know what it did: which files it touched, which commands it ran, what failed and what can be taken back. Activity is that record, a ledger of one run.
+
+Give it the `entries`, oldest first. Each has an `id`, a `kind` (`read`, `write`, `command`, `search`, `network` or `other`) and a `target`, which is the path, the command, the query or the address, shown as written and always left to right. It may add a `status` (`running`, `done`, `error`, `denied` or `undone`; `done` is the default), a time in `at`, how long it took in `duration`, and a `detail` such as the output or the diff.
+
+With `startedAt`, the time of a line reads as how far into the run it was (`+0:12`). Without it, it is the time of day. A line that has a `detail` opens, and one that failed opens by itself.
+
+Above the list are the counts of actions, failures and undone changes, and a filter for each kind that is present, plus one that shows only what went wrong (failed or denied lines). Filters only hide lines. The counts are always of the whole run.
+
+A `reversible` entry gets an Undo button when you pass `onUndo`. It calls you with the entry. Rolling the change back is yours: afterwards set the entry's `status` to `undone`, and the line is struck through and counted.
+
+Every line is a [Trace](/docs/components/trace) line, so it reads like a tool call or a thought in the conversation. For one call with its input and output use [Tool](/docs/components/tool); for the state of the whole run use [Agent Status](/docs/components/agent-status).
+
+Installing it also installs Foundation, Trace, Toggle, Button and Icon. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Activity } from "@/components/okui/activity";
+
+<Activity
+  entries={run.entries}
+  startedAt={run.startedAt}
+  onUndo={(entry) => run.rollBack(entry.id)}
+/>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop        | Type                             | Default | Description                                                               |
+| ----------- | -------------------------------- | ------- | ------------------------------------------------------------------------- |
+| `entries`   | `ActivityEntry[]`                | none    | What happened, oldest first. Add to the end while the run goes on.        |
+| `startedAt` | `Date \| number`                 | none    | When the run began. A line's time then reads as `+m:ss` into the run.     |
+| `filters`   | `boolean`                        | `true`  | Shows the counts and the filters above the list.                          |
+| `onUndo`    | `(entry: ActivityEntry) => void` | none    | Called when a person undoes a `reversible` entry. Mark it `undone` after. |
+
+</PropsTable>
+
+An `ActivityEntry` takes these.
+
+<PropsTable>
+
+| Field        | Type                                                                 | Default  | Description                                         |
+| ------------ | -------------------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `id`         | `string`                                                             | none     | Unique in the list.                                 |
+| `kind`       | `"read" \| "write" \| "command" \| "search" \| "network" \| "other"` | none     | What sort of action it was. Sets the icon and verb. |
+| `target`     | `string`                                                             | none     | What it acted on, shown as written, left to right.  |
+| `status`     | `"running" \| "done" \| "error" \| "denied" \| "undone"`             | `"done"` | Where it stands.                                    |
+| `at`         | `Date \| number`                                                     | none     | When it happened.                                   |
+| `duration`   | `number`                                                             | none     | How long it took, in seconds.                       |
+| `detail`     | `ReactNode`                                                          | none     | More about it. The line opens to show it.           |
+| `reversible` | `boolean`                                                            | `false`  | Shows Undo on a `done` line when `onUndo` is given. |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+A finished run: filter to the writes, to what failed, and undo a change. The counts stay the same while the filters hide lines.
+
+<ComponentPreview name="activity/overview" />
+
+## A live run {/* #live */}
+
+Lines are added to the end while someone reads. The running one shimmers and the list is a log, so a screen reader hears each new line.
+
+<ComponentPreview name="activity/live" />
+
+## Accessibility {/* #accessibility */}
+
+- The list is a log (`role="log"`, polite, additions only), named "Activity" unless you pass an `aria-label`. A line added while it is read is announced.
+- Every line says its verb and target in words. A status that is not done is also in words ("Failed", "Denied", "Undone"), so no state rests on color or on a strike-through.
+- The filters are toggle buttons that say whether they are pressed, and the counts are text.
+- A line that opens is a button, and Undo is a separate button whose name includes what it undoes, so it is not announced as just "Undo".
+- Time and duration keep Western digits and read left to right.
+
+## RTL {/* #rtl */}
+
+The list follows the page's direction, and each target keeps its own, left to right. Verbs, counts and filters are in the language of the page.
+
+## FAQ {/* #faq */}
+
+### Does Activity record what the agent does? {/* #faq-1 */}
+
+No. It draws the entries you give it. Recording the run is yours, and the same list can come from your logs.
+
+### What does Undo do? {/* #faq-2 */}
+
+It calls `onUndo` with the entry. Rolling the change back is yours. Set the entry's status to `undone` afterwards and the line shows it.
+
+### Do the filters change the counts? {/* #faq-3 */}
+
+No. The counts are of the whole run, and the filters only choose which lines are shown. When they hide every line, the list says so.
+
+### How is it different from Tool? {/* #faq-4 */}
+
+Tool is one call, with its input and output, in the conversation. Activity is the list of everything that happened in one run, to read afterwards.

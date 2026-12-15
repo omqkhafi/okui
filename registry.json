@@ -6659,6 +6659,37 @@
           "target": "components/okui/checkpoint.tsx"
         }
       ]
+    },
+    {
+      "name": "activity",
+      "type": "registry:component",
+      "title": "Activity",
+      "description": "The record of one agent run, one line for each thing it did: reading a file, writing one, running a command, searching or fetching. Counts, filters by kind and for only what went wrong, a time that reads as how far into the run it was, lines that open to show their detail, an Undo for a change that can be taken back, and a log that announces the lines added while it is read. It records nothing itself: you give it the entries.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/trace",
+        "@okui/toggle",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-close-circle",
+        "@okui/icon-file",
+        "@okui/icon-file-edit",
+        "@okui/icon-globe",
+        "@okui/icon-search",
+        "@okui/icon-terminal",
+        "@okui/icon-undo",
+        "@okui/icon-wrench"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/activity.tsx",
+          "type": "registry:component",
+          "target": "components/okui/activity.tsx"
+        }
+      ]
     }
   ]
 }
