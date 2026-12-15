@@ -367,6 +367,7 @@ function chartHeight({
 /** Labels and plot share one body, which scrolls when `bodyHeight` is set. */
 function GanttBody({
   bodyHeight,
+  scrollbar,
   columns,
   gridRow,
   labels,
@@ -381,6 +382,7 @@ function GanttBody({
   children,
 }: {
   bodyHeight: number | undefined;
+  scrollbar?: boolean;
   columns: string;
   gridRow: number;
   labels: React.ReactElement | undefined;
@@ -399,8 +401,8 @@ function GanttBody({
     <div
       className={cn(
         "grid",
-        scrolls &&
-          "overflow-y-auto overscroll-contain [scrollbar-gutter:stable] [scrollbar-width:thin]",
+        scrolls && "overflow-y-auto overscroll-contain [scrollbar-gutter:stable]",
+        scrolls && scrollbar && "ok-scrollbar",
       )}
       data-gantt-body={scrolls ? "" : undefined}
       data-slot="gantt-chart-body"
@@ -706,6 +708,8 @@ type GanttChartProps<T extends Record<string, unknown>> = Omit<
     animate?: boolean;
     /** The most height the rows take, px. Rows scroll under fixed axes. No limit by default. */
     bodyHeight?: number;
+    /** Draws a thin scrollbar on the scrolling rows. Off by default: they scroll with no bar. */
+    scrollbar?: boolean;
     /** The scrolling rows element (a virtualizer's scroll element). */
     bodyRef?: React.Ref<HTMLDivElement>;
     /** Render only rows `[start, end)` (virtualization). Rows keep their places. */
@@ -742,6 +746,7 @@ function GanttChart<T extends Record<string, unknown>>({
   selectable = true,
   animate: animateIntro = true,
   bodyHeight,
+  scrollbar = false,
   bodyRef,
   rowWindow: rowWindowProp,
   pannable = true,
@@ -1200,7 +1205,7 @@ function GanttChart<T extends Record<string, unknown>>({
   const gutter =
     bodyHeight === undefined
       ? undefined
-      : "overflow-hidden [scrollbar-gutter:stable] [scrollbar-width:thin]";
+      : cn("overflow-hidden [scrollbar-gutter:stable]", scrollbar && "ok-scrollbar");
   const bodyRow = hasHeader ? 2 : 1;
   const footerRow = bodyRow + 1;
 
@@ -1275,6 +1280,7 @@ function GanttChart<T extends Record<string, unknown>>({
 
                   <GanttBody
                     bodyHeight={bodyHeight}
+                    scrollbar={scrollbar}
                     columns={columns}
                     gridRow={bodyRow}
                     labels={labelsEl}

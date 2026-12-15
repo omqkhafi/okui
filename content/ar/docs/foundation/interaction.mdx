@@ -24,6 +24,7 @@ related:
 | `ok-press`      | تصغّر العنصر أثناء الضغط، بمدة الضغط وتسارعه.                                          |
 | `ok-hover`      | طبقة خفيفة عند التمرير على الأجهزة التي تدعمه، وأعمق منها أثناء الضغط.                |
 | `ok-text`       | قواعد للنص العربي واللاتيني، تشرحها [اللغة والاتجاه](/docs/foundation/language#text). |
+| `ok-scrollbar`  | تعيد لعنصر يتمرر شريطًا رفيعًا، كما يبيّن [أشرطة التمرير](#scrollbars).                  |
 
 </PropsTable>
 
@@ -43,6 +44,18 @@ related:
 
 - مع `prefers-contrast: more` يصبح خط عنصر التحكم 2px بلون قريب من لون النص، و`ok-focus-ring` بعرض 4px وعلى بعد 3px، وهالة الحقل 4px. ويبقى خط الحقل الخاطئ أحمر.
 - في الألوان القسرية، حيث يستبدل المتصفح كل لون، تأخذ الحلقة والخط لون النظام `Highlight`.
+
+## أشرطة التمرير {/* #scrollbars */}
+
+لا يُرسم شريط تمرير افتراضيًا. يضبط الأساس `scrollbar-width: none` على كل مكوّن من OKUI وعلى كل ما بداخله، فيتمرر الجدول والقائمة وكتلة الكود والحوار بالعجلة واللمس ولوحة المفاتيح والبحث في الصفحة، دون أن يظهر شريط. أما الصفحة نفسها وعناصرك أنت فتبقى أشرطتها. القاعدة في طبقة `ok`، فأي صنف من عندك يغلبها.
+
+لإعادة الشريط أضف `ok-scrollbar` إلى العنصر الذي يتمرر، أو إلى مكوّن يقبل صنفًا على عنصره المتمرر (Table وData Grid وToolbar وBreadcrumb مع `overflow="scroll"`):
+
+```tsx
+<Table className="ok-scrollbar" />
+```
+
+والمكوّن الذي يملك عنصر التمرير له خاصية بدل الصنف: `scrollbar` في [Code Block](/docs/components/code-block) و[Gantt Chart](/docs/components/gantt-chart)، و`scrollbar` أو `native` في [Scroll Area](/docs/components/scroll-area).
 
 ## الضغط والتمرير {/* #press */}
 

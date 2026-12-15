@@ -46,6 +46,7 @@ import { CodeBlock } from "@/components/okui/code-block";
 | `status`         | `"streaming" \| "complete"`                      | لا يوجد     | `streaming` ما دام الكود يُكتب: يقول الرأس ذلك ويُتتبَّع آخره.             |
 | `wrap`           | `boolean`                                        | `false`     | يلفّ الأسطر الطويلة بدل تمريرها.                                        |
 | `wrapToggle`     | `boolean`                                        | `false`     | يضيف زرًّا يشغّل اللفّ ويطفئه، يبدأ من قيمة `wrap`.                        |
+| `scrollbar`      | `boolean`                                        | `false`     | يرسم شريط تمرير رفيعًا على الكود. مطفأ افتراضيًا، كما في كل OKUI.        |
 | `download`       | `boolean \| string`                              | `false`     | يضيف زرًّا يحفظ الكود في ملف. النص هو اسم الملف.                         |
 | `header`         | `ReactNode \| false`                             | لا يوجد     | يحلّ محلّ اسم الملف، لتبويبات من صنعك. `false` تحذف الرأس.               |
 | `toolbar`        | `ReactNode`                                      | لا يوجد     | صف بين الرأس والكود.                                                   |

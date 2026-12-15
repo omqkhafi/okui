@@ -155,6 +155,8 @@ type CodeBlockProps = Omit<React.ComponentProps<"section">, "children" | "onCopy
   wrap?: boolean;
   /** Adds a button that turns wrapping on and off, starting from `wrap`. */
   wrapToggle?: boolean;
+  /** Draws a thin scrollbar on the code. Off by default: it scrolls with no bar. */
+  scrollbar?: boolean;
   /** Adds a button that saves the code as a file. A string is the name of the file. */
   download?: boolean | string;
   /** `streaming` while the code is still being written: it is followed to its end and the header says so. */
@@ -183,6 +185,7 @@ function CodeBlock({
   prompt = false,
   wrap = false,
   wrapToggle = false,
+  scrollbar = false,
   download = false,
   status,
   onCopy,
@@ -460,6 +463,7 @@ function CodeBlock({
           className={cn(
             "m-0 overflow-auto py-3 font-mono leading-[1.7] [font-variant-ligatures:none] [tab-size:2] ok-focus-ring focus-visible:-outline-offset-2",
             small ? "text-xs" : "text-[0.8125rem]",
+            scrollbar && "ok-scrollbar",
             wrapped ? "wrap-anywhere whitespace-pre-wrap" : "whitespace-pre",
           )}
         >

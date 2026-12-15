@@ -105,6 +105,12 @@
   html {
     color-scheme: light;
     scroll-padding-block-start: calc(var(--header-h) + 1rem);
+    /* The docs site draws no scrollbar, the page's included. The foundation leaves the page's own
+       to a project; this one chooses to put it away. */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   html.dark,
   .dark {

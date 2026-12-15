@@ -424,6 +424,7 @@ function ScrollArea({
           OVERFLOW,
           fade,
           !scrollbar && !native && NO_BAR,
+          native && "ok-scrollbar",
           !horizontal && "overflow-x-hidden!",
           !vertical && "overflow-y-hidden!",
           viewportClassName,
