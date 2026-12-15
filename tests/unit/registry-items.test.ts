@@ -168,6 +168,7 @@ describe("registry items", () => {
         "code",
         "code-command",
         "trace",
+        "markdown",
         "announcement-bar",
         "marquee",
         "beam",

@@ -432,6 +432,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   code: ["a11y", "icons-page"],
   "code-command": ["a11y", "icons-page"],
   trace: ["a11y"],
+  markdown: ["a11y"],
   waterfall: ["a11y"],
 };
 

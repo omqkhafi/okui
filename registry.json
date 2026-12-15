@@ -5657,6 +5657,28 @@
           "target": "components/okui/trace.tsx"
         }
       ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:component",
+      "title": "Markdown",
+      "description": "Draws Markdown, such as the reply of a model, while it is still being written: headings, paragraphs, lists and tasks, quotes, tables and rules in OKUI's own type, fenced code in Code, links that lead only to safe addresses, HTML shown as text, every block in the direction of its own first letter, and an unfinished marker, fence or link that never shows its marks.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/code"],
+      "files": [
+        {
+          "path": "registry/okui/components/markdown.tsx",
+          "type": "registry:component",
+          "target": "components/okui/markdown.tsx"
+        },
+        {
+          "path": "registry/okui/lib/markdown.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/markdown.ts"
+        }
+      ]
     }
   ]
 }

@@ -194,6 +194,16 @@ export type TraceMessages = {
   opensInNewTab: string;
 };
 
+export type MarkdownMessages = {
+  /** Said after the text of a link that opens in a new tab, for a screen reader. */
+  opensInNewTab: string;
+  /** The name of the region that scrolls a wide table. */
+  table: string;
+  /** The names of the box of a task in a list, which cannot be changed. */
+  taskDone: string;
+  taskTodo: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1135,6 +1145,7 @@ export type Messages = {
   ganttTableWindow: (from: number, to: number, total: number) => string;
   table: TableMessages;
   trace: TraceMessages;
+  markdown: MarkdownMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2181,6 +2192,12 @@ export const en: Messages = {
   ganttScaleLabel: "Time scale",
   table: enTable,
   trace: { opensInNewTab: "(opens in a new tab)" },
+  markdown: {
+    opensInNewTab: "(opens in a new tab)",
+    table: "Table",
+    taskDone: "Done",
+    taskTodo: "Not done",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3069,6 +3086,12 @@ export const ar: Messages = {
   ganttScaleLabel: "مقياس الزمن",
   table: arTable,
   trace: { opensInNewTab: "(يفتح في تبويب جديد)" },
+  markdown: {
+    opensInNewTab: "(يفتح في تبويب جديد)",
+    table: "جدول",
+    taskDone: "تمت",
+    taskTodo: "لم تتم",
+  },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

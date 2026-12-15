@@ -64,6 +64,7 @@ import { PowerSwitchIcon } from "@/lib/okui/icons/power-switch";
 import { ProgressCircleIcon } from "@/lib/okui/icons/progress-circle";
 import { RadarIcon } from "@/lib/okui/icons/radar";
 import { RouteIcon } from "@/lib/okui/icons/route";
+import { Heading1Icon } from "@/lib/okui/icons/heading-1";
 import { StepsIcon } from "@/lib/okui/icons/steps";
 import { SalesFunnelIcon } from "@/lib/okui/icons/sales-funnel";
 import { SignatureIcon } from "@/lib/okui/icons/signature";
@@ -162,6 +163,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/undo-toast": UndoIcon,
   "/docs/components/code": CodeIcon,
   "/docs/components/trace": StepsIcon,
+  "/docs/components/markdown": Heading1Icon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,
