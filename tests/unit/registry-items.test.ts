@@ -173,6 +173,7 @@ describe("registry items", () => {
         "message-scroller",
         "prompt-input",
         "attachment",
+        "reasoning",
         "announcement-bar",
         "marquee",
         "beam",

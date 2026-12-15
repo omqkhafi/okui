@@ -253,6 +253,17 @@ export type AttachmentMessages = {
   failed: string;
 };
 
+export type ReasoningMessages = {
+  /** The title while the model is thinking. */
+  thinking: string;
+  /** The title when it is done and no duration is known. */
+  thought: string;
+  /** The title when it is done, with how long it took already written (`12 sec`). */
+  thoughtFor: (duration: string) => string;
+  /** The button that stops the thinking and asks for the answer. */
+  answerNow: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1199,6 +1210,7 @@ export type Messages = {
   messageScroller: MessageScrollerMessages;
   promptInput: PromptInputMessages;
   attachment: AttachmentMessages;
+  reasoning: ReasoningMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2275,6 +2287,12 @@ export const en: Messages = {
     uploading: (name) => `Uploading ${name}`,
     failed: "Upload failed",
   },
+  reasoning: {
+    thinking: "Thinking",
+    thought: "Thought",
+    thoughtFor: (duration) => `Thought for ${duration}`,
+    answerNow: "Answer now",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3192,6 +3210,12 @@ export const ar: Messages = {
     remove: (name) => `إزالة ${name}`,
     uploading: (name) => `جارٍ رفع ${name}`,
     failed: "فشل الرفع",
+  },
+  reasoning: {
+    thinking: "يفكّر",
+    thought: "فكّر",
+    thoughtFor: (duration) => `فكّر لمدة ${duration}`,
+    answerNow: "أجب الآن",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

@@ -5806,6 +5806,28 @@
           "target": "lib/okui/attachment.ts"
         }
       ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "The line a model writes while it thinks: Thinking while it works and Thought for 12 sec when it is done, with the thinking itself inside for a reader who wants it. Nothing opens before the model has written something, the line opens while text arrives and folds when it ends, what the reader chose stays, and a button asks the model to answer now.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/trace",
+        "@okui/icon-brain"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/reasoning.tsx",
+          "type": "registry:component",
+          "target": "components/okui/reasoning.tsx"
+        }
+      ]
     }
   ]
 }

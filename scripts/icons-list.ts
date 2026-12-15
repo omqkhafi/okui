@@ -32,6 +32,7 @@ export const ICON_LIST: readonly string[] = [
   "bell-ring",
   "book",
   "bookmark",
+  "brain",
   "bookmark-add",
   "bug",
   "calculator",
