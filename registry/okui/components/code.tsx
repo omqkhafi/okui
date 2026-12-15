@@ -513,14 +513,25 @@ function Code({
       {...props}
     >
       {floating ? (
+        // The code is always left to right and starts at the start edge of the block, so the buttons
+        // stay at the other side, whatever the page's direction: on a right-to-left page they would
+        // otherwise sit over the first characters.
         <div
-          data-slot="code-actions"
+          dir="ltr"
           className={cn(
-            "absolute z-10 flex items-center gap-1 rounded-(--ok-radius-control) opacity-0 transition-opacity group-hover/code:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100",
-            panel ? "end-3.5 top-3.5 bg-background" : "end-1.5 top-1.5 bg-muted",
+            "pointer-events-none absolute inset-x-0 z-10 flex justify-end",
+            panel ? "top-3.5 px-3.5" : "top-1.5 px-1.5",
           )}
         >
-          {controls}
+          <div
+            data-slot="code-actions"
+            className={cn(
+              "pointer-events-auto flex items-center gap-1 rounded-(--ok-radius-control) opacity-0 transition-opacity group-hover/code:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100",
+              panel ? "bg-background" : "bg-muted",
+            )}
+          >
+            {controls}
+          </div>
         </div>
       ) : (
         <header
