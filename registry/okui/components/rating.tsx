@@ -68,7 +68,7 @@ const loadFeatures = () => import("motion/react").then((mod) => mod.domAnimation
 // them. A read-only row is as wide as its icons, with a hair of air between them.
 const ROOT = [
   "group/rating relative inline-flex min-w-0 shrink-0 select-none items-center",
-  "[--ok-rating-empty:color-mix(in_oklab,var(--foreground)_45%,transparent)]",
+  "[--ok-rating-empty:color-mix(in_oklab,var(--foreground)_45%,var(--background))]",
   "data-readonly:gap-0.5",
   "data-invalid:[--ok-rating-empty:var(--destructive)] in-data-invalid:[--ok-rating-empty:var(--destructive)]",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
