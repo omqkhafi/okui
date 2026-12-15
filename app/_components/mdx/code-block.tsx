@@ -17,7 +17,6 @@ export function CodeBlock({
   maxLines,
   foldable = false,
   footer,
-  panel = false,
   className,
 }: {
   code: string;
@@ -30,8 +29,6 @@ export function CodeBlock({
   foldable?: boolean;
   /** A row under the code, inside the same card. */
   footer?: ReactNode;
-  /** A card with the code on a panel, as the examples show it. */
-  panel?: boolean;
   className?: string;
 }) {
   return (
@@ -45,7 +42,7 @@ export function CodeBlock({
       maxLines={maxLines}
       foldable={foldable}
       footer={footer}
-      variant={panel ? "panel" : "soft"}
+      variant="soft"
       className={cn("my-5", className)}
     />
   );

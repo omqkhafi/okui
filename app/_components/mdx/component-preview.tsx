@@ -69,8 +69,7 @@ export function ComponentPreview({
               <StageOutcome locale={locale} title={exampleFile(name, locale).split("/")[1]!} />
             ) : undefined
           }
-          panel
-          className="my-0"
+          className="my-0 bg-background"
         />
       }
     />

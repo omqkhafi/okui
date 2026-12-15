@@ -21,17 +21,23 @@ export type StageOutcomeState = {
 
 export const StageOutcomeContext = createContext<StageOutcomeState | null>(null);
 
-// The third part of a stage, drawn as the last row of the source's card: a name and a fold button,
-// like the header above, and under it the value as JSON in a Code of its own. It is the footer of the
-// source, so the source and its outcome are one piece.
+// The third part of a stage, drawn as the last row of the source's surface: a name and a fold button,
+// like the header above, and under it the value as JSON, with nothing between them. It is the footer
+// of the source, so the source and its outcome are one piece. The negative margins take back the
+// padding the footer of a Code gives its content, so the row lines up with the header.
 export function StageOutcome({ locale, title }: { locale: Locale; title: string }) {
   const state = useContext(StageOutcomeContext);
   if (!state) return null;
   const m = siteMessages[locale];
   const { open, setOpen, result } = state;
   return (
-    <div role="group" aria-label={`${m.outcome}: ${title}`} data-open={open ? "" : undefined}>
-      <div className="flex min-h-7 items-center justify-between ps-2">
+    <div
+      role="group"
+      aria-label={`${m.outcome}: ${title}`}
+      data-open={open ? "" : undefined}
+      className="-mx-3 -mb-2"
+    >
+      <div className="flex min-h-9 items-center justify-between py-1 ps-3 pe-1">
         <span className="text-sm font-medium">{m.outcome}</span>
         <Button
           variant="ghost"
@@ -50,11 +56,9 @@ export function StageOutcome({ locale, title }: { locale: Locale; title: string 
         </Button>
       </div>
       {open ? (
-        <output className="mt-1.5 block">
+        <output className="block">
           {result === null ? (
-            <p className="rounded-(--ok-radius-surface) bg-background px-3 py-2.5 text-sm text-muted-foreground">
-              {m.outcomeEmpty}
-            </p>
+            <p className="px-3 pb-3 text-sm text-muted-foreground">{m.outcomeEmpty}</p>
           ) : (
             <Code
               code={result}
@@ -63,7 +67,7 @@ export function StageOutcome({ locale, title }: { locale: Locale; title: string 
               size="sm"
               wrap
               header={false}
-              className="bg-background"
+              className="bg-transparent"
             />
           )}
         </output>
