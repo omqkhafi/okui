@@ -320,14 +320,18 @@ function Question({
   };
 
   const row = (value: string, label: React.ReactNode, hint?: React.ReactNode) => (
-    <Field key={value} orientation="horizontal">
+    <Field
+      key={value}
+      orientation="horizontal"
+      className="relative rounded-(--ok-radius-control) bg-background p-3 transition-shadow has-data-checked:ring-1 has-data-checked:ring-primary contrast-more:has-data-checked:ring-2"
+    >
       {multiple ? (
         <Checkbox value={value} disabled={disabled} />
       ) : (
         <RadioItem value={value} disabled={disabled} />
       )}
       <FieldContent className="gap-0">
-        <FieldLabel>{label}</FieldLabel>
+        <FieldLabel className="after:absolute after:inset-0">{label}</FieldLabel>
         {hint ? <FieldDescription>{hint}</FieldDescription> : null}
       </FieldContent>
     </Field>
