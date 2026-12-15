@@ -11,7 +11,7 @@ export default function EmptyStateSizesExample() {
           key={size}
           preset="no-data"
           size={size}
-          variant="outline"
+          variant="soft"
           live="off"
           actions={
             <>

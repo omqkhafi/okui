@@ -12,21 +12,21 @@ export default function CollapsibleIndicatorExample() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <Collapsible
         onOpenChange={(value) => outcome(value, "collapsible")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <CollapsibleTrigger indicatorPosition="start">المؤشر في البداية</CollapsibleTrigger>
         <CollapsiblePanel>يأتي السهم أولًا، في جهة بداية الصفحة.</CollapsiblePanel>
       </Collapsible>
       <Collapsible
         onOpenChange={(value) => outcome(value, "collapsible 2")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <CollapsibleTrigger indicator={false}>بلا مؤشر</CollapsibleTrigger>
         <CollapsiblePanel>ما زال الزناد يقول إن كانت مفتوحة، عبر aria-expanded.</CollapsiblePanel>
       </Collapsible>
       <Collapsible
         onOpenChange={(value) => outcome(value, "collapsible 3")} // @outcome
-        variant="outline"
+        variant="soft"
       >
         <CollapsibleTrigger
           indicator={

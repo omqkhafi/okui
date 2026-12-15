@@ -15,7 +15,7 @@ export default function AccordionFindInPageExample() {
     <Accordion
       onValueChange={outcome} // @outcome
       hiddenUntilFound
-      variant="outline"
+      variant="cards"
       className="w-full max-w-md"
     >
       <AccordionItem value="fruit">

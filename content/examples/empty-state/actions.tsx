@@ -11,7 +11,7 @@ import {
 // a link is a Button with `render`.
 export default function EmptyStateActionsExample() {
   return (
-    <EmptyState variant="outline" className="w-xl max-w-full">
+    <EmptyState variant="soft" className="w-xl max-w-full">
       <EmptyStateMedia />
       <EmptyStateTitle>No invoices yet</EmptyStateTitle>
       <EmptyStateDescription>

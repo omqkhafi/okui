@@ -19,7 +19,7 @@ export default function CollapsibleControlledExample() {
         <span className="text-xs text-muted-foreground">آخر تغيير: {reason || "-"}</span>
       </div>
       <Collapsible
-        variant="outline"
+        variant="soft"
         open={open}
         onOpenChange={(next, details) => {
           setOpen(next);

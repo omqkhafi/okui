@@ -320,14 +320,18 @@ function Question({
   };
 
   const row = (value: string, label: React.ReactNode, hint?: React.ReactNode) => (
-    <Field key={value} orientation="horizontal">
+    <Field
+      key={value}
+      orientation="horizontal"
+      className="relative rounded-(--ok-radius-control) bg-card p-3 transition-colors not-has-data-checked:dark:bg-background has-data-checked:bg-foreground has-data-checked:text-background has-data-checked:*:data-[slot=field-content]:*:data-[slot=field-description]:text-background has-data-checked:*:data-checked:border-background! has-data-checked:*:data-checked:bg-background! has-data-checked:*:data-checked:[--primary-foreground:var(--foreground)]"
+    >
       {multiple ? (
         <Checkbox value={value} disabled={disabled} />
       ) : (
         <RadioItem value={value} disabled={disabled} />
       )}
       <FieldContent className="gap-0">
-        <FieldLabel>{label}</FieldLabel>
+        <FieldLabel className="after:absolute after:inset-0">{label}</FieldLabel>
         {hint ? <FieldDescription>{hint}</FieldDescription> : null}
       </FieldContent>
     </Field>
@@ -357,7 +361,7 @@ function Question({
         data-slot="question"
         data-state={state}
         className={cn(
-          "flex min-w-0 flex-col gap-3 rounded-(--ok-radius-surface) bg-muted p-3 text-sm",
+          "flex min-w-0 flex-col gap-3 rounded-(--ok-radius-surface) bg-muted/50 p-3 text-sm dark:bg-muted",
           className,
         )}
         onKeyDown={keys}

@@ -7,7 +7,7 @@ export default function CollapsibleNestedExample() {
   return (
     <Collapsible
       onOpenChange={(value) => outcome(value, "collapsible")} // @outcome
-      variant="outline"
+      variant="soft"
       defaultOpen
       className="w-full max-w-sm"
     >

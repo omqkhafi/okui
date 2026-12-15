@@ -79,7 +79,7 @@ const ROOT = [
 // cursor says so.
 const SURFACE = [
   "relative block w-full touch-none select-none overflow-hidden rounded-(--ok-radius-surface)",
-  "border border-(--ok-signature-edge) bg-card text-card-foreground outline-none ok-focus-ring cursor-crosshair",
+  "border border-transparent contrast-more:border-(--ok-signature-edge) in-data-invalid:border-(--ok-signature-edge) data-invalid:border-(--ok-signature-edge) bg-muted text-foreground outline-none ok-focus-ring cursor-crosshair",
   "data-readonly:cursor-default data-disabled:cursor-not-allowed data-typed:cursor-default",
   "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%] data-invalid:[--ok-ring-color:var(--destructive)] data-invalid:[--ok-mark-share:100%]",
 ].join(" ");

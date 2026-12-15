@@ -26,7 +26,7 @@ export default function EmptyStateRetryExample() {
     <EmptyState
       preset="error"
       size="sm"
-      variant="outline"
+      variant="soft"
       className="w-sm max-w-full"
       actions={
         <EmptyStateAction

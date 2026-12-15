@@ -48,7 +48,7 @@ const kbdVariants = cva(
         inherit: "h-[1.6em] min-w-[1.6em] rounded-(--ok-radius-control-xs) px-[0.4em] text-[0.8em]",
       },
     },
-    defaultVariants: { variant: "outline", size: "md" },
+    defaultVariants: { variant: "soft", size: "md" },
   },
 );
 

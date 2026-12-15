@@ -16,7 +16,7 @@ export default function CollapsibleKeepMountedExample() {
   return (
     <Collapsible
       onOpenChange={(value) => outcome(value, "collapsible")} // @outcome
-      variant="outline"
+      variant="soft"
       className="w-full max-w-sm"
     >
       <CollapsibleTrigger>

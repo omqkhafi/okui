@@ -20,7 +20,7 @@ related:
 
 Sometimes the model cannot go on without a decision: which framework, which checks to run, what to call a file. Burying the question in a reply makes the person hunt for it and answer in free text. Question puts it in front of them as a form: the question, the choices, and a button.
 
-Pass the `title` and the `options`, each with a `value` and a `label`, and an optional `description` to tell a choice from its neighbor. One choice is a radio group; `multiple` makes them checkboxes. `other` adds a last choice that opens a field for the person's own words. With no `options` at all, the person just writes. `description` on the question says why it is asked.
+Pass the `title` and the `options`, each with a `value` and a `label`, and an optional `description` to tell a choice from its neighbor. One choice is a radio group; `multiple` makes them checkboxes. Each choice is a card, and the whole card is the target. `other` adds a last choice that opens a field for the person's own words. With no `options` at all, the person just writes. `description` on the question says why it is asked.
 
 The person sends it with the button, which waits until there is something to send, and you hear `onSubmit({ values, text })`: the `value` of each choice picked, and the words if they wrote any. `onSkip` adds a Skip button. In a field, Ctrl or Cmd with Enter sends the answer.
 

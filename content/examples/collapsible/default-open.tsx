@@ -7,7 +7,7 @@ export default function CollapsibleDefaultOpenExample() {
   return (
     <Collapsible
       onOpenChange={outcome} // @outcome
-      variant="outline"
+      variant="soft"
       defaultOpen
       className="w-full max-w-sm"
     >

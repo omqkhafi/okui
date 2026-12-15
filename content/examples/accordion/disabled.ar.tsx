@@ -14,7 +14,7 @@ export default function AccordionDisabledExample() {
   return (
     <Accordion
       onValueChange={outcome} // @outcome
-      variant="outline"
+      variant="cards"
       className="w-full max-w-md"
     >
       <AccordionItem value="history">

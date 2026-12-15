@@ -10,7 +10,7 @@ export default function CollapsibleSizesExample() {
         <Collapsible
           onOpenChange={outcome} // @outcome
           key={size}
-          variant="outline"
+          variant="soft"
           size={size}
         >
           <CollapsibleTrigger>{size}</CollapsibleTrigger>

@@ -68,8 +68,8 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        // A faint wash of the tone over the page, and a quieter edge of the same tone.
-        soft: "border-[color-mix(in_oklab,var(--ok-alert-edge)_35%,transparent)] bg-[color-mix(in_oklab,var(--ok-alert-tone)_var(--ok-alert-wash),var(--background))]",
+        // A faint wash of the tone over the page, with no edge.
+        soft: "border-transparent bg-[color-mix(in_oklab,var(--ok-alert-tone)_var(--ok-alert-wash),var(--background))]",
         // The page's own surface and the edge at full strength.
         outline: "border-(--ok-alert-edge) bg-background",
         // The tone as a fill, with its paired text color on it.

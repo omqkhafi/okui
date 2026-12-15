@@ -40,7 +40,7 @@ export default function CollapsibleUseCollapsibleExample() {
   return (
     <Collapsible
       onOpenChange={outcome} // @outcome
-      variant="outline"
+      variant="soft"
       className="w-full max-w-sm"
     >
       <Details />

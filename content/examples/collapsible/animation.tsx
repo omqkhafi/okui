@@ -12,7 +12,7 @@ export default function CollapsibleAnimationExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Collapsible
-        variant="outline"
+        variant="soft"
         onOpenChange={() => setStatus("Animating…")}
         onOpenChangeComplete={(open) => setStatus(open ? "Finished opening" : "Finished closing")}
       >

@@ -22,7 +22,7 @@ export default function AccordionControlledExample() {
         Open: {value.join(", ") || "-"} · Last change: {reason || "-"}
       </p>
       <Accordion
-        variant="outline"
+        variant="cards"
         value={value}
         onValueChange={(next, details) => {
           if (

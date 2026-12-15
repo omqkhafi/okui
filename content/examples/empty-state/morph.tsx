@@ -34,7 +34,7 @@ export default function EmptyStateMorphExample() {
           </Button>
         ))}
       </div>
-      <EmptyState preset={preset} variant="outline" live="polite" className="min-h-72" fill />
+      <EmptyState preset={preset} variant="soft" live="polite" className="min-h-72" fill />
     </div>
   );
 }
