@@ -443,6 +443,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   plan: ["a11y"],
   terminal: ["a11y"],
   "stack-trace": ["a11y"],
+  context: ["a11y"],
   waterfall: ["a11y"],
 };
 

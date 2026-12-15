@@ -344,6 +344,27 @@ export type StackTraceMessages = {
   noFrames: string;
 };
 
+export type ContextMessages = {
+  /** The title of the panel. */
+  title: string;
+  /** The name of the button, with the numbers already written: "Context window, 42% used". */
+  label: (percent: string) => string;
+  /** What is used out of what there is, in tokens, already written: "84K of 200K tokens". */
+  of: (used: string, limit: string) => string;
+  /** Under the bar: "42% used". */
+  usedShare: (percent: string) => string;
+  /** Under the bar: "116K left". */
+  left: (remaining: string) => string;
+  /** Said under the bar when the window is full or past it. */
+  full: string;
+  input: string;
+  output: string;
+  reasoning: string;
+  cachedInput: string;
+  cacheWrite: string;
+  cost: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1296,6 +1317,7 @@ export type Messages = {
   plan: PlanMessages;
   terminal: TerminalMessages;
   stackTrace: StackTraceMessages;
+  context: ContextMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2439,6 +2461,20 @@ export const en: Messages = {
     error: "Error",
     noFrames: "No frames were written",
   },
+  context: {
+    title: "Context window",
+    label: (percent) => `Context window, ${percent} used`,
+    of: (used, limit) => `${used} of ${limit} tokens`,
+    usedShare: (percent) => `${percent} used`,
+    left: (remaining) => `${remaining} left`,
+    full: "The window is full",
+    input: "Input",
+    output: "Output",
+    reasoning: "Reasoning",
+    cachedInput: "Cached input",
+    cacheWrite: "Cache write",
+    cost: "Cost",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3412,6 +3448,20 @@ export const ar: Messages = {
     copyFailed: "تعذّر النسخ",
     error: "خطأ",
     noFrames: "لم تُكتب إطارات",
+  },
+  context: {
+    title: "نافذة السياق",
+    label: (percent) => `نافذة السياق، مستخدم ${percent}`,
+    of: (used, limit) => `${used} من ${limit} رمز`,
+    usedShare: (percent) => `مستخدم ${percent}`,
+    left: (remaining) => `بقي ${remaining}`,
+    full: "امتلأت النافذة",
+    input: "المدخلات",
+    output: "المخرجات",
+    reasoning: "التفكير",
+    cachedInput: "مدخلات مخزّنة",
+    cacheWrite: "كتابة التخزين المؤقت",
+    cost: "التكلفة",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

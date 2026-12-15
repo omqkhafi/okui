@@ -1,0 +1,104 @@
+---
+title: Context
+description: "Context is how much of a model's context window a conversation has used, a small ring or bar with its percentage, turning to a warning and then an error and always written in words, which opens a panel with the tokens used out of the window, the share left, and where they went, input, output, reasoning and the cache, with an optional cost, while measuring nothing itself."
+kind: component
+group: components
+order: 38.7
+category: display
+status: beta
+item: context
+example: context/overview
+related:
+  - /docs/components/meter
+  - /docs/components/popover
+  - /docs/components/message
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+A conversation has a limit: the model can read only so many tokens at once. When the window fills, the model forgets the beginning, answers get worse and a request can fail. Context shows how close you are, in the corner of the prompt, where a person looks before they send.
+
+It is a small button with a ring and a percentage, "42%". Pressing it, or resting the pointer on it with `openOnHover`, opens a panel: the tokens used out of the window ("84K of 200K tokens"), a bar with the share and what is left, and where the tokens went. Only the parts you pass in `usage` are listed, and `cost` adds a last line.
+
+You pass the numbers the model reported, in tokens: `used` and `limit`. It measures nothing and counts nothing. The percentage turns to a warning at 70% and to an error at 90%; the number is always written, so the color is never the only sign, and the button is named for a screen reader as "Context window, 42% used".
+
+Installing it also installs Foundation, Button, Meter and Popover. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Context } from "@/components/okui/context";
+
+<Context
+  used={84_300}
+  limit={200_000}
+  usage={{ input: 61_200, output: 9_800, cachedInput: 6_000 }}
+/>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop          | Type                                                         | Default  | Description                                                                        |
+| ------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------- |
+| `used`        | `number`                                                     | required | The tokens in the window now.                                                      |
+| `limit`       | `number`                                                     | required | The size of the window, in tokens. With 0 the share is 0.                          |
+| `usage`       | `{ input?, output?, reasoning?, cachedInput?, cacheWrite? }` | none     | Where the tokens went, in tokens. Only the parts you give are listed.              |
+| `cost`        | `ReactNode`                                                  | none     | What it has cost so far, written as you want it shown. It is not formatted here.   |
+| `variant`     | `"ring" \| "bar"`                                            | `"ring"` | A small circle, or a thin bar, with the percentage.                                |
+| `openOnHover` | `boolean`                                                    | `false`  | Opens the panel when the pointer rests on the button. Pressing it always opens it. |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+Rest the pointer on the ring, or press it. The panel says the share and what is left, and lists where the tokens went.
+
+<ComponentPreview name="context/overview" />
+
+## A bar instead of a ring {/* #bar */}
+
+`variant="bar"` suits a toolbar with room. It turns to a warning at 70% and to an error at 90%, and the percentage is written either way.
+
+<ComponentPreview name="context/bar" />
+
+## Filling up {/* #growing */}
+
+Pass the new `used` as the conversation grows. The ring moves, and with reduced motion it jumps.
+
+<ComponentPreview name="context/growing" />
+
+## Accessibility {/* #accessibility */}
+
+- The trigger is a button named "Context window, 42% used", and the ring or bar beside the percentage is decoration.
+- The panel is a popover: it opens by a press, Enter or Space, closes with Escape, and returns focus to the button. Pointer opening only adds to that, so a keyboard or a touch screen loses nothing.
+- Warning and error are shown by color and by the number. The panel's bar has the same value for a screen reader as a meter.
+- Numbers are written with Western digits in both languages, and large ones are shortened ("84K") in the summary and written in full in the list.
+
+## RTL {/* #rtl */}
+
+The button and the panel flip with the page and the panel's numbers align to its end. The summary is written in the page's language, and the cost is kept left to right.
+
+## FAQ {/* #faq */}
+
+### Does Context count tokens? {/* #faq-1 */}
+
+No. It shows numbers you pass. Models report their token use with each response; send those.
+
+### Where does the limit come from? {/* #faq-2 */}
+
+From the model. Pass its context window, in tokens, as `limit`.
+
+### Why are the percentage and the cost not formatted the way I want? {/* #faq-3 */}
+
+The percentage is always whole and written with Western digits. The cost is yours: it depends on the currency and the price per token, which this component does not know, so you pass it already written.
+
+### Can it show a warning before the window is full? {/* #faq-4 */}
+
+It already does: the ring turns to a warning at 70% and to an error at 90%, and past 100% it stays full and shows the true number.

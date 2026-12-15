@@ -380,6 +380,7 @@ describe("navigation and search", () => {
         "/docs/components/plan",
         "/docs/components/terminal",
         "/docs/components/stack-trace",
+        "/docs/components/context",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",

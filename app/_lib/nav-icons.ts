@@ -89,6 +89,7 @@ import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UserCircleIcon } from "@/lib/okui/icons/user-circle";
 import { WindowIcon } from "@/lib/okui/icons/window";
 import { ShieldLockIcon } from "@/lib/okui/icons/shield-lock";
+import { DatabaseIcon } from "@/lib/okui/icons/database";
 import { BugIcon } from "@/lib/okui/icons/bug";
 import { TerminalIcon } from "@/lib/okui/icons/terminal";
 import { ToolboxIcon } from "@/lib/okui/icons/toolbox";
@@ -185,6 +186,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/plan": ListCheckIcon,
   "/docs/components/terminal": TerminalIcon,
   "/docs/components/stack-trace": BugIcon,
+  "/docs/components/context": DatabaseIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,
