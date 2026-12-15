@@ -1,15 +1,14 @@
 ---
 title: Code
-description: Source code under a header that names it, copies it, downloads it and wraps it, with light syntax colors, numbered, marked and diffed lines, long sources cut to a few lines, and code that is followed as it is written.
+description: Code shows source under a header that names it, copies it and downloads it, with numbered, marked, diffed and focused lines, code that is followed as it is written, and a command with a tab for each package manager.
 kind: component
 group: components
 order: 34.6
 category: display
 status: beta
 item: code
-example: code/basic
+example: code/use-file
 related:
-  - /docs/components/code/command
   - /docs/components/button
   - /docs/components/segmented
   - /docs/components/kbd
@@ -17,9 +16,7 @@ related:
 
 ## Usage {/* #usage */}
 
-Use a Code for a snippet in documentation, a file in a settings screen, a patch under review, a model's answer as it is written, or a command that the reader copies. For an install command with a tab for each package manager use [Code Command](/docs/components/code/command).
-
-Installing Code also installs Foundation, Button, Toggle, Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load.
+Use a Code for a snippet in documentation, a file in a settings screen, a patch under review, a model's answer as it is written, or a command that the reader copies. It names the file in a header, copies the code with one press, and never puts line numbers or signs into the copy.
 
 ```tsx
 import { Code } from "@/components/okui/code";
@@ -27,7 +24,129 @@ import { Code } from "@/components/okui/code";
 <Code code={source} filename="hello.ts" language="ts" />;
 ```
 
+Installing Code also installs Foundation, Button, Toggle, Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load. For a command with a tab for each package manager, use [Code Command](#command) below. It is its own item, `@okui/code-command`, so a page that only shows code does not carry the tabs.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+## Share a file {/* #file */}
+
+The header holds the file name and the copy button, and the code sits on a panel under it. Press Copy link: the line under the code says what happened, tints for a moment and settles.
+
+<ComponentPreview name="code/use-file" />
+
+## Line numbers and marked lines {/* #lines */}
+
+`lineNumbers` draws the numbers with CSS counters, so they are never in the text that is copied or selected. `startLine` begins the count elsewhere, for an excerpt of a longer file, and the gutter grows to fit the largest number. `highlightLines` fills the lines you name, by their number in the gutter. Select the code and paste it: only the code comes with you.
+
+<ComponentPreview name="code/use-lines" />
+
+## Showing a change {/* #diff */}
+
+Mark the lines of any language with `diff`: an added line has a `+` and a green fill, a removed line a `−` and a red one. The signs are in the margin, not in the text, and a screen reader hears "Added" or "Removed" before the line.
+
+With `copyAdded`, a diffed block gets a second copy button for the green part only: the added lines, written without their signs, so what you paste is the new code and nothing of the old. Try it, then press Apply change.
+
+<ComponentPreview name="code/use-diff" />
+
+### As a patch {/* #patch */}
+
+A patch is read as it is written, with `language="diff"`: its header, its hunks and its `+` and `-` lines get colors, and the signs stay in the text, so the copy is a patch that applies. `copyAdded` loses the `+` at the start of each added line.
+
+<ComponentPreview name="code/use-patch" />
+
+## Pointing at lines {/* #focus */}
+
+`focusLines` names the lines that matter and dims and blurs the rest, so the eye goes where you point it. The block shows everything again while the pointer is over it or something in it has the focus, so the lines are never hidden from anyone who wants to read them. With more contrast, in forced colors and for a screen reader nothing is dimmed at all. The dimming is a look: every line is still in the text, in the copy and in the page.
+
+<ComponentPreview name="code/use-focus" />
+
+## Actions {/* #actions */}
+
+`wrapToggle` adds a button that wraps long lines, and `download` one that saves the code as a file named after `filename` (or the string you give). `actions` adds controls of your own before the copy button.
+
+<ComponentPreview name="code/use-actions" />
+
+### Without a header {/* #floating */}
+
+With `header={false}` the block has no header and its buttons float over the top corner, shown while the pointer is over the block or a button has the focus, and always on a touch screen.
+
+<ComponentPreview name="code/use-floating" />
+
+## Code that is being written {/* #streaming */}
+
+Give `status="streaming"` while the code grows, such as a model's answer, and `"complete"` when it is done. The header shows a spinner and "Writing", then a check and "Ready". The block is `aria-busy` meanwhile, a status region says when it is ready and not at each chunk, and the view follows the end of the code until the reader scrolls up. Give it a `maxHeight` so there is something to scroll, and the block resizes at once instead of on a spring. The new text does not fade in again at each chunk.
+
+<ComponentPreview name="code/use-streaming" />
+
+## Long sources {/* #collapse */}
+
+With `maxLines` a longer source is cut to that many lines, its last line fades out, and a button under it shows the rest in place. The height moves on a spring, and jumps under reduced motion. `maxHeight` scrolls instead of cutting. Copy takes the whole source, also while it is cut.
+
+<ComponentPreview name="code/use-collapse" />
+
+## Tabs of your own {/* #tabs */}
+
+`header` replaces the file name. Put a [Segmented](/docs/components/segmented) there and change `code` with it: the new source fades in and the block follows its height. For package managers, [Code Command](#command) does it for you.
+
+<ComponentPreview name="code/use-tabs" />
+
+## Variants {/* #variants */}
+
+`panel` is a muted card: the header sits on the card and the code on a panel of the page's fill, set in a rounded frame. `soft` is one muted surface with the header and the code together, for a block that already sits on a card of its own. Neither draws a line.
+
+<ComponentPreview name="code/use-variants" />
+
+## Code Command {/* #command */}
+
+Use a Code Command wherever a page tells the reader to run something: an install, a script, a scaffold. Write the command once in the npm form and every other manager is written from it. Installing it also installs Code and [Segmented](/docs/components/segmented).
+
+```tsx
+import { CodeCommand } from "@/components/okui/code-command";
+
+<CodeCommand command="npx shadcn@latest add @okui/button" />;
+```
+
+The tabs are `bun`, `npm`, `pnpm` and `yarn`, in that order. The one the reader picks is kept in `localStorage`, so every Code Command on the site and the next visit start on it. The `$` before a command is drawn, not text, so the copy is the command alone. Pick another manager here, then look at the other examples on this page.
+
+<ComponentPreview name="code-command/use-command" />
+
+### From one command {/* #convert */}
+
+`convertNpmCommand` (in `lib/okui/package-command.ts`) reads the command in the npm form and says what the others call it. A command it does not know is the same in all four tabs, so nothing is guessed wrong. Give a manager its own command (`pnpm="..."`) when the conversion is not what you want, and `managers` to show fewer tabs.
+
+<ComponentPreview name="code-command/use-convert" />
+
+The conversions are in [the table below](#api-convert).
+
+### A tab for an agent {/* #prompt */}
+
+`agentPrompt` adds a tab of words, for a reader who hands the step to a coding agent: the same step, written as an instruction. It wraps, has no `$`, and copies like a command.
+
+<ComponentPreview name="code-command/use-prompt" />
+
+## Accessibility {/* #accessibility */}
+
+- The block is a `section` named after the file or the language. Pass `aria-label` for a name of your own.
+- The source is a focusable `pre`, so a keyboard can scroll it.
+- The copy button keeps its name, since only its icon shows. A status region says whether the copy worked, and also when it failed. `copyAdded` has its own name and its own message.
+- The wrap button is a toggle that says whether it is pressed, and the download button has a name.
+- The button that opens a long source has `aria-expanded` and `aria-controls`.
+- Line numbers and signs are decoration drawn by CSS. A line that is added or removed carries its meaning in text for a screen reader, and a color never stands alone.
+- `focusLines` only dims: every line stays in the text. The dimming lifts under hover and focus, and does not apply with more contrast or in forced colors.
+- While `status="streaming"` the block is `aria-busy`, and only the end of the stream is announced.
+- Color supports the text and never replaces it. Every syntax color has 4.5:1 or more in light and dark. A marked line is a fill and, under more contrast, an edge.
+- Code Command's tabs are a radio group named "Package manager": one tab stop, arrow keys that move between them (swapped in right-to-left pages), Home and End. The `$` is drawn by CSS: it is not selected, copied or read.
+- Under reduced motion the height, the tab surface and the new code do not glide or fade.
+
+## RTL {/* #rtl */}
+
+The header and the tabs follow the direction of the page. The source, its numbers, its signs and a command are always left to right, as code is written.
+
 ## API reference {/* #api */}
+
+### Code {/* #api-code */}
 
 <PropsTable>
 
@@ -66,70 +185,37 @@ Other props of a `section` pass through. `CodeLineRange` is a number or a run wr
 
 The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS, markup (`html`, `svg`, `xml`), shell (`bash`, `sh`), Python (`py`), YAML (`yml`), SQL and patches (`diff`). Any other language is shown, with fewer colors.
 
-## Line numbers and marked lines {/* #lines */}
+### Code Command {/* #api-command */}
 
-`lineNumbers` draws the numbers with CSS counters, so they are never in the text that is copied or selected. `startLine` begins the count elsewhere, for an excerpt of a longer file, and the gutter grows to fit the largest number. `highlightLines` fills the lines you name, by their number in the gutter.
+<PropsTable>
 
-<ComponentPreview name="code/line-numbers" />
+| Prop            | Type                                             | Default                  | Description                                                                                          |
+| --------------- | ------------------------------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `command`       | `string`                                         | none                     | One command in the npm form. The others are written from it (see below).                             |
+| `bun`           | `string`                                         | none                     | The command for one manager, in place of the one written from `command`. Also `pnpm`, `npm`, `yarn`. |
+| `agentPrompt`   | `string`                                         | none                     | Words for an agent to follow, as one more tab. It wraps and has no `$`.                              |
+| `managers`      | `PackageManager[]`                               | all four                 | The managers to show, in this order.                                                                 |
+| `value`         | `"bun" \| "pnpm" \| "npm" \| "yarn" \| "prompt"` | none                     | The tab shown, when it is yours to say.                                                              |
+| `defaultValue`  | the same                                         | the first tab            | The tab shown until the reader has chosen one.                                                       |
+| `onValueChange` | `(tab) => void`                                  | none                     | Called when the reader picks a tab.                                                                  |
+| `storageKey`    | `string \| false`                                | `"okui-package-manager"` | Where the choice is kept in `localStorage`. `false` keeps none.                                      |
+| `onCopy`        | `(command: string, tab) => void`                 | none                     | Called after the command has been copied, with the tab it was on.                                    |
 
-## Diffs {/* #diff */}
+</PropsTable>
 
-Mark the lines of any language with `diff`: an added line has a `+` and a green fill, a removed line a `−` and a red one. The signs are in the margin, not in the text, and a screen reader hears "Added" or "Removed" before the line. A patch is read as it is written, with `language="diff"`: its header, its hunks and its `+` and `-` lines get colors, and the signs stay in the text, so the copy is a patch that applies.
+The props of Code that fit pass through: `variant`, `size`, `wrap`, `maxLines`, `footer`, `className` and the rest.
 
-<ComponentPreview name="code/diff" />
+### Conversions {/* #api-convert */}
 
-With `copyAdded`, a diffed block gets a second copy button for the green part only: the added lines, written without their signs, so what you paste is the new code and nothing of the old. A patch loses the `+` at the start of each added line.
-
-## Focus {/* #focus */}
-
-`focusLines` names the lines that matter and dims and blurs the rest, so the eye goes where you point it. The block shows everything again while the pointer is over it or something in it has the focus, so the lines are never hidden from anyone who wants to read them, and with more contrast, in forced colors and for a screen reader nothing is dimmed at all. The dimming is a look: every line is still in the text, in the copy and in the page.
-
-<ComponentPreview name="code/focus" />
-
-## Actions {/* #actions */}
-
-`wrapToggle` adds a button that wraps long lines, `download` one that saves the code as a file named after `filename` (or the string you give). With `header={false}` the block has no header and its buttons float over the top corner, shown while the pointer is over the block or a button has the focus, and always on a touch screen.
-
-<ComponentPreview name="code/actions" />
-
-## Code that is being written {/* #streaming */}
-
-Give `status="streaming"` while the code grows, such as a model's answer, and `"complete"` when it is done. The header shows a spinner and "Writing", then a check and "Ready". The block is `aria-busy` meanwhile, a status region says when it is ready and not at each chunk, and the view follows the end of the code until the reader scrolls up. Give it a `maxHeight` so there is something to scroll, and the block resizes at once instead of on a spring. The new text does not fade in again at each chunk.
-
-<ComponentPreview name="code/streaming" />
-
-## Long sources {/* #collapse */}
-
-With `maxLines` a longer source is cut to that many lines, its last line fades out, and a button under it shows the rest in place. The height moves on a spring, and jumps under reduced motion. `maxHeight` scrolls instead of cutting.
-
-<ComponentPreview name="code/collapse" />
-
-## Tabs of your own {/* #tabs */}
-
-`header` replaces the file name. Put a [Segmented](/docs/components/segmented) there and change `code` with it: the new source fades in and the block follows its height. For package managers, [Code Command](/docs/components/code/command) does it for you.
-
-<ComponentPreview name="code/tabs" />
-
-## Variants {/* #variants */}
-
-`panel` is a muted card: the header sits on the card and the code on a panel of the page's fill, set in a rounded frame. `soft` is one muted surface with the header and the code together, for a block that already sits on a card of its own. Neither draws a line.
-
-<ComponentPreview name="code/variants" />
-
-## Accessibility {/* #accessibility */}
-
-- The block is a `section` named after the file or the language. Pass `aria-label` for a name of your own.
-- The source is a focusable `pre`, so a keyboard can scroll it.
-- The copy button keeps its name when the block is narrow and only the icon shows. A status region says whether the copy worked, and also when it failed.
-- The wrap button is a toggle that says whether it is pressed, and the download button has a name.
-- The button that opens a long source has `aria-expanded` and `aria-controls`.
-- Line numbers and signs are decoration drawn by CSS. A line that is added or removed carries its meaning in text for a screen reader, and a color never stands alone.
-- While `status="streaming"` the block is `aria-busy`, and only the end of the stream is announced.
-- Color supports the text and never replaces it. Every syntax color has 4.5:1 or more in light and dark. A marked line is a fill and, under more contrast, an edge.
-
-## RTL {/* #rtl */}
-
-The header follows the direction of the page. The source, its numbers and its signs are always left to right, as code is written.
+| npm form                       | bun                                   | pnpm                                | yarn                                |
+| ------------------------------ | ------------------------------------- | ----------------------------------- | ----------------------------------- |
+| `npm install zod`              | `bun add zod`                         | `pnpm add zod`                      | `yarn add zod`                      |
+| `npm i -D typescript`          | `bun add -d typescript`               | `pnpm add -D typescript`            | `yarn add -D typescript`            |
+| `npm uninstall zod`            | `bun remove zod`                      | `pnpm remove zod`                   | `yarn remove zod`                   |
+| `npm ci`                       | `bun install --frozen-lockfile`       | `pnpm install --frozen-lockfile`    | `yarn install --immutable`          |
+| `npm run dev -- --port 3000`   | `bun run dev --port 3000`             | `pnpm run dev --port 3000`          | `yarn dev --port 3000`              |
+| `npx shadcn@latest add button` | `bunx --bun shadcn@latest add button` | `pnpm dlx shadcn@latest add button` | `yarn dlx shadcn@latest add button` |
+| `npx create-next-app@latest`   | `bunx --bun create-next-app@latest`   | `pnpm create next-app@latest`       | `yarn create next-app@latest`       |
 
 ## FAQ {/* #faq */}
 
@@ -139,8 +225,16 @@ No. The colors cover JavaScript and TypeScript, JSON, CSS, markup, shell lines, 
 
 ### Is the copied text what is shown? {/* #faq-2 */}
 
-Yes. The button copies `code` as you gave it, whole, also while the block is cut. Line numbers and the signs of `diff` are not text, so they are never in it.
+Yes. The button copies `code` as you gave it, whole, also while the block is cut. Line numbers and the signs of `diff` are not text, so they are never in it. `copyAdded` is the one exception, by design: it copies the added lines alone.
 
 ### Can it show code that is still being written? {/* #faq-3 */}
 
 Yes. Give it `status="streaming"` and the code so far, and it follows the end. A partly written line is colored as far as it goes and corrected when the rest arrives.
+
+### Where is the reader's choice of package manager kept? {/* #faq-4 */}
+
+In `localStorage`, under `okui-package-manager`, and nowhere else: it is not sent to a server. Give `storageKey` another name to keep a group of commands apart, or `false` to keep nothing. When the browser blocks storage the choice lasts for the page.
+
+### What if the kept manager is not one of my tabs? {/* #faq-5 */}
+
+The first tab is shown, and the choice is left as it was.

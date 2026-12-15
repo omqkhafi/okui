@@ -83,17 +83,22 @@ const config: NextConfig = {
           ];
         }),
       ),
-      // Code Block became Code, and its command page Code Command.
+      // Code Block became Code, and its command page is a section of the Code page.
       ...["/:locale(en|ar)", ""].flatMap((prefix) =>
         [
-          ["code-block/command", "code/command"],
+          ["code-block/command", "code#command"],
+          ["code/command", "code#command"],
           ["code-block", "code"],
         ].flatMap(([from, to]) => {
           const source = `${prefix}/docs/components/${from}`;
           const destination = `${prefix.replace("(en|ar)", "")}/docs/components/${to}`;
           return [
             { source, destination, permanent: true },
-            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+            {
+              source: `${source}.md`,
+              destination: `${destination.split("#")[0]}.md`,
+              permanent: true,
+            },
           ];
         }),
       ),
