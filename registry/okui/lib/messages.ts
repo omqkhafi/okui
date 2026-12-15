@@ -315,6 +315,14 @@ export type Messages = {
   codeLabel: (name: string) => string;
   codeShowAll: (lines: number) => string;
   codeShowLess: string;
+  codeDownload: string;
+  codeWrap: string;
+  codeWriting: string;
+  codeReady: string;
+  codePackageManager: string;
+  codePrompt: string;
+  codeAdded: string;
+  codeRemoved: string;
   /** The names of the buttons that write a random password and copy the one in the field. */
   generatePassword: string;
   copyPassword: string;
@@ -1608,6 +1616,14 @@ export const en: Messages = {
   codeLabel: (name) => `${name} source code`,
   codeShowAll: (lines) => `Show all ${enCount.format(lines)} lines`,
   codeShowLess: "Show fewer lines",
+  codeDownload: "Download code",
+  codeWrap: "Wrap lines",
+  codeWriting: "Writing",
+  codeReady: "Ready",
+  codePackageManager: "Package manager",
+  codePrompt: "Prompt",
+  codeAdded: "Added: ",
+  codeRemoved: "Removed: ",
   passwordStrength: "Password strength",
   strengthLevels: ["Weak", "Fair", "Good", "Strong"],
   passwordMatches: "The passwords match",
@@ -2422,6 +2438,14 @@ export const ar: Messages = {
   codeLabel: (name) => `الكود المصدري: ${name}`,
   codeShowAll: (lines) => `عرض كل الأسطر (${arCount.format(lines)})`,
   codeShowLess: "عرض أسطر أقل",
+  codeDownload: "تنزيل الكود",
+  codeWrap: "التفاف الأسطر",
+  codeWriting: "قيد الكتابة",
+  codeReady: "جاهز",
+  codePackageManager: "مدير الحزم",
+  codePrompt: "الموجّه",
+  codeAdded: "مضاف: ",
+  codeRemoved: "محذوف: ",
   passwordStrength: "قوة كلمة المرور",
   strengthLevels: ["ضعيفة", "مقبولة", "جيدة", "قوية"],
   passwordMatches: "كلمتا المرور متطابقتان",
