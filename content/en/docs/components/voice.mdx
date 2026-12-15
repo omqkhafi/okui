@@ -20,8 +20,8 @@ related:
 In a voice conversation there is nothing to read while the model talks, and nothing to show while it listens. Voice is that picture. It has three shapes, set by `type`:
 
 - `orb`, a grainy liquid sphere whose surface folds and whose edge ripples with the voice.
-- `ring`, a few thin strands of light that open into waves with the voice.
-- `mono`, the same ring in the text color with no glow, for a page that wants no color.
+- `ring`, a bundle of thin loops of light, a spectrum running round them, that bends and glows with the voice.
+- `mono`, two thin loops in the grey of the text, which the voice opens into a turning globe, for a page that wants no color.
 
 It draws, and nothing else. It never opens a microphone and never plays a sound. You give it the level of the voice, from 0 to 1, in one of two ways. `activity` takes a number, or a `MotionValue` that you update, so the picture follows without rendering the page again. `analyser` takes an `AnalyserNode` that you own, and it reads the loudness every frame while the state is `listening` or `speaking`. If you pass both, the analyser wins.
 
@@ -31,7 +31,7 @@ It draws, and nothing else. It never opens a microphone and never plays a sound.
 
 `colors` takes three `#RGB` or `#RRGGBB` colors: pigment, highlight and shadow of the orb, or the three lights of the ring. `active` set to false holds the surface still but leaves it on the page. `speed` sets how fast it moves, and `0` holds it still. `size` is 64, 128 or 256 px, and a class of yours sets any other.
 
-Where WebGL is missing, or when you set `flat`, it draws a flat version in the theme's ink instead, and `onError` hears about a failure once.
+Where the canvas it needs is missing (WebGL for the orb, a 2D canvas for the ring), or when you set `flat`, it draws a flat version in the theme's ink instead, and `onError` hears about a failure once.
 
 Installing it also installs Foundation, and adds `motion` to your project. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
 
@@ -53,7 +53,7 @@ Pick a shape and a state. The voice is made up, like someone saying words.
 
 ## Orb, ring and mono {/* #types */}
 
-The same props draw all three. Mono is the ring in the text color, with no glow.
+The same props draw all three. Mono is two loops of tube in the text color, with no glow.
 
 <ComponentPreview name="voice/types" />
 
@@ -96,7 +96,7 @@ It takes the props of `div`, and these.
 
 | Prop         | Type                                                  | Default       | Description                                                                         |
 | ------------ | ----------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------- |
-| `type`       | `"orb" \| "ring" \| "mono"`                           | `"orb"`       | The shape. Mono is the ring in the text color with no glow.                         |
+| `type`       | `"orb" \| "ring" \| "mono"`                           | `"orb"`       | The shape. Mono is two loops in the text color with no glow.                        |
 | `state`      | `"idle" \| "listening" \| "speaking" \| "processing"` | `"listening"` | What the conversation is doing.                                                     |
 | `activity`   | `number \| MotionValue<number>`                       | `0`           | How loud the voice is now, from 0 to 1. A motion value follows without rendering.   |
 | `analyser`   | `AnalyserNode \| null`                                | `null`        | An analyser you own, read every frame. It wins over `activity`.                     |

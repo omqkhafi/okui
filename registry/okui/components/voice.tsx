@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // The orb surface and its renderer are adapted from the beUI Voice Orb (https://beui.dev/components/agents/voice-orb).
+// The ring and the mono ring are drawn by voice-ring-renderer.ts, adapted from voice-ring, whose notice is kept there.
 //
 // MIT License
 //
@@ -44,7 +45,10 @@ import {
   clampSigned,
   ease,
   emotionValue,
+  GREEN,
+  isLight,
   ORB_COLORS,
+  RED,
   parseColor,
   readInk,
   RING_COLORS,
@@ -57,6 +61,7 @@ import {
   type VoiceState,
   type VoiceType,
 } from "@/lib/okui/voice";
+import { createRingRenderer } from "@/lib/okui/voice-ring-renderer";
 import { createVoiceRenderer, type VoiceFrame } from "@/lib/okui/voice-renderer";
 import { cn } from "@/lib/utils";
 
@@ -138,6 +143,7 @@ function useDrive(input: Omit<Drive, "reduced">) {
     source: null as AnalyserNode | null,
     ink: [1, 1, 1] as Rgb,
     inkClock: -1,
+    dark: true,
   });
   React.useLayoutEffect(() => {
     latest.current = { ...input, reduced };
@@ -180,13 +186,19 @@ function useDrive(input: Omit<Drive, "reduced">) {
         [0, 0, 0],
       ];
       if (palette) {
+        if (
+          c.type !== "orb" &&
+          element &&
+          (d.inkClock < 0 || d.clock - d.inkClock > INK_EVERY || !running)
+        ) {
+          d.ink = readInk(element);
+          d.dark = isLight(d.ink);
+          d.inkClock = d.clock;
+        }
         if (c.type === "mono") {
-          if (element && (d.inkClock < 0 || d.clock - d.inkClock > INK_EVERY || !running)) {
-            d.ink = readInk(element);
-            d.inkClock = d.clock;
-          }
-          const ink = tint(d.ink, d.emotion);
-          colors = [ink, ink, ink];
+          // The tube is grey; a mood is the only color it takes.
+          const mood = d.emotion >= 0 ? GREEN : RED;
+          colors = [mood, mood, mood];
         } else {
           const set = c.colors ?? (c.type === "ring" ? RING_COLORS : ORB_COLORS);
           colors = [
@@ -203,6 +215,8 @@ function useDrive(input: Omit<Drive, "reduced">) {
         direction: d.direction,
         palette: colors,
         glow: c.type === "mono" ? 0 : 1,
+        mood: d.emotion,
+        dark: d.dark,
         animated: running && (speed > 0 || !!c.analyser),
       };
     },
@@ -212,13 +226,13 @@ function useDrive(input: Omit<Drive, "reduced">) {
 }
 
 function GpuSurface({
-  kind,
+  type,
   read,
   smooth,
   onFail,
   watch,
 }: {
-  kind: "orb" | "ring";
+  type: VoiceType;
   read: ReturnType<typeof useDrive>["read"];
   smooth: MotionValue<number>;
   onFail: (error: Error) => void;
@@ -235,12 +249,12 @@ function GpuSurface({
     const element = canvas.current;
     if (!element) return;
     try {
-      renderer.current = createVoiceRenderer(
-        element,
-        kind,
-        (seconds) => read(seconds, element, true),
-        (error) => fail.current(error),
-      );
+      const frame = (seconds: number) => read(seconds, element, true);
+      const failed = (error: Error) => fail.current(error);
+      renderer.current =
+        type === "orb"
+          ? createVoiceRenderer(element, frame, failed)
+          : createRingRenderer(element, type === "mono" ? "mono" : "ring", frame, failed);
     } catch (error) {
       fail.current(error instanceof Error ? error : new Error(String(error)));
     }
@@ -248,7 +262,7 @@ function GpuSurface({
       renderer.current?.dispose();
       renderer.current = null;
     };
-  }, [kind, read]);
+  }, [type, read]);
 
   // Anything that changes what is drawn asks for a frame; while it animates it asks every frame.
   React.useEffect(() => {
@@ -257,7 +271,15 @@ function GpuSurface({
   }, watch);
   React.useEffect(() => smooth.on("change", () => renderer.current?.requestDraw()), [smooth]);
 
-  return <canvas ref={canvas} aria-hidden className="block size-full" />;
+  // A canvas keeps the kind of context it first gave out, so each family draws on a canvas of its own.
+  return (
+    <canvas
+      key={type === "orb" ? "webgl" : "2d"}
+      ref={canvas}
+      aria-hidden
+      className="block size-full"
+    />
+  );
 }
 
 function FlatSurface({
@@ -398,7 +420,7 @@ function Voice({
         <FlatSurface type={type} read={read} smooth={smooth} reduced={reduced} />
       ) : (
         <GpuSurface
-          kind={type === "orb" ? "orb" : "ring"}
+          type={type}
           read={read}
           smooth={smooth}
           onFail={fail}

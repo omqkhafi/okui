@@ -24,9 +24,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-// Draws a voice on a canvas with WebGL, and nothing else: it owns the GPU resources and the draw
-// schedule, never an audio source. The orb is a grainy liquid sphere; the ring is a few thin strands
-// of light that open with the voice; the mono ring is the same in one ink with no glow.
+// Draws the orb of a voice on a canvas with WebGL, and nothing else: it owns the GPU resources and
+// the draw schedule, never an audio source. The orb is a grainy liquid sphere. The ring and the mono
+// ring are drawn by voice-ring-renderer.ts on a 2D canvas.
 
 import type { Rgb } from "@/lib/okui/voice";
 
@@ -43,11 +43,13 @@ export type VoiceFrame = {
   palette: readonly [Rgb, Rgb, Rgb];
   /** 1 for light around the strands, 0 for none. */
   glow: number;
+  /** The mood, -1 to 1, after easing. */
+  mood: number;
+  /** Whether the page is dark: the ring is drawn as light on dark, or as ink on light. */
+  dark: boolean;
   /** False holds the surface still: it is drawn once and again only when something changes. */
   animated: boolean;
 };
-
-export type VoiceKind = "orb" | "ring";
 
 const VERTEX = `
 attribute vec2 a_position;
@@ -129,83 +131,27 @@ void main() {
 }
 `;
 
-// Three strands at about the same radius, each bent by a few waves that turn at their own pace.
-// The voice grows the waves; thinking gathers the strands and sends a bright head round them;
-// a direction moves the centre and grows the waves on that side. Color runs round the ring.
-const RING = `
-precision highp float;
-uniform vec2 u_resolution;
-uniform float u_time;
-uniform float u_activity;
-uniform float u_focus;
-uniform float u_dir;
-uniform float u_glow;
-uniform vec3 u_c0;
-uniform vec3 u_c1;
-uniform vec3 u_c2;
-void main() {
-  float side = min(u_resolution.x, u_resolution.y);
-  vec2 p = (gl_FragCoord.xy * 2.0 - u_resolution) / side;
-  p.x -= u_dir * 0.07 * (0.35 + u_activity);
-  float px = 2.0 / side;
-  float r = length(p);
-  float a = atan(p.y, p.x);
-  float lean = cos(a) * u_dir;
-  float comet = pow(0.5 + 0.5 * cos(a - u_time * 2.6), 5.0) * u_focus;
-  vec3 sum = vec3(0.0);
-  float total = 0.0;
-  for (int i = 0; i < 3; i++) {
-    float fi = float(i);
-    float spin = u_time * (0.5 + 0.18 * fi) * (1.0 + u_focus * 1.2);
-    float amp = (0.012 + u_activity * 0.09) * (1.0 + lean * 0.9) * (1.0 - u_focus * 0.6);
-    float wave = sin(a * 3.0 + spin + fi * 2.1) * 0.5
-               + sin(a * 5.0 - spin * 1.3 + fi * 3.7) * 0.3
-               + sin(a * 2.0 + spin * 0.7 - fi * 1.3) * 0.2;
-    float radius = 0.68 - fi * 0.022 * (1.0 - u_focus) + wave * amp + sin(u_time * 1.4 + fi) * 0.006;
-    float d = abs(r - radius);
-    float width = 0.0042 + 0.0016 * fi;
-    float core = 1.0 - smoothstep(width, width + px * 1.5, d);
-    float haze = exp(-d * d / (0.0016 + u_activity * 0.0026)) * u_glow;
-    float strength = (core * (0.95 - 0.12 * fi) + haze * 0.62) * (1.0 + comet * 1.5);
-    float k = 0.5 + 0.5 * sin(a + u_time * 0.5 + fi * 2.1);
-    float m = 0.5 + 0.5 * sin(a * 2.0 - u_time * 0.4 + fi);
-    vec3 color = mix(mix(u_c0, u_c1, k), u_c2, m);
-    color = mix(color, vec3(1.0), core * 0.4 * u_glow);
-    sum += color * strength;
-    total += strength;
-  }
-  float alpha = clamp(total, 0.0, 1.0);
-  vec3 color = sum / max(total, 0.0001);
-  gl_FragColor = vec4(color * alpha, alpha);
-}
-`;
-
-const UNIFORMS = {
-  orb: ["u_resolution", "u_time", "u_activity", "u_focus", "u_dir", "u_base", "u_light", "u_dark"],
-  ring: [
-    "u_resolution",
-    "u_time",
-    "u_activity",
-    "u_focus",
-    "u_dir",
-    "u_glow",
-    "u_c0",
-    "u_c1",
-    "u_c2",
-  ],
-} as const;
+const UNIFORMS = [
+  "u_resolution",
+  "u_time",
+  "u_activity",
+  "u_focus",
+  "u_dir",
+  "u_base",
+  "u_light",
+  "u_dark",
+] as const;
 
 /** Owns only GPU resources and draw scheduling; it never opens an audio source. */
 export function createVoiceRenderer(
   canvas: HTMLCanvasElement,
-  kind: VoiceKind,
   read: (seconds: number) => VoiceFrame,
   onError: (error: Error) => void,
 ) {
   const gl = canvas.getContext("webgl", {
     alpha: true,
     antialias: false,
-    premultipliedAlpha: kind === "ring",
+    premultipliedAlpha: false,
     powerPreference: "low-power",
   });
   if (!gl) throw new Error("WebGL is unavailable in this browser.");
@@ -242,7 +188,7 @@ export function createVoiceRenderer(
       return shader;
     };
     const vertex = compile(gl.VERTEX_SHADER, VERTEX);
-    const fragment = compile(gl.FRAGMENT_SHADER, kind === "orb" ? ORB : RING);
+    const fragment = compile(gl.FRAGMENT_SHADER, ORB);
     program = gl.createProgram();
     if (!program) throw new Error("Could not allocate the program.");
     gl.attachShader(program, vertex);
@@ -263,7 +209,7 @@ export function createVoiceRenderer(
     gl.enableVertexAttribArray(attribute);
     gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
     uniforms = Object.fromEntries(
-      UNIFORMS[kind].map((name) => [name, gl.getUniformLocation(program as WebGLProgram, name)]),
+      UNIFORMS.map((name) => [name, gl.getUniformLocation(program as WebGLProgram, name)]),
     );
   };
 
@@ -297,16 +243,9 @@ export function createVoiceRenderer(
       gl.uniform1f(uniforms.u_focus ?? null, state.focus);
       gl.uniform1f(uniforms.u_dir ?? null, state.direction);
       const [first, second, third] = state.palette;
-      if (kind === "orb") {
-        gl.uniform3fv(uniforms.u_base ?? null, first);
-        gl.uniform3fv(uniforms.u_light ?? null, second);
-        gl.uniform3fv(uniforms.u_dark ?? null, third);
-      } else {
-        gl.uniform1f(uniforms.u_glow ?? null, state.glow);
-        gl.uniform3fv(uniforms.u_c0 ?? null, first);
-        gl.uniform3fv(uniforms.u_c1 ?? null, second);
-        gl.uniform3fv(uniforms.u_c2 ?? null, third);
-      }
+      gl.uniform3fv(uniforms.u_base ?? null, first);
+      gl.uniform3fv(uniforms.u_light ?? null, second);
+      gl.uniform3fv(uniforms.u_dark ?? null, third);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 6);

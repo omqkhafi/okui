@@ -16,10 +16,10 @@ export const VOICE_STATES: readonly VoiceState[] = ["idle", "listening", "speaki
 /** Pigment, highlight and shadow of the orb. */
 export const ORB_COLORS: VoiceColors = ["#e8754d", "#ffe0ac", "#346b52"];
 /** The three lights the strands of the ring pass through. */
-export const RING_COLORS: VoiceColors = ["#ff5fa8", "#6a7bff", "#ffb36b"];
+export const RING_COLORS: VoiceColors = ["#ff965a", "#be50ff", "#3c84ff"];
 
-const GREEN: Rgb = [0.18, 0.74, 0.43];
-const RED: Rgb = [0.92, 0.26, 0.26];
+export const GREEN: Rgb = [0.18, 0.74, 0.43];
+export const RED: Rgb = [0.92, 0.26, 0.26];
 
 export const clamp01 = (value: number) =>
   Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
@@ -100,6 +100,10 @@ export function stateGoal(state: VoiceState, voice: number, seconds: number): Vo
 }
 
 let probe: CanvasRenderingContext2D | null | undefined;
+
+/** Whether a color is light: text of this color sits on a dark page. */
+export const isLight = (color: Rgb) =>
+  0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2] > 0.5;
 
 /** The text color of an element as three numbers, whatever syntax the style sheet wrote it in. */
 export function readInk(element: Element): Rgb {

@@ -6565,6 +6565,11 @@
           "path": "registry/okui/lib/voice-renderer.ts",
           "type": "registry:lib",
           "target": "lib/okui/voice-renderer.ts"
+        },
+        {
+          "path": "registry/okui/lib/voice-ring-renderer.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice-ring-renderer.ts"
         }
       ]
     },
