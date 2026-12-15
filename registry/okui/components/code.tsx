@@ -29,14 +29,16 @@ import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } fr
 import * as React from "react";
 
 import { Button } from "@/components/okui/button";
-import { Icon } from "@/components/okui/icon";
+import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Toggle } from "@/components/okui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { fileIconOf } from "@/lib/okui/code-file-icon";
 import {
   highlightCode,
   languageName,
   splitCodeLines,
+  stripAnsi,
   type CodeTokenKind,
 } from "@/lib/okui/code-highlight";
 import { AddSquareIcon } from "@/lib/okui/icons/add-square";
@@ -44,7 +46,6 @@ import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { CopyIcon } from "@/lib/okui/icons/copy";
 import { DownloadIcon } from "@/lib/okui/icons/download";
-import { FileCodeIcon } from "@/lib/okui/icons/file-code";
 import { SpinnerIcon } from "@/lib/okui/icons/spinner";
 import { TextWrapIcon } from "@/lib/okui/icons/text-wrap";
 import { swapMotion } from "@/lib/okui/micro";
@@ -67,6 +68,10 @@ const TOKEN: Record<CodeTokenKind, string> = {
   function: "text-rose-800 dark:text-rose-300",
   property: "text-yellow-800 dark:text-yellow-200",
   punctuation: "text-muted-foreground",
+  error: "text-red-800 dark:text-red-300",
+  warning: "text-amber-800 dark:text-amber-300",
+  success: "text-emerald-800 dark:text-emerald-300",
+  info: "text-sky-800 dark:text-sky-300",
 };
 
 /** How long the check stands for a copy that worked. */
@@ -123,6 +128,11 @@ const SIGN = {
   command: "after:text-muted-foreground after:content-['$']",
 } as const;
 
+// What a block shows and copies: ANSI escapes color the code and are not part of it.
+function shown(code: string, name: string) {
+  return name === "ansi" ? stripAnsi(code) : code;
+}
+
 // An icon on its own is named by a tooltip, on hover and on keyboard focus. The tooltip is the
 // control's name (`type="label"`), so the control carries no `aria-label` of its own.
 function Hint({
@@ -149,6 +159,12 @@ type CodeProps = Omit<React.ComponentProps<"section">, "children" | "onCopy"> & 
   filename?: string;
   /** Named in the header and used to color the source. `text` leaves it plain. */
   language?: string;
+  /**
+   * The icon before the name in the header. By default it follows the file name's extension, then
+   * the language, then a plain code-file icon. Give an OKUI icon or an element of your own, or
+   * `false` for none.
+   */
+  icon?: IconSource | false;
   /** Cuts a longer source to this many lines, with a button that shows the rest. */
   maxLines?: number;
   /** Stops the block at this height (pixels, or any CSS length) and scrolls the rest. */
@@ -205,6 +221,7 @@ function Code({
   code,
   filename,
   language = "tsx",
+  icon,
   maxLines,
   maxHeight,
   header,
@@ -236,10 +253,13 @@ function Code({
   const id = React.useId();
   const kind = language.toLowerCase().replace(/^\./, "");
   const name = languageName(kind);
-  const source = code.replace(/\n$/, "");
+  // ANSI escapes color the code and are not part of it: what is shown and copied has none.
+  const raw = code.replace(/\n$/, "");
+  const source = shown(raw, name);
+  const plain = shown(code, name);
   const streaming = status === "streaming";
   const small = size === "sm";
-  const lines = React.useMemo(() => splitCodeLines(highlightCode(source, name)), [source, name]);
+  const lines = splitCodeLines(highlightCode(raw, name));
   const collapsible = maxLines !== undefined && maxLines > 0 && lines.length > maxLines;
   const [expanded, setExpanded] = React.useState(false);
   const open = !collapsible || expanded;
@@ -247,7 +267,7 @@ function Code({
   const wrapped = wrapState ?? wrap;
 
   // What each line is: added, removed, marked, or a command that starts with a prompt.
-  const kinds = React.useMemo(() => {
+  const kinds = (() => {
     const added = lineSet(diff?.added);
     const removed = lineSet(diff?.removed);
     const marked = lineSet(highlightLines);
@@ -266,37 +286,35 @@ function Code({
       }
       return undefined;
     });
-  }, [source, name, startLine, diff, highlightLines, prompt]);
+  })();
   // A patch carries its own `+` and `-` in the text; a `diff` prop and a prompt draw theirs.
   const signOf = (entry: LineKind) =>
     entry === "command" || ((entry === "added" || entry === "removed") && name !== "diff")
       ? entry
       : undefined;
   const margin = kinds.some((entry) => signOf(entry));
-  const focused = React.useMemo(() => (focusLines ? lineSet(focusLines) : undefined), [focusLines]);
+  const focused = focusLines ? lineSet(focusLines) : undefined;
 
   // The lines that were added, as they would be written without the margin: a patch loses its `+`.
-  const addedText = React.useMemo(() => {
-    const text = source.split("\n");
-    return text
-      .filter((_, at) => kinds[at] === "added")
-      .map((line) => (name === "diff" ? line.slice(1) : line))
-      .join("\n");
-  }, [source, kinds, name]);
+  const addedText = source
+    .split("\n")
+    .filter((_, at) => kinds[at] === "added")
+    .map((line) => (name === "diff" ? line.slice(1) : line))
+    .join("\n");
 
   // The outcome belongs to the text that was copied: other code has not been copied.
   const [copied, setCopied] = React.useState<{ code: string; ok: boolean }>();
-  const copy = copied?.code === code ? (copied.ok ? "done" : "failed") : "idle";
+  const copy = copied?.code === plain ? (copied.ok ? "done" : "failed") : "idle";
   const hold = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   React.useEffect(() => () => clearTimeout(hold.current), []);
   async function copyCode() {
     clearTimeout(hold.current);
     try {
-      await navigator.clipboard.writeText(code);
-      setCopied({ code, ok: true });
-      onCopy?.(code);
+      await navigator.clipboard.writeText(plain);
+      setCopied({ code: plain, ok: true });
+      onCopy?.(plain);
     } catch {
-      setCopied({ code, ok: false });
+      setCopied({ code: plain, ok: false });
     }
     hold.current = setTimeout(() => setCopied(undefined), COPIED_MS);
   }
@@ -321,7 +339,7 @@ function Code({
   function downloadCode() {
     const file =
       typeof download === "string" ? download : (filename ?? `code.${EXTENSION[name] ?? name}`);
-    const url = URL.createObjectURL(new Blob([code], { type: "text/plain;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob([plain], { type: "text/plain;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
     link.download = file;
@@ -487,7 +505,12 @@ function Code({
         >
           {header ?? (
             <div className="flex min-w-0 items-center gap-2 text-sm font-medium">
-              <Icon icon={FileCodeIcon} className="size-4 shrink-0 text-muted-foreground" />
+              {icon === false ? null : (
+                <SourceIcon
+                  source={icon ?? fileIconOf(filename, kind)}
+                  className="size-4 shrink-0 text-muted-foreground"
+                />
+              )}
               <span className="grid min-w-0">
                 <AnimatePresence initial={false}>
                   <motion.bdi

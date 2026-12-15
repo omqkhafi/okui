@@ -1,6 +1,6 @@
 ---
 title: Code
-description: Code shows source under a header that names it, copies it and downloads it, with numbered, marked, diffed and focused lines, code that is followed as it is written, and a command with a tab for each package manager.
+description: Code shows source under a header that names it with the icon of its file type, copies it and downloads it, with numbered, marked, diffed and focused lines, terminal output in color, code that is followed as it is written, and a command with a tab for each package manager.
 kind: component
 group: components
 order: 34.6
@@ -36,6 +36,12 @@ The header holds the file name and the copy button, and the code sits on a panel
 
 <ComponentPreview name="code/use-file" />
 
+## The file icon {/* #icon */}
+
+The icon before the name follows the file: its extension first (`.ts`, `.py`, `Dockerfile`), then the language, then a plain code-file icon, so a type with no icon of its own never shows a hole. `icon` replaces it with an OKUI icon or an element of your own, and `icon={false}` leaves it out.
+
+<ComponentPreview name="code/use-icon" />
+
 ## Line numbers and marked lines {/* #lines */}
 
 `lineNumbers` draws the numbers with CSS counters, so they are never in the text that is copied or selected. `startLine` begins the count elsewhere, for an excerpt of a longer file, and the gutter grows to fit the largest number. `highlightLines` fills the lines you name, by their number in the gutter. Select the code and paste it: only the code comes with you.
@@ -61,6 +67,26 @@ A patch is read as it is written, with `language="diff"`: its header, its hunks 
 `focusLines` names the lines that matter and dims and blurs the rest, so the eye goes where you point it. The block shows everything again while the pointer is over it or something in it has the focus, so the lines are never hidden from anyone who wants to read them. With more contrast, in forced colors and for a screen reader nothing is dimmed at all. The dimming is a look: every line is still in the text, in the copy and in the page.
 
 <ComponentPreview name="code/use-focus" />
+
+## Terminal output {/* #terminal */}
+
+`language="terminal"` reads a session. A line that starts with `$`, `>` or `%` is a command and is colored as a shell line. What follows is output, and its words are colored by what they say: success in green, warnings in amber, errors in red, notes in blue, and addresses, paths and measures in their own colors. The words are found by their spelling, so this is a reading aid and not a log parser. `console`, `output` and `log` are the same language.
+
+<ComponentPreview name="code/use-terminal" />
+
+### ANSI colors {/* #ansi */}
+
+`language="ansi"` takes what a terminal printed, escapes and all. The standard colors become the colors of the theme (red an error, green a success, yellow a warning, blue an info, magenta a keyword, cyan a type, gray a comment), dim text is quiet, and the escapes themselves are not text: what is shown, copied and downloaded is the plain output.
+
+<ComponentPreview name="code/use-ansi" />
+
+## SQL and other languages {/* #languages */}
+
+SQL has its own colors for keywords in either case, functions, types, strings and `--` comments.
+
+<ComponentPreview name="code/use-sql" />
+
+The colors also cover Go, Rust, Markdown, TOML, INI, `.env` files and Dockerfiles, and the rest of the list in [the API](#api-code).
 
 ## Actions {/* #actions */}
 
@@ -136,6 +162,7 @@ The conversions are in [the table below](#api-convert).
 - Line numbers and signs are decoration drawn by CSS. A line that is added or removed carries its meaning in text for a screen reader, and a color never stands alone.
 - `focusLines` only dims: every line stays in the text. The dimming lifts under hover and focus, and does not apply with more contrast or in forced colors.
 - While `status="streaming"` the block is `aria-busy`, and only the end of the stream is announced.
+- Terminal output keeps its meaning in words: an error says "Error" and a success says "Compiled", so the color supports the text and never stands alone.
 - Color supports the text and never replaces it. Every syntax color has 4.5:1 or more in light and dark. A marked line is a fill and, under more contrast, an edge.
 - Code Command's tabs are a radio group named "Package manager": one tab stop, arrow keys that move between them (swapped in right-to-left pages), Home and End. The `$` is drawn by CSS: it is not selected, copied or read.
 - Under reduced motion the height, the tab surface and the new code do not glide or fade.
@@ -155,6 +182,7 @@ The header and the tabs follow the direction of the page. The source, its number
 | `code`           | `string`                                                 | none        | Shown, and copied by the button.                                                            |
 | `filename`       | `string`                                                 | none        | The name in the header. Without one the header says "Source code".                          |
 | `language`       | `string`                                                 | `"tsx"`     | Named in the header and used to color the source. See the languages below. `text` is plain. |
+| `icon`           | `IconSource \| false`                                    | by file     | The icon before the name: an OKUI icon or an element of your own. `false` leaves it out.    |
 | `lineNumbers`    | `boolean`                                                | `false`     | Numbers the lines in a gutter that is not text, so a copy never has the numbers.            |
 | `startLine`      | `number`                                                 | `1`         | The number of the first line.                                                               |
 | `highlightLines` | `(number \| "3-5")[]`                                    | none        | Marks lines by the number in the gutter.                                                    |
@@ -183,7 +211,7 @@ The header and the tabs follow the direction of the page. The source, its number
 
 Other props of a `section` pass through. `CodeLineRange` is a number or a run written `"3-5"`, counted as the gutter counts, so with `startLine={12}` the first line is `12`.
 
-The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS, markup (`html`, `svg`, `xml`), shell (`bash`, `sh`), Python (`py`), YAML (`yml`), SQL and patches (`diff`). Any other language is shown, with fewer colors.
+The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS, markup (`html`, `svg`, `xml`), shell (`bash`, `sh`), Python (`py`), Go, Rust, SQL, YAML (`yml`), TOML, INI, `.env`, Dockerfile, Markdown (`md`), patches (`diff`), terminal output (`terminal`, `console`, `log`) and ANSI output (`ansi`). Any other language is shown, with fewer colors.
 
 ### Code Command {/* #api-command */}
 
@@ -221,7 +249,7 @@ The props of Code that fit pass through: `variant`, `size`, `wrap`, `maxLines`, 
 
 ### Does it support every language? {/* #faq-1 */}
 
-No. The colors cover JavaScript and TypeScript, JSON, CSS, markup, shell lines, Python, YAML, SQL and patches. Another language is still shown, with fewer colors. A page that needs a full grammar should use a highlighter library.
+No. The colors cover JavaScript and TypeScript, JSON, CSS, markup, shell lines, Python, Go, Rust, SQL, YAML, TOML, Dockerfile, Markdown, patches, terminal output and ANSI. Another language is still shown, with fewer colors. A page that needs a full grammar should use a highlighter library.
 
 ### Is the copied text what is shown? {/* #faq-2 */}
 

@@ -4,7 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { Code } from "../../registry/okui/components/code";
 import { CodeCommand } from "../../registry/okui/components/code-command";
-import { highlightCode, splitCodeLines } from "../../registry/okui/lib/code-highlight";
+import { fileIconOf } from "../../registry/okui/lib/code-file-icon";
+import { highlightCode, splitCodeLines, stripAnsi } from "../../registry/okui/lib/code-highlight";
+import { FileCodeIcon } from "../../registry/okui/lib/icons/file-code";
+import { FileTsIcon } from "../../registry/okui/lib/icons/file-ts";
+import { TerminalIcon } from "../../registry/okui/lib/icons/terminal";
+import { SparklesIcon } from "../../registry/okui/lib/icons/sparkles";
 import { en } from "../../registry/okui/lib/messages";
 import { convertNpmCommand } from "../../registry/okui/lib/package-command";
 
@@ -279,5 +284,73 @@ describe("CodeCommand", () => {
     expect(renderToStaticMarkup(<Code code={code} copyAdded />)).not.toContain(en.codeCopyAdded);
     const patch = renderToStaticMarkup(<Code code={"-old\n+new"} language="diff" copyAdded />);
     expect(patch).toContain(en.codeCopyAdded);
+  });
+
+  test("terminal output colors the command, the outcome words, addresses and measures", () => {
+    const out = highlightCode(
+      "$ bun run build\nCompiled successfully in 4.2s\nWarning: big\nError: nope at ./lib/a.ts\nsee https://x.dev/a",
+      "terminal",
+    );
+    const kinds = (value: string) => out.find((token) => token.value === value)?.kind;
+    expect(kinds("$")).toBe("punctuation");
+    expect(kinds("bun")).toBe("function");
+    expect(kinds("successfully")).toBe("success");
+    expect(kinds("4.2s")).toBe("number");
+    expect(kinds("Warning")).toBe("warning");
+    expect(kinds("Error")).toBe("error");
+    expect(kinds("./lib/a.ts")).toBe("property");
+    expect(kinds("https://x.dev/a")).toBe("property");
+    expect(out.map((token) => token.value).join("")).toContain("Compiled");
+    expect(highlightCode("x", "console")).toEqual(highlightCode("x", "terminal"));
+  });
+
+  test("ansi turns the standard colors into kinds and drops the escapes from the text", () => {
+    const raw = "\u001b[32m✓\u001b[39m ok \u001b[31mfail\u001b[0m \u001b[2mquiet\u001b[22m";
+    const out = highlightCode(raw, "ansi");
+    expect(out.map((token) => token.value).join("")).toBe("✓ ok fail quiet");
+    expect(out.find((token) => token.value === "✓")?.kind).toBe("success");
+    expect(out.find((token) => token.value === "fail")?.kind).toBe("error");
+    expect(out.find((token) => token.value === "quiet")?.kind).toBe("comment");
+    expect(stripAnsi(raw)).toBe("✓ ok fail quiet");
+    expect(stripAnsi("\u001b[2K\u001b[1Gtext")).toBe("text");
+  });
+
+  test("an ansi block shows and copies the plain text, with colors on the words", () => {
+    const html = renderToStaticMarkup(<Code code={"\u001b[31mbad\u001b[0m"} language="ansi" />);
+    expect(html).not.toContain("\u001b");
+    expect(html).toContain("text-red-800");
+    expect(html).toContain(">bad<");
+  });
+
+  test("sql, go, rust, toml, dockerfile and markdown have colors of their own", () => {
+    const kind = (code: string, language: string, value: string) =>
+      highlightCode(code, language).find((token) => token.value === value)?.kind;
+    expect(kind("select id from t", "sql", "select")).toBe("keyword");
+    expect(kind("id uuid", "sql", "uuid")).toBe("type");
+    expect(kind("count(*)", "sql", "count")).toBe("function");
+    expect(kind("func main() {}", "go", "func")).toBe("keyword");
+    expect(kind("fn main() {}", "rust", "fn")).toBe("keyword");
+    expect(kind('name = "a"', "toml", "name")).toBe("property");
+    expect(kind("FROM node", "dockerfile", "FROM")).toBe("keyword");
+    expect(kind("# Title\ntext", "md", "# Title\n")).toBe("keyword");
+    expect(kind("use `code` here", "markdown", "`code`")).toBe("string");
+  });
+
+  test("the file icon follows the extension, then the language, then a plain code file", () => {
+    expect(fileIconOf("save.ts", "tsx")).toBe(FileTsIcon);
+    expect(fileIconOf(undefined, "bash")).toBe(TerminalIcon);
+    expect(fileIconOf("notes.xyz", "text")).not.toBe(FileCodeIcon);
+    expect(fileIconOf("thing.unknown", "klingon")).toBe(FileCodeIcon);
+    expect(fileIconOf("src/App.TSX", "text")).not.toBe(FileCodeIcon);
+  });
+
+  test("icon replaces the file icon, and false leaves it out", () => {
+    const on = renderToStaticMarkup(<Code code="a" filename="a.ts" />);
+    const custom = renderToStaticMarkup(<Code code="a" filename="a.ts" icon={SparklesIcon} />);
+    const none = renderToStaticMarkup(<Code code="a" filename="a.ts" icon={false} />);
+    expect(on).toContain("size-4 shrink-0 text-muted-foreground");
+    expect(custom).toContain("size-4 shrink-0 text-muted-foreground");
+    expect(custom).not.toBe(on);
+    expect(none).not.toContain("size-4 shrink-0 text-muted-foreground");
   });
 });

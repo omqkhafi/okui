@@ -5533,7 +5533,7 @@
       "name": "code",
       "type": "registry:component",
       "title": "Code",
-      "description": "Source code under a header that names it, copies it, downloads it and wraps it: light syntax colors with no highlighter bundle, line numbers, marked and added or removed lines, a patch view, long sources cut to a few lines that open in place on a spring, code that is still being written and followed to its end, tabs or controls of your own in the header, a card or a soft look, always left to right in a right-to-left page.",
+      "description": "Source code under a header that names it, copies it, downloads it and wraps it: light syntax colors with no highlighter bundle, line numbers, marked and added or removed lines, a patch view, terminal output and ANSI colors, the icon of the file type, long sources cut to a few lines that open in place on a spring, code that is still being written and followed to its end, tabs or controls of your own in the header, a card or a soft look, always left to right in a right-to-left page.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -5550,7 +5550,26 @@
         "@okui/icon-copy",
         "@okui/icon-download",
         "@okui/icon-file-code",
+        "@okui/icon-file-css",
+        "@okui/icon-file-csv",
+        "@okui/icon-file-edit",
+        "@okui/icon-file-html",
+        "@okui/icon-file-js",
+        "@okui/icon-file-json",
+        "@okui/icon-file-jsx",
+        "@okui/icon-file-php",
+        "@okui/icon-file-py",
+        "@okui/icon-file-rs",
+        "@okui/icon-file-settings",
+        "@okui/icon-file-sql",
+        "@okui/icon-file-svg",
+        "@okui/icon-file-ts",
+        "@okui/icon-file-tsx",
+        "@okui/icon-file-txt",
+        "@okui/icon-file-vue",
+        "@okui/icon-file-xml",
         "@okui/icon-spinner",
+        "@okui/icon-terminal",
         "@okui/icon-text-wrap"
       ],
       "files": [
@@ -5563,6 +5582,11 @@
           "path": "registry/okui/lib/code-highlight.ts",
           "type": "registry:lib",
           "target": "lib/okui/code-highlight.ts"
+        },
+        {
+          "path": "registry/okui/lib/code-file-icon.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/code-file-icon.ts"
         }
       ]
     },
