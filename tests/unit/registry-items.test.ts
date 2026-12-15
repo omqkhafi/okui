@@ -177,6 +177,7 @@ describe("registry items", () => {
         "tool",
         "confirmation",
         "plan",
+        "terminal",
         "announcement-bar",
         "marquee",
         "beam",

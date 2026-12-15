@@ -314,6 +314,19 @@ export type PlanMessages = {
   error: string;
 };
 
+export type TerminalMessages = {
+  /** Before the command while it runs. */
+  running: string;
+  /** Before the command once it finished well. */
+  done: string;
+  /** Before the command once it exited with an error. */
+  error: string;
+  /** How it ended, with the code already written: "exit 1". */
+  exit: (code: string) => string;
+  /** Said when it ended and wrote nothing. */
+  noOutput: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1264,6 +1277,7 @@ export type Messages = {
   tool: ToolMessages;
   confirmation: ConfirmationMessages;
   plan: PlanMessages;
+  terminal: TerminalMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2379,6 +2393,13 @@ export const en: Messages = {
     done: "Done",
     error: "Failed",
   },
+  terminal: {
+    running: "Running",
+    done: "Ran",
+    error: "Failed",
+    exit: (code) => `exit ${code}`,
+    noOutput: "No output",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3335,6 +3356,13 @@ export const ar: Messages = {
     running: "جارية",
     done: "تمت",
     error: "فشلت",
+  },
+  terminal: {
+    running: "يشغّل",
+    done: "شغّل",
+    error: "فشل",
+    exit: (code) => `رمز الخروج ${code}`,
+    noOutput: "لا مخرجات",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

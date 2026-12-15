@@ -5898,6 +5898,28 @@
           "target": "components/okui/plan.tsx"
         }
       ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "A shell command an agent ran and what it wrote: one line that says what ran and how it ended, which opens once there is output, follows the end of it while it arrives with ANSI colors kept, folds when it is done and stays open for a command that failed. It runs nothing: you pass the text as it comes and the exit code when it ends.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/code",
+        "@okui/trace",
+        "@okui/icon-terminal"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/terminal.tsx",
+          "type": "registry:component",
+          "target": "components/okui/terminal.tsx"
+        }
+      ]
     }
   ]
 }
