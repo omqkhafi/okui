@@ -65,7 +65,7 @@ Accordion
 
 | Prop               | Type                                       | Default     | Description                                                                                                                            |
 | ------------------ | ------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`          | `"default" \| "outline" \| "cards"`        | `"default"` | Plain rows, one edge around the set, or a card for each item.                                                                          |
+| `variant`          | `"bare" \| "outline" \| "cards"`           | `"bare"`    | Plain rows, one edge around the set, or a card for each item.                                                                          |
 | `size`             | `"sm" \| "default" \| "lg"`                | `"default"` | The text size and the padding of every trigger and panel.                                                                              |
 | `motion`           | `"spring" \| "bouncy" \| "ease" \| "none"` | `"spring"`  | How the height of a panel travels, and with it the items below. A closing panel always uses the quick ease-out.                        |
 | `items`            | `AccordionItemData[]`                      | none        | The items as data, rendered in place of `children`.                                                                                    |
@@ -200,7 +200,7 @@ const [controller] = useState(createAccordionController);
 
 Three looks for the same parts: plain rows, one edge around the set, or a card for each item. `variant` sets it on the Accordion.
 
-### Default {/* #variant-default */}
+### Bare {/* #variant-default */}
 
 Plain rows with no line and no surface. The list sits in the flow of the page, flush with the text around it. Use it inside a Card or a page that already has a surface.
 

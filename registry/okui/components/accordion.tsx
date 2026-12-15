@@ -26,8 +26,8 @@ const SIZE = {
 } as const;
 
 const VARIANT = {
-  // A line between items and no surface: sits in the flow of the page, flush with the text.
-  default: "[--ok-ac-x:0px] [--ok-ac-y:var(--ok-ac-pad)]",
+  // Plain rows with no line and no surface: sits in the flow of the page, flush with the text.
+  bare: "[--ok-ac-x:0px] [--ok-ac-y:var(--ok-ac-pad)]",
   // One edge around the whole set, with a line between items.
   outline:
     "rounded-(--ok-radius-surface) border border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] [--ok-ac-x:calc(var(--ok-ac-pad)*1.25)] [--ok-ac-y:var(--ok-ac-pad)]",
@@ -54,7 +54,8 @@ const MOTION = {
   none: "[--ok-ac-ease:linear] [--ok-ac-dur:0ms]",
 } as const;
 
-type Variant = keyof typeof VARIANT;
+// `default` is the old name of `bare`, still accepted.
+type Variant = keyof typeof VARIANT | "default";
 type Size = keyof typeof SIZE;
 type Motion = keyof typeof MOTION;
 
@@ -99,7 +100,7 @@ type AccordionProps = Omit<
  */
 function Accordion({
   className,
-  variant = "default",
+  variant: variantProp = "bare",
   size = "default",
   motion = "spring",
   items,
@@ -109,6 +110,7 @@ function Accordion({
   onValueChange,
   ...props
 }: AccordionProps) {
+  const variant = variantProp === "default" ? "bare" : variantProp;
   const emit = useFeedback();
   // The open items before a change, to tell an opening from a closing: a controlled value is read
   // each render, an uncontrolled one is kept here.
