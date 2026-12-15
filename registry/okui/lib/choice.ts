@@ -35,7 +35,8 @@ export const CHOICE_INVALID = [
 export const CHOICE_DISABLED = "data-disabled:pointer-events-none data-disabled:opacity-50";
 
 /**
- * The box of a Checkbox or a Radio: edge, fill, states, press, nudge and a hit area of at least
+ * The box of a Checkbox or a Radio: a flat fill with no edge (a transparent border keeps its
+ * size, and under more contrast the edge comes back), states, press, nudge and a hit area of at least
  * 24 px (44 px on a coarse pointer) around a box that stays compact. The size is the inherited
  * `--ok-choice-size`, or the default one. Read-only keeps full contrast, and keeps no hover or
  * press, since it will not change.
@@ -43,11 +44,11 @@ export const CHOICE_DISABLED = "data-disabled:pointer-events-none data-disabled:
 export const CHOICE_SURFACE = [
   "ok-press ok-nudge relative inline-flex shrink-0 items-center justify-center",
   "size-(--ok-choice-size,var(--ok-choice-size-md)) [--ok-press-scale:var(--ok-press-scale-choice)]",
-  "[--ok-edge:var(--border-strong,var(--border))] border border-(--ok-edge) bg-input/30 outline-transparent",
+  "[--ok-edge:var(--border-strong,var(--border))] border border-transparent bg-foreground/45 outline-transparent contrast-more:border-(--ok-edge)",
   "transition-[transform,background-color,border-color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   CHOICE_HIT,
   "data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary",
-  "not-data-readonly:hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",
+  "not-data-readonly:hover:bg-foreground/55",
   "not-data-readonly:data-checked:hover:bg-primary/90 not-data-readonly:data-indeterminate:hover:bg-primary/90",
   "not-data-readonly:data-checked:hover:border-primary/90 not-data-readonly:data-indeterminate:hover:border-primary/90",
   CHOICE_INVALID,
