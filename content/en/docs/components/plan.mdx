@@ -48,13 +48,17 @@ It takes the props of `div`, and these.
 
 <PropsTable>
 
-| Prop                                  | Type         | Default  | Description                                                                                 |
-| ------------------------------------- | ------------ | -------- | ------------------------------------------------------------------------------------------- |
-| `steps`                               | `PlanStep[]` | required | The steps, in order.                                                                        |
-| `title`                               | `ReactNode`  | "Plan"   | The title of the plan, in the page's language by default.                                   |
-| `description`                         | `ReactNode`  | none     | What the plan is for, above the steps.                                                      |
-| `grouped`                             | `boolean`    | `false`  | Splits the steps into "To do" and "Completed". The step being worked on is among the first. |
-| `open`, `defaultOpen`, `onOpenChange` |              |          | The open state, as on Collapsible. Without them it follows the work.                        |
+| Prop                                  | Type              | Default  | Description                                                                                  |
+| ------------------------------------- | ----------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `steps`                               | `PlanStep[]`      | required | The steps, in order.                                                                         |
+| `title`                               | `ReactNode`       | "Plan"   | The title of the plan, in the page's language by default.                                    |
+| `description`                         | `ReactNode`       | none     | What the plan is for, above the steps.                                                       |
+| `grouped`                             | `boolean`         | `false`  | Splits the steps into "To do" and "Completed". The step being worked on is among the first.  |
+| `editable`                            | `boolean`         | `false`  | Lets a person move and remove the steps that have not started. Needs `onStepsChange`.        |
+| `onStepsChange`                       | `(steps) => void` | none     | Called with the whole list after a step was moved or removed. Send it back as `steps`.       |
+| `onRun`                               | `(step) => void`  | none     | Shows Run on the next step that has not started, while nothing runs, and calls this with it. |
+| `progress`                            | `boolean`         | `false`  | Draws a thin bar under the title that fills as the steps are done.                           |
+| `open`, `defaultOpen`, `onOpenChange` |                   |          | The open state, as on Collapsible. Without them it follows the work.                         |
 
 </PropsTable>
 
@@ -90,11 +94,19 @@ A step can open to more about it, and follows the work while it runs. A failed s
 
 <ComponentPreview name="plan/details" />
 
+## Edit and run {/* #edit */}
+
+With `editable` and `onStepsChange`, each step that has not started can move up or down among the ones that have not started either, and can be taken out. A step that is running, done or failed stays where it is. Every edit comes back as the whole new list, so the plan stays yours to keep. With `onRun`, the next step that has not started gets a Run button while nothing is running: it calls you with that step, and you set it to `running` and then `done`. `progress` adds a thin bar that fills as steps finish.
+
+<ComponentPreview name="plan/edit" />
+
 ## Accessibility {/* #accessibility */}
 
 - The plan is a button, with `aria-expanded` saying whether the steps show, and its progress, "2 of 4", is read with its title.
 - Every step says its state in words before its title for a screen reader ("Done: Read the tests"). The icon, the dot and the shimmer are decoration.
 - Put the turn in a [Message](/docs/components/message) with `status="streaming"` while it works, so a screen reader waits and does not announce each step as it changes.
+- The buttons of a step say what they do and to which step ("Move up: Run the tests"). After a move the focus stays on the same button, and a status says "Moved to 2 of 4" or "Step removed".
+- Run carries `data-agent-confirm`, since starting a step is for a person to allow. The bar is decoration: the progress is in words in the title.
 - Numbers are written with Western digits in both languages.
 
 ## RTL {/* #rtl */}
@@ -109,7 +121,7 @@ A plan is known before the work and has steps that wait. A Trace lists what was 
 
 ### Does Plan run the steps? {/* #faq-2 */}
 
-No. It shows a list you keep up to date. Send it again as the states change.
+No. It shows a list you keep up to date. Send it again as the states change. With `onRun` it only tells you that a person pressed Run on a step.
 
 ### Can the agent change the plan while it works? {/* #faq-3 */}
 

@@ -118,4 +118,61 @@ describe("messages", () => {
       expect(ar.plan[key]).toMatch(/[؀-ۿ]/);
     }
   });
+
+  test("plain by default: no buttons, no bar", () => {
+    const out = html(<Plan steps={STEPS} defaultOpen />);
+    expect(out).not.toContain("data-action");
+    expect(out).not.toContain("plan-progress");
+  });
+
+  const PENDING: PlanStep[] = [
+    { id: "a", title: "Read the files", status: "done" },
+    { id: "b", title: "Write the fix", status: "pending" },
+    { id: "c", title: "Run the tests", status: "pending" },
+    { id: "d", title: "Open a PR", status: "pending" },
+  ];
+
+  test("editable steps that have not started can move and be removed", () => {
+    const out = html(<Plan steps={PENDING} editable onStepsChange={() => {}} defaultOpen />);
+    expect(out.match(/data-action="remove"/g)?.length).toBe(3);
+    expect(out).toContain("Move up: Write the fix");
+    expect(out).toContain("Remove: Open a PR");
+    // The first of them cannot go up past a step that is done, and the last cannot go down.
+    expect(out).toMatch(/data-action="up"[^>]*disabled/);
+    expect(out).toMatch(/data-action="down"[^>]*disabled/);
+  });
+
+  test("a step that is done or running has no buttons", () => {
+    const out = html(<Plan steps={PENDING} editable onStepsChange={() => {}} defaultOpen />);
+    expect(out).toContain('data-step="a"');
+    const first = out.slice(out.indexOf('data-step="a"'), out.indexOf('data-step="b"'));
+    expect(first).not.toContain("data-action");
+  });
+
+  test("editing needs onStepsChange", () => {
+    expect(html(<Plan steps={PENDING} editable defaultOpen />)).not.toContain("data-action");
+  });
+
+  test("Run is on the next step only, while nothing runs, and is for a person", () => {
+    const out = html(<Plan steps={PENDING} onRun={() => {}} defaultOpen />);
+    expect(out.match(/data-action="run"/g)?.length).toBe(1);
+    expect(out).toContain("Run: Write the fix");
+    expect(out).toContain("data-agent-confirm");
+    const busy = PENDING.map((s) => (s.id === "b" ? { ...s, status: "running" as const } : s));
+    expect(html(<Plan steps={busy} onRun={() => {}} defaultOpen />)).not.toContain(
+      'data-action="run"',
+    );
+  });
+
+  test("the bar fills as the steps are done", () => {
+    const out = html(<Plan steps={PENDING} progress />);
+    expect(out).toContain("plan-progress");
+    expect(out).toContain("width:25%");
+  });
+
+  test("the buttons have words in both languages", () => {
+    expect(en.plan.moved("2", "4")).toBe("Moved to 2 of 4");
+    expect(ar.plan.removed).toBe("أُزيلت الخطوة");
+    expect(en.plan.run).toBe("Run");
+  });
 });

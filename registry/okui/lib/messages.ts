@@ -312,6 +312,16 @@ export type PlanMessages = {
   running: string;
   done: string;
   error: string;
+  /** The name of the button that runs the next step. */
+  run: string;
+  /** The names of the buttons that move a step and take it out of the plan. */
+  moveUp: string;
+  moveDown: string;
+  remove: string;
+  /** Said as a status after a step was moved: "Moved to 2 of 4". The numbers are already written. */
+  moved: (place: string, total: string) => string;
+  /** Said as a status after a step was taken out. */
+  removed: string;
 };
 
 export type TerminalMessages = {
@@ -2618,6 +2628,12 @@ export const en: Messages = {
     running: "In progress",
     done: "Done",
     error: "Failed",
+    run: "Run",
+    moveUp: "Move up",
+    moveDown: "Move down",
+    remove: "Remove",
+    moved: (place, total) => `Moved to ${place} of ${total}`,
+    removed: "Step removed",
   },
   terminal: {
     running: "Running",
@@ -3714,6 +3730,12 @@ export const ar: Messages = {
     running: "جارية",
     done: "تمت",
     error: "فشلت",
+    run: "شغّل",
+    moveUp: "انقل لأعلى",
+    moveDown: "انقل لأسفل",
+    remove: "أزل",
+    moved: (place, total) => `نُقلت إلى الموضع ${place} من ${total}`,
+    removed: "أُزيلت الخطوة",
   },
   terminal: {
     running: "يشغّل",

@@ -6343,15 +6343,21 @@
       "name": "plan",
       "type": "registry:component",
       "title": "Plan",
-      "description": "The steps an agent decides on before it starts and how far along they are: a line that says Plan, 2 of 4, which opens to the steps, each waiting, in progress, done or failed and said in words for a screen reader, with details a step can open to. It is open while work remains, folds when every step is done, keeps the reader's choice, and can split the steps into To do and Completed.",
+      "description": "The steps an agent decides on before it starts and how far along they are: a line that says Plan, 2 of 4, which opens to the steps, each waiting, in progress, done or failed and said in words for a screen reader, with details a step can open to. It is open while work remains, folds when every step is done, keeps the reader's choice, and can split the steps into To do and Completed. It can also let a person reorder and remove the steps that have not started, run the next one on a press, and draw a thin progress bar.",
       "meta": {
         "license": "Apache-2.0"
       },
       "registryDependencies": [
         "@okui/foundation",
         "@okui/trace",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-arrow-down",
+        "@okui/icon-arrow-up",
         "@okui/icon-check",
-        "@okui/icon-list-check"
+        "@okui/icon-close",
+        "@okui/icon-list-check",
+        "@okui/icon-play"
       ],
       "files": [
         {
