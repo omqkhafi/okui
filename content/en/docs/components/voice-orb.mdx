@@ -1,0 +1,110 @@
+---
+title: Voice Orb
+description: "Voice Orb is a disc that breathes while a voice conversation is live and swells with the voice level, drawn in the theme's own ink with two soft rings, following a level you give it or an analyser you own, never opening a microphone, holding still when off, and fading instead of moving under reduced motion."
+kind: component
+group: components
+order: 37.8
+category: ai
+status: beta
+item: voice-orb
+example: voice-orb/overview
+related:
+  - /docs/components/message
+  - /docs/components/loader
+  - /docs/components/context
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+In a voice conversation there is nothing to read while the model talks, and nothing to show while it listens. Voice Orb is that picture: a disc that breathes slowly when it is quiet and swells with the level of a voice.
+
+It draws, and nothing else. It never opens a microphone and never plays a sound. You give it the level, from 0 to 1, in one of two ways. `activity` takes a number, or a `MotionValue` that you update, so the orb follows without rendering the page again. `analyser` takes an `AnalyserNode` that you own, and the orb reads its loudness every frame. If you pass both, the analyser wins.
+
+`active` says whether it is listening. Off, it settles and holds still but stays on the page, so a conversation that is paused does not lose its shape. `speed` sets how fast it breathes while quiet, and `0` holds it still. `size` is 48, 96 or 160 px.
+
+It is drawn in the theme's own ink, with no color of its own, as a core and two soft rings that swell further than the core. The rings go past the box, so leave room around it.
+
+Under reduced motion it does not move: the rings fade with the level instead, so the voice is still shown.
+
+Installing it also installs Foundation, and adds `motion` to your project. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { VoiceOrb } from "@/components/okui/voice-orb";
+
+<VoiceOrb size="lg" activity={level} aria-label="Speaking" />;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop       | Type                            | Default     | Description                                                                         |
+| ---------- | ------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| `activity` | `number \| MotionValue<number>` | `0`         | How loud it is now, from 0 to 1. A motion value follows without rendering the page. |
+| `analyser` | `AnalyserNode \| null`          | `null`      | An analyser you own, read every frame. It wins over `activity`.                     |
+| `active`   | `boolean`                       | `true`      | Off, it settles and holds still but stays on the page.                              |
+| `speed`    | `number`                        | `1`         | How fast it breathes while quiet. `0` holds it still.                               |
+| `size`     | `"sm" \| "default" \| "lg"`     | `"default"` | 48, 96 or 160 px.                                                                   |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+The orb follows a level you give it. Here the level is made up, like a voice saying words.
+
+<ComponentPreview name="voice-orb/overview" />
+
+## Quiet, speaking, paused {/* #states */}
+
+With no level it breathes. At a steady level it holds its swell. Off, it settles and holds still.
+
+<ComponentPreview name="voice-orb/states" />
+
+## Three sizes {/* #sizes */}
+
+Small for a line of a toolbar, default beside a message, large for the middle of a voice screen.
+
+<ComponentPreview name="voice-orb/sizes" />
+
+## From the microphone {/* #microphone */}
+
+Pass an analyser you own and the orb follows your voice. This example asks the browser for the microphone when you press the button, and nothing leaves your device.
+
+<ComponentPreview name="voice-orb/microphone" />
+
+## Accessibility {/* #accessibility */}
+
+- Without an `aria-label` or `aria-labelledby` the orb is decoration and is hidden from assistive technology. Use that when words beside it already say the state.
+- With a name it is an image with that name. Name what it shows ("Listening", "Speaking"), and change the name when the state changes: the shape says nothing to a screen reader.
+- It does not announce changes. A state a person must hear belongs in a status line of yours.
+- Under reduced motion nothing scales or breathes, and the rings change opacity with the level.
+- In forced colors the rings are hidden and the core is drawn in the text color.
+
+## RTL {/* #rtl */}
+
+The orb is a circle, so the direction of the page changes nothing about it.
+
+## FAQ {/* #faq */}
+
+### Does Voice Orb record or play audio? {/* #faq-1 */}
+
+No. It only draws a level that you give it. Opening the microphone, reading it and playing the reply are yours.
+
+### Why a level and not the audio itself? {/* #faq-2 */}
+
+The orb needs one number per frame. A number or a motion value is cheap to produce and works with any source: a microphone, a model's audio stream, or a made-up level while you design.
+
+### Can it show that the model is thinking? {/* #faq-3 */}
+
+Keep it quiet: it breathes slowly with no voice, which reads as waiting. For a thinking line with words, use the reasoning and loading components beside it.
+
+### Can I change its color? {/* #faq-4 */}
+
+It follows the theme's primary ink, so it changes with the theme, the dark mode and the accent. Give it a `className` with a text or background color if one place needs another.

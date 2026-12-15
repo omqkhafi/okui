@@ -6539,6 +6539,24 @@
           "target": "components/okui/question.tsx"
         }
       ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "A disc that breathes while a voice conversation is live and swells with the voice level, in the theme's own ink with two soft rings. It follows a level you give it, a number or a motion value, or an analyser you own, and never opens a microphone. Off, it settles and holds still. Under reduced motion it does not move: the rings fade with the level.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "dependencies": ["motion@15.0.1"],
+      "files": [
+        {
+          "path": "registry/okui/components/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "components/okui/voice-orb.tsx"
+        }
+      ]
     }
   ]
 }
