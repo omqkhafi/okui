@@ -132,6 +132,468 @@
       "css": {
         "@layer ui-sdk, ok": {},
         "@layer ok": {
+          ":where(:root)": {
+            "--ok-beam-1": "oklch(0.7 0.2 350)",
+            "--ok-beam-2": "oklch(0.77 0.16 65)",
+            "--ok-beam-3": "oklch(0.75 0.16 160)",
+            "--ok-beam-4": "oklch(0.66 0.18 265)",
+            "--ok-beam-depth": "min(1.5rem, 32%)",
+            "--ok-beam-speed": "3200ms",
+            "--ok-beam-spread": "1rem",
+            "--ok-beam-hue": "0deg",
+            "--ok-beam-brightness": "1"
+          },
+          ":where(.dark)": {
+            "--ok-beam-strength": "0.7"
+          },
+          "[dir=\"ltr\"]": {
+            "--ok-dir": "1"
+          },
+          "[dir=\"rtl\"]": {
+            "--ok-dir": "-1"
+          },
+          ":where(.light)": {
+            "--ok-shadow-ink-fallback": "oklch(0.21 0.015 260)",
+            "--ok-shadow-k": "1",
+            "--ok-lit-glow": "white",
+            "--ok-lit-top-a": "30%",
+            "--ok-hover-quiet": "color-mix(in oklab, currentColor 3%, transparent)",
+            "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
+            "--ok-lift-a": "60%",
+            "--ok-dark": "0"
+          },
+          ":where(:root, .dark, .light, [data-ok-scope])": {
+            "--ok-shadow-ink": "var(--shadow-ink, var(--ok-shadow-ink-fallback))",
+            "--ok-shadow-2xs": "0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent), 0 1px 2px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent), 0 2px 4px -2px color-mix(in oklab, var(--ok-shadow-ink) calc(2% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-xs": "0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent), 0 1px 3px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent), 0 2px 6px -3px color-mix(in oklab, var(--ok-shadow-ink) calc(3% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-sm": "0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(7% * var(--ok-shadow-k)), transparent), 0 2px 5px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent), 0 4px 10px -3px color-mix(in oklab, var(--ok-shadow-ink) calc(5% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-md": "0 1px 3px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 4px 8px -2px color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 8px 20px -6px color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-lg": "0 2px 4px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 8px 16px -4px color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent), 0 16px 36px -10px color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-xl": "0 2px 6px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(9% * var(--ok-shadow-k)), transparent), 0 12px 24px -6px color-mix(in oklab, var(--ok-shadow-ink) calc(12% * var(--ok-shadow-k)), transparent), 0 28px 56px -14px color-mix(in oklab, var(--ok-shadow-ink) calc(16% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-2xl": "0 4px 8px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent), 0 20px 40px -10px color-mix(in oklab, var(--ok-shadow-ink) calc(15% * var(--ok-shadow-k)), transparent), 0 48px 96px -24px color-mix(in oklab, var(--ok-shadow-ink) calc(22% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-inset": "inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent), inset 0 2px 4px -1px color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent)",
+            "--ok-shadow-pressed": "0 1px 1px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent), 0 0 0 0 transparent, 0 0 0 0 transparent, inset 0 1px 2px 0 color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent)",
+            "--ok-lit": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent)",
+            "--ok-lit-bordered": "inset 0 1px 1px -0.5px color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent)"
+          },
+          "[data-ok-pointer]": {
+            "--ok-field-mark": "transparent"
+          },
+          "[data-ok-shape]": {
+            "--ok-icon-rounded": "inline",
+            "--ok-icon-sharp": "none"
+          },
+          "[data-ok-shape=\"sharp\"]": {
+            "--ok-icon-rounded": "none",
+            "--ok-icon-sharp": "inline",
+            "--ok-radius-control": "0",
+            "--ok-radius-surface": "0",
+            "--ok-radius-badge": "0",
+            "--ok-radius-avatar": "0",
+            "--ok-radius-check": "0",
+            "--ok-radius-control-xs": "0",
+            "--ok-radius-control-sm": "0",
+            "--ok-radius-control-lg": "0",
+            "--ok-radius-control-xl": "0",
+            "--ok-radius-control-2xl": "0",
+            "--ok-radius-surface-lg": "0"
+          },
+          "[data-ok-shape=\"rounded\"]": {
+            "--ok-icon-rounded": "inline",
+            "--ok-icon-sharp": "none",
+            "--ok-radius-control": "var(--ok-radius)",
+            "--ok-radius-surface": "min(var(--ok-radius), 1rem)",
+            "--ok-radius-badge": "calc(var(--ok-radius) / 2)",
+            "--ok-radius-avatar": "var(--ok-radius)",
+            "--ok-radius-check": "min(calc(var(--ok-radius) / 3), 0.375rem)",
+            "--ok-radius-control-xs": "var(--ok-radius-control)",
+            "--ok-radius-control-sm": "var(--ok-radius-control)",
+            "--ok-radius-control-lg": "var(--ok-radius-control)",
+            "--ok-radius-control-xl": "var(--ok-radius-control)",
+            "--ok-radius-control-2xl": "var(--ok-radius-control)",
+            "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)"
+          },
+          "[data-ok-mirror]": {
+            "scale": "var(--ok-dir) 1",
+            "transform-origin": "center"
+          },
+          "[data-mirror] [data-ok-mirror]": {
+            "scale": "none"
+          },
+          "[data-ok-icon]": {
+            "stroke-width": "var(--ok-icon-stroke)"
+          },
+          "[data-ok-element] > svg": {
+            "width": "100% !important",
+            "height": "100% !important",
+            "margin": "0 !important",
+            "rotate": "none !important",
+            "translate": "none !important"
+          },
+          "[data-ok-element] > svg:not([data-ok-mirror])": {
+            "scale": "none !important"
+          },
+          "[data-ok-element] > svg, [data-ok-element] > svg :where(path, circle, ellipse, rect, line, polyline, polygon)": {
+            "stroke-width": "var(--ok-icon-stroke)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            ":where(:root)": {
+              "--ok-dur-press": "1ms !important",
+              "--ok-dur-hover": "1ms !important",
+              "--ok-dur-popover": "1ms !important",
+              "--ok-dur-menu": "1ms !important",
+              "--ok-dur-modal": "1ms !important",
+              "--ok-dur-ripple": "1ms !important",
+              "--ok-dur-swap-in": "1ms !important",
+              "--ok-dur-swap-out": "1ms !important",
+              "--ok-dur-shake": "1ms !important",
+              "--ok-dur-draw": "1ms !important",
+              "--ok-dur-nudge": "1ms !important",
+              "--ok-dur-switch": "1ms !important",
+              "--ok-dur-check": "1ms !important",
+              "--ok-dur-flash": "1ms !important",
+              "--ok-dur-morph": "1ms !important",
+              "--ok-dur-morph-out": "1ms !important",
+              "--ok-dur-morph-delay": "1ms !important",
+              "--ok-stagger-step": "0ms !important",
+              "--ok-press-scale": "1 !important",
+              "--ok-press-scale-surface": "1 !important",
+              "--ok-press-scale-choice": "1 !important",
+              "--ok-switch-squish": "1 !important",
+              "--ok-spinner-speed": "2400ms !important"
+            }
+          },
+          "@media (prefers-contrast: more)": {
+            ":where(:root)": {
+              "--ok-ring-width": "4px",
+              "--ok-ring-offset": "3px"
+            },
+            ":where(:root, .dark, .light)": {
+              "--ok-shadow-k": "1.6"
+            },
+            ":where(.dark)": {
+              "--ok-shadow-k": "3",
+              "--ok-lit-top-a": "24%"
+            }
+          },
+          "@media (forced-colors: active)": {
+            ":where(:root)": {
+              "--ok-ring-color": "Highlight"
+            },
+            ".ok-beam, .ok-wave-haze, .ok-wave-front": {
+              "display": "none"
+            },
+            ":where(:root, .dark, .light, [data-ok-scope])": {
+              "--ok-shadow-2xs": "0 0 transparent",
+              "--ok-shadow-xs": "0 0 transparent",
+              "--ok-shadow-sm": "0 0 transparent",
+              "--ok-shadow-md": "0 0 transparent",
+              "--ok-shadow-lg": "0 0 transparent",
+              "--ok-shadow-xl": "0 0 transparent",
+              "--ok-shadow-2xl": "0 0 transparent",
+              "--ok-shadow-inset": "0 0 transparent",
+              "--ok-shadow-pressed": "0 0 transparent",
+              "--ok-lit": "0 0 transparent",
+              "--ok-lit-bordered": "0 0 transparent"
+            }
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            ":where(:root, .dark, .light, [data-ok-scope])": {
+              "--ok-lit": "0 0 transparent",
+              "--ok-lit-bordered": "0 0 transparent"
+            }
+          },
+          "@keyframes ok-spin": {
+            "to": {
+              "rotate": "360deg"
+            }
+          },
+          "@keyframes ok-shimmer": {
+            "from": {
+              "transform": "translateX(calc(var(--ok-dir) * -100%))"
+            },
+            "to": {
+              "transform": "translateX(calc(var(--ok-dir) * 100%))"
+            }
+          },
+          "@keyframes ok-pulse": {
+            "50%": {
+              "opacity": "var(--ok-pulse-min)"
+            }
+          },
+          "@keyframes ok-skeleton-rise": {
+            "from": {
+              "opacity": "0",
+              "transform": "translateY(4px)"
+            }
+          },
+          "@keyframes ok-reveal": {
+            "from": {
+              "opacity": "0"
+            },
+            "to": {
+              "opacity": "1"
+            }
+          },
+          "@keyframes ok-loader-dot": {
+            "0%, 80%, 100%": {
+              "transform": "scale(0.55)",
+              "opacity": "0.45"
+            },
+            "40%": {
+              "transform": "scale(1)",
+              "opacity": "1"
+            }
+          },
+          "@keyframes ok-loader-bar": {
+            "0%, 100%": {
+              "transform": "scaleY(0.4)",
+              "opacity": "0.5"
+            },
+            "50%": {
+              "transform": "scaleY(1)",
+              "opacity": "1"
+            }
+          },
+          "@keyframes ok-draw": {
+            "from": {
+              "stroke-dashoffset": "var(--ok-draw-length)"
+            },
+            "to": {
+              "stroke-dashoffset": "0"
+            }
+          },
+          "@keyframes ok-shake": {
+            "15%, 45%, 75%": {
+              "translate": "calc(var(--ok-shake-distance) * -1) 0"
+            },
+            "30%, 60%, 90%": {
+              "translate": "var(--ok-shake-distance) 0"
+            }
+          },
+          "@keyframes ok-roll-in": {
+            "from": {
+              "opacity": "0",
+              "translate": "0 0.5em"
+            },
+            "to": {
+              "opacity": "1",
+              "translate": "0 0"
+            }
+          },
+          "@keyframes ok-rise-in": {
+            "from": {
+              "opacity": "0",
+              "translate": "0 0.5rem"
+            }
+          },
+          "@keyframes ok-slide-in": {
+            "from": {
+              "opacity": "0",
+              "translate": "calc(1rem * var(--ok-slide-sign, 1)) 0"
+            }
+          },
+          "@keyframes ok-flash": {
+            "from": {
+              "opacity": "var(--ok-flash-opacity)"
+            },
+            "to": {
+              "opacity": "0"
+            }
+          },
+          ":where(:root, .dark, .light)": {
+            "--ok-beam-strength": "0.6"
+          },
+          ".ok-beam[data-tone=\"mono\"], .ok-wave[data-tone=\"mono\"]": {
+            "--ok-beam-1": "var(--foreground)",
+            "--ok-beam-2": "var(--foreground)",
+            "--ok-beam-3": "var(--foreground)",
+            "--ok-beam-4": "var(--foreground)"
+          },
+          ".ok-beam[data-tone=\"ocean\"], .ok-wave[data-tone=\"ocean\"]": {
+            "--ok-beam-1": "oklch(0.65 0.17 255)",
+            "--ok-beam-2": "oklch(0.75 0.12 215)",
+            "--ok-beam-3": "oklch(0.74 0.12 185)",
+            "--ok-beam-4": "oklch(0.58 0.19 275)"
+          },
+          ".ok-beam[data-tone=\"sunset\"], .ok-wave[data-tone=\"sunset\"]": {
+            "--ok-beam-1": "oklch(0.65 0.22 15)",
+            "--ok-beam-2": "oklch(0.71 0.19 45)",
+            "--ok-beam-3": "oklch(0.8 0.16 75)",
+            "--ok-beam-4": "oklch(0.62 0.2 325)"
+          },
+          ".ok-beam[data-tone=\"forest\"], .ok-wave[data-tone=\"forest\"]": {
+            "--ok-beam-1": "oklch(0.6 0.13 155)",
+            "--ok-beam-2": "oklch(0.72 0.16 135)",
+            "--ok-beam-3": "oklch(0.8 0.15 110)",
+            "--ok-beam-4": "oklch(0.66 0.1 180)"
+          },
+          ".ok-beam[data-tone=\"candy\"], .ok-wave[data-tone=\"candy\"]": {
+            "--ok-beam-1": "oklch(0.72 0.2 355)",
+            "--ok-beam-2": "oklch(0.74 0.18 320)",
+            "--ok-beam-3": "oklch(0.8 0.11 225)",
+            "--ok-beam-4": "oklch(0.86 0.13 95)"
+          },
+          ".ok-beam[data-tone=\"ice\"], .ok-wave[data-tone=\"ice\"]": {
+            "--ok-beam-1": "oklch(0.83 0.07 225)",
+            "--ok-beam-2": "oklch(0.74 0.11 240)",
+            "--ok-beam-3": "oklch(0.89 0.05 200)",
+            "--ok-beam-4": "oklch(0.7 0.09 265)"
+          },
+          ".ok-beam[data-tone=\"gold\"], .ok-wave[data-tone=\"gold\"]": {
+            "--ok-beam-1": "oklch(0.68 0.13 65)",
+            "--ok-beam-2": "oklch(0.8 0.15 85)",
+            "--ok-beam-3": "oklch(0.89 0.12 97)",
+            "--ok-beam-4": "oklch(0.75 0.14 75)"
+          },
+          ".ok-beam[data-tone=\"success\"], .ok-wave[data-tone=\"success\"]": {
+            "--ok-beam-1": "var(--success)",
+            "--ok-beam-2": "var(--success)",
+            "--ok-beam-3": "var(--success)",
+            "--ok-beam-4": "var(--success)"
+          },
+          ".ok-beam[data-tone=\"warning\"], .ok-wave[data-tone=\"warning\"]": {
+            "--ok-beam-1": "var(--warning)",
+            "--ok-beam-2": "var(--warning)",
+            "--ok-beam-3": "var(--warning)",
+            "--ok-beam-4": "var(--warning)"
+          },
+          ".ok-beam[data-tone=\"destructive\"], .ok-wave[data-tone=\"destructive\"]": {
+            "--ok-beam-1": "var(--destructive)",
+            "--ok-beam-2": "var(--destructive)",
+            "--ok-beam-3": "var(--destructive)",
+            "--ok-beam-4": "var(--destructive)"
+          },
+          ".ok-wave": {
+            "position": "relative",
+            "isolation": "isolate",
+            "border-radius": "inherit"
+          },
+          ".ok-wave[data-running]": {
+            "overflow": "clip"
+          },
+          ".ok-wave-stack": {
+            "display": "grid"
+          },
+          ".ok-wave-screen": {
+            "grid-area": "1 / 1",
+            "min-inline-size": "0",
+            "outline": "none"
+          },
+          ".ok-wave-haze, .ok-wave-front": {
+            "position": "absolute",
+            "inset": "0",
+            "pointer-events": "none"
+          },
+          ".ok-wave-front": {
+            "inline-size": "100%",
+            "block-size": "100%",
+            "opacity": "0"
+          },
+          ".ok-beam": {
+            "position": "absolute",
+            "inset": "0",
+            "overflow": "clip",
+            "border-radius": "inherit",
+            "pointer-events": "none",
+            "container-type": "size",
+            "opacity": "var(--ok-beam-strength)",
+            "filter": "hue-rotate(var(--ok-beam-hue)) brightness(var(--ok-beam-brightness))",
+            "transition": "opacity var(--ok-dur-modal) var(--ok-ease-out)",
+            "mask-image": "linear-gradient( rgb(255 255 255 / 70%), rgb(255 255 255 / 28%) calc(var(--ok-beam-depth) / 2), transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2), rgb(255 255 255 / 70%) ), linear-gradient( 90deg, rgb(255 255 255 / 70%), rgb(255 255 255 / 28%) calc(var(--ok-beam-depth) / 2), transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2), rgb(255 255 255 / 70%) )"
+          },
+          ".ok-beam::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inline-size": "150cqmax",
+            "block-size": "150cqmax",
+            "inset-block-start": "calc(50cqh - 75cqmax)",
+            "inset-inline-start": "calc(50cqw - 75cqmax)",
+            "background": "linear-gradient( 90deg, var(--ok-beam-1), var(--ok-beam-2), var(--ok-beam-3), var(--ok-beam-4) )"
+          },
+          ".ok-beam:is([data-slot=\"button-content\"] > *)": {
+            "border-radius": "var(--ok-radius-self, var(--ok-radius-control))"
+          },
+          ".ok-beam[data-motion=\"pulse\"][data-shape=\"edge\"]:not([data-active=\"false\"])": {
+            "opacity": "calc(var(--ok-beam-strength) * 0.65)"
+          },
+          ".ok-beam[data-shape=\"small\"]": {
+            "--ok-beam-depth": "min(0.5rem, 40%)"
+          },
+          ".ok-beam[data-shape=\"line\"]": {
+            "--ok-beam-depth": "min(2rem, 70%)",
+            "mask-image": "linear-gradient( transparent calc(100% - var(--ok-beam-depth)), rgb(255 255 255 / 28%) calc(100% - var(--ok-beam-depth) / 2), white )"
+          },
+          ".ok-beam[data-shape=\"line\"]::before": {
+            "inline-size": "60cqw",
+            "block-size": "100cqh",
+            "inset-block-start": "0",
+            "inset-inline-start": "20cqw",
+            "background": "radial-gradient(18% 60% at 18% 100%, var(--ok-beam-1), transparent), radial-gradient(20% 100% at 42% 100%, var(--ok-beam-2), transparent), radial-gradient(17% 70% at 64% 100%, var(--ok-beam-3), transparent), radial-gradient(20% 85% at 82% 100%, var(--ok-beam-4), transparent)"
+          },
+          ".ok-beam[data-shape=\"outer\"]": {
+            "overflow": "visible",
+            "mask-image": "none"
+          },
+          ".ok-beam[data-shape=\"outer\"]::before": {
+            "inline-size": "auto",
+            "block-size": "auto",
+            "inset": "0",
+            "border-radius": "inherit",
+            "background": "none",
+            "box-shadow": "0 calc(var(--ok-beam-spread) / -4) var(--ok-beam-spread) var(--ok-beam-1), calc(var(--ok-beam-spread) / 4) 0 var(--ok-beam-spread) var(--ok-beam-2), 0 calc(var(--ok-beam-spread) / 4) var(--ok-beam-spread) var(--ok-beam-3), calc(var(--ok-beam-spread) / -4) 0 var(--ok-beam-spread) var(--ok-beam-4)"
+          },
+          ".ok-beam[data-texture=\"dither\"]:not([data-shape=\"small\"])": {
+            "--ok-beam-depth": "min(2.75rem, 55%)"
+          },
+          ".ok-beam[data-texture=\"dither\"]": {
+            "opacity": "1",
+            "mask-image": "radial-gradient(circle, white 1.4px, transparent 1.8px), linear-gradient( white, transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), white ), linear-gradient( 90deg, white, transparent var(--ok-beam-depth) calc(100% - var(--ok-beam-depth)), white )",
+            "mask-size": "4px 4px, 100% 100%, 100% 100%",
+            "mask-composite": "intersect, add, add"
+          },
+          ".ok-beam[data-texture=\"dither\"][data-shape=\"line\"]": {
+            "mask-image": "radial-gradient(circle, white 1.4px, transparent 1.8px), linear-gradient(transparent calc(100% - var(--ok-beam-depth)), white)",
+            "mask-size": "4px 4px, 100% 100%",
+            "mask-composite": "intersect, add"
+          },
+          ".ok-beam[data-active=\"false\"]": {
+            "opacity": "0"
+          },
+          ".ok-beam[data-once]": {
+            "animation": "ok-beam-once var(--ok-beam-speed) linear both"
+          },
+          ".ok-beam[data-finish]": {
+            "opacity": "var(--ok-beam-strength)",
+            "mask-image": "none",
+            "animation": "ok-beam-once var(--ok-beam-speed) linear both"
+          },
+          ".ok-beam[data-finish=\"fall\"]": {
+            "opacity": "1",
+            "mask-image": "radial-gradient(circle, white 1.2px, transparent 1.8px)",
+            "mask-size": "5px 5px"
+          },
+          ".ok-beam[data-finish]::before": {
+            "inline-size": "100cqw",
+            "block-size": "100cqh",
+            "inset-block-start": "0",
+            "inset-inline-start": "0",
+            "background": "var(--ok-beam-2)",
+            "opacity": "0.35"
+          },
+          "@keyframes ok-beam-once": {
+            "0%, 100%": {
+              "opacity": "0"
+            },
+            "18%, 68%": {
+              "opacity": "var(--ok-beam-strength)"
+            }
+          },
+          "@keyframes ok-bar-grow": {
+            "from": {
+              "inline-size": "0"
+            }
+          },
           "[data-slot], [data-slot] *": {
             "scrollbar-width": "none"
           },
