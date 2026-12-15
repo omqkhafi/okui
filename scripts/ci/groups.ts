@@ -442,6 +442,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   confirmation: ["a11y"],
   plan: ["a11y"],
   terminal: ["a11y"],
+  "stack-trace": ["a11y"],
   waterfall: ["a11y"],
 };
 

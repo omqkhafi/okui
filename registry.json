@@ -5920,6 +5920,35 @@
           "target": "components/okui/terminal.tsx"
         }
       ]
+    },
+    {
+      "name": "stack-trace",
+      "type": "registry:component",
+      "title": "Stack Trace",
+      "description": "An error and where it came from: one line with its name and message that opens to the frames of its stack, your own frames in full, the ones from packages, the runtime and the bundler folded into a line each, a frame that can lead to its file and line, and a button that copies the whole stack. It reads V8, Firefox and Safari stacks and runs nothing.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/trace",
+        "@okui/icon-check",
+        "@okui/icon-copy"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/stack-trace.tsx",
+          "type": "registry:component",
+          "target": "components/okui/stack-trace.tsx"
+        },
+        {
+          "path": "registry/okui/lib/stack-trace.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/stack-trace.ts"
+        }
+      ]
     }
   ]
 }

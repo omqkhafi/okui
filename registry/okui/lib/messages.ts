@@ -327,6 +327,23 @@ export type TerminalMessages = {
   noOutput: string;
 };
 
+export type StackTraceMessages = {
+  /** After the error's title: "12 frames". */
+  frames: (count: number) => string;
+  /** The button that shows a run of frames from packages and the runtime. */
+  showInternal: (count: number) => string;
+  /** The same button once they show. */
+  hideInternal: (count: number) => string;
+  /** The button that copies the whole stack, and what it says after. */
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  /** Said for a screen reader before the error: the title does not say it failed. */
+  error: string;
+  /** Said when the text had no frames. */
+  noFrames: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1278,6 +1295,7 @@ export type Messages = {
   confirmation: ConfirmationMessages;
   plan: PlanMessages;
   terminal: TerminalMessages;
+  stackTrace: StackTraceMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -1296,6 +1314,17 @@ const count = (locale: "ar" | "en") => {
 
 const arCount = count("ar");
 const enCount = count("en");
+
+// "1 frame", "12 frames", with the Arabic forms of one, two, three to ten, and eleven and more.
+const enFrames = (n: number) => `${enCount.format(n)} ${n === 1 ? "frame" : "frames"}`;
+// `object` is for a noun that is the object of a verb ("show two frames"), where two is "إطارين".
+const arFrames = (n: number, object = false) => {
+  const category = arCount.category(n);
+  if (category === "one") return "إطار واحد";
+  if (category === "two") return object ? "إطارين" : "إطاران";
+  if (category === "few") return `${arCount.format(n)} إطارات`;
+  return `${arCount.format(n)} إطارًا`;
+};
 
 // "1 task", "3 tasks", with the Arabic forms of one, two, three to ten, and eleven and more.
 const enTasks = (n: number) => `${enCount.format(n)} ${n === 1 ? "task" : "tasks"}`;
@@ -2400,6 +2429,16 @@ export const en: Messages = {
     exit: (code) => `exit ${code}`,
     noOutput: "No output",
   },
+  stackTrace: {
+    frames: (count) => enFrames(count),
+    showInternal: (count) => `Show ${enFrames(count)} from libraries`,
+    hideInternal: (count) => `Hide ${enFrames(count)} from libraries`,
+    copy: "Copy stack",
+    copied: "Copied",
+    copyFailed: "Could not copy",
+    error: "Error",
+    noFrames: "No frames were written",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3363,6 +3402,16 @@ export const ar: Messages = {
     error: "فشل",
     exit: (code) => `رمز الخروج ${code}`,
     noOutput: "لا مخرجات",
+  },
+  stackTrace: {
+    frames: (count) => arFrames(count),
+    showInternal: (count) => `إظهار ${arFrames(count, true)} من المكتبات`,
+    hideInternal: (count) => `إخفاء ${arFrames(count, true)} من المكتبات`,
+    copy: "نسخ المكدّس",
+    copied: "نُسخ",
+    copyFailed: "تعذّر النسخ",
+    error: "خطأ",
+    noFrames: "لم تُكتب إطارات",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

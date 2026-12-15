@@ -1,0 +1,123 @@
+---
+title: Stack Trace
+nav: Stack Trace
+description: "Stack Trace هو خطأ ومن أين جاء، سطر واحد باسمه ورسالته يُفتح على إطارات مكدّسه، وإطاراتك أنت مسرودة كاملة، وإطارات الحزم والبيئة والمُجمِّع مطوية في سطر لكل مجموعة، وإطار يستطيع أن يقود إلى ملفه وسطره، وزر ينسخ المكدّس كله، يقرأ مكدّسات V8 وFirefox وSafari دون أن يشغّل هو شيئًا."
+kind: component
+group: components
+order: 38.6
+category: display
+status: beta
+item: stack-trace
+example: stack-trace/overview
+related:
+  - /docs/components/trace
+  - /docs/components/tool
+  - /docs/components/terminal
+  - /docs/patterns/chat
+---
+
+## الاستخدام {/* #usage */}
+
+حين تفشل أداة يأتي خطؤها بمكدّس، والمكدّس طويل: أكثره React وNode والمُجمِّع، والإطار الذي يهمّ في مكان ما في الوسط. يعرض Stack Trace الخطأ سطرًا، «TypeError: Cannot read properties of undefined»، ويُبقي الإطارات خلف ضغطة. افتحه فإطاراتك مسرودة كاملة، وكل مجموعة إطارات من المكتبات سطر واحد («إظهار 4 إطارات من المكتبات»)، والإطار منك يستطيع أن يقود إلى ملفه.
+
+تمرّر `error`: نص `stack`، أو الخطأ بـ `name` و`message` و`stack`. لا يُشغَّل شيء ولا يُجلب شيء. والسطر الأول من النص قبل أول إطار هو الاسم والرسالة؛ ورسالة من عدة أسطر تُعرض كاملة حين يُفتح السطر.
+
+أي الإطارات ليست لك يقرّره `internal`. افتراضيًا الإطار في `node_modules` أو في وحدات `node:` و`bun:` أو في ملفات المُجمِّع نفسه أو في شيفرة أصلية ليس لك. ومكدّس ليس فيه شيء لك يُسرد كاملًا، فلا تكون قائمة فارغة تخفي ما هو موجود.
+
+يثبّت تثبيته معه Foundation وButton وIcon و[Trace](/docs/components/trace) الذي يرسم السطر والمطويّ، والمحلّل في `lib/okui/stack-trace.ts`. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون.
+
+<Callout type="warning" title="أرسل المكدّسات حيث تكون آمنة">
+  يذكر المكدّس ملفات خادمك ومجلداته. أرسله إلى الصفحة في التطوير، أو إلى من يُفترض أن يراه، وأرسل
+  رسالة قصيرة في الإنتاج.
+</Callout>
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+```tsx
+import { StackTrace } from "@/components/okui/stack-trace";
+
+<StackTrace error={error.stack ?? String(error)} />;
+```
+
+ويمكن استعمال المحلّل وحده:
+
+```ts
+import { parseStack } from "@/lib/okui/stack-trace";
+
+const { name, message, frames } = parseStack(error.stack ?? "");
+// frames[0]: { fn: "getUser", file: "/app/src/users.ts", line: 42, column: 17, internal: false }
+```
+
+## مرجع الواجهة {/* #api */}
+
+يأخذ خصائص `div` وهذه.
+
+<PropsTable>
+
+| Prop                                  | Type                                    | Default | Description                                                             |
+| ------------------------------------- | --------------------------------------- | ------- | ----------------------------------------------------------------------- |
+| `error`                               | `string \| { name?, message?, stack? }` | مطلوب   | نص `stack` بسطره الأول، أو الخطأ. وما أُعطي من `name` أو `message` يغلب. |
+| `frameHref`                           | `(frame) => string \| undefined`        | بلا     | العنوان الذي يقود إليه إطارك، مثل رابط محرّر. والإطار بلا عنوان نص.      |
+| `onFrameClick`                        | `(frame) => void`                       | بلا     | يُستدعى حين يُضغط إطارك إن لم يعطِ `frameHref` عنوانًا له.                  |
+| `internal`                            | `(frame) => boolean`                    | مدمجة   | أي الإطارات ليست لك. يستبدل القاعدة الافتراضية.                         |
+| `foldInternal`                        | `boolean`                               | `true`  | يطوي كل مجموعة إطارات ليست لك. وإيقافه يسرد كل الإطارات.                |
+| `open`، `defaultOpen`، `onOpenChange` |                                         |         | حالة الفتح، كما في Collapsible. ويبدأ مغلقًا.                            |
+
+</PropsTable>
+
+والإطار `{ raw, fn?, file?, line?, column?, native, internal }`. و`parseStack(text, internal?)` يعيد `{ name, message, frames }` و`isInternalFrame(frame)` هي القاعدة الافتراضية.
+
+## نظرة عامة {/* #overview */}
+
+الخطأ هو السطر، مع عدد الإطارات. افتحه: إطارات شيفرتك كاملة، وإطارات المكتبات مطوية، وزر ينسخ المكدّس كله.
+
+<ComponentPreview name="stack-trace/overview" />
+
+## إطارات تقود إلى مكان {/* #links */}
+
+مرّر `frameHref` فيصير كل إطار منك رابطًا، وهكذا يدخل رابط محرّر أو عارض شيفرتك. و`onFrameClick` يفعل الشيء نفسه بزر. وتبقى إطارات المكتبات نصًّا عاديًا، لأن ملفاتها ليست حيث تصلح شيئًا.
+
+<ComponentPreview name="stack-trace/links" />
+
+## كل الإطارات {/* #all */}
+
+اضبط `foldInternal` على false لسرد كل الإطارات بالترتيب، أو مرّر `internal` لتقرّر بنفسك أيها ليس لك.
+
+<ComponentPreview name="stack-trace/all" />
+
+## مكدّسات المتصفحات {/* #browsers */}
+
+يكتب Firefox وSafari `name@file:line:column` حيث يكتب V8 `at name (file:line:column)`. وكلتاهما تُقرآن، والإطار من شيفرة أصلية يُعلَّم ويُطوى.
+
+<ComponentPreview name="stack-trace/browsers" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- السطر زر بـ `aria-expanded`، ويبدأ عنوانه بـ«خطأ:» لقارئ الشاشة، فالفشل بكلمات وليس بالأيقونة وحدها.
+- مجموعة إطارات المكتبات زر بـ `aria-expanded` يقول كم إطارًا فيه.
+- الإطارات قائمة. والإطار الذي يقود إلى مكان رابط أو زر اسمه ملفه وسطره.
+- زر النسخ يقول «نُسخ» أو «تعذّر النسخ» في تسميته، فتُقرأ النتيجة.
+
+## اتجاه الكتابة {/* #rtl */}
+
+ينقلب السطر وسهمه مع الصفحة، وتتبع الرسالة اتجاه نصها. والإطارات دائمًا من اليسار إلى اليمين، بمساراتها، حتى في صفحة عربية.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### هل يلتقط Stack Trace الأخطاء؟ {/* #faq-1 */}
+
+لا. يعرض نص خطأ عندك أصلًا. مرّر ما يحمله الخطأ.
+
+### كيف يقرّر أي الإطارات لي؟ {/* #faq-2 */}
+
+بملفها: الحزم والبيئة والمُجمِّع ليست لك. ومرّر `internal` لقاعدة من عندك، مثل إبقاء حزمة فريقك ظاهرة.
+
+### هل يعرض الشيفرة حول الإطار؟ {/* #faq-3 */}
+
+ليس وحده، لأن المكدّس لا يحمل الشيفرة. اربط الإطار بمحرّرك أو عارضك بـ `frameHref`، أو اعرض الشيفرة بجانبه بـ Code.
+
+### هل هو لأخطاء الوكيل فقط؟ {/* #faq-4 */}
+
+لا. يقرأ أي خطأ. صُنع لأداة فشلت في محادثة، بجانب [Tool](/docs/components/tool)، لكنه يصلح لصفحة تعرض خطأ أيضًا.

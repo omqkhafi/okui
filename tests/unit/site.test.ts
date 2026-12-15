@@ -379,6 +379,7 @@ describe("navigation and search", () => {
         "/docs/components/confirmation",
         "/docs/components/plan",
         "/docs/components/terminal",
+        "/docs/components/stack-trace",
         "/docs/components/line-chart",
         "/docs/components/area-chart",
         "/docs/components/bar-chart",
