@@ -13,7 +13,7 @@ import { TranslateIcon } from "@/lib/okui/icons/translate";
 import { VolumeHighIcon } from "@/lib/okui/icons/volume-high";
 import { VolumeOffIcon } from "@/lib/okui/icons/volume-off";
 
-import { GithubMark } from "../brand-marks";
+import { GithubStrokeMark } from "../brand-marks";
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { REPO_URL } from "../../_lib/site";
@@ -78,7 +78,7 @@ export function HeaderTools({ locale, languageHref }: { locale: Locale; language
         </ToolbarButton>
         <ToolbarLink label={m.repository} href={REPO_URL}>
           <Icon>
-            <GithubMark outline />
+            <GithubStrokeMark />
           </Icon>
         </ToolbarLink>
       </Toolbar>
