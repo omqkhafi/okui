@@ -46,7 +46,7 @@ export default function CodeUseFileExample() {
           {shared ? "Link copied" : "Not shared yet"}
         </p>
         <Button
-          variant="secondary"
+          variant="ghost"
           onClick={() => {
             setShared(true);
             setFlash((count) => count + 1);

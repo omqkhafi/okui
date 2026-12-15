@@ -51,7 +51,7 @@ export default function AttachmentOverviewExample() {
       </CardContent>
       {files.length < FILES.length ? (
         <CardFooter>
-          <Button variant="secondary" size="sm" onClick={() => setFiles(FILES)}>
+          <Button variant="ghost" size="sm" onClick={() => setFiles(FILES)}>
             Start over
           </Button>
         </CardFooter>

@@ -54,12 +54,7 @@ export default function MessageScrollerJumpExample() {
       </CardContent>
       <CardFooter className="flex-wrap gap-2">
         {[1, 5, 10].map((n) => (
-          <Button
-            key={n}
-            variant="secondary"
-            size="sm"
-            onClick={() => scroller.scrollToItem(`j${n}`)}
-          >
+          <Button key={n} variant="ghost" size="sm" onClick={() => scroller.scrollToItem(`j${n}`)}>
             Go to turn {n}
           </Button>
         ))}

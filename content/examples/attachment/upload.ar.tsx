@@ -57,7 +57,7 @@ export default function AttachmentUploadExample() {
       </CardContent>
       <CardFooter>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           onClick={() => {
             setProgress(0);

@@ -32,7 +32,7 @@ export default function ContextGrowingExample() {
         />
       </CardContent>
       <CardFooter className="gap-2">
-        <Button variant="secondary" size="sm" onClick={() => setUsed((value) => value + 20_000)}>
+        <Button variant="ghost" size="sm" onClick={() => setUsed((value) => value + 20_000)}>
           Add 20K tokens
         </Button>
         <Button variant="ghost" size="sm" onClick={() => setUsed(110_000)}>

@@ -46,7 +46,7 @@ export default function CodeUseFileExample() {
           {shared ? "نُسخ الرابط" : "لم يُشارَك بعد"}
         </p>
         <Button
-          variant="secondary"
+          variant="ghost"
           onClick={() => {
             setShared(true);
             setFlash((count) => count + 1);

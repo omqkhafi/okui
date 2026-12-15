@@ -49,7 +49,7 @@ export default function ConfirmationOverviewExample() {
       </CardContent>
       {answer !== "asking" ? (
         <CardFooter>
-          <Button variant="secondary" size="sm" onClick={() => setAnswer("asking")}>
+          <Button variant="ghost" size="sm" onClick={() => setAnswer("asking")}>
             اسأل مجددًا
           </Button>
         </CardFooter>

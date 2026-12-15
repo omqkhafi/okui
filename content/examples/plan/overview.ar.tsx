@@ -62,7 +62,7 @@ export default function PlanOverviewExample() {
         />
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={start} disabled={busy}>
+        <Button variant="ghost" size="sm" onClick={start} disabled={busy}>
           {busy ? "يعمل…" : position < 0 ? "ابدأ" : "ابدأ من جديد"}
         </Button>
       </CardFooter>

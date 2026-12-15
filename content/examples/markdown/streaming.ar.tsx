@@ -56,7 +56,7 @@ export default function MarkdownStreamingExample() {
       </CardContent>
       <CardFooter>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           onClick={() => {
             setLength(0);

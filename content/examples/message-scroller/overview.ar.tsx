@@ -85,7 +85,7 @@ export default function MessageScrollerOverviewExample() {
         </MessageScroller>
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={ask} disabled={busy}>
+        <Button variant="ghost" size="sm" onClick={ask} disabled={busy}>
           {busy ? "جارٍ الرد…" : "اسأل"}
         </Button>
       </CardFooter>

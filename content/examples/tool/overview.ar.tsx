@@ -55,7 +55,7 @@ export default function ToolOverviewExample() {
         ) : null}
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={run} disabled={busy}>
+        <Button variant="ghost" size="sm" onClick={run} disabled={busy}>
           {busy ? "يشغّل…" : state ? "شغّل مجددًا" : "شغّل"}
         </Button>
       </CardFooter>

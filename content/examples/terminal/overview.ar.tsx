@@ -63,7 +63,7 @@ export default function TerminalOverviewExample() {
         ) : null}
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={run} disabled={running}>
+        <Button variant="ghost" size="sm" onClick={run} disabled={running}>
           {running ? "يعمل…" : shown < 0 ? "شغّل" : "شغّل مجددًا"}
         </Button>
       </CardFooter>

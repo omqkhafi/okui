@@ -79,7 +79,7 @@ export default function ReasoningAnswerNowExample() {
         ) : null}
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={ask} disabled={running}>
+        <Button variant="ghost" size="sm" onClick={ask} disabled={running}>
           اسأل
         </Button>
       </CardFooter>

@@ -50,7 +50,7 @@ export default function MarkerConversationExample() {
       </CardContent>
       <CardFooter>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           disabled={step >= 2}
           onClick={() => setStep((value) => value + 1)}

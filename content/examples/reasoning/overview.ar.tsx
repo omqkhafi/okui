@@ -88,7 +88,7 @@ export default function ReasoningOverviewExample() {
         )}
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={ask} disabled={busy}>
+        <Button variant="ghost" size="sm" onClick={ask} disabled={busy}>
           {busy ? "يفكّر…" : phase === "idle" ? "اسأل" : "اسأل مجددًا"}
         </Button>
       </CardFooter>

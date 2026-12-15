@@ -66,7 +66,7 @@ export default function ConfirmationAlwaysExample() {
         ))}
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={ask} disabled={waiting}>
+        <Button variant="ghost" size="sm" onClick={ask} disabled={waiting}>
           اطلب أداة
         </Button>
       </CardFooter>

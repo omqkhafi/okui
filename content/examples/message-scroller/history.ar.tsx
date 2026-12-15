@@ -48,7 +48,7 @@ export default function MessageScrollerHistoryExample() {
       </CardContent>
       <CardFooter>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="sm"
           disabled={first <= 1}
           onClick={() => setFirst((value) => Math.max(1, value - 4))}

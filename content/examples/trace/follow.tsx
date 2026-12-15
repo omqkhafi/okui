@@ -55,7 +55,7 @@ export default function TraceFollowExample() {
         </Trace>
       </CardContent>
       <CardFooter>
-        <Button variant="secondary" size="sm" onClick={() => setRunning((value) => !value)}>
+        <Button variant="ghost" size="sm" onClick={() => setRunning((value) => !value)}>
           {running ? "Finish" : "Start thinking"}
         </Button>
       </CardFooter>
