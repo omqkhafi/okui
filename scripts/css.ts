@@ -50,14 +50,30 @@ export function parseCss(source: string): CssNode[] {
 export type RegistryCss = { [key: string]: string | RegistryCss };
 
 // The shape the shadcn registry `css` field takes: selectors and at-rules as keys,
-// declarations as string values, bodiless statements as empty objects.
-export function toRegistryCss(nodes: CssNode[]): RegistryCss {
+// declarations as string values, bodiless statements as empty objects. Sibling rules with the
+// same prelude are one block, merged in source order, because a key can only hold one body. The
+// same property with two different values in those blocks throws.
+export function toRegistryCss(nodes: CssNode[], path = ""): RegistryCss {
   const out: RegistryCss = {};
+  const groups = new Map<string, CssNode[]>();
   for (const node of nodes) {
-    if (node.kind === "decl") out[node.prop] = node.value;
-    else if (node.kind === "statement") out[node.text] = {};
-    else out[node.prelude] = toRegistryCss(node.children);
+    if (node.kind === "decl") {
+      const before = out[node.prop];
+      if (typeof before === "string" && before !== node.value)
+        throw new Error(
+          `${path || "(root)"}: ${node.prop} is declared as "${before}" and as "${node.value}"`,
+        );
+      out[node.prop] = node.value;
+    } else if (node.kind === "statement") out[node.text] = {};
+    else {
+      // The key is taken at the first block, so the order of the output follows the source.
+      const group = groups.get(node.prelude) ?? [];
+      if (!groups.has(node.prelude)) out[node.prelude] = {};
+      groups.set(node.prelude, [...group, ...node.children]);
+    }
   }
+  for (const [prelude, children] of groups)
+    out[prelude] = toRegistryCss(children, path ? `${path} > ${prelude}` : prelude);
   return out;
 }
 
