@@ -402,6 +402,17 @@ export type QuestionMessages = {
   join: string;
 };
 
+export type VoiceNoteMessages = {
+  /** The name of the button that starts a recording. */
+  record: string;
+  /** Said once, as a status, when recording starts. */
+  recording: string;
+  /** The name of the button that throws the recording away. */
+  discard: string;
+  /** The name of the button that sends it. */
+  send: string;
+};
+
 export type VoiceMessages = {
   /** The name of the picture for each state, read by a screen reader when you give no name. */
   states: Record<"idle" | "listening" | "speaking" | "processing", string>;
@@ -1380,6 +1391,7 @@ export type Messages = {
   modelPicker: ModelPickerMessages;
   question: QuestionMessages;
   voice: VoiceMessages;
+  voiceNote: VoiceNoteMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2576,6 +2588,12 @@ export const en: Messages = {
   voice: {
     states: { idle: "Idle", listening: "Listening", speaking: "Speaking", processing: "Thinking" },
   },
+  voiceNote: {
+    record: "Record a voice message",
+    recording: "Recording",
+    discard: "Discard recording",
+    send: "Send voice message",
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3592,6 +3610,12 @@ export const ar: Messages = {
   },
   voice: {
     states: { idle: "في الانتظار", listening: "يستمع", speaking: "يتحدث", processing: "يفكّر" },
+  },
+  voiceNote: {
+    record: "تسجيل رسالة صوتية",
+    recording: "جارٍ التسجيل",
+    discard: "تجاهل التسجيل",
+    send: "إرسال الرسالة الصوتية",
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

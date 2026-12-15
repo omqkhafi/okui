@@ -199,6 +199,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/marker": FlagIcon,
   "/docs/components/question": HelpCircleIcon,
   "/docs/components/voice": MicIcon,
+  "/docs/components/voice-note": MicIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,

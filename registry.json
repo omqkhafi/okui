@@ -6567,6 +6567,37 @@
           "target": "lib/okui/voice-renderer.ts"
         }
       ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:component",
+      "title": "Voice Note",
+      "description": "The bar of a voice message: a microphone button that turns into a recording bar with the waveform of the last moments, a timer, and the two ways out, send or discard. Escape discards, and a limit in seconds ends and sends it. It never opens a microphone and keeps no audio: you start your recorder when it says so, give it a level or an analyser, and take the length when it sends.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/tooltip",
+        "@okui/icon-arrow-up",
+        "@okui/icon-mic",
+        "@okui/icon-trash"
+      ],
+      "dependencies": ["motion@15.0.1"],
+      "files": [
+        {
+          "path": "registry/okui/components/voice-note.tsx",
+          "type": "registry:component",
+          "target": "components/okui/voice-note.tsx"
+        },
+        {
+          "path": "registry/okui/lib/voice.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice.ts"
+        }
+      ]
     }
   ]
 }

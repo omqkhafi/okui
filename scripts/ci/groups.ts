@@ -450,6 +450,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   marker: ["a11y"],
   question: ["a11y"],
   voice: ["a11y"],
+  "voice-note": ["a11y"],
   waterfall: ["a11y"],
 };
 
