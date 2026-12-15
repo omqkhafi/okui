@@ -6033,6 +6033,23 @@
           "target": "components/okui/model-picker.tsx"
         }
       ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:component",
+      "title": "Marker",
+      "description": "A line in the middle of a conversation that is not a message: a day, new messages, you switched model, the connection came back. A quiet note, a note on a soft fill, or a divider with words in it, with an optional icon colored by tone, placed at the start, middle or end, and announced as a status when it is added while people read. It has no words of its own.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation", "@okui/icon"],
+      "files": [
+        {
+          "path": "registry/okui/components/marker.tsx",
+          "type": "registry:component",
+          "target": "components/okui/marker.tsx"
+        }
+      ]
     }
   ]
 }

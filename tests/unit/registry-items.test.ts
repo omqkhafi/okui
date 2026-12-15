@@ -183,6 +183,7 @@ describe("registry items", () => {
         "citation",
         "suggestions",
         "model-picker",
+        "marker",
         "announcement-bar",
         "marquee",
         "beam",

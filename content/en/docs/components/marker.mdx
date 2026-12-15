@@ -1,0 +1,101 @@
+---
+title: Marker
+description: "Marker is a line in the middle of a conversation that is not a message, such as a day, new messages, you switched model or the connection came back, a quiet note, a note on a soft fill, or a divider with words in it, with an optional icon colored by tone, placed at the start, middle or end, announced as a status when it is added while people read, and carrying no words of its own."
+kind: component
+group: components
+order: 39.1
+category: display
+status: beta
+item: marker
+example: marker/overview
+related:
+  - /docs/components/message
+  - /docs/components/separator
+  - /docs/components/message-scroller
+  - /docs/patterns/chat
+---
+
+## Usage {/* #usage */}
+
+A conversation is made of messages, and between them there are things that are not messages: a new day, the place where the unread ones start, "You switched to Atlas Large", "The connection came back". They should be seen without being mistaken for something someone said. Marker is that line.
+
+It has three shapes. `default` is a quiet line of text. `soft` is the same on a soft fill, for a note that should be easier to find. `separator` is a divider with the words in it, which marks a boundary such as a day. `align` puts it at the start, in the middle (the default) or at the end of the line.
+
+An `icon` goes before the words, and `tone` colors only the icon: `success`, `warning` or `destructive`. The words stay in the quiet text color, so what the marker means is never carried by color alone. For a failure that needs more than a line, use [Alert](/docs/components/alert).
+
+A marker has no words of its own: what it says is yours, in the page's language. It is a plain line of text for a screen reader, read in its place in the conversation. A marker added while people are reading, such as "Reconnected", takes `live`, which announces it as a status without moving focus.
+
+Installing it also installs Foundation and Icon. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import { Marker } from "@/components/okui/marker";
+
+<Marker variant="separator">Today</Marker>;
+```
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop      | Type                                                   | Default     | Description                                                               |
+| --------- | ------------------------------------------------------ | ----------- | ------------------------------------------------------------------------- |
+| `variant` | `"default" \| "soft" \| "separator"`                   | `"default"` | A quiet line, the same on a soft fill, or a divider with the words in it. |
+| `tone`    | `"default" \| "success" \| "warning" \| "destructive"` | `"default"` | Colors the icon only. The words say what it means.                        |
+| `icon`    | OKUI icon or element                                   | none        | Drawn before the words. Not drawn in a separator.                         |
+| `live`    | `boolean`                                              | `false`     | Announces it as a status when it is added.                                |
+| `align`   | `"start" \| "center" \| "end"`                         | `"center"`  | Where it sits in the line, in the writing direction.                      |
+
+</PropsTable>
+
+## Overview {/* #overview */}
+
+A quiet note, a note on a soft fill, and a divider with words in it.
+
+<ComponentPreview name="marker/overview" />
+
+## Tone and icon {/* #tones */}
+
+`icon` takes an OKUI icon or your own element, and `tone` colors it. `align` places the line at the start, the middle or the end.
+
+<ComponentPreview name="marker/tones" />
+
+## In a conversation {/* #conversation */}
+
+Markers sit between messages. The two added by the button are `live`: a screen reader hears them when they appear, and the page does not move.
+
+<ComponentPreview name="marker/conversation" />
+
+## Accessibility {/* #accessibility */}
+
+- A marker is text in its place, so a screen reader meets "You switched to Atlas Large" where it happened in the conversation.
+- With `live` it is a status (`role="status"`): announced politely when it is added, without taking focus. Use it only for markers that appear while someone is reading.
+- The icon is decoration and `tone` colors only the icon, so color is never the only sign, and the words keep their contrast in every theme.
+- A `separator` marker keeps its lines out of the reading order and the words are read as text, so a day is read as "Today".
+
+## RTL {/* #rtl */}
+
+`start` and `end` follow the page's direction, the words follow the direction of their own text, and the lines of a separator run to each side of them in either direction.
+
+## FAQ {/* #faq */}
+
+### Is a Marker a message? {/* #faq-1 */}
+
+No. A message is something said by a person or by the model. A marker is the page saying something about the conversation, so keep it out of the history you send to a model.
+
+### Why does tone color only the icon? {/* #faq-2 */}
+
+Yellow and green text rarely reach the contrast text needs on a light page, and color alone is no sign for everyone. The icon carries the color and the words carry the meaning.
+
+### Can a marker have a button? {/* #faq-3 */}
+
+Put one in its children, such as a "Jump to the first unread" button beside the words. Marker places whatever it holds on one line. For a point a person can return to, a later Checkpoint builds on it.
+
+### Where does "New messages" come from? {/* #faq-4 */}
+
+From you. Marker draws the line where you put it; deciding where the unread ones start is your product's.
