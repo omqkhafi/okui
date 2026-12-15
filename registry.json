@@ -6541,10 +6541,10 @@
       ]
     },
     {
-      "name": "voice-orb",
+      "name": "voice",
       "type": "registry:component",
-      "title": "Voice Orb",
-      "description": "A disc that breathes while a voice conversation is live and swells with the voice level, in the theme's own ink with two soft rings. It follows a level you give it, a number or a motion value, or an analyser you own, and never opens a microphone. Off, it settles and holds still. Under reduced motion it does not move: the rings fade with the level.",
+      "title": "Voice",
+      "description": "The picture of a voice conversation in three shapes: a liquid orb, a ring of light strands, and the same ring in the text color. It has four states (idle, listening, speaking, thinking), follows a level you give it, a number or a motion value, or an analyser you own, and never opens a microphone. A mood tints its colors, a lean moves it toward whoever speaks, and it draws a flat version where WebGL is missing. Off or under reduced motion, it holds still.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -6552,9 +6552,19 @@
       "dependencies": ["motion@15.0.1"],
       "files": [
         {
-          "path": "registry/okui/components/voice-orb.tsx",
+          "path": "registry/okui/components/voice.tsx",
           "type": "registry:component",
-          "target": "components/okui/voice-orb.tsx"
+          "target": "components/okui/voice.tsx"
+        },
+        {
+          "path": "registry/okui/lib/voice.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice.ts"
+        },
+        {
+          "path": "registry/okui/lib/voice-renderer.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/voice-renderer.ts"
         }
       ]
     }

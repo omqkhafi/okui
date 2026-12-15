@@ -402,6 +402,11 @@ export type QuestionMessages = {
   join: string;
 };
 
+export type VoiceMessages = {
+  /** The name of the picture for each state, read by a screen reader when you give no name. */
+  states: Record<"idle" | "listening" | "speaking" | "processing", string>;
+};
+
 export type ModelPickerMessages = {
   /** The name of the button, with the model's name already written: "Model: Sonnet". */
   label: (name: string) => string;
@@ -1374,6 +1379,7 @@ export type Messages = {
   suggestions: SuggestionsMessages;
   modelPicker: ModelPickerMessages;
   question: QuestionMessages;
+  voice: VoiceMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2567,6 +2573,9 @@ export const en: Messages = {
     answer: "Answer",
     join: ", ",
   },
+  voice: {
+    states: { idle: "Idle", listening: "Listening", speaking: "Speaking", processing: "Thinking" },
+  },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3580,6 +3589,9 @@ export const ar: Messages = {
     skipped: "تم التخطي",
     answer: "الإجابة",
     join: "، ",
+  },
+  voice: {
+    states: { idle: "في الانتظار", listening: "يستمع", speaking: "يتحدث", processing: "يفكّر" },
   },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",

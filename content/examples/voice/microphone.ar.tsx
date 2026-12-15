@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
-import { VoiceOrb } from "@/components/okui/voice-orb";
+import { Voice } from "@/components/okui/voice";
 
-// لا تفتح الكرة ميكروفونًا: أنت تفتحه وتعطيها `AnalyserNode`. وأوقف المسارات حين تنتهي.
-export default function VoiceOrbMicrophoneExample() {
+// لا تفتح ميكروفونًا: أنت تفتحه وتعطيها `AnalyserNode`. وأوقف المسارات حين تنتهي.
+export default function VoiceMicrophoneExample() {
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [denied, setDenied] = useState(false);
   const stopRef = useRef<() => void>(() => {});
@@ -41,15 +41,15 @@ export default function VoiceOrbMicrophoneExample() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>من الميكروفون</CardTitle>
-        <CardDescription>مرّر محلِّلًا تملكه فتتبع صوتك. ولا يغادر شيء جهازك.</CardDescription>
+        <CardDescription>مرّر محلِّلًا تملكه فتتبع الصورة صوتك. ولا يغادر شيء جهازك.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-6 py-6">
-        <VoiceOrb
+        <Voice
+          type="ring"
           size="lg"
           analyser={analyser}
           active={analyser !== null}
-          aria-label={analyser ? "يستمع" : "لا يستمع"}
-          className="my-6"
+          state={analyser ? "listening" : "idle"}
         />
         <Button
           variant="secondary"

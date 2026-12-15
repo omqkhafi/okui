@@ -405,7 +405,7 @@ describe("navigation and search", () => {
         "/docs/components/question",
         "/docs/components/citation",
         "/docs/components/context",
-        "/docs/components/voice-orb",
+        "/docs/components/voice",
         "/docs/components/table",
         "/docs/components/table/data-table",
         "/docs/components/table/data-grid",

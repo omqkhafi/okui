@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
-import { VoiceOrb } from "@/components/okui/voice-orb";
+import { Voice } from "@/components/okui/voice";
 
-// The orb never opens a microphone: you do, and hand it an `AnalyserNode`. Stop the tracks when you are done.
-export default function VoiceOrbMicrophoneExample() {
+// It never opens a microphone: you do, and hand it an `AnalyserNode`. Stop the tracks when you are done.
+export default function VoiceMicrophoneExample() {
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [denied, setDenied] = useState(false);
   const stopRef = useRef<() => void>(() => {});
@@ -42,16 +42,16 @@ export default function VoiceOrbMicrophoneExample() {
       <CardHeader>
         <CardTitle>From the microphone</CardTitle>
         <CardDescription>
-          Pass an analyser you own and it follows your voice. Nothing leaves your device.
+          Pass an analyser you own and the picture follows your voice. Nothing leaves your device.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-6 py-6">
-        <VoiceOrb
+        <Voice
+          type="ring"
           size="lg"
           analyser={analyser}
           active={analyser !== null}
-          aria-label={analyser ? "Listening" : "Not listening"}
-          className="my-6"
+          state={analyser ? "listening" : "idle"}
         />
         <Button
           variant="secondary"

@@ -449,7 +449,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[] | "all">
   "model-picker": ["a11y"],
   marker: ["a11y"],
   question: ["a11y"],
-  "voice-orb": ["a11y"],
+  voice: ["a11y"],
   waterfall: ["a11y"],
 };
 
