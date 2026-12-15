@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { createContext, Fragment, useContext, type ReactNode } from "react";
+import { createContext, useContext } from "react";
 
 // The Outcome block of a stage shows the value an example holds as the reader changes it. An example
 // takes the report function from `useOutcome` and passes it where the component hands a value out,
@@ -21,42 +21,6 @@ export function useOutcome(): Report {
   return useContext(OutcomeContext);
 }
 
-const TOKEN =
-  /("(?:[^"\\]|\\.)*")(\s*:)?|\b(true|false|null|undefined|NaN|-?Infinity)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
-
-/**
- * JSON text as colored spans. The colors are the ones the code blocks use (the same GitHub
- * high-contrast pair), set in globals.css by the `json-*` classes. The highlighter of the code
- * blocks runs at build time, so the result of an example, which changes in the browser, is split
- * here with a pattern small enough for the one thing it reads: the output of `JSON.stringify`.
- */
-export function JsonText({ text }: { text: string }): ReactNode {
-  const parts: ReactNode[] = [];
-  let last = 0;
-  for (const match of text.matchAll(TOKEN)) {
-    const start = match.index;
-    if (start > last) parts.push(text.slice(last, start));
-    const [token, string, colon] = match;
-    if (string) {
-      parts.push(
-        <span key={start} className={colon ? "json-key" : "json-string"}>
-          {string}
-        </span>,
-      );
-      if (colon) parts.push(colon);
-    } else {
-      parts.push(
-        <span key={start} className="json-literal">
-          {token}
-        </span>,
-      );
-    }
-    last = start + token.length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts.map((part, i) => <Fragment key={i}>{part}</Fragment>);
-}
-
 // JSON writes any control character as an escape, so the mark is plain text no value is likely to hold.
 const BARE = "@@bare:";
 
@@ -64,7 +28,7 @@ const BARE = "@@bare:";
  * The text of a reported value, as JSON where JSON can say it and as a bare word where it cannot:
  * `undefined`, `NaN` and `Infinity` stay what they are instead of turning into `null`, a bigint is
  * a number, and a function or a symbol is a string. Every kind of value comes out as something
- * `JsonText` colors.
+ * Code colors.
  */
 export function formatOutcome(value: unknown): string {
   const text = JSON.stringify(

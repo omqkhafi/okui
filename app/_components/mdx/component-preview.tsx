@@ -2,6 +2,7 @@
 import { exampleFile, exampleHasOutcome, exampleSource } from "../../_lib/examples";
 import type { Locale } from "../../_lib/locale";
 import { CodeBlock } from "./code-block";
+import { StageOutcome } from "./stage-outcome";
 import { LazyExample } from "./lazy-example";
 import { PreviewStage } from "./preview-stage";
 
@@ -53,7 +54,6 @@ export function ComponentPreview({
       subject={subject}
       skeleton={skeletonOf(item)}
       title={exampleFile(name, locale).split("/")[1]!}
-      outcome={exampleHasOutcome(name, locale)}
       colorSwitch={hasColorSwitch(item, name)}
       fullView={FULL_VIEW.test(name)}
       preview={<LazyExample name={name} locale={locale} />}
@@ -64,6 +64,11 @@ export function ComponentPreview({
           title={exampleFile(name, locale).split("/")[1]!}
           maxLines={COLLAPSE_AFTER}
           foldable
+          footer={
+            exampleHasOutcome(name, locale) ? (
+              <StageOutcome locale={locale} title={exampleFile(name, locale).split("/")[1]!} />
+            ) : undefined
+          }
           panel
           className="my-0"
         />

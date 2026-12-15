@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { ReactNode } from "react";
+
 import { Code } from "@/components/okui/code";
 
 import { cn } from "../../_lib/utils";
@@ -14,6 +16,7 @@ export function CodeBlock({
   lines,
   maxLines,
   foldable = false,
+  footer,
   panel = false,
   className,
 }: {
@@ -25,6 +28,8 @@ export function CodeBlock({
   maxLines?: number;
   /** A button in the header that folds the block to the header. */
   foldable?: boolean;
+  /** A row under the code, inside the same card. */
+  footer?: ReactNode;
   /** A card with the code on a panel, as the examples show it. */
   panel?: boolean;
   className?: string;
@@ -39,6 +44,7 @@ export function CodeBlock({
       highlightLines={lines ? lines.split(",").map(Number) : undefined}
       maxLines={maxLines}
       foldable={foldable}
+      footer={footer}
       variant={panel ? "panel" : "soft"}
       className={cn("my-5", className)}
     />

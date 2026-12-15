@@ -695,7 +695,7 @@ function Code({
         ) : null}
       </div>
       {footer ? (
-        <div data-slot="code-footer" hidden={folded} className={panel ? "px-2 pt-2" : "px-3 pb-3"}>
+        <div data-slot="code-footer" hidden={folded} className={panel ? "pt-1.5" : "px-3 pb-3"}>
           {footer}
         </div>
       ) : null}

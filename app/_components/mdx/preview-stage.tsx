@@ -17,7 +17,6 @@ import { Toggle } from "@/components/okui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
-import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { MaximizeIcon } from "@/lib/okui/icons/maximize";
 import { MinimizeIcon } from "@/lib/okui/icons/minimize";
 import { PaletteIcon } from "@/lib/okui/icons/palette";
@@ -27,7 +26,8 @@ import { DURATION_MS, EASE_DRAWER } from "@/lib/okui/motion";
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { LOOK_TOKEN, loadingSteps } from "../../_lib/loading-steps";
 import { siteMessages } from "../../_lib/messages";
-import { formatOutcome, JsonText, OutcomeContext } from "./outcome";
+import { formatOutcome, OutcomeContext } from "./outcome";
+import { StageOutcomeContext } from "./stage-outcome";
 import {
   DEFAULT_RADIUS,
   RADIUS_REM,
@@ -125,7 +125,6 @@ export function PreviewStage({
   title,
   subject,
   skeleton,
-  outcome = false,
   colorSwitch = false,
   fullView = false,
 }: {
@@ -138,8 +137,6 @@ export function PreviewStage({
   subject: string;
   /** The shape of the placeholder drawn while the example loads. */
   skeleton: "bar" | "pill" | "list";
-  /** Whether the example reports its value, so the stage shows the Outcome block. */
-  outcome?: boolean;
   /** Shows the System | Custom switch of series colors, for a chart's first example. */
   colorSwitch?: boolean;
   /** The example fills the canvas, with no padding around it. */
@@ -376,39 +373,12 @@ export function PreviewStage({
           role="group"
           aria-label={`${m.code}: ${title}`}
         >
-          {code}
-        </div>
-        {outcome ? (
-          <div
-            className="stage-outcome"
-            role="group"
-            aria-label={`${m.outcome}: ${title}`}
-            data-open={outcomeOpen ? "" : undefined}
+          <StageOutcomeContext.Provider
+            value={{ open: outcomeOpen, setOpen: setOutcomeOpen, result }}
           >
-            <div className="stage-outcome-bar">
-              <span className="stage-code-chip">{m.outcome}</span>
-              <button
-                type="button"
-                className="stage-code-toggle ok-focus-ring"
-                aria-expanded={outcomeOpen}
-                aria-label={outcomeOpen ? m.hideOutcome : m.showOutcome}
-                title={outcomeOpen ? m.hideOutcome : m.showOutcome}
-                onClick={() => setOutcomeOpen((value) => !value)}
-              >
-                <Icon icon={ChevronDownIcon} size={18} className="stage-outcome-chevron" />
-              </button>
-            </div>
-            {outcomeOpen ? (
-              <output
-                dir="ltr"
-                className="stage-outcome-value"
-                data-empty={result === null ? "" : undefined}
-              >
-                {result === null ? m.outcomeEmpty : <JsonText text={result} />}
-              </output>
-            ) : null}
-          </div>
-        ) : null}
+            {code}
+          </StageOutcomeContext.Provider>
+        </div>
       </div>
     </OutcomeContext>
   );
