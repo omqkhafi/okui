@@ -513,9 +513,9 @@ function Code({
       {...props}
     >
       {floating ? (
-        // The code is always left to right and starts at the start edge of the block, so the buttons
-        // stay at the other side, whatever the page's direction: on a right-to-left page they would
-        // otherwise sit over the first characters.
+        // The code is always LTR and starts at the start edge of the block, so the buttons stay at the
+        // opposite edge whatever the direction of the page: in RTL they would otherwise cover the
+        // first characters.
         <div
           dir="ltr"
           className={cn(
