@@ -402,7 +402,7 @@ function Face({
             <span className={cn("grid w-max whitespace-nowrap", WORD[size])}>
               <span className={cn(LAYER, done && "-translate-y-1.5 opacity-0")}>
                 {label}
-                {hint ? <span className="ms-2">{hint}</span> : null}
+                {hint ? <span className="ms-2 inline-flex items-center">{hint}</span> : null}
               </span>
               {doneLabel ? (
                 <span className={cn(LAYER, !done && "translate-y-1.5 opacity-0")}>{doneLabel}</span>

@@ -563,8 +563,8 @@ describe("registry items", () => {
     ]);
   });
 
-  test("kbd depends on the foundation and the UI SDK, and installs one file", () => {
-    expect(byName["kbd"]?.registryDependencies).toEqual(["@okui/foundation"]);
+  test("kbd depends on the foundation, Icon and the UI SDK, and installs one file", () => {
+    expect(byName["kbd"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
     expect(byName["kbd"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
