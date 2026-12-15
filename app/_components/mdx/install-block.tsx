@@ -1,40 +1,28 @@
 // SPDX-License-Identifier: Apache-2.0
+import { CodeCommand } from "@/components/okui/code-command";
+
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
-import { PACKAGE_MANAGERS, type PackageManager } from "../../_lib/package-managers";
 import { getInstallPlan } from "../../_lib/registry-files";
-import { Tabs, type TabItem } from "../tabs";
-import { CodeBlock } from "./code-block";
 import { FileList } from "./file-list";
+import { InstallTabs } from "./install-tabs";
 
-function managerTabs(label: string, locale: Locale, command: (manager: PackageManager) => string) {
-  const items: TabItem[] = PACKAGE_MANAGERS.map((manager) => ({
-    id: manager.name,
-    label: manager.name,
-    panel: <CodeBlock code={command(manager)} lang="bash" locale={locale} />,
-  }));
-  return <Tabs label={label} items={items} variant="line" />;
-}
+// Every command is written once, as npm writes it, and Code Command turns it into the other three.
+const SHADCN = "npx shadcn@latest";
 
 /** The CLI command of one or more items, for the pages that only need that. */
-function CliInstall({ items, locale }: { items: string[]; locale: Locale }) {
-  const m = siteMessages[locale];
-  return managerTabs(
-    m.packageManager,
-    locale,
-    (manager) => `${manager.run} add ${items.map((i) => `@okui/${i}`).join(" ")}`,
-  );
+function CliInstall({ items }: { items: string[] }) {
+  return <CodeCommand command={`${SHADCN} add ${items.map((i) => `@okui/${i}`).join(" ")}`} />;
 }
 
 /**
  * Any shadcn command in the four package managers, for the pages that are not an install, such as
  * `init`. `command` is what follows the runner: `init https://…`.
  */
-export function CommandBlock({ command, locale }: { command: string; locale: Locale }) {
-  const m = siteMessages[locale];
+export function CommandBlock({ command }: { command: string; locale?: Locale }) {
   return (
     <div className="install-block">
-      {managerTabs(m.packageManager, locale, (manager) => `${manager.run} ${command}`)}
+      <CodeCommand command={`${SHADCN} ${command}`} />
     </div>
   );
 }
@@ -55,7 +43,7 @@ export function InstallBlock({
 }) {
   const m = siteMessages[locale];
   const names = items ? items.split(",").map((name) => name.trim()) : item ? [item] : [];
-  const cli = <CliInstall items={names} locale={locale} />;
+  const cli = <CliInstall items={names} />;
   if (!manual) return <div className="install-block">{cli}</div>;
 
   const plans = names.map(getInstallPlan);
@@ -65,11 +53,7 @@ export function InstallBlock({
       {dependencies.length > 0 ? (
         <>
           <p className="install-step">{m.dependencies}</p>
-          {managerTabs(
-            m.packageManager,
-            locale,
-            (manager) => `${manager.add} ${dependencies.join(" ")}`,
-          )}
+          <CodeCommand command={`npm install ${dependencies.join(" ")}`} />
         </>
       ) : null}
       <p className="install-step">{m.copyFiles}</p>
@@ -82,10 +66,9 @@ export function InstallBlock({
   return (
     <div className="install-block">
       <p className="install-lead">{m.installLead}</p>
-      <Tabs
+      <InstallTabs
         label={m.installMethod}
-        variant="pill"
-        items={[
+        panels={[
           { id: "cli", label: m.cli, panel: cli },
           { id: "manual", label: m.manual, panel: manualPanel },
         ]}

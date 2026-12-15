@@ -311,10 +311,22 @@ export type Messages = {
   codeCopy: string;
   codeCopied: string;
   codeCopyFailed: string;
+  codeCopyAdded: string;
+  codeCopiedAdded: string;
   codeSource: string;
   codeLabel: (name: string) => string;
   codeShowAll: (lines: number) => string;
   codeShowLess: string;
+  codeFold: string;
+  codeUnfold: string;
+  codeDownload: string;
+  codeWrap: string;
+  codeWriting: string;
+  codeReady: string;
+  codePackageManager: string;
+  codePrompt: string;
+  codeAdded: string;
+  codeRemoved: string;
   /** The names of the buttons that write a random password and copy the one in the field. */
   generatePassword: string;
   copyPassword: string;
@@ -1604,10 +1616,22 @@ export const en: Messages = {
   codeCopy: "Copy code",
   codeCopied: "Code copied",
   codeCopyFailed: "Could not copy the code",
+  codeCopyAdded: "Copy added lines",
+  codeCopiedAdded: "Added lines copied",
   codeSource: "Source code",
   codeLabel: (name) => `${name} source code`,
   codeShowAll: (lines) => `Show all ${enCount.format(lines)} lines`,
   codeShowLess: "Show fewer lines",
+  codeFold: "Hide code",
+  codeUnfold: "Show code",
+  codeDownload: "Download code",
+  codeWrap: "Wrap lines",
+  codeWriting: "Writing",
+  codeReady: "Ready",
+  codePackageManager: "Package manager",
+  codePrompt: "Prompt",
+  codeAdded: "Added: ",
+  codeRemoved: "Removed: ",
   passwordStrength: "Password strength",
   strengthLevels: ["Weak", "Fair", "Good", "Strong"],
   passwordMatches: "The passwords match",
@@ -2418,10 +2442,22 @@ export const ar: Messages = {
   codeCopy: "نسخ الكود",
   codeCopied: "تم نسخ الكود",
   codeCopyFailed: "تعذّر نسخ الكود",
+  codeCopyAdded: "نسخ الأسطر المضافة",
+  codeCopiedAdded: "تم نسخ الأسطر المضافة",
   codeSource: "الكود المصدري",
   codeLabel: (name) => `الكود المصدري: ${name}`,
   codeShowAll: (lines) => `عرض كل الأسطر (${arCount.format(lines)})`,
   codeShowLess: "عرض أسطر أقل",
+  codeFold: "إخفاء الكود",
+  codeUnfold: "إظهار الكود",
+  codeDownload: "تنزيل الكود",
+  codeWrap: "التفاف الأسطر",
+  codeWriting: "قيد الكتابة",
+  codeReady: "جاهز",
+  codePackageManager: "مدير الحزم",
+  codePrompt: "الموجّه",
+  codeAdded: "مضاف: ",
+  codeRemoved: "محذوف: ",
   passwordStrength: "قوة كلمة المرور",
   strengthLevels: ["ضعيفة", "مقبولة", "جيدة", "قوية"],
   passwordMatches: "كلمتا المرور متطابقتان",

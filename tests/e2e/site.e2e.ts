@@ -6,7 +6,7 @@ import { registryEndpoints } from "../support/registry";
 import { CLEAR_CLIPBOARD_PERMISSIONS, open, openSettings } from "./helpers";
 
 const header = (page: Page) => page.getByRole("banner");
-const cliPanel = (page: Page) => page.getByRole("tabpanel", { name: /^(CLI|سطر الأوامر)$/ });
+const cliPanel = (page: Page) => page.getByRole("group", { name: /^(CLI|سطر الأوامر)$/ });
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
 
 test.describe("language", () => {
@@ -277,49 +277,41 @@ test.describe("install block", () => {
   }) => {
     await open(page, "/en/docs/components/icon");
     const panel = cliPanel(page);
-    const tabs = panel.getByRole("tablist", { name: "Package manager" });
-    await expect(panel.getByRole("tabpanel", { name: "bun" })).toContainText(
-      "bunx --bun shadcn@latest add @okui/icon",
-    );
+    const managers = panel.getByRole("radiogroup", { name: "Package manager" });
+    const block = panel.locator('[data-slot="code"]');
+    await expect(block).toContainText("bunx --bun shadcn@latest add @okui/icon");
     for (const [name, command] of [
       ["npm", "npx shadcn@latest add @okui/icon"],
       ["pnpm", "pnpm dlx shadcn@latest add @okui/icon"],
       ["yarn", "yarn dlx shadcn@latest add @okui/icon"],
       ["bun", "bunx --bun shadcn@latest add @okui/icon"],
     ] as const) {
-      await tabs.getByRole("tab", { name, exact: true }).click();
-      await expect(tabs.getByRole("tab", { name, exact: true })).toHaveAttribute(
-        "aria-selected",
-        "true",
-      );
-      await expect(panel.getByRole("tabpanel", { name })).toHaveText(
-        new RegExp(command.replaceAll("/", "\\/")),
-      );
+      await managers.getByRole("radio", { name, exact: true }).click();
+      await expect(managers.getByRole("radio", { name, exact: true })).toBeChecked();
+      await expect(block).toContainText(command);
     }
-    await tabs.getByRole("tab", { name: "pnpm", exact: true }).click();
-    await panel
-      .getByRole("tabpanel", { name: "pnpm" })
-      .getByRole("button", { name: "Copy code" })
-      .click();
-    await expect(panel.getByRole("status").filter({ hasText: "Copied" })).toHaveCount(1);
+    await managers.getByRole("radio", { name: "pnpm", exact: true }).click();
+    await block.getByRole("button", { name: "Copy the command" }).click();
     expect(await clipboard(page)).toBe("pnpm dlx shadcn@latest add @okui/icon");
   });
 
-  test("arrow keys move between tabs, following the reading direction", async ({ page }) => {
+  test("arrow keys move between package managers, following the reading direction", async ({
+    page,
+  }) => {
     await open(page, "/ar/docs/components/icon");
-    const tabs = cliPanel(page).getByRole("tablist", { name: "مدير الحزم" });
-    await tabs.getByRole("tab", { name: "bun", exact: true }).focus();
+    const managers = cliPanel(page).getByRole("radiogroup", { name: "مدير الحزم" });
+    await managers.getByRole("radio", { name: "bun", exact: true }).focus();
     // In Arabic the visual right is the start, so ArrowLeft moves forward.
     await page.keyboard.press("ArrowLeft");
-    const npm = tabs.getByRole("tab", { name: "npm", exact: true });
+    const npm = managers.getByRole("radio", { name: "npm", exact: true });
     await expect(npm).toBeFocused();
-    await expect(npm).toHaveAttribute("aria-selected", "true");
+    await expect(npm).toBeChecked();
   });
 
   test("Manual lists the files from the registry and copies them all", async ({ page }) => {
     await open(page, "/en/docs/components/icon");
-    await page.getByRole("tab", { name: "Manual", exact: true }).click();
-    const panel = page.getByRole("tabpanel", { name: "Manual" });
+    await page.getByRole("radio", { name: "Manual", exact: true }).click();
+    const panel = page.getByRole("group", { name: "Manual", exact: true });
     for (const target of [
       "lib/okui/messages.ts",
       "hooks/okui/use-messages.tsx",
@@ -330,7 +322,7 @@ test.describe("install block", () => {
       await expect(panel.getByRole("cell", { name: target, exact: true })).toBeVisible();
     }
     // Neither item needs a package, so there is no command to add one.
-    await expect(panel.getByRole("tabpanel", { name: "bun" })).toHaveCount(0);
+    await expect(panel.getByRole("radio", { name: "bun" })).toHaveCount(0);
     await panel.getByRole("button", { name: "Copy all files" }).click();
     await expect.poll(() => clipboard(page)).toContain("// components/okui/icon.tsx");
     expect(await clipboard(page)).toContain("// lib/okui/messages.ts");
@@ -434,10 +426,10 @@ test.describe("preview stage", () => {
     await open(page, "/en/docs/foundation");
     const code = page.getByRole("group", { name: /^Code: / });
     await expect(code).toContainText("export default function FoundationOverviewExample");
-    const toggle = code.getByRole("button", { name: "Expand code" });
+    const toggle = code.getByRole("button", { name: /^Show all \d+ lines$/ });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.click();
-    await expect(code.getByRole("button", { name: "Collapse code" })).toHaveAttribute(
+    await expect(code.getByRole("button", { name: "Show fewer lines" })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -445,7 +437,7 @@ test.describe("preview stage", () => {
 
   test("code stays left-to-right on an Arabic page", async ({ page }) => {
     await open(page, "/ar/docs/components/icon");
-    const block = page.locator(".code-block").first();
+    const block = page.locator('[data-slot="code-source"]').first();
     await expect(block).toHaveAttribute("dir", "ltr");
   });
 });

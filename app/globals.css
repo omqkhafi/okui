@@ -73,8 +73,6 @@
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-/* Highlighted code is colored per token by the two GitHub high-contrast themes (see highlight.ts):
-   a token carries --shiki-light and --shiki-dark, and the rules in the code section pick one. */
 :root {
   --header-h: 3.5rem;
   /* The site spans the viewport: the header, the footer, the home sections and the docs shell all
@@ -105,6 +103,12 @@
   html {
     color-scheme: light;
     scroll-padding-block-start: calc(var(--header-h) + 1rem);
+    /* The docs site draws no scrollbar, the page's included. The foundation leaves the page's own
+       to a project; this one chooses to put it away. */
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   html.dark,
   .dark {
@@ -1504,88 +1508,6 @@
     }
   }
 
-  /* ---------- Code ---------- */
-  .code-block {
-    position: relative;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
-    background: var(--code-background);
-    overflow: hidden;
-    text-align: start;
-  }
-  .code-block figcaption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-block: 0.25rem;
-    padding-inline: 1rem 0.375rem;
-    border-block-end: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
-  }
-  .code-copy {
-    position: absolute;
-    inset-block-start: 0.375rem;
-    inset-inline-end: 0.375rem;
-    z-index: 1;
-  }
-  .code-block .code-copy button,
-  .code-block figcaption button {
-    background: transparent;
-    border-color: transparent;
-    color: var(--muted-foreground);
-  }
-  .code-block .code-copy button svg,
-  .code-block figcaption button svg {
-    inline-size: 1rem;
-    block-size: 1rem;
-  }
-  .code-block .code-copy button:hover,
-  .code-block figcaption button:hover {
-    color: var(--foreground);
-  }
-  .code-scroll {
-    overflow-x: auto;
-    padding-block: 0.875rem;
-    outline-offset: -3px;
-  }
-  .code-block pre span[style] {
-    color: var(--shiki-light);
-  }
-  .dark .code-block pre span[style] {
-    color: var(--shiki-dark);
-  }
-  .code-block pre {
-    margin: 0;
-    background: transparent;
-    color: var(--code-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.75;
-    inline-size: max-content;
-    min-inline-size: 100%;
-    tab-size: 2;
-  }
-  .code-block pre code {
-    display: block;
-  }
-  .code-block [data-line] {
-    display: inline-block;
-    inline-size: 100%;
-    padding-inline: 1rem;
-    border-inline-start: 2px solid transparent;
-  }
-  .code-block [data-highlighted] {
-    background: color-mix(in oklab, var(--foreground) 9%, transparent);
-    border-inline-start-color: var(--foreground);
-  }
-  .code-block:not([data-lang="bash"]) .code-copy + .code-scroll,
-  .code-block .code-copy + .code-scroll {
-    padding-inline-end: 2.5rem;
-  }
-
   /* ---------- Tabs ---------- */
   .tabs-bar {
     display: flex;
@@ -1701,60 +1623,6 @@
     font-size: 0.9375rem;
     color: var(--muted-foreground);
   }
-  /* The command is one card: package manager pills on top, the command in a panel under them,
-     and Copy in the corner of the pill row. */
-  .install-block .tabs[data-variant="line"] {
-    position: relative;
-    padding: 0.5rem;
-    border-radius: calc(var(--ok-radius-surface) + 0.5rem);
-    background: var(--muted);
-  }
-  .install-block .tabs[data-variant="line"] > .tabs-bar {
-    margin-block-end: 0.5rem;
-    padding: 0;
-    padding-inline-end: 2.75rem;
-    border: 0;
-    gap: 0.25rem;
-  }
-  .install-block .tabs[data-variant="line"] .tabs-tab {
-    margin: 0;
-    padding: 0.375rem 0.875rem;
-    border: 0;
-    border-radius: var(--ok-radius-control);
-    font-weight: 500;
-  }
-  .install-block
-    .tabs[data-variant="line"]
-    .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
-    background: var(--background);
-    font-weight: 500;
-  }
-  .install-block .tabs[data-variant="line"] .code-block {
-    position: static;
-    border: 0;
-    border-radius: var(--ok-radius-surface);
-    background: var(--background);
-  }
-  .install-block .tabs[data-variant="line"] .code-copy {
-    inset-block-start: 0.5rem;
-    inset-inline-end: 0.5rem;
-  }
-  /* The code block is always left to right, and so is the corner it puts Copy in. The pill row is
-     not: on a right-to-left page it starts at the right, and the room kept for Copy is at its end,
-     on the left. So Copy takes the direction of the page, and sits in that corner. */
-  .install-block .tabs[data-variant="line"] .code-copy:lang(ar) {
-    direction: rtl;
-  }
-  .install-block .tabs[data-variant="line"] .code-copy button {
-    border-color: var(--border);
-    border-radius: var(--ok-radius-control);
-  }
-  .install-block .tabs[data-variant="line"] .tabs-indicator {
-    inset-block-start: var(--i-y);
-    block-size: var(--i-h);
-    border-radius: var(--ok-radius-control);
-    background: var(--background);
-  }
   /* Once the indicator is placed it is the background, so the tab itself is bare. */
   .tabs .tabs-list[data-slide] > .tabs-tab {
     position: relative;
@@ -1763,12 +1631,6 @@
   .tabs .tabs-list[data-slide] > .tabs-tab:is([aria-selected="true"], [aria-pressed="true"]) {
     background: transparent;
     border-block-end-color: transparent;
-  }
-  /* A shell prompt before each command line. It is drawn, so Copy never takes it. */
-  .install-block .code-block[data-lang="bash"] [data-line]::before {
-    content: "$ ";
-    color: var(--muted-foreground);
-    user-select: none;
   }
   .install-step {
     margin-block: 1.5rem 0.75rem;
@@ -2369,23 +2231,6 @@
   .preset-result code {
     font-family: var(--font-mono, ui-monospace, monospace);
   }
-  .preset-command {
-    margin: 0;
-    padding: 0.5rem 0.625rem;
-    overflow-x: auto;
-    border-radius: var(--ok-radius-control);
-    background: var(--muted);
-    font-size: 0.75rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .preset-result-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
   .preset-load {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2485,179 +2330,6 @@
   }
   .stage-code {
     position: relative;
-    border-radius: var(--ok-radius-surface);
-    background: var(--background);
-    overflow: hidden;
-  }
-  .stage-code-bar {
-    display: flex;
-    align-items: center;
-    min-block-size: 3rem;
-    padding: 0.5rem;
-    padding-inline-end: 3.5rem;
-  }
-  .stage-code-chip {
-    padding: 0.3125rem 0.875rem;
-    border-radius: var(--ok-radius-control);
-    background: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-  /* The third panel of a stage: the value the example holds, as JSON, under its source. */
-  .stage-outcome {
-    border-radius: var(--ok-radius-surface);
-    background: var(--background);
-    overflow: hidden;
-  }
-  /* The bar of the source: the file name and Copy sit together at the start, and the fold button
-     at the end. Copy belongs to the block below, so the block and the bar give up their boxes and
-     the parts take the cells of one grid. */
-  .stage-code {
-    display: grid;
-    grid-template-columns: auto auto 1fr auto;
-    align-items: center;
-  }
-  .stage-code-bar,
-  .stage-code .code-block {
-    display: contents;
-  }
-  .stage-code-chip {
-    grid-area: 1 / 1;
-    margin: 0.5rem;
-  }
-  .stage-code .code-copy {
-    position: static;
-    grid-area: 1 / 2;
-  }
-  .stage-code .code-scroll {
-    grid-row: 2;
-    grid-column: 1 / -1;
-  }
-  .stage-code-toggle {
-    grid-area: 1 / 4;
-    display: inline-grid;
-    place-items: center;
-    inline-size: 2rem;
-    block-size: 2rem;
-    margin: 0.5rem;
-    border-radius: var(--ok-radius-control);
-    cursor: pointer;
-    color: var(--muted-foreground);
-  }
-  .stage-code-toggle:hover {
-    color: var(--foreground);
-    background: var(--muted);
-  }
-  .stage-code:not([data-folded]) .stage-outcome-chevron {
-    rotate: 180deg;
-  }
-  /* Folded, the panel is its bar: the source is out of sight. */
-  .stage-code[data-folded] :is(.code-scroll, .stage-expand),
-  .stage-code[data-folded]::after {
-    display: none;
-  }
-  /* The bar of the Outcome block is the bar of the source: the same name, the same fold button. */
-  .stage-outcome-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-block-size: 3rem;
-  }
-  .stage-outcome-chevron {
-    transition: rotate var(--ok-dur-hover, 150ms) var(--ok-ease-out, ease-out);
-  }
-  .stage-outcome[data-open] .stage-outcome-chevron {
-    rotate: 180deg;
-  }
-  .stage-outcome-value {
-    display: block;
-    padding: 0.25rem 1rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    text-align: start;
-  }
-  /* The colors of the JSON are those of the code blocks (github high-contrast, light and dark). */
-  .json-key {
-    color: #024c1a;
-  }
-  .json-string {
-    color: #032563;
-  }
-  .json-literal {
-    color: #023b95;
-  }
-  .dark .json-key {
-    color: #72f088;
-  }
-  .dark .json-string {
-    color: #addcff;
-  }
-  .dark .json-literal {
-    color: #91cbff;
-  }
-  .stage-outcome-value[data-empty] {
-    font-family: inherit;
-    color: var(--muted-foreground);
-  }
-  .stage-code .code-block {
-    position: static;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-  /* Same as in the install block: the bar starts at the right on a right-to-left page and keeps
-     room for Copy at its end, so Copy takes the direction of the page. */
-  .stage-code .code-copy:lang(ar) {
-    direction: rtl;
-  }
-  .stage-code .code-copy button {
-    background: var(--muted);
-    border-radius: var(--ok-radius-control);
-  }
-  .stage-code .code-scroll {
-    padding-block-start: 0.25rem;
-  }
-  .stage-code[data-collapsible]:not([data-expanded]) .code-scroll {
-    max-block-size: 17rem;
-    overflow-y: hidden;
-  }
-  .stage-code[data-collapsible]:not([data-expanded])::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    block-size: 6rem;
-    pointer-events: none;
-    background: linear-gradient(transparent, var(--background));
-  }
-  .stage-expand {
-    position: absolute;
-    inset-block-end: 0.75rem;
-    inset-inline-start: 50%;
-    translate: calc(-50% * var(--ok-dir)) 0;
-    z-index: 2;
-    /* Flat, as a secondary button. The border is transparent: forced colors draw it. */
-    border: 1px solid transparent;
-    border-radius: var(--ok-radius-control);
-    background: var(--secondary);
-    color: var(--secondary-foreground);
-    padding: 0.25rem 0.875rem;
-    font-size: 0.8125rem;
-  }
-  .stage-expand:hover {
-    background: color-mix(in oklab, var(--secondary), var(--foreground) 6%);
-  }
-  .stage-code[data-expanded] .stage-expand {
-    grid-column: 1 / -1;
-    justify-self: center;
-    position: static;
-    translate: none;
-    display: block;
-    margin: 0 auto 0.75rem;
   }
 
   /* ---------- Callout, steps, cards ---------- */
@@ -4495,11 +4167,11 @@
   .icons-code-block {
     flex: none;
   }
-  .icons-code-block [data-slot="code-block-source"] {
+  .icons-code-block [data-slot="code-source"] {
     --icons-code-height: clamp(4.25rem, 11dvh, 6rem);
     block-size: calc(var(--icons-code-height) + 2.375rem);
   }
-  .icons-code-block [data-slot="code-block-toolbar"] + * [data-slot="code-block-source"] {
+  .icons-code-block [data-slot="code-toolbar"] + * [data-slot="code-source"] {
     block-size: var(--icons-code-height);
   }
 

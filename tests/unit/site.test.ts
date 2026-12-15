@@ -363,7 +363,7 @@ describe("navigation and search", () => {
         "/docs/components/table/spreadsheet",
         "/docs/components/badge",
         "/docs/components/kbd",
-        "/docs/components/code-block",
+        "/docs/components/code",
         "/docs/components/avatar",
         "/docs/components/meter",
         "/docs/components/countdown",

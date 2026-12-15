@@ -1,48 +1,49 @@
 // SPDX-License-Identifier: Apache-2.0
-import { siteMessages } from "../../_lib/messages";
-import type { Locale } from "../../_lib/locale";
-import { highlight } from "../../_lib/highlight";
-import { CopyButton } from "../copy-button";
+import type { ReactNode } from "react";
 
-// Highlighted on the server. The block is always LTR, also on Arabic pages. `lines` is a
-// comma list of line numbers to mark, which the fence writes as {2,4-5}.
-export async function CodeBlock({
+import { Code } from "@/components/okui/code";
+
+import { cn } from "../../_lib/utils";
+
+// The docs show code with the Code component, the one OKUI ships. A fence with a title shows it as
+// the file name in the header; one without has its copy button in the corner. The block is always
+// LTR, also on Arabic pages. `lines` is a comma list of line numbers to mark, which the fence
+// writes as {2,4-5}.
+export function CodeBlock({
   code,
   lang = "text",
   title,
   lines,
-  locale,
+  maxLines,
+  foldable = false,
+  footer,
   className,
 }: {
   code: string;
   lang?: string;
   title?: string;
   lines?: string;
-  locale: Locale;
+  /** Longer than this, the block is cut with a button that shows the rest. */
+  maxLines?: number;
+  /** A button in the header that folds the block to the header. */
+  foldable?: boolean;
+  /** A row under the code, inside the same card. */
+  footer?: ReactNode;
   className?: string;
 }) {
-  const m = siteMessages[locale];
-  const html = await highlight(code, lang, lines ? lines.split(",").map(Number) : []);
-  const copy = (
-    <CopyButton
-      closest=".code-block"
-      label={m.copyCode}
-      done={m.copied}
-      failed={m.copyFailed}
-      className="size-8! min-h-8!"
-    />
-  );
   return (
-    <figure dir="ltr" className={`code-block ${className ?? ""}`} data-lang={lang}>
-      {title ? (
-        <figcaption>
-          <span>{title}</span>
-          {copy}
-        </figcaption>
-      ) : (
-        <div className="code-copy">{copy}</div>
-      )}
-      <div className="code-scroll" tabIndex={0} dangerouslySetInnerHTML={{ __html: html }} />
-    </figure>
+    <Code
+      code={code}
+      language={lang}
+      filename={title}
+      // `false` puts the actions in the corner; `undefined` is the default header with the file name.
+      header={title === undefined ? false : undefined}
+      highlightLines={lines ? lines.split(",").map(Number) : undefined}
+      maxLines={maxLines}
+      foldable={foldable}
+      footer={footer}
+      variant="soft"
+      className={cn("my-5", className)}
+    />
   );
 }

@@ -162,6 +162,7 @@ describe("shipped-file hygiene", () => {
       "ok-morph-part",
       "ok-popup",
       "ok-press",
+      "ok-scrollbar",
       "ok-skeleton",
       "ok-skeleton-region",
       "ok-spinner",

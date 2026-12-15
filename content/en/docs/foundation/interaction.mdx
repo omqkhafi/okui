@@ -24,6 +24,7 @@ Every control answers a keyboard and a hand the same way. The components draw th
 | `ok-press`      | Scales down while pressed, with the press duration and easing.                                          |
 | `ok-hover`      | A subtle overlay on hover, only on devices that can hover, and a deeper one while pressed.              |
 | `ok-text`       | Rules for Arabic and Latin text, described in [Language and direction](/docs/foundation/language#text). |
+| `ok-scrollbar`  | Gives a scrolling element a thin scrollbar again, as [Scrollbars](#scrollbars) shows.                   |
 
 </PropsTable>
 
@@ -43,6 +44,18 @@ Both answer the person's settings:
 
 - With `prefers-contrast: more`, the line of a control is 2px in a color close to the text, `ok-focus-ring` is 4px wide and 3px away, and the halo of a field is 4px. The line of an invalid field stays red.
 - In forced colors, where the browser replaces every color, the ring and the line take the system's `Highlight` color.
+
+## Scrollbars {/* #scrollbars */}
+
+No scrollbar is drawn by default. Foundation sets `scrollbar-width: none` on every OKUI component and everything inside it, so a table, a list, a code block or a dialog scrolls with the wheel, touch, the keyboard and find in page, and shows no bar. The page itself and your own elements keep their scrollbars. The rule sits in the `ok` layer, so any class of yours beats it.
+
+To bring a scrollbar back, add `ok-scrollbar` to the element that scrolls, or to a component that takes a class on its scroller (Table, Data Grid, Toolbar, Breadcrumb with `overflow="scroll"`):
+
+```tsx
+<Table className="ok-scrollbar" />
+```
+
+A component that owns its scroller has a prop in place of the class: `scrollbar` on [Code](/docs/components/code) and [Gantt Chart](/docs/components/gantt-chart), and `scrollbar` or `native` on [Scroll Area](/docs/components/scroll-area).
 
 ## Press and hover {/* #press */}
 

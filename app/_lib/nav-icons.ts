@@ -159,7 +159,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/alert": AlertIcon,
   "/docs/components/toast": BellRingIcon,
   "/docs/components/undo-toast": UndoIcon,
-  "/docs/components/code-block": CodeIcon,
+  "/docs/components/code": CodeIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,

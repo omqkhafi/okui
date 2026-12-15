@@ -364,6 +364,7 @@ const rowWindow = items.length
 | `animate`          | `boolean`                    | `true`       | تشغّل حركة الظهور صفًا بعد صف. ولا تعمل لمن يطلب تقليل الحركة.                                           |
 | `pannable`         | `boolean`                    | `true`       | السحب باللوحة وShift مع العجلة وبالمؤشر مع القصور الذاتي، والتكبير بإصبعين.                            |
 | `bodyHeight`       | `number`                     | لا يوجد      | أقصى ارتفاع للصفوف، فتمر تحت المحورين الثابتين.                                                        |
+| `scrollbar`        | `boolean`                    | `false`      | يرسم شريط تمرير رفيعًا على الصفوف المتمررة.                                                             |
 | `bodyRef`          | `React.Ref`                  | لا يوجد      | العنصر الذي تمر فيه الصفوف.                                                                            |
 | `rowWindow`        | `{ start, end }`             | كل الصفوف    | ترسم الصفوف من `start` إلى ما قبل `end` فقط.                                                           |
 | `idKey` وأخواتها   | `string`                     | أسماء الحقول | اربط حقولك: `idKey` و`nameKey` و`startKey` و`endKey` و`segmentsKey` و`progressKey` و`dependenciesKey`. |

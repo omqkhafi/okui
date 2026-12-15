@@ -17,7 +17,6 @@ import { Toggle } from "@/components/okui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
-import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { MaximizeIcon } from "@/lib/okui/icons/maximize";
 import { MinimizeIcon } from "@/lib/okui/icons/minimize";
 import { PaletteIcon } from "@/lib/okui/icons/palette";
@@ -27,7 +26,8 @@ import { DURATION_MS, EASE_DRAWER } from "@/lib/okui/motion";
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { LOOK_TOKEN, loadingSteps } from "../../_lib/loading-steps";
 import { siteMessages } from "../../_lib/messages";
-import { formatOutcome, JsonText, OutcomeContext } from "./outcome";
+import { formatOutcome, OutcomeContext } from "./outcome";
+import { StageOutcomeContext } from "./stage-outcome";
 import {
   DEFAULT_RADIUS,
   RADIUS_REM,
@@ -125,8 +125,6 @@ export function PreviewStage({
   title,
   subject,
   skeleton,
-  collapsible,
-  outcome = false,
   colorSwitch = false,
   fullView = false,
 }: {
@@ -139,10 +137,6 @@ export function PreviewStage({
   subject: string;
   /** The shape of the placeholder drawn while the example loads. */
   skeleton: "bar" | "pill" | "list";
-  /** Whether the source is long enough to need the expand toggle. */
-  collapsible: boolean;
-  /** Whether the example reports its value, so the stage shows the Outcome block. */
-  outcome?: boolean;
   /** Shows the System | Custom switch of series colors, for a chart's first example. */
   colorSwitch?: boolean;
   /** The example fills the canvas, with no padding around it. */
@@ -152,14 +146,11 @@ export function PreviewStage({
   const settings = usePreviewSettings();
   const { dir: storedDir, theme, shape, radius } = settings;
   const dir = storedDir ?? DIRECTION[locale];
-  const [expanded, setExpanded] = useState(false);
   // The colors of a chart example: the theme's own, or the colorful set. It starts on Custom, which
   // is what the example sets.
   const [chartColors, setChartColors] = useState<"system" | "custom">("custom");
   // The Outcome block starts closed; what the example reports is kept while it is.
   const [outcomeOpen, setOutcomeOpen] = useState(false);
-  // The source panel starts open and can be folded to its bar.
-  const [codeOpen, setCodeOpen] = useState(true);
   // What the example reported, by field: `""` holds a value that came with no name. One unnamed value
   // is shown as it is, and named ones as an object. Written as JSON.
   const [reported, setReported] = useState<Record<string, unknown>>({});
@@ -381,66 +372,13 @@ export function PreviewStage({
           // A group, not a region: a page has many of these, and landmarks must be told apart by name.
           role="group"
           aria-label={`${m.code}: ${title}`}
-          data-expanded={expanded ? "" : undefined}
-          data-collapsible={collapsible ? "" : undefined}
-          data-folded={codeOpen ? undefined : ""}
         >
-          <div className="stage-code-bar">
-            <span className="stage-code-chip">{title}</span>
-            <button
-              type="button"
-              className="stage-code-toggle ok-focus-ring"
-              aria-expanded={codeOpen}
-              aria-label={codeOpen ? m.hideCode : m.showCode}
-              title={codeOpen ? m.hideCode : m.showCode}
-              onClick={() => setCodeOpen((value) => !value)}
-            >
-              <Icon icon={ChevronDownIcon} size={18} className="stage-outcome-chevron" />
-            </button>
-          </div>
-          {code}
-          {collapsible ? (
-            <button
-              type="button"
-              className="stage-expand ok-focus-ring"
-              aria-expanded={expanded}
-              onClick={() => setExpanded((value) => !value)}
-            >
-              {expanded ? m.collapseCode : m.expandCode}
-            </button>
-          ) : null}
-        </div>
-        {outcome ? (
-          <div
-            className="stage-outcome"
-            role="group"
-            aria-label={`${m.outcome}: ${title}`}
-            data-open={outcomeOpen ? "" : undefined}
+          <StageOutcomeContext.Provider
+            value={{ open: outcomeOpen, setOpen: setOutcomeOpen, result }}
           >
-            <div className="stage-outcome-bar">
-              <span className="stage-code-chip">{m.outcome}</span>
-              <button
-                type="button"
-                className="stage-code-toggle ok-focus-ring"
-                aria-expanded={outcomeOpen}
-                aria-label={outcomeOpen ? m.hideOutcome : m.showOutcome}
-                title={outcomeOpen ? m.hideOutcome : m.showOutcome}
-                onClick={() => setOutcomeOpen((value) => !value)}
-              >
-                <Icon icon={ChevronDownIcon} size={18} className="stage-outcome-chevron" />
-              </button>
-            </div>
-            {outcomeOpen ? (
-              <output
-                dir="ltr"
-                className="stage-outcome-value"
-                data-empty={result === null ? "" : undefined}
-              >
-                {result === null ? m.outcomeEmpty : <JsonText text={result} />}
-              </output>
-            ) : null}
-          </div>
-        ) : null}
+            {code}
+          </StageOutcomeContext.Provider>
+        </div>
       </div>
     </OutcomeContext>
   );

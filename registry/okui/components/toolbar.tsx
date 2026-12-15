@@ -118,8 +118,7 @@ const SURFACE: Record<Surface, string> = {
 // (with a little more room, so the focus ring is not cut), or they carry on past its end.
 const OVERFLOW: Record<Overflow, string> = {
   wrap: "flex-wrap",
-  scroll:
-    "flex-nowrap overflow-auto overscroll-contain [scrollbar-width:thin] [--ok-bar-gutter:0.125rem]",
+  scroll: "flex-nowrap overflow-auto overscroll-contain [--ok-bar-gutter:0.125rem]",
   visible: "flex-nowrap",
 };
 

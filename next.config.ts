@@ -6,9 +6,6 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   output: "standalone",
-  // Bundle shiki instead of externalizing it so Bun's module resolver doesn't fail on Turbopack's
-  // hashed `.next/dev/node_modules/shiki-<hash>` symlinks.
-  transpilePackages: ["shiki"],
   // Pages read the theme stylesheet, the content and the registry files at build and request time.
   outputFileTracingIncludes: {
     "/*": [
@@ -80,6 +77,25 @@ const config: NextConfig = {
           return [
             { source, destination, permanent: true },
             { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
+      // Code Block became Code, and its command page is a section of the Code page.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        [
+          ["code-block/command", "code#command"],
+          ["code/command", "code#command"],
+          ["code-block", "code"],
+        ].flatMap(([from, to]) => {
+          const source = `${prefix}/docs/components/${from}`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/${to}`;
+          return [
+            { source, destination, permanent: true },
+            {
+              source: `${source}.md`,
+              destination: `${destination.split("#")[0]}.md`,
+              permanent: true,
+            },
           ];
         }),
       ),

@@ -1,0 +1,269 @@
+---
+title: Code
+description: Code shows source under a header that names it with the icon of its file type, copies it and downloads it, with numbered, marked, diffed and focused lines, terminal output in color, code that is followed as it is written, and a command with a tab for each package manager.
+kind: component
+group: components
+order: 34.6
+category: display
+status: beta
+item: code
+example: code/use-file
+related:
+  - /docs/components/button
+  - /docs/components/segmented
+  - /docs/components/kbd
+---
+
+## Usage {/* #usage */}
+
+Use a Code for a snippet in documentation, a file in a settings screen, a patch under review, a model's answer as it is written, or a command that the reader copies. It names the file in a header, copies the code with one press, and never puts line numbers or signs into the copy.
+
+```tsx
+import { Code } from "@/components/okui/code";
+
+<Code code={source} filename="hello.ts" language="ts" />;
+```
+
+Installing Code also installs Foundation, Button, Toggle, [Tooltip](/docs/components/tooltip), Icon and the icons it draws, and adds `motion`. The highlighter is `lib/okui/code-highlight.ts`, one pass of one pattern: there is no language bundle to load. For a command with a tab for each package manager, use [Code Command](#command) below. It is its own item, `@okui/code-command`, so a page that only shows code does not carry the tabs.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+## Share a file {/* #file */}
+
+The header holds the file name and the copy button, and the code sits on a panel under it. Press Copy link: the line under the code says what happened, tints for a moment and settles.
+
+<ComponentPreview name="code/use-file" />
+
+## The file icon {/* #icon */}
+
+The icon before the name follows the file: its extension first (`.ts`, `.py`, `Dockerfile`), then the language, then a plain code-file icon, so a type with no icon of its own never shows a hole. `icon` replaces it with an OKUI icon or an element of your own, and `icon={false}` leaves it out.
+
+<ComponentPreview name="code/use-icon" />
+
+## Line numbers and marked lines {/* #lines */}
+
+`lineNumbers` draws the numbers with CSS counters, so they are never in the text that is copied or selected. `startLine` begins the count elsewhere, for an excerpt of a longer file, and the gutter grows to fit the largest number. `highlightLines` fills the lines you name, by their number in the gutter. Select the code and paste it: only the code comes with you.
+
+<ComponentPreview name="code/use-lines" />
+
+## Showing a change {/* #diff */}
+
+Mark the lines of any language with `diff`: an added line has a `+` and a green fill, a removed line a `−` and a red one. The signs are in the margin, not in the text, and a screen reader hears "Added" or "Removed" before the line.
+
+With `copyAdded`, a diffed block gets a second copy button for the green part only: the added lines, written without their signs, so what you paste is the new code and nothing of the old. Try it, then press Apply change.
+
+<ComponentPreview name="code/use-diff" />
+
+### As a patch {/* #patch */}
+
+A patch is read as it is written, with `language="diff"`: its header, its hunks and its `+` and `-` lines get colors, and the signs stay in the text, so the copy is a patch that applies. `copyAdded` loses the `+` at the start of each added line.
+
+<ComponentPreview name="code/use-patch" />
+
+## Pointing at lines {/* #focus */}
+
+`focusLines` names the lines that matter and dims and blurs the rest, so the eye goes where you point it. The block shows everything again while the pointer is over it or something in it has the focus, so the lines are never hidden from anyone who wants to read them. With more contrast, in forced colors and for a screen reader nothing is dimmed at all. The dimming is a look: every line is still in the text, in the copy and in the page.
+
+<ComponentPreview name="code/use-focus" />
+
+## Terminal output {/* #terminal */}
+
+`language="terminal"` reads a session. A line that starts with `$`, `>` or `%` is a command and is colored as a shell line. What follows is output, and its words are colored by what they say: success in green, warnings in amber, errors in red, notes in blue, and addresses, paths and measures in their own colors. The words are found by their spelling, so this is a reading aid and not a log parser. `console`, `output` and `log` are the same language.
+
+<ComponentPreview name="code/use-terminal" />
+
+### ANSI colors {/* #ansi */}
+
+`language="ansi"` takes what a terminal printed, escapes and all. The standard colors become the colors of the theme (red an error, green a success, yellow a warning, blue an info, magenta a keyword, cyan a type, gray a comment), dim text is quiet, and the escapes themselves are not text: what is shown, copied and downloaded is the plain output.
+
+<ComponentPreview name="code/use-ansi" />
+
+## SQL and other languages {/* #languages */}
+
+SQL has its own colors for keywords in either case, functions, types, strings and `--` comments.
+
+<ComponentPreview name="code/use-sql" />
+
+The colors also cover Go, Rust, Markdown, TOML, INI, `.env` files and Dockerfiles, and the rest of the list in [the API](#api-code).
+
+## Actions {/* #actions */}
+
+`wrapToggle` adds a button that wraps long lines, and `download` one that saves the code as a file named after `filename` (or the string you give). `actions` adds controls of your own before the copy button.
+
+<ComponentPreview name="code/use-actions" />
+
+### Without a header {/* #floating */}
+
+With `header={false}` the block has no header and its buttons float over the top corner, shown while the pointer is over the block or a button has the focus, and always on a touch screen.
+
+<ComponentPreview name="code/use-floating" />
+
+## Code that is being written {/* #streaming */}
+
+Give `status="streaming"` while the code grows, such as a model's answer, and `"complete"` when it is done. The header shows a spinner and "Writing", then a check and "Ready". The block is `aria-busy` meanwhile, a status region says when it is ready and not at each chunk, and the view follows the end of the code until the reader scrolls up. Give it a `maxHeight` so there is something to scroll, and the block resizes at once instead of on a spring. The new text does not fade in again at each chunk.
+
+<ComponentPreview name="code/use-streaming" />
+
+## Long sources {/* #collapse */}
+
+With `maxLines` a longer source is cut to that many lines, its last line fades out, and a button under it shows the rest in place. The height moves on a spring, and jumps under reduced motion. `maxHeight` scrolls instead of cutting. Copy takes the whole source, also while it is cut.
+
+<ComponentPreview name="code/use-collapse" />
+
+## Tabs of your own {/* #tabs */}
+
+`header` replaces the file name. Put a [Segmented](/docs/components/segmented) there and change `code` with it: the new source fades in and the block follows its height. For package managers, [Code Command](#command) does it for you.
+
+<ComponentPreview name="code/use-tabs" />
+
+## Variants {/* #variants */}
+
+`panel` is a muted card: the header sits on the card and the code on a panel of the page's fill, set in a rounded frame. `soft` is one muted surface with the header and the code together, for a block that already sits on a card of its own. Neither draws a line.
+
+<ComponentPreview name="code/use-variants" />
+
+## Code Command {/* #command */}
+
+Use a Code Command wherever a page tells the reader to run something: an install, a script, a scaffold. Write the command once in the npm form and every other manager is written from it. Installing it also installs Code and [Segmented](/docs/components/segmented).
+
+```tsx
+import { CodeCommand } from "@/components/okui/code-command";
+
+<CodeCommand command="npx shadcn@latest add @okui/button" />;
+```
+
+The tabs are `bun`, `npm`, `pnpm` and `yarn`, in that order. The one the reader picks is kept in `localStorage`, so every Code Command on the site and the next visit start on it. The `$` before a command is drawn, not text, so the copy is the command alone. Pick another manager here, then look at the other examples on this page.
+
+<ComponentPreview name="code-command/use-command" />
+
+### From one command {/* #convert */}
+
+`convertNpmCommand` (in `lib/okui/package-command.ts`) reads the command in the npm form and says what the others call it. A command it does not know is the same in all four tabs, so nothing is guessed wrong. Give a manager its own command (`pnpm="..."`) when the conversion is not what you want, and `managers` to show fewer tabs.
+
+<ComponentPreview name="code-command/use-convert" />
+
+The conversions are in [the table below](#api-convert).
+
+### A tab for an agent {/* #prompt */}
+
+`agentPrompt` adds a tab of words, for a reader who hands the step to a coding agent: the same step, written as an instruction. It wraps, has no `$`, and copies like a command.
+
+<ComponentPreview name="code-command/use-prompt" />
+
+## Accessibility {/* #accessibility */}
+
+- The block is a `section` named after the file or the language. Pass `aria-label` for a name of your own.
+- The source is a focusable `pre`, so a keyboard can scroll it.
+- Each icon button is named by its tooltip, on hover and on keyboard focus, and the name is in the HTML the server sends. A status region says whether the copy worked, and also when it failed. `copyAdded` has its own name and its own message.
+- The wrap button is a toggle that says whether it is pressed, and the download button has a name.
+- The button that opens a long source has `aria-expanded` and `aria-controls`.
+- Line numbers and signs are decoration drawn by CSS. A line that is added or removed carries its meaning in text for a screen reader, and a color never stands alone.
+- `focusLines` only dims: every line stays in the text. The dimming lifts under hover and focus, and does not apply with more contrast or in forced colors.
+- While `status="streaming"` the block is `aria-busy`, and only the end of the stream is announced.
+- Terminal output keeps its meaning in words: an error says "Error" and a success says "Compiled", so the color supports the text and never stands alone.
+- Color supports the text and never replaces it. Every syntax color has 4.5:1 or more in light and dark. A marked line is a fill and, under more contrast, an edge.
+- Code Command's tabs are a radio group named "Package manager": one tab stop, arrow keys that move between them (swapped in right-to-left pages), Home and End. The `$` is drawn by CSS: it is not selected, copied or read.
+- Under reduced motion the height, the tab surface and the new code do not glide or fade.
+
+## RTL {/* #rtl */}
+
+The header and the tabs follow the direction of the page. The source, its numbers, its signs and a command are always left to right, as code is written.
+
+## API reference {/* #api */}
+
+### Code {/* #api-code */}
+
+<PropsTable>
+
+| Prop             | Type                                                     | Default     | Description                                                                                 |
+| ---------------- | -------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| `code`           | `string`                                                 | none        | Shown, and copied by the button.                                                            |
+| `filename`       | `string`                                                 | none        | The name in the header. Without one the header says "Source code".                          |
+| `language`       | `string`                                                 | `"tsx"`     | Named in the header and used to color the source. See the languages below. `text` is plain. |
+| `icon`           | `IconSource \| false`                                    | by file     | The icon before the name: an OKUI icon or an element of your own. `false` leaves it out.    |
+| `lineNumbers`    | `boolean`                                                | `false`     | Numbers the lines in a gutter that is not text, so a copy never has the numbers.            |
+| `startLine`      | `number`                                                 | `1`         | The number of the first line.                                                               |
+| `highlightLines` | `(number \| "3-5")[]`                                    | none        | Marks lines by the number in the gutter.                                                    |
+| `diff`           | `{ added?: CodeLineRange[]; removed?: CodeLineRange[] }` | none        | Marks lines as added or removed, with a `+` or a `−` in the margin that is not copied.      |
+| `copyAdded`      | `boolean`                                                | `false`     | Adds a button that copies only the added lines, without their signs.                        |
+| `focusLines`     | `CodeLineRange[]`                                        | none        | Dims and blurs every other line until the pointer is over the block or it has the focus.    |
+| `prompt`         | `boolean`                                                | `false`     | Puts `$` before each command of a shell source, not before a comment or a continued line.   |
+| `maxLines`       | `number`                                                 | none        | Cuts a longer source to this many lines, with a button that shows the rest.                 |
+| `foldable`       | `boolean`                                                | `false`     | A button at the end of the header that folds the block to its header and opens it again.    |
+| `maxHeight`      | `number \| string`                                       | none        | Stops the block at this height and scrolls the rest.                                        |
+| `status`         | `"streaming" \| "complete"`                              | none        | `streaming` while the code is being written: the header says so and the end is followed.    |
+| `wrap`           | `boolean`                                                | `false`     | Wraps long lines instead of scrolling them.                                                 |
+| `wrapToggle`     | `boolean`                                                | `false`     | Adds a button that turns wrapping on and off, starting from `wrap`.                         |
+| `scrollbar`      | `boolean`                                                | `false`     | Draws a thin scrollbar on the code. Off by default, as everywhere in OKUI.                  |
+| `download`       | `boolean \| string`                                      | `false`     | Adds a button that saves the code as a file. A string is the name of the file.              |
+| `header`         | `ReactNode \| false`                                     | none        | Takes the place of the file name, for tabs of your own. `false` leaves the header out.      |
+| `toolbar`        | `ReactNode`                                              | none        | A row between the header and the source.                                                    |
+| `footer`         | `ReactNode`                                              | none        | A row under the source.                                                                     |
+| `actions`        | `ReactNode`                                              | none        | Controls before the copy button.                                                            |
+| `copyLabel`      | `string`                                                 | "Copy code" | The name of the icon-only copy button, such as what it copies.                              |
+| `variant`        | `"panel" \| "soft"`                                      | `"panel"`   | A muted card with the code on a panel of the page's fill, or one muted surface.             |
+| `size`           | `"default" \| "sm"`                                      | `"default"` | `sm` is for a block inside a card or a message.                                             |
+| `onCopy`         | `(code: string) => void`                                 | none        | Called after the code has been copied.                                                      |
+| `className`      | `string`                                                 | none        | Merged last.                                                                                |
+
+</PropsTable>
+
+Other props of a `section` pass through. `CodeLineRange` is a number or a run written `"3-5"`, counted as the gutter counts, so with `startLine={12}` the first line is `12`.
+
+The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS, markup (`html`, `svg`, `xml`), shell (`bash`, `sh`), Python (`py`), Go, Rust, SQL, YAML (`yml`), TOML, INI, `.env`, Dockerfile, Markdown (`md`), patches (`diff`), terminal output (`terminal`, `console`, `log`) and ANSI output (`ansi`). Any other language is shown, with fewer colors.
+
+### Code Command {/* #api-command */}
+
+<PropsTable>
+
+| Prop            | Type                                             | Default                  | Description                                                                                          |
+| --------------- | ------------------------------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `command`       | `string`                                         | none                     | One command in the npm form. The others are written from it (see below).                             |
+| `bun`           | `string`                                         | none                     | The command for one manager, in place of the one written from `command`. Also `pnpm`, `npm`, `yarn`. |
+| `agentPrompt`   | `string`                                         | none                     | Words for an agent to follow, as one more tab. It wraps and has no `$`.                              |
+| `managers`      | `PackageManager[]`                               | all four                 | The managers to show, in this order.                                                                 |
+| `value`         | `"bun" \| "pnpm" \| "npm" \| "yarn" \| "prompt"` | none                     | The tab shown, when it is yours to say.                                                              |
+| `defaultValue`  | the same                                         | the first tab            | The tab shown until the reader has chosen one.                                                       |
+| `onValueChange` | `(tab) => void`                                  | none                     | Called when the reader picks a tab.                                                                  |
+| `storageKey`    | `string \| false`                                | `"okui-package-manager"` | Where the choice is kept in `localStorage`. `false` keeps none.                                      |
+| `onCopy`        | `(command: string, tab) => void`                 | none                     | Called after the command has been copied, with the tab it was on.                                    |
+
+</PropsTable>
+
+The props of Code that fit pass through: `variant`, `size`, `wrap`, `maxLines`, `footer`, `className` and the rest.
+
+### Conversions {/* #api-convert */}
+
+| npm form                       | bun                                   | pnpm                                | yarn                                |
+| ------------------------------ | ------------------------------------- | ----------------------------------- | ----------------------------------- |
+| `npm install zod`              | `bun add zod`                         | `pnpm add zod`                      | `yarn add zod`                      |
+| `npm i -D typescript`          | `bun add -d typescript`               | `pnpm add -D typescript`            | `yarn add -D typescript`            |
+| `npm uninstall zod`            | `bun remove zod`                      | `pnpm remove zod`                   | `yarn remove zod`                   |
+| `npm ci`                       | `bun install --frozen-lockfile`       | `pnpm install --frozen-lockfile`    | `yarn install --immutable`          |
+| `npm run dev -- --port 3000`   | `bun run dev --port 3000`             | `pnpm run dev --port 3000`          | `yarn dev --port 3000`              |
+| `npx shadcn@latest add button` | `bunx --bun shadcn@latest add button` | `pnpm dlx shadcn@latest add button` | `yarn dlx shadcn@latest add button` |
+| `npx create-next-app@latest`   | `bunx --bun create-next-app@latest`   | `pnpm create next-app@latest`       | `yarn create next-app@latest`       |
+
+## FAQ {/* #faq */}
+
+### Does it support every language? {/* #faq-1 */}
+
+No. The colors cover JavaScript and TypeScript, JSON, CSS, markup, shell lines, Python, Go, Rust, SQL, YAML, TOML, Dockerfile, Markdown, patches, terminal output and ANSI. Another language is still shown, with fewer colors. A page that needs a full grammar should use a highlighter library.
+
+### Is the copied text what is shown? {/* #faq-2 */}
+
+Yes. The button copies `code` as you gave it, whole, also while the block is cut. Line numbers and the signs of `diff` are not text, so they are never in it. `copyAdded` is the one exception, by design: it copies the added lines alone.
+
+### Can it show code that is still being written? {/* #faq-3 */}
+
+Yes. Give it `status="streaming"` and the code so far, and it follows the end. A partly written line is colored as far as it goes and corrected when the rest arrives.
+
+### Where is the reader's choice of package manager kept? {/* #faq-4 */}
+
+In `localStorage`, under `okui-package-manager`, and nowhere else: it is not sent to a server. Give `storageKey` another name to keep a group of commands apart, or `false` to keep nothing. When the browser blocks storage the choice lasts for the page.
+
+### What if the kept manager is not one of my tabs? {/* #faq-5 */}
+
+The first tab is shown, and the choice is left as it was.

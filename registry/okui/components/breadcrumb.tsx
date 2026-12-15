@@ -304,7 +304,7 @@ function Breadcrumb({
         className={cn(
           "group/breadcrumb max-w-full [--ok-crumb-max:12rem]",
           ROOT_SIZE[size],
-          overflow === "scroll" && "-mx-1 -my-1 overflow-x-auto px-1 py-1 [scrollbar-width:thin]",
+          overflow === "scroll" && "-mx-1 -my-1 overflow-x-auto px-1 py-1",
           className,
         )}
       >

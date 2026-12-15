@@ -4,6 +4,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/okui/button";
+import { Code } from "@/components/okui/code";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
@@ -53,32 +54,6 @@ export function useCopy(text: string): [CopyState, () => void] {
     navigator.clipboard.writeText(text).then(() => done("copied"), legacy);
   };
   return [state, copy];
-}
-
-/** The Copy command button of a preset, with its short confirmation. */
-export function CopyCommand({
-  locale,
-  command,
-  label,
-}: {
-  locale: Locale;
-  command: string;
-  label?: string;
-}) {
-  const m = siteMessages[locale];
-  const [state, copy] = useCopy(command);
-  return (
-    <>
-      <Button type="button" variant="secondary" size="sm" onClick={copy}>
-        <Icon icon={state === "copied" ? CheckIcon : CopyIcon} data-icon="inline-start" />
-        {state === "copied" ? m.presetCopied : (label ?? m.presetCopy)}
-      </Button>
-      <span role="status" className="sr-only">
-        {state === "copied" ? m.presetCopied : state === "failed" ? m.presetCopyFailed : ""}
-      </span>
-      {state === "failed" ? <p className="settings-note">{m.presetCopyFailed}</p> : null}
-    </>
-  );
 }
 
 /** The small copy button in a saved preset's row: it copies that preset's command. */
@@ -154,12 +129,7 @@ export function PresetResult({
         {m.presetCode}: <code dir="ltr">{code}</code>
       </p>
       <p className="settings-note">{m.presetRun}</p>
-      <pre className="preset-command" dir="ltr" tabIndex={0}>
-        <code>{command}</code>
-      </pre>
-      <div className="preset-result-actions">
-        <CopyCommand locale={locale} command={command} />
-      </div>
+      <Code code={command} language="bash" variant="soft" size="sm" wrap header={false} />
     </section>
   );
 }

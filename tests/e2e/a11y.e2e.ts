@@ -76,9 +76,12 @@ for (const locale of LOCALES) {
 
   test(`axe: ${locale} expanded code and Manual install`, async ({ page }) => {
     await open(page, `/${locale}/docs/foundation`);
-    await page.getByRole("button", { name: /^(Expand code|عرض الشيفرة كاملة)$/ }).click();
+    await page
+      .getByRole("button", { name: /^(Show all \d+ lines|عرض كل الأسطر)/ })
+      .first()
+      .click();
     expect(await violations(page)).toEqual([]);
-    await page.getByRole("tab", { name: t.manual, exact: true }).click();
+    await page.getByRole("radio", { name: t.manual, exact: true }).click();
     expect(await violations(page)).toEqual([]);
   });
 
