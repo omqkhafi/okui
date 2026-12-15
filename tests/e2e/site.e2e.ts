@@ -33,9 +33,8 @@ test.describe("language", () => {
     }
     await open(page, "/en");
     const nav = header(page).getByRole("navigation", { name: "Main" });
-    // The docs are a Navigation Menu: the trigger opens a panel, and its first link is the entry.
-    await nav.getByRole("button", { name: "Docs" }).click();
-    await page.getByRole("link", { name: /^Documentation/ }).click();
+    // Docs is a link to the docs; Components is the item that opens a panel.
+    await nav.getByRole("link", { name: "Docs" }).click();
     await expect(page).toHaveURL(/\/en\/docs$/);
     await expect(page.getByRole("heading", { level: 1, name: "Documentation" })).toBeVisible();
     await expect(page.getByRole("main").getByRole("link", { name: "Components" })).toHaveAttribute(
@@ -690,9 +689,44 @@ test.describe("examples are loaded per page", () => {
 });
 
 test.describe("header menu", () => {
+  test("the Components panel is as wide as the header and lists every component by category", async ({
+    page,
+  }) => {
+    await open(page, "/en/docs/installation");
+    const nav = header(page).locator(".site-nav");
+    // Docs is a plain link, so it has no panel to open.
+    await expect(nav.getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/en/docs");
+    await nav.getByRole("button", { name: "Components" }).click();
+    const panel = page.locator('[data-slot="navigation-menu-viewport"]');
+    await expect(panel).toBeVisible();
+    for (const heading of ["Actions", "Form controls", "AI", "Charts", "Effects"]) {
+      await expect(panel.getByRole("heading", { level: 3, name: heading })).toBeVisible();
+    }
+    await expect(panel.getByRole("link", { name: "Button", exact: true })).toHaveAttribute(
+      "href",
+      "/en/docs/components/button",
+    );
+    await expect(panel.getByRole("link", { name: "All components" })).toHaveAttribute(
+      "href",
+      "/en/docs/components",
+    );
+    const bar = (await header(page).locator(".site-header-inner").boundingBox())!;
+    const box = (await panel.boundingBox())!;
+    expect(Math.abs(box.x - bar.x)).toBeLessThan(16);
+    expect(Math.abs(box.width - bar.width)).toBeLessThan(16);
+    await panel.getByRole("link", { name: "Button", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/docs\/components\/button$/);
+    await expect(panel).toBeHidden();
+    // The item is the one the reader is in.
+    await expect(nav.getByRole("button", { name: "Components" })).toHaveAttribute(
+      "data-active",
+      "",
+    );
+  });
+
   for (const [locale, name, rtl] of [
-    ["en", "Docs", false],
-    ["ar", /^التوثيق$/, true],
+    ["en", "Components", false],
+    ["ar", /^المكوّنات$/, true],
   ] as const) {
     test(`${locale}: one highlight glides between the links of the panel, by pointer and by keyboard`, async ({
       page,

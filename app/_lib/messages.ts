@@ -17,6 +17,7 @@ const en = {
     installation: "Installation",
     components: "Components",
     themes: "Themes",
+    allComponents: "All components",
   },
   categories: {
     actions: "Actions",
@@ -437,6 +438,7 @@ const ar: SiteMessages = {
     installation: "التثبيت",
     components: "المكوّنات",
     themes: "السمات",
+    allComponents: "كل المكوّنات",
   },
   categories: {
     actions: "الإجراءات",

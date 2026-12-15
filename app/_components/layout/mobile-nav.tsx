@@ -3,7 +3,7 @@
 
 import { useRef, type ReactNode } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { MenuIcon } from "@/lib/okui/icons/menu";
 

@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 import { Badge } from "@/components/okui/badge";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { AlertIcon } from "@/lib/okui/icons/alert";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseIcon } from "@/lib/okui/icons/close";

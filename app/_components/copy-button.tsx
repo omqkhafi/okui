@@ -3,7 +3,7 @@
 
 import { useRef, useState } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "./site-icon";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CopyIcon } from "@/lib/okui/icons/copy";
 

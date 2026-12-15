@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from "@/components/okui/card";
 import { HoldButton } from "@/components/okui/hold-button";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../../site-icon";
 import {
   Timeline,
   TimelineConnector,

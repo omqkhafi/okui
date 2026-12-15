@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { ReactNode } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { AlertIcon } from "@/lib/okui/icons/alert";
 import { IdeaIcon } from "@/lib/okui/icons/idea";
 import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";

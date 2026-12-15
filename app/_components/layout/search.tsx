@@ -4,7 +4,7 @@
 import { useShortcut, useShortcutHint } from "@ui-sdk/react/shortcuts";
 import { useCallback, useEffect, useState, type ComponentType } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Kbd } from "@/components/okui/kbd";
 import { SearchIcon } from "@/lib/okui/icons/search";
 

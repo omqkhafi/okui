@@ -15,7 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/okui/card";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../../site-icon";
 import { Kbd } from "@/components/okui/kbd";
 import { Loader } from "@/components/okui/loader";
 import { Segmented } from "@/components/okui/segmented";

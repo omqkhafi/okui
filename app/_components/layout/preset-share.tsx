@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Code } from "@/components/okui/code";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Input } from "@/components/okui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { CheckIcon } from "@/lib/okui/icons/check";

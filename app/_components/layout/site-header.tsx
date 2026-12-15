@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { AppsIcon } from "@/lib/okui/icons/apps";
 import { BookIcon } from "@/lib/okui/icons/book";
+import { ComponentIcon } from "@/lib/okui/icons/component";
 import { MagicWandIcon } from "@/lib/okui/icons/magic-wand";
 import { PaintBucketIcon } from "@/lib/okui/icons/paint-bucket";
 
@@ -11,38 +12,65 @@ import { IntentLink as Link } from "./intent-link";
 import { localePath, otherLocale, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { getNav } from "../../_lib/nav";
-import { NAV_ICONS } from "../../_lib/nav-icons";
 import { Logo } from "../logo";
 import { HEADER_ICON } from "../control";
 import { HeaderLook } from "./header-look";
 import { HeaderTools } from "./header-tools";
 import { MobileNav } from "./mobile-nav";
-import { NavLinks, type NavItem } from "./nav-links";
+import { NavLinks, type NavItem, type NavLink, type NavSection } from "./nav-links";
 import { SidebarNav } from "./sidebar";
 
-// The docs are the one section of the site. Its panel lists the pages a reader starts from: the
-// introduction pages, then the overview of each other group under the group's name. The rest is
-// in the sidebar.
+// The main links of the site. Docs is a link to the docs; Components opens a panel as wide as the
+// header, with every component under the category it belongs to. A category with one page that has
+// pages of its own below it (Button and its family) lists those, so it is not a heading over one
+// link. The rest of each page's tree is in the sidebar.
+function componentSections(locale: Locale, current?: string): NavSection[] {
+  const m = siteMessages[locale];
+  const group = getNav(locale).find((item) => item.id === "components");
+  const pages = (group?.entries ?? []).flatMap((entry) => (entry.type === "page" ? [entry] : []));
+  const link = (entry: (typeof pages)[number]): NavLink => ({
+    href: localePath(locale, entry.page.path),
+    label: entry.label,
+    current: entry.page.path === current,
+  });
+  return (Object.keys(m.categories) as (keyof typeof m.categories)[]).flatMap((id) => {
+    const inCategory = pages.filter((entry) => entry.category === id);
+    if (inCategory.length === 0) return [];
+    const only = inCategory.length === 1 ? inCategory[0]! : undefined;
+    const entries = only && only.children.length > 0 ? [only, ...only.children] : inCategory;
+    return [
+      {
+        id,
+        label: m.categories[id],
+        links: entries.flatMap((entry) => (entry.type === "page" ? [link(entry)] : [])),
+      },
+    ];
+  });
+}
+
 function mainNav(locale: Locale, current?: string): NavItem[] {
   const m = siteMessages[locale];
-  const links = getNav(locale).flatMap((group) => {
-    const pages = group.entries.filter((entry) => entry.type === "page");
-    const start = group.id === "introduction" ? pages : pages.slice(0, 1);
-    return start.map((entry) => ({
-      href: localePath(locale, entry.page.path),
-      label: group.id === "introduction" ? entry.label : group.label,
-      hint: entry.page.description,
-      icon: NAV_ICONS[entry.page.path],
-      current: entry.page.path === current,
-    }));
-  });
+  const inComponents =
+    current === "/docs/components" || Boolean(current?.startsWith("/docs/components/"));
   return [
     {
       id: "docs",
       label: m.nav.docs,
       icon: BookIcon,
-      within: current === "/docs" || Boolean(current?.startsWith("/docs/")),
-      links,
+      within: !inComponents && (current === "/docs" || Boolean(current?.startsWith("/docs/"))),
+      href: localePath(locale, "/docs"),
+    },
+    {
+      id: "components",
+      label: m.nav.components,
+      icon: ComponentIcon,
+      within: inComponents,
+      sections: componentSections(locale, current),
+      all: {
+        href: localePath(locale, "/docs/components"),
+        label: m.nav.allComponents,
+        current: current === "/docs/components",
+      },
     },
     {
       id: "colors",

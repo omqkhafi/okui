@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { IntentLink as Link } from "./intent-link";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { EditIcon } from "@/lib/okui/icons/edit";

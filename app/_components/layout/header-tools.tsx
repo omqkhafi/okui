@@ -3,7 +3,7 @@
 
 import { useRef } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Toolbar, ToolbarButton, ToolbarLink } from "@/components/okui/toolbar";
 import { MoonIcon } from "@/lib/okui/icons/moon";
 import { SearchIcon } from "@/lib/okui/icons/search";

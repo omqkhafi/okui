@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Slider } from "@/components/okui/slider";
 import { VolumeHighIcon } from "@/lib/okui/icons/volume-high";
 

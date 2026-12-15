@@ -6,7 +6,7 @@ import * as m from "motion/react-m";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/okui/button";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { useMorph } from "@/hooks/okui/use-morph";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { SearchIcon } from "@/lib/okui/icons/search";

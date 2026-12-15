@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 
 import { localePath, type Locale } from "../../_lib/locale";
 import { siteMessages, type SiteMessages } from "../../_lib/messages";

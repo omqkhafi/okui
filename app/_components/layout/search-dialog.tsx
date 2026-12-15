@@ -17,7 +17,7 @@ import {
   CommandList,
 } from "@/components/okui/command";
 import { DialogClose } from "@/components/okui/dialog";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Kbd } from "@/components/okui/kbd";
 import { ClockIcon } from "@/lib/okui/icons/clock";
 import { FileIcon } from "@/lib/okui/icons/file";
