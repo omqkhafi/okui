@@ -171,6 +171,7 @@ describe("registry items", () => {
         "markdown",
         "message",
         "message-scroller",
+        "prompt-input",
         "announcement-bar",
         "marquee",
         "beam",

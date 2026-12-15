@@ -67,6 +67,7 @@ import { ProgressCircleIcon } from "@/lib/okui/icons/progress-circle";
 import { RadarIcon } from "@/lib/okui/icons/radar";
 import { RouteIcon } from "@/lib/okui/icons/route";
 import { Heading1Icon } from "@/lib/okui/icons/heading-1";
+import { SendIcon } from "@/lib/okui/icons/send";
 import { StepsIcon } from "@/lib/okui/icons/steps";
 import { SalesFunnelIcon } from "@/lib/okui/icons/sales-funnel";
 import { SignatureIcon } from "@/lib/okui/icons/signature";
@@ -168,6 +169,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/markdown": Heading1Icon,
   "/docs/components/message": MessageDotsIcon,
   "/docs/components/message-scroller": ArrowDownIcon,
+  "/docs/components/prompt-input": SendIcon,
   "/docs/components/announcement-bar": MegaphoneIcon,
   "/docs/components/marquee": ArrowLeftRightIcon,
   "/docs/components/beam": StarIcon,

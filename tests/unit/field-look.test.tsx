@@ -19,6 +19,7 @@ import {
 } from "../../registry/okui/components/pagination";
 import { NumberInput } from "../../registry/okui/components/number-input";
 import { PasswordInput } from "../../registry/okui/components/password-input";
+import { PromptInput, PromptInputTextarea } from "../../registry/okui/components/prompt-input";
 import { PhoneInput } from "../../registry/okui/components/phone-input";
 import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
@@ -40,6 +41,11 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   Textarea: (p) => <Textarea aria-label="x" {...p} />,
   InlineEdit: (p) => <InlineEdit label="x" defaultValue="a" defaultEditing {...p} />,
   InputGroup: (p) => <InputGroup {...p} />,
+  PromptInput: (p) => (
+    <PromptInput {...p}>
+      <PromptInputTextarea />
+    </PromptInput>
+  ),
   Command: (p) => (
     <Command {...p}>
       <CommandInput aria-label="x" />

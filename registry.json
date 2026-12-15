@@ -5739,6 +5739,33 @@
           "target": "lib/okui/message-scroller.ts"
         }
       ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "The field a person writes to a model in: an Input Group with a Textarea that grows, a header for attachments and a footer for tools and a send button that becomes Stop while a reply is on its way. Enter sends and Shift+Enter makes a line, never during input-method composition and not on a touch screen, files pasted or dropped are handed on, and the text is cleared when it goes.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/input",
+        "@okui/loader",
+        "@okui/textarea",
+        "@okui/tooltip",
+        "@okui/icon-arrow-up",
+        "@okui/icon-stop"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/prompt-input.tsx"
+        }
+      ]
     }
   ]
 }

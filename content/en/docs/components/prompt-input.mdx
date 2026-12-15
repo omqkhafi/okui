@@ -1,0 +1,132 @@
+---
+title: Prompt Input
+description: "Prompt Input is the field a person writes to a model in: an Input Group with a Textarea that grows, a header for attachments and a footer for tools and a send button that becomes Stop while a reply is on its way, with Enter to send and Shift+Enter for a new line that never fires during input-method composition or on a touch screen, files pasted or dropped handed on, and the text cleared when it goes."
+kind: component
+group: components
+order: 37.9
+category: forms
+status: beta
+item: prompt-input
+example: prompt-input/overview
+related:
+  - /docs/components/message
+  - /docs/components/message-scroller
+  - /docs/components/input/group
+---
+
+## Usage {/* #usage */}
+
+Prompt Input is the box a person writes to a model in. It is an Input Group with a Textarea, so it has the three looks, the keyboard focus mark and the sizes of every field, and the parts around the text are the group's own block addons: a header for attachments, and a footer for tools and the send button.
+
+The send button does two jobs. It sends, and while a request is on its way it becomes Stop: an arrow up becomes a spinner while the request waits for its first words, then a square while the reply arrives. The field stays writable the whole time, so a person can write the next message while the answer streams; Enter just does not send a second request until the first ends.
+
+It holds the text (controlled or not), clears it when the message goes, and tells you with `onSubmit`. It does not hold the conversation: you keep the list of messages and the request.
+
+Installing Prompt Input also installs Foundation, Button, Icon, Input, Loader, Textarea and Tooltip. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import {
+  PromptInput,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "@/components/okui/prompt-input";
+
+<PromptInput status={status} onSubmit={send} onStop={stop}>
+  <PromptInputTextarea />
+  <PromptInputFooter>
+    <span />
+    <PromptInputSubmit />
+  </PromptInputFooter>
+</PromptInput>;
+```
+
+## API reference {/* #api */}
+
+### PromptInput {/* #api-prompt-input */}
+
+The form and the group around the parts. It also takes the props of Input Group, and `variant` and `focusRing` are the same as on every field.
+
+<PropsTable>
+
+| Prop            | Type                                                | Default   | Description                                                                                                                        |
+| --------------- | --------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `onSubmit`      | `(text: string) => void \| boolean \| Promise<...>` | none      | Called with the trimmed text when the person sends. The field is cleared after, unless this returns `false`, which keeps the text. |
+| `status`        | `"ready" \| "submitted" \| "streaming" \| "error"`  | `"ready"` | Where the request stands. `submitted` and `streaming` make the button Stop and keep Enter from sending again. `error` sends again. |
+| `onStop`        | `() => void`                                        | none      | Called when the person presses Stop. Without it the Stop button is disabled.                                                       |
+| `value`         | `string`                                            | none      | The text. Makes the field controlled; pair it with `onValueChange`.                                                                |
+| `defaultValue`  | `string`                                            | `""`      | The starting text when it is not controlled.                                                                                       |
+| `onValueChange` | `(value: string) => void`                           | none      | Called on every change, and with `""` when the message goes.                                                                       |
+| `submitOn`      | `"enter" \| "mod-enter"`                            | `"enter"` | Enter sends and Shift+Enter makes a line, or Enter makes a line and Cmd or Ctrl+Enter sends.                                       |
+| `allowEmpty`    | `boolean`                                           | `false`   | Lets an empty field send, for a message that is only attachments.                                                                  |
+| `onFiles`       | `(files: File[]) => void`                           | none      | Called with files pasted into the field or dropped on it. The field takes a fill while files are over it.                          |
+| `disabled`      | `boolean`                                           | `false`   | Turns the field, its tools and the send button off.                                                                                |
+| `variant`       | `"outline" \| "soft" \| "bare"`                     | `"soft"`  | The look of the field, as on every field.                                                                                          |
+| `focusRing`     | `boolean`                                           | `false`   | Shows the soft focus halo, as on every field.                                                                                      |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+| Part                  | What it is                                                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PromptInputTextarea` | The text. It grows with what is written, takes the direction of its own letters, and is named "Message" with a placeholder unless you give them. It takes the props of Textarea. |
+| `PromptInputHeader`   | A row above the text, for attachment chips. It wraps.                                                                                                                            |
+| `PromptInputFooter`   | A row under the text with the tools at one end and the send button at the other.                                                                                                 |
+| `PromptInputTools`    | A group of tools at the start of the footer.                                                                                                                                     |
+| `PromptInputAction`   | One icon button in the footer. `label` (required) is its tooltip and its name; the child is an `Icon`. It takes the props of Button, and `render` for a trigger.                 |
+| `PromptInputSubmit`   | Sends, and while a request is on its way stops it. Disabled when there is nothing to send. `sendLabel` and `stopLabel` replace the names.                                        |
+| `usePromptInput()`    | The state for a part of your own: `value`, `setValue`, `status`, `submit()`, `stop()`, `canSend`.                                                                                |
+
+## Overview {/* #overview */}
+
+Send a message and the button becomes Stop while the reply is on its way. The field stays writable.
+
+<ComponentPreview name="prompt-input/overview" />
+
+## Files {/* #files */}
+
+Pasting an image or dropping files on the field calls `onFiles`. Keep them in your state and show them in `PromptInputHeader`; with `allowEmpty` a message can be only attachments.
+
+<ComponentPreview name="prompt-input/files" />
+
+## Long messages {/* #mod-enter */}
+
+For writing at length, `submitOn="mod-enter"` makes Enter a new line and sends on Cmd or Ctrl+Enter.
+
+<ComponentPreview name="prompt-input/mod-enter" />
+
+## Accessibility {/* #accessibility */}
+
+- The textarea is named ("Message") and its placeholder is a hint, not the name.
+- Enter never sends while an input method is composing, so confirming a word on an Arabic, Chinese, Japanese or Korean keyboard does not send half a message.
+- On a touch screen Enter makes a line and the button sends, as on a phone's own messaging apps.
+- The icon buttons are named by a tooltip on hover and on keyboard focus. The send button says "Send", then "Stop" while a reply is on its way, so its name always says what it will do.
+- The button is disabled when there is nothing to send, and stays out of the way of a keyboard user who is typing: Enter sends from the text.
+- A file dropped on the field is announced by what you do with it: show the files in the header, and say how many are attached.
+
+## RTL {/* #rtl */}
+
+The text takes the direction of its own first letter, so an Arabic message and an English one each start on their own side of the same field. The footer's tools sit at the start and the send button at the end, and flip with the page. Names of attached files should be wrapped in `<bdi>` so a Latin name inside an Arabic chip keeps its order.
+
+## FAQ {/* #faq */}
+
+### Does Enter send? {/* #faq-1 */}
+
+Yes, and Shift+Enter makes a line. It does not send while an input method is composing, nor while a reply is already on its way, and on a touch screen Enter makes a line.
+
+### Can the person keep writing while the reply streams? {/* #faq-2 */}
+
+Yes. The field stays writable; the button is Stop until the reply ends, and Enter sends nothing until then.
+
+### How do I keep the text when a request fails to start? {/* #faq-3 */}
+
+Return `false` from `onSubmit`, and the text stays. Setting `status="error"` shows the button as Send again.
+
+### Where do attachments go? {/* #faq-4 */}
+
+Prompt Input hands the files to `onFiles` and holds none. Keep them in your state, show them in `PromptInputHeader`, and send them with the text.

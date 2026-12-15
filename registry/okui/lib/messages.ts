@@ -234,6 +234,14 @@ export type MessageScrollerMessages = {
   jumpToLatest: string;
 };
 
+export type PromptInputMessages = {
+  /** The name of the field, for a screen reader. */
+  label: string;
+  placeholder: string;
+  send: string;
+  stop: string;
+};
+
 export type Messages = {
   loading: string;
   done: string;
@@ -1178,6 +1186,7 @@ export type Messages = {
   markdown: MarkdownMessages;
   message: MessageMessages;
   messageScroller: MessageScrollerMessages;
+  promptInput: PromptInputMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2247,6 +2256,7 @@ export const en: Messages = {
     stopped: "Stopped.",
   },
   messageScroller: { label: "Conversation", jumpToLatest: "Jump to latest" },
+  promptInput: { label: "Message", placeholder: "Write a message", send: "Send", stop: "Stop" },
   ganttWeek: "Week",
   ganttMonth: "Month",
   ganttRange: (from, to) => `${from} to ${to}`,
@@ -3158,6 +3168,7 @@ export const ar: Messages = {
     stopped: "تم الإيقاف.",
   },
   messageScroller: { label: "المحادثة", jumpToLatest: "الانتقال إلى الأحدث" },
+  promptInput: { label: "الرسالة", placeholder: "اكتب رسالة", send: "إرسال", stop: "إيقاف" },
   ganttWeek: "أسبوع",
   ganttMonth: "شهر",
   ganttRange: (from, to) => `من ${from} إلى ${to}`,

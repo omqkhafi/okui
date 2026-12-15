@@ -216,6 +216,7 @@ export const ICON_LIST: readonly string[] = [
   "star",
   "steps",
   "sticky-note",
+  "stop",
   "subscript",
   "sun",
   "superscript",
