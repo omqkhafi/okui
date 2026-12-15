@@ -6632,6 +6632,33 @@
           "target": "components/okui/agent-status.tsx"
         }
       ]
+    },
+    {
+      "name": "checkpoint",
+      "type": "registry:component",
+      "title": "Checkpoint",
+      "description": "A point where an agent stops for a decision that is not a yes or a no: ways to go that each carry a risk and a recommendation, a number key for each, and a receipt that keeps what was chosen and how risky it was, with an Undo that can expire after a few seconds. A status announces the choice, and only a person decides. It carries nothing out: you hear the choice and the undo.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/button",
+        "@okui/icon",
+        "@okui/icon-alert",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check-circle",
+        "@okui/icon-flag",
+        "@okui/icon-shield-check",
+        "@okui/icon-undo"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/checkpoint.tsx",
+          "type": "registry:component",
+          "target": "components/okui/checkpoint.tsx"
+        }
+      ]
     }
   ]
 }

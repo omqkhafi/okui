@@ -419,6 +419,19 @@ export type AgentStatusMessages = {
   tookSeconds: (seconds: number) => string;
 };
 
+export type CheckpointMessages = {
+  /** How risky a way is, said in words beside its icon. */
+  risk: Record<"low" | "medium" | "high", string>;
+  /** Marks the way the agent suggests. */
+  recommended: string;
+  /** The name of the button that takes a choice back. */
+  undo: string;
+  /** Said as a status when a person chooses: "You chose Merge now". */
+  chose: (label: string) => string;
+  /** Said as a status when a person takes the choice back. */
+  undone: string;
+};
+
 export type VoiceNoteMessages = {
   /** The name of the button that starts a recording. */
   record: string;
@@ -1410,6 +1423,7 @@ export type Messages = {
   voice: VoiceMessages;
   voiceNote: VoiceNoteMessages;
   agentStatus: AgentStatusMessages;
+  checkpoint: CheckpointMessages;
 };
 
 export type MessageKey = keyof Messages;
@@ -2629,6 +2643,13 @@ export const en: Messages = {
     overBudget: "Over the budget",
     tookSeconds: (seconds) => `Took ${seconds} ${seconds === 1 ? "second" : "seconds"}`,
   },
+  checkpoint: {
+    risk: { low: "Low risk", medium: "Medium risk", high: "High risk" },
+    recommended: "Recommended",
+    undo: "Undo",
+    chose: (label) => `You chose ${label}`,
+    undone: "Choice undone",
+  },
 
   ganttWeek: "Week",
   ganttMonth: "Month",
@@ -3669,6 +3690,13 @@ export const ar: Messages = {
     nearBudget: "قريب من الميزانية",
     overBudget: "تجاوز الميزانية",
     tookSeconds: (seconds) => `استغرق ${seconds} ثانية`,
+  },
+  checkpoint: {
+    risk: { low: "خطر منخفض", medium: "خطر متوسط", high: "خطر مرتفع" },
+    recommended: "موصى به",
+    undo: "تراجع",
+    chose: (label) => `اخترت ${label}`,
+    undone: "جرى التراجع عن الاختيار",
   },
 
   ganttWeek: "أسبوع",
