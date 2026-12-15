@@ -3,7 +3,7 @@
 
 import { Suspense, lazy, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { PaletteIcon } from "@/lib/okui/icons/palette";
 

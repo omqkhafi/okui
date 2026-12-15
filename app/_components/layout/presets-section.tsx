@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/okui/button";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { BookmarkAddIcon } from "@/lib/okui/icons/bookmark-add";
 import { CheckIcon } from "@/lib/okui/icons/check";

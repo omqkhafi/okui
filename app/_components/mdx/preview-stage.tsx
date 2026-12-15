@@ -12,7 +12,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Toggle } from "@/components/okui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";

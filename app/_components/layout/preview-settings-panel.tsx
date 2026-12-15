@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import { Button } from "@/components/okui/button";
 import { Toolbar, ToolbarButton } from "@/components/okui/toolbar";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Input } from "@/components/okui/input";
 import {
   Select,

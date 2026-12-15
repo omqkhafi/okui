@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/okui/button";
 import { ColorPicker } from "@/components/okui/color-picker";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { InputClear, InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/okui/popover";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";

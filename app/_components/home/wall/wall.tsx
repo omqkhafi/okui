@@ -3,7 +3,7 @@
 
 import { useState, type ComponentType, type CSSProperties } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../../site-icon";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";

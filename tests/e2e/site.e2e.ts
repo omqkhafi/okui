@@ -33,9 +33,8 @@ test.describe("language", () => {
     }
     await open(page, "/en");
     const nav = header(page).getByRole("navigation", { name: "Main" });
-    // The docs are a Navigation Menu: the trigger opens a panel, and its first link is the entry.
-    await nav.getByRole("button", { name: "Docs" }).click();
-    await page.getByRole("link", { name: /^Documentation/ }).click();
+    // Docs is a link to the docs; Components is the item that opens a panel.
+    await nav.getByRole("link", { name: "Docs" }).click();
     await expect(page).toHaveURL(/\/en\/docs$/);
     await expect(page.getByRole("heading", { level: 1, name: "Documentation" })).toBeVisible();
     await expect(page.getByRole("main").getByRole("link", { name: "Components" })).toHaveAttribute(
@@ -221,18 +220,23 @@ test.describe("layout", () => {
 });
 
 test.describe("search", () => {
+  const name = "Search the documentation";
+
   test("Ctrl+K opens the palette, arrows and Enter open a result, focus returns on close", async ({
     page,
   }) => {
     await open(page, "/en/docs/installation");
     await page.keyboard.press("Control+k");
-    const dialog = page.getByRole("dialog", { name: "Search the documentation" });
+    const dialog = page.getByRole("dialog", { name });
     await expect(dialog).toBeVisible();
     const input = dialog.getByRole("combobox");
     await expect(input).toBeFocused();
     await input.fill("control sizes");
     const options = dialog.getByRole("option");
+    // The page, and the heading that matched under it, with the match marked.
+    await expect(options.first()).toContainText("Shape and size");
     await expect(options.first()).toContainText("Control sizes");
+    await expect(options.first().locator("mark").first()).toHaveText("Control");
     await expect(options.first()).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("ArrowDown");
     await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -242,13 +246,82 @@ test.describe("search", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("the button opens it and Escape returns focus to the button", async ({ page }) => {
+  test("with nothing typed it suggests pages and sections instead of an arbitrary list", async ({
+    page,
+  }) => {
+    await open(page, "/en/docs/installation");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name });
+    await expect(dialog.getByRole("combobox")).toBeFocused();
+    await expect(dialog.getByRole("group", { name: "Suggested" })).toBeVisible();
+    await expect(dialog.getByRole("group", { name: "Sections" })).toBeVisible();
+    const suggested = dialog.getByRole("group", { name: "Suggested" }).getByRole("option");
+    await expect(suggested).toHaveText([/^Installation/, /^Components/, /^Create/, /^Icons/]);
+    // Pages opened from the palette are listed first the next time.
+    await suggested.nth(1).click();
+    await expect(page).toHaveURL(/\/en\/docs\/components$/);
+    await page.keyboard.press("Control+k");
+    await expect(dialog.getByRole("group", { name: "Recent" }).getByRole("option")).toHaveText([
+      /^Components/,
+    ]);
+  });
+
+  test("a slash opens it too, a text field keeps its slash, and Ctrl+K closes it again", async ({
+    page,
+  }) => {
+    await open(page, "/en/docs/installation");
+    const dialog = page.getByRole("dialog", { name });
+    await page.keyboard.press("/");
+    await expect(dialog).toBeVisible();
+    const input = dialog.getByRole("combobox");
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue("");
+    await page.keyboard.type("a/b");
+    await expect(input).toHaveValue("a/b");
+    await page.keyboard.press("Control+k");
+    await expect(dialog).toBeHidden();
+    // Neither key reaches the page's own field.
+    await page.getByRole("textbox", { name: "Filter the pages" }).first().focus();
+    await page.keyboard.press("/");
+    await expect(dialog).toBeHidden();
+  });
+
+  test("the keys are drawn in the footer, and the browser's own use of Ctrl+K is held back", async ({
+    page,
+  }) => {
+    await open(page, "/en/docs/installation");
+    // Registered after the page's own listeners (which run first), so it reads what they decided.
+    await page.evaluate(() => {
+      (window as unknown as { keyHeld: Promise<boolean> }).keyHeld = new Promise((resolve) => {
+        addEventListener("keydown", (event) => resolve(event.defaultPrevented), { once: true });
+      });
+    });
+    await page.keyboard.press("Control+k");
+    expect(
+      await page.evaluate(() => (window as unknown as { keyHeld: Promise<boolean> }).keyHeld),
+    ).toBe(true);
+    const dialog = page.getByRole("dialog", { name });
+    const footer = dialog.locator('[data-slot="command-footer"]');
+    await expect(footer).toContainText("Move");
+    await expect(footer).toContainText("Open");
+    await expect(footer).toContainText("Close");
+    await expect(footer.locator("kbd").first()).toBeVisible();
+    // The Escape cap is the close control, named for a screen reader.
+    await footer.getByRole("button", { name: "Close search" }).click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("the header button shows the keys while its name is open, opens it, and Escape returns focus", async ({
+    page,
+  }) => {
     await open(page, "/en/docs/components");
     const button = header(page).getByRole("button", { name: "Search", exact: true });
-    // The header's expanding toolbar shows a name only for the button in focus, not a Ctrl K hint.
     await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute("aria-keyshortcuts", /K/i);
+    await button.focus();
+    await expect(button.locator("kbd").first()).toBeVisible();
     await button.click();
-    const dialog = page.getByRole("dialog", { name: "Search the documentation" });
+    const dialog = page.getByRole("dialog", { name });
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -261,11 +334,16 @@ test.describe("search", () => {
     await open(page, "/ar");
     await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog", { name: "البحث في التوثيق" });
+    await expect(dialog).toHaveCSS("direction", "rtl");
     await dialog.getByRole("combobox").fill("الأيقونة");
+    await expect(dialog.getByRole("option").first()).toContainText("الأيقونة");
+    await expect(dialog.getByRole("group", { name: "المكوّنات" })).toBeVisible();
+    // Typed without the hamza it finds the same pages.
+    await dialog.getByRole("combobox").fill("الايقونة");
     await expect(dialog.getByRole("option").first()).toContainText("الأيقونة");
     await dialog.getByRole("combobox").fill("shape");
     await expect(dialog.getByRole("option")).toHaveCount(0);
-    await expect(dialog.getByRole("status")).toContainText("لا نتائج");
+    await expect(dialog.getByRole("status").filter({ hasText: "لا نتائج" })).toBeVisible();
   });
 });
 
@@ -611,9 +689,50 @@ test.describe("examples are loaded per page", () => {
 });
 
 test.describe("header menu", () => {
+  test("the Components panel is as wide as the header and shows one category of components at a time", async ({
+    page,
+  }) => {
+    await open(page, "/en/docs/installation");
+    const nav = header(page).locator(".site-nav");
+    // Docs is a plain link, so it has no panel to open.
+    await expect(nav.getByRole("link", { name: "Docs" })).toHaveAttribute("href", "/en/docs");
+    await nav.getByRole("button", { name: "Components" }).click();
+    const panel = page.locator('[data-slot="navigation-menu-viewport"]');
+    await expect(panel).toBeVisible();
+    // One category at a time: the list is at the start, the links of the chosen one beside it.
+    for (const category of ["Actions", "Form controls", "AI", "Charts", "Effects"]) {
+      await expect(panel.getByRole("button", { name: new RegExp(`^${category}`) })).toBeVisible();
+    }
+    await expect(panel.getByRole("link", { name: "Line Chart" })).toHaveCount(0);
+    await panel.getByRole("button", { name: /^Charts/ }).hover();
+    await expect(panel.getByRole("link", { name: "Line Chart" })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Button", exact: true })).toHaveCount(0);
+    await panel.getByRole("button", { name: /^Actions/ }).click();
+    await expect(panel.getByRole("link", { name: "Button", exact: true })).toHaveAttribute(
+      "href",
+      "/en/docs/components/button",
+    );
+    await expect(panel.getByRole("link", { name: "All components" })).toHaveAttribute(
+      "href",
+      "/en/docs/components",
+    );
+    const bar = (await header(page).locator(".site-header-inner").boundingBox())!;
+    const box = (await panel.boundingBox())!;
+    expect(Math.abs(box.x - bar.x)).toBeLessThan(16);
+    expect(Math.abs(box.width - bar.width)).toBeLessThan(16);
+    await panel.getByRole("link", { name: "Button", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/docs\/components\/button$/);
+    await expect(panel).toBeHidden();
+    // The item is the one the reader is in.
+    await expect(nav.getByRole("button", { name: "Components" })).toHaveAttribute(
+      "data-active",
+      "",
+    );
+  });
+
   for (const [locale, name, rtl] of [
-    ["en", "Docs", false],
-    ["ar", /^التوثيق$/, true],
+    ["en", "Components", false],
+    ["ar", /^المكوّنات$/, true],
   ] as const) {
     test(`${locale}: one highlight glides between the links of the panel, by pointer and by keyboard`, async ({
       page,

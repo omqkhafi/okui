@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { AlignLeftIcon } from "@/lib/okui/icons/align-left";
 
 import type { OutlineHeading } from "../../_lib/mdx";

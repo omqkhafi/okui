@@ -542,7 +542,9 @@ function Code({
           className={cn(
             "flex items-center justify-between gap-2",
             // The row is as tall as its buttons, with a little air; a taller one only pushes the code down.
-            panel ? "min-h-7 ps-2" : "min-h-9 py-1 ps-3 pe-1",
+            // A `header` of your own (tabs, a segmented control) starts at the panel's own edge, so it
+            // lines up with the code under it; the default title is inset from it.
+            panel ? ["min-h-7", header === undefined && "ps-2"] : "min-h-9 py-1 ps-3 pe-1",
             panel && !folded && "pb-1.5",
           )}
         >

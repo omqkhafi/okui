@@ -85,6 +85,7 @@ The Command is a `div` with `data-slot="command"` and `data-loading` while it lo
 - **CommandInput** is the search field, in a row with a search icon and, while results load, a spinner. It is a combobox that keeps focus while the arrow keys move the highlight. It takes `icon` (another icon, or `false` for none), `placeholder` and every input prop. It is named by `aria-label`, which defaults to "Search commands" in the page's language, and its `placeholder` defaults to "Type a command or search". Backspace in an empty field goes back a page and Escape clears the field, then goes back.
 - **CommandList** is the listbox, always shown, and the part that scrolls: its height is `--ok-command-list-height`. Without children it draws the Command's `items`. A function child receives the state, whose `items` are the visible data commands, ranked, for a list you lay out yourself. A press on a row does not take the focus from the field.
 - **CommandEmpty** shows while no command matches, and screen readers hear it appear. Without children it says "No results", or "Loading" while results are on their way. A function child receives `empty`, `loading` and `query`. Place it outside the list.
+- **CommandFooter** is a band under the list for the keys that help, drawn with `Kbd`. It is a step off the fill with no line, and a line returns under more contrast. Place it last, outside the list.
 - **CommandStatus** is a polite line for loading, failure and the result count. Without children it says "Loading", the error, or "`{n}` results". A function child receives `status`, `loading` and `count`.
 - **CommandGroup** and **CommandGroupLabel** group commands under a heading. A group hides while none of its commands matches, and the label is not a stop for the arrow keys.
 - **CommandSeparator** is a line between groups. Composed separators hide while the list is filtered.
@@ -277,6 +278,12 @@ The highlighted command, the search text and the stack of pages are separate. Pa
 `CommandDialog` shows a Command in a Dialog, near the top of the screen so the field stays still while the list grows and shrinks. `shortcut="mod+k"` opens it from anywhere on the page and closes it again, `open` with `onOpenChange` opens it from your state, and a command that runs closes it (`closeOnAction`). Name it with `title` for screen readers. The dialog traps focus, dims and locks the page behind it, and returns focus to what had it. It has no trigger part, so put a button beside it that sets `open`. The example uses `mod+j` because this site's search already has `mod+k`.
 
 <ComponentPreview name="command/dialog" />
+
+### Key hints {/* #footer */}
+
+A `CommandFooter` under the list says the keys: the arrows that move, Enter that runs, Escape that closes, and the shortcut that opens the palette again. Draw them with [Kbd](/docs/components/kbd), which shows ⌘ on Apple platforms and Ctrl elsewhere. The footer stays while the list scrolls. This site's own search is a `CommandDialog` with a footer like this one, and a `description` that says the same keys aloud, so the caps can be hidden from screen readers.
+
+<ComponentPreview name="command/footer" />
 
 ### From code {/* #dialog-controller */}
 

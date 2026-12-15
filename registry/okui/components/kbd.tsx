@@ -5,7 +5,12 @@ import { ariaKeyshortcuts, useShortcutHint } from "@ui-sdk/react/shortcuts";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import { Icon, type IconData } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { ArrowDownIcon } from "@/lib/okui/icons/arrow-down";
+import { ArrowUpIcon } from "@/lib/okui/icons/arrow-up";
+import { CommandIcon } from "@/lib/okui/icons/command";
+import { CornerDownLeftIcon } from "@/lib/okui/icons/corner-down-left";
 import type { Messages } from "@/lib/okui/messages";
 import { cn } from "@/lib/utils";
 
@@ -62,6 +67,15 @@ type KbdVariant = NonNullable<KbdVariants["variant"]>;
 type KbdSize = NonNullable<KbdVariants["size"]>;
 type KbdPlatform = "auto" | "mac" | "pc";
 type ResolvedPlatform = "mac" | "pc";
+
+// The legends OKUI draws with an icon. The icons point the same way in every direction of the page:
+// a key cap is laid out like a keyboard, which does not turn around.
+const LEGEND_ICON: Readonly<Record<string, IconData>> = {
+  "⌘": CommandIcon,
+  "↵": CornerDownLeftIcon,
+  "↑": ArrowUpIcon,
+  "↓": ArrowDownIcon,
+};
 
 // ── Keys ────────────────────────────────────────────────────────────────────
 
@@ -261,7 +275,14 @@ function Cap({
   const isPressed = pressed ?? group.pressed;
   const silent = label !== undefined || group.silent === true;
   const hidden = ariaHidden ?? (decorative ? true : undefined);
-  const face = legend ?? children;
+  // The keys OKUI has an icon for are drawn with it, in the cap's own size and stroke. A font has
+  // no ↵, and draws it from another one, larger than the letters beside it.
+  const drawn = legend === undefined ? undefined : LEGEND_ICON[legend];
+  const face = drawn ? (
+    <Icon icon={drawn} size="1.15em" flip="never" aria-hidden="true" />
+  ) : (
+    (legend ?? children)
+  );
   return (
     <kbd
       data-slot="kbd"
@@ -277,7 +298,9 @@ function Cap({
     >
       {silent || spoken !== undefined ? (
         <>
-          <span aria-hidden="true">{face}</span>
+          <span aria-hidden="true" data-legend={drawn ? legend : undefined}>
+            {face}
+          </span>
           {label !== undefined ? (
             <span className="sr-only">{label}</span>
           ) : silent ? null : (

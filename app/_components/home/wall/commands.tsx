@@ -12,7 +12,7 @@ import {
   CommandItemIcon,
   CommandList,
 } from "@/components/okui/command";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../../site-icon";
 import { Kbd } from "@/components/okui/kbd";
 import { CalendarIcon } from "@/lib/okui/icons/calendar";
 import { FileIcon } from "@/lib/okui/icons/file";

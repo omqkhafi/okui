@@ -10,11 +10,13 @@ import {
   ToolbarLink as ToolbarLinkPrimitive,
   ToolbarSeparator as ToolbarSeparatorPrimitive,
 } from "@ui-sdk/react/toolbar";
+import { useShortcutHint } from "@ui-sdk/react/shortcuts";
 import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
+import { Kbd } from "@/components/okui/kbd";
 import {
   Toggle,
   ToggleGroup,
@@ -354,6 +356,7 @@ function Face({
   children,
   label,
   doneLabel,
+  hint,
   size,
   expands,
   open,
@@ -363,6 +366,8 @@ function Face({
   children: React.ReactNode;
   label: string;
   doneLabel?: string;
+  /** Key caps drawn after the label while it is open. */
+  hint?: React.ReactNode;
   size: ToolbarSize;
   expands: boolean;
   open: boolean;
@@ -395,7 +400,10 @@ function Face({
         >
           <span className="min-w-0 overflow-hidden">
             <span className={cn("grid w-max whitespace-nowrap", WORD[size])}>
-              <span className={cn(LAYER, done && "-translate-y-1.5 opacity-0")}>{label}</span>
+              <span className={cn(LAYER, done && "-translate-y-1.5 opacity-0")}>
+                {label}
+                {hint ? <span className="ms-2 inline-flex items-center">{hint}</span> : null}
+              </span>
               {doneLabel ? (
                 <span className={cn(LAYER, !done && "translate-y-1.5 opacity-0")}>{doneLabel}</span>
               ) : null}
@@ -424,6 +432,12 @@ type ToolbarButtonProps = Omit<
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => unknown;
     /** After a press that happened the icon becomes a check and the label this word, such as "Archived". */
     doneLabel?: string;
+    /**
+     * The keys that do the same from elsewhere on the page, such as `"mod+k"`. They are drawn as key
+     * caps after the label while it is open, for the reader's platform, and set `aria-keyshortcuts`.
+     * It only tells: register the keys yourself, with `useShortcut`.
+     */
+    shortcut?: string;
     /** How long that confirmation stays, in milliseconds. */
     confirmDuration?: number;
     /** Square, for an icon with no text, in the size of the toolbar. Give it an `aria-label`. */
@@ -456,6 +470,7 @@ function ToolbarButton({
   label,
   value,
   doneLabel,
+  shortcut,
   confirmDuration = CONFIRM_MS,
   onClick,
   onPointerDown,
@@ -468,6 +483,8 @@ function ToolbarButton({
   const own = { onPointerDown, onPointerMove, onFocus } as ItemEvents;
   const { bar, id, expands, open, events } = useOpening(label, value, own);
   const messages = useMessages();
+  // A hint is never asked of an empty string, and a hook cannot be skipped.
+  const keys = useShortcutHint(shortcut || "mod");
   // A Button marks its own destructive variant for agents. A `plain` element has no Button to do it.
   const confirmByPerson =
     plain && variant === "destructive" && agentConfirm !== false
@@ -543,6 +560,7 @@ function ToolbarButton({
       render={element}
       className={plain ? className : undefined}
       aria-label={label}
+      aria-keyshortcuts={shortcut ? keys.ariaKeyshortcuts : undefined}
       aria-busy={busy ? true : undefined}
       data-agent-confirm={confirmByPerson}
       onClick={press}
@@ -553,6 +571,7 @@ function ToolbarButton({
         <Face
           label={label}
           doneLabel={doneLabel}
+          hint={shortcut ? <Kbd keys={shortcut} size="sm" variant="soft" decorative /> : undefined}
           size={barSize}
           expands={expands}
           open={open}

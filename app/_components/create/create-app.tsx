@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/okui/button";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";

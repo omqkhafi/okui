@@ -24,7 +24,7 @@ import { getNav, getNeighbours, getReadingOrder } from "../../app/_lib/nav";
 import { PLANNED, plannedItems } from "../../app/_lib/planned";
 import { getInstallPlan } from "../../app/_lib/registry-files";
 import { buildSearchIndex } from "../../app/_lib/search-index";
-import { normalize, searchEntries } from "../../app/_lib/search-match";
+import { groupEntries, markWords, normalize, searchEntries } from "../../app/_lib/search-match";
 import config from "../../next.config";
 import { exampleIndex, exampleIndexAr, exampleItems } from "../../scripts/examples-sync";
 import { registryEndpoints } from "../support/registry";
@@ -929,5 +929,68 @@ describe("sidebar names of the pages below another page", () => {
     const group = getPages("en").find((page) => page.path === "/docs/components/button/group");
     expect(group?.title).toBe("Button Group");
     expect(group?.nav).toBe("Group");
+  });
+
+  test("search results carry the part of the site they belong to, in the page's language", () => {
+    for (const locale of LOCALES) {
+      const m = siteMessages[locale];
+      const index = buildSearchIndex(locale);
+      const group = (path: string) =>
+        index.find((entry) => entry.url === localePath(locale, path))?.group;
+      expect(group("/docs/components/button")).toBe(m.sections.components);
+      expect(group("/docs/foundation/shape")).toBe(m.sections.foundation);
+      expect(group("/docs/themes")).toBe(m.sections.themes);
+      expect(group("/docs/installation")).toBe(m.sections.installation);
+      expect(group("/docs/patterns")).toBe(m.sections.patterns);
+      expect(group("/docs")).toBe(m.sections.docs);
+      expect(group("/colors")).toBe(m.sections.colors);
+      expect(group("/icons")).toBe(m.sections.icons);
+      expect(group("/create")).toBe(m.sections.create);
+      expect(Object.keys(m.sections)).toEqual(Object.keys(siteMessages.en.sections));
+    }
+  });
+
+  test("grouped results keep the best first, cap a page's headings and drop a repeated title", () => {
+    const en = buildSearchIndex("en");
+    const groups = groupEntries(searchEntries(en, "dialog", 60));
+    expect(groups.length).toBeGreaterThan(0);
+    expect(groups.map((group) => group.label)).toEqual([
+      ...new Set(groups.map((group) => group.label)),
+    ]);
+    const perPage = new Map<string, number>();
+    for (const entry of groups.flatMap((group) => group.entries)) {
+      if (!entry.heading) continue;
+      const page = entry.url.split("#")[0]!;
+      perPage.set(page, (perPage.get(page) ?? 0) + 1);
+      expect(perPage.get(page)!).toBeLessThanOrEqual(2);
+    }
+    const dialog = groupEntries(
+      [
+        { title: "Dialog", url: "/en/d", group: "Components" },
+        { title: "Dialog", heading: "Dialog", url: "/en/d#dialog", group: "Components" },
+        { title: "Dialog", heading: "Sizes", url: "/en/d#sizes", group: "Components" },
+      ],
+      2,
+    );
+    expect(dialog).toHaveLength(1);
+    expect(dialog[0]!.entries.map((entry) => entry.url)).toEqual(["/en/d", "/en/d#sizes"]);
+  });
+
+  test("markWords marks each word where it is written out, in both languages", () => {
+    const text = (query: string, from: string) =>
+      markWords(from, query)
+        .filter((piece) => piece.match)
+        .map((piece) => piece.text);
+    expect(text("control sizes", "Control sizes")).toEqual(["Control", "sizes"]);
+    expect(text("size control", "Control and sizes")).toEqual(["Control", "size"]);
+    // Letters that only appear in order are not a match.
+    expect(text("icon", "Documentation")).toEqual([]);
+    expect(text("الايقونة", "الأيقونة")).toEqual(["الأيقونة"]);
+    expect(
+      markWords("Button", "")
+        .map((piece) => piece.text)
+        .join(""),
+    ).toBe("Button");
+    expect(markWords("Button", "zzz")).toEqual([{ text: "Button", match: false }]);
   });
 });

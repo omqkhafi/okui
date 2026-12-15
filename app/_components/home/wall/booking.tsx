@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Avatar } from "@/components/okui/avatar";
 import { Button } from "@/components/okui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../../site-icon";
 import { SlotPicker, type SlotPickerDay } from "@/components/okui/slot-picker";
 import { Wave } from "@/components/okui/wave";
 import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";

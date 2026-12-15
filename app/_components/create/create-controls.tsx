@@ -5,7 +5,7 @@ import { useId, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Toolbar, ToolbarButton } from "@/components/okui/toolbar";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Input } from "@/components/okui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/okui/popover";
 import { Segmented } from "@/components/okui/segmented";

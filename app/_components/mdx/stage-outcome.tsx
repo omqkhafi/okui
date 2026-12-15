@@ -5,7 +5,7 @@ import { createContext, useContext } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Code } from "@/components/okui/code";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useCopy } from "@/hooks/okui/use-micro-interaction";
 import { CheckIcon } from "@/lib/okui/icons/check";

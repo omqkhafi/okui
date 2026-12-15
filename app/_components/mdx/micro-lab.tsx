@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Checkbox } from "@/components/okui/checkbox";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import { Input } from "@/components/okui/input";
 import { Switch } from "@/components/okui/switch";
 import { useCopy, useFlash } from "@/hooks/okui/use-micro-interaction";

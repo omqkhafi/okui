@@ -73,6 +73,7 @@ export const ICON_LIST: readonly string[] = [
   "command",
   "component",
   "copy",
+  "corner-down-left",
   "database",
   "corner-up-right",
   "crop",

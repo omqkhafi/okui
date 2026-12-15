@@ -45,12 +45,12 @@ Use it for controls that act on something else, such as a text, a message or a f
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. Toolbar
-  installs Button, Icon, Input and Toggle with it.
+  installs Button, Icon, Input, Kbd and Toggle with it.
 </Callout>
 
 ## Names and confirmation {/* #labels */}
 
-Give an icon a `label` and the bar `expandLabels`: the name of the button you point at, or reach with the arrow keys, opens in place. With a `doneLabel` the icon becomes a check once the press has happened, so an action like Archive needs no toast.
+Give an icon a `label` and the bar `expandLabels`: the name of the button you point at, or reach with the arrow keys, opens in place. With a `doneLabel` the icon becomes a check once the press has happened, so an action like Archive needs no toast. A `shortcut` such as `"mod+k"` draws the keys that do the same from elsewhere on the page as key caps after the open label, for the reader's platform (⌘ on Apple, Ctrl elsewhere), and sets `aria-keyshortcuts`. It only tells: register the keys yourself with `useShortcut`. This site's Search button is one.
 
 Run an action. Archive, Snooze and Delete confirm in the bar itself; a reply and a forward happen elsewhere, so a toast says so.
 
@@ -159,17 +159,18 @@ It takes the props of [Button](/docs/components/button#api-button), with `varian
 
 <PropsTable>
 
-| Prop                    | Type                 | Default     | Description                                                                            |
-| ----------------------- | -------------------- | ----------- | -------------------------------------------------------------------------------------- |
-| `icon`                  | `boolean`            | `false`     | The square of the bar's size, for an icon with no text. Give it an `aria-label`.       |
-| `label`                 | `string`             | none        | Names an icon button, whose children are its icon.                                     |
-| `value`                 | `string`             | the `label` | Names it for `defaultExpanded` and `onExpandedChange`.                                 |
-| `onClick`               | `(event) => unknown` | none        | With a `label`, a Promise keeps it busy; `false` or a rejection gives no confirmation. |
-| `doneLabel`             | `string`             | none        | The word shown with a check after a press that happened.                               |
-| `confirmDuration`       | `number`             | `1400`      | How long the confirmation stays, in milliseconds.                                      |
-| `focusableWhenDisabled` | `boolean`            | `true`      | `false` skips a disabled button with the arrow keys.                                   |
-| `render`                | `ReactElement`       | none        | Another part to render as, such as a `MenuTrigger`.                                    |
-| `plain`                 | `boolean`            | `false`     | Keeps the element in `render` as it is, such as a `SelectTrigger`.                     |
+| Prop                    | Type                 | Default     | Description                                                                                     |
+| ----------------------- | -------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
+| `icon`                  | `boolean`            | `false`     | The square of the bar's size, for an icon with no text. Give it an `aria-label`.                |
+| `label`                 | `string`             | none        | Names an icon button, whose children are its icon.                                              |
+| `value`                 | `string`             | the `label` | Names it for `defaultExpanded` and `onExpandedChange`.                                          |
+| `onClick`               | `(event) => unknown` | none        | With a `label`, a Promise keeps it busy; `false` or a rejection gives no confirmation.          |
+| `doneLabel`             | `string`             | none        | The word shown with a check after a press that happened.                                        |
+| `shortcut`              | `string`             | none        | The keys that do the same elsewhere, such as `"mod+k"`, drawn as key caps after the open label. |
+| `confirmDuration`       | `number`             | `1400`      | How long the confirmation stays, in milliseconds.                                               |
+| `focusableWhenDisabled` | `boolean`            | `true`      | `false` skips a disabled button with the arrow keys.                                            |
+| `render`                | `ReactElement`       | none        | Another part to render as, such as a `MenuTrigger`.                                             |
+| `plain`                 | `boolean`            | `false`     | Keeps the element in `render` as it is, such as a `SelectTrigger`.                              |
 
 </PropsTable>
 

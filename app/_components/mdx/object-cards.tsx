@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
 import type { IconData } from "@/lib/okui/icon-render";
 import { AccessibilityIcon } from "@/lib/okui/icons/accessibility";
 import { ComponentIcon } from "@/lib/okui/icons/component";

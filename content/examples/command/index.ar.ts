@@ -10,6 +10,7 @@ import ExampleDialog from "./dialog.ar";
 import ExampleDialogController from "./dialog-controller.ar";
 import ExampleDialogSheet from "./dialog-sheet.ar";
 import ExampleFilter from "./filter.ar";
+import ExampleFooter from "./footer.ar";
 import ExampleLinks from "./links.ar";
 import ExampleMultiple from "./multiple.ar";
 import ExampleNormalize from "./normalize.ar";
@@ -32,6 +33,7 @@ export const examples = {
   "dialog-controller": ExampleDialogController,
   "dialog-sheet": ExampleDialogSheet,
   filter: ExampleFilter,
+  footer: ExampleFooter,
   links: ExampleLinks,
   multiple: ExampleMultiple,
   normalize: ExampleNormalize,

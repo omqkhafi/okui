@@ -21,10 +21,10 @@ related:
 A Kbd is a key cap: a small framed label for a key or for the keys of a shortcut. Put it beside the thing the shortcut does: in a button, a menu row, a tooltip, a search field, or in a sentence that teaches it.
 
 - **Use a Kbd to draw keys yourself.** In a sentence, in documentation, in a help sheet, or in a control you built, where you choose the place and the look.
-- **Use the `shortcut` prop where a part has one.** A `Menu` item, a `Tooltip`, a `Command`, a `Dialog` trigger and an `Input` take `shortcut="mod+k"` and draw the keys for you, set `aria-keyshortcuts` and keep them in the layout of the part. Reach for a Kbd when you need more than that part draws, or a cap of another size or look.
+- **Use the `shortcut` prop where a part has one.** A `Menu` item, a `Tooltip`, a `Command`, a `Dialog` trigger, a `ToolbarButton` and an `Input` take `shortcut="mod+k"` and draw the keys for you, set `aria-keyshortcuts` and keep them in the layout of the part. Reach for a Kbd when you need more than that part draws, or a cap of another size or look.
 - **Use a [Badge](/docs/components/badge) for a label that is not a key.** A count, a status or a tag.
 
-Installing Kbd also installs Foundation, and adds `@ui-sdk/react`, `@ui-sdk/core` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `kbd.tsx`.
+Installing Kbd also installs Foundation and Icon (for the Enter, arrow and Command keys), and adds `@ui-sdk/react`, `@ui-sdk/core` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `kbd.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows. The colors

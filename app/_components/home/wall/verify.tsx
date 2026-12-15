@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { CodeInput } from "@/components/okui/code-input";
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../../site-icon";
 import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
 import { ShieldLockIcon } from "@/lib/okui/icons/shield-lock";
 

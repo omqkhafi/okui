@@ -632,96 +632,13 @@
     --badge-hue: 250;
   }
 
-  /* ---------- Search palette and mobile drawer (native dialogs) ---------- */
-  .palette,
+  /* ---------- Mobile drawer (a native dialog) ---------- */
   .drawer {
     color: var(--popover-foreground);
     background: var(--popover);
   }
-  .palette::backdrop,
   .drawer::backdrop {
     background: color-mix(in oklab, oklch(0 0 0) 45%, transparent);
-  }
-  .palette {
-    margin-block: 12dvh auto;
-    margin-inline: auto;
-    inline-size: min(40rem, calc(100vw - 2rem));
-    max-block-size: 70dvh;
-    padding: 0;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--ok-radius-surface);
-    box-shadow: 0 24px 64px -16px oklch(0 0 0 / 0.4);
-    overflow: hidden;
-  }
-  .palette[open] {
-    display: flex;
-  }
-  .palette-box {
-    display: flex;
-    flex-direction: column;
-    inline-size: 100%;
-    min-block-size: 0;
-  }
-  .palette-field {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1rem;
-    border-block-end: 1px solid var(--border);
-  }
-  .palette-field input {
-    flex: 1;
-    min-inline-size: 0;
-    border: 0;
-    background: transparent;
-    font-size: 1rem;
-    outline: none;
-  }
-  .palette-field input::-webkit-search-cancel-button {
-    display: none;
-  }
-  .palette-field input::placeholder {
-    color: var(--muted-foreground);
-  }
-  .palette-field:focus-within {
-    box-shadow: inset 0 -2px 0 var(--ring);
-  }
-  .palette-list {
-    overflow-y: auto;
-    padding: 0.5rem;
-  }
-  .palette-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    border-radius: var(--ok-radius-control);
-    padding: 0.5rem 0.75rem;
-    cursor: pointer;
-  }
-  .palette-list li[aria-selected="true"] {
-    background: var(--accent);
-  }
-  .palette-title {
-    display: flex;
-    gap: 0.5rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-  }
-  .palette-title > span[aria-hidden] {
-    color: var(--muted-foreground);
-  }
-  .palette-meta {
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-  }
-  .palette-note {
-    padding: 1.25rem 1rem;
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
-  }
-  .palette-list:empty {
-    display: none;
   }
 
   .drawer {

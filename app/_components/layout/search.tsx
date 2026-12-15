@@ -4,7 +4,8 @@
 import { useShortcut, useShortcutHint } from "@ui-sdk/react/shortcuts";
 import { useCallback, useEffect, useState, type ComponentType } from "react";
 
-import { Icon } from "@/components/okui/icon";
+import { Icon } from "../site-icon";
+import { Kbd } from "@/components/okui/kbd";
 import { SearchIcon } from "@/lib/okui/icons/search";
 
 import type { Locale } from "../../_lib/locale";
@@ -16,8 +17,10 @@ export function openSearch() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
-// The keys that open the palette from anywhere on the page.
+// The keys that open the palette from anywhere on the page: Command+K or Control+K, which the
+// palette also closes with, and a slash, which only opens it and which a text field keeps for typing.
 export const SEARCH_SHORTCUT = "mod+k";
+export const SEARCH_KEYS = { mod: SEARCH_SHORTCUT, slash: "/" } as const;
 
 export function SearchTrigger({
   label,
@@ -32,7 +35,7 @@ export function SearchTrigger({
   compact?: boolean;
   className?: string;
 }) {
-  // "Ctrl+K" on the server and before hydration, "⌘K" on Apple platforms after it.
+  // The caps read "Ctrl K" on the server and before hydration, "⌘ K" on Apple platforms after it.
   const hint = useShortcutHint(SEARCH_SHORTCUT);
   if (compact) {
     return (
@@ -55,9 +58,7 @@ export function SearchTrigger({
     >
       <Icon icon={SearchIcon} />
       <span className="flex-1 text-start">{label}</span>
-      <kbd dir="ltr" className="kbd" aria-hidden="true">
-        {hint.text}
-      </kbd>
+      <Kbd keys={SEARCH_SHORTCUT} size="sm" variant="soft" decorative />
     </button>
   );
 }
@@ -78,6 +79,7 @@ export function SearchHost({ locale }: { locale: Locale }) {
     return () => window.removeEventListener(OPEN_EVENT, load);
   }, [Dialog, load]);
   // Once the dialog is loaded it registers the keys itself, so this stops.
-  useShortcut(Dialog ? null : SEARCH_SHORTCUT, load);
+  useShortcut(Dialog ? null : SEARCH_KEYS.mod, load);
+  useShortcut(Dialog ? null : SEARCH_KEYS.slash, load);
   return Dialog ? <Dialog locale={locale} openOnMount /> : null;
 }

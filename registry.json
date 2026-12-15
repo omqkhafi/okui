@@ -1605,6 +1605,7 @@
         "@okui/icon",
         "@okui/input",
         "@okui/toggle",
+        "@okui/kbd",
         "@okui/icon-check"
       ],
       "files": [
@@ -1976,7 +1977,14 @@
         "@ui-sdk/core@0.1.0-beta.25",
         "class-variance-authority@0.7.1"
       ],
-      "registryDependencies": ["@okui/foundation"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/icon-arrow-down",
+        "@okui/icon-arrow-up",
+        "@okui/icon-command",
+        "@okui/icon-corner-down-left"
+      ],
       "files": [
         {
           "path": "registry/okui/components/kbd.tsx",
