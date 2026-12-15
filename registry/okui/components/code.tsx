@@ -499,8 +499,8 @@ function Code({
           data-slot="code-header"
           className={cn(
             "flex items-center justify-between gap-2",
-            panel ? "pb-2 ps-2" : "py-1.5 ps-3 pe-1.5",
-            small ? "min-h-9" : "min-h-11",
+            // The row is as tall as its buttons, with a little air; a taller one only pushes the code down.
+            panel ? "min-h-7 pb-1.5 ps-2" : "min-h-9 py-1 ps-3 pe-1",
           )}
         >
           {header ?? (
@@ -563,7 +563,7 @@ function Code({
             style={maxHeight === undefined ? undefined : { maxHeight }}
             onScroll={status ? watchScroll : undefined}
             className={cn(
-              "m-0 overflow-auto py-3 font-mono leading-[1.7] [font-variant-ligatures:none] [tab-size:2] ok-focus-ring focus-visible:-outline-offset-2",
+              "m-0 overflow-auto py-2.5 font-mono leading-[1.7] [font-variant-ligatures:none] [tab-size:2] ok-focus-ring focus-visible:-outline-offset-2",
               small ? "text-xs" : "text-[0.8125rem]",
               scrollbar && "ok-scrollbar",
               wrapped ? "wrap-anywhere whitespace-pre-wrap" : "whitespace-pre",
