@@ -35,7 +35,7 @@ To change a text, pass `messages` to `MessagesProvider`: an object keyed by lang
 
 ## Arabic text {/* #text */}
 
-`ok-text` keeps Latin and Arabic text each in its own rules. Wide tracking and uppercase are fine for a Latin label and break Arabic, where letters join. In Arabic text `ok-text` removes them and sets the Arabic line height, `--ok-leading-ar`. Latin text keeps what it has.
+`ok-text` keeps Latin and Arabic text each in its own rules. Wide tracking and uppercase are fine for a Latin label and break Arabic, where letters join. In Arabic text `ok-text` removes them and sets the Arabic line height of the element's step, `--ok-step-leading-ar` (`--ok-leading-{step}-ar`, set by `ok-step-{step}`). Latin text keeps what it has.
 
 <ComponentPreview name="foundation/text-arabic" />
 
@@ -53,10 +53,10 @@ A distance along the line is `calc(var(--ok-dir) * 3rem)`, and [Motion principle
 
 <PropsTable>
 
-| Token             | Default                        | Use                                               |
-| ----------------- | ------------------------------ | ------------------------------------------------- |
-| `--ok-dir`        | `1`                            | `1` in left-to-right, `-1` in right-to-left.      |
-| `--ok-leading-ar` | `1.75`                         | Line height for Arabic text.                      |
-| `--ok-font-sans`  | Estedad, then the system stack | The sans-serif font stack, with Arabic fallbacks. |
+| Token                  | Default                        | Use                                                 |
+| ---------------------- | ------------------------------ | --------------------------------------------------- |
+| `--ok-dir`             | `1`                            | `1` in left-to-right, `-1` in right-to-left.        |
+| `--ok-leading-base-ar` | `1.75`                         | Line height for Arabic text; each step has its own. |
+| `--ok-font-sans`       | Estedad, then the system stack | The sans-serif font stack, with Arabic fallbacks.   |
 
 </PropsTable>

@@ -4,6 +4,7 @@ import { describe, expect, test } from "bun:test";
 import { declarations, findRule, walkRules } from "../../scripts/css";
 import {
   DURATION,
+  DURATION_BASE_MS,
   DURATION_MS,
   EASE_DRAWER,
   EASE_IN_OUT,
@@ -67,7 +68,15 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
 
   test("every duration token is covered by a motion.ts export", () => {
     const names = Object.keys(tokens).filter((name) => name.startsWith("--ok-dur-"));
-    expect(names).toHaveLength(Object.keys(DURATION_MS).length);
+    expect(names).toHaveLength(
+      Object.keys(DURATION_MS).length + Object.keys(DURATION_BASE_MS).length,
+    );
+  });
+
+  test("base durations", () => {
+    for (const [name, value] of Object.entries(DURATION_BASE_MS)) expect(ms(name)).toBe(value);
+    const order = Object.keys(DURATION_BASE_MS).map(ms);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
   });
 
   test("press scales", () => {
@@ -113,6 +122,53 @@ describe("foundation tokens", () => {
     expect(tokens["--ok-hit-min"]).toBe("44px");
     expect(tokens["--ok-ring-width"]).toBe("3px");
     expect(tokens["--ok-icon-stroke"]).toBeDefined();
+  });
+
+  test("every control size has its bundle, built from the type scale where it can be", () => {
+    for (const size of ["xs", "sm", "md", "lg", "xl", "2xl"]) {
+      for (const part of ["px", "gap", "icon", "text", "leading"])
+        expect(tokens[`--ok-control-${size}-${part}`]).toBeDefined();
+    }
+    // Button's sizes today.
+    expect(tokens["--ok-control-md-px"]).toBe("0.625rem");
+    expect(tokens["--ok-control-xl-icon"]).toBe("1.125rem");
+    expect(tokens["--ok-control-sm-text"]).toBe("0.8rem");
+  });
+
+  test("rows, badges, spacing and layers", () => {
+    expect(["sm", "md", "lg"].map((n) => tokens[`--ok-row-${n}`])).toEqual([
+      "1.75rem",
+      "2rem",
+      "2.25rem",
+    ]);
+    expect(["sm", "md", "lg", "xl"].map((n) => tokens[`--ok-badge-${n}`])).toEqual([
+      "1rem",
+      "1.25rem",
+      "1.5rem",
+      "1.75rem",
+    ]);
+    const px = (name: string) => Number.parseFloat(tokens[name] ?? "NaN");
+    for (const kind of ["inset", "stack"]) {
+      const sizes = ["xs", "sm", "md", "lg", "xl"].map((n) => px(`--ok-space-${kind}-${n}`));
+      expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+      expect(new Set(sizes).size).toBe(5);
+    }
+    const layers = ["raised", "sticky", "float", "overlay", "popup", "toast"].map((n) =>
+      Number(tokens[`--ok-z-${n}`]),
+    );
+    expect(layers.every(Number.isInteger)).toBe(true);
+    expect(layers).toEqual([...layers].sort((a, b) => a - b));
+    expect(tokens["--ok-disabled-opacity"]).toBe("0.5");
+  });
+
+  test("the type scale has a size, a line and an Arabic line for every step", () => {
+    const px = { "2xs": 11, xs: 12, sm: 14, base: 16, lg: 18, xl: 20, "2xl": 24, "3xl": 30 };
+    for (const [step, size] of Object.entries(px)) {
+      expect(Number.parseFloat(tokens[`--ok-text-${step}`] ?? "NaN") * 16).toBeCloseTo(size, 5);
+      expect(tokens[`--ok-leading-${step}`]).toBeDefined();
+      expect(tokens[`--ok-leading-${step}-ar`]).toBeDefined();
+    }
+    expect(tokens["--ok-leading-ar"]).toBeUndefined();
   });
 
   test("direction is 1, and -1 under [dir=rtl]", () => {

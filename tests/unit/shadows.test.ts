@@ -297,7 +297,9 @@ describe("Tailwind", () => {
     }
     expect(theme["--inset-shadow-lit"]).toBe("var(--ok-lit)");
     expect(theme["--inset-shadow-lit-bordered"]).toBe("var(--ok-lit-bordered)");
-    expect(Object.keys(theme)).toHaveLength(SHADOW_RUNGS.length + 4);
+    expect(Object.keys(theme).filter((name) => !name.startsWith("--text-"))).toHaveLength(
+      SHADOW_RUNGS.length + 4,
+    );
   });
 
   test("the registry's foundation item carries the same mapping as cssVars.theme, and not in css", async () => {
