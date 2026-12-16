@@ -340,7 +340,7 @@ export const LIST_ROW = [
 
 /** The panel of an open list. A sheet fills the width and loses its lower corners. */
 export const LIST_SURFACE = [
-  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)]",
+  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width)",
   "rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal",
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)]",
 ].join(" ");

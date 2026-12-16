@@ -245,6 +245,8 @@
     --ok-popup-slide: 4px;
     --ok-popup-exit-ratio: 0.65;
     --ok-popup-fade: 100ms;
+    /* The widest an open list may be: the viewport less 0.5rem of room at each side. */
+    --ok-popup-max-width: calc(100vw - 1rem);
 
     --ok-dir: 1;
 

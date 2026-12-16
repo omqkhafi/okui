@@ -238,7 +238,12 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
           />
         </Sample>
         <Sample component="color-picker" size={size.name} lang={lang} token={token}>
-          <ColorPicker popover size={size.field} aria-label={name("Color")} defaultValue="#3b82f6" />
+          <ColorPicker
+            popover
+            size={size.field}
+            aria-label={name("Color")}
+            defaultValue="#3b82f6"
+          />
         </Sample>
         <Sample component="model-picker" size={size.name} lang={lang} token={token}>
           <ModelPicker

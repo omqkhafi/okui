@@ -246,6 +246,10 @@ const FLAT = new Set([
   "DateInput",
   "TimeInput",
   "CodeInput",
+  "Select",
+  "TagInput",
+  "MentionInput",
+  "DatePicker",
 ]);
 const FLAT_LOOKS = ["soft", "bare"] as const;
 

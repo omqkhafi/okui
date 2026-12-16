@@ -81,7 +81,8 @@ describe("sizes are level with Button", () => {
 
   test("the corner radius is the control token, never a literal", () => {
     expect(control).toContain("rounded-(--ok-radius-control)");
-    expect(control).not.toMatch(/\brounded-(?!\(|none)/);
+    // `rounded-inner` is the nested corner of layer rule 8, and a list panel may lose its lower corners.
+    expect(control).not.toMatch(/\brounded-(?!\(|none|inner|b-none)/);
   });
 });
 
@@ -400,7 +401,6 @@ describe("registry items", () => {
       "lib/okui/code.ts",
       "components/okui/date-input.tsx",
       "lib/okui/date.ts",
-      "lib/okui/date-field.ts",
     ]);
   });
 
