@@ -81,22 +81,13 @@
   --page-max: var(--site-max);
   /* The outer side padding of the page shell, the home sections and the footer. */
   --site-gutter: 1rem;
-  --code-foreground: oklch(0.27 0 0);
-  --code-background: var(--muted);
+  --site-code-foreground: oklch(0.27 0 0);
+  --site-code-background: var(--muted);
 }
-/* The site's own dark ground, a touch lighter than the shipped neutral theme: the page and the
-   examples sit on one level, and a card or a frame is one step above it. The library theme is not
-   touched. */
+/* Site-only tokens are named --site-*; a shipped token is never redefined here. The dark ground
+   itself comes from the theme. */
 .dark {
-  --background: oklch(0.196 0 0);
-  --card: oklch(0.226 0 0);
-  --popover: oklch(0.226 0 0);
-  /* A field fill is a step above the card, the popover and the sheet (0.226), not level with them:
-     a soft field on any of those surfaces has to read as a field. The library's own dark value
-     steps the same way (0.269 over a 0.205 card); this keeps that step over the lighter ground. */
-  --muted: oklch(0.285 0 0);
-  --sidebar: oklch(0.196 0 0);
-  --code-foreground: oklch(0.92 0 0);
+  --site-code-foreground: oklch(0.92 0 0);
 }
 
 @layer base {
