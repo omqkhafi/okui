@@ -6,7 +6,7 @@ const days = Array.from({ length: 30 }, (_, index) => ({
   visits: Math.round(1200 + 260 * Math.sin(index / 4) + index * 18),
 }));
 
-// `surface` puts the chart on a Card-like surface, in the look of the page.
+// `surface` puts the chart on a raised panel: the raised fill set off by `shadow-md`.
 export default function LineChartSurfaceExample() {
   return (
     <LineChart data={days} aria-label="Traffic" surface>

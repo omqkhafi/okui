@@ -9,13 +9,10 @@ import { createPortal } from "react-dom";
 import { RollingText } from "@/components/okui/chart";
 import { useGantt, useGanttHover } from "@/components/okui/gantt-chart-context";
 import { type GanttConfig, ganttKind, ganttKindColor } from "@/components/okui/gantt-chart-fill";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_CHIP,
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
 } from "@/lib/okui/chart-core";
@@ -254,7 +251,6 @@ function Panel({
   still: boolean;
   children: React.ReactNode;
 }) {
-  const { variant: look, depth } = useFieldLook({});
   const ref = React.useRef<HTMLDivElement>(null);
   const [size, setSize] = React.useState<{ width: number; height: number } | null>(null);
   React.useEffect(() => {
@@ -308,16 +304,7 @@ function Panel({
         style={{ transformOrigin: `${originSide} top` }}
         transition={PANEL_ENTRANCE_SPRING}
       >
-        <div
-          className={cn(
-            CHART_FLOAT,
-            CHART_FLOAT_LOOK[look],
-            depth && LIT_EDGE[look],
-            "overflow-hidden text-sm",
-          )}
-        >
-          {children}
-        </div>
+        <div className={cn(CHART_FLOAT, "overflow-hidden text-sm")}>{children}</div>
       </m.div>
     </m.div>
   );

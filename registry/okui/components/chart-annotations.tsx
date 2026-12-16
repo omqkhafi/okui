@@ -5,11 +5,8 @@ import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { ChartAnchor, ChartPortal, useChart, useChartActive } from "@/components/okui/chart";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE } from "@/lib/okui/look-maps";
 import {
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   DEFAULT_Y_AXIS_ID,
   nearestIndex,
@@ -89,7 +86,6 @@ function MarkerBadge({
   size: number;
   hidden?: boolean;
 }) {
-  const { variant: look, depth } = useFieldLook({});
   return (
     <span className="group/marker relative flex">
       <Button
@@ -98,7 +94,7 @@ function MarkerBadge({
         tabIndex={-1}
         aria-hidden="true"
         onClick={actionOf(item)}
-        className="rounded-(--ok-radius-badge) bg-popover text-sm leading-none shadow-sm transition-[opacity,scale] duration-(--ok-dur-hover) motion-reduce:transition-none"
+        className="rounded-(--ok-radius-badge) bg-popover text-sm leading-none transition-[opacity,scale] duration-(--ok-dur-hover) motion-reduce:transition-none"
         style={{
           width: size,
           height: size,
@@ -114,9 +110,7 @@ function MarkerBadge({
           aria-hidden="true"
           className={cn(
             CHART_FLOAT,
-            CHART_FLOAT_LOOK[look],
-            depth && LIT_EDGE[look],
-            "pointer-events-none absolute top-full z-30 mt-1 flex w-max max-w-[min(14rem,calc(100vw-2rem))] -translate-x-1/2 flex-col gap-0.5 px-2.5 py-1.5 text-xs opacity-0 transition-opacity duration-(--ok-dur-hover) group-hover/marker:opacity-100 motion-reduce:transition-none rtl:translate-x-1/2",
+            "pointer-events-none absolute top-full z-(--ok-z-float) mt-1 flex w-max max-w-(--ok-chart-note-max) -translate-x-1/2 flex-col gap-0.5 px-2.5 py-1.5 text-xs opacity-0 transition-opacity duration-(--ok-dur-hover) group-hover/marker:opacity-100 motion-reduce:transition-none rtl:translate-x-1/2",
           )}
         >
           {item.content ?? (
@@ -157,7 +151,7 @@ function MarkerStack({ markers, size }: { markers: ChartMarker[]; size: number }
         <span
           aria-hidden="true"
           data-slot="chart-marker-count"
-          className="pointer-events-none absolute -end-1 -top-1 flex size-4 items-center justify-center rounded-(--ok-radius-badge) bg-foreground text-[0.625rem] leading-none font-medium text-background tabular-nums"
+          className="pointer-events-none absolute -end-1 -top-1 flex size-4 items-center justify-center rounded-(--ok-radius-badge) bg-foreground text-2xs leading-none font-medium text-background tabular-nums"
         >
           <bdi>{count}</bdi>
         </span>
@@ -266,7 +260,7 @@ function ChartMarkers({ items, showLines = true, size = 28, animate = true }: Ch
           {placed.map(({ day, x, markers }, index) => (
             <ChartAnchor key={day} inline={inline(x)} top={box.y + 2} align="center">
               <span
-                className="flex transition-[opacity,scale] duration-300 motion-reduce:transition-none"
+                className="flex transition-[opacity,scale] duration-(--ok-dur-slow) motion-reduce:transition-none"
                 style={{
                   opacity: shown ? 1 : 0,
                   scale: shown ? 1 : 0.85,
@@ -417,7 +411,10 @@ function ChartCallout({
           aria-hidden="true"
           data-slot="chart-callout"
           pointerEvents="none"
-          className={cn("transition-opacity duration-300 motion-reduce:transition-none", className)}
+          className={cn(
+            "transition-opacity duration-(--ok-dur-slow) motion-reduce:transition-none",
+            className,
+          )}
           opacity={revealed ? 1 : 0}
         >
           <polyline

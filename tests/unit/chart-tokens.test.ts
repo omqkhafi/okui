@@ -9,7 +9,7 @@ import { generateTheme, TEXT_CONTRAST, UI_CONTRAST } from "../../app/_lib/theme-
 import { declarations, findRule } from "../../scripts/css";
 import { readStyle, root } from "./helpers/files";
 
-// The names the charts read, as the reference library styles its charts with them.
+// The names the charts read: the colors (`--chart-*`, the shadcn names) and the chart's own sizes (`--ok-chart-*`).
 const NAMES = [
   "chart-line-primary",
   "chart-line-secondary",
@@ -36,6 +36,11 @@ const NAMES = [
   "chart-scale-05",
   "chart-scale-mix",
   "chart-scale-pattern-color",
+  // The chart's own sizes and motion (`--ok-chart-*`), which the frame reads.
+  "ok-chart-tooltip-max",
+  "ok-chart-note-max",
+  "ok-chart-reveal-dur",
+  "ok-chart-reveal-ease",
 ];
 
 async function tokens() {

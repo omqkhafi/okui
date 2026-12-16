@@ -23,10 +23,8 @@ import {
   useHeatmap,
   useHeatmapInteraction,
 } from "@/components/okui/heatmap-chart-context";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { CHART_FLOAT, CHART_FLOAT_LOOK, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
+import { CHART_FLOAT, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import { formatHeatmapDay } from "@/lib/okui/heatmap-chart-core";
 import { cn } from "@/lib/utils";
@@ -625,7 +623,6 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
   const scrolled = React.useContext(HeatmapScrollContext);
   const { tooltipData } = useHeatmapInteraction();
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   const shown = useDelayedTooltipData(tooltipData, showDelay, hideDelay);
   // A grid that scrolls would cut the panel off, so it is placed in the box round the scroller.
@@ -679,12 +676,7 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
         containerWidth={shift?.width ?? (rtl ? surfaceWidth : width)}
         entrance={!instant}
         key="tip"
-        panelClassName={cn(
-          CHART_FLOAT,
-          CHART_FLOAT_LOOK[look],
-          depth && LIT_EDGE[look],
-          "relative min-w-40 backdrop-blur-md",
-        )}
+        panelClassName={cn(CHART_FLOAT, "relative min-w-40 backdrop-blur-md")}
         panelStyle={{ ...(backgroundColor ? { backgroundColor } : null), ...panelStyle }}
         reduced={reduced}
         rtl={rtl}

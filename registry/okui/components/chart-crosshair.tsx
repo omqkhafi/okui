@@ -11,7 +11,7 @@ import {
   useChartActive,
   useChartPointer,
 } from "@/components/okui/chart";
-import { CHART_CHIP } from "@/lib/okui/chart-core";
+import { CHART_CHIP, CHART_CHIP_BOX, CHART_TICK } from "@/lib/okui/chart-core";
 import {
   usePrefersReducedMotion,
   useSpringNumber,
@@ -132,14 +132,16 @@ function CrosshairBody({
             inline={side === "start" ? margin.start + 2 : margin.start + innerWidth - 2}
             top={box.y + y}
             align={side === "start" ? "end" : "start"}
-            className="z-20"
+            className="z-(--ok-z-float)"
           >
             <span
               aria-hidden="true"
               data-slot="chart-value-pill"
               className={cn(
                 CHART_CHIP,
-                "pointer-events-none block -translate-y-1/2 px-2.5 py-1 text-[0.6875rem] leading-none font-medium whitespace-nowrap tabular-nums",
+                CHART_TICK,
+                CHART_CHIP_BOX,
+                "pointer-events-none -translate-y-1/2",
               )}
             >
               <bdi dir="ltr">{rollDigits ? <RollingText text={text} /> : text}</bdi>

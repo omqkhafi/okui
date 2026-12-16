@@ -28,12 +28,9 @@ import {
   useChoroplethInteraction,
   useChoroplethStable,
 } from "@/components/okui/choropleth-chart-context";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   createFormatters,
@@ -699,7 +696,6 @@ const ChoroplethTooltip = React.memo(function ChoroplethTooltip({
   } = useChoroplethInteraction();
   const registry = React.useContext(ChoroplethRegistryContext);
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   const tooltipData = useDelayedTooltipData(hoverData, hideDelay);
   const marker = useDelayedTooltipData(hoverMarker ?? null, hideDelay);
@@ -774,13 +770,7 @@ const ChoroplethTooltip = React.memo(function ChoroplethTooltip({
       className={className}
       containerRef={containerRef}
       exit={exit}
-      panelClassName={cn(
-        CHART_FLOAT,
-        CHART_FLOAT_LOOK[look],
-        depth && LIT_EDGE[look],
-        CHART_FLOAT_TEXT,
-        "relative min-w-40 backdrop-blur-md",
-      )}
+      panelClassName={cn(CHART_FLOAT, CHART_FLOAT_TEXT, "relative min-w-40 backdrop-blur-md")}
       panelStyle={{ ...(backgroundColor ? { backgroundColor } : null), ...panelStyle }}
       reduced={reduced}
       rtl={rtl}

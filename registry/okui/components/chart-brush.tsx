@@ -17,6 +17,10 @@ import {
 import type { PatternPresetId } from "@/lib/okui/chart-fills";
 import { cn } from "@/lib/utils";
 
+// The fade of the outer edges: transparent at the end of the strip, opaque 15% in. Only the alpha of
+// the mask counts, so its opaque stop is the text color.
+const FADE = "mask-linear-from-transparent mask-linear-to-foreground mask-linear-to-15%";
+
 /** A range of the x axis, as dates. */
 type ChartBrushSelection = { start: Date; end: Date };
 
@@ -218,12 +222,12 @@ function ChartBrush({
         aria-valuetext={formatLabel(index)}
         data-slot="chart-brush-handle"
         data-edge={edge}
-        className="group absolute inset-y-0 z-[2] flex w-4 -translate-x-1/2 cursor-ew-resize items-center justify-center outline-none rtl:translate-x-1/2"
+        className="group absolute inset-y-0 z-(--ok-z-raised) flex w-4 -translate-x-1/2 cursor-ew-resize items-center justify-center outline-none rtl:translate-x-1/2"
         style={{ insetInlineStart: `${share(index)}%`, touchAction: "none" }}
         onPointerDown={(event) => begin(event, { mode: edge })}
         onKeyDown={onKey(edge)}
       >
-        <span className="h-6 w-1 rounded-lg bg-(--chart-brush-border,var(--border-strong,var(--border))) transition-[height,background-color] duration-(--ok-dur-hover) group-hover:h-7 group-focus-visible:h-7 group-focus-visible:ring-2 group-focus-visible:ring-ring motion-reduce:transition-none" />
+        <span className="h-(--ok-control-xs) w-1 rounded-(--ok-radius-control) bg-(--chart-brush-border,var(--border-strong,var(--border))) transition-[height,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-hover:h-(--ok-control-sm) group-focus-visible:h-(--ok-control-sm) group-focus-visible:ring-2 group-focus-visible:ring-ring motion-reduce:transition-none" />
       </div>
     );
   };
@@ -234,7 +238,7 @@ function ChartBrush({
         data-slot="chart-brush-strip"
         role="group"
         aria-label={ariaLabel ?? messages.chartBrushLabel}
-        className="relative w-full cursor-crosshair touch-none select-none overflow-hidden rounded-(--ok-radius-surface) border border-border bg-muted/30"
+        className="ok-edge-contrast relative w-full cursor-crosshair touch-none select-none overflow-hidden rounded-(--ok-radius-surface) bg-(--ok-fill-1)"
         style={{ height }}
         onPointerDown={(event) => {
           const row = rowAt(event.clientX);
@@ -273,11 +277,12 @@ function ChartBrush({
             key={side}
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute inset-y-0 bg-background/60 transition-[inline-size] duration-(--ok-dur-hover) motion-reduce:transition-none",
+              "pointer-events-none absolute inset-y-0 bg-(--ok-fill-2) transition-[inline-size] duration-(--ok-dur-hover) motion-reduce:transition-none",
               fadeOuterEdges &&
+                // Clear at the outer end, whole by 15% of the way in: a mask whose opaque stop is any color.
                 (side === "start"
-                  ? "[mask-image:linear-gradient(to_right,transparent,black_15%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_15%)]"
-                  : "[mask-image:linear-gradient(to_left,transparent,black_15%)] rtl:[mask-image:linear-gradient(to_right,transparent,black_15%)]"),
+                  ? `${FADE} mask-linear-90 rtl:mask-linear-270`
+                  : `${FADE} mask-linear-270 rtl:mask-linear-90`),
             )}
             style={{
               ...(side === "start" ? { insetInlineStart: 0 } : { insetInlineEnd: 0 }),

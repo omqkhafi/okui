@@ -883,38 +883,41 @@ function seriesDash(index: number): string | undefined {
 // --- Floating surfaces -----------------------------------------------------------------------------
 
 // Everything a chart floats above its plot (the tooltip card, a callout, a marker's note) wears one
-// surface, the one of the library's Popover and Menu: the popover fill and text, the corner of the
-// theme's surfaces and the strong edge, then the look of the page's fields on top. `soft` drops the
-// edge for a deeper shadow and the lit edges of a soft surface, and `bare` keeps the fill and
-// drops the edge and the shadow. Colors are tokens only, so mode, accent and Preview settings reach
-// it. Written out in full here, once: Tailwind reads the source.
-// The card takes the width of its text up to 24rem (and never past the viewport), then the text goes
-// to the next line: it never overflows or is clipped, in either direction. It does not shrink in the
-// zero-width box a chart anchors it in, or it would fall to its narrowest. A part that must not break
-// (a value) is `CHART_FLOAT_VALUE`; a part that may (a label, a title, a description) is `CHART_FLOAT_TEXT`.
+// flat surface, the one of the library's Popover and Menu: the overlay fill (`--ok-surface-float`,
+// the lightest layer, white in light and a step off the card's fill in dark), `shadow-lg` and the
+// corner of the theme's surfaces. It has no edge; `ok-edge-contrast` gives it one back under more
+// contrast and in forced colors. Colors are tokens only, so mode, accent and Preview settings reach it.
+// Written out in full here, once: Tailwind reads the source.
+// The card takes the width of its text up to `--ok-chart-tooltip-max` (24rem, and never past the
+// viewport), then the text goes to the next line: it never overflows or is clipped, in either
+// direction. It does not shrink in the zero-width box a chart anchors it in, or it would fall to its
+// narrowest. A part that must not break (a value) is `CHART_FLOAT_VALUE`; a part that may (a label, a
+// title, a description) is `CHART_FLOAT_TEXT`.
 const CHART_FLOAT =
-  "ok-text max-w-[min(24rem,calc(100vw-2rem))] shrink-0 rounded-(--ok-radius-surface) border text-(color:--chart-tooltip-foreground,var(--popover-foreground)) break-words whitespace-normal [--ok-edge:var(--border-strong,var(--border))]";
-const CHART_FLOAT_TEXT = "min-w-0 text-pretty [overflow-wrap:anywhere]";
+  "ok-text ok-edge-contrast max-w-(--ok-chart-tooltip-max) shrink-0 rounded-(--ok-radius-surface) bg-(color:--chart-tooltip-background,var(--ok-surface-float)) text-(color:--chart-tooltip-foreground,var(--popover-foreground)) shadow-lg break-words whitespace-normal";
+const CHART_FLOAT_TEXT = "min-w-0 text-pretty wrap-anywhere";
 const CHART_FLOAT_VALUE = "shrink-0 whitespace-nowrap";
-const CHART_FLOAT_LOOK = {
-  outline: "border-(--ok-edge) bg-(color:--chart-tooltip-background,var(--popover)) shadow-md",
-  soft: "border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-lg",
-  bare: "border-transparent bg-(color:--chart-tooltip-background,var(--popover)) shadow-none",
-} as const;
 // The chip a chart sets on an axis (the date under the crosshair): the inverse pair of the theme, as
 // the Tooltip wears it, in the corner of the theme's surfaces.
 const CHART_CHIP =
   "ok-text rounded-(--ok-radius-surface) bg-(color:--chart-foreground,var(--foreground)) text-(color:--chart-background,var(--background)) tabular-nums";
+// The type of a tick, an axis label and an axis chip: the 2xs step of the scale (11px), with the Arabic
+// leading of that step through `ok-text`.
+const CHART_TICK = "ok-text ok-step-2xs";
+// The box of an axis chip (the date under the crosshair, the value beside it): one height in either
+// script, the label centered in it.
+const CHART_CHIP_BOX = "flex h-(--ok-badge-lg) items-center px-2.5 font-medium whitespace-nowrap";
 
 export {
   blendColumns,
   blendDomains,
   CHART_CHIP,
+  CHART_CHIP_BOX,
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   CHART_PALETTES,
+  CHART_TICK,
   CHART_PALETTE_NAMES,
   DAY_MS,
   DEFAULT_MARGIN,

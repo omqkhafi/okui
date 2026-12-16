@@ -89,6 +89,17 @@ Both edges share `stroke`, `strokeWidth`, `strokeDasharray` and `strokeOpacity`.
 
 <ComponentPreview name="chart-band/band-edge-strokes" />
 
+## Accessibility {/* #accessibility */}
+
+- The drawing is hidden from a screen reader. With a `ChartTooltip` or without one, each point the keyboard reaches is announced with the low and the high of the band, unless `showInTooltip` is `false`.
+- The hidden data table of a chart lists its series only, not the edges of a band. A chart that holds bands and no line has no table, so describe it in the chart's `description` or give the values near it.
+- Color is not the only mark: edges can be dashed, and a band can be filled with a pattern.
+
+## RTL {/* #rtl */}
+
+- The band follows the x axis, which runs from the right in a right-to-left page.
+- `fadeEdges` uses `start` and `end`, so a fade follows the reading direction. `top` and `bottom` stay as they are.
+
 ## API reference {/* #api */}
 
 ### Band {/* #api-band */}
@@ -164,13 +175,12 @@ type BandFadeEdges =
 
 </PropsTable>
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The drawing is hidden from a screen reader. With a `ChartTooltip` or without one, each point the keyboard reaches is announced with the low and the high of the band, unless `showInTooltip` is `false`.
-- The hidden data table of a chart lists its series only, not the edges of a band. A chart that holds bands and no line has no table, so describe it in the chart's `description` or give the values near it.
-- Color is not the only mark: edges can be dashed, and a band can be filled with a pattern.
+### Does a band stretch the y axis? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+Yes. The y axis grows to hold both edges of the band, whether or not there is a Line in the chart.
 
-- The band follows the x axis, which runs from the right in a right-to-left page.
-- `fadeEdges` uses `start` and `end`, so a fade follows the reading direction. `top` and `bottom` stay as they are.
+### What happens to a row with no number at an edge? {/* #faq-2 */}
+
+The band is joined across it and not broken. The tooltip writes each band as low to high under its label.

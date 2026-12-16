@@ -6,6 +6,7 @@ import * as React from "react";
 import { ChartAnchor, ChartPortal, useChart } from "@/components/okui/chart";
 import { renderPatternPreset } from "@/components/okui/chart-patterns";
 import {
+  CHART_TICK,
   DEFAULT_Y_AXIS_ID,
   readX,
   weekendDays as weekendOf,
@@ -21,7 +22,8 @@ import { fadeMaskStops, type PatternPresetId } from "@/lib/okui/chart-fills";
 const MUTED = "var(--chart-foreground-muted, var(--muted-foreground))";
 const SHADE = `color-mix(in oklab, ${MUTED} 12%, transparent)`;
 const DAY = 86_400_000;
-const LABEL_TEXT = "text-[0.6875rem] leading-none whitespace-nowrap";
+// A label on a reference: the 2xs step (11px) and its Arabic leading, as a tick.
+const LABEL_TEXT = `${CHART_TICK} whitespace-nowrap`;
 
 /** The pixels a row of a category axis takes, from its physical left to its right, gaps and all. */
 function useSlots() {
@@ -273,7 +275,7 @@ function ReferenceArea({
       </ChartPortal>
       {label ? (
         <ChartPortal slot="html">
-          <ChartAnchor inline={inline(rtl ? right : left) + 6} top={box.y + top + 4} align="start">
+          <ChartAnchor inline={inline(rtl ? right : left) + 6} top={box.y + top + 2} align="start">
             <span className={`${LABEL_TEXT} text-muted-foreground`}>{label}</span>
           </ChartAnchor>
         </ChartPortal>
@@ -327,7 +329,7 @@ function ReferenceLine({
         <ChartPortal slot="html">
           <ChartAnchor
             inline={inline(horizontal ? (rtl ? innerWidth : 0) : position) + 6}
-            top={box.y + (horizontal ? position - 14 : 4)}
+            top={box.y + (horizontal ? position - 16 : 2)}
             align="start"
           >
             <span className={`${LABEL_TEXT} text-muted-foreground`}>{label}</span>
@@ -668,7 +670,7 @@ function Deadline({
         <ChartPortal slot="html">
           <ChartAnchor
             inline={inline(x) + (flipped ? -6 : 6)}
-            top={box.y + (labelPosition === "bottom" ? innerHeight - 17 : 6)}
+            top={box.y + (labelPosition === "bottom" ? innerHeight - 19 : 4)}
             align={flipped ? "end" : "start"}
           >
             <span className={`${LABEL_TEXT} font-medium`} style={{ color: labelColor ?? color }}>

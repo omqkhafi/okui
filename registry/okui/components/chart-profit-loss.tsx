@@ -6,6 +6,7 @@ import * as React from "react";
 import { ChartPortal, useChart, useChartActive, useSeries } from "@/components/okui/chart";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
+  CHART_TICK,
   DEFAULT_Y_AXIS_ID,
   linePath,
   readNumber,
@@ -190,7 +191,7 @@ function ProfitLossLegend({
   return (
     <ul
       data-slot="chart-profit-loss-legend"
-      className={cn("flex w-full flex-wrap justify-center gap-4 text-xs", className)}
+      className={cn(CHART_TICK, "flex w-full flex-wrap justify-center gap-4", className)}
       onPointerLeave={() => onHoverChange?.(null)}
     >
       {items.map((item) => (

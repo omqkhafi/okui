@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import {
   GEOMETRY_PATH,
@@ -301,6 +301,142 @@ test.describe("text is centered", () => {
             : null,
       ),
     );
+  });
+});
+
+// The chart frame, on the same lab page: a line chart on its panel, with axes, a legend and the tooltip
+// open under the pointer. A tick, an axis label and a legend label are the 2xs step (11px) and the
+// tooltip's value is 12px. The panel is the raised surface (`--ok-surface-raised`) set off by exactly
+// `shadow-md`, the tooltip is the float surface under exactly `shadow-lg`, and nothing else in the panel
+// casts a shadow: the stack has one.
+type FrameMeasure = {
+  view: string;
+  ticks: string[];
+  legend: string[];
+  value: string;
+  panelShadow: string;
+  panelFill: string;
+  panelEdge: string;
+  panelPadding: string;
+  tooltipShadow: string;
+  tooltipFill: string;
+  shadows: string[];
+  md: string;
+  lg: string;
+  raised: string;
+  float: string;
+  legendHeights: number[];
+};
+
+async function measureFrame(page: Page, theme: string, dir: string): Promise<FrameMeasure> {
+  await openPage(page, GEOMETRY_PATH, theme, dir);
+  const frame = page.locator("[data-chart-frame]");
+  await frame.scrollIntoViewIfNeeded();
+  const plot = frame.locator("[data-slot=chart-plot]");
+  await expect(plot).toBeVisible();
+  const box = (await plot.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const card = frame.locator("[data-slot=chart-tooltip] > span").first();
+  await expect(card).toBeVisible();
+  // The card eases to its size; read it settled.
+  await page.waitForTimeout(500);
+  return frame.evaluate((root, label): FrameMeasure => {
+    const style = (node: Element) => getComputedStyle(node);
+    // What the scale says `shadow-md`, `shadow-lg` and the surfaces are, read from probes.
+    const probe = (init: (node: HTMLElement) => void) => {
+      const node = document.createElement("div");
+      init(node);
+      document.body.append(node);
+      const read = style(node);
+      const out = { shadow: read.boxShadow, fill: read.backgroundColor };
+      node.remove();
+      return out;
+    };
+    const md = probe((node) => node.classList.add("shadow-md")).shadow;
+    const lg = probe((node) => node.classList.add("shadow-lg")).shadow;
+    const raised = probe((node) => (node.style.backgroundColor = "var(--ok-surface-raised)")).fill;
+    const float = probe((node) => (node.style.backgroundColor = "var(--ok-surface-float)")).fill;
+    const panel = root.querySelector("[data-slot=chart]")!;
+    const tooltip = root.querySelector("[data-slot=chart-tooltip]")!;
+    const card = tooltip.querySelector(":scope > span")!;
+    const value = card.querySelector("[data-slot=chart-roll]")!;
+    const shadows = [...panel.querySelectorAll("*")]
+      .filter((node) => !tooltip.contains(node) && style(node).boxShadow !== "none")
+      .map((node) => `${node.tagName.toLowerCase()}[${node.getAttribute("data-slot") ?? ""}]`);
+    const legend = [...root.querySelectorAll("[data-slot=chart-legend] button")];
+    return {
+      view: label,
+      ticks: [
+        ...root.querySelectorAll("[data-slot=chart-x-axis] bdi, [data-slot=chart-y-axis] bdi"),
+      ].map((node) => style(node).fontSize),
+      legend: legend.map((node) => style(node).fontSize),
+      value: style(value).fontSize,
+      panelShadow: style(panel).boxShadow,
+      panelFill: style(panel).backgroundColor,
+      panelEdge: style(panel).borderTopWidth,
+      panelPadding: style(panel).paddingTop,
+      tooltipShadow: style(card).boxShadow,
+      tooltipFill: style(card).backgroundColor,
+      shadows,
+      md,
+      lg,
+      raised,
+      float,
+      legendHeights: legend.map((node) => node.getBoundingClientRect().height),
+    };
+  }, `${theme}/${dir}`);
+}
+
+test.describe("the chart frame", () => {
+  test.describe.configure({ mode: "serial" });
+  let frames: FrameMeasure[];
+
+  test.beforeAll(async ({ browser }) => {
+    test.setTimeout(240_000);
+    const page = await browser.newPage();
+    frames = [];
+    for (const { theme, dir } of MODES) frames.push(await measureFrame(page, theme, dir));
+    await page.close();
+    // The numbers are the review: they are printed with the run.
+    console.log(`chart frame ${JSON.stringify(frames[0], null, 1)}`);
+  });
+
+  test("a tick, an axis label and a legend label are 11px, and the tooltip's value 12px", () => {
+    for (const frame of frames) {
+      expect(frame.ticks.length, frame.view).toBeGreaterThan(4);
+      expect(new Set(frame.ticks), frame.view).toEqual(new Set(["11px"]));
+      expect(frame.legend.length, frame.view).toBe(2);
+      expect(new Set(frame.legend), frame.view).toEqual(new Set(["11px"]));
+      expect(frame.value, frame.view).toBe("12px");
+    }
+  });
+
+  test("the panel is the raised surface under exactly shadow-md, with no edge", () => {
+    for (const frame of frames) {
+      expect(frame.panelShadow, frame.view).toBe(frame.md);
+      expect(frame.md, frame.view).not.toBe("none");
+      expect(frame.panelFill, frame.view).toBe(frame.raised);
+      expect(frame.panelEdge, frame.view).toBe("0px");
+      expect(frame.panelPadding, frame.view).toBe("16px");
+    }
+  });
+
+  test("the tooltip is the float surface under exactly shadow-lg", () => {
+    for (const frame of frames) {
+      expect(frame.tooltipShadow, frame.view).toBe(frame.lg);
+      expect(frame.lg, frame.view).not.toBe(frame.md);
+      expect(frame.tooltipFill, frame.view).toBe(frame.float);
+    }
+  });
+
+  test("nothing inside the panel casts a shadow of its own", () => {
+    for (const frame of frames) expect(frame.shadows, frame.view).toEqual([]);
+  });
+
+  test("a legend toggle is as high as the xs control", () => {
+    for (const frame of frames) {
+      expect(new Set(frame.legendHeights), frame.view).toEqual(new Set([24]));
+    }
   });
 });
 

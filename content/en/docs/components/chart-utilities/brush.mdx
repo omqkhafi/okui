@@ -57,6 +57,18 @@ Drag a handle to resize the range, drag the selection to move it, or drag outsid
 
 <ComponentPreview name="chart-brush/brush-options" />
 
+## Accessibility {/* #accessibility */}
+
+- Each handle is a slider in the tab order, named as the start or the end of the range, and read with the text `formatLabel` gives its row.
+- The arrow keys move a handle by one row, Page Up and Page Down by a tenth of the rows, and Home and End to the ends. A handle does not pass the other.
+- The strip is a named group, and the new range is announced politely.
+- The line in the strip is decoration. The values are in the chart and its hidden table, for the rows the chart is given.
+- People who ask for less motion get no transitions on the handles and the dimmed parts.
+
+## RTL {/* #rtl */}
+
+In a right-to-left page the strip starts at the right, like the chart it drives, and the line in it is mirrored. The Left arrow moves a handle toward the end. The handles and the range are named in the language of the page; write `formatLabel` in it too.
+
 ## API reference {/* #api */}
 
 ### ChartBrush {/* #api-chart-brush */}
@@ -116,14 +128,12 @@ The `layout` given to both holds these:
 
 The handles take `--chart-brush-border`, which falls back to the strong border of the theme.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- Each handle is a slider in the tab order, named as the start or the end of the range, and read with the text `formatLabel` gives its row.
-- The arrow keys move a handle by one row, Page Up and Page Down by a tenth of the rows, and Home and End to the ends. A handle does not pass the other.
-- The strip is a named group, and the new range is announced politely.
-- The line in the strip is decoration. The values are in the chart and its hidden table, for the rows the chart is given.
-- People who ask for less motion get no transitions on the handles and the dimmed parts.
+### Do I need a chart inside the brush? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+No. ChartBrush draws its own strip from data and dataKey. ChartBrushLayout keeps the range that is picked and hands it to the chart above it as xDomain.
 
-In a right-to-left page the strip starts at the right, like the chart it drives, and the line in it is mirrored. The Left arrow moves a handle toward the end. The handles and the range are named in the language of the page; write `formatLabel` in it too.
+### How do I pick the whole range again? {/* #faq-2 */}
+
+Double-click the strip. With the keyboard, a handle moves with the arrow keys, Page Up and Page Down, and Home and End send it to an end.

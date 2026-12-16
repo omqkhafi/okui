@@ -42,22 +42,23 @@ describe("LineChart on the server", () => {
       </MessagesProvider>,
     );
 
-  test("the chart is transparent by default, and surface gives it the look of a card", () => {
+  test("the chart is transparent by default, and surface puts it on a raised panel", () => {
     const off = html("en");
-    expect(off).not.toContain("bg-card");
-    expect(off).not.toContain("border-border");
+    expect(off).not.toContain("--ok-surface-raised");
     expect(off).not.toContain("shadow-");
-    expect(off).not.toContain("p-4");
+    expect(off).not.toContain("p-(--ok-space-inset-md)");
     expect(off).toContain("text-foreground");
     expect(html("en", { surface: false })).toBe(off);
     const on = html("en", { surface: true });
-    expect(on).toContain("bg-card");
-    expect(on).toContain("border-transparent");
-    expect(on).toContain("shadow-md");
-    expect(on).toContain("p-4");
+    // A raised surface: the raised fill and exactly `shadow-md`, no edge and no look to choose.
+    expect(on).toContain("bg-(--ok-surface-raised)");
+    expect(on).toMatch(/(?:^|[\s"])shadow-md(?:[\s"])/);
+    expect(on).toContain("p-(--ok-space-inset-md)");
+    expect(on).not.toMatch(/(?:^|[\s"])border(?:[\s"])/);
+    expect(on).not.toContain("bg-card");
   });
 
-  test("the surface follows the look of the page, as a Card does", () => {
+  test("the panel is one flat style: the look of the page does not change it", () => {
     const within = (variant: "outline" | "soft" | "bare") =>
       renderToStaticMarkup(
         <FieldLookProvider variant={variant}>
@@ -66,10 +67,11 @@ describe("LineChart on the server", () => {
           </LineChart>
         </FieldLookProvider>,
       );
-    expect(within("outline")).not.toContain("shadow-xs");
-    expect(within("soft")).toContain("shadow-md");
-    expect(within("bare")).toContain("bg-transparent");
-    expect(within("bare")).not.toContain("bg-card");
+    const soft = within("soft");
+    expect(within("outline")).toBe(soft);
+    expect(within("bare")).toBe(soft);
+    expect(soft).toContain("shadow-md");
+    expect(soft).not.toContain("bg-transparent");
   });
 
   test("the summary and the keyboard hint are in the language of the page", () => {
@@ -231,7 +233,7 @@ describe("chart sources", () => {
 
   test("a series draws in with the clip reveal of the reference: 1100 ms on its easing, stilled by reduced motion", () => {
     const [, chart] = sources[0]!;
-    expect(chart).toContain("duration-[1100ms] ease-[cubic-bezier(0.85,0,0.15,1)]");
+    expect(chart).toContain("duration-(--ok-chart-reveal-dur) ease-(--ok-chart-reveal-ease)");
     expect(chart).toContain("motion-reduce:duration-0");
     expect(chart).toContain("motion-reduce:transition-none");
     // Springs are options a reader may pass, never numbers written into the chart.

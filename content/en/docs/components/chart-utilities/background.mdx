@@ -51,6 +51,14 @@ Usually a plot has one of the two: `Grid` for reading values against lines, or `
 
 <ComponentPreview name="background/background-no-fade" />
 
+## Accessibility {/* #accessibility */}
+
+The background is decoration: it carries no data, takes no pointer events and is hidden from a screen reader. Without a `Grid`, the axis labels and the tooltip carry the values, so keep them.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The fades are the same at both sides, and the artwork of a pattern is not mirrored.
+
 ## API reference {/* #api */}
 
 ### Background {/* #api-background */}
@@ -75,10 +83,12 @@ Usually a plot has one of the two: `Grid` for reading values against lines, or `
 
 `BackgroundLayer` is the drawing on its own, for an SVG of your own. It takes the same props with a `width` and a `height` in pixels.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-The background is decoration: it carries no data, takes no pointer events and is hidden from a screen reader. Without a `Grid`, the axis labels and the tooltip carry the values, so keep them.
+### When do I use a background instead of a grid? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+Use a grid when readers need lines to read values against. Use a background when you want a textured plot and no reference lines. A plot usually has one of the two.
 
-Nothing to set. The fades are the same at both sides, and the artwork of a pattern is not mirrored.
+### Where does a background draw? {/* #faq-2 */}
+
+Behind the series, inside a LineChart or an AreaChart. It comes with Chart, Patterns and the chart fills in one item.

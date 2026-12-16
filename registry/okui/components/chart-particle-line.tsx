@@ -1197,7 +1197,7 @@ function ParticleLineGlow({
           </linearGradient>
         </defs>
         <path
-          className="transition-opacity duration-[400ms] ease-in-out motion-reduce:transition-none"
+          className="transition-opacity duration-(--ok-dur-slow) ease-(--ok-ease-in-out) motion-reduce:transition-none"
           d={d}
           fill="none"
           opacity={opacity}

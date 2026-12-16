@@ -79,6 +79,16 @@ On horizontal bars the line runs along the value axis.
 
 <ComponentPreview name="chart-trend/trend-line-horizontal-bars" />
 
+## Accessibility {/* #accessibility */}
+
+- The line is hidden from a screen reader and is in neither the tooltip nor the data table. Say the trend in words in the chart's `description`, such as "visits rose over the month".
+- A trend line is told from its series by its dashes. With a solid style, give it a color and a width that stand apart.
+
+## RTL {/* #rtl */}
+
+- The fit is the same in both directions. In a right-to-left page the first value is at the right, and a rising trend rises toward the left.
+- `start` and `end` of `fadeEdges` are the first and the last value, so they follow the reading direction.
+
 ## API reference {/* #api */}
 
 ### TrendLine {/* #api-trend-line */}
@@ -119,12 +129,12 @@ On horizontal bars the line runs along the value axis.
 
 </PropsTable>
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The line is hidden from a screen reader and is in neither the tooltip nor the data table. Say the trend in words in the chart's `description`, such as "visits rose over the month".
-- A trend line is told from its series by its dashes. With a solid style, give it a color and a width that stand apart.
+### How is the line fitted? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+By least squares through the series named by dataKey, from its first value to its last. Rows with no value are skipped, and a series with fewer than two values has no line.
 
-- The fit is the same in both directions. In a right-to-left page the first value is at the right, and a rising trend rises toward the left.
-- `start` and `end` of `fadeEdges` are the first and the last value, so they follow the reading direction.
+### Where do I put a trend line? {/* #faq-2 */}
+
+Inside a Line Chart or an Area Chart, after the series so it is drawn on top. A Bar Chart has a trend prop of its own.

@@ -43,6 +43,16 @@ Give a series and its axis the same `yAxisId`. The axis with the id `start`, the
 
 <ComponentPreview name="chart/y-axis-two-axes" />
 
+## Accessibility {/* #accessibility */}
+
+- The labels are hidden from a screen reader, which gets every value from the hidden data table and hears each point as it is reached.
+- Those are written by the chart's `formatValue`, not by the axis. `format` here changes what is seen only.
+- With two scales, name each series so its unit is clear without the axis: the table and the announcements say the series name and the value.
+
+## RTL {/* #rtl */}
+
+The start edge is the right one in a right-to-left page, so the `start` axis moves to the right and the `end` axis to the left, with nothing to set. Each figure reads left to right, so a minus sign stays in its place, with Western digits.
+
 ## API reference {/* #api */}
 
 ### YAxis {/* #api-y-axis */}
@@ -62,12 +72,12 @@ Give a series and its axis the same `yAxisId`. The axis with the id `start`, the
 
 An axis of series stacked with `stackMode="percent"` writes percents. The labels take their color from `--chart-label`, and those inside a [Reference Area](/docs/components/chart-utilities/reference-area) take its tint.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The labels are hidden from a screen reader, which gets every value from the hidden data table and hears each point as it is reached.
-- Those are written by the chart's `formatValue`, not by the axis. `format` here changes what is seen only.
-- With two scales, name each series so its unit is clear without the axis: the table and the announcements say the series name and the value.
+### How do I show two scales? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+Give the series a yAxisId and add a YAxis for each id. An axis sits at the start edge by default and the one with the id end at the end edge. orientation chooses the side.
 
-The start edge is the right one in a right-to-left page, so the `start` axis moves to the right and the `end` axis to the left, with nothing to set. Each figure reads left to right, so a minus sign stays in its place, with Western digits.
+### Why does the axis write 1.5K for 1500? {/* #faq-2 */}
+
+Large numbers are written short. Turn formatLargeNumbers off for the full number, or pass format to write the values yourself.

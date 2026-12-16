@@ -162,6 +162,19 @@ Give `yAxisId` the axis of the series. Leave `margin` on that side, as a value w
 
 <ComponentPreview name="chart/tooltip-crosshair-price" />
 
+## Accessibility {/* #accessibility */}
+
+- The tooltip follows the keyboard as it follows the pointer: the plot is one Tab stop and the arrow keys move between points.
+- The panel, the crosshair and the pills are hidden from a screen reader. Each point reached with the keyboard is announced with its place and the chart's own series values, and every value is in the hidden data table.
+- So `rows`, `title`, `content` and `dateLabels` change what is seen only. Keep anything a reader must know in the data, the series labels, `formatX` or `formatValue`.
+- The panel takes no pointer events, so put nothing pressable in `content` or `children`.
+- With the keyboard, `ChartCrosshair` draws the line down on the active row and no value pill.
+- For less motion the parts jump to their places, the panel leaves at once and the pill does not roll or swell.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the crosshair and the dots follow the rows from the right, the panel flips to the side of the point where it fits, and its text reads in the direction of the page. Arabic words roll whole, so their letters stay joined, and numbers read left to right. The value pill of `ChartCrosshair` uses Western digits and sits at the start or the end edge as its axis does.
+
 ## API reference {/* #api */}
 
 ### ChartTooltip {/* #api-chart-tooltip */}
@@ -244,17 +257,14 @@ From `@/components/okui/chart-crosshair`, installed as `@okui/chart-crosshair`.
 
 ### Theming {/* #api-theming */}
 
-The panel wears the popover of the theme, in the look of the page's fields: outline, soft or bare. `--chart-tooltip-background`, `--chart-tooltip-foreground` and `--chart-tooltip-muted` change it, `--chart-indicator-color` the tooltip's crosshair and `--chart-crosshair` the lines of `ChartCrosshair`. For your own CSS, the parts carry `data-slot`: `chart-crosshair` (the crosshair and dots), `chart-dot`, `chart-tooltip`, `chart-date-pill`, `chart-axis-crosshair` and `chart-value-pill`.
+The panel is the overlay surface of the theme: the float fill (`--ok-surface-float`, the lightest layer) with `shadow-lg` and no edge, which comes back under more contrast and in forced colors. `--chart-tooltip-background`, `--chart-tooltip-foreground` and `--chart-tooltip-muted` change it, `--chart-indicator-color` the tooltip's crosshair and `--chart-crosshair` the lines of `ChartCrosshair`. For your own CSS, the parts carry `data-slot`: `chart-crosshair` (the crosshair and dots), `chart-dot`, `chart-tooltip`, `chart-date-pill`, `chart-axis-crosshair` and `chart-value-pill`.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The tooltip follows the keyboard as it follows the pointer: the plot is one Tab stop and the arrow keys move between points.
-- The panel, the crosshair and the pills are hidden from a screen reader. Each point reached with the keyboard is announced with its place and the chart's own series values, and every value is in the hidden data table.
-- So `rows`, `title`, `content` and `dateLabels` change what is seen only. Keep anything a reader must know in the data, the series labels, `formatX` or `formatValue`.
-- The panel takes no pointer events, so put nothing pressable in `content` or `children`.
-- With the keyboard, `ChartCrosshair` draws the line down on the active row and no value pill.
-- For less motion the parts jump to their places, the panel leaves at once and the pill does not roll or swell.
+### Can I hide the crosshair, the dots or the date pill? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+Yes. Each of the four parts is shown or hidden on its own: showCrosshair, showDots, the panel itself and showDatePill, which is off by default.
 
-Nothing to set. In a right-to-left page the crosshair and the dots follow the rows from the right, the panel flips to the side of the point where it fits, and its text reads in the direction of the page. Arabic words roll whole, so their letters stay joined, and numbers read left to right. The value pill of `ChartCrosshair` uses Western digits and sits at the start or the end edge as its axis does.
+### Does the tooltip work from the keyboard? {/* #faq-2 */}
+
+Yes. The plot is one Tab stop and the arrow keys move between points, with the panel following as it does the pointer.

@@ -44,6 +44,16 @@ On an axis of categories `x` is the category itself. A callout works on the line
 
 <ComponentPreview name="chart-annotations/callout-category" />
 
+## Accessibility {/* #accessibility */}
+
+- The drawing is hidden from a screen reader, so the `label` is written once more as text a screen reader reaches. It is not tied to its point and is not in the table: write a label that makes sense on its own, such as one with the date and the value.
+- The marker and the leader point at the value without relying on color.
+- People who ask for less motion see it without its fade.
+
+## RTL {/* #rtl */}
+
+`start` and `end` in `direction` follow the page, so `up-start` runs up and to the right in a right-to-left page. The label is written from right to left. Write it in the language of the page.
+
 ## API reference {/* #api */}
 
 ### ChartCallout {/* #api-chart-callout */}
@@ -75,12 +85,12 @@ On an axis of categories `x` is the category itself. A callout works on the line
 
 The group has `data-slot="chart-callout"` and the text `data-slot="chart-callout-label"`.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The drawing is hidden from a screen reader, so the `label` is written once more as text a screen reader reaches. It is not tied to its point and is not in the table: write a label that makes sense on its own, such as one with the date and the value.
-- The marker and the leader point at the value without relying on color.
-- People who ask for less motion see it without its fade.
+### How is a callout tied to a point? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+With dataKey the point takes the value of that series in the row with exactly this x. Give y instead to place it at any value.
 
-`start` and `end` in `direction` follow the page, so `up-start` runs up and to the right in a right-to-left page. The label is written from right to left. Write it in the language of the page.
+### What if the label would pass the edge of the chart? {/* #faq-2 */}
+
+With flip, on by default, a label that would pass the start or the end edge turns to the other side. A label can run past the plot, so leave room with margin for the ones that go up.

@@ -58,6 +58,17 @@ A Bar Chart passes the place of every bar and the active category to `overlay`.
 
 <ComponentPreview name="chart/use-chart-scales" />
 
+## Accessibility {/* #accessibility */}
+
+- A part you draw is invisible to a screen reader unless you give it text of its own, and the SVG layers sit inside a drawing hidden with `aria-hidden`.
+- Mark an indicator that repeats the active point `aria-hidden`: the chart already announces that point.
+- Say anything new, such as a target, in the chart's `description` or in the data, so it reaches the summary and the table.
+- If your part animates, stop it for people who ask for less motion.
+
+## RTL {/* #rtl */}
+
+`positions`, the scales and the pointer are physical pixels that are already mirrored, so SVG drawn from them needs nothing. In the HTML layer place things with `inline()` and `inset-inline-start`, or with `ChartAnchor`, and use logical classes for spacing.
+
 ## API reference {/* #api */}
 
 ### Data and series {/* #api-data */}
@@ -139,13 +150,27 @@ The context also holds what the built-in parts use to tell the chart about thems
 
 `ChartAnchor` places a label in the HTML layer by `inline`, `top` and `align` (`start`, `center` or `end`), so it grows the right way in both directions.
 
-## Accessibility {/* #accessibility */}
+### Tokens {/* #api-tokens */}
 
-- A part you draw is invisible to a screen reader unless you give it text of its own, and the SVG layers sit inside a drawing hidden with `aria-hidden`.
-- Mark an indicator that repeats the active point `aria-hidden`: the chart already announces that point.
-- Say anything new, such as a target, in the chart's `description` or in the data, so it reaches the summary and the table.
-- If your part animates, stop it for people who ask for less motion.
+The frame reads the chart's own sizes and motion from `--ok-chart-*`, declared once in `chart-tokens.css`. The colors are the `--chart-*` names, which follow the theme.
 
-## RTL {/* #rtl */}
+<PropsTable>
 
-`positions`, the scales and the pointer are physical pixels that are already mirrored, so SVG drawn from them needs nothing. In the HTML layer place things with `inline()` and `inset-inline-start`, or with `ChartAnchor`, and use logical classes for spacing.
+| Token                    | Default                          | What it sets                                                             |
+| ------------------------ | -------------------------------- | ------------------------------------------------------------------------ |
+| `--ok-chart-tooltip-max` | `min(24rem, calc(100vw - 2rem))` | The widest the tooltip panel gets before its text goes to the next line. |
+| `--ok-chart-note-max`    | `min(14rem, calc(100vw - 2rem))` | The same for the note a marker shows under it.                           |
+| `--ok-chart-reveal-dur`  | `1100ms`                         | How long the series take to draw in.                                     |
+| `--ok-chart-reveal-ease` | `cubic-bezier(0.85, 0, 0.15, 1)` | The easing of that entrance, and of the fade of the loading line.        |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Why does useChart throw an error? {/* #faq-1 */}
+
+It works inside Chart and the charts built on it. Outside one it throws useChart must be used inside a chart. A Bar Chart is not built on it, so draw over a bar chart with its overlay prop.
+
+### Does a part draw again on every pointer move? {/* #faq-2 */}
+
+No. What useChart returns does not change as the pointer moves. Read the active point with useActivePoint or useChartActive, only in the part that draws it.

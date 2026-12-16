@@ -74,6 +74,17 @@ Three markers share a day, so their badge shows a count and fans out. The first 
 
 <ComponentPreview name="chart-annotations/markers-custom" />
 
+## Accessibility {/* #accessibility */}
+
+- Markers add no tab stop. Moving to a marker's point with the arrow keys shows it in the `ChartTooltip` and reads out its title and description after the values, and Enter runs the `onClick` or `href` of the markers there.
+- The badges are hidden from a screen reader and are not focused. The hidden table does not list markers.
+- The fan opens under the pointer only. The keyboard reaches the same markers through their point.
+- People who ask for less motion get the badges without their entrance and fan transitions.
+
+## RTL {/* #rtl */}
+
+In a right-to-left page the markers follow their dates, with time running from the right. The fan is mirrored and the count sits at the end corner of the badge. Write titles and descriptions in the language of the page.
+
 ## API reference {/* #api */}
 
 ### ChartMarkers {/* #api-chart-markers */}
@@ -108,13 +119,12 @@ Three markers share a day, so their badge shows a count and fans out. The first 
 
 </PropsTable>
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- Markers add no tab stop. Moving to a marker's point with the arrow keys shows it in the `ChartTooltip` and reads out its title and description after the values, and Enter runs the `onClick` or `href` of the markers there.
-- The badges are hidden from a screen reader and are not focused. The hidden table does not list markers.
-- The fan opens under the pointer only. The keyboard reaches the same markers through their point.
-- People who ask for less motion get the badges without their entrance and fan transitions.
+### How are markers of the same day shown? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+Markers of one day, in UTC, share one badge with their number. It fans them out in an arc under the pointer.
 
-In a right-to-left page the markers follow their dates, with time running from the right. The fan is mirrored and the count sits at the end corner of the badge. Write titles and descriptions in the language of the page.
+### How many markers does the tooltip list? {/* #faq-2 */}
+
+The first two of the active day, then a count of the rest.

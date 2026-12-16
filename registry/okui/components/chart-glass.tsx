@@ -24,9 +24,13 @@ const CHANNEL_MATRICES = [
 ] as const;
 const SATURATION = 1.6;
 
-/** The surface of a glass pill: a clear fill, a rim, and the depth and lit edge of a theme shadow. */
+/**
+ * The surface of a glass pill: a clear fill (a step of the fill scale) and nothing else. It sits on the
+ * chart's panel, which holds the stack's one shadow, so the pill draws no shadow and no edge of its own;
+ * the refracting rim of the glass is what sets it off.
+ */
 const CHART_GLASS_CLASS =
-  "relative overflow-hidden rounded-full border border-foreground/10 bg-background/20 text-foreground shadow-md";
+  "relative overflow-hidden rounded-full bg-(--ok-fill-1) text-foreground ok-edge-contrast";
 
 // Red runs across and blue down, combined by difference, with a blurred grey capsule over the middle so
 // that only the rim bends what is behind.

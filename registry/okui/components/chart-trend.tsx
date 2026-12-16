@@ -109,7 +109,7 @@ function TrendSegment({
         className="motion-reduce:transition-none"
         style={{
           opacity: revealed || !animate ? opacity : 0,
-          transition: "opacity 420ms ease-out",
+          transition: "opacity 420ms var(--ok-ease-out)",
         }}
       >
         {strokeStyle === "gradient" || faded ? (

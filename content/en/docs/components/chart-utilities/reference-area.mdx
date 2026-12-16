@@ -63,6 +63,18 @@ Dashed edges, which are the default, and `showMarkers` for a small arrow on each
 
 <ComponentPreview name="chart-reference/reference-area-bars" />
 
+## Accessibility {/* #accessibility */}
+
+- The shapes are hidden from a screen reader. A `label` is real text and is read, so give one when the range means something, or say what it is in the chart's `description`.
+- The arrows, the dashed edges and a pattern mark the range by shape, not by color alone.
+- The labels `areas` writes on a `BarChart` are part of the drawing and are not read: put that meaning in the name of the chart or in the text near it.
+
+## RTL {/* #rtl */}
+
+- `x1` and `x2` follow the direction of the x axis: in a right-to-left page `x1` is on the right of `x2`, and a missing bound runs to the matching edge.
+- The `label` sits at the start edge of the band, and the y axis with its colored labels is at the start edge of the chart.
+- A range across the whole plot, its fades and its arrows look the same in both directions.
+
 ## API reference {/* #api */}
 
 `ReferenceArea` is exported from `@/components/okui/chart-reference`, beside `ReferenceLine`, `Weekends` and `Deadline`.
@@ -97,14 +109,12 @@ Dashed edges, which are the default, and `showMarkers` for a small arrow on each
 
 </PropsTable>
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The shapes are hidden from a screen reader. A `label` is real text and is read, so give one when the range means something, or say what it is in the chart's `description`.
-- The arrows, the dashed edges and a pattern mark the range by shape, not by color alone.
-- The labels `areas` writes on a `BarChart` are part of the drawing and are not read: put that meaning in the name of the chart or in the text near it.
+### Does a reference area stretch the y axis? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+No. Choose values the axis already reaches.
 
-- `x1` and `x2` follow the direction of the x axis: in a right-to-left page `x1` is on the right of `x2`, and a missing bound runs to the matching edge.
-- The `label` sits at the start edge of the band, and the y axis with its colored labels is at the start edge of the chart.
-- A range across the whole plot, its fades and its arrows look the same in both directions.
+### How do I shade only part of the plot? {/* #faq-2 */}
+
+Leave out y1 or y2 and the range runs to the top or the bottom. x1 and x2 keep it to a part of the x axis.

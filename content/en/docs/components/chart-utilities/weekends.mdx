@@ -56,6 +56,16 @@ A `BarChart` takes `weekends` and `deadline` as props. Its weekend is Saturday a
 
 <ComponentPreview name="chart-reference/weekends-bars" />
 
+## Accessibility {/* #accessibility */}
+
+- The shade is hidden from a screen reader. The dates themselves are read, in the data table and as the keyboard moves along the chart.
+- When the weekends change what the numbers mean, say so in the chart's `description`.
+
+## RTL {/* #rtl */}
+
+- The bands follow the date axis, which runs from the right in a right-to-left page.
+- On an Arabic page a chart shades Friday and Saturday without being told. A `BarChart` does not: pass `weekends={{ days: [5, 6] }}`.
+
 ## API reference {/* #api */}
 
 `Weekends` is exported from `@/components/okui/chart-reference`.
@@ -81,12 +91,12 @@ A `BarChart` takes `weekends` and `deadline` as props. Its weekend is Saturday a
 
 On a `BarChart`, the `weekends` prop is `true` or `{ days, key, utc, fill }`: `days` is `[6, 0]` by default, `key` names the date field when it is not the category, `utc` reads the dates as UTC, and `fill` is `pattern` or `solid`.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The shade is hidden from a screen reader. The dates themselves are read, in the data table and as the keyboard moves along the chart.
-- When the weekends change what the numbers mean, say so in the chart's `description`.
+### Which days are the weekend? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+They come from the language of the page: Friday and Saturday in Arabic, Saturday and Sunday in English. Pass days, with 0 for Sunday, to choose them.
 
-- The bands follow the date axis, which runs from the right in a right-to-left page.
-- On an Arabic page a chart shades Friday and Saturday without being told. A `BarChart` does not: pass `weekends={{ days: [5, 6] }}`.
+### Why are no weekends drawn? {/* #faq-2 */}
+
+Only the stretches inside the visible x range are drawn, and none when a day is narrower than minDayWidth pixels. A day begins and ends at midnight UTC.

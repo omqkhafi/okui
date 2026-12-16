@@ -15,7 +15,7 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
+import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type BarOrientation,
@@ -64,7 +64,6 @@ import {
   type ChartPalette,
   type Margin,
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   createFormatters,
@@ -3046,12 +3045,7 @@ function BarChart({
                 <AnimatePresence>
                   {live && tipContext && anchor ? (
                     <TipBox
-                      className={cn(
-                        CHART_FLOAT,
-                        CHART_FLOAT_LOOK[look.variant],
-                        look.depth && LIT_EDGE[look.variant],
-                        "relative min-w-40 overflow-hidden",
-                      )}
+                      className={cn(CHART_FLOAT, "relative min-w-40 overflow-hidden")}
                       containerHeight={height}
                       containerWidth={width}
                       key="tip"
