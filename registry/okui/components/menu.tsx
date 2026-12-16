@@ -43,14 +43,7 @@ import {
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import {
-  CONTROL_FOCUS,
-  CONTROL_FOCUS_INSET,
-  LIT_EDGE,
-  POPUP_LOOK,
-  SECONDARY_LOOK,
-} from "@/lib/okui/look-maps";
+import { Kbd } from "@/components/okui/kbd";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   useActionFeedback,
@@ -58,45 +51,85 @@ import {
   useSelectFeedback,
   useToggleFeedback,
 } from "@/lib/okui/feedback";
+import { controlSize, fieldStep, type ControlSize } from "@/lib/okui/control";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
+import { CONTROL_FOCUS, CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // A Menu is a menu button: a trigger that opens a list of actions and settings. Put in a Menubar it
 // is one menu of a row of them, which share a tab stop and open one after another. The Menubar is
 // part of this file because it is the same menu in a different place: every part below works in
 // both, and the Menubar only supplies the bar and the look of its triggers.
-type BarContextValue = { variant: FieldVariant };
+//
+// Component tokens (rule 13), set on the popup (or on the bar) and read by the parts inside it:
+//
+//   --ok-menu-row      the height of a row: a step of the row ladder (`--ok-row-sm`, `-md`, `-lg`)
+//   --ok-menu-icon     the icon of a row, and the box of its check or dot: the icon of the control
+//                      size beside it
+//   --ok-menu-pad      the padding of the popup, and so the space between its edge and a row (the
+//                      inset a row's corner is taken from)
+//   --ok-menu-px       the room at the start and the end of a row
+//   --ok-menu-gap      the space between the parts of a row
+//   --ok-menu-inset    where the text of a row begins when another row has an icon or a mark: a row,
+//                      an icon and a gap in
+//   --ok-menu-bar-pad  the padding of a Menubar, and the space between its edge and a trigger
+//
+// The popup is the overlay level of the layer rules: the float surface under exactly `shadow-lg`, the
+// hairline of an overlay (`--ok-edge-overlay`, clear in light, a faint line of the text color in
+// dark) and the edge `ok-edge-contrast` gives back under more contrast. A row is lit by one step of
+// fill (`--ok-fill-2`) in every case, and a checked row says so by its mark and then by weight 500.
+// Class names are written out in full, since Tailwind finds classes by reading the source.
+type BarContextValue = { size: ControlSize };
 
 const BarContext = React.createContext<BarContextValue | null>(null);
-const LookContext = React.createContext<FieldVariant | undefined>(undefined);
 // The `items` of the Menu, which a `MenuContent` with no children of its own draws.
 const ItemsContext = React.createContext<MenuData | undefined>(undefined);
 
-// The panel: a raised surface with the edge of a card. Its padding is a variable so the corners of
-// the rows can be the panel's corner minus it, the nested radius. The enter and exit are
-// Foundation's `ok-popup` over --ok-dur-menu, so reduced motion keeps only a fade. A sheet fills
-// the width, loses its lower corners and its shadow, and gets a handle to swipe by.
+// The height of a row and its icon, by the size of the menu: the row ladder, with the icon of the
+// control size that has the same text.
+const ROW_SIZE = {
+  sm: "ok-step-xs [--ok-menu-row:var(--ok-row-sm)] [--ok-menu-icon:var(--ok-control-sm-icon)]",
+  default: "ok-step-sm [--ok-menu-row:var(--ok-row-md)] [--ok-menu-icon:var(--ok-control-md-icon)]",
+  lg: "ok-step-base [--ok-menu-row:var(--ok-row-lg)] [--ok-menu-icon:var(--ok-control-xl-icon)]",
+} as const;
+
+type RowSize = keyof typeof ROW_SIZE;
+
+// What a Menu says about its rows, read by the popup it opens (a portal keeps React context).
+const RowSizeContext = React.createContext<RowSize>("default");
+
+// What every surface of a menu sets for the rows in it: the padding, the room at the sides of a row,
+// the gap, where the text begins when another row has an icon, and the two numbers of the nested
+// radius. The popup and the panels of a NavigationMenu write it once, here.
+const MENU_VARS =
+  "[--ok-menu-pad:var(--ok-space-stack-xs)] [--ok-menu-px:var(--ok-space-inset-xs)] [--ok-menu-gap:var(--ok-space-stack-sm)] [--ok-menu-inset:calc(var(--ok-menu-px)+var(--ok-menu-icon)+var(--ok-menu-gap))] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-pad)]";
+
+// The popup. Its padding is a variable so the corners of the rows can be the popup's corner minus it,
+// the nested radius. The enter and exit are Foundation's `ok-popup` over --ok-dur-menu, so reduced
+// motion keeps only a fade. A sheet fills the width, loses its lower corners, and gets a handle to
+// swipe by and rows as tall as a finger. It sits on the popup layer, so a submenu, opened later, is
+// above its parent and a menu opened from a dialog is above the dialog.
 const POPUP = [
-  "group/popup ok-popup ok-text pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-(--ok-menu-pad) text-sm whitespace-normal text-popover-foreground shadow-md outline-none",
-  "[--ok-edge:var(--border-strong,var(--border))] [--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [--ok-popup-duration:var(--ok-dur-menu)]",
-  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:[--ok-menu-pad:0.5rem]",
-  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge)",
+  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-menu-pad) whitespace-normal text-popover-foreground shadow-lg outline-none",
+  `${MENU_VARS} [--ok-popup-duration:var(--ok-dur-menu)]`,
+  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:[--ok-menu-pad:var(--ok-space-inset-xs)]",
+  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4)",
 ].join(" ");
 
-// A panel with an arrow cannot clip, or the arrow's tip would be cut: the rows scroll in an inner
+// A popup with an arrow cannot clip, or the arrow's tip would be cut: the rows scroll in an inner
 // element there.
 const NO_CLIP = "overflow-visible data-[presentation=sheet]:overflow-y-auto";
 
-// The arrow is a square turned 45 degrees, the color of the panel, with the panel's edge on the two
-// sides that show. UI SDK puts --arrow-offset on the panel: how far along the edge the trigger's
-// center is. Its own direction is pinned to ltr, so the logical offsets are the edge offsets
-// whatever the page direction is. The square is 0.625rem and the edge 1px, so the start is half
-// the square and the edge before the measured offset. A sheet has no trigger to point at, and a
-// submenu points at nothing, so neither has one.
+// The arrow is a square turned 45 degrees with the popup's surface and edge on the two sides that
+// show. UI SDK puts --arrow-offset on the popup: how far along the edge the trigger's center is. Its
+// own direction is pinned to ltr, so the logical offsets are the edge offsets whatever the page
+// direction is. The square is 0.625rem and the edge 1px, so the start is half the square and the
+// edge before the measured offset. A sheet has no trigger to point at, and a submenu points at
+// nothing, so neither has one.
 const ARROW = [
-  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge) bg-popover dark:group-data-[variant=soft]/popup:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge-overlay) bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
   "group-data-[presentation=sheet]/popup:hidden group-data-nested/popup:hidden",
   "group-data-[side=top]/popup:-bottom-1.5 group-data-[side=top]/popup:start-(--arrow-from) group-data-[side=top]/popup:border-e group-data-[side=top]/popup:border-b",
   "group-data-[side=bottom]/popup:-top-1.5 group-data-[side=bottom]/popup:start-(--arrow-from) group-data-[side=bottom]/popup:border-s group-data-[side=bottom]/popup:border-t",
@@ -132,8 +165,8 @@ function around<State>(
 }
 
 type MenuProps = Omit<MenuPrimitiveProps, "presentation"> & {
-  /** How the popup looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
-  variant?: FieldVariant;
+  /** The height of a row, its icon and its text: `sm` (28px), `default` (32px) or `lg` (36px). A submenu follows its parent. */
+  size?: RowSize;
   /**
    * `"auto"` (the default) shows the menu as a bottom sheet on a small touch screen and as a popup
    * elsewhere; `"sheet"` always does, `"popover"` never. A context menu and the menus of a
@@ -150,7 +183,7 @@ type MenuProps = Omit<MenuPrimitiveProps, "presentation"> & {
  * its menus.
  */
 function Menu({
-  variant: own,
+  size = "default",
   presentation = "auto",
   onOpenChange,
   onValueChange,
@@ -158,9 +191,7 @@ function Menu({
   onAction,
   ...props
 }: MenuProps) {
-  const bar = React.useContext(BarContext);
   const messages = useMessages();
-  const { variant } = useFieldLook({ variant: own ?? bar?.variant });
   // A menu opens and closes, an item runs, a radio is chosen and a checkbox is turned over, each
   // with a sound if the page has a provider.
   const handleOpenChange = useOpenFeedback(onOpenChange);
@@ -168,7 +199,7 @@ function Menu({
   const handleCheckedChange = useToggleFeedback(onCheckedChange);
   const handleAction = useActionFeedback(onAction);
   return (
-    <LookContext.Provider value={variant}>
+    <RowSizeContext.Provider value={size}>
       <ItemsContext.Provider value={props.items}>
         <MenuPrimitive
           presentation={presentation}
@@ -180,14 +211,24 @@ function Menu({
           onAction={handleAction}
         />
       </ItemsContext.Provider>
-    </LookContext.Provider>
+    </RowSizeContext.Provider>
   );
 }
 
-// A trigger in a bar is a menu item of the bar: a flat button that fills while its menu is open.
-// The row's corner is the bar's minus the bar's 0.25rem padding.
-const BAR_TRIGGER =
-  "ok-text inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[calc(var(--ok-radius-surface)-0.25rem)] px-3 text-sm font-medium whitespace-nowrap text-foreground outline-transparent select-none hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground aria-disabled:opacity-50 group-data-[orientation=vertical]/bar:justify-start [&_svg]:size-4 [&_svg]:shrink-0";
+// A trigger in a bar is a flat button of the bar, as tall as a Button of its size (the control
+// ladder), washed by a hover and a press as a ghost Button is, and one step of fill while its menu is
+// open. Its corner is the bar's minus the bar's padding, the nested radius.
+const BAR_TRIGGER = [
+  "ok-text ok-press ok-hover inline-flex shrink-0 items-center rounded-inner font-medium whitespace-nowrap text-foreground outline-transparent select-none [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+  "data-open:bg-(--ok-fill-2) aria-disabled:opacity-50 forced-colors:border group-data-[orientation=vertical]/bar:justify-start",
+  "[&_svg]:shrink-0",
+].join(" ");
+
+// What a trigger is made of at each size of the bar: the control bundle of that size.
+const bundle = (size: ControlSize) => {
+  const { height, px, gap, icon, text } = controlSize(size);
+  return [height, px, gap, icon, text].join(" ");
+};
 
 type MenuTriggerProps = Omit<React.ComponentProps<typeof MenuTriggerPrimitive>, "className"> & {
   className?: string;
@@ -203,7 +244,7 @@ function MenuTrigger({ className, ...props }: MenuTriggerProps) {
   return (
     <MenuTriggerPrimitive
       {...props}
-      className={cn(bar && [BAR_TRIGGER, CONTROL_FOCUS_INSET[bar.variant]], className)}
+      className={cn(bar && [BAR_TRIGGER, bundle(bar.size), CONTROL_FOCUS_INSET.soft], className)}
     />
   );
 }
@@ -234,8 +275,6 @@ type MenuContentProps<Payload = unknown> = Omit<
   className?: string;
   /** What is in the menu. A function receives its state, whose `payload` is the one of the trigger that opened it. */
   children?: Children<MenuContentState<Payload>>;
-  /** The look of this popup, in place of the Menu's. */
-  variant?: FieldVariant;
   /** A pointer toward the trigger, on the side the menu landed on. Off by default. */
   arrow?: boolean;
 };
@@ -259,17 +298,14 @@ function Popup<Payload = unknown>({
   Primitive,
   className,
   children,
-  variant: own,
   arrow = false,
   sideOffset,
   collisionPadding = 8,
   arrowPadding = 12,
   ...props
 }: PopupProps<Payload>) {
-  const inherited = React.useContext(LookContext);
   const items = React.useContext(ItemsContext);
-  const variant = own ?? inherited ?? "outline";
-  const { depth } = useFieldLook({ variant });
+  const size = React.useContext(RowSizeContext);
   // A menu given `items` and a content with nothing in it draws the items with these parts.
   const body = children ?? (items ? <MenuItems items={items} /> : children);
   const wrapped = (state?: MenuContentState<Payload>) => (
@@ -288,20 +324,13 @@ function Popup<Payload = unknown>({
   );
   return (
     <Primitive<Payload>
-      data-variant={variant}
       sideOffset={
         sideOffset ?? (Primitive === MenuSubContentPrimitive ? undefined : arrow ? 12 : 6)
       }
       collisionPadding={collisionPadding}
       arrowPadding={arrowPadding}
       {...props}
-      className={cn(
-        POPUP,
-        POPUP_LOOK[variant],
-        depth && LIT_EDGE[variant],
-        arrow && NO_CLIP,
-        className,
-      )}
+      className={cn(POPUP, ROW_SIZE[size], arrow && NO_CLIP, className)}
     >
       {typeof body === "function"
         ? (state: MenuContentState<Payload>) => wrapped(state)
@@ -310,23 +339,23 @@ function Popup<Payload = unknown>({
   );
 }
 
-// A row: the highlighted one is filled, and a disabled one dims but stays in the arrow-key order.
-// Its corner is the panel's minus the panel's padding. A row with no icon of its own lines up with
-// the ones that have one, once the menu has any. The shortcut is on the end side, in keys that read
-// left to right in every language.
+// A row: the highlighted one is one step of fill (`--ok-fill-2`), whatever the row is, and a checked
+// one is set at weight 500 after its mark. A disabled one dims but stays in the arrow-key order. Its
+// corner is the popup's minus the popup's padding (`rounded-inner`). A row with no icon of its own
+// lines up with the ones that have one, once the menu has any. The shortcut is the Kbd caps of its
+// keys, on the end side; UI SDK's own text for them is left out of sight, and `aria-keyshortcuts`
+// says them.
 const ROW = [
-  "relative flex min-h-8 cursor-default items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))] px-2.5 py-1.5 text-start text-sm outline-none select-none",
-  "group-data-[presentation=sheet]/popup:min-h-11",
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/popup:data-highlighted:bg-foreground/10 group-data-[variant=soft]/popup:data-highlighted:text-foreground",
+  "relative flex min-h-(--ok-menu-row) cursor-default items-center gap-(--ok-menu-gap) rounded-inner px-(--ok-menu-px) text-start outline-none select-none",
+  "group-data-[presentation=sheet]/popup:min-h-(--ok-hit-min)",
+  "data-highlighted:bg-(--ok-fill-2) data-checked:font-medium",
   "data-disabled:opacity-50 data-pending:opacity-70",
   "group-data-has-icons/popup:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",
-  "[&_svg]:size-4 [&_svg]:shrink-0",
-  "[&_[data-slot=menu-shortcut]]:text-xs [&_[data-slot=menu-shortcut]]:tabular-nums [&_[data-slot=menu-shortcut]]:whitespace-nowrap [&_[data-slot=menu-shortcut]]:opacity-70 [&_[data-slot=menu-shortcut]]:[direction:ltr] [&_[data-slot=menu-shortcut]]:[unicode-bidi:isolate]",
+  "[&_svg]:shrink-0 [&_[data-slot=menu-shortcut]]:hidden",
 ].join(" ");
 
-// A destructive row is red while it rests and a light red while it is highlighted.
-const DESTRUCTIVE =
-  "data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive";
+// A destructive row is red while it rests and while it is highlighted; the fill is the same step.
+const DESTRUCTIVE = "data-destructive:text-destructive";
 
 const INSET = "ps-(--ok-menu-inset)";
 
@@ -339,7 +368,7 @@ type ItemProps<P> = Omit<P, "className"> & {
 type MenuItemProps = ItemProps<React.ComponentProps<typeof MenuItemPrimitive>>;
 
 // A label that takes the rest of the row, so the shortcut is at its end whatever else is in it.
-const LABEL = "flex min-w-0 flex-1 items-center gap-2";
+const LABEL = "flex min-w-0 flex-1 items-center gap-(--ok-menu-gap)";
 
 function inside<State>(children: Children<State>): Children<State> {
   if (typeof children === "function") {
@@ -365,15 +394,30 @@ function MenuItem({ className, inset, destructive, shortcut, children, ...props 
       {...props}
       className={cn(ROW, DESTRUCTIVE, inset && INSET, className)}
     >
-      {shortcut ? inside(children) : children}
+      {shortcut ? around(inside(children), undefined, <ShortcutKeys keys={shortcut} />) : children}
     </MenuItemPrimitive>
   );
 }
 
+// The keys of a shortcut, drawn as the Kbd caps of the size beside a row: they take the color of the
+// row, so a cap reads on the highlighted fill as on the rest one.
+function ShortcutKeys({ keys }: { keys: string }) {
+  return (
+    <Kbd
+      keys={keys}
+      size="sm"
+      variant="inherit"
+      decorative
+      data-slot="menu-shortcut-keys"
+      className="ms-auto"
+    />
+  );
+}
+
 // The check or dot of a checkbox or radio row sits in the slot at the start of the row, which is
-// why the row has the inset.
+// why the row has the inset. It is the mark of the state, in the full ink of the row.
 const INDICATOR =
-  "absolute start-2.5 inline-flex size-4 items-center justify-center [&_svg]:size-4";
+  "absolute start-(--ok-menu-px) inline-flex size-(--ok-menu-icon) items-center justify-center [&_svg]:size-(--ok-menu-icon)";
 
 type MenuCheckboxItemProps = ItemProps<React.ComponentProps<typeof MenuCheckboxItemPrimitive>>;
 
@@ -412,7 +456,7 @@ type MenuRadioItemProps = ItemProps<React.ComponentProps<typeof MenuRadioItemPri
 function MenuRadioItem({ className, inset: _inset, children, ...props }: MenuRadioItemProps) {
   const indicator = (
     <MenuItemIndicatorPrimitive className={INDICATOR}>
-      <span className="size-2 rounded-(--ok-radius-full) bg-current" />
+      <span className="size-[calc(var(--ok-menu-icon)/2)] rounded-(--ok-radius-full) bg-current" />
     </MenuItemIndicatorPrimitive>
   );
   return (
@@ -434,7 +478,10 @@ function MenuItemIndicator({
   return (
     <MenuItemIndicatorPrimitive
       {...props}
-      className={cn("inline-flex size-4 items-center justify-center", className as string)}
+      className={cn(
+        "inline-flex size-(--ok-menu-icon) items-center justify-center",
+        className as string,
+      )}
     />
   );
 }
@@ -448,7 +495,7 @@ function MenuItemIcon({ className, ...props }: React.ComponentProps<typeof MenuI
     <MenuItemIconPrimitive
       {...props}
       className={cn(
-        "inline-flex shrink-0 text-muted-foreground [&_svg]:size-4",
+        "inline-flex shrink-0 text-muted-foreground [&_svg:not([class*='size-'])]:size-(--ok-menu-icon)",
         className as string,
       )}
     />
@@ -475,7 +522,7 @@ function MenuGroupLabel({ className, inset, ...props }: MenuGroupLabelProps) {
     <MenuGroupLabelPrimitive
       {...props}
       className={cn(
-        "ok-text px-2.5 py-1.5 text-xs font-medium text-muted-foreground",
+        "ok-text px-(--ok-menu-px) py-(--ok-space-stack-xs) text-xs font-medium text-muted-foreground",
         inset && INSET,
         className,
       )}
@@ -491,7 +538,10 @@ function MenuSeparator({
   return (
     <MenuSeparatorPrimitive
       {...props}
-      className={cn("-mx-(--ok-menu-pad) my-1 h-px bg-border", className as string)}
+      className={cn(
+        "-mx-(--ok-menu-pad) my-(--ok-space-stack-xs) h-px bg-(--ok-fill-2)",
+        className as string,
+      )}
     />
   );
 }
@@ -515,17 +565,16 @@ function MenuSubTrigger({ className, inset, children, ...props }: MenuSubTrigger
   return (
     <MenuSubTriggerPrimitive
       {...props}
-      className={cn(
-        ROW,
-        "data-open:bg-accent data-open:text-accent-foreground",
-        inset && INSET,
-        className,
-      )}
+      className={cn(ROW, "data-open:bg-(--ok-fill-2)", inset && INSET, className)}
     >
       {around(
         children,
         undefined,
-        <Icon icon={ChevronRightIcon} size={16} className="ms-auto text-muted-foreground" />,
+        <Icon
+          icon={ChevronRightIcon}
+          size={16}
+          className="ms-auto size-(--ok-menu-icon) text-muted-foreground"
+        />,
       )}
     </MenuSubTriggerPrimitive>
   );
@@ -614,17 +663,28 @@ function MenuItems({ items }: { items: MenuData }) {
   );
 }
 
+type MenubarSize = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
+
 type MenubarProps = Omit<React.ComponentProps<typeof MenubarPrimitive>, "className"> & {
   className?: string;
-  /** How the bar looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. The popups follow it. */
-  variant?: FieldVariant;
+  /** The size of its triggers, on the control ladder: as high as a Button of the same size. `default` unless set. */
+  size?: MenubarSize;
+  /** The bar's own box: `soft` (the default) with a fill, or `bare` with none. */
+  surface?: "soft" | "bare";
 };
 
-// The bar is a surface of its own, with the edge a field has.
+// The bar is a box of its own on the page: a soft fill and no edge (high contrast mode gets one
+// back), with its padding as the inset the corners of its triggers are taken from. A bare bar has no
+// padding, so a trigger keeps the corner of a control.
 const BAR = [
-  "group/bar ok-text inline-flex items-center gap-1 rounded-(--ok-radius-surface) border border-(--ok-edge) bg-background p-1 [--ok-edge:var(--border-strong,var(--border))]",
-  "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-60",
+  "group/bar ok-text inline-flex items-center gap-(--ok-space-stack-xs) rounded-(--ok-radius-surface) p-(--ok-menu-bar-pad) [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-bar-pad)]",
+  "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-50",
 ].join(" ");
+
+const BAR_SURFACE = {
+  soft: "bg-secondary forced-colors:border [--ok-menu-bar-pad:var(--ok-space-stack-xs)]",
+  bare: "bg-transparent [--ok-menu-bar-pad:0px] [--ok-radius-outer:var(--ok-radius-control)]",
+} as const;
 
 /**
  * A row of menus, like the one of a desktop application: one tab stop, and the arrow keys along
@@ -635,22 +695,22 @@ const BAR = [
  */
 function Menubar({
   className,
-  variant: own,
+  size = "default",
+  surface = "soft",
   "aria-label": ariaLabel,
   "aria-labelledby": labelledBy,
   ...props
 }: MenubarProps) {
-  const { variant } = useFieldLook({ variant: own });
   const messages = useMessages();
-  const value = React.useMemo(() => ({ variant }), [variant]);
+  const step = fieldStep(size);
+  const value = React.useMemo(() => ({ size: step }), [step]);
   return (
     <BarContext.Provider value={value}>
       <MenubarPrimitive
-        data-variant={variant}
         aria-label={ariaLabel ?? (labelledBy ? undefined : messages.menubar)}
         aria-labelledby={labelledBy}
         {...props}
-        className={cn(BAR, SECONDARY_LOOK[variant], className)}
+        className={cn(BAR, BAR_SURFACE[surface], className)}
       />
     </BarContext.Provider>
   );
@@ -658,11 +718,20 @@ function Menubar({
 
 // A NavigationMenu is the other kind of menu: the main links of a site, grouped into panels that open
 // from a row of triggers. Its panels hold ordinary links, not actions, so it is a <nav> with
-// disclosure buttons, not a `role="menu"`. It lives in this file because it shares the popup's look,
-// the nested radius and the field variants with the Menu, and is the same family: pick a Menu for
-// actions, a NavigationMenu for places.
+// disclosure buttons, not a `role="menu"`. It lives in this file because it shares the popup's
+// surface, the rows and the nested radius with the Menu, and is the same family: pick a Menu for
+// actions, a NavigationMenu for places. Its triggers and top-level links are on the control ladder, as
+// tall as a Button of the same size; what is in a panel is a row of the row ladder.
+//
+// Component tokens (rule 13), besides the ones of the Menu:
+//
+//   --ok-menu-nav-hl     the fill of the row that is pointed at: one step (`--ok-fill-2`). The row
+//                        that is the current page keeps a step less, so it still reads while another
+//                        row is pointed at.
+//   --ok-menu-nav-hover  what a row draws on hover: the step above, or `transparent` while the
+//                        gliding bar draws it
 type NavContextValue = {
-  variant: FieldVariant;
+  size: ControlSize;
   orientation: "horizontal" | "vertical";
   viewport: boolean;
   glide: boolean;
@@ -672,14 +741,14 @@ const NavContext = React.createContext<NavContextValue | null>(null);
 // True inside a panel, where a link is a row of it; outside, a link is an item of the bar.
 const PanelContext = React.createContext(false);
 
-// One viewport holds whichever panel is open, takes its size and moves to its trigger. Its box
-// is the popup's, and the width and height follow --viewport-width and --viewport-height, clipped so a
+// One viewport holds whichever panel is open, takes its size and moves to its trigger. Its box is
+// the popup's, and the width and height follow --viewport-width and --viewport-height, clipped so a
 // panel sliding in or out stays inside. The enter and exit are the popup's (a scale and a fade) over
 // --ok-dur-menu, which is 1ms under reduced motion.
 const NAV_VIEWPORT = [
-  "group/viewport ok-text pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-panel-radius) border border-(--ok-edge) bg-popover text-sm text-popover-foreground shadow-md outline-none",
-  "[--ok-edge:var(--border-strong,var(--border))] [--panel-height:var(--available-height)]",
-  "transition-[width,height,inset,opacity,scale] duration-(--ok-dur-menu) ease-out data-starting-style:scale-(--ok-popup-scale) data-starting-style:opacity-0 data-ending-style:scale-(--ok-popup-scale) data-ending-style:opacity-0",
+  "group/viewport ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg outline-none",
+  "[--panel-height:var(--available-height)]",
+  "transition-[width,height,inset,opacity,scale] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-starting-style:scale-(--ok-popup-scale) data-starting-style:opacity-0 data-ending-style:scale-(--ok-popup-scale) data-ending-style:opacity-0",
 ].join(" ");
 
 // A panel in the viewport sits at its corner with its own width, so the viewport can take its size;
@@ -687,7 +756,7 @@ const NAV_VIEWPORT = [
 // way the other comes in, 3rem along the line: --ok-dir turns that around in RTL pages.
 const NAV_PANEL_IN_VIEWPORT = [
   "absolute top-0 start-0 w-max min-w-48 max-w-[calc(100vw-1rem)] max-h-(--panel-height) overflow-y-auto overscroll-contain p-(--ok-menu-pad) outline-none",
-  "transition-[translate,opacity] duration-(--ok-dur-menu) ease-out data-starting-style:opacity-0 data-ending-style:opacity-0",
+  "transition-[translate,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-starting-style:opacity-0 data-ending-style:opacity-0",
   "data-[motion=from-end]:data-starting-style:translate-x-[calc(3rem*var(--ok-dir))] data-[motion=to-end]:data-ending-style:translate-x-[calc(3rem*var(--ok-dir))]",
   "data-[motion=from-start]:data-starting-style:translate-x-[calc(-3rem*var(--ok-dir))] data-[motion=to-start]:data-ending-style:translate-x-[calc(-3rem*var(--ok-dir))]",
 ].join(" ");
@@ -696,21 +765,20 @@ const NAV_PANEL_IN_VIEWPORT = [
 const NAV_PANEL_POPUP = "overflow-y-auto";
 
 // The lists of links in a panel are plain: the page's own list styles (a marker, a margin, a space
-// between items) stay out. The panel's corner is --ok-panel-radius, and everything inside it that
-// draws a corner (a row, its hover and focus background, the gliding bar) takes --ok-row-radius, the
-// panel's minus the gap between them, which is --ok-menu-pad on every side, so the corners are
-// concentric whatever the shape and radius settings are. It never goes below zero.
+// between items) stay out. The panel's corner is the surface's, and everything inside it that draws a
+// corner (a row, its hover and focus background, the gliding bar) is `rounded-inner`, the surface's
+// minus the gap between them, `--ok-menu-pad` on every side, so the corners are concentric whatever
+// the shape and radius settings are. It never goes below zero.
 const NAV_PAD = [
-  "[--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0",
-  "[--ok-panel-radius:var(--ok-radius-surface)] [--ok-row-radius:max(calc(var(--ok-panel-radius)_-_var(--ok-menu-pad)),0px)]",
+  MENU_VARS,
+  ROW_SIZE.default,
+  "[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0 [&_li]:m-0",
 ].join(" ");
 
-// The highlight of a row in a panel: the text color at a low strength over whatever the panel is.
-// Not `accent`, which is a fixed gray that is the panel's own ground in the soft look (the panel is
-// `secondary`) and a hair off it in the dark theme, so pointing at a row changed nothing. A mix of the
-// foreground is a step above any ground in the light and the dark theme and in every look. The
-// row that is the current page keeps half of it, so it still reads while another row is pointed at.
-const NAV_HL = "[--nav-hl:color-mix(in_oklab,var(--foreground)_9%,transparent)]";
+// The highlight of a row in a panel is one step of fill (`--ok-fill-2`), a step of the text color
+// over whatever the panel is, so it reads in the light and the dark theme alike. The row that is the
+// current page keeps one step less (`--ok-fill-1`), so it still reads while another row is pointed at.
+const NAV_HL = "[--ok-menu-nav-hl:var(--ok-fill-2)]";
 
 // The gliding highlight of a panel: one surface that moves between its rows, on the timing of the
 // menu (--ok-dur-menu is 1ms under reduced motion, and the bar is hidden there, so the rows keep
@@ -719,42 +787,44 @@ const NAV_HL = "[--nav-hl:color-mix(in_oklab,var(--foreground)_9%,transparent)]"
 // because the bar is pinned to the start edge. `data-instant` places it with no travel, as the
 // first placement after it has been hidden is, and `data-on` shows it.
 const NAV_GLIDE_BAR = [
-  "pointer-events-none absolute start-0 top-0 z-0 rounded-(--ok-row-radius) bg-(--nav-hl) opacity-0",
+  "pointer-events-none absolute start-0 top-0 z-(--ok-z-raised) rounded-inner bg-(--ok-menu-nav-hl) opacity-0",
   "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-instant:transition-[opacity] data-on:opacity-100 motion-reduce:hidden",
 ].join(" ");
 
 // The host of the bar wraps the panel's links. While the glide is on (and motion is allowed) the
 // rows draw no highlight of their own, so the bar is the only one; with reduced motion they do.
-const NAV_GLIDE_HOST = "group/glide relative motion-safe:[--nav-row-hover:transparent]";
+const NAV_GLIDE_HOST = "group/glide relative motion-safe:[--ok-menu-nav-hover:transparent]";
 
 // Keyboard focus on a trigger or a link is always drawn, in the text color and not the muted --ring:
-// `focusRing` is the opt-in of text fields, whose own edge already shows focus, and these are buttons
-// with a flat fill, so the mark is their only sign. It is the mark of the look (`CONTROL_FOCUS`) with its
-// color set to --foreground (the system Highlight in forced colors), which is at least 3:1 on the
-// page and on every fill, and a row in a panel draws it inside its edge so the panel does not clip it.
-// What a trigger or a top-level link looks like: a flat button of the bar that fills while hovered
-// or open. Inside a panel (a nested menu) it is a row of that panel instead.
+// these are buttons with a flat fill, so the mark is their only sign. It is the control mark
+// (`CONTROL_FOCUS`) with its color set to --foreground (the system Highlight in forced colors), which
+// is at least 3:1 on the page and on every fill, and a row in a panel draws it inside its edge so the
+// panel does not clip it. What a trigger or a top-level link looks like: a flat button of the bar,
+// as tall as a Button of its size, washed by a hover and a press and one step of fill while its panel
+// is open or it is the current page. Inside a panel (a nested menu) it is a row of that panel instead.
 const NAV_ITEM = [
-  "ok-text group/trigger inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-foreground no-underline outline-transparent select-none [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
-  "hover:bg-accent hover:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-current:bg-accent data-current:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
-  "[&_svg]:size-4 [&_svg]:shrink-0",
+  "ok-text group/trigger inline-flex shrink-0 items-center font-medium whitespace-nowrap text-foreground no-underline outline-transparent select-none [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
+  "data-disabled:pointer-events-none data-disabled:opacity-50",
+  "[&_svg]:shrink-0",
 ].join(" ");
 
-const NAV_ITEM_BAR =
-  "h-9 rounded-(--ok-radius-control) px-3 group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between";
+const NAV_ITEM_BAR = [
+  "ok-press ok-hover rounded-(--ok-radius-control) [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] data-open:bg-(--ok-fill-2) data-current:bg-(--ok-fill-2) forced-colors:data-current:border",
+  "group-data-[orientation=vertical]/list:flex-1 group-data-[orientation=vertical]/list:justify-between",
+].join(" ");
 
 const NAV_ITEM_ROW = [
-  "relative min-h-8 flex-1 justify-between rounded-(--ok-row-radius) px-2.5 py-1.5",
-  "hover:bg-[var(--nav-row-hover,var(--nav-hl))] hover:text-foreground focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-open:bg-(--nav-hl) data-open:text-foreground",
+  "relative min-h-(--ok-menu-row) flex-1 justify-between gap-(--ok-menu-gap) rounded-inner px-(--ok-menu-px) [&_svg:not([class*='size-'])]:size-(--ok-menu-icon)",
+  "hover:bg-(--ok-menu-nav-hover,var(--ok-menu-nav-hl)) focus-visible:bg-(--ok-menu-nav-hover,var(--ok-menu-nav-hl)) data-open:bg-(--ok-menu-nav-hl)",
 ].join(" ");
 
 // A link in a panel: a row with a title and, under it, a hint. A link with an icon puts it first.
 const NAV_LINK = [
-  "ok-text flex items-center gap-2 rounded-(--ok-row-radius) px-2.5 py-2 text-sm leading-snug font-medium text-popover-foreground no-underline outline-transparent select-none [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
-  "relative hover:bg-[var(--nav-row-hover,var(--nav-hl))] focus-visible:bg-[var(--nav-row-hover,var(--nav-hl))] data-current:bg-[color-mix(in_oklab,var(--nav-hl)_55%,transparent)]",
-  "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-0.5",
+  "ok-text relative flex min-h-(--ok-menu-row) items-center gap-(--ok-menu-gap) rounded-inner px-(--ok-menu-px) py-(--ok-space-stack-xs) font-medium text-popover-foreground no-underline outline-transparent select-none [--ok-ring-color:var(--foreground)] forced-colors:[--ok-ring-color:Highlight]",
+  "hover:bg-(--ok-menu-nav-hover,var(--ok-menu-nav-hl)) focus-visible:bg-(--ok-menu-nav-hover,var(--ok-menu-nav-hl)) data-current:bg-(--ok-fill-1)",
+  "[&:has([data-slot=hint])]:flex-col [&:has([data-slot=hint])]:items-start [&:has([data-slot=hint])]:gap-(--ok-space-stack-xs)",
   "group-data-has-icons/panel:[&:not([data-has-icon])]:ps-(--ok-menu-inset)",
-  "[&_svg]:size-4 [&_svg]:shrink-0",
+  "[&_svg:not([class*='size-'])]:size-(--ok-menu-icon) [&_svg]:shrink-0",
   "[&_[data-slot=hint]]:line-clamp-2 [&_[data-slot=hint]]:text-xs [&_[data-slot=hint]]:font-normal [&_[data-slot=hint]]:text-muted-foreground",
 ].join(" ");
 
@@ -776,8 +846,8 @@ type NavigationMenuProps<T extends string = string> = Omit<
 > & {
   className?: string;
   children?: Children<NavigationMenuState<T>>;
-  /** How the panels look: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
-  variant?: FieldVariant;
+  /** The size of its triggers and top-level links, on the control ladder: as high as a Button of the same size. `default` unless set; a nested menu follows its parent. */
+  size?: MenubarSize;
   /**
    * `true` (the default, except in a nested menu) opens every panel in one viewport that resizes and
    * moves to the open trigger; `false` gives each panel its own popup against its trigger. An object
@@ -805,7 +875,7 @@ type NavigationMenuProps<T extends string = string> = Omit<
  */
 function NavigationMenu<T extends string = string>({
   className,
-  variant: own,
+  size,
   viewport,
   indicator = false,
   glide = true,
@@ -817,26 +887,26 @@ function NavigationMenu<T extends string = string>({
 }: NavigationMenuProps<T>) {
   const parent = React.useContext(NavContext);
   const messages = useMessages();
-  const { variant, depth } = useFieldLook({ variant: own ?? parent?.variant });
+  const step = size === undefined ? (parent?.size ?? "md") : fieldStep(size);
   const nested = parent !== null;
   const withViewport = viewport === undefined ? !nested : viewport !== false;
   const placement = typeof viewport === "object" ? viewport : undefined;
   const vertical = orientation === "vertical";
   const value = React.useMemo<NavContextValue>(
     () => ({
-      variant,
+      size: step,
       orientation: vertical ? "vertical" : "horizontal",
       viewport: withViewport,
       glide,
     }),
-    [variant, vertical, withViewport, glide],
+    [step, vertical, withViewport, glide],
   );
   const extras = (
     <>
       {indicator ? (
         <NavigationMenuIndicatorPrimitive
           followHover={typeof indicator === "object" ? indicator.followHover : undefined}
-          className="pointer-events-none absolute bottom-(--active-item-bottom) h-0.5 w-(--active-item-width) rounded-full bg-foreground opacity-0 transition-[inset-inline-start,width,opacity] duration-(--ok-dur-menu) ease-out data-visible:opacity-100 data-[orientation=vertical]:hidden ltr:start-(--active-item-left) rtl:start-(--active-item-right)"
+          className="pointer-events-none absolute bottom-(--active-item-bottom) h-0.5 w-(--active-item-width) rounded-full bg-foreground opacity-0 transition-[inset-inline-start,width,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-visible:opacity-100 data-[orientation=vertical]:hidden ltr:start-(--active-item-left) rtl:start-(--active-item-right)"
         />
       ) : null}
       {withViewport ? (
@@ -844,14 +914,7 @@ function NavigationMenu<T extends string = string>({
           sideOffset={6}
           collisionPadding={8}
           {...placement}
-          data-variant={variant}
-          className={cn(
-            NAV_VIEWPORT,
-            NAV_PAD,
-            NAV_HL,
-            POPUP_LOOK[variant],
-            depth && LIT_EDGE[variant],
-          )}
+          className={cn(NAV_VIEWPORT, NAV_PAD, NAV_HL)}
         />
       ) : null}
     </>
@@ -860,7 +923,6 @@ function NavigationMenu<T extends string = string>({
     <NavContext.Provider value={value}>
       <NavigationMenuPrimitive<T>
         orientation={orientation}
-        data-variant={variant}
         aria-label={
           nested ? ariaLabel : (ariaLabel ?? (labelledBy ? undefined : messages.navigationMenu))
         }
@@ -890,7 +952,7 @@ function NavigationMenuList({
     <NavigationMenuListPrimitive
       {...props}
       className={cn(
-        "group/list m-0 flex w-full list-none items-center gap-1 p-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+        "group/list m-0 flex w-full list-none items-center gap-(--ok-space-stack-xs) p-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
         className,
       )}
     />
@@ -938,7 +1000,6 @@ function NavigationMenuTrigger({
 }: NavigationMenuTriggerProps) {
   const nav = React.useContext(NavContext);
   const inPanel = React.useContext(PanelContext);
-  const look = nav?.variant ?? "outline";
   const vertical = nav?.orientation === "vertical";
   const arrow = chevron ? (
     <Icon
@@ -956,8 +1017,8 @@ function NavigationMenuTrigger({
       {...props}
       className={cn(
         NAV_ITEM,
-        inPanel ? NAV_ITEM_ROW : NAV_ITEM_BAR,
-        inPanel ? CONTROL_FOCUS_INSET[look] : CONTROL_FOCUS[look],
+        inPanel ? NAV_ITEM_ROW : [NAV_ITEM_BAR, bundle(nav?.size ?? "md")],
+        inPanel ? CONTROL_FOCUS_INSET.soft : CONTROL_FOCUS.soft,
         className,
       )}
     >
@@ -1109,7 +1170,6 @@ type NavigationMenuContentProps = Omit<
  */
 function NavigationMenuContent({ className, children, ...props }: NavigationMenuContentProps) {
   const nav = React.useContext(NavContext);
-  const variant = nav?.variant ?? "outline";
   const inViewport = nav?.viewport ?? true;
   const glide = nav?.glide ?? true;
   const wrap = (node: React.ReactNode) => (
@@ -1121,13 +1181,10 @@ function NavigationMenuContent({ className, children, ...props }: NavigationMenu
     <NavigationMenuContentPrimitive
       {...(inViewport ? {} : { sideOffset: 6, collisionPadding: 8 })}
       {...props}
-      data-variant={variant}
       className={cn(
         "group/panel",
         NAV_PAD,
-        inViewport
-          ? NAV_PANEL_IN_VIEWPORT
-          : [POPUP, POPUP_LOOK[variant], NAV_PANEL_POPUP].join(" "),
+        inViewport ? NAV_PANEL_IN_VIEWPORT : [POPUP, NAV_PANEL_POPUP].join(" "),
         className,
       )}
     >
@@ -1152,15 +1209,14 @@ type NavigationMenuLinkProps = Omit<
 function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
   const nav = React.useContext(NavContext);
   const inPanel = React.useContext(PanelContext);
-  const look = nav?.variant ?? "outline";
   return (
     <NavigationMenuLinkPrimitive
       {...(inPanel ? { "data-glide-row": "" } : {})}
       {...props}
       className={cn(
         inPanel
-          ? [NAV_LINK, CONTROL_FOCUS_INSET[look]]
-          : [NAV_ITEM, NAV_ITEM_BAR, CONTROL_FOCUS[look]],
+          ? [NAV_LINK, CONTROL_FOCUS_INSET.soft]
+          : [NAV_ITEM, NAV_ITEM_BAR, bundle(nav?.size ?? "md"), CONTROL_FOCUS.soft],
         nav?.orientation === "vertical" && !inPanel && "flex-1",
         className,
       )}
@@ -1180,7 +1236,7 @@ function NavigationMenuLinkIcon({
     <NavigationMenuLinkIconPrimitive
       {...props}
       className={cn(
-        "inline-flex shrink-0 text-muted-foreground [&_svg]:size-4",
+        "inline-flex shrink-0 text-muted-foreground [&_svg:not([class*='size-'])]:size-(--ok-menu-icon)",
         className as string,
       )}
     />

@@ -4,7 +4,6 @@
 import type { ReactNode } from "react";
 
 import { ColorPicker, ColorPickerInput } from "@/components/okui/color-picker";
-import { Command, CommandInput, CommandItem, CommandList } from "@/components/okui/command";
 import { DateInput, TimeInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { ExpandingSearch } from "@/components/okui/expanding-search";
@@ -132,14 +131,6 @@ const FIELDS: Record<string, (mode: Mode, label: string) => ReactNode> = {
   ),
   "scrub-input": (m, label) => (
     <ScrubInput variant="bare" label={label} defaultValue={50} {...MODE_PROPS[m]} />
-  ),
-  command: (m, label) => (
-    <Command variant="bare" {...MODE_PROPS[m]}>
-      <CommandInput aria-label={label} />
-      <CommandList>
-        <CommandItem value="a">Alpha</CommandItem>
-      </CommandList>
-    </Command>
   ),
   "rich-text-editor": (m, label) => (
     <RichTextEditor

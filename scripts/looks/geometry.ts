@@ -33,12 +33,29 @@ export type SampleGeometry = {
   /** What is cut off, in words; empty when nothing is. */
   clipped: string[];
 };
+/** The lists that have rows on the row ladder. */
+export type RowKind = "select" | "menu" | "command" | "trigger-menu";
+export type MarkGeometry = {
+  /** How far the middle of the check or the dot is from the middle of its row, in px. */
+  offCenter: number;
+  /** The distance from the row's start edge to the mark, and what it is meant to be. */
+  edge: number;
+  /** The space between the mark and the row's text, and what the row's gap is. */
+  gap: number;
+  /** The mark's box: it is a whole number of pixels, on a whole pixel. */
+  box: { width: number; height: number; top: number };
+};
 export type RowGeometry = {
   mode: string;
   lang: string;
+  kind: RowKind;
   size: string;
   heights: number[];
   expectedHeight: number;
+  /** What the rows of a Menu with checks and dots say about them; empty for every other list. */
+  marks: MarkGeometry[];
+  expectedEdge: number;
+  expectedGap: number;
 };
 
 /** Runs in the page: reads every sample. It uses nothing outside itself. */
@@ -201,6 +218,18 @@ export function readSamples(mode: string): SampleGeometry[] {
   return results;
 }
 
+/**
+ * Which rows a list draws, as the page sees them once it is open. A popup is in the top layer, so a
+ * Select's options and a Trigger menu's are found there, and a Command, which is in the page, by its
+ * own list: its rows are not the options of the others.
+ */
+const ROW_SELECTORS: Record<RowKind, string> = {
+  select: "[popover] [role=option]",
+  menu: "[data-slot=menu-content] [role^=menuitem]",
+  command: "[data-slot=command-item]",
+  "trigger-menu": "[popover] [data-slot=trigger-menu-item]",
+};
+
 /** Opens each list of rows and reads the height of its rows. */
 async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
   const rows: RowGeometry[] = [];
@@ -208,26 +237,75 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
   for (let index = 0; index < (await lists.count()); index++) {
     const list = lists.nth(index);
     const size = (await list.getAttribute("data-rows"))!;
+    const kind = ((await list.getAttribute("data-rows-kind")) ?? "select") as RowKind;
     const lang = (await list.getAttribute("data-lang"))!;
     const token = ROW_TOKENS[size];
     if (!token) continue;
-    await list.locator("[data-slot=select-trigger], button").first().click();
-    const options = page.getByRole("option").filter({ visible: true });
-    await options.first().waitFor({ state: "visible", timeout: 5000 });
+    // A Command is always open; the others open from their trigger or, for a Trigger menu, when its
+    // trigger character is typed.
+    if (kind === "trigger-menu") {
+      await list.locator("textarea, input").first().click();
+      await page.keyboard.type("@");
+    } else if (kind !== "command") {
+      await list.locator("[data-slot=select-trigger], button").first().click();
+    }
+    const rowsOf = (kind === "command" ? list : page)
+      .locator(ROW_SELECTORS[kind])
+      .filter({ visible: true });
+    await rowsOf.first().waitFor({ state: "visible", timeout: 5000 });
     // The popup grows into place; measure it settled.
     await page.waitForTimeout(350);
-    const measured = await options.evaluateAll((nodes, rowToken) => {
-      const probe = document.createElement("div");
-      probe.style.cssText = "position:absolute;visibility:hidden";
-      probe.style.height = `var(${rowToken})`;
-      document.body.append(probe);
-      const expectedHeight = probe.getBoundingClientRect().height;
-      probe.remove();
-      return { heights: nodes.map((node) => node.getBoundingClientRect().height), expectedHeight };
+    const measured = await rowsOf.evaluateAll((nodes, rowToken) => {
+      const probe = (property: "height", value: string) => {
+        const node = document.createElement("div");
+        node.style.cssText = "position:absolute;visibility:hidden";
+        node.style[property] = value;
+        document.body.append(node);
+        const result = node.getBoundingClientRect().height;
+        node.remove();
+        return result;
+      };
+      // A check or a dot: its place in its row, from the row's start edge.
+      const marks = nodes.flatMap((row) => {
+        const mark = row.querySelector("[data-slot=menu-item-indicator]");
+        if (!mark) return [];
+        const at = mark.getBoundingClientRect();
+        const box = row.getBoundingClientRect();
+        const rtl = getComputedStyle(row).direction === "rtl";
+        const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+        let textEdge: number | null = null;
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+          if (
+            !text.textContent?.trim() ||
+            text.parentElement?.closest("[data-slot=menu-item-indicator]")
+          )
+            continue;
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const rect = range.getBoundingClientRect();
+          textEdge = rtl ? rect.right : rect.left;
+          break;
+        }
+        return [
+          {
+            offCenter: Math.abs(at.top + at.height / 2 - (box.top + box.height / 2)),
+            edge: rtl ? box.right - at.right : at.left - box.left,
+            gap: textEdge === null ? NaN : rtl ? at.left - textEdge : textEdge - at.right,
+            box: { width: at.width, height: at.height, top: at.top - box.top },
+          },
+        ];
+      });
+      return {
+        heights: nodes.map((node) => node.getBoundingClientRect().height),
+        expectedHeight: probe("height", `var(${rowToken})`),
+        marks,
+        expectedEdge: probe("height", "var(--ok-space-inset-xs)"),
+        expectedGap: probe("height", "var(--ok-space-stack-sm)"),
+      };
     }, token);
-    rows.push({ mode, lang, size, ...measured });
+    rows.push({ mode, lang, kind, size, ...measured });
     await page.keyboard.press("Escape");
-    await options
+    await rowsOf
       .first()
       .waitFor({ state: "hidden", timeout: 3000 })
       .catch(() => {});

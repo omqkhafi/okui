@@ -30,12 +30,11 @@ import * as React from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/okui/dialog";
 import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
+import { Kbd } from "@/components/okui/kbd";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { fieldFocus } from "@/lib/okui/control";
-import { LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useActionFeedback } from "@/lib/okui/feedback";
+import { controlSize } from "@/lib/okui/control";
 import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
 import { SearchIcon } from "@/lib/okui/icons/search";
 import {
@@ -68,6 +67,7 @@ type CommandState = {
   items: CommandListData | undefined;
   loading: boolean;
   embedded: boolean;
+  focusLine: boolean;
 };
 
 const CommandContext = React.createContext<CommandState | null>(null);
@@ -81,19 +81,53 @@ function useCommandState(): CommandState {
 // A Command in a CommandDialog has no box of its own: the dialog's panel is the surface.
 const EmbeddedContext = React.createContext(false);
 
-// The box. Its radius is the surface's, and the radius of a row inside is that minus the padding
-// of the list, the nested radius. The edge is the strong border, as on a field.
+// Component tokens (rule 13), set on the box and read by the parts inside it:
+//
+//   --ok-command-row     the height of a row: a step of the row ladder (`--ok-row-sm`, `-md`, `-lg`)
+//   --ok-command-icon    the icon of a row: the icon of the control size beside it
+//   --ok-command-input   the height of the search row
+//   --ok-command-pad     the padding of the list, and so the space between the box's edge and a row
+//                        (the inset a row's corner is taken from)
+//   --ok-command-px      the room at the start and the end of a row
+//   --ok-command-gap     the space between the parts of a row
+//   --ok-command-inset   where the text of a row begins when another row has an icon: a row, an icon
+//                        and a gap in
+//   --ok-command-gutter  where the text of the search, the labels, the status and the footer begin: the
+//                        same place the text of a row does
+//   --ok-command-list-height  how tall the list may grow before it scrolls
+//   --ok-command-mark    the color of the line under the field while it has the keyboard focus
+//
+// The box is the overlay level of the layer rules: the float surface under exactly `shadow-lg`, with
+// the hairline of an overlay (`--ok-edge-overlay`, clear in light, a faint line of the text color in
+// dark) and the edge `ok-edge-contrast` gives back under more contrast. In a CommandDialog the
+// dialog's panel is the surface, so the box has none of it, and a `bare` one, set into a popover or
+// a card, has none either. A row is lit by one step of fill (`--ok-fill-2`).
 const SURFACE = [
   "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent",
-  "[--ok-command-radius:var(--ok-radius-surface)] [--ok-command-pad:0.25rem] [--ok-command-inset:2.125rem] [--ok-command-gutter:calc(var(--ok-command-pad)+0.625rem)] [--ok-command-list-height:18rem]",
-  "[--ok-edge:var(--border-strong,var(--border))]",
-  "rounded-(--ok-command-radius) border border-(--ok-edge) bg-popover",
-  "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "[--ok-command-pad:var(--ok-space-stack-xs)] [--ok-command-px:var(--ok-space-inset-xs)] [--ok-command-gap:var(--ok-space-stack-sm)] [--ok-command-inset:calc(var(--ok-command-px)+var(--ok-command-icon)+var(--ok-command-gap))] [--ok-command-gutter:calc(var(--ok-command-pad)+var(--ok-command-px))] [--ok-command-input:var(--ok-control-xl)] [--ok-command-list-height:18rem]",
+  "[--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-command-pad)] rounded-(--ok-radius-surface)",
   "data-[loading]:cursor-progress",
 ].join(" ");
 
+// The two boxes: its own surface, or none (set into a surface of the page's, or the dialog's).
+const BOX = {
+  soft: "ok-edge-contrast border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  bare: "bg-transparent",
+} as const;
+
 const EMBEDDED =
-  "border-0 bg-transparent [--ok-command-radius:var(--ok-radius-surface-lg)] group-data-[presentation=sheet]/dialog:[--ok-command-list-height:min(28rem,55dvh)] [--ok-command-list-height:min(24rem,60dvh)]";
+  "bg-transparent [--ok-radius-outer:var(--ok-radius-surface-lg)] group-data-[presentation=sheet]/dialog:[--ok-command-list-height:min(28rem,55dvh)] [--ok-command-list-height:min(24rem,60dvh)]";
+
+// The height and the text of a row, and the icon, by the size of the command: the row ladder, with the
+// icon of the control size that has the same text.
+const ROW_SIZE = {
+  sm: "ok-step-xs [--ok-command-row:var(--ok-row-sm)] [--ok-command-icon:var(--ok-control-sm-icon)]",
+  default:
+    "ok-step-sm [--ok-command-row:var(--ok-row-md)] [--ok-command-icon:var(--ok-control-md-icon)]",
+  lg: "ok-step-base [--ok-command-row:var(--ok-row-lg)] [--ok-command-icon:var(--ok-control-xl-icon)]",
+} as const;
+
+type RowSize = keyof typeof ROW_SIZE;
 
 type CommandProps = Omit<
   CommandPrimitiveProps,
@@ -112,11 +146,15 @@ type CommandProps = Omit<
    * already filtered.
    */
   filter?: Filter;
-  /** How it looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
-  variant?: FieldVariant;
-  /** Shows the soft focus halo while the search has the keyboard focus. Off by default. */
-  focusRing?: boolean;
-  /** A `bare` field only: a thin line under the text while the search has the keyboard focus. */
+  /** The height of a row, its icon and its text: `sm` (28px), `default` (32px) or `lg` (36px). */
+  size?: RowSize;
+  /**
+   * The box: `soft` (the default) is the overlay surface, a float fill under a large shadow; `bare`
+   * has none, for a command set into a popover, a card or a sheet that is the surface already. A
+   * CommandDialog has none either way.
+   */
+  surface?: "soft" | "bare";
+  /** Turns the divider under the search into a line in the focus color while the search has the keyboard focus. */
   focusLine?: boolean;
 };
 
@@ -129,8 +167,8 @@ type CommandProps = Omit<
  */
 function Command({
   className,
-  variant: ownVariant,
-  focusRing: ownRing,
+  size = "default",
+  surface = "soft",
   focusLine = false,
   filter = commandFilter,
   items,
@@ -153,7 +191,6 @@ function Command({
   // Running a command answers with a sound if the page has a provider.
   const handleAction = useActionFeedback(onAction);
   const embedded = React.useContext(EmbeddedContext);
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const [own] = React.useState(() => createCommandController());
   const active = controller ?? own;
   // What the parts below read: the search text for marking matches, and the stack of pages for
@@ -179,13 +216,13 @@ function Command({
       items,
       loading: status === "loading",
       embedded,
+      focusLine,
     }),
-    [query, typed, pages, opened, active, items, status, embedded],
+    [query, typed, pages, opened, active, items, status, embedded, focusLine],
   );
   return (
     <CommandContext.Provider value={state}>
       <CommandPrimitive
-        data-variant={variant}
         data-embedded={embedded ? "" : undefined}
         controller={active}
         query={query}
@@ -208,18 +245,7 @@ function Command({
         pendingAnnouncement={pendingAnnouncement ?? messages.commandPending}
         {...props}
         onAction={handleAction}
-        className={cn(
-          SURFACE,
-          embedded
-            ? EMBEDDED
-            : [
-                SECONDARY_LOOK[variant],
-                // A bare command has no box: its edge is not just clear, it is not there.
-                variant === "bare" && "rounded-none border-0",
-                fieldFocus("within", variant, { focusRing, focusLine }),
-              ],
-          className,
-        )}
+        className={cn(SURFACE, ROW_SIZE[size], embedded ? EMBEDDED : BOX[surface], className)}
       >
         {/* A Command given `items` and nothing else is the whole palette. */}
         {children ??
@@ -244,6 +270,14 @@ function OwnList({ children }: { children?: React.ReactNode }) {
   return null;
 }
 
+// The search is a bare field: no box, no fill, only the text and the caret, with a divider under it
+// (a step of fill; the strong border under more contrast). With `focusLine` the divider takes the
+// focus color, 1px, and 2px under more contrast, while the search has the keyboard focus.
+const INPUT_ROW =
+  "flex h-(--ok-command-input) shrink-0 items-center gap-(--ok-command-gap) border-b border-(--ok-fill-2) px-(--ok-command-gutter) text-muted-foreground contrast-more:border-(--border-strong) group-data-[presentation=sheet]/dialog:h-(--ok-control-2xl)";
+const INPUT_ROW_LINE =
+  "[--ok-command-mark:var(--ok-ring-color)] contrast-more:[--ok-command-mark:var(--foreground)] has-[input:focus-visible]:border-(--ok-command-mark) contrast-more:has-[input:focus-visible]:border-b-2";
+
 type CommandInputProps = Omit<React.ComponentProps<typeof CommandInputPrimitive>, "className"> & {
   /** The class of the field itself. The row around it is drawn for you. */
   className?: string;
@@ -259,22 +293,24 @@ type CommandInputProps = Omit<React.ComponentProps<typeof CommandInputPrimitive>
  */
 function CommandInput({ className, icon, placeholder, ...props }: CommandInputProps) {
   const messages = useMessages();
-  const { loading } = useCommandState();
+  const { loading, focusLine } = useCommandState();
   const named = props["aria-label"] ?? props["aria-labelledby"];
   return (
-    <div
-      data-slot="command-input-row"
-      className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-(--ok-command-gutter) text-muted-foreground group-data-[presentation=sheet]/dialog:h-12"
-    >
+    <div data-slot="command-input-row" className={cn(INPUT_ROW, focusLine && INPUT_ROW_LINE)}>
       {icon === false ? null : (
-        <SourceIcon source={icon ?? SearchIcon} size={16} className="shrink-0" aria-hidden="true" />
+        <SourceIcon
+          source={icon ?? SearchIcon}
+          size={16}
+          className="size-(--ok-command-icon) shrink-0"
+          aria-hidden="true"
+        />
       )}
       <CommandInputPrimitive
         placeholder={placeholder ?? messages.commandPlaceholder}
         {...props}
         aria-label={named ? props["aria-label"] : messages.commandSearch}
         className={cn(
-          "ok-text h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:outline-none pointer-coarse:text-base",
+          "ok-text h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground focus-visible:outline-none forced-colors:border-0 pointer-coarse:text-base",
           className,
         )}
       />
@@ -350,7 +386,10 @@ function CommandEmpty({ className, children, ...props }: CommandEmptyProps) {
   return (
     <CommandEmptyPrimitive
       {...props}
-      className={cn("px-3 py-6 text-center text-sm text-muted-foreground empty:hidden", className)}
+      className={cn(
+        "px-(--ok-space-inset-sm) py-(--ok-space-inset-lg) text-center text-muted-foreground empty:hidden",
+        className,
+      )}
     >
       {children ??
         ((state: { empty: boolean; loading: boolean }) =>
@@ -374,7 +413,7 @@ function CommandStatus({ className, children, ...props }: CommandStatusProps) {
     <CommandStatusPrimitive
       {...props}
       className={cn(
-        "flex items-center gap-2 px-(--ok-command-gutter) py-1.5 text-xs text-muted-foreground empty:hidden",
+        "flex items-center gap-(--ok-command-gap) px-(--ok-command-gutter) py-(--ok-space-stack-xs) text-xs text-muted-foreground empty:hidden",
         className,
       )}
     >
@@ -391,8 +430,8 @@ function CommandStatus({ className, children, ...props }: CommandStatusProps) {
 
 /**
  * A band under the list for what helps the person using it, such as the keys that move, open and
- * close it, drawn with `Kbd`. It is a step off the surface's fill, with no line, and a line returns
- * under more contrast. Put it last in the Command, outside the list, so it stays while the list
+ * close it, drawn with `Kbd`. It is a band of the box, a step of fill off it with no line, and a line
+ * returns under more contrast. Put it last in the Command, outside the list, so it stays while the list
  * scrolls. It is not part of the search or of the arrow keys.
  */
 function CommandFooter({ className, ...props }: React.ComponentProps<"div">) {
@@ -401,7 +440,7 @@ function CommandFooter({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="command-footer"
       {...props}
       className={cn(
-        "flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 bg-foreground/[0.04] px-(--ok-command-gutter) py-2 text-xs text-muted-foreground contrast-more:border-t contrast-more:border-foreground forced-colors:border-t",
+        "flex shrink-0 flex-wrap items-center gap-x-(--ok-space-stack-lg) gap-y-(--ok-space-stack-xs) bg-(--ok-fill-1) px-(--ok-command-gutter) py-(--ok-space-stack-sm) text-xs text-muted-foreground contrast-more:border-t contrast-more:border-foreground forced-colors:border-t",
         className,
       )}
     />
@@ -422,7 +461,7 @@ function CommandGroupLabel({
     <CommandGroupLabelPrimitive
       {...props}
       className={cn(
-        "ok-text px-2.5 py-1.5 text-xs font-medium text-muted-foreground",
+        "ok-text px-(--ok-command-px) py-(--ok-space-stack-xs) text-xs font-medium text-muted-foreground",
         className as string,
       )}
     />
@@ -437,25 +476,28 @@ function CommandSeparator({
   return (
     <CommandSeparatorPrimitive
       {...props}
-      className={cn("-mx-(--ok-command-pad) my-1 h-px bg-border", className as string)}
+      className={cn(
+        "-mx-(--ok-command-pad) my-(--ok-space-stack-xs) h-px bg-(--ok-fill-2)",
+        className as string,
+      )}
     />
   );
 }
 
-// A row. The highlighted one is filled and a disabled one dims. Its corner is the box's minus the
-// list's padding. A row with no icon lines up with the ones that have one, once the list has any.
+// A row. The highlighted one is one step of fill (`--ok-fill-2`), whatever the row is, and a disabled
+// one dims. Its corner is the box's minus the list's padding (`rounded-inner`). A row with no icon
+// lines up with the ones that have one, once the list has any.
 const ROW = [
-  "relative flex min-h-9 cursor-default items-center gap-2 rounded-[calc(var(--ok-command-radius)-var(--ok-command-pad))] px-2.5 py-1.5 text-start text-sm outline-none select-none",
-  "group-data-[presentation=sheet]/dialog:min-h-11",
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/command:data-highlighted:bg-foreground/10 group-data-[variant=soft]/command:data-highlighted:text-foreground",
+  "relative flex min-h-(--ok-command-row) cursor-default items-center gap-(--ok-command-gap) rounded-inner px-(--ok-command-px) text-start outline-none select-none",
+  "group-data-[presentation=sheet]/dialog:min-h-(--ok-hit-min)",
+  "data-highlighted:bg-(--ok-fill-2)",
   "data-disabled:opacity-50 data-pending:opacity-70",
   "group-data-has-icons/command-list:[&:not([data-has-icon])]:ps-(--ok-command-inset)",
-  "[&_svg]:size-4 [&_svg]:shrink-0",
+  "[&_svg]:shrink-0",
 ].join(" ");
 
-// A destructive row is red while it rests and a light red while it is highlighted.
-const DESTRUCTIVE =
-  "data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive";
+// A destructive row is red while it rests and while it is highlighted; the fill is the same step.
+const DESTRUCTIVE = "data-destructive:text-destructive";
 
 type CommandItemProps = Omit<React.ComponentProps<typeof CommandItemPrimitive>, "className"> & {
   className?: string;
@@ -533,7 +575,14 @@ function CommandItem({
   ...props
 }: CommandItemProps) {
   const messages = useMessages();
-  const content = typeof children === "function" ? children : withText(children);
+  const content =
+    typeof children === "function" ? (
+      children
+    ) : (
+      <ShortcutContext.Provider value={props.shortcut}>
+        {withText(children)}
+      </ShortcutContext.Provider>
+    );
   return (
     <CommandItemPrimitive
       label={label ?? (typeof children === "function" ? undefined : textOf(children))}
@@ -560,7 +609,7 @@ function CommandItemIcon({
     <CommandItemIconPrimitive
       {...props}
       className={cn(
-        "inline-flex shrink-0 text-muted-foreground [&_svg]:size-4",
+        "inline-flex shrink-0 text-muted-foreground [&_svg]:size-(--ok-command-icon)",
         className as string,
       )}
     />
@@ -608,23 +657,29 @@ function CommandItemText({ className, children, ...props }: CommandItemTextProps
   );
 }
 
+// The `shortcut` of the command a CommandShortcut is in, so it can draw the keys itself.
+const ShortcutContext = React.createContext<string | undefined>(undefined);
+
 /**
- * The keys of the command's `shortcut`, such as `⌘P` or `Ctrl+P`, at the end of the row. UI SDK
- * isolates them from the text around them, so they read as LTR and keep Western digits in every
- * language. Screen readers hear `aria-keyshortcuts` on the command instead.
+ * The keys of the command's `shortcut`, such as `⌘P` or `Ctrl+P`, at the end of the row, drawn as the
+ * `Kbd` caps of the size beside a row. UI SDK isolates them from the text around them, so they read
+ * as LTR and keep Western digits in every language. Screen readers hear `aria-keyshortcuts` on the
+ * command instead, so the caps are decorative.
  */
 function CommandShortcut({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof CommandShortcutPrimitive>) {
+  const inherited = React.useContext(ShortcutContext);
+  const keys = props.shortcut ?? inherited;
   return (
     <CommandShortcutPrimitive
       {...props}
-      className={cn(
-        "ms-auto shrink-0 text-xs tabular-nums whitespace-nowrap text-muted-foreground",
-        className as string,
-      )}
-    />
+      className={cn("ms-auto inline-flex shrink-0", className as string)}
+    >
+      {children ?? (keys ? <Kbd keys={keys} size="sm" variant="inherit" decorative /> : undefined)}
+    </CommandShortcutPrimitive>
   );
 }
 
@@ -642,6 +697,15 @@ type CommandBreadcrumbProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** A first crumb for the page before any is opened, which goes back to it. */
   rootLabel?: string;
 };
+
+// A crumb is a chip as tall as the smallest control (`--ok-control-xs`, the same as a Button of that
+// size), a step of fill, washed by a hover. The field keeps the focus, so it takes none itself.
+const CRUMB = [
+  "ok-press ok-hover inline-flex cursor-default items-center rounded-(--ok-radius-control) bg-(--ok-fill-1) outline-none [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+  controlSize("xs").height,
+  controlSize("xs").px,
+  controlSize("xs").text,
+].join(" ");
 
 /**
  * The pages that are open, as a row of crumbs above the field. Pressing one goes back to it, and
@@ -666,7 +730,7 @@ function CommandBreadcrumb({ labels, rootLabel, className, ...props }: CommandBr
       data-slot="command-breadcrumb"
       {...props}
       className={cn(
-        "flex shrink-0 flex-wrap items-center gap-1 px-(--ok-command-gutter) pt-2 text-xs text-muted-foreground",
+        "flex shrink-0 flex-wrap items-center gap-(--ok-space-stack-xs) px-(--ok-command-gutter) pt-(--ok-space-stack-sm) text-xs text-muted-foreground",
         className,
       )}
     >
@@ -675,7 +739,12 @@ function CommandBreadcrumb({ labels, rootLabel, className, ...props }: CommandBr
         return (
           <React.Fragment key={`${index}-${crumb.key}`}>
             {index > 0 ? (
-              <Icon icon={ChevronLeftIcon} size={12} className="rotate-180" aria-hidden="true" />
+              <Icon
+                icon={ChevronLeftIcon}
+                size={12}
+                className="size-(--ok-control-xs-icon) rotate-180"
+                aria-hidden="true"
+              />
             ) : null}
             <button
               type="button"
@@ -687,10 +756,7 @@ function CommandBreadcrumb({ labels, rootLabel, className, ...props }: CommandBr
                 controller.setPages(crumb.to, { reason: "imperative" });
                 controller.focus();
               }}
-              className={cn(
-                "inline-flex h-6 cursor-default items-center rounded-(--ok-radius-control-xs) bg-muted px-2 text-xs outline-none hover:bg-foreground/10 hover:text-foreground",
-                current && "text-foreground",
-              )}
+              className={cn(CRUMB, current && "text-foreground")}
             >
               {crumb.label}
             </button>
@@ -751,7 +817,7 @@ function CommandItems({ items }: { items: CommandListData }) {
 
 type DialogProps = React.ComponentProps<typeof Dialog>;
 
-type CommandDialogProps = Omit<CommandProps, "className" | "children"> & {
+type CommandDialogProps = Omit<CommandProps, "className" | "children" | "surface" | "size"> & {
   /** Controls whether it is open. Pair it with `onOpenChange`. */
   open?: boolean;
   /** Starts it open. */
@@ -772,6 +838,8 @@ type CommandDialogProps = Omit<CommandProps, "className" | "children"> & {
   presentation?: DialogProps["presentation"];
   /** How wide the panel may be. `default` is 32rem. */
   size?: React.ComponentProps<typeof DialogContent>["size"];
+  /** The height of the rows inside, on the row ladder: `sm` 28, `default` 32, `lg` 36. */
+  rowSize?: CommandProps["size"];
   /** Whether the page behind is dimmed and inert. */
   modal?: DialogProps["modal"];
   /** The class of the panel. */
@@ -809,16 +877,14 @@ function CommandDialog({
   closeOnAction = true,
   presentation = "auto",
   size,
+  rowSize,
   modal,
   className,
   children,
-  variant: ownVariant,
-  focusRing,
   onAction,
   ...props
 }: CommandDialogProps) {
   const messages = useMessages();
-  const { variant, depth } = useFieldLook({ variant: ownVariant });
   const [inner, setInner] = React.useState(defaultOpen);
   const controlled = open !== undefined;
   const current = controlled ? open : inner;
@@ -864,17 +930,13 @@ function CommandDialog({
       presentation={presentation}
       modal={modal}
     >
-      <DialogContent
-        ref={panel}
-        size={size}
-        className={cn(PANEL, POPUP_LOOK[variant], depth && LIT_EDGE[variant], className)}
-      >
+      <DialogContent ref={panel} size={size} className={cn(PANEL, className)}>
         <DialogTitle className="sr-only">{title ?? messages.commandPalette}</DialogTitle>
         {description ? (
           <DialogDescription className="sr-only">{description}</DialogDescription>
         ) : null}
         <EmbeddedContext.Provider value>
-          <Command variant={variant} focusRing={focusRing} onAction={action} {...props}>
+          <Command onAction={action} size={rowSize} {...props}>
             {children}
           </Command>
         </EmbeddedContext.Provider>

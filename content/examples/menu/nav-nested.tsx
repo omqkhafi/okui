@@ -44,7 +44,7 @@ const groups = [
 // link closes every menu.
 export default function NavigationMenuNestedExample() {
   return (
-    <NavigationMenu aria-label="Main">
+    <NavigationMenu aria-label="Nested">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

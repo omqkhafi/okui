@@ -6,7 +6,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CodeInput } from "../../registry/okui/components/code-input";
 import { ColorPicker } from "../../registry/okui/components/color-picker";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
-import { Command, CommandInput } from "../../registry/okui/components/command";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { FileDropzone } from "../../registry/okui/components/file-dropzone";
 import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
@@ -44,11 +43,6 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
     <PromptInput {...p}>
       <PromptInputTextarea />
     </PromptInput>
-  ),
-  Command: (p) => (
-    <Command {...p}>
-      <CommandInput aria-label="x" />
-    </Command>
   ),
   TriggerMenu: (p) => (
     <TriggerMenu triggers={[{ char: "@", items: ["a"] }]} {...p}>
@@ -125,13 +119,12 @@ describe("every field has the same variant and focusRing options", () => {
         "focus-visible:outline-none!",
       );
     });
-    // A soft field is a solid surface (`muted`, or `secondary` for a Command, which follows the
-    // popups), not a see-through tint, so a patterned page, an image or a gradient behind it never
+    // A soft field is a solid surface (`muted`), not a see-through tint, so a patterned page, an image or a gradient behind it never
     // shows through the fill. A flat field reads it as the sunken surface, which is `muted`.
     test(`${name}: soft is a solid fill, not a see-through tint`, () => {
       const soft = html(render({ variant: "soft" }));
       if (FLAT.has(name)) expect(soft).toContain("bg-(--ok-fill-2)");
-      else expect(soft).toContain(name === "Command" ? "bg-secondary" : "bg-muted");
+      else expect(soft).toContain("bg-muted");
       expect(soft).not.toContain("bg-foreground/8");
     });
     if (FLAT.has(name)) {

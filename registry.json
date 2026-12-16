@@ -2200,7 +2200,7 @@
       "name": "menu",
       "type": "registry:component",
       "title": "Menu",
-      "description": "A list of actions and settings opened from a button or by a right-click or long press, with plain, checkbox and radio items and their indicators, groups with labels, separators, icons, shortcut hints, submenus to any depth that open toward the reading direction, typeahead, the arrow keys, Home and End, disabled items that stay discoverable, destructive items that carry data-agent-confirm, items that keep the menu open or wait on a promise, a controlled open state, a controller with a payload for one menu serving a whole list, side, alignment and offsets with an opt-in arrow, three looks that follow the fields, a bottom sheet on touch screens, and an enter and exit that is a fade only under reduced motion; the Menubar, a row of such menus with one tab stop, arrow keys between the menus and opening by pointing once one is open, and the NavigationMenu, the main links of a site as a nav of disclosure buttons whose panels open in one viewport that resizes and follows the open trigger or in popups of their own, with links that mark the current page, a link that also opens a panel, a vertical sidebar, click-only or delayed opening, nested menus, an indicator, a controlled value and a controller, panels kept in the page for crawlers and find in page, and a slide between panels that is a switch under reduced motion.",
+      "description": "A list of actions and settings opened from a button or by a right-click or long press, with plain, checkbox and radio items and their indicators, groups with labels, separators, icons, shortcut hints drawn as Kbd caps, submenus to any depth that open toward the reading direction, typeahead, the arrow keys, Home and End, disabled items that stay discoverable, destructive items that carry data-agent-confirm, items that keep the menu open or wait on a promise, a controlled open state, a controller with a payload for one menu serving a whole list, side, alignment and offsets with an opt-in arrow, three row sizes on the row ladder, the overlay level of a popover, a bottom sheet on touch screens, and an enter and exit that is a fade only under reduced motion; the Menubar, a row of such menus with one tab stop, arrow keys between the menus and opening by pointing once one is open, and the NavigationMenu, the main links of a site as a nav of disclosure buttons whose panels open in one viewport that resizes and follows the open trigger or in popups of their own, with links that mark the current page, a link that also opens a panel, a vertical sidebar, click-only or delayed opening, nested menus, an indicator, a controlled value and a controller, panels kept in the page for crawlers and find in page, and a slide between panels that is a switch under reduced motion.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -2208,6 +2208,7 @@
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
+        "@okui/kbd",
         "@okui/feedback",
         "@okui/icon-check",
         "@okui/icon-chevron-down",
@@ -2514,7 +2515,7 @@
       "name": "command",
       "type": "registry:component",
       "title": "Command",
-      "description": "A search field over an always-open list of commands, and the command palette that shows it in a dialog. Typing narrows the list and highlights the best match with a default filter that also folds Arabic diacritics, every form of alef and hamza, ta marbuta and heh, alef maqsura and yeh, and Arabic and Western digits, and marks what matched; the filter can be fuzzy, contains, starts with, your own score function or off for results a server already filtered, with a loading line and a busy list. Groups with labels, separators, icons, disabled commands the arrow keys skip, destructive commands that carry data-agent-confirm, shortcut keys shown for the platform that run a command even while the search hides it, commands as data with icons and recent suggestions while the search is empty, pages with a breadcrumb and Backspace or Escape to go back, a controlled highlight, search text and page stack, a controller to search, open pages and run a command from code, commands that wait on a promise, links, long lists, three looks that follow the fields with an opt-in focus halo, and a CommandDialog opened by a global shortcut such as mod+k or from code that closes when a command runs and is a bottom sheet on touch screens.",
+      "description": "A search field over an always-open list of commands, and the command palette that shows it in a dialog. Typing narrows the list and highlights the best match with a default filter that also folds Arabic diacritics, every form of alef and hamza, ta marbuta and heh, alef maqsura and yeh, and Arabic and Western digits, and marks what matched; the filter can be fuzzy, contains, starts with, your own score function or off for results a server already filtered, with a loading line and a busy list. Groups with labels, separators, icons, disabled commands the arrow keys skip, destructive commands that carry data-agent-confirm, shortcut keys shown for the platform that run a command even while the search hides it, commands as data with icons and recent suggestions while the search is empty, pages with a breadcrumb and Backspace or Escape to go back, a controlled highlight, search text and page stack, a controller to search, open pages and run a command from code, commands that wait on a promise, links, long lists, three row sizes on the row ladder with a bare field over a divider, a surface that is the overlay level or none inside another one, and a CommandDialog opened by a global shortcut such as mod+k or from code that closes when a command runs and is a bottom sheet on touch screens.",
       "meta": {
         "license": "Apache-2.0"
       },
@@ -2522,6 +2523,7 @@
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
+        "@okui/kbd",
         "@okui/loader",
         "@okui/dialog",
         "@okui/icon-chevron-left",
@@ -2578,7 +2580,7 @@
       "name": "trigger-menu",
       "type": "registry:component",
       "title": "Trigger Menu",
-      "description": "Suggestions that open at the caret when someone types a trigger such as @, / or # in a Textarea or an Input, and narrow as they type, with the field's three looks and sizes: triggers as data with items as strings, objects, groups or a loader that is aborted when a newer query comes, a filter that folds Arabic diacritics and every form of alef and hamza, rows with icons, hints, keywords and disabled choices, groups and separators, an empty and a loading line, commands that ask for arguments in order with ghost text for the one still to type, items that submit the form, a custom insertion, a trigger that spans words, a pattern or a length, a list placed by side, align, offsets or an anchor, a controlled open state with a shortcut to reopen a dismissed match, a controller to open it, insert at the caret and read the match, an adapter for any editor, a status line that screen readers hear, and a list that moves with a fade and scale that is only a fade under reduced motion.",
+      "description": "Suggestions that open at the caret when someone types a trigger such as @, / or # in a Textarea or an Input, and narrow as they type, with the field's variants and sizes and a list that is the overlay level: triggers as data with items as strings, objects, groups or a loader that is aborted when a newer query comes, a filter that folds Arabic diacritics and every form of alef and hamza, rows with icons, hints, keywords and disabled choices, groups and separators, an empty and a loading line, commands that ask for arguments in order with ghost text for the one still to type, items that submit the form, a custom insertion, a trigger that spans words, a pattern or a length, a list placed by side, align, offsets or an anchor, a controlled open state with a shortcut to reopen a dismissed match, a controller to open it, insert at the caret and read the match, an adapter for any editor, a status line that screen readers hear, and a list that moves with a fade and scale that is only a fade under reduced motion.",
       "meta": {
         "license": "Apache-2.0"
       },

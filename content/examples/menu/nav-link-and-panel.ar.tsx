@@ -21,7 +21,7 @@ function stay(event: MouseEvent) {
 // the keyboard or a tap. Give the trigger a name of its own, since it shows only an arrow.
 export default function NavigationMenuLinkAndPanelExample() {
   return (
-    <NavigationMenu aria-label="الرئيسية">
+    <NavigationMenu aria-label="رابط ولوحة">
       <NavigationMenuList>
         <NavigationMenuItem value="components">
           <NavigationMenuLink href="#components" onClick={stay} className="pe-1.5">

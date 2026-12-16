@@ -47,79 +47,6 @@ Trigger Menu is built on the UI SDK Trigger Menu. The exports are `TriggerMenu`,
 
 A Trigger Menu draws the field, the status line and the list for you when you leave them out. Put the parts directly inside the `TriggerMenu`, not inside a wrapper of your own, so it can see which ones you gave it.
 
-## API reference {/* #api */}
-
-### TriggerMenu {/* #api-menu */}
-
-<PropsTable>
-
-| Prop                   | Type                                                 | Default        | Description                                                                                                                                                                                             |
-| ---------------------- | ---------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `triggers`             | `TriggerDefinition[]`                                | required       | The texts that open the list, and what each one lists. See [Triggers](#triggers).                                                                                                                       |
-| `onSelect`             | `(value, details) => void \| Promise`                | none           | Runs when an item, with every required argument, is chosen. `details.arguments` holds the arguments, `details.insert()` inserts other text, and `details.preventDefault()` skips the default insertion. |
-| `open`                 | `boolean`                                            | none           | Controls whether the list is open. It shows only while there is a match. `onOpenChange(open, details)` hears it, with the reason and the trigger.                                                       |
-| `onOpenChangeComplete` | `(open) => void`                                     | none           | Runs once the list has finished opening or closing, after the animation.                                                                                                                                |
-| `onQueryChange`        | `(query, details) => void`                           | none           | Runs when the text after the trigger changes. `details.argument` names the argument being typed.                                                                                                        |
-| `autoHighlight`        | `boolean`                                            | `true`         | Highlights the first match, so Enter and Tab choose it. Turn it off in a single line, where Enter often submits a form.                                                                                 |
-| `loop`                 | `boolean`                                            | `true`         | Whether the arrow keys wrap from the last item to the first.                                                                                                                                            |
-| `shortcut`             | `string`                                             | `"ctrl+space"` | Reopens a match dismissed with Escape, with the caret in it.                                                                                                                                            |
-| `dismissible`          | `boolean`                                            | `true`         | Whether Escape and a press outside can close the list. `onDismissAttempt` hears a refused one.                                                                                                          |
-| `controller`           | `TriggerMenuController`                              | none           | Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`.                                                                                                               |
-| `editor`               | `TextEditorAdapter`                                  | none           | The editor to read and write, for a field that is not a `TriggerMenuInput`. See [Any editor](#editor).                                                                                                  |
-| `pendingAnnouncement`  | `string`                                             | built in       | What screen readers hear once an `onSelect` promise has been pending for a second. "Still working" in the page's language.                                                                              |
-| `variant`              | `"outline" \| "soft" \| "bare"`                      | `"soft"`       | The look of the field and of the list, the same three as every field. A `FieldLookProvider` sets it for a whole tree.                                                                                   |
-| `focusRing`            | `boolean`                                            | `false`        | Draws the soft halo while the field has the keyboard focus. A `FieldLookProvider` sets it too.                                                                                                          |
-| `size`                 | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | The height of the field, and of the rows of the list with their text.                                                                                                                                   |
-| `container`            | `Element`                                            | none           | Renders the list into this element instead of in place.                                                                                                                                                 |
-
-</PropsTable>
-
-### Triggers {/* #api-triggers */}
-
-Each entry of `triggers` is a `TriggerDefinition`.
-
-<PropsTable>
-
-| Prop        | Type                                              | Default               | Description                                                                                                                                              |
-| ----------- | ------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `char`      | `string`                                          | required              | The text that starts a match: `"@"`, `"/"`, `"#"`, or several characters such as `"[["`.                                                                 |
-| `items`     | `TriggerMenuData \| loader`                       | the composed items    | The suggestions as data, or a function given the query and an `AbortSignal`. Without it, the items you composed show.                                    |
-| `boundary`  | `"start" \| "line" \| "word" \| "anywhere"`       | `"word"`              | Where a match may start. `"start"` matches only at the start of the text, so a leading space escapes it.                                                 |
-| `filter`    | `"contains" \| "startsWith" \| false \| function` | the search filter     | How typing narrows data items. The default ignores case, accents and Arabic marks and folds every form of alef and hamza. Loaded items are not filtered. |
-| `spaces`    | `number \| boolean`                               | `false`               | Whether the query may contain spaces, or up to how many words, such as `@next Wednesday`.                                                                |
-| `pattern`   | `RegExp`                                          | none                  | The characters a query may hold, tested one at a time.                                                                                                   |
-| `maxLength` | `number`                                          | none                  | The longest query before the match ends.                                                                                                                 |
-| `type`      | `string`                                          | none                  | The kind of token choosing an item inserts, where the editor takes tokens.                                                                               |
-| `insert`    | `(item, details) => string`                       | trigger, label, space | What replaces the trigger and the query.                                                                                                                 |
-
-</PropsTable>
-
-An item as data has `value`, `label`, `keywords`, `disabled`, `after` and `arguments`, and OKUI also reads `icon`, `mirror` and `hint`. `after` says what happens once it is chosen: `"compose"` closes the list, `"continue"` keeps it open for the text typed next, and `"submit"` sends the form. An argument has a `name`, a `hint` shown at the caret, `required`, `items` and `allowCustomValue`.
-
-### The parts {/* #api-parts */}
-
-- **TriggerMenuInput** is the field. It is a Textarea, or an Input with `multiline={false}`, so it takes `size`, `variant`, `focusRing`, `fullWidth` and every prop of the one it is. A textarea is a textbox that points at the list with `aria-controls`, and a single line is a combobox with `aria-expanded`. It needs a visible label or an `aria-label`.
-- **TriggerMenuContent** is the list that opens at the caret. It takes `side` (`"bottom"`), `align` (`"start"`), `sideOffset` (`6`), `alignOffset`, `collisionPadding` (`8`), `anchor`, `container` and `keepMounted`. Without children it draws the list.
-- **TriggerMenuList** is the listbox. Without children it draws the suggestions of the trigger that opened it. A function child receives the state, whose `items` are the visible data items. It is `aria-busy` while a loader runs, and fades.
-- **TriggerMenuItem** is one suggestion. It takes `value`, `label` (the text matched and inserted, needed when the content is more than plain text), `keywords`, `disabled` and `onSelect`.
-- **TriggerMenuItemIcon** holds an icon. Screen readers, filtering and the inserted text skip it, and `mirror` flips it in right-to-left text. A list with icons in some items lines the others up.
-- **TriggerMenuItemHint** is a quiet line at the end of a row, such as a handle.
-- **TriggerMenuGroup** and **TriggerMenuGroupLabel** group items under a heading. **TriggerMenuSeparator** draws a line.
-- **TriggerMenuEmpty** shows while nothing matches, and keeps the list open to show it. Without children it says "No results", or "Loading" while a loader runs.
-- **TriggerMenuStatus** is the polite line screen readers hear: the count and the keys once typing pauses, loading, or an error. It is hidden from sight unless `visible`, and a TriggerMenu draws one when you leave it out.
-- **TriggerMenuHint** is ghost text at the caret for the argument still to type, such as `<status>`.
-- **TriggerMenuItems** draws a data list with these parts. A list with no children does it for you.
-- **createTriggerMenuController** and **textFieldAdapter** are the UI SDK's, re-exported.
-
-### Styling {/* #api-styling */}
-
-The content has `data-slot="trigger-menu-content"`, `data-open`, `data-side`, `data-align` and `data-trigger` (the trigger of the current match, so the commands can look different from the people). The list has `data-has-icons` while any item holds an icon, and `aria-busy` while a loader runs. An item has `data-highlighted`, `data-disabled` and `data-has-icon`. The content is a box with the surface radius and the strong border, and every row rounds to that radius minus the padding.
-
-| Token              | Default | What it is                                                                                                      |
-| ------------------ | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `--ok-dur-menu`    | `200ms` | The enter and exit of the list. It is 1ms under reduced motion, and the fade that is left is `--ok-popup-fade`. |
-| `--ok-popup-scale` | `0.96`  | The scale the list opens from, toward the caret.                                                                |
-
 ## Anatomy {/* #anatomy */}
 
 A field and the people that `@` lists. Type `@` and a name, move with the arrow keys, and press Enter or Tab: the trigger and what followed it are replaced by the name and a space, and the caret stays after it. Escape closes the list and keeps the text.
@@ -192,15 +119,15 @@ An item with `arguments` asks for each one in order once it is chosen. `TriggerM
 
 ## Looks {/* #looks */}
 
-### Variants and the focus ring {/* #variants */}
+### Variants {/* #variants */}
 
-`variant` and `focusRing` are on the `TriggerMenu` and draw the field and the list together, as on every field: `outline` is an edge and a light fill, `soft` a fill with no edge, and `bare` the text alone, for a container of your own. The list follows: `soft` has no edge, and `bare` has no edge and no shadow. A `FieldLookProvider` sets them for a whole tree.
+`variant` is on the `TriggerMenu` and draws the field: `soft` is a fill with no edge, and `bare` the text alone, for a container of your own. The list is the same in both: the overlay level, the float fill under one large shadow, with no look of its own to choose. `focusRing` adds the soft halo while the field has the keyboard focus.
 
 <ComponentPreview name="trigger-menu/variants" />
 
 ### Sizes {/* #sizes */}
 
-`size` gives the field its height and the rows of the list theirs, with their text, from `xs` to `2xl`.
+`size` gives the field its height and the rows of the list theirs, with their text, from `xs` to `2xl`. The rows take the row ladder: `xs` a 28px row, `sm` and `default` a 32px row, `lg` and up a 36px row.
 
 <ComponentPreview name="trigger-menu/sizes" />
 
@@ -236,6 +163,12 @@ Pass `open` and update it in `onOpenChange` to own the state of the list. The de
 
 <ComponentPreview name="trigger-menu/editor" />
 
+## Motion {/* #motion */}
+
+The list scales from `--ok-popup-scale` toward the caret, slides a few pixels from the side it landed on and fades over `--ok-dur-menu`. Under reduced motion only the fade is left. Fading while a loader runs is a transition on opacity.
+
+It does not turn into a bottom sheet on touch screens, as a [Menu](/docs/components/menu) does: the on-screen keyboard is already covering the bottom of the screen while the person types, and the list stays beside the text, flipping above the caret when there is no room below.
+
 ## Accessibility {/* #accessibility */}
 
 - Focus stays in the field while the arrow keys move the highlight. The list is a `listbox` and its items are `option`s, named by their text.
@@ -243,7 +176,7 @@ Pass `open` and update it in `onOpenChange` to own the state of the list. The de
 - Counts and loading are said through the status line, a polite region, never through the field, so a typed character keeps being echoed. A Trigger Menu draws a hidden one when you leave it out; keep it.
 - Give the field a visible label, a Field label or an `aria-label`. In development an unnamed one logs a warning.
 - Disabled items can be highlighted, as the listbox pattern asks, but not chosen. The arrow keys do not skip them.
-- The text of the list, the highlight and the edge meet contrast in every look and in both modes.
+- The text of the list meets contrast in both modes, the highlighted row is told by one step of fill, and under more contrast the list has an edge in the strong border color.
 
 ### Keyboard {/* #keyboard */}
 
@@ -257,17 +190,90 @@ Pass `open` and update it in `onOpenChange` to own the state of the list. The de
 | <kbd>Ctrl</kbd> + <kbd>Space</kbd> | Reopens a dismissed match with the caret in it. `shortcut` changes the key.                        |
 | <kbd>Backspace</kbd>               | Past an argument's start, goes back to the previous argument.                                      |
 
-## Motion {/* #motion */}
-
-The list scales from `--ok-popup-scale` toward the caret, slides a few pixels from the side it landed on and fades over `--ok-dur-menu`. Under reduced motion only the fade is left. Fading while a loader runs is a transition on opacity.
-
-It does not turn into a bottom sheet on touch screens, as a [Menu](/docs/components/menu) does: the on-screen keyboard is already covering the bottom of the screen while the person types, and the list stays beside the text, flipping above the caret when there is no room below.
-
 ## RTL {/* #rtl */}
 
 - The field follows what is typed, as a Textarea does, and the list opens at the caret in either direction. `align="start"` and every offset follow the reading direction.
 - Item padding, the icon column and the hint use logical properties, and `mirror` flips an icon that points a way.
 - A trigger is just text: `@`, `/` and `#` work after Arabic words, and an Arabic query narrows Arabic labels with the search described above. Nothing is forced to a direction.
+
+## API reference {/* #api */}
+
+### TriggerMenu {/* #api-menu */}
+
+<PropsTable>
+
+| Prop                   | Type                                                 | Default        | Description                                                                                                                                                                                             |
+| ---------------------- | ---------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `triggers`             | `TriggerDefinition[]`                                | required       | The texts that open the list, and what each one lists. See [Triggers](#triggers).                                                                                                                       |
+| `onSelect`             | `(value, details) => void \| Promise`                | none           | Runs when an item, with every required argument, is chosen. `details.arguments` holds the arguments, `details.insert()` inserts other text, and `details.preventDefault()` skips the default insertion. |
+| `open`                 | `boolean`                                            | none           | Controls whether the list is open. It shows only while there is a match. `onOpenChange(open, details)` hears it, with the reason and the trigger.                                                       |
+| `onOpenChangeComplete` | `(open) => void`                                     | none           | Runs once the list has finished opening or closing, after the animation.                                                                                                                                |
+| `onQueryChange`        | `(query, details) => void`                           | none           | Runs when the text after the trigger changes. `details.argument` names the argument being typed.                                                                                                        |
+| `autoHighlight`        | `boolean`                                            | `true`         | Highlights the first match, so Enter and Tab choose it. Turn it off in a single line, where Enter often submits a form.                                                                                 |
+| `loop`                 | `boolean`                                            | `true`         | Whether the arrow keys wrap from the last item to the first.                                                                                                                                            |
+| `shortcut`             | `string`                                             | `"ctrl+space"` | Reopens a match dismissed with Escape, with the caret in it.                                                                                                                                            |
+| `dismissible`          | `boolean`                                            | `true`         | Whether Escape and a press outside can close the list. `onDismissAttempt` hears a refused one.                                                                                                          |
+| `controller`           | `TriggerMenuController`                              | none           | Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`.                                                                                                               |
+| `editor`               | `TextEditorAdapter`                                  | none           | The editor to read and write, for a field that is not a `TriggerMenuInput`. See [Any editor](#editor).                                                                                                  |
+| `pendingAnnouncement`  | `string`                                             | built in       | What screen readers hear once an `onSelect` promise has been pending for a second. "Still working" in the page's language.                                                                              |
+| `variant`              | `"soft" \| "bare"`                                   | `"soft"`       | The look of the field: a fill, or the text alone for a container of your own. The list is the overlay level in both.                                                                                    |
+| `focusRing`            | `boolean`                                            | `false`        | Draws the soft halo while the field has the keyboard focus.                                                                                                                                             |
+| `size`                 | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | The height of the field, and of the rows of the list with their text: `xs` is a 28px row, `sm` and `default` a 32px row, and `lg` and up a 36px row.                                                    |
+| `container`            | `Element`                                            | none           | Renders the list into this element instead of in place.                                                                                                                                                 |
+
+</PropsTable>
+
+### Triggers {/* #api-triggers */}
+
+Each entry of `triggers` is a `TriggerDefinition`.
+
+<PropsTable>
+
+| Prop        | Type                                              | Default               | Description                                                                                                                                              |
+| ----------- | ------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `char`      | `string`                                          | required              | The text that starts a match: `"@"`, `"/"`, `"#"`, or several characters such as `"[["`.                                                                 |
+| `items`     | `TriggerMenuData \| loader`                       | the composed items    | The suggestions as data, or a function given the query and an `AbortSignal`. Without it, the items you composed show.                                    |
+| `boundary`  | `"start" \| "line" \| "word" \| "anywhere"`       | `"word"`              | Where a match may start. `"start"` matches only at the start of the text, so a leading space escapes it.                                                 |
+| `filter`    | `"contains" \| "startsWith" \| false \| function` | the search filter     | How typing narrows data items. The default ignores case, accents and Arabic marks and folds every form of alef and hamza. Loaded items are not filtered. |
+| `spaces`    | `number \| boolean`                               | `false`               | Whether the query may contain spaces, or up to how many words, such as `@next Wednesday`.                                                                |
+| `pattern`   | `RegExp`                                          | none                  | The characters a query may hold, tested one at a time.                                                                                                   |
+| `maxLength` | `number`                                          | none                  | The longest query before the match ends.                                                                                                                 |
+| `type`      | `string`                                          | none                  | The kind of token choosing an item inserts, where the editor takes tokens.                                                                               |
+| `insert`    | `(item, details) => string`                       | trigger, label, space | What replaces the trigger and the query.                                                                                                                 |
+
+</PropsTable>
+
+An item as data has `value`, `label`, `keywords`, `disabled`, `after` and `arguments`, and OKUI also reads `icon`, `mirror` and `hint`. `after` says what happens once it is chosen: `"compose"` closes the list, `"continue"` keeps it open for the text typed next, and `"submit"` sends the form. An argument has a `name`, a `hint` shown at the caret, `required`, `items` and `allowCustomValue`.
+
+### The parts {/* #api-parts */}
+
+- **TriggerMenuInput** is the field. It is a Textarea, or an Input with `multiline={false}`, so it takes `size`, `variant`, `focusRing`, `fullWidth` and every prop of the one it is. A textarea is a textbox that points at the list with `aria-controls`, and a single line is a combobox with `aria-expanded`. It needs a visible label or an `aria-label`.
+- **TriggerMenuContent** is the list that opens at the caret. It takes `side` (`"bottom"`), `align` (`"start"`), `sideOffset` (`6`), `alignOffset`, `collisionPadding` (`8`), `anchor`, `container` and `keepMounted`. Without children it draws the list.
+- **TriggerMenuList** is the listbox. Without children it draws the suggestions of the trigger that opened it. A function child receives the state, whose `items` are the visible data items. It is `aria-busy` while a loader runs, and fades.
+- **TriggerMenuItem** is one suggestion. It takes `value`, `label` (the text matched and inserted, needed when the content is more than plain text), `keywords`, `disabled` and `onSelect`.
+- **TriggerMenuItemIcon** holds an icon. Screen readers, filtering and the inserted text skip it, and `mirror` flips it in right-to-left text. A list with icons in some items lines the others up.
+- **TriggerMenuItemHint** is a quiet line at the end of a row, such as a handle.
+- **TriggerMenuGroup** and **TriggerMenuGroupLabel** group items under a heading. **TriggerMenuSeparator** draws a line.
+- **TriggerMenuEmpty** shows while nothing matches, and keeps the list open to show it. Without children it says "No results", or "Loading" while a loader runs.
+- **TriggerMenuStatus** is the polite line screen readers hear: the count and the keys once typing pauses, loading, or an error. It is hidden from sight unless `visible`, and a TriggerMenu draws one when you leave it out.
+- **TriggerMenuHint** is ghost text at the caret for the argument still to type, such as `<status>`.
+- **TriggerMenuItems** draws a data list with these parts. A list with no children does it for you.
+- **createTriggerMenuController** and **textFieldAdapter** are the UI SDK's, re-exported.
+
+### Styling {/* #api-styling */}
+
+The content has `data-slot="trigger-menu-content"`, `data-open`, `data-side`, `data-align` and `data-trigger` (the trigger of the current match, so the commands can look different from the people). The list has `data-has-icons` while any item holds an icon, and `aria-busy` while a loader runs. An item has `data-highlighted`, `data-disabled` and `data-has-icon`. The content is the overlay level, as a menu and a popover are: the float fill, the surface radius, one large shadow and, in dark, a light edge. Every row rounds to that radius minus the padding.
+
+| Token                     | Default                     | What it is                                                                                                      |
+| ------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `--ok-trigger-menu-row`   | `var(--ok-row-md)`          | The least height of a row, from the field's `size`: `--ok-row-sm`, `--ok-row-md` or `--ok-row-lg`.              |
+| `--ok-trigger-menu-icon`  | `var(--ok-control-md-icon)` | The size of a row's icon.                                                                                       |
+| `--ok-trigger-menu-pad`   | `var(--ok-space-stack-xs)`  | The padding of the list, which the row corners subtract from the list's radius.                                 |
+| `--ok-trigger-menu-px`    | `var(--ok-space-inset-xs)`  | The room at each side of a row.                                                                                 |
+| `--ok-trigger-menu-gap`   | `var(--ok-space-stack-sm)`  | The gap between the parts of a row.                                                                             |
+| `--ok-trigger-menu-inset` | icon, gap and room          | Where the text starts when another row has an icon.                                                             |
+| `--ok-dur-menu`           | `200ms`                     | The enter and exit of the list. It is 1ms under reduced motion, and the fade that is left is `--ok-popup-fade`. |
+| `--ok-popup-scale`        | `0.96`                      | The scale the list opens from, toward the caret.                                                                |
 
 ## FAQ {/* #faq */}
 

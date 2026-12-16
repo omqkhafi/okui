@@ -39,7 +39,7 @@ const parts = [
 // and closes it, and moving the pointer does nothing. The keyboard and touch work the same either way.
 export default function NavigationMenuClickOnlyExample() {
   return (
-    <NavigationMenu aria-label="الرئيسية" openOnHover={false}>
+    <NavigationMenu aria-label="النقر فقط" openOnHover={false}>
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>البدء</NavigationMenuTrigger>

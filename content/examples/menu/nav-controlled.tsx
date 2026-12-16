@@ -67,7 +67,7 @@ export default function NavigationMenuControlledExample() {
   return (
     <div className="flex flex-col items-center gap-4">
       <NavigationMenu
-        aria-label="Main"
+        aria-label="Controlled"
         value={value}
         onValueChange={(next, details) => {
           setValue(next);

@@ -45,7 +45,7 @@ export default function NavigationMenuControllerExample() {
   const [menu] = React.useState(() => createNavigationMenuController());
   return (
     <div className="flex flex-col items-center gap-4">
-      <NavigationMenu aria-label="الرئيسية" controller={menu}>
+      <NavigationMenu aria-label="مع متحكِّم" controller={menu}>
         <NavigationMenuList>
           <NavigationMenuItem value="guides">
             <NavigationMenuTrigger>البدء</NavigationMenuTrigger>

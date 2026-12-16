@@ -27,6 +27,17 @@ import {
 } from "@/components/okui/drawer";
 import { Input } from "@/components/okui/input";
 import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@/components/okui/menu";
+import {
   Popover,
   PopoverClose,
   PopoverContent,
@@ -41,7 +52,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/toolt
 // The popup surfaces, measured by tests/e2e/geometry.e2e.ts in light and dark, left to right and
 // right to left. The overlay level (a popover and a tooltip) is open from the start. The modal level
 // (a dialog and a drawer) is opened by the spec, because only one modal can hold the page at a time;
-// the dialog holds a popover, which must open above it.
+// the dialog holds a popover and a menu, which must open above it. A menu is on the overlay level too,
+// and its submenu opens on the same layer, above it.
 export function Popups() {
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-10 p-6">
@@ -69,6 +81,28 @@ export function Popups() {
               </PopoverFooter>
             </PopoverContent>
           </Popover>
+          <Menu defaultOpen>
+            <MenuTrigger render={<Button variant="secondary" />}>Actions</MenuTrigger>
+            <MenuContent align="start">
+              <MenuItem value="rename" shortcut="mod+r">
+                Rename
+              </MenuItem>
+              <MenuCheckboxItem value="pin" defaultChecked>
+                Pin to top
+              </MenuCheckboxItem>
+              <MenuSub>
+                <MenuSubTrigger data-testid="open-submenu">Share</MenuSubTrigger>
+                <MenuSubContent>
+                  <MenuItem value="copy">Copy link</MenuItem>
+                  <MenuItem value="email">Email</MenuItem>
+                </MenuSubContent>
+              </MenuSub>
+              <MenuSeparator />
+              <MenuItem value="delete" destructive>
+                Delete
+              </MenuItem>
+            </MenuContent>
+          </Menu>
           <Tooltip defaultOpen>
             <TooltipTrigger render={<Button variant="secondary" />}>Save</TooltipTrigger>
             <TooltipContent arrow side="bottom">
@@ -106,6 +140,23 @@ export function Popups() {
                       </PopoverHeader>
                     </PopoverContent>
                   </Popover>
+                  <Menu>
+                    <MenuTrigger
+                      render={<Button variant="secondary" data-testid="open-nested-menu" />}
+                    >
+                      Open a menu
+                    </MenuTrigger>
+                    <MenuContent align="start">
+                      <MenuItem value="duplicate">Duplicate</MenuItem>
+                      <MenuSub>
+                        <MenuSubTrigger data-testid="open-nested-submenu">Move to</MenuSubTrigger>
+                        <MenuSubContent>
+                          <MenuItem value="inbox">Inbox</MenuItem>
+                          <MenuItem value="archive">Archive</MenuItem>
+                        </MenuSubContent>
+                      </MenuSub>
+                    </MenuContent>
+                  </Menu>
                   <Tooltip>
                     <TooltipTrigger
                       render={<Button variant="ghost" data-testid="open-nested-tooltip" />}

@@ -419,16 +419,29 @@ describe("the components", () => {
   });
 
   test("a popup that has no edge is a rung deeper than the one that has", () => {
-    // The popups that float over their field all take the one shared map, which is where the rung is.
+    // The popups that float over their field still take the one shared map, which is where the rung is.
     const maps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
     const soft =
       /export const POPUP_LOOK: [^=]+= \{[\s\S]*?soft: `border-transparent \$\{FLOATING_FILL\} (shadow-\w+)`/.exec(
         maps,
       );
     expect(soft?.[1]).toBe("shadow-lg");
-    for (const name of ["menu", "select", "input", "command", "expanding-search"]) {
+    for (const name of ["select", "input", "expanding-search"]) {
       const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
       expect({ name, shared: /\bPOPUP_LOOK\b/.test(source) }).toEqual({ name, shared: true });
+    }
+    // A menu and a command palette are the overlay level on their own: the float surface, the
+    // overlay edge and the shadow of a popover, with no look to choose.
+    for (const name of ["menu", "command", "trigger-menu"]) {
+      const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
+      expect({
+        name,
+        own: /bg-\(--ok-surface-float\)[^"`]*shadow-lg|shadow-lg/.test(source),
+      }).toEqual({
+        name,
+        own: true,
+      });
+      expect(source).not.toMatch(/\bPOPUP_LOOK\b/);
     }
   });
 

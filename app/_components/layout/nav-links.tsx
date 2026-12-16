@@ -16,8 +16,6 @@ import {
 } from "@/components/okui/menu";
 import type { IconData } from "@/lib/okui/icon-render";
 
-import { usePreviewSettings } from "../../_lib/preview-settings";
-
 /** A place a panel links to. */
 export type NavLink = {
   href: string;
@@ -65,7 +63,7 @@ export type NavItem = {
 
 // A trigger of the bar is smaller than the library's own, to sit with the header's controls.
 const TRIGGER =
-  "h-8 gap-1 px-2.5 [&_svg]:size-3.5 hover:bg-(--nav-hover) data-open:bg-(--nav-hover)";
+  "gap-1 px-2.5 [&_svg:not([class*='size-'])]:size-3.5! hover:bg-(--nav-hover) data-open:bg-(--nav-hover)";
 
 // The item's own icon, a size above the trigger's arrow so its second tone still reads.
 function ItemIcon({ icon }: { icon: IconData }) {
@@ -108,7 +106,7 @@ function SectionPanel({ id, sections }: { id: string; sections: NavSection[] }) 
                 onPointerEnter={() => setChosen(section.id)}
                 onFocus={() => setChosen(section.id)}
                 onClick={() => setChosen(section.id)}
-                className="ok-text flex w-full items-center justify-between gap-2 rounded-(--ok-row-radius) px-2.5 py-2 text-start text-sm font-medium text-popover-foreground outline-transparent select-none hover:bg-(--nav-hover) focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--ok-ring-color,var(--foreground)) aria-pressed:bg-(--nav-hover) contrast-more:focus-visible:outline-2"
+                className="ok-text flex w-full items-center justify-between gap-2 rounded-inner px-2.5 py-2 text-start text-sm font-medium text-popover-foreground outline-transparent select-none hover:bg-(--nav-hover) focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-(--ok-ring-color,var(--foreground)) aria-pressed:bg-(--nav-hover) contrast-more:focus-visible:outline-2"
               >
                 {section.label}
                 <span className="text-xs font-normal text-muted-foreground tabular-nums">
@@ -147,9 +145,6 @@ function SectionPanel({ id, sections }: { id: string; sections: NavSection[] }) 
 // that opens a panel of its places, by pointing, a press or the keyboard. The links of a panel
 // are the router's, so a choice is a client-side move and the menu closes after it.
 export function NavLinks({ label, items }: { label: string; items: NavItem[] }) {
-  // The header has no field look of its own to inherit, so the panels are told the variant of
-  // the preview settings, as the header's search field is. Shape and radius reach them by CSS.
-  const { variant } = usePreviewSettings();
   // A wide panel opens under the whole header, not under its own trigger: the menu is placed
   // against the header's inner box, which it is as wide as.
   const [header, setHeader] = useState<HTMLElement | null>(null);
@@ -163,7 +158,6 @@ export function NavLinks({ label, items }: { label: string; items: NavItem[] }) 
     >
       <NavigationMenu
         aria-label={label}
-        variant={variant}
         viewport={header ? { anchor: header, align: "start", sideOffset: 8 } : true}
       >
         <NavigationMenuList>

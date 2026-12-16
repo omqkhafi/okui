@@ -3850,37 +3850,37 @@ exports[`every look map renders the same classes in each look, size and depth se
 exports[`every look map renders the same classes in each look, size and depth command 1`] = `
 {
   "bare/default": {
-    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-radius:var(--ok-radius-surface)] [--ok-command-pad:0.25rem] [--ok-command-inset:2.125rem] [--ok-command-gutter:calc(var(--ok-command-pad)+0.625rem)] [--ok-command-list-height:18rem] [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-[loading]:cursor-progress border-transparent bg-transparent rounded-none border-0 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-pad:var(--ok-space-stack-xs)] [--ok-command-px:var(--ok-space-inset-xs)] [--ok-command-gap:var(--ok-space-stack-sm)] [--ok-command-inset:calc(var(--ok-command-px)+var(--ok-command-icon)+var(--ok-command-gap))] [--ok-command-gutter:calc(var(--ok-command-pad)+var(--ok-command-px))] [--ok-command-input:var(--ok-control-xl)] [--ok-command-list-height:18rem] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-command-pad)] rounded-(--ok-radius-surface) data-[loading]:cursor-progress ok-step-sm [--ok-command-row:var(--ok-row-md)] [--ok-command-icon:var(--ok-control-md-icon)] ok-edge-contrast border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
     "classes": 7,
-    "hash": "3fc1fb5b6163dd55",
+    "hash": "edfa884eadffd728",
   },
   "bare/flat": {
-    "hash": "3fc1fb5b6163dd55",
+    "hash": "edfa884eadffd728",
   },
   "bare/raised": {
-    "hash": "3fc1fb5b6163dd55",
+    "hash": "edfa884eadffd728",
   },
   "outline/default": {
-    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-radius:var(--ok-radius-surface)] [--ok-command-pad:0.25rem] [--ok-command-inset:2.125rem] [--ok-command-gutter:calc(var(--ok-command-pad)+0.625rem)] [--ok-command-list-height:18rem] [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-command-radius) border border-(--ok-edge) bg-popover transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-[loading]:cursor-progress [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-mark)!",
+    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-pad:var(--ok-space-stack-xs)] [--ok-command-px:var(--ok-space-inset-xs)] [--ok-command-gap:var(--ok-space-stack-sm)] [--ok-command-inset:calc(var(--ok-command-px)+var(--ok-command-icon)+var(--ok-command-gap))] [--ok-command-gutter:calc(var(--ok-command-pad)+var(--ok-command-px))] [--ok-command-input:var(--ok-control-xl)] [--ok-command-list-height:18rem] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-command-pad)] rounded-(--ok-radius-surface) data-[loading]:cursor-progress ok-step-sm [--ok-command-row:var(--ok-row-md)] [--ok-command-icon:var(--ok-control-md-icon)] ok-edge-contrast border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
     "classes": 7,
-    "hash": "83e1c21da11c6bd1",
+    "hash": "edfa884eadffd728",
   },
   "outline/flat": {
-    "hash": "83e1c21da11c6bd1",
+    "hash": "edfa884eadffd728",
   },
   "outline/raised": {
-    "hash": "83e1c21da11c6bd1",
+    "hash": "edfa884eadffd728",
   },
   "soft/default": {
-    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-radius:var(--ok-radius-surface)] [--ok-command-pad:0.25rem] [--ok-command-inset:2.125rem] [--ok-command-gutter:calc(var(--ok-command-pad)+0.625rem)] [--ok-command-list-height:18rem] [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-command-radius) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-[loading]:cursor-progress border-transparent bg-secondary [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent [--ok-command-pad:var(--ok-space-stack-xs)] [--ok-command-px:var(--ok-space-inset-xs)] [--ok-command-gap:var(--ok-space-stack-sm)] [--ok-command-inset:calc(var(--ok-command-px)+var(--ok-command-icon)+var(--ok-command-gap))] [--ok-command-gutter:calc(var(--ok-command-pad)+var(--ok-command-px))] [--ok-command-input:var(--ok-control-xl)] [--ok-command-list-height:18rem] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-command-pad)] rounded-(--ok-radius-surface) data-[loading]:cursor-progress ok-step-sm [--ok-command-row:var(--ok-row-md)] [--ok-command-icon:var(--ok-control-md-icon)] ok-edge-contrast border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
     "classes": 7,
-    "hash": "86b6fca32eeb403f",
+    "hash": "edfa884eadffd728",
   },
   "soft/flat": {
-    "hash": "86b6fca32eeb403f",
+    "hash": "edfa884eadffd728",
   },
   "soft/raised": {
-    "hash": "86b6fca32eeb403f",
+    "hash": "edfa884eadffd728",
   },
 }
 `;
@@ -3890,38 +3890,38 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "2fde705078d71483",
-    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent shadow-none",
+    "hash": "2512f5f3559e57c3",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2",
   },
   "bare/flat": {
-    "hash": "2fde705078d71483",
+    "hash": "2512f5f3559e57c3",
   },
   "bare/raised": {
-    "hash": "2fde705078d71483",
+    "hash": "2512f5f3559e57c3",
   },
   "outline/default": {
     "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "3a6b7b978c8508c4",
+    "hash": "2512f5f3559e57c3",
     "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2",
   },
   "outline/flat": {
-    "hash": "3a6b7b978c8508c4",
+    "hash": "2512f5f3559e57c3",
   },
   "outline/raised": {
-    "hash": "ed0c00b7606af772",
+    "hash": "2512f5f3559e57c3",
   },
   "soft/default": {
     "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "7a6936d6afab07d2",
-    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg",
+    "hash": "2512f5f3559e57c3",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2",
   },
   "soft/flat": {
-    "hash": "7a6936d6afab07d2",
+    "hash": "2512f5f3559e57c3",
   },
   "soft/raised": {
-    "hash": "a38b0b981a7aa946",
+    "hash": "2512f5f3559e57c3",
   },
 }
 `;
@@ -3931,38 +3931,38 @@ exports[`every look map renders the same classes in each look, size and depth me
   "bare/default": {
     "box": "",
     "classes": 3,
-    "hash": "c00406fa08b19395",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border bg-popover p-(--ok-menu-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] [--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:[--ok-menu-pad:0.5rem] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent shadow-none",
+    "hash": "a14419962a8739d1",
+    "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-menu-pad) whitespace-normal text-popover-foreground shadow-lg outline-none [--ok-menu-pad:var(--ok-space-stack-xs)] [--ok-menu-px:var(--ok-space-inset-xs)] [--ok-menu-gap:var(--ok-space-stack-sm)] [--ok-menu-inset:calc(var(--ok-menu-px)+var(--ok-menu-icon)+var(--ok-menu-gap))] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-pad)] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:[--ok-menu-pad:var(--ok-space-inset-xs)] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4) ok-step-sm [--ok-menu-row:var(--ok-row-md)] [--ok-menu-icon:var(--ok-control-md-icon)]",
   },
   "bare/flat": {
-    "hash": "c00406fa08b19395",
+    "hash": "a14419962a8739d1",
   },
   "bare/raised": {
-    "hash": "c00406fa08b19395",
+    "hash": "a14419962a8739d1",
   },
   "outline/default": {
     "box": "",
     "classes": 3,
-    "hash": "ffbe9eebb694249f",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-(--ok-menu-pad) text-sm whitespace-normal text-popover-foreground shadow-md outline-none [--ok-edge:var(--border-strong,var(--border))] [--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:[--ok-menu-pad:0.5rem] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge)",
+    "hash": "a14419962a8739d1",
+    "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-menu-pad) whitespace-normal text-popover-foreground shadow-lg outline-none [--ok-menu-pad:var(--ok-space-stack-xs)] [--ok-menu-px:var(--ok-space-inset-xs)] [--ok-menu-gap:var(--ok-space-stack-sm)] [--ok-menu-inset:calc(var(--ok-menu-px)+var(--ok-menu-icon)+var(--ok-menu-gap))] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-pad)] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:[--ok-menu-pad:var(--ok-space-inset-xs)] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4) ok-step-sm [--ok-menu-row:var(--ok-row-md)] [--ok-menu-icon:var(--ok-control-md-icon)]",
   },
   "outline/flat": {
-    "hash": "ffbe9eebb694249f",
+    "hash": "a14419962a8739d1",
   },
   "outline/raised": {
-    "hash": "c7cbb40f444db2d1",
+    "hash": "a14419962a8739d1",
   },
   "soft/default": {
     "box": "",
     "classes": 3,
-    "hash": "a203821628e922d7",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border p-(--ok-menu-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] [--ok-menu-inset:2.125rem] [--ok-menu-pad:0.25rem] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:[--ok-menu-pad:0.5rem] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg",
+    "hash": "a14419962a8739d1",
+    "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-menu-pad) whitespace-normal text-popover-foreground shadow-lg outline-none [--ok-menu-pad:var(--ok-space-stack-xs)] [--ok-menu-px:var(--ok-space-inset-xs)] [--ok-menu-gap:var(--ok-space-stack-sm)] [--ok-menu-inset:calc(var(--ok-menu-px)+var(--ok-menu-icon)+var(--ok-menu-gap))] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-pad)] [--ok-popup-duration:var(--ok-dur-menu)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:[--ok-menu-pad:var(--ok-space-inset-xs)] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4) ok-step-sm [--ok-menu-row:var(--ok-row-md)] [--ok-menu-icon:var(--ok-control-md-icon)]",
   },
   "soft/flat": {
-    "hash": "a203821628e922d7",
+    "hash": "a14419962a8739d1",
   },
   "soft/raised": {
-    "hash": "e562aa3a713c9d06",
+    "hash": "a14419962a8739d1",
   },
 }
 `;
@@ -3970,37 +3970,37 @@ exports[`every look map renders the same classes in each look, size and depth me
 exports[`every look map renders the same classes in each look, size and depth menu bar 1`] = `
 {
   "bare/default": {
-    "box": "group/bar ok-text inline-flex items-center gap-1 rounded-(--ok-radius-surface) border p-1 [--ok-edge:var(--border-strong,var(--border))] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-60 border-transparent bg-transparent",
+    "box": "group/bar ok-text inline-flex items-center gap-(--ok-space-stack-xs) rounded-(--ok-radius-surface) p-(--ok-menu-bar-pad) [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-bar-pad)] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-50 bg-secondary forced-colors:border [--ok-menu-bar-pad:var(--ok-space-stack-xs)]",
     "classes": 2,
-    "hash": "6ec4666723206df7",
+    "hash": "6df9ba5fa8e3246e",
   },
   "bare/flat": {
-    "hash": "6ec4666723206df7",
+    "hash": "6df9ba5fa8e3246e",
   },
   "bare/raised": {
-    "hash": "6ec4666723206df7",
+    "hash": "6df9ba5fa8e3246e",
   },
   "outline/default": {
-    "box": "group/bar ok-text inline-flex items-center gap-1 rounded-(--ok-radius-surface) border border-(--ok-edge) bg-background p-1 [--ok-edge:var(--border-strong,var(--border))] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-60",
+    "box": "group/bar ok-text inline-flex items-center gap-(--ok-space-stack-xs) rounded-(--ok-radius-surface) p-(--ok-menu-bar-pad) [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-bar-pad)] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-50 bg-secondary forced-colors:border [--ok-menu-bar-pad:var(--ok-space-stack-xs)]",
     "classes": 2,
-    "hash": "29ae6d4885419803",
+    "hash": "6df9ba5fa8e3246e",
   },
   "outline/flat": {
-    "hash": "29ae6d4885419803",
+    "hash": "6df9ba5fa8e3246e",
   },
   "outline/raised": {
-    "hash": "29ae6d4885419803",
+    "hash": "6df9ba5fa8e3246e",
   },
   "soft/default": {
-    "box": "group/bar ok-text inline-flex items-center gap-1 rounded-(--ok-radius-surface) border p-1 [--ok-edge:var(--border-strong,var(--border))] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-60 border-transparent bg-secondary",
+    "box": "group/bar ok-text inline-flex items-center gap-(--ok-space-stack-xs) rounded-(--ok-radius-surface) p-(--ok-menu-bar-pad) [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-menu-bar-pad)] data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-disabled:opacity-50 bg-secondary forced-colors:border [--ok-menu-bar-pad:var(--ok-space-stack-xs)]",
     "classes": 2,
-    "hash": "c55fc29764e333c0",
+    "hash": "6df9ba5fa8e3246e",
   },
   "soft/flat": {
-    "hash": "c55fc29764e333c0",
+    "hash": "6df9ba5fa8e3246e",
   },
   "soft/raised": {
-    "hash": "c55fc29764e333c0",
+    "hash": "6df9ba5fa8e3246e",
   },
 }
 `;

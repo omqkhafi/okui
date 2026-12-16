@@ -34,7 +34,7 @@ const parts = [
 // modifier key, which opens a new tab, never closes it.
 export default function NavigationMenuCloseOnSelectExample() {
   return (
-    <NavigationMenu aria-label="الرئيسية" closeOnSelect={false}>
+    <NavigationMenu aria-label="تبقى مفتوحة عند الاختيار" closeOnSelect={false}>
       <NavigationMenuList>
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>المكوّنات</NavigationMenuTrigger>

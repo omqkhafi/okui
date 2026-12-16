@@ -26,7 +26,6 @@ import {
   matchCommandText,
   type CommandListData,
 } from "../../registry/okui/components/command";
-import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { root } from "./helpers/files";
@@ -114,15 +113,18 @@ describe("Command on the server (the real UI SDK)", () => {
     expect(ar.commandSearch).toMatch(/[؀-ۿ]/);
   });
 
-  test("a shortcut sets aria-keyshortcuts, and the keys sit at the end, isolated from the text", () => {
+  test("a shortcut sets aria-keyshortcuts, and the keys are Kbd caps at the end, isolated from the text", () => {
     const html = server(basic());
     const profile = /<div[^>]*role="option"[^>]*aria-keyshortcuts[^>]*>/.exec(html)![0];
     expect(attr(profile, "aria-keyshortcuts")).toBe("Control+P");
     const shortcut = tag(html, "command-shortcut");
     expect(classesOf(shortcut)).toContain("ms-auto");
     expect(shortcut).toContain('aria-hidden="true"');
-    // UI SDK wraps the keys in a left-to-right isolate, so they keep their direction in Arabic.
-    expect(html).toContain("\u2066Ctrl+P\u2069");
+    // The caps are the Kbd of the library, in the row's own color, and keep their direction in Arabic.
+    const caps = /<kbd[^>]*>/.exec(html)![0];
+    expect(caps).toContain('dir="ltr"');
+    expect(caps).toContain('aria-hidden="true"');
+    expect(html).toContain("Ctrl");
   });
 
   test("text beside an icon or a shortcut is the command's text: it takes the row and is marked", () => {
@@ -145,29 +147,85 @@ describe("Command on the server (the real UI SDK)", () => {
     expect(plain).not.toContain("data-agent-confirm");
   });
 
-  test("a row's corner is the box's minus the list's padding, and the list scrolls", () => {
+  test("a row is on the row ladder with the nested corner, and the list scrolls", () => {
     const html = server(basic());
     const row = classesOf(/<div[^>]*role="option"[^>]*>/.exec(html)![0]);
-    expect(row).toContain("rounded-[calc(var(--ok-command-radius)-var(--ok-command-pad))]");
-    expect(row).toContain("data-highlighted:bg-accent");
-    expect(row).toContain("data-disabled:opacity-50");
+    for (const name of [
+      "min-h-(--ok-command-row)",
+      "px-(--ok-command-px)",
+      "gap-(--ok-command-gap)",
+      "rounded-inner",
+      "data-highlighted:bg-(--ok-fill-2)",
+      "data-disabled:opacity-50",
+    ]) {
+      expect(row).toContain(name);
+    }
+    expect(row).not.toContain("data-highlighted:bg-accent");
+    expect(row).not.toContain("min-h-9");
     const list = classesOf(tag(html, "command-list"));
     expect(list).toContain("overflow-y-auto");
     expect(list).toContain("max-h-(--ok-command-list-height)");
     expect(list).toContain("p-(--ok-command-pad)");
     const box = classesOf(tag(html, "command"));
-    expect(box).toContain("rounded-(--ok-command-radius)");
-    expect(box).toContain("[--ok-command-radius:var(--ok-radius-surface)]");
+    expect(box).toContain("rounded-(--ok-radius-surface)");
+    expect(box).toContain("[--ok-radius-outer:var(--ok-radius-surface)]");
+    expect(box).toContain("[--ok-inset:var(--ok-command-pad)]");
     expect(box).toContain("[--ok-command-list-height:18rem]");
+  });
+
+  test("the three sizes are the row ladder, with the icon of the control size that has the same text", () => {
+    const box = (size?: "sm" | "default" | "lg") =>
+      classesOf(tag(server(basic({ size })), "command"));
+    expect(box()).toContain("[--ok-command-row:var(--ok-row-md)]");
+    expect(box("sm")).toContain("[--ok-command-row:var(--ok-row-sm)]");
+    expect(box("lg")).toContain("[--ok-command-row:var(--ok-row-lg)]");
+    expect(box("sm")).toContain("[--ok-command-icon:var(--ok-control-sm-icon)]");
+    expect(box("lg")).toContain("[--ok-command-icon:var(--ok-control-xl-icon)]");
+  });
+
+  test("the box is the overlay level, and a bare one takes none because its container is one", () => {
+    const soft = classesOf(tag(server(basic()), "command"));
+    for (const name of [
+      "ok-edge-contrast",
+      "border",
+      "border-(--ok-edge-overlay)",
+      "bg-(--ok-surface-float)",
+      "shadow-lg",
+    ]) {
+      expect(soft).toContain(name);
+    }
+    const bare = classesOf(tag(server(basic({ surface: "bare" })), "command"));
+    expect(bare).toContain("bg-transparent");
+    for (const name of ["border", "shadow-lg", "bg-(--ok-surface-float)"]) {
+      expect(bare).not.toContain(name);
+    }
+    expect(attr(tag(server(basic()), "command"), "data-variant")).toBeUndefined();
+  });
+
+  test("the field is a bare one in a row with a divider under it, and focusLine turns the divider into the mark", () => {
+    const html = server(basic());
+    const row = classesOf(tag(html, "command-input-row"));
+    expect(row).toContain("h-(--ok-command-input)");
+    expect(row).toContain("border-b");
+    expect(row).toContain("border-(--ok-fill-2)");
+    expect(row).toContain("contrast-more:border-(--border-strong)");
+    expect(row).not.toContain("has-[input:focus-visible]:border-(--ok-command-mark)");
+    const input = classesOf(tag(html, "command-input"));
+    expect(input).toContain("bg-transparent");
+    expect(input).toContain("border-0");
+    expect(input).toContain("outline-none");
+    const line = classesOf(tag(server(basic({ focusLine: true })), "command-input-row"));
+    expect(line).toContain("has-[input:focus-visible]:border-(--ok-command-mark)");
+    expect(line).toContain("contrast-more:has-[input:focus-visible]:border-b-2");
   });
 
   test("a sheet gets taller rows and a taller field", () => {
     const html = server(basic());
     expect(classesOf(/<div[^>]*role="option"[^>]*>/.exec(html)![0])).toContain(
-      "group-data-[presentation=sheet]/dialog:min-h-11",
+      "group-data-[presentation=sheet]/dialog:min-h-(--ok-hit-min)",
     );
     expect(classesOf(tag(html, "command-input-row"))).toContain(
-      "group-data-[presentation=sheet]/dialog:h-12",
+      "group-data-[presentation=sheet]/dialog:h-(--ok-control-2xl)",
     );
   });
 
@@ -191,6 +249,7 @@ describe("Command on the server (the real UI SDK)", () => {
     expect(footer).toContain('aria-hidden="true"');
     const classes = classesOf(footer);
     expect(classes).toContain("shrink-0");
+    expect(classes).toContain("bg-(--ok-fill-1)");
     expect(classes).toContain("contrast-more:border-t");
     // Flat: a step of fill, never a border at rest.
     expect(classes.join(" ")).not.toMatch(/(^| )border(-t)?( |$)/);
@@ -218,40 +277,6 @@ describe("Command on the server (the real UI SDK)", () => {
     expect(html).toContain('data-slot="command-input-row"');
     expect(html).toContain("ok-loader");
     expect(server(basic())).not.toContain("ok-loader");
-  });
-});
-
-describe("the look follows the fields", () => {
-  test("outline has the edge, soft a tint with none, bare no box", () => {
-    const outline = classesOf(tag(server(basic({ variant: "outline" })), "command"));
-    expect(outline).toContain("border");
-    expect(outline).toContain("bg-popover");
-    const soft = classesOf(tag(server(basic({ variant: "soft" })), "command"));
-    expect(soft).toContain("border-transparent");
-    expect(soft).toContain("bg-secondary");
-    const bare = classesOf(tag(server(basic({ variant: "bare" })), "command"));
-    expect(bare).toContain("border-transparent");
-    expect(bare).toContain("bg-transparent");
-  });
-
-  test("the halo is drawn only with focusRing, and a provider sets both", () => {
-    expect(server(basic())).not.toContain("outline:var(--ok-ring-width)");
-    expect(server(basic({ focusRing: true, variant: "outline" }))).toContain(
-      "outline:var(--ok-ring-width)",
-    );
-    const provided = server(
-      <FieldLookProvider variant="soft" focusRing>
-        {basic()}
-      </FieldLookProvider>,
-    );
-    expect(provided).toBe(server(basic({ variant: "soft", focusRing: true })));
-  });
-
-  test("a soft row highlights with a tint, not the accent", () => {
-    const row = classesOf(
-      /<div[^>]*role="option"[^>]*>/.exec(server(basic({ variant: "soft" })))![0],
-    );
-    expect(row).toContain("group-data-[variant=soft]/command:data-highlighted:bg-foreground/10");
   });
 });
 
@@ -486,7 +511,7 @@ describe("CommandDialog on the server (the real UI SDK)", () => {
     </CommandDialog>
   );
 
-  test("it is a named dialog holding a Command with no box of its own", () => {
+  test("it is a named dialog holding a Command that takes the dialog's surface and none of its own", () => {
     const html = server(palette());
     expect(html).toContain('role="dialog"');
     expect(html).toContain(`>${en.commandPalette}</h2>`);
@@ -494,10 +519,11 @@ describe("CommandDialog on the server (the real UI SDK)", () => {
     const box = tag(html, "command");
     expect(box).toContain("data-embedded");
     const classes = classesOf(box);
-    expect(classes).toContain("border-0");
     expect(classes).toContain("bg-transparent");
-    expect(classes).toContain("[--ok-command-radius:var(--ok-radius-surface-lg)]");
+    expect(classes).not.toContain("shadow-lg");
+    expect(classes).not.toContain("border");
     // Its radius is the panel's, so the rows inside take that minus the list's padding.
+    expect(classes).toContain("[--ok-radius-outer:var(--ok-radius-surface-lg)]");
     expect(html).toContain("rounded-(--ok-radius-surface-lg)");
   });
 
@@ -526,16 +552,13 @@ describe("CommandDialog on the server (the real UI SDK)", () => {
     expect(html).not.toContain('role="combobox"');
   });
 
-  test("the panel follows the variant", () => {
-    const soft = classesOf(
-      /<div[^>]*data-slot="dialog-content"[^>]*>/.exec(server(palette({ variant: "soft" })))![0],
-    );
-    expect(soft).toContain("bg-popover");
-    expect(soft).toContain("border-transparent");
-    const bare = classesOf(
-      /<div[^>]*data-slot="dialog-content"[^>]*>/.exec(server(palette({ variant: "bare" })))![0],
-    );
-    expect(bare).toContain("shadow-none");
+  test("the panel is the dialog's: the modal surface and its one shadow, and the Command adds none", () => {
+    const html = server(palette());
+    const panel = classesOf(/<div[^>]*data-slot="dialog-content"[^>]*>/.exec(html)![0]);
+    expect(panel).toContain("bg-(--ok-surface-modal)");
+    expect(panel).toContain("shadow-xl");
+    expect(html.match(/shadow-(lg|xl|md)/g)).toHaveLength(1);
+    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE/);
   });
 
   test("it opens from a shortcut, from code and from state, and a command closes it", () => {
@@ -579,13 +602,12 @@ describe("shipped source", () => {
   });
 
   test("every radius comes from a token, and a row's is the nested one", () => {
-    // `rounded-none` is the bare field, which has no box and so no radius.
     expect(source).not.toMatch(/rounded-(sm|md|lg|xl|2xl|full)\b/);
     expect(source).not.toMatch(/rounded-[a-z]+-(none|sm|md|lg|xl)\b/);
-    expect(source).not.toMatch(/rounded-\[\d/);
-    expect(source).toContain("rounded-(--ok-command-radius)");
-    expect(source).toContain("rounded-[calc(var(--ok-command-radius)-var(--ok-command-pad))]");
-    expect(source).toContain("rounded-(--ok-radius-control-xs)");
+    expect(source).not.toMatch(/rounded-\[/);
+    expect(source).toContain("rounded-(--ok-radius-surface)");
+    expect(source).toContain("rounded-inner");
+    expect(source).toContain("rounded-(--ok-radius-control)");
   });
 
   test("colors are theme tokens, not literals", () => {
@@ -615,9 +637,12 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/\[direction:/);
   });
 
-  test("the field follows the shared look hook and the shared focus classes", () => {
-    expect(source).toContain("useFieldLook({ variant: ownVariant, focusRing: ownRing })");
-    expect(source).toContain('fieldFocus("within", variant, { focusRing, focusLine })');
+  test("the Command has no look to choose and no halo: the field is bare, in a divider row", () => {
+    expect(source).not.toMatch(
+      /useFieldLook|FieldLookProvider|FIELD_FOCUS|POPUP_LOOK|SECONDARY_LOOK/,
+    );
+    expect(source).not.toMatch(/focusRing/);
+    expect(source).toContain("INPUT_ROW");
   });
 
   test("a press on a row keeps the focus in the field", () => {

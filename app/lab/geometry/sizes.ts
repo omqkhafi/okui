@@ -22,3 +22,15 @@ export const BADGE_SIZES = [
   { name: "lg", token: "lg", badge: "lg" },
   { name: "xl", token: "xl", badge: "xl" },
 ] as const;
+
+/**
+ * The three sizes of a row, on the row ladder: what each list takes for them. A Menu and a Command
+ * take `row`, a Trigger menu takes the size of its field that has that row, and `button` is the
+ * trigger that opens a Menu.
+ */
+export const ROW_SIZES = [
+  { name: "sm", row: "sm", field: "xs", button: "sm" },
+  { name: "md", row: "default", field: "default", button: "default" },
+  { name: "lg", row: "lg", field: "lg", button: "lg" },
+] as const;
+export type RowSize = (typeof ROW_SIZES)[number];

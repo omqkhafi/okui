@@ -17,7 +17,7 @@ import ExampleLinks from "./links.ar";
 import ExampleMenubar from "./menubar.ar";
 import ExampleMenubarController from "./menubar-controller.ar";
 import ExampleMenubarOptions from "./menubar-options.ar";
-import ExampleMenubarVariants from "./menubar-variants.ar";
+import ExampleMenubarSizes from "./menubar-sizes.ar";
 import ExampleMenubarVertical from "./menubar-vertical.ar";
 import ExampleNavClickOnly from "./nav-click-only.ar";
 import ExampleNavCloseOnSelect from "./nav-close-on-select.ar";
@@ -31,7 +31,7 @@ import ExampleNavLinkAndPanel from "./nav-link-and-panel.ar";
 import ExampleNavLinkComponent from "./nav-link-component.ar";
 import ExampleNavNested from "./nav-nested.ar";
 import ExampleNavNoViewport from "./nav-no-viewport.ar";
-import ExampleNavVariants from "./nav-variants.ar";
+import ExampleNavSizes from "./nav-sizes.ar";
 import ExampleNavVertical from "./nav-vertical.ar";
 import ExampleNavViewportPlacement from "./nav-viewport-placement.ar";
 import ExampleNavigationMenu from "./navigation-menu.ar";
@@ -44,9 +44,9 @@ import ExampleSheet from "./sheet.ar";
 import ExampleSheetAuto from "./sheet-auto.ar";
 import ExampleShortcuts from "./shortcuts.ar";
 import ExampleSides from "./sides.ar";
+import ExampleSizes from "./sizes.ar";
 import ExampleSubmenus from "./submenus.ar";
 import ExampleTriggerShortcut from "./trigger-shortcut.ar";
-import ExampleVariants from "./variants.ar";
 
 export const examples = {
   align: ExampleAlign,
@@ -66,7 +66,7 @@ export const examples = {
   menubar: ExampleMenubar,
   "menubar-controller": ExampleMenubarController,
   "menubar-options": ExampleMenubarOptions,
-  "menubar-variants": ExampleMenubarVariants,
+  "menubar-sizes": ExampleMenubarSizes,
   "menubar-vertical": ExampleMenubarVertical,
   "nav-click-only": ExampleNavClickOnly,
   "nav-close-on-select": ExampleNavCloseOnSelect,
@@ -80,7 +80,7 @@ export const examples = {
   "nav-link-component": ExampleNavLinkComponent,
   "nav-nested": ExampleNavNested,
   "nav-no-viewport": ExampleNavNoViewport,
-  "nav-variants": ExampleNavVariants,
+  "nav-sizes": ExampleNavSizes,
   "nav-vertical": ExampleNavVertical,
   "nav-viewport-placement": ExampleNavViewportPlacement,
   "navigation-menu": ExampleNavigationMenu,
@@ -93,7 +93,7 @@ export const examples = {
   "sheet-auto": ExampleSheetAuto,
   shortcuts: ExampleShortcuts,
   sides: ExampleSides,
+  sizes: ExampleSizes,
   submenus: ExampleSubmenus,
   "trigger-shortcut": ExampleTriggerShortcut,
-  variants: ExampleVariants,
 } as const;

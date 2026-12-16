@@ -60,7 +60,7 @@ const parts = [
 // another trigger switches at once, and the pointer can cross the gap to the panel without closing it.
 export default function NavigationMenuDelayExample() {
   return (
-    <NavigationMenu aria-label="Main" delay={400} closeDelay={600}>
+    <NavigationMenu aria-label="Slow delays" delay={400} closeDelay={600}>
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

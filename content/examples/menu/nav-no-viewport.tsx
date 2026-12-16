@@ -57,10 +57,10 @@ const parts = [
 
 // `viewport={false}` gives every panel its own popup against its trigger, with the same placement
 // props as a Menu: `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor`.
-// Panels then switch without resizing, and each has the look of the menu's `variant`.
+// Panels then switch without resizing, and each is the overlay surface.
 export default function NavigationMenuNoViewportExample() {
   return (
-    <NavigationMenu aria-label="Main" viewport={false}>
+    <NavigationMenu aria-label="No shared viewport" viewport={false}>
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

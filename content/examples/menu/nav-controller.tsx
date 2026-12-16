@@ -65,7 +65,7 @@ export default function NavigationMenuControllerExample() {
   const [menu] = React.useState(() => createNavigationMenuController());
   return (
     <div className="flex flex-col items-center gap-4">
-      <NavigationMenu aria-label="Main" controller={menu}>
+      <NavigationMenu aria-label="With a controller" controller={menu}>
         <NavigationMenuList>
           <NavigationMenuItem value="guides">
             <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

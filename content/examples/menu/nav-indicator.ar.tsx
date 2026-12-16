@@ -27,7 +27,7 @@ const guides = [
 // trigger or the current link when it leaves the list.
 export default function NavigationMenuIndicatorExample() {
   return (
-    <NavigationMenu aria-label="الرئيسية" indicator={{ followHover: true }} className="pb-1">
+    <NavigationMenu aria-label="مع مؤشر" indicator={{ followHover: true }} className="pb-1">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>البدء</NavigationMenuTrigger>

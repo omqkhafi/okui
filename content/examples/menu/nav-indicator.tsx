@@ -39,7 +39,11 @@ const guides = [
 // trigger or the current link when it leaves the list.
 export default function NavigationMenuIndicatorExample() {
   return (
-    <NavigationMenu aria-label="Main" indicator={{ followHover: true }} className="pb-1">
+    <NavigationMenu
+      aria-label="With an indicator"
+      indicator={{ followHover: true }}
+      className="pb-1"
+    >
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

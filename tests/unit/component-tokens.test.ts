@@ -85,13 +85,9 @@ const ALLOWED: Allowed[] = [
   ...listed("margin", SHORT, {
     "components/code.tsx": 1,
   }),
-  ...listed("panel", SHORT, {
-    "components/menu.tsx": 1,
-  }),
+  ...listed("panel", SHORT, {}),
   ...listed("ring", SHORT, {}),
-  ...listed("row", SHORT, {
-    "components/menu.tsx": 1,
-  }),
+  ...listed("row", SHORT, {}),
   ...listed("scale", SHORT, {}),
   ...listed("scrollbar", SHORT, {
     "components/scroll-area.tsx": 1,
@@ -101,9 +97,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
-  }),
-  ...listed("tm", SHORT, {
-    "components/trigger-menu.tsx": 2,
   }),
   ...listed("undo", SHORT, {
     "components/undo-toast.tsx": 1,
@@ -120,12 +113,10 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("edge", SHARED, {
     "components/color-picker.tsx": 1,
-    "components/command.tsx": 1,
     "components/countdown.tsx": 1,
     "components/date-picker.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/input.tsx": 1,
-    "components/menu.tsx": 1,
     "components/resizable.tsx": 1,
     "components/scroll-area.tsx": 1,
     "components/select.tsx": 1,
@@ -133,7 +124,6 @@ const ALLOWED: Allowed[] = [
     "components/switch.tsx": 1,
     "components/tag-input.tsx": 1,
     "components/tree.tsx": 1,
-    "components/trigger-menu.tsx": 1,
   }),
   ...listed("i", SHARED, {
     "components/loader.tsx": 1,

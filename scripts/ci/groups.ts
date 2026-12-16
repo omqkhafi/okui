@@ -181,7 +181,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
   "code-input": ["a11y"],
   collapsible: ["a11y"],
   "color-picker": ["a11y", "bare-fields"],
-  command: ["a11y", "bare-fields"],
+  command: ["a11y"],
   "confirm-button": ["a11y"],
   confirmation: ["a11y"],
   context: ["a11y"],

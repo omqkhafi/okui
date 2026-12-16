@@ -193,7 +193,7 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/(^|[\s"'`:])(ml|mr|pl|pr)-/);
     expect(source).not.toMatch(/text-(left|right)|rounded-[lr]\b|border-[lr]\b/);
     expect(source).toContain("ms-auto");
-    expect(source).toContain("ps-(--ok-tm-inset)");
+    expect(source).toContain("ps-(--ok-trigger-menu-inset)");
     expect(source).toContain("text-start");
   });
 
@@ -202,7 +202,8 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/rounded-[a-z]+-(none|sm|md|lg|xl)\b/);
     expect(source).not.toMatch(/rounded-\[\d/);
     expect(source).toContain("rounded-(--ok-radius-surface)");
-    expect(source).toContain("rounded-[calc(var(--ok-radius-surface)-var(--ok-tm-pad))]");
+    expect(source).toContain("rounded-inner");
+    expect(source).not.toMatch(/rounded-\[/);
   });
 
   test("colors are theme tokens, not literals", () => {
@@ -216,15 +217,23 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/from "motion/);
   });
 
-  test("the list follows the variant of the field, as a Select's does", () => {
-    // The three looks of the list are the shared popup map's, without the shadow `soft` lifts to.
-    expect(source).toContain("POPUP_LOOK_FLAT[variant]");
-    expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: `border-transparent \$\{FLOATING_FILL\}`/,
-    );
-    expect(source).toContain("data-variant={variant}");
-    expect(source).toContain("useFieldLook({ variant: ownVariant ?? look.variant })");
-    expect(source).toContain("group-data-[variant=soft]/popup");
+  test("the list is the overlay level on the row ladder, whatever the field's variant", () => {
+    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE|data-variant=\{variant\}|group-data-\[variant/);
+    for (const name of [
+      "bg-(--ok-surface-float)",
+      "border-(--ok-edge-overlay)",
+      "shadow-lg",
+      "z-(--ok-z-popup)",
+      "ok-edge-contrast",
+      "min-h-(--ok-trigger-menu-row)",
+      "data-highlighted:bg-(--ok-fill-2)",
+    ]) {
+      expect(source).toContain(name);
+    }
+    // The three steps of the ladder follow the field's size.
+    expect(source).toContain("--ok-row-sm");
+    expect(source).toContain("--ok-row-md");
+    expect(source).toContain("--ok-row-lg");
   });
 
   test("it is built on the Textarea and the Input, and draws icons through Icon", () => {

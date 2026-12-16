@@ -159,7 +159,6 @@ export const SHADOW_LEVELS: {
       "سطح ينفتح فوق الصفحة ويغادر حين ينتهي: قائمة أو لائحة.",
     ],
     uses: [
-      { component: "menu", part: ["The menu", "القائمة"], className: "shadow-md" },
       { component: "select", part: ["The list", "اللائحة"], className: "shadow-md" },
       { component: "input", part: ["The suggestions", "الاقتراحات"], className: "shadow-md" },
       { component: "date-picker", part: ["The calendar", "التقويم"], className: "shadow-md" },
@@ -185,7 +184,12 @@ export const SHADOW_LEVELS: {
         part: ["The drop card", "بطاقة الإفلات"],
         className: "shadow-lg",
       },
-      { component: "menu", part: ["The soft menu", "القائمة الناعمة"], className: "shadow-lg" },
+      { component: "menu", part: ["The menu", "القائمة"], className: "shadow-lg" },
+      {
+        component: "command",
+        part: ["The command palette", "لوحة الأوامر"],
+        className: "shadow-lg",
+      },
       { component: "select", part: ["The soft list", "اللائحة الناعمة"], className: "shadow-lg" },
     ],
   },

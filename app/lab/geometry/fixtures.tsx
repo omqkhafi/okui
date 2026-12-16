@@ -6,12 +6,40 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { ChartTooltip, Grid, Legend, XAxis, YAxis } from "@/components/okui/chart";
+import {
+  Command,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandItemIcon,
+  CommandList,
+  CommandShortcut,
+} from "@/components/okui/command";
 import { ConfirmButton } from "@/components/okui/confirm-button";
 import { DateInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
 import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroupLabel,
+  MenuItem,
+  MenuItemIcon,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+  Menubar,
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/okui/menu";
 import { NumberInput } from "@/components/okui/number-input";
 import { PasswordInput } from "@/components/okui/password-input";
 import { PhoneInput } from "@/components/okui/phone-input";
@@ -22,10 +50,11 @@ import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { SplitButton } from "@/components/okui/split-button";
 import { TagInput } from "@/components/okui/tag-input";
+import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
 import { DownloadIcon } from "@/lib/okui/icons/download";
 import { SearchIcon } from "@/lib/okui/icons/search";
 
-import { BADGE_SIZES, LANGS, SIZES, type Lang, type Size } from "./sizes";
+import { BADGE_SIZES, LANGS, ROW_SIZES, SIZES, type Lang, type RowSize, type Size } from "./sizes";
 
 // What each language says. The same words in both, so a box that fits one and clips the other shows.
 const WORDS: Record<Lang, Record<"label" | "value" | "tag" | "option", string>> = {
@@ -211,6 +240,41 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
         >
           <ExpandingSearch label={name(words.label)} size={size.field} />
         </Sample>
+        {/* The trigger of a Menubar and the one of a NavigationMenu sit on the control ladder. */}
+        <Sample
+          component="menubar-trigger"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=menu-trigger]"
+        >
+          <Menubar size={size.field} surface="bare" aria-label={name("Menu bar")}>
+            <Menu>
+              <MenuTrigger>{words.label}</MenuTrigger>
+              <MenuContent>
+                <MenuItem value="one">{words.option}</MenuItem>
+              </MenuContent>
+            </Menu>
+          </Menubar>
+        </Sample>
+        <Sample
+          component="nav-trigger"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=navigation-menu-trigger]"
+        >
+          <NavigationMenu size={size.field} aria-label={name("Navigation")}>
+            <NavigationMenuList>
+              <NavigationMenuItem value="guides">
+                <NavigationMenuTrigger>{words.label}</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <NavigationMenuLink href="#one">{words.option}</NavigationMenuLink>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </Sample>
       </div>
     </>
   );
@@ -237,8 +301,9 @@ function Badges({ lang }: { lang: Lang }) {
   );
 }
 
-// The rows of a list: a Select's options, which show when it is open. The spec opens each and
-// measures the rows against `--ok-row-*`.
+// The rows of a list: a Select's options, which show when it is open, a Menu's, a Command's, which
+// are always there, and a Trigger menu's, which open at the caret. The spec opens each and measures
+// the rows against `--ok-row-*`; for a Menu it also reads where the check and the dot of a row sit.
 function Rows({ lang }: { lang: Lang }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -255,6 +320,110 @@ function Rows({ lang }: { lang: Lang }) {
             </SelectContent>
           </Select>
         </div>
+      ))}
+    </div>
+  );
+}
+
+function MenuRows({ lang, size }: { lang: Lang; size: RowSize }) {
+  const words = WORDS[lang];
+  return (
+    <div lang={lang} data-rows={size.name} data-rows-kind="menu" data-lang={lang} className="flex">
+      <Menu size={size.row}>
+        <MenuTrigger render={<Button variant="secondary" size={size.button} />}>
+          {`Menu ${size.name}`}
+        </MenuTrigger>
+        <MenuContent>
+          <MenuItem value="one">
+            <MenuItemIcon>
+              <Icon icon={DownloadIcon} />
+            </MenuItemIcon>
+            {words.label}
+          </MenuItem>
+          <MenuItem value="two" shortcut="mod+s">
+            {words.option}
+          </MenuItem>
+          <MenuSeparator />
+          <MenuCheckboxItem value="three" defaultChecked>
+            {words.value}
+          </MenuCheckboxItem>
+          <MenuRadioGroup defaultValue="a">
+            <MenuGroupLabel>{words.tag}</MenuGroupLabel>
+            <MenuRadioItem value="a">{words.label}</MenuRadioItem>
+            <MenuRadioItem value="b">{words.option}</MenuRadioItem>
+          </MenuRadioGroup>
+          <MenuSeparator />
+          <MenuItem value="four" destructive>
+            {words.tag}
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+    </div>
+  );
+}
+
+function CommandRows({ lang, size }: { lang: Lang; size: RowSize }) {
+  const words = WORDS[lang];
+  return (
+    <div
+      lang={lang}
+      data-rows={size.name}
+      data-rows-kind="command"
+      data-lang={lang}
+      className="flex w-72"
+    >
+      <Command size={size.row} className="[--ok-command-list-height:14rem]">
+        <CommandInput aria-label={`Command ${size.name}`} />
+        <CommandList>
+          <CommandGroup>
+            <CommandItem value="one">
+              <CommandItemIcon>
+                <Icon icon={DownloadIcon} />
+              </CommandItemIcon>
+              {words.label}
+            </CommandItem>
+            <CommandItem value="two" shortcut="mod+p">
+              {words.option}
+              <CommandShortcut />
+            </CommandItem>
+            <CommandItem value="three" destructive>
+              {words.tag}
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    </div>
+  );
+}
+
+function TriggerMenuRows({ lang, size }: { lang: Lang; size: RowSize }) {
+  const people = OPTIONS[lang].map((label) => ({ value: label, label }));
+  return (
+    <div
+      lang={lang}
+      data-rows={size.name}
+      data-rows-kind="trigger-menu"
+      data-lang={lang}
+      className="flex"
+    >
+      <TriggerMenu size={size.field} triggers={[{ char: "@", items: people }]}>
+        <TriggerMenuInput aria-label={`Trigger menu ${size.name}`} placeholder="@" />
+      </TriggerMenu>
+    </div>
+  );
+}
+
+function RowLists({ lang }: { lang: Lang }) {
+  return (
+    <div className="flex flex-wrap items-start gap-3">
+      {ROW_SIZES.map((size) => (
+        <MenuRows key={`menu-${size.name}`} lang={lang} size={size} />
+      ))}
+      {ROW_SIZES.map((size) => (
+        <TriggerMenuRows key={`trigger-menu-${size.name}`} lang={lang} size={size} />
+      ))}
+      {ROW_SIZES.map((size) => (
+        <CommandRows key={`command-${size.name}`} lang={lang} size={size} />
       ))}
     </div>
   );
@@ -319,6 +488,7 @@ export function Fixtures() {
           <div className="flex flex-col gap-3">
             <h3 className="text-sm text-muted-foreground">List rows</h3>
             <Rows lang={lang} />
+            <RowLists lang={lang} />
           </div>
         </section>
       ))}
