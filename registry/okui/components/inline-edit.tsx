@@ -224,7 +224,7 @@ const ROOT_SIZE: Record<Size, string> = {
 // button sets the height, and the field stretches to the same box with the same text.
 const FIELD_FIT =
   "h-auto min-h-0 w-full self-stretch text-[length:inherit] md:text-[length:inherit] font-[weight:inherit] leading-[inherit]";
-const TEXT_FIT = "py-0 pb-0.5";
+const TEXT_FIT = "py-0";
 
 // The same three looks as Input, drawn on the button as far as it needs them: `bare` has no box.
 const VIEW_VARIANT: Record<Variant, string> = {
@@ -665,7 +665,7 @@ function InlineEdit({
           className={cn(
             "ok-text relative flex w-full min-w-0 border border-transparent text-start text-foreground",
             look.box,
-            multiline ? cn("items-start", look.area) : "items-center pb-0.5",
+            multiline ? cn("items-start", look.area) : "items-center",
             room && FIELD_ROOM,
             variant === "bare" && "border-0 px-0",
             disabled && "opacity-50",
@@ -695,7 +695,7 @@ function InlineEdit({
             "group/view ok-text ok-focus-ring relative flex w-full min-w-0 cursor-text border border-transparent bg-transparent text-start text-foreground [--ok-edge:var(--border-strong,var(--border))]",
             "transition-[background-color,border-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
             look.box,
-            multiline ? cn("items-start", look.area) : "items-center pb-0.5",
+            multiline ? cn("items-start", look.area) : "items-center",
             VIEW_VARIANT[variant],
             room && FIELD_ROOM,
           )}

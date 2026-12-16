@@ -140,6 +140,8 @@ export function readSamples(mode: string): SampleGeometry[] {
     return box;
   };
 
+  const boxKey = (data: DOMStringMap) => `${data.geo}/${data.size}/${data.lang}`;
+
   const results: SampleGeometry[] = [];
   for (const sample of document.querySelectorAll<HTMLElement>("[data-geo]")) {
     const selector = sample.dataset.box;
@@ -147,6 +149,8 @@ export function readSamples(mode: string): SampleGeometry[] {
     if (!box) continue;
     const rect = box.getBoundingClientRect();
     const texts = textsOf(box);
+    // The spec finds the box again by this, to read its pixels (the `centered` check).
+    box.setAttribute("data-geo-box", boxKey(sample.dataset));
 
     // An icon sits level in its control, so its top is read from the control. Across, it is read from
     // the button it is in (a chip's remove button, the half of a split button) or else from the
