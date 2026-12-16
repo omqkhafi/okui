@@ -87,6 +87,18 @@ Each ring has a pattern of its own, with `span` set to its arc, so it fades in f
 
 <ComponentPreview name="dither/dither-flat" />
 
+## Accessibility {/* #accessibility */}
+
+- A dither is decoration in a drawing that a screen reader skips. Keep a tooltip, a legend or labels for the values.
+- Sparse regions can fall under useful contrast. Keep the `tint` of an area or a bar, or raise it, when the shape must be read.
+- The cells of a chart are one SVG path, so a small `cell` on a large shape draws a great many squares. Keep it at 2 or more.
+
+## RTL {/* #rtl */}
+
+- The `dither` of an `Area` or a bar follows the chart: horizontal bars stay dense at their value end, which is on the left in a right-to-left page.
+- A `direction` of `left` or `right` on a `DitherPattern` is physical and does not turn with the page.
+- A pie chart mirrors its drawing, and its dither with it. A ring chart mirrors its arcs but not a dither, so turn an `angular` one yourself, as the rings example does in a right-to-left page.
+
 ## API reference {/* #api */}
 
 ### The dither option {/* #api-option */}
@@ -139,14 +151,12 @@ On a bar, `dither` takes the place of `pattern` and `gradient`, and only the `ba
 
 Each pattern has `data-slot="dither-pattern"`.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- A dither is decoration in a drawing that a screen reader skips. Keep a tooltip, a legend or labels for the values.
-- Sparse regions can fall under useful contrast. Keep the `tint` of an area or a bar, or raise it, when the shape must be read.
-- The cells of a chart are one SVG path, so a small `cell` on a large shape draws a great many squares. Keep it at 2 or more.
+### How do I dither an area or a bar? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+An Area and the series of a BarChart take dither themselves, with true or with options. Install this item only for a fill of your own, with DitherPattern.
 
-- The `dither` of an `Area` or a bar follows the chart: horizontal bars stay dense at their value end, which is on the left in a right-to-left page.
-- A `direction` of `left` or `right` on a `DitherPattern` is physical and does not turn with the page.
-- A pie chart mirrors its drawing, and its dither with it. A ring chart mirrors its arcs but not a dither, so turn an `angular` one yourself, as the rings example does in a right-to-left page.
+### Why does DitherPattern need an id? {/* #faq-2 */}
+
+It renders an SVG pattern definition, so a fill points at it with url(#id). With colors there is one pattern for each color, with ids that end in 0, 1 and so on.

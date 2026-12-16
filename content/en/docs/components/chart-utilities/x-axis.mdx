@@ -68,6 +68,16 @@ With no date pill the label of the active row takes `activeLabelColor`. The acti
 
 <ComponentPreview name="chart/x-axis-static" />
 
+## Accessibility {/* #accessibility */}
+
+- The labels are hidden from a screen reader. The x values reach it through the chart's summary, the announcement of each point and the hidden data table.
+- Those are written by the chart's `formatX`, not by the axis. `format` and `labels` change what is seen only, so set `formatX` on the chart to change both.
+- The reaction of the labels follows the keyboard as it follows the pointer.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the first row is at the right and time runs toward the left, and the labels and their reaction mirror with it. Dates and numbers are written in the language of the page, with Western digits.
+
 ## API reference {/* #api */}
 
 ### XAxis {/* #api-x-axis */}
@@ -91,12 +101,12 @@ With no date pill the label of the active row takes `activeLabelColor`. The acti
 
 Labels are colored by `--chart-label`, the muted foreground of the theme by default. Change that variable, not a text class, and the `highlight` blend starts from the same color.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The labels are hidden from a screen reader. The x values reach it through the chart's summary, the announcement of each point and the hidden data table.
-- Those are written by the chart's `formatX`, not by the axis. `format` and `labels` change what is seen only, so set `formatX` on the chart to change both.
-- The reaction of the labels follows the keyboard as it follows the pointer.
+### How many labels does the x axis draw? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+As many rows as fit, spread evenly from the first to the last. Set numTicks for a number of your own, or one for each width of the chart.
 
-Nothing to set. In a right-to-left page the first row is at the right and time runs toward the left, and the labels and their reaction mirror with it. Dates and numbers are written in the language of the page, with Western digits.
+### Does the x axis need a margin? {/* #faq-2 */}
+
+No. The axis reserves its own room under the plot.

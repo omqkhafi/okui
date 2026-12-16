@@ -5,7 +5,6 @@ import { readdirSync, readFileSync } from "node:fs";
 import {
   CHART_CHIP,
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
 } from "../../registry/okui/lib/chart-core";
@@ -22,10 +21,6 @@ const PHYSICAL =
 
 const surfaces: Array<[string, string]> = [
   ["float", CHART_FLOAT],
-  ...Object.entries(CHART_FLOAT_LOOK).map(([name, value]): [string, string] => [
-    `float ${name}`,
-    value,
-  ]),
   ["chip", CHART_CHIP],
 ];
 
@@ -35,21 +30,26 @@ describe("chart floating surfaces", () => {
     expect(value).not.toMatch(PHYSICAL);
   });
 
-  test("the card is the popover: its fill, text, corner and edge are tokens", () => {
+  test("the card is the overlay surface: its fill, text, corner and shadow are tokens", () => {
     expect(CHART_FLOAT).toContain("--chart-tooltip-foreground,var(--popover-foreground)");
     expect(CHART_FLOAT).toContain("rounded-(--ok-radius-surface)");
-    expect(CHART_FLOAT).toContain("--border-strong");
-    for (const look of Object.values(CHART_FLOAT_LOOK)) {
-      expect(look).toContain("--chart-tooltip-background,var(--popover)");
-    }
+    expect(CHART_FLOAT).toContain("--chart-tooltip-background,var(--ok-surface-float)");
   });
 
-  test("each look of the fields draws the card as the Popover does", () => {
-    expect(CHART_FLOAT_LOOK.outline).toContain("border-(--ok-edge)");
-    expect(CHART_FLOAT_LOOK.soft).toContain("border-transparent");
-    expect(CHART_FLOAT_LOOK.soft).toMatch(/shadow-(?:md|lg|xl)/);
-    expect(CHART_FLOAT_LOOK.bare).toContain("border-transparent");
-    expect(CHART_FLOAT_LOOK.bare).toContain("shadow-none");
+  test("the card is flat: shadow-lg and no edge of its own, one back under more contrast", () => {
+    expect(CHART_FLOAT).toMatch(/(?:^|\s)shadow-lg(?:\s|$)/);
+    expect(CHART_FLOAT).not.toMatch(
+      /(?:^|\s)(?:border|border-\S+|shadow-(?:none|xs|sm|md|xl))(?:\s|$)/,
+    );
+    expect(CHART_FLOAT).toContain("ok-edge-contrast");
+  });
+
+  test("a chart has one tooltip surface: no look map is left in chart-core or in a chart", () => {
+    const files = readdirSync(COMPONENTS).filter((name) => /chart/.test(name));
+    for (const file of files) {
+      const source = readFileSync(`${COMPONENTS}/${file}`, "utf8");
+      expect(`${file}: ${/CHART_FLOAT_LOOK/.test(source)}`).toBe(`${file}: false`);
+    }
   });
 
   test("the chip is the inverse pair of the theme, in the corner of its surfaces", () => {
@@ -59,12 +59,12 @@ describe("chart floating surfaces", () => {
   });
 
   test("the card wraps its text, and a value keeps to one line", () => {
-    expect(CHART_FLOAT).toMatch(/max-w-\[min\(24rem,calc\(100vw-2rem\)\)\]/);
+    expect(CHART_FLOAT).toContain("max-w-(--ok-chart-tooltip-max)");
     expect(CHART_FLOAT).toContain("whitespace-normal");
     expect(CHART_FLOAT).toContain("break-words");
     expect(CHART_FLOAT).not.toContain("nowrap");
     expect(CHART_FLOAT_TEXT).toContain("min-w-0");
-    expect(CHART_FLOAT_TEXT).toContain("[overflow-wrap:anywhere]");
+    expect(CHART_FLOAT_TEXT).toContain("wrap-anywhere");
     expect(CHART_FLOAT_VALUE).toContain("shrink-0");
     expect(CHART_FLOAT_VALUE).toContain("whitespace-nowrap");
   });
@@ -87,10 +87,7 @@ describe("chart floating surfaces", () => {
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       const source = readFileSync(`${COMPONENTS}/${file}`, "utf8");
-      // The brush window is drawn in the plot, not floated above it: its handles keep their own edge.
-      if (file !== "chart-brush.tsx") {
-        expect(`${file}: ${/--ok-edge:/.test(source)}`).toBe(`${file}: false`);
-      }
+      expect(`${file}: ${/--ok-edge:/.test(source)}`).toBe(`${file}: false`);
       expect(`${file}: ${LITERAL.test(source.replace(/\/\/.*$/gm, ""))}`).toBe(`${file}: false`);
     }
   });

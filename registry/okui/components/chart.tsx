@@ -6,8 +6,6 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { CHART_GLASS_CLASS, ChartGlass } from "@/components/okui/chart-glass";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   LOAD_STEPS,
@@ -24,10 +22,11 @@ import {
 import type { ChartSpring, LoadPhase } from "@/lib/okui/chart-motion";
 import {
   CHART_CHIP,
+  CHART_CHIP_BOX,
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
+  CHART_TICK,
   DEFAULT_Y_AXIS_ID,
   blendColumns,
   blendDomains,
@@ -68,6 +67,7 @@ import {
   type XValue,
   type YDomain,
 } from "@/lib/okui/chart-core";
+import { controlSize } from "@/lib/okui/control";
 import { DURATION_MS, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
@@ -438,8 +438,8 @@ type ChartProps = {
   /** The share of a category's slot left empty, for a band axis. */
   bandPadding?: number;
   /**
-   * Puts the chart on a surface like a Card: its background, edge, corner radius and a little padding
-   * round the plot, axes, tooltip and legend, in the look of the page. Off by default, so the chart is
+   * Puts the chart on a raised surface like a Card: its fill, `shadow-md`, corner radius and a little padding
+   * round the plot, axes and legend. Off by default, so the chart is
    * transparent and takes the width its parent gives it, which suits a card of your own.
    */
   surface?: boolean;
@@ -504,6 +504,13 @@ type ChartProps = {
   | { "aria-labelledby": string; "aria-label"?: string }
 );
 
+// The series reveal as a clip that opens from the start edge to the end edge. The clip leaves 12px of
+// room round the plot so a stroke, a dot or a glow at the edge is not cut, and a clip-path has no
+// utility, so it is a style that follows the state and the direction.
+const REVEAL_OPEN = "inset(-12px)";
+const REVEAL_SHUT = "inset(-12px 100% -12px -12px)";
+const REVEAL_SHUT_RTL = "inset(-12px -12px -12px 100%)";
+
 const DEFAULT_ASPECT = 2;
 const SLOT_NAMES: ChartSlot[] = [
   "grid",
@@ -555,7 +562,6 @@ function Chart(props: ChartProps) {
     children,
   } = props;
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag, timeZone), [tag, timeZone]);
@@ -1196,9 +1202,7 @@ function Chart(props: ChartProps) {
         aria-busy={loading || undefined}
         className={cn(
           "ok-text relative flex w-full min-w-0 flex-col gap-3",
-          // The same look as the default Card: its fill, edge, radius and shadow, and a padding of 16 px.
-          surface ? `${CHART_SURFACE} ${SURFACE_LOOK[look]}` : "text-foreground",
-          surface && depth && SURFACE_DEPTH[look],
+          surface ? CHART_SURFACE : "text-foreground",
           className,
         )}
         style={style}
@@ -1223,7 +1227,7 @@ function Chart(props: ChartProps) {
                   <g
                     style={{
                       opacity: loading ? 1 : 0,
-                      transition: `opacity ${LOAD_STEPS.exit}ms cubic-bezier(0.85, 0, 0.15, 1)`,
+                      transition: `opacity ${LOAD_STEPS.exit}ms var(--ok-chart-reveal-ease)`,
                     }}
                   >
                     <LoadingLine style={loadingStyle} />
@@ -1235,12 +1239,13 @@ function Chart(props: ChartProps) {
                   data-revealed={revealed || !animate ? "" : undefined}
                   className={cn(
                     animate &&
-                      (rtl
-                        ? "[clip-path:inset(-12px_-12px_-12px_100%)] data-revealed:[clip-path:inset(-12px)]"
-                        : "[clip-path:inset(-12px_100%_-12px_-12px)] data-revealed:[clip-path:inset(-12px)]"),
-                    animate &&
-                      "transition-[clip-path] duration-[1100ms] ease-[cubic-bezier(0.85,0,0.15,1)] motion-reduce:transition-none motion-reduce:duration-0",
+                      "transition-[clip-path] duration-(--ok-chart-reveal-dur) ease-(--ok-chart-reveal-ease) motion-reduce:transition-none motion-reduce:duration-0",
                   )}
+                  style={
+                    animate
+                      ? { clipPath: revealed ? REVEAL_OPEN : rtl ? REVEAL_SHUT_RTL : REVEAL_SHUT }
+                      : undefined
+                  }
                 />
                 <g ref={slotRefs.overlay} data-layer="overlay" />
               </g>
@@ -1316,7 +1321,7 @@ function PlaceholderLabel({ text }: { text: React.ReactNode }) {
       onTransitionEnd={() => {
         if (!shown) setLast(null);
       }}
-      className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-sm text-muted-foreground transition-[opacity,translate,filter] duration-(--ok-dur-modal) ease-(--ok-ease-out) motion-reduce:transition-none"
+      className="pointer-events-none absolute inset-0 z-(--ok-z-sticky) flex items-center justify-center text-sm text-muted-foreground transition-[opacity,translate,filter] duration-(--ok-dur-modal) ease-(--ok-ease-out) motion-reduce:transition-none"
       style={
         shown
           ? undefined
@@ -1506,10 +1511,12 @@ function inner<T>(ticks: readonly T[], hide: boolean): T[] {
 }
 
 /**
- * The surface of a chart is the `Card`: its radius, edge, padding of 16 px (the `sm` size) and text color,
- * and the fill, edge and shadow of the look the nearest `FieldLookProvider` sets, `soft` by default.
+ * The panel a chart sits on is a raised surface, like the Card's: the raised fill set off by `shadow-md`
+ * and no edge (`ok-edge-contrast` gives one back under more contrast and in forced colors), with the
+ * space of a `sm` card. It is the only shadow of the stack: nothing inside the chart draws its own.
  */
-const CHART_SURFACE = "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground";
+const CHART_SURFACE =
+  "ok-edge-contrast rounded-(--ok-radius-surface-lg) bg-(--ok-surface-raised) p-(--ok-space-inset-md) text-card-foreground shadow-md";
 
 // A stroke that is clear at both ends and the line color, at full strength between. A line has no height, so the
 // gradient is in the plot's own units, not the line's box.
@@ -1567,7 +1574,7 @@ function GridRow({
       strokeDasharray={dasharray}
       style={{
         opacity: gone || !armed ? 0 : 1,
-        transition: `opacity ${DURATION_MS.menu}ms ease-out`,
+        transition: `opacity ${DURATION_MS.menu}ms var(--ok-ease-out)`,
       }}
       className="motion-reduce:transition-none"
     />
@@ -1677,8 +1684,9 @@ function Grid({
 
 // --- Axes ------------------------------------------------------------------------------------------
 
-const AXIS_LABEL =
-  "text-[0.6875rem] leading-none whitespace-nowrap text-(color:--chart-label,var(--muted-foreground)) tabular-nums";
+// A tick or an axis label: the 2xs step of the type scale (11px) and its Arabic leading, through `ok-text`.
+// The box is the line's height, so an anchor centers it on its point (`-translate-y-1/2`) in either script.
+const AXIS_LABEL = `${CHART_TICK} whitespace-nowrap text-(color:--chart-label,var(--muted-foreground)) tabular-nums`;
 
 /** A label placed by its anchor: a box with no width at an offset along the inline axis, so the label grows from it whichever way the page reads. */
 function ChartAnchor({
@@ -1831,8 +1839,9 @@ function XAxis({
             <ChartAnchor
               key={`${tick.x}-${tick.label}`}
               inline={inline(tick.x)}
-              top={box.y + innerHeight + 10}
+              top={box.y + innerHeight + 16}
               align="center"
+              className="-translate-y-1/2"
             >
               <bdi
                 className={cn(AXIS_LABEL, labelClassName)}
@@ -1849,7 +1858,8 @@ function XAxis({
                           nearbyLabelColor,
                         )
                       : undefined,
-                  transition: "opacity 0.4s ease-in-out, color 0.2s ease-out",
+                  transition:
+                    "opacity 0.4s var(--ok-ease-in-out), color var(--ok-dur-base) var(--ok-ease-out)",
                 }}
               >
                 {text}
@@ -1880,7 +1890,7 @@ function Fade({
       className="inline-flex motion-reduce:transition-none"
       style={{
         opacity: show && armed ? 1 : 0,
-        transition: `opacity ${DURATION_MS.menu}ms ease-out ${show ? delay : 0}ms`,
+        transition: `opacity ${DURATION_MS.menu}ms var(--ok-ease-out) ${show ? delay : 0}ms`,
       }}
     >
       {children}
@@ -1970,8 +1980,9 @@ function YAxis({
           <ChartAnchor
             key={tick}
             inline={side === "start" ? margin.start - 8 : margin.start + innerWidth + 8}
-            top={box.y + scale(tick) - 6}
+            top={box.y + scale(tick)}
             align={side === "start" ? "end" : "start"}
+            className="-translate-y-1/2"
           >
             <Fade show={!gone} animateIn={entering >= 0} delay={Math.max(0, entering) * 40}>
               <bdi
@@ -1980,7 +1991,7 @@ function YAxis({
                 style={{
                   color: tintOf(tick),
                   opacity: clear(tick),
-                  transition: "opacity 0.4s ease-in-out",
+                  transition: "opacity 0.4s var(--ok-ease-in-out)",
                 }}
               >
                 {text}
@@ -2557,7 +2568,6 @@ function TooltipBody({
     useChart();
   const { formatValue } = useChart();
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
   const reduced = usePrefersReducedMotion();
   // The card wraps its text, so its size is only known once it is drawn: it is measured, and the card is
   // kept inside the chart, on the side of the crosshair it fits, whatever it holds.
@@ -2699,13 +2709,13 @@ function TooltipBody({
         <span
           aria-hidden="true"
           data-slot="chart-tooltip"
-          className="absolute z-20 flex w-max motion-reduce:transition-none"
+          className="absolute z-(--ok-z-float) flex w-max motion-reduce:transition-none"
           style={{
             insetInlineStart: anchor,
             top,
             transform: `translateX(calc(${sign * (12 - 24 * side + keep)}px - ${sign * side * 100}%))`,
             opacity: leaving ? 0 : 1,
-            transition: `opacity ${EXIT_MS}ms ease-out`,
+            transition: `opacity ${EXIT_MS}ms var(--ok-ease-out)`,
           }}
         >
           {content ? (
@@ -2717,8 +2727,6 @@ function TooltipBody({
               ref={cardRef}
               className={cn(
                 CHART_FLOAT,
-                CHART_FLOAT_LOOK[look],
-                depth && LIT_EDGE[look],
                 "flex w-max min-w-40 flex-col gap-2 px-3 py-2 text-xs",
                 className,
               )}
@@ -2729,7 +2737,7 @@ function TooltipBody({
               }}
             >
               <ChartTooltipHeader>{headline}</ChartTooltipHeader>
-              {rows.length > 0 ? <span className="-mx-3 h-px bg-foreground/10" /> : null}
+              {rows.length > 0 ? <span className="-mx-3 h-px bg-(--ok-fill-2)" /> : null}
               {rows.map((row) => (
                 <span key={row.key ?? row.label} className="flex items-center gap-2">
                   <span
@@ -2750,7 +2758,7 @@ function TooltipBody({
                   />
                 </span>
               ))}
-              {point.notes.length > 0 ? <span className="-mx-3 h-px bg-foreground/10" /> : null}
+              {point.notes.length > 0 ? <span className="-mx-3 h-px bg-(--ok-fill-2)" /> : null}
               {point.notes.slice(0, TOOLTIP_NOTES).map((note, index) => (
                 <span key={index} className="flex items-start gap-2">
                   {note.icon ? <span className="mt-px shrink-0">{note.icon}</span> : null}
@@ -2801,14 +2809,14 @@ function TooltipBody({
             inline={pillAnchor}
             top={box.y + innerHeight + 4}
             align={pillAlign}
-            className="z-20"
+            className="z-(--ok-z-float)"
           >
             <span
               data-slot="chart-date-pill"
-              className="pointer-events-none z-20 motion-reduce:transition-none"
+              className="pointer-events-none z-(--ok-z-float) motion-reduce:transition-none"
               style={{
                 opacity: leaving ? 0 : 1,
-                transition: `opacity ${EXIT_MS}ms ease-out`,
+                transition: `opacity ${EXIT_MS}ms var(--ok-ease-out)`,
                 transform: datePillVelocity ? `scale(${swell.x}, ${swell.y})` : undefined,
               }}
             >
@@ -2818,7 +2826,8 @@ function TooltipBody({
                 <PillSurface
                   className={cn(
                     datePillVariant === "glass" ? CHART_GLASS_CLASS : CHART_CHIP,
-                    "block px-2.5 py-1 text-[0.6875rem] leading-none font-medium whitespace-nowrap",
+                    CHART_TICK,
+                    CHART_CHIP_BOX,
                     datePillClassName,
                   )}
                   style={datePillStyle}
@@ -2845,6 +2854,8 @@ type LegendProps = {
   className?: string;
 };
 
+const XS = controlSize("xs");
+
 /** One toggle for each series: pressed while the series is shown. Pointing at one brings its series forward. */
 function Legend({ position = "bottom", className }: LegendProps) {
   const { allSeries, hiddenKeys, toggleSeries, store } = useChart();
@@ -2870,9 +2881,15 @@ function Legend({ position = "bottom", className }: LegendProps) {
               onFocus={() => store.set({ focusKey: entry.dataKey })}
               onBlur={() => store.set({ focusKey: null })}
               className={cn(
-                "ok-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-(--ok-radius-control) px-2 py-1 text-xs text-foreground outline-transparent",
-                "transition-opacity duration-(--ok-dur-hover) motion-reduce:transition-none",
-                !shown && "opacity-50",
+                // A control of the `xs` size of the ladder (its height, padding and gap), in the 2xs type
+                // step; the fill is a step of the fill scale, washed by hover and press.
+                "ok-focus-ring ok-hover ok-press inline-flex cursor-pointer items-center rounded-(--ok-radius-control) text-foreground outline-transparent",
+                XS.height,
+                XS.px,
+                XS.gap,
+                CHART_TICK,
+                "transition-[opacity,background-color] duration-(--ok-dur-hover) motion-reduce:transition-none",
+                shown ? "bg-(--ok-fill-1)" : "opacity-(--ok-disabled-opacity)",
               )}
             >
               <span

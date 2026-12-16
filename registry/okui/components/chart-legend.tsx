@@ -5,15 +5,16 @@ import { Progress, ProgressIndicator, ProgressTrack } from "@ui-sdk/react/progre
 import * as React from "react";
 
 import { useLocale } from "@/hooks/okui/use-messages";
-import { createFormatters } from "@/lib/okui/chart-core";
+import { CHART_TICK, createFormatters } from "@/lib/okui/chart-core";
 import { cn } from "@/lib/utils";
 
-// The tokens a legend reads; each falls back to the theme's own.
+// What a legend reads: the chart's text colors, each falling back to the theme's own, and the steps of
+// the fill scale for the item under the pointer and the track of a bar.
 const TOKEN = {
-  foreground: "text-[color:var(--legend-foreground,var(--foreground))]",
-  mutedForeground: "text-[color:var(--legend-muted-foreground,var(--muted-foreground))]",
-  muted: "bg-[var(--legend-muted,var(--muted))]",
-  track: "bg-[var(--legend-track,var(--muted))]",
+  foreground: "text-(color:--chart-foreground,var(--foreground))",
+  mutedForeground: "text-(color:--chart-foreground-muted,var(--muted-foreground))",
+  muted: "bg-(--ok-fill-1)",
+  track: "bg-(--ok-fill-2)",
 } as const;
 
 type ChartLegendItemData = {
@@ -184,7 +185,7 @@ function ChartLegendItem({ className = "", children }: ChartLegendItemProps) {
   return (
     <div
       className={cn(
-        "cursor-pointer rounded-(--ok-radius-surface) px-2 py-1.5 transition-all duration-150 ease-out motion-reduce:transition-none",
+        "cursor-pointer rounded-(--ok-radius-surface) px-2 py-1.5 transition-[background-color,opacity] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
         isHovered && TOKEN.muted,
         className,
       )}
@@ -222,12 +223,12 @@ function ChartLegendMarker({ className = "h-2.5 w-2.5" }: ChartLegendMarkerProps
 ChartLegendMarker.displayName = "ChartLegendMarker";
 
 type ChartLegendLabelProps = {
-  /** A class name for the label. `text-sm font-medium` by default. */
+  /** A class name for the label. The 2xs step (11px) in medium weight by default. */
   className?: string;
 };
 
 /** The label of the item. */
-function ChartLegendLabel({ className = "text-sm font-medium" }: ChartLegendLabelProps) {
+function ChartLegendLabel({ className = `${CHART_TICK} font-medium` }: ChartLegendLabelProps) {
   const { item } = useChartLegendItem();
 
   return <span className={cn(TOKEN.foreground, className)}>{item.label}</span>;
@@ -308,7 +309,7 @@ function ChartLegendProgress({
       >
         <ProgressIndicator
           className={cn(
-            "block h-full rounded-full transition-all duration-500 motion-reduce:transition-none",
+            "block h-full rounded-full transition-all duration-(--ok-dur-slower) motion-reduce:transition-none",
             indicatorClassName,
           )}
           style={{ backgroundColor: item.color }}

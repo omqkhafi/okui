@@ -23,11 +23,10 @@ import * as React from "react";
 import { createPortal, flushSync } from "react-dom";
 
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
+import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_FLOAT,
-  CHART_FLOAT_LOOK,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   type ChartPalette,
@@ -256,9 +255,6 @@ type SankeyLayoutContextValue = {
   colorOf: (node: LaidNode, index: number) => string;
   /** A prefix for the ids the parts define in the document. */
   idPrefix: string;
-  /** The look of the page's fields, which the tooltip panel wears. */
-  look: "outline" | "soft" | "bare";
-  depth: boolean;
 };
 
 type SankeyContextValue = SankeyLayoutContextValue & {
@@ -345,8 +341,6 @@ type SankeyChartCoreProps = {
   colors?: string[];
   play: boolean;
   formatters: Formatters;
-  look: "outline" | "soft" | "bare";
-  depth: boolean;
   label?: string;
   labelledby?: string;
   describedby: string;
@@ -380,8 +374,6 @@ const SankeyChartCore = React.memo(function SankeyChartCore({
   colors,
   play,
   formatters,
-  look,
-  depth,
   label,
   labelledby,
   describedby,
@@ -593,8 +585,6 @@ const SankeyChartCore = React.memo(function SankeyChartCore({
     formatters,
     colorOf,
     idPrefix,
-    look,
-    depth,
   };
 
   return (
@@ -718,8 +708,6 @@ function SankeyChart({
                   hoveredNodeIndexProp={hoveredNodeIndex}
                   label={ariaLabel}
                   labelledby={ariaLabelledby}
-                  depth={depth}
-                  look={look}
                   margin={margin}
                   nodePadding={nodePadding}
                   nodeWidth={nodeWidth}
@@ -1894,8 +1882,6 @@ function SankeyTooltip({
     links,
     mousePos,
     rtl,
-    look,
-    depth,
     formatters,
   } = useSankey();
   const messages = useMessages();
@@ -1963,12 +1949,7 @@ function SankeyTooltip({
       containerHeight={height}
       containerWidth={width}
       key="tip"
-      panelClassName={cn(
-        CHART_FLOAT,
-        CHART_FLOAT_LOOK[look],
-        depth && LIT_EDGE[look],
-        "relative min-w-40",
-      )}
+      panelClassName={cn(CHART_FLOAT, "relative min-w-40")}
       panelStyle={panelStyle}
       reduced={reduced}
       rtl={rtl}

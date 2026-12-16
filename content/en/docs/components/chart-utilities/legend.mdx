@@ -76,6 +76,19 @@ Give the chart and the legend the same `hoveredIndex` and `onHoverChange`. Point
 
 <ComponentPreview name="chart-legend/legend-chart" />
 
+## Accessibility {/* #accessibility */}
+
+- `ChartLegend` is a group, named by `title` when there is one. Its labels and values are text, and the marks are hidden from a screen reader.
+- A progress bar is named by the label of its item.
+- Its rows are not controls: they are not in the tab order, and hovering is for the pointer only. Do not put anything in the hover state that cannot be read without it.
+- `Legend` is a group of toggle buttons, pressed while the series is shown. A hidden series is dimmed and struck through, and focusing a toggle brings its series forward as pointing does.
+- Color is what ties a row to its mark. Give the chart markers, dashes or patterns as well when color is not enough.
+
+## RTL {/* #rtl */}
+
+- Both legends follow the direction of the page: the mark sits at the start edge of a row and the value at the end edge, and a progress bar fills from the start.
+- Numbers and percentages are written in the language of the page, with Western digits. Your own `formatValue` decides for itself.
+
 ## API reference {/* #api */}
 
 ### ChartLegend {/* #api-chart-legend */}
@@ -128,15 +141,12 @@ Imported from `@/components/okui/chart`. One toggle for each series: turning one
 
 `ChartLegend` reads `--legend-foreground`, `--legend-muted-foreground`, `--legend-muted` for the hovered row and `--legend-track` for the progress track. Each falls back to the theme's own `--foreground`, `--muted-foreground` and `--muted`.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- `ChartLegend` is a group, named by `title` when there is one. Its labels and values are text, and the marks are hidden from a screen reader.
-- A progress bar is named by the label of its item.
-- Its rows are not controls: they are not in the tab order, and hovering is for the pointer only. Do not put anything in the hover state that cannot be read without it.
-- `Legend` is a group of toggle buttons, pressed while the series is shown. A hidden series is dimmed and struck through, and focusing a toggle brings its series forward as pointing does.
-- Color is what ties a row to its mark. Give the chart markers, dashes or patterns as well when color is not enough.
+### What is the difference between Legend and ChartLegend? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+Legend comes with Chart, goes inside a Line Chart or an Area Chart and lists their series as toggles by itself. ChartLegend is a list you compose from items, which stands anywhere on the page and can follow a pie or a ring chart.
 
-- Both legends follow the direction of the page: the mark sits at the start edge of a row and the value at the end edge, and a progress bar fills from the start.
-- Numbers and percentages are written in the language of the page, with Western digits. Your own `formatValue` decides for itself.
+### Does a hidden series leave the legend? {/* #faq-2 */}
+
+No. Its chip dims and its name is struck through, so it can be turned back on.

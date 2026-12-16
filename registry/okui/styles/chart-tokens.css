@@ -14,7 +14,7 @@
     --chart-background: var(--background);
     --chart-crosshair: var(--border-strong, var(--border));
     --chart-indicator-color: var(--border-strong, var(--border));
-    --chart-tooltip-background: var(--popover);
+    --chart-tooltip-background: var(--ok-surface-float, var(--popover));
     --chart-tooltip-foreground: var(--popover-foreground);
     --chart-tooltip-muted: var(--muted-foreground);
     --chart-brush-border: var(--border-strong, var(--border));
@@ -28,5 +28,11 @@
     --chart-scale-05: var(--primary);
     --chart-scale-mix: oklab;
     --chart-scale-pattern-color: var(--foreground);
+
+    /* The chart's own sizes and motion. Each is read by the chart frame and listed in the chart API table. */
+    --ok-chart-tooltip-max: min(24rem, calc(100vw - 2rem));
+    --ok-chart-note-max: min(14rem, calc(100vw - 2rem));
+    --ok-chart-reveal-dur: 1100ms;
+    --ok-chart-reveal-ease: cubic-bezier(0.85, 0, 0.15, 1);
   }
 }

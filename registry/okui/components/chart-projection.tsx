@@ -76,7 +76,7 @@ function TerminalMarker({
             cy={y}
             r={radius * 2}
             fill={paint}
-            className="animate-ping origin-center opacity-30 [transform-box:fill-box] motion-reduce:animate-none"
+            className="animate-ping origin-center opacity-30 transform-fill motion-reduce:animate-none"
           />
         ) : null}
         <circle cx={x} cy={y} r={radius} fill={fill ?? paint} />
@@ -371,7 +371,7 @@ function ProjectionExtras({
             x={end.x}
             y={end.y - 12}
             textAnchor="middle"
-            fontSize={12}
+            fontSize={11}
             fontWeight={500}
             className="tabular-nums"
             style={{ fill: endLabelColor ?? paint }}

@@ -151,9 +151,6 @@ const ALLOWED = [
     "components/announcement-bar.tsx": 1,
     "components/button.tsx": 2,
     "components/carousel.tsx": 1,
-    "components/chart-brush.tsx": 4,
-    "components/chart-projection.tsx": 1,
-    "components/chart.tsx": 4,
     "components/checkbox.tsx": 6,
     "components/choropleth-chart-marker.tsx": 3,
     "components/code-input.tsx": 4,
@@ -192,7 +189,6 @@ const ALLOWED = [
     "components/toast.tsx": 1,
     "components/tooltip.tsx": 2,
     "components/tree.tsx": 5,
-    "lib/chart-core.ts": 1,
     "lib/look-maps.ts": 8,
   }),
   ...listed("content", REASON.content, {
@@ -214,7 +210,6 @@ const ALLOWED = [
     "components/button.tsx": 1,
     "components/card.tsx": 1,
     "components/carousel.tsx": 2,
-    "components/chart-annotations.tsx": 1,
     "components/code-input.tsx": 1,
     "components/code.tsx": 3,
     "components/color-picker.tsx": 2,
@@ -263,7 +258,6 @@ const ALLOWED = [
     "components/trigger-menu.tsx": 2,
     "components/undo-toast.tsx": 1,
     "components/waterfall.tsx": 5,
-    "lib/chart-core.ts": 1,
     "lib/choice.ts": 1,
   }),
   ...listed(
@@ -275,7 +269,6 @@ const ALLOWED = [
   ),
   ...listed("color", REASON.color, {
     "components/bar-chart.tsx": 4,
-    "components/chart-legend.tsx": 2,
     "components/code-input.tsx": 2,
     "components/code.tsx": 1,
     "components/color-picker.tsx": 5,

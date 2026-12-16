@@ -512,7 +512,8 @@ describe("BarChart source", () => {
     const source = readFileSync(files[0]!, "utf8");
     expect(source).toContain("rounded-(--ok-radius-surface-lg)");
     // The tooltip card is the shared floating surface of chart-core (see chart-float.test.ts).
-    expect(source).toContain("CHART_FLOAT_LOOK[look.variant]");
+    expect(source).toContain("CHART_FLOAT,");
+    expect(source).not.toContain("CHART_FLOAT_LOOK");
     expect(source).not.toMatch(/rounded-(?:lg|md|xl|\[)/);
   });
 

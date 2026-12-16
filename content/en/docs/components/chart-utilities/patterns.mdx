@@ -67,6 +67,16 @@ Every preset is painted in one color. A base name repeats every 6 pixels, a `-sp
 
 <ComponentPreview name="patterns/patterns-custom" />
 
+## Accessibility {/* #accessibility */}
+
+- A pattern tells series apart for readers who cannot tell their colors apart. It is part of the drawing, which a screen reader skips, so each series still needs its label.
+- Legends and tooltips mark a series by its color, not by its pattern. Name the parts near the chart when the pattern is what tells them apart.
+- Keep the pattern's color in contrast with the card behind it, and avoid a dense pattern under text.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The artwork of a pattern is not mirrored by the direction of the page. A pie chart mirrors its whole drawing, so a pattern inside it is mirrored with it.
+
 ## API reference {/* #api */}
 
 ### PatternPreset {/* #api-pattern-preset */}
@@ -120,12 +130,12 @@ Every preset is painted in one color. A base name repeats every 6 pixels, a `-sp
 
 `@/lib/okui/chart-fills` exports `PATTERN_PRESET_IDS`, which starts with `none`, `PATTERN_PRESETS`, the `{ id, family, size }` of each preset for a picker of your own, and `resolvePatternPresetId`, which turns an unknown id into `none`.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- A pattern tells series apart for readers who cannot tell their colors apart. It is part of the drawing, which a screen reader skips, so each series still needs its label.
-- Legends and tooltips mark a series by its color, not by its pattern. Name the parts near the chart when the pattern is what tells them apart.
-- Keep the pattern's color in contrast with the card behind it, and avoid a dense pattern under text.
+### Do I need this item to use a pattern preset? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+No. Many parts take a preset by name with nothing else to set up. Install this item for PatternPreset and PatternTile, when you want a fill of your own.
 
-Nothing to set. The artwork of a pattern is not mirrored by the direction of the page. A pie chart mirrors its whole drawing, so a pattern inside it is mirrored with it.
+### Why do patterns clash when a chart appears twice? {/* #faq-2 */}
+
+Pattern ids are global to the document. Build the id with useId() so each chart has its own.

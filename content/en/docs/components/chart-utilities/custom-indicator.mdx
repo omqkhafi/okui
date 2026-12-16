@@ -55,6 +55,17 @@ A short line for each series rises from the baseline to the active point. `useAc
 
 <ComponentPreview name="chart/custom-indicator-line" />
 
+## Accessibility {/* #accessibility */}
+
+- An indicator is decoration. The chart itself announces the active point and keeps a table of every value, so the mark needs no text.
+- It follows the keyboard with no extra work, because `activeIndex` and `useActivePoint` cover both.
+- Do not show a value only in your mark.
+- Turn its transition off for less motion, as the examples do with `motion-reduce:transition-none`.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The bars and the points an indicator is placed by are already mirrored in a right-to-left page, so the first category is at the right and each mark stays on its bar.
+
 ## API reference {/* #api */}
 
 ### BarChart overlay {/* #api-overlay */}
@@ -86,13 +97,12 @@ A short line for each series rises from the baseline to the active point. `useAc
 
 The built-in crosshair takes its color from `--chart-indicator-color`. Use the same variable, or a series color, so your mark follows the theme in light and dark.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- An indicator is decoration. The chart itself announces the active point and keeps a table of every value, so the mark needs no text.
-- It follows the keyboard with no extra work, because `activeIndex` and `useActivePoint` cover both.
-- Do not show a value only in your mark.
-- Turn its transition off for less motion, as the examples do with `motion-reduce:transition-none`.
+### Which charts take a custom indicator? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+A Bar Chart takes it through its overlay prop. A Line Chart or an Area Chart takes a part you write that reads the active point with useChart and draws into a layer with ChartPortal.
 
-Nothing to set. The bars and the points an indicator is placed by are already mirrored in a right-to-left page, so the first category is at the right and each mark stays on its bar.
+### Does a custom indicator change how the keyboard works? {/* #faq-2 */}
+
+No. The plot stays the one Tab stop and the arrow keys move between points. Only what is drawn for the active point changes.

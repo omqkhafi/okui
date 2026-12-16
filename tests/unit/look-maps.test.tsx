@@ -54,7 +54,6 @@ import { FunnelChart } from "../../registry/okui/components/funnel-chart";
 import { Gauge } from "../../registry/okui/components/gauge-chart";
 import { InlineEdit } from "../../registry/okui/components/inline-edit";
 import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
-import { Line, LineChart } from "../../registry/okui/components/line-chart";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../../registry/okui/components/menu";
 import { Menubar } from "../../registry/okui/components/menu";
@@ -459,13 +458,6 @@ add("empty state", {
 
 // ---- Charts (their surface follows the look) -------------------------------------------------------
 
-add("line chart surface", {
-  render: () => (
-    <LineChart data={data} aria-label="x" surface>
-      <Line dataKey="a" />
-    </LineChart>
-  ),
-});
 add("bar chart surface", {
   render: () => (
     <BarChart

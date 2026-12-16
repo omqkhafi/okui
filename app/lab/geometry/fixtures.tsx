@@ -5,12 +5,14 @@ import type { ReactNode } from "react";
 
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
+import { ChartTooltip, Grid, Legend, XAxis, YAxis } from "@/components/okui/chart";
 import { ConfirmButton } from "@/components/okui/confirm-button";
 import { DateInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
 import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import { Line, LineChart } from "@/components/okui/line-chart";
 import { Pagination } from "@/components/okui/pagination";
 import { ScrubInput } from "@/components/okui/scrub-input";
 import { Segmented } from "@/components/okui/segmented";
@@ -234,6 +236,32 @@ function Rows({ lang }: { lang: Lang }) {
   );
 }
 
+// The chart frame: a line chart on its panel, with its axes, its legend and its tooltip. The spec
+// measures the type of the ticks, the shadow of the panel and of the tooltip, and that nothing inside
+// the panel casts a shadow of its own. Fixed rows, so every view draws the same chart.
+const CHART_ROWS = Array.from({ length: 12 }, (_, index) => ({
+  date: new Date(Date.UTC(2026, index, 1)),
+  visits: Math.round(1200 + 260 * Math.sin(index / 2) + index * 40),
+  signups: Math.round(420 + 90 * Math.cos(index / 3) + index * 12),
+}));
+
+function ChartFrame() {
+  return (
+    <section aria-label="Chart frame" data-chart-frame className="flex max-w-2xl flex-col gap-3">
+      <h2 className="text-lg font-semibold">Chart frame</h2>
+      <LineChart data={CHART_ROWS} aria-label="Visits and signups" surface height={240}>
+        <Grid />
+        <Line dataKey="visits" label="Visits" />
+        <Line dataKey="signups" label="Signups" />
+        <XAxis />
+        <YAxis />
+        <ChartTooltip />
+        <Legend />
+      </LineChart>
+    </section>
+  );
+}
+
 // Every size of every control that takes one, side by side, in English and in Arabic. This is a lab
 // page: the geometry spec reads it in light and dark, left to right and right to left, and the
 // measured numbers are the review. Change the color mode and the direction in Preview settings.
@@ -270,6 +298,7 @@ export function Fixtures() {
           </div>
         </section>
       ))}
+      <ChartFrame />
     </main>
   );
 }

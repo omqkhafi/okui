@@ -62,11 +62,6 @@ const PUBLIC: { match: string; reason: string }[] = [
       "The fill steps 1 to 4 and the strong fill (rule 4), for a project's own parts and for components as they are reviewed.",
   },
   {
-    match: "--ok-surface-*",
-    reason:
-      "The four surfaces: sunken, page, raised, float. Components take them as they are reviewed.",
-  },
-  {
     match: "--ok-space-stack-*",
     reason:
       "Space between the things stacked in a surface, by step. Components take them as they are reviewed.",
@@ -84,14 +79,6 @@ const PUBLIC: { match: string; reason: string }[] = [
   {
     match: "--ok-ease-drawer",
     reason: "A curve of the motion scale (rule 9) that a project's own drawer or sheet can use.",
-  },
-  {
-    match: "--ok-ease-in-out",
-    reason: "A curve of the motion scale (rule 9) that a project's own movement can use.",
-  },
-  {
-    match: "--ok-disabled-opacity",
-    reason: "The one opacity of a disabled part (rule 8). Components take it as they are reviewed.",
   },
   {
     match: "--ok-dark",

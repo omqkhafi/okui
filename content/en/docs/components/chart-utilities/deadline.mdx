@@ -54,6 +54,16 @@ A `Deadline` and [Weekends](/docs/components/chart-utilities/weekends) behind an
 
 <ComponentPreview name="chart-reference/deadline-area" />
 
+## Accessibility {/* #accessibility */}
+
+- The line and the stretch are hidden from a screen reader. The `label` is real text and is read, so write one that says what is due and when.
+- The label of a `BarChart` deadline is part of the drawing and is not read: say the date in the chart's name or in the text near it.
+
+## RTL {/* #rtl */}
+
+- The stretch runs toward the end edge, which is the left in a right-to-left page, as time does.
+- The `label` sits on the end side of the line, and moves to the start side near the end edge.
+
 ## API reference {/* #api */}
 
 `Deadline` is exported from `@/components/okui/chart-reference`.
@@ -88,12 +98,12 @@ A `Deadline` and [Weekends](/docs/components/chart-utilities/weekends) behind an
 
 A `BarChart` takes a `deadline` prop instead, `{ date, label, key, utc }`: a dashed line at the start of that day's bar, with no filled stretch.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The line and the stretch are hidden from a screen reader. The `label` is real text and is read, so write one that says what is due and when.
-- The label of a `BarChart` deadline is part of the drawing and is not read: say the date in the chart's name or in the text near it.
+### What does a deadline do on a category axis? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+The line sits at the start of the first row on or after the date. On a date axis it sits at the date itself.
 
-- The stretch runs toward the end edge, which is the left in a right-to-left page, as time does.
-- The `label` sits on the end side of the line, and moves to the start side near the end edge.
+### What color is a deadline? {/* #faq-2 */}
+
+The theme's color for a loss, so it follows the mode and the accent without anything to set.

@@ -78,7 +78,7 @@ The root. It takes the props of Chart, the shell shared by every chart.
 | `animate`              | `boolean`                                                                | `true`            | Plays the lines in from the start edge. Reduced motion skips it.                                                                                                   |
 | `formatX`              | `(value, mode) => string`                                                | the language's    | How an x value is written, on an axis (`tick`) or in full (`label`).                                                                                               |
 | `formatValue`          | `(value, dataKey) => string`                                             | a number          | How a value is written in the axes, the tooltip and the table.                                                                                                     |
-| `surface`              | `boolean`                                                                | `false`           | Puts the chart on a Card-like surface: fill, edge, radius, shadow and 16 px of padding, in the look of the page. Off, the chart is transparent.                    |
+| `surface`              | `boolean`                                                                | `false`           | Puts the chart on a raised panel: the raised fill, `shadow-md`, the surface radius and 16 px of padding. Off, the chart is transparent.                            |
 | `palette`              | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`         | The colors a series takes when it has no `color`. `theme` is the theme's chart colors.                                                                             |
 | `colors`               | `string[]`                                                               | none              | Your own series colors by place. They win over `palette`.                                                                                                          |
 | `locale`, `timeZone`   | `string`                                                                 | page, `UTC`       | The language and the time zone of the numbers and dates.                                                                                                           |
@@ -451,7 +451,7 @@ The chart is transparent: no fill, edge, shadow or padding, and it takes the wid
 
 <ComponentPreview name="line-chart/in-card" />
 
-Pass `surface` for a chart that stands on its own. It gets the surface of a Card, in the variant of the page (outline, soft or bare), and the plot is sized inside its padding.
+Pass `surface` for a chart that stands on its own. It gets a raised panel: the raised fill set off by `shadow-md`, with no edge, and the plot is sized inside its padding. Nothing inside the panel draws a shadow of its own, and a person who asks for more contrast gets an edge back.
 
 <ComponentPreview name="line-chart/surface" />
 

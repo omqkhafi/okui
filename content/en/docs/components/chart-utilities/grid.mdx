@@ -79,6 +79,16 @@ For a chart whose card or border already frames it. `hideVerticalEdgeLines` does
 
 <ComponentPreview name="chart/grid-custom" />
 
+## Accessibility {/* #accessibility */}
+
+- The grid is decoration and is hidden from a screen reader, which gets the values from the hidden data table.
+- Do not rely on a highlighted line alone to say something: name it with a [Reference Area](/docs/components/chart-utilities/reference-area) line or in the chart's `description`.
+- The fade of rescaled lines and the loading pulse do not run for people who ask for less motion.
+
+## RTL {/* #rtl */}
+
+Nothing to set. Horizontal lines look the same in both directions, and vertical lines follow the rows, which run from the right in a right-to-left page.
+
 ## API reference {/* #api */}
 
 ### Grid {/* #api-grid */}
@@ -113,12 +123,12 @@ For a chart whose card or border already frames it. `hideVerticalEdgeLines` does
 
 The lines take `--chart-grid`, the border color of the theme by default, so a base or an accent colors them in light and dark. A change of the y range fades the lines that leave and the new ones in.
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The grid is decoration and is hidden from a screen reader, which gets the values from the hidden data table.
-- Do not rely on a highlighted line alone to say something: name it with a [Reference Area](/docs/components/chart-utilities/reference-area) line or in the chart's `description`.
-- The fade of rescaled lines and the loading pulse do not run for people who ask for less motion.
+### Why does a Bar Chart have no Grid part? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+A Bar Chart draws its own grid, set with its grid prop. Grid is for charts built on the shared Chart shell, such as a Line Chart or an Area Chart.
 
-Nothing to set. Horizontal lines look the same in both directions, and vertical lines follow the rows, which run from the right in a right-to-left page.
+### How do I follow another axis or add vertical lines? {/* #faq-2 */}
+
+Set yAxisId to follow another y axis, and vertical to add lines at the rows of the x axis.

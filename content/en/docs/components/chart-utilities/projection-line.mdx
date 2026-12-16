@@ -83,6 +83,17 @@ A forecast to a `target` at the horizon, as an S curve (`curve: "bezier"`), dott
 
 <ComponentPreview name="chart-projection/projection-line-solid-fill" />
 
+## Accessibility {/* #accessibility */}
+
+- The forecast is in the data table and is announced as the keyboard moves, under its `label`. Give it a label that says it is a forecast.
+- The dotted stroke tells it from the real values without color.
+- The goal line, the guides, the dots and the value at the horizon are hidden from a screen reader. Say the goal in the chart's `description`.
+
+## RTL {/* #rtl */}
+
+- In a right-to-left page the forecast runs from the last value toward the left, the end edge, with its guides and filled area.
+- The value at the horizon is written with Western digits, as the other numbers of the chart are.
+
 ## API reference {/* #api */}
 
 ### ProjectionLine {/* #api-projection-line */}
@@ -167,13 +178,12 @@ A dot, and with `ringGap` a ring round it, at the last value of a series.
 
 </PropsTable>
 
-## Accessibility {/* #accessibility */}
+## FAQ {/* #faq */}
 
-- The forecast is in the data table and is announced as the keyboard moves, under its `label`. Give it a label that says it is a forecast.
-- The dotted stroke tells it from the real values without color.
-- The goal line, the guides, the dots and the value at the horizon are hidden from a screen reader. Say the goal in the chart's `description`.
+### How is a forecast made? {/* #faq-1 */}
 
-## RTL {/* #rtl */}
+In two steps. projectSeries adds rows after the last one of your data and writes the forecast in them under a key of its own, then ProjectionLine draws that key.
 
-- In a right-to-left page the forecast runs from the last value toward the left, the end edge, with its guides and filled area.
-- The value at the horizon is written with Western digits, as the other numbers of the chart are.
+### Can I use it on a chart with a brush? {/* #faq-2 */}
+
+No. The new rows stretch the x axis to the horizon, so do not use a forecast on a chart that is zoomed with a brush.
