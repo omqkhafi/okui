@@ -27,6 +27,15 @@ export const DURATION_MS = {
   morphDelay: 30,
 } as const;
 
+// The base durations (`--ok-dur-instant` to `--ok-dur-slower`) the use-names above are measured against.
+export const DURATION_BASE_MS = {
+  instant: 80,
+  fast: 150,
+  base: 200,
+  slow: 300,
+  slower: 500,
+} as const;
+
 // The beat between the members of a group that arrives together, and the longest a whole run may take.
 export const STAGGER_STEP_MS = 30;
 export const STAGGER_MAX_MS = 300;

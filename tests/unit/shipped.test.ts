@@ -152,7 +152,10 @@ describe("shipped-file hygiene", () => {
   test("foundation.css utilities are exactly the ok-* set", () => {
     const source = readFileSync(`${shippedRoot}/styles/foundation.css`, "utf8");
     const names = [...source.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1]);
+    // `rounded-inner` is the one that is not named ok-*: it is a radius, and reads like the radius
+    // utilities beside it.
     expect(names.sort()).toEqual([
+      "ok-edge-contrast",
       "ok-flash",
       "ok-focus-ring",
       "ok-loader",
@@ -166,7 +169,16 @@ describe("shipped-file hygiene", () => {
       "ok-skeleton",
       "ok-skeleton-region",
       "ok-spinner",
+      "ok-step-2xl",
+      "ok-step-2xs",
+      "ok-step-3xl",
+      "ok-step-base",
+      "ok-step-lg",
+      "ok-step-sm",
+      "ok-step-xl",
+      "ok-step-xs",
       "ok-text",
+      "rounded-inner",
     ]);
   });
 

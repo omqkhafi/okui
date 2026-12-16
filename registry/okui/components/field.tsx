@@ -61,7 +61,7 @@ const FieldContext = React.createContext<FieldContextValue>({
 // `--ok-field-line` is the height of one line of the label, which a control beside it centers on.
 // Arabic text sets its own taller line (`ok-text`), so there the variable follows it.
 const fieldVariants = cva(
-  "group/field flex w-full gap-3 [--ok-field-line:1.25rem] [&:lang(ar)]:[--ok-field-line:calc(0.875rem*var(--ok-leading-ar))]",
+  "group/field flex w-full gap-3 [--ok-field-line:1.25rem] [&:lang(ar)]:[--ok-field-line:calc(0.875rem*var(--ok-leading-sm-ar))]",
   {
     variants: {
       orientation: {

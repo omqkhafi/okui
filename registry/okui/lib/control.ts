@@ -37,3 +37,62 @@ export const GROUP_SURFACE = [
 /** A control inside a group: the group draws the edge, the fill and the ring. */
 export const BARE_CONTROL =
   "min-w-0 flex-1 rounded-none border-0 bg-transparent shadow-none outline-none focus-visible:outline-none";
+
+export type ControlSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+
+type ControlBundle = Record<"height" | "px" | "gap" | "icon" | "text", string>;
+
+/**
+ * What a control of a size is made of, read from the `--ok-control-*` tokens: its height, side
+ * padding, the gap before an icon, the icon, and the text with its line. Written in full per size so
+ * Tailwind finds each class.
+ */
+const CONTROL_SIZE: Record<ControlSize, ControlBundle> = {
+  xs: {
+    height: "h-(--ok-control-xs)",
+    px: "px-(--ok-control-xs-px)",
+    gap: "gap-(--ok-control-xs-gap)",
+    icon: "[&_svg:not([class*='size-'])]:size-(--ok-control-xs-icon)",
+    text: "text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading)",
+  },
+  sm: {
+    height: "h-(--ok-control-sm)",
+    px: "px-(--ok-control-sm-px)",
+    gap: "gap-(--ok-control-sm-gap)",
+    icon: "[&_svg:not([class*='size-'])]:size-(--ok-control-sm-icon)",
+    text: "text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading)",
+  },
+  md: {
+    height: "h-(--ok-control-md)",
+    px: "px-(--ok-control-md-px)",
+    gap: "gap-(--ok-control-md-gap)",
+    icon: "[&_svg:not([class*='size-'])]:size-(--ok-control-md-icon)",
+    text: "text-(length:--ok-control-md-text) leading-(--ok-control-md-leading)",
+  },
+  lg: {
+    height: "h-(--ok-control-lg)",
+    px: "px-(--ok-control-lg-px)",
+    gap: "gap-(--ok-control-lg-gap)",
+    icon: "[&_svg:not([class*='size-'])]:size-(--ok-control-lg-icon)",
+    text: "text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading)",
+  },
+  xl: {
+    height: "h-(--ok-control-xl)",
+    px: "px-(--ok-control-xl-px)",
+    gap: "gap-(--ok-control-xl-gap)",
+    icon: "[&_svg:not([class*='size-'])]:size-(--ok-control-xl-icon)",
+    text: "text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading)",
+  },
+  "2xl": {
+    height: "h-(--ok-control-2xl)",
+    px: "px-(--ok-control-2xl-px)",
+    gap: "gap-(--ok-control-2xl-gap)",
+    icon: "[&_svg:not([class*='size-'])]:size-(--ok-control-2xl-icon)",
+    text: "text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading)",
+  },
+};
+
+/** The class bundle of a control size. */
+export function controlSize(size: ControlSize) {
+  return CONTROL_SIZE[size];
+}
