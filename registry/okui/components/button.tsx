@@ -33,6 +33,7 @@ import * as m from "motion/react-m";
 import * as React from "react";
 
 import { Icon } from "@/components/okui/icon";
+import { controlSize, type ControlSize } from "@/lib/okui/control";
 import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
@@ -43,10 +44,71 @@ import { DURATION, DURATION_MS, EASE_OUT, SPRING_SWAP } from "@/lib/okui/motion"
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
+// Component tokens (rule 13). `--ok-button-gap` and `--ok-button-icon` are the Button's two handles
+// on the size bundle: each size points them at its `--ok-control-<size>-gap` and `-icon`, so what is
+// built on a Button (the result slot, the spinner, a Hold Button's face, a Color Picker's header)
+// reads one name and follows the size. Written once here, in full, so Tailwind finds each class.
+const TOKENS: Record<ControlSize, string> = {
+  xs: "[--ok-radius-self:var(--ok-radius-control-xs)] [--ok-button-gap:var(--ok-control-xs-gap)] [--ok-button-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-radius-self:var(--ok-radius-control-sm)] [--ok-button-gap:var(--ok-control-sm-gap)] [--ok-button-icon:var(--ok-control-sm-icon)]",
+  md: "[--ok-button-gap:var(--ok-control-md-gap)] [--ok-button-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-radius-self:var(--ok-radius-control-lg)] [--ok-button-gap:var(--ok-control-lg-gap)] [--ok-button-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-radius-self:var(--ok-radius-control-xl)] [--ok-button-gap:var(--ok-control-xl-gap)] [--ok-button-icon:var(--ok-control-xl-icon)]",
+  "2xl":
+    "[--ok-radius-self:var(--ok-radius-control-2xl)] [--ok-button-gap:var(--ok-control-2xl-gap)] [--ok-button-icon:var(--ok-control-2xl-icon)]",
+};
+
+// The width of an icon-only size: it is as wide as it is high.
+const SQUARE: Record<ControlSize, string> = {
+  xs: "w-(--ok-control-xs)",
+  sm: "w-(--ok-control-sm)",
+  md: "w-(--ok-control-md)",
+  lg: "w-(--ok-control-lg)",
+  xl: "w-(--ok-control-xl)",
+  "2xl": "w-(--ok-control-2xl)",
+};
+
+// A side that holds an icon takes less padding, since the icon has air of its own. The trim is a
+// share of the size's `-px`, written per size so each keeps the space it has always had.
+const ICON_SIDE: Record<ControlSize, string> = {
+  xs: "has-data-[icon=inline-end]:pe-[calc(var(--ok-control-xs-px)*0.75)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-xs-px)*0.75)]",
+  sm: "has-data-[icon=inline-end]:pe-[calc(var(--ok-control-sm-px)*0.6)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-sm-px)*0.6)]",
+  md: "has-data-[icon=inline-end]:pe-[calc(var(--ok-control-md-px)*0.8)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-md-px)*0.8)]",
+  lg: "has-data-[icon=inline-end]:pe-[calc(var(--ok-control-lg-px)*0.8)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-lg-px)*0.8)]",
+  xl: "has-data-[icon=inline-end]:pe-[calc(var(--ok-control-xl-px)*5/6)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-xl-px)*5/6)]",
+  "2xl":
+    "has-data-[icon=inline-end]:pe-[calc(var(--ok-control-2xl-px)*0.75)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-2xl-px)*0.75)]",
+};
+
+// `stretch` adds space at the sides: the padding of a size times a factor, and the side that holds an
+// icon one step less. The factors are the 4, 5, 6, 7, 8 and 10 steps of the sides, taken from the
+// size's `-px`.
+const STRETCH: Record<ControlSize, string> = {
+  xs: "px-[calc(var(--ok-control-xs-px)*2)] has-data-[icon=inline-end]:pe-[calc(var(--ok-control-xs-px)*1.5)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-xs-px)*1.5)]",
+  sm: "px-[calc(var(--ok-control-sm-px)*2)] has-data-[icon=inline-end]:pe-[calc(var(--ok-control-sm-px)*1.6)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-sm-px)*1.6)]",
+  md: "px-[calc(var(--ok-control-md-px)*2.4)] has-data-[icon=inline-end]:pe-[calc(var(--ok-control-md-px)*2)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-md-px)*2)]",
+  lg: "px-[calc(var(--ok-control-lg-px)*2.8)] has-data-[icon=inline-end]:pe-[calc(var(--ok-control-lg-px)*2.4)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-lg-px)*2.4)]",
+  xl: "px-[calc(var(--ok-control-xl-px)*8/3)] has-data-[icon=inline-end]:pe-[calc(var(--ok-control-xl-px)*7/3)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-xl-px)*7/3)]",
+  "2xl":
+    "px-[calc(var(--ok-control-2xl-px)*2.5)] has-data-[icon=inline-end]:pe-[calc(var(--ok-control-2xl-px)*2)] has-data-[icon=inline-start]:ps-[calc(var(--ok-control-2xl-px)*2)]",
+};
+
 // The touch target of a size: the hit minimum, or the control itself where neighbors sit close.
 const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)";
 const HIT_DENSE =
   "pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)";
+
+/** A size with text: the whole bundle of the control size, the handles and the icon-side trim. */
+function labelled(size: ControlSize, hit: string) {
+  const { height, px, gap, icon, text } = controlSize(size);
+  return [height, px, gap, icon, text, TOKENS[size], ICON_SIDE[size], hit].join(" ");
+}
+
+/** An icon-only size: the bundle's height, as wide as high, and its icon. */
+function square(size: ControlSize, hit: string) {
+  const { height, gap, icon, text } = controlSize(size);
+  return [height, SQUARE[size], gap, icon, text, TOKENS[size], hit].join(" ");
+}
 
 // Button is flat in every variant: no border, no shadow, no depth. A fill tells the variants apart,
 // hover washes it, a press deepens the wash and scales it, and focus is the same outline on all.
@@ -54,15 +116,15 @@ const HIT_DENSE =
 const buttonVariants = cva(
   [
     "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap",
-    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium",
-    "gap-(--ok-btn-gap) ok-text outline-transparent",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium",
+    "ok-text outline-transparent",
     "data-disabled:opacity-50 disabled:pointer-events-none",
     CONTROL_FOCUS.soft,
     // No border is drawn; high contrast mode, which drops fills and shadows, gets one back.
     "forced-colors:border",
-    // One rule sizes every icon from the button's size token. An icon with its own size-* class wins.
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-btn-icon)",
-    "[--ok-spinner-size:var(--ok-btn-icon)]",
+    // Each size sizes its icons (below); an icon with its own size-* class wins.
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "[--ok-spinner-size:var(--ok-button-icon)]",
     // Touch: an invisible layer grows the hit area; each size sets its minimum below.
     "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
   ],
@@ -79,18 +141,18 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: `h-(--ok-control-md) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
-        xs: `[--ok-radius-self:var(--ok-radius-control-xs)] h-(--ok-control-xs) px-2 text-xs has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
-        sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) px-2.5 text-[0.8rem] has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
-        lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
-        xl: `[--ok-radius-self:var(--ok-radius-control-xl)] h-(--ok-control-xl) px-3 text-base has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] ${HIT}`,
-        "2xl": `[--ok-radius-self:var(--ok-radius-control-2xl)] h-(--ok-control-2xl) px-4 text-lg has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] ${HIT}`,
-        icon: `size-(--ok-control-md) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
-        "icon-xs": `[--ok-radius-self:var(--ok-radius-control-xs)] size-(--ok-control-xs) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.75rem] ${HIT_DENSE}`,
-        "icon-sm": `[--ok-radius-self:var(--ok-radius-control-sm)] size-(--ok-control-sm) [--ok-btn-gap:0.25rem] [--ok-btn-icon:0.875rem] ${HIT}`,
-        "icon-lg": `[--ok-radius-self:var(--ok-radius-control-lg)] size-(--ok-control-lg) [--ok-btn-gap:0.375rem] [--ok-btn-icon:1rem] ${HIT}`,
-        "icon-xl": `[--ok-radius-self:var(--ok-radius-control-xl)] size-(--ok-control-xl) [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.125rem] ${HIT}`,
-        "icon-2xl": `[--ok-radius-self:var(--ok-radius-control-2xl)] size-(--ok-control-2xl) [--ok-btn-gap:0.5rem] [--ok-btn-icon:1.25rem] ${HIT}`,
+        default: labelled("md", HIT),
+        xs: labelled("xs", HIT_DENSE),
+        sm: labelled("sm", HIT),
+        lg: labelled("lg", HIT),
+        xl: labelled("xl", HIT),
+        "2xl": labelled("2xl", HIT),
+        icon: square("md", HIT),
+        "icon-xs": square("xs", HIT_DENSE),
+        "icon-sm": square("sm", HIT),
+        "icon-lg": square("lg", HIT),
+        "icon-xl": square("xl", HIT),
+        "icon-2xl": square("2xl", HIT),
       },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
@@ -103,37 +165,13 @@ const buttonVariants = cva(
     compoundVariants: [
       // A link has no fill, so its tone is the color of its text alone.
       { tone: "success", variant: "link", className: "bg-transparent" },
-      // The side padding of each size when stretched; a side with an icon takes one step less.
-      {
-        stretch: true,
-        size: "xs",
-        className: "px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3",
-      },
-      {
-        stretch: true,
-        size: "sm",
-        className: "px-5 has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4",
-      },
-      {
-        stretch: true,
-        size: "default",
-        className: "px-6 has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5",
-      },
-      {
-        stretch: true,
-        size: "lg",
-        className: "px-7 has-data-[icon=inline-end]:pe-6 has-data-[icon=inline-start]:ps-6",
-      },
-      {
-        stretch: true,
-        size: "xl",
-        className: "px-8 has-data-[icon=inline-end]:pe-7 has-data-[icon=inline-start]:ps-7",
-      },
-      {
-        stretch: true,
-        size: "2xl",
-        className: "px-10 has-data-[icon=inline-end]:pe-8 has-data-[icon=inline-start]:ps-8",
-      },
+      // The side padding of each size when stretched.
+      { stretch: true, size: "xs", className: STRETCH.xs },
+      { stretch: true, size: "sm", className: STRETCH.sm },
+      { stretch: true, size: "default", className: STRETCH.md },
+      { stretch: true, size: "lg", className: STRETCH.lg },
+      { stretch: true, size: "xl", className: STRETCH.xl },
+      { stretch: true, size: "2xl", className: STRETCH["2xl"] },
     ],
     defaultVariants: {
       variant: "default",
@@ -465,7 +503,7 @@ function Morph({
               >
                 {/* The gap is padding on an inner box: on the slot itself it would keep six pixels
                     of width while the slot is closed, and the button would jump by that much. */}
-                <span className="grid items-center pe-(--ok-btn-gap)">
+                <span className="grid items-center pe-(--ok-button-gap)">
                   <AnimatePresence initial={false}>
                     <m.span
                       key={icon}
@@ -500,7 +538,7 @@ function Morph({
               <m.span
                 key={key}
                 ref={measure}
-                className="col-start-1 row-start-1 inline-flex w-max items-center justify-self-start gap-(--ok-btn-gap) whitespace-nowrap"
+                className="col-start-1 row-start-1 inline-flex w-max items-center justify-self-start gap-(--ok-button-gap) whitespace-nowrap"
                 initial={{ opacity: 0, y: move, filter: reduced ? "blur(0px)" : "blur(2px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{
@@ -606,14 +644,19 @@ function ButtonGroupText({
   render,
   ...props
 }: React.ComponentProps<"div"> & { render?: RenderProp }) {
+  const { px, gap, icon, text } = controlSize("md");
   return renderElement(
     "div",
     mergeProps(
       { "data-slot": "button-group-text" },
       {
         className: cn(
-          "flex min-h-(--ok-control-md) items-center gap-2 rounded-(--ok-radius-control) bg-secondary px-2.5 text-sm font-medium text-secondary-foreground ok-text",
-          "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "flex min-h-(--ok-control-md) items-center rounded-(--ok-radius-control) bg-secondary font-medium text-secondary-foreground ok-text",
+          px,
+          gap,
+          text,
+          icon,
+          "[&_svg]:pointer-events-none",
           className,
         ),
       },

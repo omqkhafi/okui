@@ -85,7 +85,12 @@ const MIN_BOX = {
   default: "min-w-(--ok-control-md)",
   lg: "min-w-(--ok-control-lg)",
 } as const;
-const WORD = { sm: "pe-2.5", default: "pe-3", lg: "pe-3.5" } as const;
+// The space after the word is the side padding of a Button of the same size.
+const WORD = {
+  sm: "pe-(--ok-control-sm-px)",
+  default: "pe-(--ok-control-md-px)",
+  lg: "pe-(--ok-control-lg-px)",
+} as const;
 
 // The open item is filled, so the word and the place you are at read together.
 const OPEN = "data-expanded:bg-foreground/10";

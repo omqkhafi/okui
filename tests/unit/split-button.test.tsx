@@ -44,7 +44,17 @@ describe("split button", () => {
       </SplitButton>,
     );
     expect(html.match(/data-variant="secondary"/g)).toHaveLength(2);
-    expect(buttons(html)[1]).toContain("size-(--ok-control-sm)");
+    expect(buttons(html)[1]).toContain("h-(--ok-control-sm) w-(--ok-control-sm)");
+  });
+
+  test("the menu half balances the group's 1px seam, so its icon sits on whole pixels", () => {
+    const html = renderToStaticMarkup(
+      <SplitButton items={ITEMS} size="sm">
+        Publish
+      </SplitButton>,
+    );
+    expect(buttons(html)[0]).not.toContain("pe-px");
+    expect(buttons(html)[1]).toContain("not-forced-colors:pe-px");
   });
 
   test("disabled and a controlled loading close the menu button", () => {

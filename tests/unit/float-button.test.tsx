@@ -22,7 +22,7 @@ describe("FloatButton", () => {
     expect(html).toContain("end-(--ok-float-x)");
     expect(html).toContain("rounded-[var(--ok-radius-self,var(--ok-radius-control))]");
     expect(html).not.toContain("rounded-(--ok-radius-full)");
-    expect(html).toContain("size-(--ok-control-2xl)");
+    expect(html).toContain("h-(--ok-control-2xl) w-(--ok-control-2xl)");
     expect(html).not.toContain("aria-expanded");
   });
 

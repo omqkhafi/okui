@@ -338,7 +338,7 @@ function HoldButton({
               key={face.phase}
               data-slot={face.phase === shown ? "hold-button-face" : undefined}
               className={cn(
-                "inline-flex items-center justify-center gap-(--ok-btn-gap) [grid-area:1/1]",
+                "inline-flex items-center justify-center gap-(--ok-button-gap) [grid-area:1/1]",
                 face.phase !== shown && "invisible",
               )}
             >
