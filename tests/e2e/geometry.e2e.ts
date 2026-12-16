@@ -8,17 +8,19 @@ import {
   type RowGeometry,
   type SampleGeometry,
 } from "../../scripts/looks/geometry";
-import { open } from "./helpers";
+import { MODES, openPage } from "../../scripts/looks/measure";
+import { open, textInkOffsets } from "./helpers";
 
 // The size ladders, measured on /lab/geometry before components move to them: control heights against
-// `--ok-control-*`, where the text sits, the icon boxes, text that is cut off, and the rows of a list
-// against `--ok-row-*`. The page is read in light and dark, LTR and RTL, English and Arabic.
+// `--ok-control-*`, where the text sits (on the baseline of a Button's, and in the middle of its box),
+// the icon boxes, text that is cut off, and the rows of a list against `--ok-row-*`. The page is read
+// in light and dark, LTR and RTL, English and Arabic.
 //
 // Each check has a list of what fails today, by component and size. The spec is green with them, and a
 // component PR that fixes a size removes its entry: an entry that passes fails the spec until it is
 // removed, so a list only ever shrinks. A sample fails if it fails in any of the eight views.
 
-type Check = "height" | "baseline" | "icons" | "clipped" | "rows";
+type Check = "height" | "baseline" | "centered" | "icons" | "clipped" | "rows";
 type Known = Record<string, readonly string[]>;
 
 const KNOWN_FAILURES: Record<Check, Known> = {
@@ -26,6 +28,25 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   height: {},
   // The text of an Input and of a Select sits on the baseline of the Button's at the same size.
   baseline: {},
+  // The ink of the words is within `CENTER_TOLERANCE` of the middle of the box, in both scripts. What
+  // is listed is the ink of the words the page draws, which no control moves: one baseline serves both
+  // scripts, and a word's ink sits where its letters are, so the words themselves spread by about 2px.
+  centered: {
+    // Figures and marks: the ink of "1", of "40" or of the dashes and slashes of an empty date sits at
+    // the height of the capitals, about a pixel above the middle of a lowercase word.
+    pagination: ["xs", "sm", "md", "lg", "xl", "2xl"],
+    "date-input": ["sm", "md", "lg", "2xl"],
+    "date-picker": ["sm", "md", "lg", "2xl"],
+    "scrub-input": ["sm", "md", "lg"],
+    // Arabic words with low bowls ("تصميم", "الملخص الأسبوعي", "التقرير الفصلي") put the middle of their
+    // ink 1.0 to 2.0px below the line, whereas "حفظ" is level with it; the baseline is the compromise
+    // between them and the Latin words, and a word that hangs low is where it falls.
+    badge: ["md", "lg", "xl"],
+    input: ["xs", "xl", "2xl"],
+    segmented: ["xl"],
+    select: ["xs", "xl", "2xl"],
+    "tag-input": ["sm", "md", "lg", "xl", "2xl"],
+  },
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
   // No text is cut off by the box that holds it.
@@ -56,6 +77,10 @@ const CONTROLS = [
 const HEIGHT_TOLERANCE = 0.01;
 /** Half a pixel: text is drawn on whole-pixel baselines, so less than this does not move a line. */
 const BASELINE_TOLERANCE = 0.5;
+/** The words of a control sit this far, at most, from the vertical middle of its box (the badge spec's). */
+const CENTER_TOLERANCE = 1;
+/** Controls whose words are not drawn: an icon button and a search that is closed. */
+const NO_WORDS = ["button-icon", "expanding-search"];
 /** A layout unit is 1/64 px, and a position is the difference of two. */
 const WHOLE_TOLERANCE = 0.03;
 
@@ -123,7 +148,7 @@ test.describe("size geometry", () => {
     // A reader that finds no words proves nothing about them.
     expect(
       samples
-        .filter((s) => !["button-icon", "expanding-search"].includes(s.component) && s.texts === 0)
+        .filter((s) => !NO_WORDS.includes(s.component) && s.texts === 0)
         .map((s) => s.component),
     ).toEqual([]);
   });
@@ -224,6 +249,61 @@ test.describe("size geometry", () => {
   });
 });
 
+// Where the words sit in the box, read from pixels: the center of mass of their ink against the middle
+// of the box, at a device scale of 4 so a quarter pixel shows (the measure of the badge and Estedad
+// specs). Each box is drawn with its icons hidden and then with its words transparent, so only the
+// words are in the difference. It is a separate pass because it needs the scale, and the layout checks
+// above need none.
+type Centered = { mode: string; lang: string; component: string; size: string; offset: number };
+
+test.describe("text is centered", () => {
+  test.describe.configure({ mode: "serial" });
+  let centered: Centered[];
+
+  test.beforeAll(async ({ browser }) => {
+    test.setTimeout(420_000);
+    const page = await browser.newPage({ deviceScaleFactor: 4 });
+    centered = [];
+    for (const { theme, dir } of MODES) {
+      const mode = `${theme}/${dir}`;
+      await openPage(page, GEOMETRY_PATH, theme, dir);
+      const read = (await page.evaluate(readSamples, mode)).filter(
+        (s) => !NO_WORDS.includes(s.component),
+      );
+      // `readSamples` marks the box of each sample, and a sample is one component, size and language.
+      const boxes = read.map((s) =>
+        page.locator(`[data-geo-box="${s.component}/${s.size}/${s.lang}"]`),
+      );
+      const offsets = await textInkOffsets(page, boxes);
+      read.forEach((s, i) => centered.push({ ...s, offset: offsets[i]! }));
+    }
+    await page.close();
+  });
+
+  test("every control draws words the reader can see", () => {
+    expect(
+      centered.filter((s) => !Number.isFinite(s.offset)).map((s) => `${s.component}/${s.size}`),
+    ).toEqual([]);
+    // Four views, two languages, every control at six sizes and a badge at four.
+    const drawn = (CONTROLS.length - NO_WORDS.length) * SIZES.length + BADGE_SIZES.length;
+    expect(centered).toHaveLength(4 * 2 * drawn);
+  });
+
+  test("the words sit in the middle of the box, in Latin and in Arabic", () => {
+    expectKnown(
+      "centered",
+      failures(
+        centered,
+        (s) => `${s.component}/${s.size}`,
+        (s) =>
+          Math.abs(s.offset) > CENTER_TOLERANCE
+            ? `the words are ${Math.abs(s.offset).toFixed(2)}px ${s.offset < 0 ? "above" : "below"} the middle (${s.lang})`
+            : null,
+      ),
+    );
+  });
+});
+
 // The checks above are only as good as what reads the page. This puts a fault in front of the reader
 // and expects to see it.
 test("the readers see a fault when there is one", async ({ page }) => {
@@ -256,4 +336,29 @@ test("the readers see a fault when there is one", async ({ page }) => {
   expect(Math.abs((b!.baseline ?? 0) - (a!.baseline ?? 0) - 3)).toBeLessThan(0.1);
   // And it reads the text of a box that has none cut off as whole.
   expect(a!.clipped).toEqual([]);
+});
+
+// The reader of the middle, checked the same way: two boxes of one height with the same words, the
+// second with 8px of padding above them, so its words sit 4px lower than the first's.
+test.describe("the reader of the middle", () => {
+  test.use({ deviceScaleFactor: 4 });
+
+  test("sees words that sit low", async ({ page }) => {
+    await open(page, GEOMETRY_PATH);
+    await page.evaluate(() => {
+      const host = document.createElement("div");
+      host.style.cssText = "position:fixed;top:0;inset-inline-start:0;display:flex;gap:8px";
+      const box = (id: string, extra: string) =>
+        `<div id="${id}" style="box-sizing:border-box;width:80px;height:32px;display:flex;align-items:center;
+          justify-content:center;background:#fff;color:#000;font:14px/20px sans-serif;${extra}">Save
+          <svg width="12" height="12" style="margin-inline-start:4px"><rect width="12" height="12"/></svg></div>`;
+      host.innerHTML = box("level", "") + box("low", "padding-top:8px");
+      document.body.append(host);
+    });
+    const [level, low] = await textInkOffsets(page, [page.locator("#level"), page.locator("#low")]);
+    // The icon is in both pictures and is not read.
+    expect(Math.abs(level!)).toBeLessThan(1.5);
+    expect(low! - level!).toBeGreaterThan(3.5);
+    expect(low! - level!).toBeLessThan(4.5);
+  });
 });

@@ -437,7 +437,7 @@ function PasswordInput({
           aria-hidden="true"
           dir="ltr"
           style={{ paddingInlineStart: padding.start, paddingInlineEnd: padding.end }}
-          className="ok-text pointer-events-none absolute inset-px flex items-center overflow-hidden whitespace-pre pb-0.5 text-base text-foreground md:text-sm"
+          className="ok-text pointer-events-none absolute inset-px flex items-center overflow-hidden whitespace-pre text-base text-foreground md:text-sm"
         >
           {"•".repeat(characters.length - tail) +
             characters.slice(characters.length - tail).join("")}

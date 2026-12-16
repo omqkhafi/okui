@@ -188,7 +188,9 @@ function Checked() {
 // or read-only) does not answer to the pointer, and a press on it plays the nudge. Its side padding,
 // gap, icon and text are the control bundle of the size, added by the item.
 const ITEM = [
-  "ok-press ok-nudge relative isolate inline-flex h-(--ok-segmented-item) min-w-(--ok-segmented-item) select-none items-center justify-center",
+  // `ok-text`: the item sets its own line height (the size bundle), which in Arabic would keep the Latin
+  // one and put the words a little off a Button's; `ok-text` gives them the Arabic line height.
+  "ok-text ok-press ok-nudge relative isolate inline-flex h-(--ok-segmented-item) min-w-(--ok-segmented-item) select-none items-center justify-center",
   "whitespace-nowrap rounded-inner text-muted-foreground outline-transparent",
   "[--ok-press-scale:var(--ok-press-scale-surface)]",
   "transition-[color,background-color,transform] duration-(--ok-dur-hover) ease-(--ok-ease-out)",

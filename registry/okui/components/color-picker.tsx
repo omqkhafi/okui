@@ -725,7 +725,7 @@ function FormatField({
             commit(String(Number.isNaN(base) ? shown : base + step));
           }
         }}
-        className="ok-text h-full w-full min-w-0 bg-transparent p-0 pb-0.5 text-start text-sm tabular-nums text-foreground outline-none focus-visible:outline-none disabled:opacity-50"
+        className="ok-text h-full w-full min-w-0 bg-transparent p-0 text-start text-sm tabular-nums text-foreground outline-none focus-visible:outline-none disabled:opacity-50"
       />
     </label>
   );
@@ -984,7 +984,7 @@ function ColorPicker({
                 maxLength={9}
                 className={cn(
                   BARE_CONTROL,
-                  "ok-text h-full px-2.5 pb-0.5 text-base uppercase rtl:text-end md:text-sm",
+                  "ok-text h-full px-2.5 text-base uppercase rtl:text-end md:text-sm",
                 )}
               />
             ) : (

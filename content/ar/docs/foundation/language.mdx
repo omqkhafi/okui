@@ -39,7 +39,28 @@ export function Retry() {
 
 <ComponentPreview name="foundation/text-arabic" />
 
-الخط هو `--ok-font-sans`: Estedad أولًا ثم خطوط النظام مع Noto Sans Arabic. حمّل Estedad في مشروعك؛ موقع التوثيق يفعل ذلك.
+الخط هو `--ok-font-sans`: Estedad أولًا ثم خطوط النظام مع Noto Sans Arabic. حمّل Estedad في مشروعك؛ موقع التوثيق يفعل ذلك مع تعديل لمقاييس كل وجه ينقل خط الأساس إلى حيث تقع الكلمات اللاتينية والعربية في منتصف عنصر التحكم:
+
+```css
+@font-face {
+  font-family: "Estedad";
+  src: url("/fonts/estedad-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  ascent-override: 88%;
+  descent-override: 40%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Estedad";
+  src: url("/fonts/estedad-arabic.woff2") format("woff2");
+  font-weight: 100 900;
+  ascent-override: 94%;
+  descent-override: 50%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
+}
+```
+
+من دون هذا التعديل تضع مقاييس الخط الأصلية النص اللاتيني أعلى من منتصف العنصر بنحو بكسل، ويقع نص الحقل بكسلًا بعيدًا عن نص الزر في بعض الأحجام. المتصفح يقرّب الصعود والهبوط إلى بكسلات كاملة، لذا تُختار الأرقام بما تُقرَّب إليه: الوجه اللاتيني يضع السطر داخل الصندوق، والوجه العربي يضع النص العربي داخل الحقل. مع خط آخر اجعل مجموع صعوده وهبوطه، كلٌّ منهما مقرَّبًا، عددًا زوجيًا عند أحجام نص العناصر (12 و12.8 و14 و16 بكسل) ليشترك الحقل والزر من الحجم نفسه في خط الأساس.
 
 ## الاتجاه {/* #direction */}
 

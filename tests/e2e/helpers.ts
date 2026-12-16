@@ -102,6 +102,47 @@ export const centerPress = async (page: Page, box: Locator) => {
   await page.mouse.click(x, y);
 };
 
+// Pixels of a picture of one box (`png`, taken at a device scale of `scale`), and optionally the same
+// box with its words made transparent (`without`). Read in the page, which decodes and sums them: the
+// center of mass of what differs, as a distance from the middle of the box in CSS pixels, positive
+// when it is low, NaN when nothing differs.
+type Shot = { png: string; without: string | null; scale: number };
+const centerOfInk = (page: Page, shots: Shot[]) =>
+  page.evaluate(async (list) => {
+    const read = async (data: string) => {
+      const bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d")!;
+      context.drawImage(bitmap, 0, 0);
+      return context.getImageData(0, 0, bitmap.width, bitmap.height);
+    };
+    const offsets: number[] = [];
+    for (const { png, without, scale } of list) {
+      const { data, width, height } = await read(png);
+      const other = without ? (await read(without)).data : null;
+      const at = (x: number, y: number) => [0, 1, 2].map((i) => data[(y * width + x) * 4 + i]!);
+      // The fill: a pixel in the padding, level with the middle, clear of the rounded corner. With a
+      // second picture the difference between the two is the ink, and no fill is needed.
+      const fill = at(Math.round(scale * 3), Math.round(height / 2));
+      // The first and last rows belong to the edge and the corners, not to the text.
+      const margin = other ? 0 : Math.round(scale * 2);
+      const [from, to] = other ? [0, width] : [Math.round(width * 0.2), Math.round(width * 0.8)];
+      let sum = 0;
+      let weighted = 0;
+      for (let y = margin; y < height - margin; y++) {
+        for (let x = from; x < to; x++) {
+          const p = at(x, y);
+          const q = other ? [0, 1, 2].map((i) => other[(y * width + x) * 4 + i]!) : fill;
+          const d = [0, 1, 2].reduce((total, i) => total + Math.abs(p[i]! - q[i]!), 0);
+          sum += d;
+          weighted += d * (y + 0.5);
+        }
+      }
+      offsets.push(sum === 0 ? Number.NaN : weighted / sum / scale - height / scale / 2);
+    }
+    return offsets;
+  }, shots);
+
 /**
  * How far the painted text of an element sits from the middle of its box, in CSS pixels, positive
  * when it is low: the center of mass of the pixels that differ from the element's own fill, read
@@ -112,31 +153,41 @@ export async function inkOffset(page: Page, locator: Locator) {
   await locator.scrollIntoViewIfNeeded();
   const box = (await locator.boundingBox())!;
   const png = await page.screenshot({ clip: box, scale: "device" });
-  return page.evaluate(
-    async ([base64, scale]) => {
-      const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
-      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d")!;
-      context.drawImage(bitmap, 0, 0);
-      const { data, width, height } = context.getImageData(0, 0, bitmap.width, bitmap.height);
-      const at = (x: number, y: number) => [0, 1, 2].map((i) => data[(y * width + x) * 4 + i]!);
-      // The fill: a pixel in the padding, level with the middle, clear of the rounded corner.
-      const fill = at(Math.round(scale! * 3), Math.round(height / 2));
-      // The first and last rows belong to the edge and the corners, not to the text.
-      const margin = Math.round(scale! * 2);
-      let sum = 0;
-      let weighted = 0;
-      for (let y = margin; y < height - margin; y++) {
-        for (let x = Math.round(width * 0.2); x < Math.round(width * 0.8); x++) {
-          const p = at(x, y);
-          const d = [0, 1, 2].reduce((total, i) => total + Math.abs(p[i]! - fill[i]!), 0);
-          sum += d;
-          weighted += d * (y + 0.5);
-        }
-      }
-      return sum === 0 ? Number.NaN : weighted / sum / scale! - height / scale! / 2;
-    },
-    [png.toString("base64"), await page.evaluate(() => window.devicePixelRatio)] as const,
+  const scale = await page.evaluate(() => window.devicePixelRatio);
+  return (await centerOfInk(page, [{ png: png.toString("base64"), without: null, scale }]))[0]!;
+}
+
+/**
+ * The same for many boxes, reading the words alone: each box is drawn with its icons hidden, then
+ * with its words made transparent as well, and what differs is the ink of the words. An edge, a
+ * selected segment or an icon is in both pictures and drops out, so the middle of the box is the only
+ * thing it is compared with. NaN for a box that draws no words. The page is left as it was found.
+ */
+export async function textInkOffsets(page: Page, boxes: Locator[]) {
+  const scale = await page.evaluate(() => window.devicePixelRatio);
+  const take = async () => {
+    const shots: string[] = [];
+    for (const box of boxes) {
+      // The same scroll for both pictures, so a box lands on the same device pixels in each.
+      await box.evaluate((el) => el.scrollIntoView({ block: "center", inline: "center" }));
+      const clip = (await box.boundingBox())!;
+      shots.push((await page.screenshot({ clip, scale: "device" })).toString("base64"));
+    }
+    return shots;
+  };
+  const icons = await page.addStyleTag({ content: "svg { visibility: hidden !important; }" });
+  const words = await take();
+  // The fill of the glyphs only: `color` would also change an edge drawn in `currentColor`.
+  const hidden = await page.addStyleTag({
+    content: `* { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }
+      ::placeholder { -webkit-text-fill-color: transparent !important; }`,
+  });
+  const bare = await take();
+  await hidden.evaluate((node) => (node as Element).remove());
+  await icons.evaluate((node) => (node as Element).remove());
+  return centerOfInk(
+    page,
+    words.map((png, i) => ({ png, without: bare[i]!, scale })),
   );
 }
 
