@@ -166,6 +166,19 @@ Button emits `press` through the feedback seam once per activation: when a point
 
 Other props of a native `button` pass through. `buttonVariants` is exported for other components that need the same classes.
 
+### CSS variables {/* #api-tokens */}
+
+Each size points two variables at its own `--ok-control-<size>-*` tokens. What is built on a button reads them instead of a size of its own.
+
+<PropsTable>
+
+| Variable           | Type     | Default                         | Description                                                                                               |
+| ------------------ | -------- | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `--ok-button-gap`  | `length` | `var(--ok-control-<size>-gap)`  | The space between an icon and the text. The result slot and the faces of a Hold Button read it.           |
+| `--ok-button-icon` | `length` | `var(--ok-control-<size>-icon)` | The size of an icon at this size, and of the spinner. An icon with its own `size-*` class keeps its size. |
+
+</PropsTable>
+
 ## FAQ {/* #faq */}
 
 ### Does Button have asChild? {/* #faq-as-child */}

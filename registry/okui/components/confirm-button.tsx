@@ -31,6 +31,7 @@ import {
   type ConfirmEvent,
   type ConfirmFace,
 } from "@/lib/okui/confirm-button";
+import { controlSize, type ControlSize } from "@/lib/okui/control";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { feedbackSource, useFeedback, type FeedbackDetail } from "@/lib/okui/feedback";
 import { AlertIcon } from "@/lib/okui/icons/alert";
@@ -54,16 +55,47 @@ type ConfirmButtonReason =
   | "confirm";
 type ConfirmButtonHandler = () => void | PromiseLike<unknown>;
 
-// What each size sets besides the Buttons: the height every face keeps, the corner of the pill,
-// the text, and the icon.
+// What each size sets besides the Buttons: the height every face keeps and its text, both from the
+// control bundle of the size, the corner of the pill, and the three component tokens the faces read:
+// the side padding, the gap and the icon (`--ok-confirm-button-px`, `-gap`, `-icon`), each the size's
+// own `--ok-control-<size>-*`. Written in full so Tailwind finds each class.
+const BUNDLE: Record<ConfirmButtonSize, ControlSize> = {
+  xs: "xs",
+  sm: "sm",
+  default: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+};
+const sized = (size: ConfirmButtonSize, tokens: string) => {
+  const { height, text } = controlSize(BUNDLE[size]);
+  return `${height} ${text} ${tokens}`;
+};
 const SIZES: Record<ConfirmButtonSize, string> = {
-  xs: "h-(--ok-control-xs) [--ok-radius-self:var(--ok-radius-control-xs)] text-xs [--ok-face-icon:0.75rem]",
-  sm: "h-(--ok-control-sm) [--ok-radius-self:var(--ok-radius-control-sm)] text-[0.8rem] [--ok-face-icon:0.875rem]",
-  default: "h-(--ok-control-md) text-sm [--ok-face-icon:1rem]",
-  lg: "h-(--ok-control-lg) [--ok-radius-self:var(--ok-radius-control-lg)] text-sm [--ok-face-icon:1rem]",
-  xl: "h-(--ok-control-xl) [--ok-radius-self:var(--ok-radius-control-xl)] text-base [--ok-face-icon:1.125rem]",
-  "2xl":
-    "h-(--ok-control-2xl) [--ok-radius-self:var(--ok-radius-control-2xl)] text-lg [--ok-face-icon:1.25rem]",
+  xs: sized(
+    "xs",
+    "[--ok-radius-self:var(--ok-radius-control-xs)] [--ok-confirm-button-px:var(--ok-control-xs-px)] [--ok-confirm-button-gap:var(--ok-control-xs-gap)] [--ok-confirm-button-icon:var(--ok-control-xs-icon)]",
+  ),
+  sm: sized(
+    "sm",
+    "[--ok-radius-self:var(--ok-radius-control-sm)] [--ok-confirm-button-px:var(--ok-control-sm-px)] [--ok-confirm-button-gap:var(--ok-control-sm-gap)] [--ok-confirm-button-icon:var(--ok-control-sm-icon)]",
+  ),
+  default: sized(
+    "default",
+    "[--ok-confirm-button-px:var(--ok-control-md-px)] [--ok-confirm-button-gap:var(--ok-control-md-gap)] [--ok-confirm-button-icon:var(--ok-control-md-icon)]",
+  ),
+  lg: sized(
+    "lg",
+    "[--ok-radius-self:var(--ok-radius-control-lg)] [--ok-confirm-button-px:var(--ok-control-lg-px)] [--ok-confirm-button-gap:var(--ok-control-lg-gap)] [--ok-confirm-button-icon:var(--ok-control-lg-icon)]",
+  ),
+  xl: sized(
+    "xl",
+    "[--ok-radius-self:var(--ok-radius-control-xl)] [--ok-confirm-button-px:var(--ok-control-xl-px)] [--ok-confirm-button-gap:var(--ok-control-xl-gap)] [--ok-confirm-button-icon:var(--ok-control-xl-icon)]",
+  ),
+  "2xl": sized(
+    "2xl",
+    "[--ok-radius-self:var(--ok-radius-control-2xl)] [--ok-confirm-button-px:var(--ok-control-2xl-px)] [--ok-confirm-button-gap:var(--ok-control-2xl-gap)] [--ok-confirm-button-icon:var(--ok-control-2xl-icon)]",
+  ),
 };
 
 // The pill is one surface for every face. At rest it wears the look of the first button, which is
@@ -1012,11 +1044,14 @@ function Question({
       data-slot="confirm-button-question"
       className={cn(
         "relative flex flex-1 items-stretch gap-0.5 p-0.5 ok-text",
-        "[--ok-spinner-size:var(--ok-face-icon)]",
+        "[--ok-spinner-size:var(--ok-confirm-button-icon)]",
         fullWidth && "w-full",
       )}
     >
-      <Part reduced={reduced} className={cn("items-center px-2.5", fullWidth && "min-w-0 flex-1")}>
+      <Part
+        reduced={reduced}
+        className={cn("items-center px-(--ok-confirm-button-px)", fullWidth && "min-w-0 flex-1")}
+      >
         <span
           id={id}
           data-slot="confirm-button-prompt"
@@ -1109,7 +1144,7 @@ function Ring({ progress, tone }: { progress: MotionValue<number>; tone: Confirm
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="size-(--ok-face-icon) shrink-0 -rotate-90 rtl:rotate-90 rtl:-scale-x-100"
+      className="size-(--ok-confirm-button-icon) shrink-0 -rotate-90 rtl:rotate-90 rtl:-scale-x-100"
     >
       <circle cx="8" cy="8" r="6.25" strokeWidth="1.75" className="stroke-border" />
       <m.circle
@@ -1167,7 +1202,10 @@ function Counting({
     >
       <Part
         reduced={reduced}
-        className={cn("items-center gap-2 ps-2.5 pe-2", fullWidth && "min-w-0 flex-1")}
+        className={cn(
+          "items-center gap-(--ok-confirm-button-gap) px-(--ok-confirm-button-px)",
+          fullWidth && "min-w-0 flex-1",
+        )}
       >
         <Ring progress={progress} tone={tone} />
         <span id={id} className={cn("font-medium text-foreground", fullWidth && "truncate")}>
@@ -1214,7 +1252,7 @@ function Check({ reduced }: { reduced: boolean }) {
       viewBox="0 0 18 18"
       fill="none"
       aria-hidden="true"
-      className="size-(--ok-face-icon) shrink-0"
+      className="size-(--ok-confirm-button-icon) shrink-0"
     >
       <m.circle
         cx="9"
@@ -1270,12 +1308,12 @@ function Result({
     <div
       data-slot="confirm-button-result"
       className={cn(
-        "flex flex-1 items-stretch gap-2 p-0.5 ok-text",
-        "[--ok-spinner-size:var(--ok-face-icon)] [&_svg]:size-(--ok-face-icon) [&_svg]:shrink-0",
+        "flex flex-1 items-stretch gap-(--ok-confirm-button-gap) p-0.5 ok-text",
+        "[--ok-spinner-size:var(--ok-confirm-button-icon)] [&_svg]:size-(--ok-confirm-button-icon) [&_svg]:shrink-0",
         fullWidth && "w-full",
       )}
     >
-      <Part reduced={reduced} className="items-center ps-2.5">
+      <Part reduced={reduced} className="items-center ps-(--ok-confirm-button-px)">
         {face === "pending" ? (
           <span aria-hidden="true" className="ok-spinner shrink-0" />
         ) : face === "done" ? (
@@ -1285,9 +1323,15 @@ function Result({
         )}
       </Part>
       {face === "pending"
-        ? label(undoing ? text.undoing : text.pending, "pe-2.5 text-muted-foreground")
+        ? label(
+            undoing ? text.undoing : text.pending,
+            "pe-(--ok-confirm-button-px) text-muted-foreground",
+          )
         : face === "done"
-          ? label(text.done, hasUndo ? "text-foreground" : "pe-2.5 text-foreground")
+          ? label(
+              text.done,
+              hasUndo ? "text-foreground" : "pe-(--ok-confirm-button-px) text-foreground",
+            )
           : label(text.error, "text-destructive")}
       {face === "done" && hasUndo ? (
         <Part reduced={reduced}>

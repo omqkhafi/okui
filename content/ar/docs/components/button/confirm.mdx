@@ -246,6 +246,20 @@ import { ConfirmButton } from "@/components/okui/confirm-button";
 
 وتمرّ بقية خصائص `div` إلى الجذر: `id` و`aria-*` و`data-*` و`style` و`ref`.
 
+### متغيرات CSS {/* #api-tokens */}
+
+يضبط الحجم ثلاثة متغيرات على الجذر من رموز `--ok-control-<size>-*` الخاصة به. وتقرؤها كل الوجوه، فيبقى للسؤال والعدّ التنازلي والنتيجة الحشو والمسافة والأيقونة نفسها.
+
+<PropsTable>
+
+| المتغير                    | النوع    | الافتراضي                       | الوصف                                   |
+| -------------------------- | -------- | ------------------------------- | --------------------------------------- |
+| `--ok-confirm-button-px`   | `length` | `var(--ok-control-<size>-px)`   | المسافة على جانبي كلمات الوجه.          |
+| `--ok-confirm-button-gap`  | `length` | `var(--ok-control-<size>-gap)`  | المسافة بين أجزاء الوجه.                |
+| `--ok-confirm-button-icon` | `length` | `var(--ok-control-<size>-icon)` | حجم المؤشر الدوّار وأيقونتي الصح والخطأ. |
+
+</PropsTable>
+
 ## الأسئلة الشائعة {/* #faq */}
 
 ### متى أستعمل زر التأكيد ومتى Alert Dialog؟ {/* #faq-1 */}

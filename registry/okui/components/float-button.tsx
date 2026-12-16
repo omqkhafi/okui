@@ -92,7 +92,7 @@ const ARROWS: Record<FloatDirection, [farther: string, nearer: string]> = {
 
 // While it loads or shows a result the button keeps its own width.
 const FOLDED =
-  "not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:aspect-square not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:gap-0! not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:px-0! not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:[--ok-btn-gap:0px]!";
+  "not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:aspect-square not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:gap-0! not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:px-0! not-data-[state=loading]:not-data-[state=success]:not-data-[state=error]:[--ok-button-gap:0px]!";
 
 /** The text of a button, in a box that can close: the text stays in the page, so it is still read. */
 function foldable(children: React.ReactNode, collapsed: boolean | undefined) {

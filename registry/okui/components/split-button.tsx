@@ -24,9 +24,14 @@ const SQUARE = {
   "2xl": "icon-2xl",
 } as const;
 
+// The group draws a 1px seam on the start edge of this half, so its content is a pixel narrower and
+// an icon centered in it would sit on a half pixel. A pixel of padding on the other side balances
+// it; forced colors draw no seam, so they get none.
+//
 // While its menu is open the half stays as deep as a press, under a resting pointer too, and the
 // chevron turns to point back.
 const HALF = [
+  "not-forced-colors:pe-px",
   "aria-expanded:bg-[image:linear-gradient(var(--ok-press-overlay),var(--ok-press-overlay))]!",
   "[&_svg]:transition-transform [&_svg]:duration-(--ok-dur-menu) motion-reduce:[&_svg]:transition-none aria-expanded:[&_svg]:rotate-180",
 ].join(" ");

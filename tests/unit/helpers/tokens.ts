@@ -8,7 +8,7 @@ import { shippedFiles } from "./files";
 
 // Every `--ok-*` custom property that shipped code declares or reads. The style files are read with
 // the repo's CSS parser (scripts/css.ts); TypeScript is read as text with its comments blanked,
-// because the names sit in class strings (`[--ok-btn-gap:0.5rem]`, `h-(--ok-control-md)`), in style
+// because the names sit in class strings (`[--ok-button-gap:0.5rem]`, `h-(--ok-control-md)`), in style
 // objects (`{ "--ok-crumb-max": v }`) and in template strings (`--ok-control-${size}-px`).
 //
 // A name written with a `${…}` is a pattern: `--ok-control-${size}-px` stands for every name of that

@@ -34,6 +34,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { controlSize } from "@/lib/okui/control";
 import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
@@ -42,6 +43,21 @@ import { cn } from "@/lib/utils";
 // The touch target of a size: the hit minimum, laid over the button as an invisible layer.
 const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-w-(--ok-hit-min)";
 
+// What a Toggle keeps of its own at each of its three sizes: the corner, and a width no smaller than
+// its height, so one with only an icon is a square. Height, padding, gap, icon and text come from
+// the control bundle of the same size (`controlSize`), as they do on a Button.
+const SHAPE = {
+  sm: "[--ok-radius-self:var(--ok-radius-control-sm)] min-w-(--ok-control-sm)",
+  md: "min-w-(--ok-control-md)",
+  lg: "[--ok-radius-self:var(--ok-radius-control-lg)] min-w-(--ok-control-lg)",
+} as const;
+
+function sized(size: keyof typeof SHAPE) {
+  const { height, px, gap, icon, text } = controlSize(size);
+  // A toggle with only an icon has no side padding: the square is its minimum width.
+  return [SHAPE[size], height, px, gap, icon, text, "has-[>svg:only-child]:px-0", HIT].join(" ");
+}
+
 // UI SDK marks a pressed toggle with `data-pressed`. The style is flat: no edge and no depth, so
 // on and off differ in two ways at once: off is quiet ink, on is full ink on a fill (the primary
 // color for solid). Every fill is a wash of the text color, so the steps (hover, on, on under the
@@ -49,13 +65,13 @@ const HIT = "pointer-coarse:after:min-h-(--ok-hit-min) pointer-coarse:after:min-
 // uses forced colors, gets an edge back.
 const toggleVariants = cva(
   [
-    "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap",
-    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] text-sm font-medium outline-transparent",
+    "group/toggle ok-press ok-hover ok-nudge ok-text relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap",
+    "rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium outline-transparent",
     "[--ok-hover-overlay:color-mix(in_oklab,currentColor_6%,transparent)] [--ok-press-overlay:color-mix(in_oklab,currentColor_10%,transparent)]",
     // Off is quiet; the pointer or the keyboard brings the ink up.
     "not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground",
     "transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
     "contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground",
     "forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight]",
@@ -72,11 +88,7 @@ const toggleVariants = cva(
         solid:
           "bg-transparent text-foreground data-pressed:bg-primary data-pressed:text-primary-foreground",
       },
-      size: {
-        sm: `[--ok-radius-self:var(--ok-radius-control-sm)] h-(--ok-control-sm) min-w-(--ok-control-sm) px-1.5 text-[0.8rem] ${HIT}`,
-        default: `h-(--ok-control-md) min-w-(--ok-control-md) px-2 ${HIT}`,
-        lg: `[--ok-radius-self:var(--ok-radius-control-lg)] h-(--ok-control-lg) min-w-(--ok-control-lg) px-2.5 ${HIT}`,
-      },
+      size: { sm: sized("sm"), default: sized("md"), lg: sized("lg") },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
     },

@@ -75,7 +75,8 @@ describe("variant and size mapping", () => {
     } as const;
     for (const [size, token] of Object.entries(squares)) {
       const classes = buttonVariants({ size: size as keyof typeof squares }).split(" ");
-      expect(classes).toContain(`size-(--ok-control-${token})`);
+      expect(classes).toContain(`h-(--ok-control-${token})`);
+      expect(classes).toContain(`w-(--ok-control-${token})`);
     }
   });
 
@@ -117,10 +118,25 @@ describe("variant and size mapping", () => {
     }
   });
 
-  test("one rule sizes the icons from the button size, and each size sets the value", () => {
-    expect(buttonVariants()).toContain("[&_svg:not([class*='size-'])]:size-(--ok-btn-icon)");
-    for (const size of SIZES)
-      expect(buttonVariants({ size })).toMatch(/\[--ok-btn-icon:[\d.]+rem\]/);
+  test("each size sizes its icons from its own bundle and points the button tokens at it", () => {
+    const bundle = {
+      ...HEIGHT,
+      icon: "md",
+      "icon-xs": "xs",
+      "icon-sm": "sm",
+      "icon-lg": "lg",
+      "icon-xl": "xl",
+      "icon-2xl": "2xl",
+    } as const;
+    for (const [size, token] of Object.entries(bundle)) {
+      const classes = buttonVariants({ size: size as keyof typeof bundle }).split(" ");
+      expect(classes).toContain(`[&_svg:not([class*='size-'])]:size-(--ok-control-${token}-icon)`);
+      expect(classes).toContain(`gap-(--ok-control-${token}-gap)`);
+      expect(classes).toContain(`[--ok-button-icon:var(--ok-control-${token}-icon)]`);
+      expect(classes).toContain(`[--ok-button-gap:var(--ok-control-${token}-gap)]`);
+    }
+    // The spinner takes the icon's size, whatever the size.
+    expect(buttonVariants()).toContain("[--ok-spinner-size:var(--ok-button-icon)]");
   });
 
   test("no class sets a size in literal pixels", () => {
@@ -245,13 +261,22 @@ describe("source rules", () => {
   });
 
   test("stretch widens the sides of every size with a label, and no icon-only size", () => {
-    const pad = { xs: "px-4", sm: "px-5", default: "px-6", lg: "px-7", xl: "px-8", "2xl": "px-10" };
-    for (const [size, px] of Object.entries(pad)) {
+    // The padding of a size times a factor, which keeps the 16, 20, 24, 28, 32 and 40 pixels.
+    const pad = {
+      xs: ["xs", "2"],
+      sm: ["sm", "2"],
+      default: ["md", "2.4"],
+      lg: ["lg", "2.8"],
+      xl: ["xl", "8/3"],
+      "2xl": ["2xl", "2.5"],
+    } as const;
+    for (const [size, [token, factor]] of Object.entries(pad)) {
       const stretched = renderToStaticMarkup(
         <Button size={size as keyof typeof pad} stretch>
           Save
         </Button>,
       );
+      const px = `px-[calc(var(--ok-control-${token}-px)*${factor})]`;
       expect(stretched.split(/[ "]/)).toContain(px);
       // The narrower padding of the size is merged away.
       expect(stretched.split(/[ "]/).filter((name) => /^px-/.test(name))).toEqual([px]);

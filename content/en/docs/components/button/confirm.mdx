@@ -246,6 +246,20 @@ The control grows toward the end of the line, which is the left in Arabic, and e
 
 Other props of a `div` pass through to the root: `id`, `aria-*`, `data-*`, `style` and `ref`.
 
+### CSS variables {/* #api-tokens */}
+
+The size sets three variables on the root from its `--ok-control-<size>-*` tokens. Every face reads them, so the question, the countdown and the result keep the same padding, gap and icon.
+
+<PropsTable>
+
+| Variable                   | Type     | Default                         | Description                                               |
+| -------------------------- | -------- | ------------------------------- | --------------------------------------------------------- |
+| `--ok-confirm-button-px`   | `length` | `var(--ok-control-<size>-px)`   | The space at the sides of the words of a face.            |
+| `--ok-confirm-button-gap`  | `length` | `var(--ok-control-<size>-gap)`  | The space between the parts of a face.                    |
+| `--ok-confirm-button-icon` | `length` | `var(--ok-control-<size>-icon)` | The size of the spinner and of the check and error icons. |
+
+</PropsTable>
+
 ## FAQ {/* #faq */}
 
 ### When do I use a Confirm Button and when an Alert Dialog? {/* #faq-1 */}

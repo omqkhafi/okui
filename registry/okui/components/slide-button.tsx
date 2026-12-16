@@ -35,8 +35,8 @@ const TRAIL: Record<SlideButtonVariant, string> = {
   destructive: "bg-destructive/15",
 };
 const SIZES: Record<SlideButtonSize, string> = {
-  default: "[--ok-slide-h:var(--ok-control-xl)] text-sm",
-  lg: "[--ok-slide-h:var(--ok-control-2xl)] text-base",
+  default: "[--ok-slide-button-height:var(--ok-control-xl)] text-sm",
+  lg: "[--ok-slide-button-height:var(--ok-control-2xl)] text-base",
 };
 
 /**
@@ -180,7 +180,7 @@ function SlideButton({
       >
         <SliderControl
           className={cn(
-            "pointer-events-none relative flex h-(--ok-slide-h) w-full items-center rounded-(--ok-radius-control) p-1 transition-colors motion-reduce:transition-none forced-colors:border",
+            "pointer-events-none relative flex h-(--ok-slide-button-height) w-full items-center rounded-(--ok-radius-control) p-1 transition-colors motion-reduce:transition-none forced-colors:border",
             // A result colors the whole track, so its word reads on it.
             phase === "success"
               ? "bg-success/12"
@@ -194,7 +194,7 @@ function SlideButton({
             aria-hidden="true"
             data-slot="slide-button-label"
             className={cn(
-              "absolute inset-0 flex items-center justify-center px-(--ok-slide-h) font-medium whitespace-nowrap text-muted-foreground",
+              "absolute inset-0 flex items-center justify-center px-(--ok-slide-button-height) font-medium whitespace-nowrap text-muted-foreground",
               done && (phase === "success" ? "text-success" : "text-destructive"),
             )}
             // The label gives way as the handle comes over it.
@@ -213,7 +213,7 @@ function SlideButton({
                 value && !done ? "opacity-100" : "opacity-0",
               )}
               style={{
-                width: `calc(${value}% + (var(--ok-slide-h) - 0.5rem) * ${1 - value / 100})`,
+                width: `calc(${value}% + (var(--ok-slide-button-height) - 0.5rem) * ${1 - value / 100})`,
               }}
             />
             <SliderThumb

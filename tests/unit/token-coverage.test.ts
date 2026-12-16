@@ -161,7 +161,7 @@ describe("the reader", () => {
     expect(
       read(
         [
-          `const a = "[--ok-btn-gap:0.5rem] gap-(--ok-btn-gap) text-(length:--ok-control-md-text) ${"`"}rounded-[var(--ok-radius-self,var(--ok-radius-control))]${"`"}";`,
+          `const a = "[--ok-button-gap:0.5rem] gap-(--ok-button-gap) text-(length:--ok-control-md-text) ${"`"}rounded-[var(--ok-radius-self,var(--ok-radius-control))]${"`"}";`,
           `const b = { "--ok-crumb-max": v, ["--ok-cols" as string]: w };`,
           `el.style.setProperty(\n  "--ok-remaining",\n  v,\n);`,
           `const c = "var(--ok-x)"; // --ok-in-a-comment`,
@@ -169,8 +169,8 @@ describe("the reader", () => {
         ].join("\n"),
       ),
     ).toEqual([
-      "declare --ok-btn-gap",
-      "read --ok-btn-gap",
+      "declare --ok-button-gap",
+      "read --ok-button-gap",
       "read --ok-control-md-text",
       "read --ok-radius-self",
       "read --ok-radius-control",

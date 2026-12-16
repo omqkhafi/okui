@@ -9,7 +9,7 @@ import { foundationTokens, tokenUses, tokenUsesOf } from "./helpers/tokens";
 
 // Rule 13 of docs/design-system.md: a component's own tokens are `--ok-<component>-*`, where the
 // component is one of the names in COMPONENTS. A var that a component file gives a value to
-// (`[--ok-btn-gap:0.5rem]`, a style object's `"--ok-crumb-max"` key) must start with a registered
+// (`[--ok-button-gap:0.5rem]`, a style object's `"--ok-crumb-max"` key) must start with a registered
 // name, whether it is the component's own or the one it sets for a part it is built on
 // (`--ok-loader-size` on a Loader). A foundation token that the file only overrides for its own
 // subtree (`--ok-ring-color`) is not a component var. Today's others are in ALLOWED, by file and
@@ -56,11 +56,6 @@ const ALLOWED: Allowed[] = [
   ...listed("bar", SHORT, {
     "components/toolbar.tsx": 3,
   }),
-  ...listed("btn", SHORT, {
-    "components/button.tsx": 2,
-    "components/color-picker.tsx": 1,
-    "components/float-button.tsx": 1,
-  }),
   ...listed("car", SHORT, {
     "components/carousel.tsx": 5,
   }),
@@ -85,9 +80,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("empty", SHORT, {
     "components/empty-state.tsx": 8,
-  }),
-  ...listed("face", SHORT, {
-    "components/confirm-button.tsx": 1,
   }),
   ...listed("fade", SHORT, {
     "components/scroll-area.tsx": 3,
@@ -150,9 +142,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
-  }),
-  ...listed("slide", SHORT, {
-    "components/slide-button.tsx": 1,
   }),
   ...listed("suffix", SHORT, {
     "components/input.tsx": 1,
@@ -284,7 +273,7 @@ describe("the table", () => {
   test("a registered name is the whole name or the start of one, never an abbreviation", () => {
     expect(registered("--ok-button-gap")).toBe(true);
     expect(registered("--ok-slider")).toBe(true);
-    expect(registered("--ok-btn-gap")).toBe(false);
+    expect(registered("--ok-bt-gap")).toBe(false);
     expect(registered("--ok-ab-px")).toBe(false);
     expect(registered("--ok-butto-gap")).toBe(false);
     expect(registered("--ok-edge")).toBe(false);
@@ -300,9 +289,9 @@ describe("the reader", () => {
   test("sees a var given in a class, in a style object and with setProperty", () => {
     expect(
       sets(
-        `const a = "[--ok-btn-gap:0.5rem]"; const b = { "--ok-crumb-max": v }; el.style.setProperty("--ok-x", v);`,
+        `const a = "[--ok-button-gap:0.5rem]"; const b = { "--ok-crumb-max": v }; el.style.setProperty("--ok-x", v);`,
       ),
-    ).toEqual(["--ok-btn-gap", "--ok-crumb-max", "--ok-x"]);
+    ).toEqual(["--ok-button-gap", "--ok-crumb-max", "--ok-x"]);
   });
 
   test("a new --ok-ab-px in a component is over today's list", () => {

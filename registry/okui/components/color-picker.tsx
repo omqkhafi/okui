@@ -159,9 +159,12 @@ const POPUP = [
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none",
 ].join(" ");
 
+// The icon of a Button reads its size's bundle; a part that wants its own icon size sets the Button's
+// icon token and takes it back through this class, which replaces the bundle's.
+const OWN_ICON = "[&_svg:not([class*='size-'])]:size-(--ok-button-icon)";
+
 // The buttons of the header are as tall as the swatch, and sit the same distance from the edge.
-const HEAD_BUTTON =
-  "size-7 bg-foreground/10 [--ok-btn-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)]";
+const HEAD_BUTTON = `size-7 bg-foreground/10 [--ok-button-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)] ${OWN_ICON}`;
 
 const HEAD_EDGE: Record<FieldVariant, string> = {
   outline: "border-border/70",
@@ -551,7 +554,7 @@ function ColorPickerEyeDropper({ className, ...props }: EyeDropperProps) {
       aria-label={messages.colorEyeDropper}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon-sm" }),
-        "size-8 bg-foreground/10 [--ok-btn-icon:1.125rem] data-unsupported:hidden",
+        `size-8 bg-foreground/10 [--ok-button-icon:1.125rem] ${OWN_ICON} data-unsupported:hidden`,
         className,
       )}
       {...props}
