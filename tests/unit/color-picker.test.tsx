@@ -202,7 +202,7 @@ describe("ColorPicker", () => {
 
   test("the fields take variant and focusRing like every field", () => {
     const outline = html({ channels: true });
-    expect(html({ channels: true, variant: "soft" })).toContain("bg-(--ok-surface-sunken)");
+    expect(html({ channels: true, variant: "soft" })).toContain("bg-(--ok-fill-2)");
     expect(html({ channels: true, variant: "bare" })).not.toBe(outline);
     expect(html({ channels: true, focusRing: true })).not.toBe(outline);
   });

@@ -111,6 +111,64 @@ describe("Question", () => {
   });
 });
 
+// The opening tag that carries `data-slot="question"` and the class of it.
+const rootClass = (out: string) =>
+  /<div[^>]*data-slot="question"[^>]*class="([^"]*)"/.exec(out)?.[1] ?? "";
+const rows = (out: string) =>
+  [...out.matchAll(/<div[^>]*>/g)]
+    .map((tag) => tag[0])
+    .filter((tag) => tag.includes("data-question-row"))
+    .map((tag) => /class="([^"]*)"/.exec(tag)?.[1] ?? "");
+
+describe("Question as a surface (layer rules 5 and 6)", () => {
+  test("soft draws its own panel on a step of the fill, bare draws none", () => {
+    const soft = html(<Question title="Q" options={OPTIONS} />);
+    expect(soft).toContain('data-variant="soft"');
+    expect(rootClass(soft)).toContain("bg-(--ok-fill-1)");
+    expect(rootClass(soft)).toContain("p-3");
+    const bare = html(<Question title="Q" options={OPTIONS} variant="bare" />);
+    expect(bare).toContain('data-variant="bare"');
+    expect(rootClass(bare)).not.toMatch(/(^| )(bg-|p-\d|rounded)/);
+  });
+
+  test("neither variant paints with an opaque color that matches one surface only", () => {
+    for (const variant of ["soft", "bare"] as const) {
+      const out = html(<Question title="Q" options={OPTIONS} variant={variant} other />);
+      // Question's own classes: its root and its rows. (The radio's own mark is `bg-primary`.)
+      for (const own of [rootClass(out), ...rows(out)]) {
+        expect(own).not.toMatch(/(^| )bg-(muted|card|background|foreground)\b/);
+        expect(own).not.toContain("--ok-surface-sunken");
+      }
+    }
+  });
+
+  test.each([false, true])(
+    "a picked row has its mark, one fill step deeper and weight 500, and is never inverted (multiple: %s)",
+    (multiple) => {
+      const out = html(<Question title="Q" options={OPTIONS} multiple={multiple} other />);
+      const found = rows(out);
+      expect(found).toHaveLength(OPTIONS.length + 1);
+      for (const row of found) {
+        // Rest is one step, picked is the next.
+        expect(row).toContain("bg-(--ok-fill-1)");
+        expect(row).toContain("has-data-checked:bg-(--ok-fill-2)");
+        // No inverted block, and nothing that turns the row white or black.
+        expect(row).not.toMatch(
+          /bg-(foreground|background|card|primary)\b|text-background|text-primary-foreground|border-background/,
+        );
+        expect(row).not.toMatch(/has-data-checked:(bg-foreground|text-background)/);
+        expect(row).not.toContain("data-checked:bg-background");
+      }
+      // The mark is the choice control itself: a radio dot or a check, and the label says weight 500.
+      expect(out.match(new RegExp(`role="${multiple ? "checkbox" : "radio"}"`, "g"))).toHaveLength(
+        OPTIONS.length + 1,
+      );
+      expect(out).toContain("group-has-data-checked/question-row:font-medium");
+      expect(out).toContain("font-normal");
+    },
+  );
+});
+
 describe("Question as a decision", () => {
   const WAYS: QuestionOption[] = [
     { value: "merge", label: "Merge now", description: "Runs it.", risk: "high" },

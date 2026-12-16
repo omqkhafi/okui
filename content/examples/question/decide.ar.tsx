@@ -44,6 +44,7 @@ export default function QuestionDecideExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           instant
           title="هل أدمج الترحيل في main؟"
           description="تتغير 12 ملفًا ويأخذ جدول المستخدمين عمودًا جديدًا."

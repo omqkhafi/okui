@@ -46,6 +46,12 @@ type QuestionOption = {
 /** What the person answered: the `value` of each choice picked, and the words they wrote if any. */
 type QuestionAnswer = { values: string[]; text?: string };
 
+/**
+ * `soft` draws its own panel, for a Question that sits on the page. `bare` draws none: the choices
+ * sit straight on the surface around it, as inside a Card (layer rule 5 of docs/design-system.md).
+ */
+type QuestionVariant = "soft" | "bare";
+
 /** `asking` waits for a person. `answered` and `skipped` show how it ended, as a line. */
 type QuestionState = "asking" | "answered" | "skipped";
 
@@ -60,6 +66,11 @@ type QuestionProps = Omit<React.ComponentProps<"div">, "title" | "children" | "o
   multiple?: boolean;
   /** Adds a last choice, "Other", that opens a field for the person's own words. */
   other?: boolean;
+  /**
+   * `soft` (the default) puts the question in a panel of its own. `bare` leaves the panel out, for a
+   * Question inside a card, a popover or any surface: a panel in a card would be a box in a box.
+   */
+  variant?: QuestionVariant;
   /** `asking` (the default) asks. `answered` and `skipped` show how it ended. */
   state?: QuestionState;
   /** The answer to show once `state` is `answered`. */
@@ -104,6 +115,21 @@ function Risk({ risk }: { risk: QuestionRisk }) {
   );
 }
 
+// A choice's row: a step of the fill at rest and one deeper when it is picked, so the same two steps
+// read on the page, in a card and in a popover. Hover is the state overlay of every control.
+const ROW = [
+  "group/question-row relative rounded-(--ok-radius-control) bg-(--ok-fill-1) p-3",
+  "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+  "has-data-checked:bg-(--ok-fill-2)",
+].join(" ");
+
+// What the question draws around itself. `bare` is no box at all.
+const PANEL: Record<QuestionVariant, string> = {
+  soft: "rounded-(--ok-radius-surface) bg-(--ok-fill-1) p-3",
+  bare: "",
+};
+
 const nameOf = (option: QuestionOption) =>
   typeof option.label === "string" ? option.label : option.value;
 
@@ -121,6 +147,7 @@ function Question({
   options = [],
   multiple = false,
   other = false,
+  variant = "soft",
   state = "asking",
   answer,
   onSubmit,
@@ -279,10 +306,11 @@ function Question({
           className="h-auto min-h-9 w-full min-w-0 justify-start gap-3 py-2 text-start font-normal *:data-[slot=button-content]:w-full *:data-[slot=button-content]:justify-start *:data-[slot=button-content]:gap-3"
           onClick={() => choose(option)}
         >
+          {/* The number is plain ink, not a chip: a chip in a button in a card is a box in a box in a box. */}
           {index < 9 ? (
             <kbd
               aria-hidden
-              className="inline-flex size-5 shrink-0 items-center justify-center rounded-(--ok-radius-control) bg-background/60 font-mono text-xs tabular-nums text-muted-foreground"
+              className="inline-flex size-5 shrink-0 items-center justify-center font-mono text-xs tabular-nums text-muted-foreground"
             >
               {number.format(index + 1)}
             </kbd>
@@ -319,19 +347,19 @@ function Question({
     onSubmit?.(answerOut);
   };
 
+  // A choice is a mark first, a filled radio dot or a check, and the row steps one fill deeper and
+  // sets its label at weight 500 (layer rule 6). It never turns into an inverted block.
   const row = (value: string, label: React.ReactNode, hint?: React.ReactNode) => (
-    <Field
-      key={value}
-      orientation="horizontal"
-      className="relative rounded-(--ok-radius-control) bg-card p-3 transition-colors not-has-data-checked:dark:bg-background has-data-checked:bg-foreground has-data-checked:text-background has-data-checked:*:data-[slot=field-content]:*:data-[slot=field-description]:text-background has-data-checked:*:data-checked:border-background! has-data-checked:*:data-checked:bg-background! has-data-checked:*:data-checked:[--primary-foreground:var(--foreground)]"
-    >
+    <Field key={value} orientation="horizontal" data-question-row="" className={ROW}>
       {multiple ? (
         <Checkbox value={value} disabled={disabled} />
       ) : (
         <RadioItem value={value} disabled={disabled} />
       )}
       <FieldContent className="gap-0">
-        <FieldLabel className="after:absolute after:inset-0">{label}</FieldLabel>
+        <FieldLabel className="font-normal after:absolute after:inset-0 group-has-data-checked/question-row:font-medium">
+          {label}
+        </FieldLabel>
         {hint ? <FieldDescription>{hint}</FieldDescription> : null}
       </FieldContent>
     </Field>
@@ -360,10 +388,8 @@ function Question({
         aria-describedby={description ? `${id}-description` : undefined}
         data-slot="question"
         data-state={state}
-        className={cn(
-          "flex min-w-0 flex-col gap-3 rounded-(--ok-radius-surface) bg-muted/50 p-3 text-sm dark:bg-muted",
-          className,
-        )}
+        data-variant={variant}
+        className={cn("flex min-w-0 flex-col gap-3 text-sm", PANEL[variant], className)}
         onKeyDown={keys}
         {...props}
       >
@@ -456,4 +482,11 @@ function Question({
 }
 
 export { Question };
-export type { QuestionAnswer, QuestionOption, QuestionProps, QuestionRisk, QuestionState };
+export type {
+  QuestionAnswer,
+  QuestionOption,
+  QuestionProps,
+  QuestionRisk,
+  QuestionState,
+  QuestionVariant,
+};

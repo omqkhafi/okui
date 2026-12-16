@@ -49,8 +49,10 @@ export const GROUP_SURFACE = [
 // ---- The flat text field ------------------------------------------------------------------------
 //
 // Input, Textarea and Input group are drawn in one style with two variants. `soft` is a fill and no
-// edge: the page's sunken surface at rest, a step of the text color's wash under the pointer, and
-// the focus mark of `FIELD_FOCUS` (which also deepens the fill) on the keyboard. A valid or invalid
+// edge: a wash of the text color at rest (`--ok-fill-2`), one step more under the pointer
+// (`--ok-fill-3`), and the focus mark of `FIELD_FOCUS` (which also deepens the fill) on the keyboard.
+// A wash, not the sunken surface, so one field reads the same on the page, a card and a popup
+// (layer rules 3 and 4 of docs/design-system.md). A valid or invalid
 // value tints the fill. `bare` has no box: the text alone. High contrast mode drops fills, so it
 // gets a border back. Written out in full so that Tailwind finds each class.
 
@@ -69,13 +71,13 @@ const BARE_NO_BOX = "outline-none forced-colors:border ok-bare-autofill";
 export const FIELD_BOX: Record<"soft" | "bare", string> = {
   soft: [
     "ok-text ok-shake text-foreground outline-transparent",
-    "rounded-(--ok-radius-control) bg-(--ok-surface-sunken) forced-colors:border",
+    "rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border",
     "transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-    "hover:bg-linear-to-b hover:from-(--ok-fill-1) hover:to-(--ok-fill-1)",
-    "data-valid:bg-success/10",
-    "[&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "hover:bg-(--ok-fill-3)",
+    "data-valid:bg-success/10 data-valid:hover:bg-success/15",
+    "[&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16",
     INVALID_SELF,
-    "data-readonly:bg-transparent data-readonly:hover:bg-none data-readonly:focus-visible:bg-transparent",
+    "data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "data-disabled:opacity-50 disabled:pointer-events-none",
   ].join(" "),
   bare: [
@@ -91,13 +93,13 @@ export const FIELD_BOX: Record<"soft" | "bare", string> = {
 export const GROUP_BOX: Record<"soft" | "bare", string> = {
   soft: [
     "ok-text ok-shake text-foreground outline-transparent",
-    "rounded-(--ok-radius-control) bg-(--ok-surface-sunken) forced-colors:border",
+    "rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border",
     "transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-    "hover:bg-linear-to-b hover:from-(--ok-fill-1) hover:to-(--ok-fill-1)",
-    "has-[[data-valid]]:bg-success/10",
-    "has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12",
+    "hover:bg-(--ok-fill-3)",
+    "has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15",
+    "has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16",
     INVALID_GROUP,
-    "has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-none",
+    "has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent",
     "has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none",
   ].join(" "),
   bare: [

@@ -8,7 +8,20 @@ import {
   type RowGeometry,
   type SampleGeometry,
 } from "../../scripts/looks/geometry";
+import {
+  LAYERS_PATH,
+  readLayers,
+  SELECTORS,
+  type LayerFinding,
+  type LayerRule,
+} from "../../scripts/looks/layers";
 import { MODES, openPage } from "../../scripts/looks/measure";
+import {
+  LAYER_LOCALES,
+  layerExamples,
+  layerItems,
+  type LayerLocale,
+} from "../../app/lab/geometry/layers/examples";
 import { open, textInkOffsets } from "./helpers";
 
 // The size ladders, measured on /lab/geometry before components move to them: control heights against
@@ -496,5 +509,296 @@ test.describe("the reader of the middle", () => {
     expect(Math.abs(level!)).toBeLessThan(1.5);
     expect(low! - level!).toBeGreaterThan(3.5);
     expect(low! - level!).toBeLessThan(4.5);
+  });
+});
+
+// ---- Layers ---------------------------------------------------------------------------------------
+//
+// The layer rules of docs/design-system.md ("Layers"), read from the docs examples. Each example is
+// drawn in a frame on /lab/geometry/layers/<locale>/<item> (the frame is the page level), and the
+// reader walks its DOM:
+//
+//   nesting  an element with its own background or shadow inside two ancestors that have their own
+//            (a box in a box in a box: layer rules 4 and 5). The box of a check, a radio, a switch or
+//            a slider is a mark of its control and is not counted (`MARKS`).
+//   shadow   an element with a shadow inside a surface that has `shadow-md`, `-lg` or `-xl` (layer
+//            rule 2: one shadow per stack).
+//
+// What fails today is listed by example (`<item>/<example>`, `.ar` for the Arabic twin). The spec is
+// green with the list, and a PR that fixes an example removes its entry: an entry that passes fails
+// the spec until it is removed, so a list only ever shrinks. Light mode, English and Arabic.
+
+const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
+  nesting: [
+    "attachment/overview",
+    "attachment/overview.ar",
+    "attachment/upload",
+    "attachment/upload.ar",
+    "attachment/variants",
+    "attachment/variants.ar",
+    "avatar/context-comments",
+    "avatar/context-comments.ar",
+    "avatar/context-share",
+    "avatar/context-share.ar",
+    "badge/context-team",
+    "badge/context-team.ar",
+    "badge/dot",
+    "badge/dot.ar",
+    "beam/playground",
+    "beam/playground.ar",
+    "button/use-destructive",
+    "button/use-destructive.ar",
+    "calendar/context-schedule",
+    "calendar/context-schedule.ar",
+    "calendar/context-time-off",
+    "calendar/context-time-off.ar",
+    "card/profile",
+    "card/profile.ar",
+    "chat/overview",
+    "chat/overview.ar",
+    "code-command/use-command",
+    "code-command/use-command.ar",
+    "code-command/use-convert",
+    "code-command/use-convert.ar",
+    "code-command/use-prompt",
+    "code-command/use-prompt.ar",
+    "code/use-actions",
+    "code/use-actions.ar",
+    "code/use-ansi",
+    "code/use-ansi.ar",
+    "code/use-collapse",
+    "code/use-collapse.ar",
+    "code/use-diff",
+    "code/use-diff.ar",
+    "code/use-file",
+    "code/use-file.ar",
+    "code/use-focus",
+    "code/use-focus.ar",
+    "code/use-lines",
+    "code/use-lines.ar",
+    "code/use-patch",
+    "code/use-patch.ar",
+    "code/use-sql",
+    "code/use-sql.ar",
+    "code/use-streaming",
+    "code/use-streaming.ar",
+    "code/use-tabs",
+    "code/use-tabs.ar",
+    "code/use-terminal",
+    "code/use-terminal.ar",
+    "command/footer",
+    "command/footer.ar",
+    "confirmation/always",
+    "confirmation/always.ar",
+    "confirmation/overview",
+    "confirmation/overview.ar",
+    "confirmation/states",
+    "confirmation/states.ar",
+    "context/bar",
+    "context/bar.ar",
+    "date-picker/context-trip",
+    "date-picker/context-trip.ar",
+    "diff-review/controlled",
+    "diff-review/controlled.ar",
+    "diff-review/overview",
+    "diff-review/overview.ar",
+    "field/context-profile",
+    "field/context-profile.ar",
+    "gantt-chart/bar-fills",
+    "gantt-chart/bar-fills.ar",
+    "gantt-chart/controlled",
+    "gantt-chart/controlled.ar",
+    "gantt-chart/dependencies",
+    "gantt-chart/dependencies.ar",
+    "gantt-chart/in-card",
+    "gantt-chart/in-card.ar",
+    "gantt-chart/large-data",
+    "gantt-chart/large-data.ar",
+    "gantt-chart/overview",
+    "gantt-chart/overview.ar",
+    "hold-button/duration",
+    "hold-button/duration.ar",
+    "hold-button/icon",
+    "hold-button/icon.ar",
+    "hold-button/overview",
+    "hold-button/overview.ar",
+    "hold-button/pending",
+    "hold-button/pending.ar",
+    "hold-button/variants",
+    "hold-button/variants.ar",
+    "image-cropper/compose",
+    "image-cropper/compose.ar",
+    "image-cropper/file",
+    "image-cropper/file.ar",
+    "image-cropper/grid-handles",
+    "image-cropper/grid-handles.ar",
+    "image-cropper/states",
+    "image-cropper/states.ar",
+    "input/context-profile",
+    "input/context-profile.ar",
+    "markdown/overview",
+    "markdown/overview.ar",
+    "message/overview",
+    "message/overview.ar",
+    "meter/context-usage",
+    "meter/context-usage.ar",
+    "prompt-input/files",
+    "prompt-input/files.ar",
+    "prompt-input/mod-enter",
+    "prompt-input/mod-enter.ar",
+    "prompt-input/overview",
+    "prompt-input/overview.ar",
+    "prompt-input/triggers",
+    "prompt-input/triggers.ar",
+    "segmented/context-pricing",
+    "segmented/context-pricing.ar",
+    "select/context-invite",
+    "select/context-invite.ar",
+    "separator/context-profile",
+    "separator/context-profile.ar",
+    "swap-button/overview",
+    "swap-button/overview.ar",
+    "toolbar/vertical",
+    "toolbar/vertical.ar",
+    "tooltip/context-members",
+    "tooltip/context-members.ar",
+    "voice/overview",
+    "voice/overview.ar",
+    "wave/playground",
+    "wave/playground.ar",
+  ],
+  shadow: [
+    "avatar/context-comments",
+    "avatar/context-comments.ar",
+    "avatar/context-share",
+    "avatar/context-share.ar",
+    "button/group-vertical",
+    "button/group-vertical.ar",
+    "calendar/context-booking",
+    "calendar/context-booking.ar",
+    "calendar/context-schedule",
+    "calendar/context-schedule.ar",
+    "calendar/context-time-off",
+    "calendar/context-time-off.ar",
+    "card/profile",
+    "card/profile.ar",
+    "chat/overview",
+    "chat/overview.ar",
+    "field/context-checkout",
+    "field/context-checkout.ar",
+    "funnel-chart/in-card",
+    "funnel-chart/in-card.ar",
+    "funnel-chart/surface",
+    "funnel-chart/surface.ar",
+    "gantt-chart/in-card",
+    "gantt-chart/in-card.ar",
+    "heatmap-chart/context",
+    "heatmap-chart/context.ar",
+    "message-scroller/history",
+    "message-scroller/history.ar",
+    "message-scroller/jump",
+    "message-scroller/jump.ar",
+    "message-scroller/overview",
+    "message-scroller/overview.ar",
+    "radio/context-plan",
+    "radio/context-plan.ar",
+    "radio/context-shipping",
+    "radio/context-shipping.ar",
+    "separator/context-profile",
+    "separator/context-profile.ar",
+    "slide-button/variants",
+    "slide-button/variants.ar",
+  ],
+};
+
+const LAYER_PAGES = LAYER_LOCALES.flatMap((locale) =>
+  layerItems()
+    .filter((item) => layerExamples(item, locale).length > 0)
+    .map((item) => ({ locale, item })),
+);
+
+const exampleKey = (item: string, name: string, locale: LayerLocale) =>
+  `${item}/${name}${locale === "ar" ? ".ar" : ""}`;
+
+test.describe("layers", () => {
+  // The page of every item is a test of its own, so the workers share them.
+  test.use({ reducedMotion: "reduce" });
+
+  for (const { locale, item } of LAYER_PAGES) {
+    test(`${locale}: ${item}`, async ({ page }) => {
+      await open(page, `${LAYERS_PATH}/${locale}/${item}`);
+      await page.evaluate(() => document.fonts.ready);
+      // A frame with nothing in it is an example that did not load, which proves nothing.
+      const names = layerExamples(item, locale);
+      await expect(page.locator("[data-layers-frame]")).toHaveCount(names.length);
+      for (const name of names) {
+        const frame = page.locator(`[data-layers-frame="${exampleKey(item, name, locale)}"]`);
+        await expect(frame.locator("> *").first()).toBeAttached();
+      }
+      await page.waitForTimeout(150);
+      const found = await page.evaluate(readLayers, SELECTORS);
+
+      const mine = (key: string) => key.startsWith(`${item}/`);
+      for (const rule of ["nesting", "shadow"] as const) {
+        const known = new Set(
+          KNOWN_LAYER_FAILURES[rule].filter(
+            (key) => mine(key) && key.endsWith(".ar") === (locale === "ar"),
+          ),
+        );
+        const failing = new Map<string, LayerFinding>();
+        for (const finding of found) {
+          if (finding.rule === rule && !failing.has(finding.example)) {
+            failing.set(finding.example, finding);
+          }
+        }
+        const unexpected = [...failing]
+          .filter(([key]) => !known.has(key))
+          .map(([key, f]) => `${key}: ${f.path} ${f.detail}`);
+        const passing = [...known].filter((key) => !failing.has(key));
+        expect(unexpected, `${rule}: fails and is not in the known failures`).toEqual([]);
+        expect(passing, `${rule}: passes now, remove it from the known failures`).toEqual([]);
+      }
+    });
+  }
+
+  test("every known layer failure names an example the lab draws", () => {
+    const drawn = new Set(
+      LAYER_PAGES.flatMap(({ locale, item }) =>
+        layerExamples(item, locale).map((name) => exampleKey(item, name, locale)),
+      ),
+    );
+    for (const [rule, known] of Object.entries(KNOWN_LAYER_FAILURES)) {
+      for (const key of known) expect(drawn.has(key), `${rule}: ${key} is not drawn`).toBe(true);
+      expect(new Set(known).size, `${rule}: an example is listed twice`).toBe(known.length);
+    }
+  });
+
+  test("the reader sees a box in a box in a box and a shadow in a surface", async ({ page }) => {
+    await open(page, GEOMETRY_PATH);
+    await page.evaluate(() => {
+      const host = document.createElement("div");
+      host.setAttribute("data-layers-frame", "fault/example");
+      // A card (`shadow-md`), a panel in it, a row in the panel, and a tile in the row with a shadow.
+      host.innerHTML = `
+        <div class="shadow-md" style="background:#fff;padding:8px">
+          <div style="background:#eee;padding:8px">
+            <div id="row" style="background:#ddd;padding:8px">
+              <div id="tile" class="shadow-sm" style="background:#ccc;width:20px;height:20px"></div>
+            </div>
+          </div>
+        </div>
+        <div id="ok" style="background:#fff;padding:8px"><div style="background:#eee;padding:8px">x</div></div>
+        <div id="mark" style="background:#fff;padding:8px"><div style="background:#eee;padding:8px"><button data-slot="radio" style="background:#999;width:16px;height:16px"></button></div></div>`;
+      host.style.cssText = "position:fixed;top:0;inset-inline-start:0";
+      document.body.append(host);
+    });
+    const found = await page.evaluate(readLayers, SELECTORS);
+    const nesting = found.filter((f) => f.rule === "nesting");
+    // The tile is inside the row and the panel and the card; the row is inside the panel and the card.
+    expect(nesting.length).toBeGreaterThanOrEqual(2);
+    expect(found.some((f) => f.rule === "shadow")).toBe(true);
+    // Two boxes are fine, and the box of a radio is a mark, not a third one.
+    expect(nesting.every((f) => !f.path.includes("radio"))).toBe(true);
+    expect(nesting).toHaveLength(2);
   });
 });

@@ -33,6 +33,7 @@ export default function QuestionOverviewExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           key={round}
           title="Which framework should I use for the docs site?"
           description="This decides the folder layout and the build tool."

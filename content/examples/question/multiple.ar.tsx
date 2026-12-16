@@ -26,6 +26,7 @@ export default function QuestionMultipleExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           title="أي فحوصات أشغّل قبل الإيداع؟"
           options={OPTIONS}
           multiple

@@ -18,6 +18,7 @@ export default function QuestionFreeExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           title="What should the migration file be called?"
           state={answer ? "answered" : "asking"}
           answer={answer}

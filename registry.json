@@ -258,6 +258,8 @@
             "--ok-surface-page": "var(--background)",
             "--ok-surface-raised": "var(--card)",
             "--ok-surface-float": "var(--popover)",
+            "--ok-surface-modal": "var(--popover)",
+            "--ok-edge-overlay": "transparent",
             "--ok-disabled-opacity": "0.5",
             "--ok-z-raised": "1",
             "--ok-z-sticky": "10",
@@ -335,6 +337,7 @@
             "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)",
             "--ok-radius-outer": "var(--ok-radius-surface)",
             "--ok-inset": "var(--ok-space-inset-xs)",
+            "--ok-radius-inner": "max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)))",
             "--ok-font-sans": "\"Estedad\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
             "--ok-font-heading": "var(--ok-font-sans)",
             "--ok-beam-1": "oklch(0.7 0.2 350)",
@@ -357,7 +360,9 @@
             "--ok-press-quiet": "color-mix(in oklab, currentColor 4%, transparent)",
             "--ok-lift-a": "7%",
             "--ok-dark": "1",
+            "--ok-surface-modal": "color-mix(in oklab, var(--popover), var(--popover-foreground) 3%)",
             "--ok-surface-float": "color-mix(in oklab, var(--popover), var(--popover-foreground) 6%)",
+            "--ok-edge-overlay": "color-mix(in oklab, var(--foreground) 12%, transparent)",
             "--ok-beam-strength": "0.7"
           },
           "[dir=\"ltr\"]": {
@@ -375,7 +380,9 @@
             "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
             "--ok-lift-a": "60%",
             "--ok-dark": "0",
-            "--ok-surface-float": "var(--popover)"
+            "--ok-surface-float": "var(--popover)",
+            "--ok-surface-modal": "var(--popover)",
+            "--ok-edge-overlay": "transparent"
           },
           ":where(:root, .dark, .light, [data-ok-scope])": {
             "--ok-shadow-ink": "var(--shadow-ink, var(--ok-shadow-ink-fallback))",
@@ -1246,7 +1253,7 @@
           "--ok-step-leading-ar": "var(--ok-leading-3xl-ar)"
         },
         "@utility rounded-inner": {
-          "border-radius": "max(calc(var(--ok-radius-outer) - var(--ok-inset)), 0px)"
+          "border-radius": "max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)))"
         },
         "@utility ok-edge-contrast": {
           "@variant contrast-more": {

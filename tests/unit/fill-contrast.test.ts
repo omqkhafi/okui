@@ -18,7 +18,7 @@ const STEP = 1.05;
 const STRONG = 3;
 
 const FILLS = ["1", "2", "3", "4", "strong"] as const;
-const SURFACES = ["sunken", "page", "raised", "float"] as const;
+const SURFACES = ["sunken", "page", "raised", "float", "modal"] as const;
 
 /** The share of the text color a fill token washes in, read from the token itself. */
 function share(name: string): number {
@@ -60,24 +60,28 @@ function mixOklab(a: Oklch, b: Oklch, shareOfB: number): Oklch {
   return { l, c: Math.hypot(x, y), h: ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360 };
 }
 
-/** The four surfaces of a theme in a mode, by the formulas the tokens hold. */
+/** The five surfaces of a theme in a mode, by the formulas the tokens hold. */
 function surfaces(tokens: Tokens, mode: "light" | "dark"): Record<(typeof SURFACES)[number], Rgb> {
   const color = (name: string) => parseOklchString(tokens[name]!) as Oklch;
-  const floatMix =
-    /^color-mix\(in oklab, var\(--popover\), var\(--popover-foreground\) (\d+)%\)$/.exec(
-      dark["--ok-surface-float"] ?? "",
+  const lifted = (name: "float" | "modal") => {
+    const mix =
+      /^color-mix\(in oklab, var\(--popover\), var\(--popover-foreground\) (\d+)%\)$/.exec(
+        dark[`--ok-surface-${name}`] ?? "",
+      );
+    expect(root[`--ok-surface-${name}`]).toBe("var(--popover)");
+    expect(mix).not.toBeNull();
+    return toSrgb(
+      mode === "dark"
+        ? mixOklab(color("popover"), color("popover-foreground"), Number(mix![1]) / 100)
+        : color("popover"),
     );
-  expect(root["--ok-surface-float"]).toBe("var(--popover)");
-  expect(floatMix).not.toBeNull();
-  const float =
-    mode === "dark"
-      ? mixOklab(color("popover"), color("popover-foreground"), Number(floatMix![1]) / 100)
-      : color("popover");
+  };
   return {
     sunken: rgb(tokens["muted"]!),
     page: rgb(tokens["background"]!),
     raised: rgb(tokens["card"]!),
-    float: toSrgb(float),
+    float: lifted("float"),
+    modal: lifted("modal"),
   };
 }
 
@@ -85,6 +89,25 @@ test("the surface tokens read the theme's own roles", () => {
   expect(root["--ok-surface-sunken"]).toBe("var(--muted)");
   expect(root["--ok-surface-page"]).toBe("var(--background)");
   expect(root["--ok-surface-raised"]).toBe("var(--card)");
+});
+
+// Layer rule 7: in the dark a higher level is a lighter surface, so a menu opened inside a dialog
+// reads on it. In light every overlay is white and the shadow does the work.
+test("in the dark a higher level is a lighter surface", () => {
+  const theme = generateTheme({
+    base: { kind: "palette", name: BASE_NAMES[0]! },
+    accent: { kind: "base" },
+  });
+  const s = surfaces(theme.dark, "dark");
+  const light = (rgbValue: Rgb) => lum(rgbValue);
+  expect(light(s.raised)).toBeGreaterThan(light(s.page));
+  expect(light(s.modal)).toBeGreaterThan(light(s.raised));
+  expect(light(s.float)).toBeGreaterThan(light(s.modal));
+});
+
+test("the overlay edge is clear in light and a faint line of the text color in dark", () => {
+  expect(root["--ok-edge-overlay"]).toBe("transparent");
+  expect(dark["--ok-edge-overlay"]).toBe("color-mix(in oklab, var(--foreground) 12%, transparent)");
 });
 
 test("fills step up", () => {
