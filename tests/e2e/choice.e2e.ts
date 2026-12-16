@@ -648,10 +648,11 @@ for (const theme of ["light", "dark"] as const) {
       const solid = (rgba: number[]) => over(rgba, page_);
       const results: Record<string, number> = {};
 
-      // Unchecked: the edge against the page.
+      // Unchecked: the box against the page. It is flat since #40 and #46: a fill (bg-foreground/45) with a
+      // transparent border, so the fill is what sets it off from the page.
       const plain = page.getByRole("checkbox", { name: "Plain label" });
       const unchecked = await colors(plain);
-      results["unchecked edge"] = contrast(solid(await toRgba(page, unchecked.edge)), page_);
+      results["unchecked fill"] = contrast(solid(await toRgba(page, unchecked.fill)), page_);
       // Checked and mixed: the fill against the page, the check against the fill.
       for (const [name, box] of [
         ["checked", page.getByRole("checkbox", { name: "Weekly newsletter" })],
@@ -664,11 +665,11 @@ for (const theme of ["light", "dark"] as const) {
         results[`${name} fill`] = contrast(fill, page_);
         results[`${name} check`] = contrast(solid(await toRgba(page, state.check)), fill);
       }
-      // Hover: unchecked edge and checked fill.
+      // Hover: unchecked fill and checked fill.
       await plain.hover();
       await page.waitForTimeout(250);
-      results["hover edge"] = contrast(
-        solid(await toRgba(page, (await colors(plain)).edge)),
+      results["hover unchecked fill"] = contrast(
+        solid(await toRgba(page, (await colors(plain)).fill)),
         page_,
       );
       const news = page.getByRole("checkbox", { name: "Weekly newsletter" });
@@ -712,7 +713,8 @@ for (const theme of ["light", "dark"] as const) {
           };
         });
       const off = await read(radios.nth(1));
-      expect(contrast(over(await toRgba(page, off.edge), page_), page_)).toBeGreaterThanOrEqual(3);
+      // Flat: the unchecked radio is a fill with a transparent border, as the checkbox is.
+      expect(contrast(over(await toRgba(page, off.fill), page_), page_)).toBeGreaterThanOrEqual(3);
       const on = await read(radios.nth(0));
       const fill = over(await toRgba(page, on.fill), page_);
       expect(contrast(fill, page_)).toBeGreaterThanOrEqual(3);

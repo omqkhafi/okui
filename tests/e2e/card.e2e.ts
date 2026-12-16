@@ -2,7 +2,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { open, rect, tid, toRgba } from "./helpers";
+import { contrast, open, over, rect, tid, toRgba } from "./helpers";
 
 type Dir = "ltr" | "rtl";
 type Theme = "light" | "dark";
@@ -89,7 +89,9 @@ test.describe("card: the header action and the footer follow the page direction"
     const first = await rect(tid(page, "footer-first"));
     const last = await rect(tid(page, "footer-last"));
     expect(first.left).toBeLessThan(last.left);
-    expect(first.left).toBeCloseTo(card.left + 24 + 1, 0);
+    // The footer is a band (#40): it runs to the card's edge, so its padding is measured from there,
+    // where the header's is measured from inside the 1px edge.
+    expect(first.left).toBeCloseTo(card.left + 24, 0);
   });
 
   test("RTL: the title at the right and the action at the left", async ({ page }) => {
@@ -103,7 +105,7 @@ test.describe("card: the header action and the footer follow the page direction"
     const first = await rect(tid(page, "footer-first"));
     const last = await rect(tid(page, "footer-last"));
     expect(first.left).toBeGreaterThan(last.left);
-    expect(first.right).toBeCloseTo(card.right - 24 - 1, 0);
+    expect(first.right).toBeCloseTo(card.right - 24, 0);
   });
 
   test("a header with no action keeps one column", async ({ page }) => {
@@ -158,7 +160,8 @@ test.describe("card: interactive", () => {
     await expect(tid(page, "clicks")).toHaveText("1");
   });
 
-  test("hover: a stronger edge and a shadow, and nothing for a card that is not interactive", async ({
+  // Flat style (#40): the card has no visible edge, so hover raises the shadow and leaves the edge as it is.
+  test("hover: a deeper shadow, and nothing for a card that is not interactive", async ({
     page,
   }) => {
     await fixtures(page);
@@ -167,8 +170,8 @@ test.describe("card: interactive", () => {
       shadow: await css(page, "card-link", "box-shadow"),
     };
     await tid(page, "card-link").hover();
-    await expect.poll(() => css(page, "card-link", "border-top-color")).not.toBe(rest.edge);
     await expect.poll(() => css(page, "card-link", "box-shadow")).not.toBe(rest.shadow);
+    expect(await css(page, "card-link", "border-top-color")).toBe(rest.edge);
     const still = {
       edge: await css(page, "card-static", "border-top-color"),
       shadow: await css(page, "card-static", "box-shadow"),
@@ -179,9 +182,10 @@ test.describe("card: interactive", () => {
     expect(await css(page, "card-static", "box-shadow")).toBe(still.shadow);
   });
 
-  test("the colors change over 200 ms", async ({ page }) => {
+  // The card follows `--ok-dur-hover`, 150 ms.
+  test("the colors change over 150 ms", async ({ page }) => {
     await fixtures(page);
-    await expect(tid(page, "card-link")).toHaveCSS("transition-duration", "0.2s");
+    await expect(tid(page, "card-link")).toHaveCSS("transition-duration", "0.15s");
     expect(await css(page, "card-link", "transition-property")).toContain("border-color");
     expect(await css(page, "card-link", "transition-property")).toContain("box-shadow");
   });
@@ -220,8 +224,18 @@ test.describe("card: interactive", () => {
     await page.keyboard.press("Tab");
     await expect(tid(page, "link")).toBeFocused();
     await expect(tid(page, "card-link")).toHaveCSS("outline-style", "solid");
-    await expect(tid(page, "card-link")).toHaveCSS("outline-width", "3px");
+    // The mark of the soft look (#40): 1px, 2px off the card, in the ring color, which holds 3:1 against
+    // the page and against the card itself.
+    await expect(tid(page, "card-link")).toHaveCSS("outline-width", "1px");
     await expect(tid(page, "card-link")).toHaveCSS("outline-offset", "2px");
+    const mark = await toRgba(page, await css(page, "card-link", "outline-color"));
+    for (const surface of ["--background", "--card"]) {
+      const ground = await toRgba(page, await css(page, "card-link", surface));
+      expect(
+        contrast(over(mark, ground), ground),
+        `the mark against ${surface}`,
+      ).toBeGreaterThanOrEqual(3);
+    }
     // A card that is not interactive never draws it.
     await tid(page, "card-static").evaluate((el) => el.scrollIntoView());
     expect(await css(page, "card-static", "outline-style")).toBe("none");

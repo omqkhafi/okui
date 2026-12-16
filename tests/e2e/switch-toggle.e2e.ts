@@ -959,8 +959,10 @@ for (const theme of ["light", "dark"] as const) {
       };
       const off = sw(page, "Weekly digest");
       const on = sw(page, "Alerts");
-      results["off edge against the page"] = await edge(off);
+      // Flat since #46: the off track has no edge (a transparent border), so what sets it off from the
+      // page is its fill, bg-foreground/45, which holds 3:1 in both modes. Measured as painted.
       const offPaint = await thumbAgainstTrack(off);
+      results["off track against the page"] = contrast(offPaint.track, page_);
       results["off thumb against track"] = contrast(offPaint.thumb, offPaint.track);
       const onPaint = await thumbAgainstTrack(on);
       results["on thumb against track"] = contrast(onPaint.thumb, onPaint.track);
@@ -971,8 +973,8 @@ for (const theme of ["light", "dark"] as const) {
       // Hover, off and on.
       await off.hover();
       await page.waitForTimeout(350);
-      results["hover off edge"] = await edge(off);
       const hoverOff = await thumbAgainstTrack(off);
+      results["hover off track against the page"] = contrast(hoverOff.track, page_);
       results["hover off thumb against track"] = contrast(hoverOff.thumb, hoverOff.track);
       await on.hover();
       await page.waitForTimeout(350);

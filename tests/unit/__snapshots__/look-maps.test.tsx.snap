@@ -25,15 +25,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "359c5ff68c04dffa",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 w-80 pb-0.5 text-base placeholder:text-muted-foreground file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2 md:text-xs border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 w-80 pb-0.5 text-base placeholder:text-muted-foreground file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2 md:text-xs border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "e2a9edc7486e1326",
+    "hash": "50b08ace638ccd1d",
   },
   "soft/flat": {
-    "hash": "e2a9edc7486e1326",
+    "hash": "50b08ace638ccd1d",
   },
   "soft/raised": {
-    "hash": "e2a9edc7486e1326",
+    "hash": "50b08ace638ccd1d",
   },
 }
 `;
@@ -63,15 +63,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "051f123deec6b17e",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-sm) rounded-(--ok-radius-control-sm) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-sm) rounded-(--ok-radius-control-sm) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "1d72d750ff2f9501",
+    "hash": "3f3786e6e2247338",
   },
   "soft/flat": {
-    "hash": "1d72d750ff2f9501",
+    "hash": "3f3786e6e2247338",
   },
   "soft/raised": {
-    "hash": "1d72d750ff2f9501",
+    "hash": "3f3786e6e2247338",
   },
 }
 `;
@@ -101,15 +101,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "53b3bc7b5637dc41",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-md) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-md) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "3f4cc0dc06e0d449",
+    "hash": "48c05b2f4dd4a28f",
   },
   "soft/flat": {
-    "hash": "3f4cc0dc06e0d449",
+    "hash": "48c05b2f4dd4a28f",
   },
   "soft/raised": {
-    "hash": "3f4cc0dc06e0d449",
+    "hash": "48c05b2f4dd4a28f",
   },
 }
 `;
@@ -139,15 +139,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "fa92de202ab93ac5",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-lg) rounded-(--ok-radius-control-lg) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-lg) rounded-(--ok-radius-control-lg) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "1ada8ab2358f36f4",
+    "hash": "9eb9b0b9d76bd6c9",
   },
   "soft/flat": {
-    "hash": "1ada8ab2358f36f4",
+    "hash": "9eb9b0b9d76bd6c9",
   },
   "soft/raised": {
-    "hash": "1ada8ab2358f36f4",
+    "hash": "9eb9b0b9d76bd6c9",
   },
 }
 `;
@@ -177,15 +177,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "c4b9899d8a23d379",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 w-80 pb-0.5 text-base placeholder:text-muted-foreground file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-xl) rounded-(--ok-radius-control-xl) px-3 md:text-base border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 w-80 pb-0.5 text-base placeholder:text-muted-foreground file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-xl) rounded-(--ok-radius-control-xl) px-3 md:text-base border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "3b7789a5acefec81",
+    "hash": "8e290d59d2bcdc47",
   },
   "soft/flat": {
-    "hash": "3b7789a5acefec81",
+    "hash": "8e290d59d2bcdc47",
   },
   "soft/raised": {
-    "hash": "3b7789a5acefec81",
+    "hash": "8e290d59d2bcdc47",
   },
 }
 `;
@@ -215,15 +215,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "36f986488541af4d",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 w-80 pb-0.5 placeholder:text-muted-foreground file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 w-80 pb-0.5 placeholder:text-muted-foreground file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "f32efe66485d1db4",
+    "hash": "bb525ca4f82dd6af",
   },
   "soft/flat": {
-    "hash": "f32efe66485d1db4",
+    "hash": "bb525ca4f82dd6af",
   },
   "soft/raised": {
-    "hash": "f32efe66485d1db4",
+    "hash": "bb525ca4f82dd6af",
   },
 }
 `;
@@ -253,15 +253,15 @@ exports[`every look map renders the same classes in each look, size and depth in
     "hash": "53b3bc7b5637dc41",
   },
   "soft/default": {
-    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-md) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
+    "box": "not-data-filled:[direction:inherit] ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-w-0 px-2.5 w-80 pb-0.5 text-base placeholder:text-muted-foreground md:text-sm file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium h-(--ok-control-md) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 [&::-webkit-search-cancel-button]:appearance-none",
     "classes": 1,
-    "hash": "3f4cc0dc06e0d449",
+    "hash": "48c05b2f4dd4a28f",
   },
   "soft/flat": {
-    "hash": "3f4cc0dc06e0d449",
+    "hash": "48c05b2f4dd4a28f",
   },
   "soft/raised": {
-    "hash": "3f4cc0dc06e0d449",
+    "hash": "48c05b2f4dd4a28f",
   },
 }
 `;
@@ -519,15 +519,15 @@ exports[`every look map renders the same classes in each look, size and depth te
     "hash": "d8fc192bb841f0e1",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto w-80 text-base placeholder:text-muted-foreground min-h-[calc(var(--ok-textarea-min)*0.75)] rounded-(--ok-radius-control-xs) px-2 py-1 md:text-xs border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto w-80 text-base placeholder:text-muted-foreground min-h-[calc(var(--ok-textarea-min)*0.75)] rounded-(--ok-radius-control-xs) px-2 py-1 md:text-xs border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
     "classes": 1,
-    "hash": "ddb18578f81bb991",
+    "hash": "242d0813177b7c25",
   },
   "soft/flat": {
-    "hash": "ddb18578f81bb991",
+    "hash": "242d0813177b7c25",
   },
   "soft/raised": {
-    "hash": "ddb18578f81bb991",
+    "hash": "242d0813177b7c25",
   },
 }
 `;
@@ -557,15 +557,15 @@ exports[`every look map renders the same classes in each look, size and depth te
     "hash": "753d2be4e281c495",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto px-2.5 py-1.5 w-80 text-base placeholder:text-muted-foreground md:text-sm min-h-[calc(var(--ok-textarea-min)*0.875)] rounded-(--ok-radius-control-sm) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto px-2.5 py-1.5 w-80 text-base placeholder:text-muted-foreground md:text-sm min-h-[calc(var(--ok-textarea-min)*0.875)] rounded-(--ok-radius-control-sm) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
     "classes": 1,
-    "hash": "533f42b3792798d1",
+    "hash": "8658069aba276df5",
   },
   "soft/flat": {
-    "hash": "533f42b3792798d1",
+    "hash": "8658069aba276df5",
   },
   "soft/raised": {
-    "hash": "533f42b3792798d1",
+    "hash": "8658069aba276df5",
   },
 }
 `;
@@ -595,15 +595,15 @@ exports[`every look map renders the same classes in each look, size and depth te
     "hash": "a47bb71dc7956282",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto px-2.5 py-1.5 w-80 text-base placeholder:text-muted-foreground md:text-sm min-h-(--ok-textarea-min) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto px-2.5 py-1.5 w-80 text-base placeholder:text-muted-foreground md:text-sm min-h-(--ok-textarea-min) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
     "classes": 1,
-    "hash": "6ec0bc0dbc1b17c5",
+    "hash": "1aaa7b90d25a9f4e",
   },
   "soft/flat": {
-    "hash": "6ec0bc0dbc1b17c5",
+    "hash": "1aaa7b90d25a9f4e",
   },
   "soft/raised": {
-    "hash": "6ec0bc0dbc1b17c5",
+    "hash": "1aaa7b90d25a9f4e",
   },
 }
 `;
@@ -633,15 +633,15 @@ exports[`every look map renders the same classes in each look, size and depth te
     "hash": "90d93a9a631fe6b9",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto px-2.5 py-1.5 w-80 text-base placeholder:text-muted-foreground md:text-sm min-h-[calc(var(--ok-textarea-min)*1.25)] rounded-(--ok-radius-control-lg) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto px-2.5 py-1.5 w-80 text-base placeholder:text-muted-foreground md:text-sm min-h-[calc(var(--ok-textarea-min)*1.25)] rounded-(--ok-radius-control-lg) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
     "classes": 1,
-    "hash": "2325c463b85aac67",
+    "hash": "4b11efb795684610",
   },
   "soft/flat": {
-    "hash": "2325c463b85aac67",
+    "hash": "4b11efb795684610",
   },
   "soft/raised": {
-    "hash": "2325c463b85aac67",
+    "hash": "4b11efb795684610",
   },
 }
 `;
@@ -671,15 +671,15 @@ exports[`every look map renders the same classes in each look, size and depth te
     "hash": "5f5e055206215fc5",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto py-1.5 w-80 text-base placeholder:text-muted-foreground min-h-[calc(var(--ok-textarea-min)*1.5)] rounded-(--ok-radius-control-xl) px-3 md:text-base border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto py-1.5 w-80 text-base placeholder:text-muted-foreground min-h-[calc(var(--ok-textarea-min)*1.5)] rounded-(--ok-radius-control-xl) px-3 md:text-base border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
     "classes": 1,
-    "hash": "5d108f16253f1a62",
+    "hash": "76b0472d0ba09227",
   },
   "soft/flat": {
-    "hash": "5d108f16253f1a62",
+    "hash": "76b0472d0ba09227",
   },
   "soft/raised": {
-    "hash": "5d108f16253f1a62",
+    "hash": "76b0472d0ba09227",
   },
 }
 `;
@@ -709,15 +709,15 @@ exports[`every look map renders the same classes in each look, size and depth te
     "hash": "3a8c7b1fa244cd9e",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto py-1.5 w-80 placeholder:text-muted-foreground min-h-[calc(var(--ok-textarea-min)*1.75)] rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none block min-w-0 overflow-y-auto py-1.5 w-80 placeholder:text-muted-foreground min-h-[calc(var(--ok-textarea-min)*1.75)] rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2 max-h-(--ok-textarea-max) resize-none not-data-filled:[direction:inherit]",
     "classes": 1,
-    "hash": "994afc0a64afe159",
+    "hash": "510bb7c04b7e8750",
   },
   "soft/flat": {
-    "hash": "994afc0a64afe159",
+    "hash": "510bb7c04b7e8750",
   },
   "soft/raised": {
-    "hash": "994afc0a64afe159",
+    "hash": "510bb7c04b7e8750",
   },
 }
 `;
@@ -1551,15 +1551,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "65e3f4620b3eacec",
   },
   "soft/default": {
-    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-7 text-sm rounded-(--ok-radius-control-xs) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-7 text-sm rounded-(--ok-radius-control-xs) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "classes": 15,
-    "hash": "f5795ce674e55a5c",
+    "hash": "8ee30c5909320653",
   },
   "soft/flat": {
-    "hash": "f5795ce674e55a5c",
+    "hash": "8ee30c5909320653",
   },
   "soft/raised": {
-    "hash": "f5795ce674e55a5c",
+    "hash": "8ee30c5909320653",
   },
 }
 `;
@@ -1589,15 +1589,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "25c892d19c1ad852",
   },
   "soft/default": {
-    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-9 text-base rounded-(--ok-radius-control-sm) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-9 text-base rounded-(--ok-radius-control-sm) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "classes": 15,
-    "hash": "674cd1f23c336da1",
+    "hash": "4d8f130cd0515bb5",
   },
   "soft/flat": {
-    "hash": "674cd1f23c336da1",
+    "hash": "4d8f130cd0515bb5",
   },
   "soft/raised": {
-    "hash": "674cd1f23c336da1",
+    "hash": "4d8f130cd0515bb5",
   },
 }
 `;
@@ -1627,15 +1627,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "d6089493f7d8f724",
   },
   "soft/default": {
-    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-11 text-lg rounded-(--ok-radius-control) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-11 text-lg rounded-(--ok-radius-control) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "classes": 15,
-    "hash": "6b8d925a565a0088",
+    "hash": "2ab675fe357db60d",
   },
   "soft/flat": {
-    "hash": "6b8d925a565a0088",
+    "hash": "2ab675fe357db60d",
   },
   "soft/raised": {
-    "hash": "6b8d925a565a0088",
+    "hash": "2ab675fe357db60d",
   },
 }
 `;
@@ -1665,15 +1665,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "c10e844e9106827b",
   },
   "soft/default": {
-    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-12 text-xl rounded-(--ok-radius-control-lg) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-12 text-xl rounded-(--ok-radius-control-lg) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "classes": 15,
-    "hash": "69c16e28d014f19c",
+    "hash": "1e75ccc316102185",
   },
   "soft/flat": {
-    "hash": "69c16e28d014f19c",
+    "hash": "1e75ccc316102185",
   },
   "soft/raised": {
-    "hash": "69c16e28d014f19c",
+    "hash": "1e75ccc316102185",
   },
 }
 `;
@@ -1703,15 +1703,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "220c8470c4da4f56",
   },
   "soft/default": {
-    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-14 text-2xl rounded-(--ok-radius-control-xl) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-14 text-2xl rounded-(--ok-radius-control-xl) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "classes": 15,
-    "hash": "ae9b56f70869c01e",
+    "hash": "0f032393cad1de57",
   },
   "soft/flat": {
-    "hash": "ae9b56f70869c01e",
+    "hash": "0f032393cad1de57",
   },
   "soft/raised": {
-    "hash": "ae9b56f70869c01e",
+    "hash": "0f032393cad1de57",
   },
 }
 `;
@@ -1741,15 +1741,15 @@ exports[`every look map renders the same classes in each look, size and depth co
     "hash": "1af071f712630a68",
   },
   "soft/default": {
-    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-16 text-3xl rounded-(--ok-radius-control-2xl) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    "box": "group relative flex shrink-0 items-center justify-center border tabular-nums text-foreground [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-data-[success]/code:border-[color:var(--success,var(--ok-edge))] group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive data-disabled:opacity-50 size-16 text-3xl rounded-(--ok-radius-control-2xl) border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent",
     "classes": 15,
-    "hash": "0a65d983ef9f8c36",
+    "hash": "30d3bc69f96c4d79",
   },
   "soft/flat": {
-    "hash": "0a65d983ef9f8c36",
+    "hash": "30d3bc69f96c4d79",
   },
   "soft/raised": {
-    "hash": "0a65d983ef9f8c36",
+    "hash": "30d3bc69f96c4d79",
   },
 }
 `;
@@ -1781,13 +1781,13 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "soft/default": {
     "box": "relative inline-flex max-w-full",
     "classes": 10,
-    "hash": "af86aba740b32dc4",
+    "hash": "58eaa033ca16bff2",
   },
   "soft/flat": {
-    "hash": "af86aba740b32dc4",
+    "hash": "58eaa033ca16bff2",
   },
   "soft/raised": {
-    "hash": "af86aba740b32dc4",
+    "hash": "58eaa033ca16bff2",
   },
 }
 `;
@@ -1819,13 +1819,13 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "soft/default": {
     "box": "relative inline-flex max-w-full",
     "classes": 10,
-    "hash": "df4c4dcc7cd10f04",
+    "hash": "21764bcaf5253d32",
   },
   "soft/flat": {
-    "hash": "df4c4dcc7cd10f04",
+    "hash": "21764bcaf5253d32",
   },
   "soft/raised": {
-    "hash": "df4c4dcc7cd10f04",
+    "hash": "21764bcaf5253d32",
   },
 }
 `;
@@ -1857,13 +1857,13 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "soft/default": {
     "box": "relative inline-flex max-w-full",
     "classes": 10,
-    "hash": "76ec1f99f5167b8b",
+    "hash": "033b9ea60303d5c9",
   },
   "soft/flat": {
-    "hash": "76ec1f99f5167b8b",
+    "hash": "033b9ea60303d5c9",
   },
   "soft/raised": {
-    "hash": "76ec1f99f5167b8b",
+    "hash": "033b9ea60303d5c9",
   },
 }
 `;
@@ -1895,13 +1895,13 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "soft/default": {
     "box": "relative inline-flex max-w-full",
     "classes": 10,
-    "hash": "f06f7413a3a14e4c",
+    "hash": "076c6009c4646b56",
   },
   "soft/flat": {
-    "hash": "f06f7413a3a14e4c",
+    "hash": "076c6009c4646b56",
   },
   "soft/raised": {
-    "hash": "f06f7413a3a14e4c",
+    "hash": "076c6009c4646b56",
   },
 }
 `;
@@ -1933,13 +1933,13 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "soft/default": {
     "box": "relative inline-flex max-w-full",
     "classes": 10,
-    "hash": "fbea0edb09e7557e",
+    "hash": "426bd5214deb1925",
   },
   "soft/flat": {
-    "hash": "fbea0edb09e7557e",
+    "hash": "426bd5214deb1925",
   },
   "soft/raised": {
-    "hash": "fbea0edb09e7557e",
+    "hash": "426bd5214deb1925",
   },
 }
 `;
@@ -1971,13 +1971,13 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "soft/default": {
     "box": "relative inline-flex max-w-full",
     "classes": 10,
-    "hash": "b477c175c6c916c0",
+    "hash": "4b3a0cd3272ec5b1",
   },
   "soft/flat": {
-    "hash": "b477c175c6c916c0",
+    "hash": "4b3a0cd3272ec5b1",
   },
   "soft/raised": {
-    "hash": "b477c175c6c916c0",
+    "hash": "4b3a0cd3272ec5b1",
   },
 }
 `;
@@ -2919,15 +2919,15 @@ exports[`every look map renders the same classes in each look, size and depth ri
     "hash": "58e297dd416f5b7a",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
     "classes": 84,
-    "hash": "5cc1d13d1fa01a4f",
+    "hash": "14ba584e0f00ccd8",
   },
   "soft/flat": {
-    "hash": "5cc1d13d1fa01a4f",
+    "hash": "14ba584e0f00ccd8",
   },
   "soft/raised": {
-    "hash": "5cc1d13d1fa01a4f",
+    "hash": "14ba584e0f00ccd8",
   },
 }
 `;
@@ -2957,15 +2957,15 @@ exports[`every look map renders the same classes in each look, size and depth ri
     "hash": "e5a00b2e7d0594f1",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
     "classes": 84,
-    "hash": "3fbbf57ae15e67e3",
+    "hash": "1a8ef767c06ad04d",
   },
   "soft/flat": {
-    "hash": "3fbbf57ae15e67e3",
+    "hash": "1a8ef767c06ad04d",
   },
   "soft/raised": {
-    "hash": "3fbbf57ae15e67e3",
+    "hash": "1a8ef767c06ad04d",
   },
 }
 `;
@@ -2995,15 +2995,15 @@ exports[`every look map renders the same classes in each look, size and depth ri
     "hash": "48a2ca32e78058a2",
   },
   "soft/default": {
-    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-readonly:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
+    "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
     "classes": 84,
-    "hash": "c86a5dfa2c249064",
+    "hash": "d9e2971589b5f8ea",
   },
   "soft/flat": {
-    "hash": "c86a5dfa2c249064",
+    "hash": "d9e2971589b5f8ea",
   },
   "soft/raised": {
-    "hash": "c86a5dfa2c249064",
+    "hash": "d9e2971589b5f8ea",
   },
 }
 `;
@@ -3380,13 +3380,13 @@ exports[`every look map renders the same classes in each look, size and depth in
   "soft/default": {
     "box": "relative max-w-full text-foreground [:where(&)]:text-base md:[:where(&)]:text-sm [--ok-ie-btn:var(--ok-control-xs)] block w-fit min-w-[min(8rem,100%)]",
     "classes": 10,
-    "hash": "5c1715007b5503fc",
+    "hash": "11f102182bd886d4",
   },
   "soft/flat": {
-    "hash": "5c1715007b5503fc",
+    "hash": "11f102182bd886d4",
   },
   "soft/raised": {
-    "hash": "5c1715007b5503fc",
+    "hash": "11f102182bd886d4",
   },
 }
 `;

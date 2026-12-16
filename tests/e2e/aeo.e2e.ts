@@ -74,6 +74,13 @@ function withoutPreviews(html: string): string {
 // The home page draws no Markdown text, so its twin has no headings below the title.
 function htmlHeadings(html: string, page: Page): [number, string][] {
   if (page.kind === "home") return [];
+  // An app page (Create, Colors, Icons) draws its own interface and not the Markdown body: its twin and
+  // its search entry carry the words, and the page carries the title, which must be the same.
+  if (page.kind === "app") {
+    const title = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(withoutPreviews(html))?.[1];
+    expect(title, `${page.locale}${page.path} has its title`).toBeDefined();
+    return [[1, squash(title!)]];
+  }
   const region = /<article class="docs-content">[\s\S]*<\/article>/.exec(
     withoutPreviews(html),
   )?.[0];
@@ -122,7 +129,12 @@ test.describe("Markdown twins", () => {
       const twin = await (await get(request, route.twinPath)).text();
       const fromTwin = markdownHeadings(twin);
       // The home page's title is its hero, not the Markdown title.
-      const expected = page.kind === "home" ? fromTwin.filter(([depth]) => depth > 1) : fromTwin;
+      const expected =
+        page.kind === "home"
+          ? fromTwin.filter(([depth]) => depth > 1)
+          : page.kind === "app"
+            ? fromTwin.slice(0, 1)
+            : fromTwin;
       expect(htmlHeadings(html, page)).toEqual(expected);
     });
   }

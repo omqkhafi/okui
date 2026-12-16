@@ -74,7 +74,8 @@ const EXPECTED: Record<Lang, Record<string, string>> = {
   en: {
     missing: "This field is required",
     short: "Enter at least 10 characters",
-    url: "Enter a valid URL",
+    // An Input of type url words its own error (`invalidUrl`), not the table's `typeMismatch.url`.
+    url: "Enter a valid link",
     pattern: "Match the requested format",
     patternTitle: "Match the requested format: three capital letters",
     under: "Value must be 18 or more",
@@ -87,7 +88,7 @@ const EXPECTED: Record<Lang, Record<string, string>> = {
   ar: {
     missing: "هذا الحقل مطلوب",
     short: "أدخل 10 أحرف على الأقل",
-    url: "أدخل رابطًا صحيحًا",
+    url: "أدخل رابطًا صالحًا",
     pattern: "اتبع الصيغة المطلوبة",
     patternTitle: "اتبع الصيغة المطلوبة: three capital letters",
     under: "يجب ألا تقل القيمة عن 18",
@@ -106,7 +107,8 @@ for (const { dir, theme } of COMBOS) {
     }) => {
       await fixtures(page, dir, theme);
       const login = form(page, "login");
-      const email = login.getByRole("textbox", { name: "Email", exact: true });
+      // An email field offers domain suggestions, so it is a combobox, not a plain textbox.
+      const email = login.getByRole("combobox", { name: "Email", exact: true });
       await expect(email).toHaveCount(1);
       await login.getByText("Email", { exact: true }).click();
       await expect(email).toBeFocused();
@@ -123,7 +125,7 @@ for (const { dir, theme } of COMBOS) {
     }) => {
       await fixtures(page, dir, theme);
       const login = form(page, "login");
-      const email = login.getByRole("textbox", { name: "Email", exact: true });
+      const email = login.getByRole("combobox", { name: "Email", exact: true });
       const area = field(login, "Email");
       // Nothing before a submit attempt, however the person types.
       await email.fill("nope");
@@ -475,7 +477,8 @@ for (const { dir, theme } of COMBOS) {
         const mail = valid.getByLabel("Valid mail", { exact: true });
         await page.getByTestId("valid-submit").click();
         await mail.fill("a@b.co");
-        const path = valid.locator("[data-slot=field-valid-indicator] path");
+        // The Icon draws both families and shows one, so the visible path is the one that animates.
+        const path = valid.locator("[data-slot=field-valid-indicator] path:visible");
         await expect(path).toHaveCount(1);
         const animations = await path.evaluate((el) =>
           el.getAnimations().map((animation) => ({
