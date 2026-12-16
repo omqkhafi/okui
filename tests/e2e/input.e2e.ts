@@ -2,7 +2,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { open } from "./helpers";
+import { contrast, open, over, toRgba } from "./helpers";
 
 type Dir = "ltr" | "rtl";
 type Theme = "light" | "dark";
@@ -46,6 +46,35 @@ const token = (page: Page, name: string) =>
     element.remove();
     return color;
   }, name);
+// A color mixed from a token, as the browser resolves it: how a flat field draws a state (`bg-destructive/12`).
+const tint = (page: Page, name: string, percent: number) =>
+  page.evaluate(
+    ([value, share]) => {
+      const element = document.createElement("i");
+      element.style.backgroundColor = `color-mix(in oklab, var(${value}) ${share}%, transparent)`;
+      document.body.append(element);
+      const color = getComputedStyle(element).backgroundColor;
+      element.remove();
+      return color;
+    },
+    [name, percent] as const,
+  );
+// The keyboard mark of a field: a 1px line 2px off the box in the ring color (D82), which must hold 3:1
+// against the page and against a card, the two surfaces a field sits on.
+async function expectMark(page: Page, field: Locator) {
+  expect(await style(field, "outline-style")).toBe("solid");
+  expect(await style(field, "outline-width")).toBe("1px");
+  expect(await style(field, "outline-offset")).toBe("2px");
+  await expect.poll(() => style(field, "outline-color")).toBe(await token(page, "--ring"));
+  const mark = await toRgba(page, await style(field, "outline-color"));
+  for (const surface of ["--background", "--card"]) {
+    const ground = await toRgba(page, await token(page, surface));
+    expect(
+      contrast(over(mark, ground), ground),
+      `the mark against ${surface}`,
+    ).toBeGreaterThanOrEqual(3);
+  }
+}
 // The animations a rule of the page started. The transitions on the same element are not those.
 const keyframes = (locator: Locator) =>
   locator.evaluate((el) =>
@@ -111,7 +140,7 @@ for (const { dir, theme } of COMBOS) {
       }
     });
 
-    test("free text follows what is typed; identity text is ltr at the page's start edge", async ({
+    test("free text follows what is typed; identity text is ltr and stays at the left", async ({
       page,
     }) => {
       await fixtures(page, dir, theme);
@@ -123,8 +152,10 @@ for (const { dir, theme } of COMBOS) {
       // Dates and times stay as the browser draws them.
       for (const type of ["date", "time"]) expect(await dirOf(type), type).toBeNull();
 
+      // Since #20 an address, a number or a code is left to right and stays at the left on every page
+      // (`alwaysLeft`): its own start edge, which is the left, not the page's.
       const align = await style(page.getByTestId("type-email"), "text-align");
-      expect(align).toBe(dir === "rtl" ? "right" : "start");
+      expect(align).toBe("start");
       expect(await style(page.getByTestId("type-text"), "text-align")).toBe("start");
 
       // Arabic typed into free text turns the field right to left; into an email, it does not.
@@ -211,39 +242,40 @@ for (const { dir, theme } of COMBOS) {
       expect(await tel.evaluate((el: HTMLInputElement) => el.selectionStart)).toBe(1);
     });
 
-    test("states: the edge, the invalid and valid colors, and the ring come from the tokens", async ({
+    // The flat style (#40): a field draws no edge. Each state is a step of its fill, and the keyboard mark
+    // is a 1px line 2px off the box. The 3px ring this spec once checked belonged to the `outline` look, which
+    // is no longer the default.
+    test("states: the fill steps, the invalid and valid tints, and the mark come from the tokens", async ({
       page,
     }) => {
       await fixtures(page, dir, theme);
       const rest = control(page, "Full name");
-      expect(await style(rest, "border-top-color")).toBe(await token(page, "--border-strong"));
-      expect(await style(page.getByTestId("invalid"), "border-top-color")).toBe(
-        await token(page, "--destructive"),
+      const none = "rgba(0, 0, 0, 0)";
+      for (const target of [rest, page.getByTestId("invalid"), page.getByTestId("valid")]) {
+        expect(await style(target, "border-top-color")).toBe(none);
+      }
+      expect(await style(page.getByTestId("invalid"), "background-color")).toBe(
+        await tint(page, "--destructive", 12),
       );
-      expect(await style(page.getByTestId("valid"), "border-top-color")).toBe(
-        await token(page, "--success"),
+      expect(await style(page.getByTestId("valid"), "background-color")).toBe(
+        await tint(page, "--success", 10),
       );
       expect(await style(rest, "border-top-left-radius")).not.toBe("0px");
 
-      // Hover moves the edge; an invalid edge stays invalid under the pointer.
+      // Hover steps the fill; an invalid field stays tinted and edgeless under the pointer.
+      const restFill = await style(rest, "background-color");
       await rest.hover();
-      await expect
-        .poll(() => style(rest, "border-top-color"))
-        .not.toBe(await token(page, "--border-strong"));
+      await expect.poll(() => style(rest, "background-color")).not.toBe(restFill);
       await page.getByTestId("invalid").hover();
       await page.waitForTimeout(250);
-      expect(await style(page.getByTestId("invalid"), "border-top-color")).toBe(
-        await token(page, "--destructive"),
-      );
+      expect(await style(page.getByTestId("invalid"), "border-top-color")).toBe(none);
 
-      // Focus-visible draws the ring.
+      // Focus-visible draws the mark.
       await page.mouse.move(0, 0);
       await page.locator("#fx-name").focus();
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
-      expect(await style(rest, "outline-style")).toBe("solid");
-      expect(await style(rest, "outline-width")).toBe("3px");
-      await expect.poll(() => style(rest, "outline-color")).toBe(await token(page, "--ring"));
+      await expectMark(page, rest);
     });
 
     test("read-only is focusable with full-contrast text and no fill; disabled is skipped", async ({
@@ -366,8 +398,7 @@ for (const { dir, theme } of COMBOS) {
       await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
-      expect(await style(group, "outline-style")).toBe("solid");
-      expect(await style(group, "outline-width")).toBe("3px");
+      await expectMark(page, group);
       expect(await style(input, "outline-style")).toBe("none");
       expect(await style(input, "border-top-width")).toBe("0px");
 

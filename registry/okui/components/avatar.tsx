@@ -192,6 +192,9 @@ function Avatar({
         className={cn(avatarVariants({ size: resolved, shape }), className)}
         render={render}
         aria-label={label}
+        // A span may not carry a name on its own (axe `aria-prohibited-attr`): a named avatar that is
+        // not a button or a link is an image.
+        role={label && !isInteractive(render, props.role) ? "img" : undefined}
         {...props}
       >
         {children ?? <AvatarFallback />}

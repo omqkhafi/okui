@@ -140,10 +140,11 @@ test.describe("shape presets", () => {
     page,
   }) => {
     await fixtures(page);
-    // A project's own stylesheet, unlayered, as a host writes it.
+    // A project's own stylesheet, unlayered, as a host writes it. A card follows `surface-lg` (FOLLOWS above),
+    // not `surface`, so that is the token a project sets to change it.
     await page.addStyleTag({
       content:
-        ":root { --ok-radius-badge: 2px; --ok-radius-control: 5px; --ok-radius-check: 1px; --ok-radius-avatar: 4px; --ok-radius-surface: 6px; }",
+        ":root { --ok-radius-badge: 2px; --ok-radius-control: 5px; --ok-radius-check: 1px; --ok-radius-avatar: 4px; --ok-radius-surface-lg: 6px; }",
     });
     for (const preset of PRESETS) {
       await setShape(page, "html", preset);

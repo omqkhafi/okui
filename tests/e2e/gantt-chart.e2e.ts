@@ -17,6 +17,7 @@ const PAGES = {
     month: "Month",
     disconnect: "Remove dependency",
     selected: "Selected: Design",
+    confirm: "A person must confirm this action",
   },
   ar: {
     url: "/ar/docs/components/gantt-chart",
@@ -29,6 +30,7 @@ const PAGES = {
     month: "شهر",
     disconnect: "إزالة الاعتمادية",
     selected: "المحدد: التصميم",
+    confirm: "يجب أن يؤكد شخص هذا الإجراء",
   },
 } as const;
 
@@ -201,7 +203,9 @@ for (const locale of ["en", "ar"] as const) {
         .locator("[data-slot=gantt-chart-bar]")
         .click();
       const remove = chart.getByRole("button", { name: t.disconnect }).first();
-      await expect(remove).toHaveAttribute("data-agent-confirm", "");
+      // The agent contract: a destructive control carries the text of `messages.confirmByPerson`, in the
+      // language of the page. The spec once expected an empty attribute.
+      await expect(remove).toHaveAttribute("data-agent-confirm", t.confirm);
       await remove.click();
       await expect(links).toHaveCount(count - 1);
     });
