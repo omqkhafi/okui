@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Decision D82: every text field shows a mark when it takes the keyboard focus, in all three looks,
-// and `focusRing` only adds the halo. A click shows the deeper fill of a flat field without the mark:
+// Decision D82: every text field shows a mark when it takes the keyboard focus, in every look (the
+// flat fields have two, `soft` and `bare`; the rest still have three), and `focusRing` only adds the halo. A click shows the deeper fill of a flat field without the mark:
 // Foundation clears `--ok-field-mark` while the pointer moves the focus. What these tests hold:
 //
 //   - the class maps of each look carry a mark whether `focusRing` is on or off;
@@ -230,9 +230,22 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
+// The fields that moved to the flat style have the two variants `soft` and `bare`; the others still
+// have the three looks.
+const FLAT = new Set([
+  "Input",
+  "Input type=date",
+  "Input type=time",
+  "Input type=email",
+  "Textarea",
+  "InputGroup",
+  "PhoneInput",
+]);
+const FLAT_LOOKS = ["soft", "bare"] as const;
+
 describe("every text field wears the mark in each look, with focusRing off and on", () => {
   for (const [name, render] of Object.entries(FIELDS)) {
-    for (const look of LOOKS) {
+    for (const look of FLAT.has(name) ? FLAT_LOOKS : LOOKS) {
       for (const focusRing of [false, true]) {
         test(`${name} / ${look} / focusRing ${focusRing}`, () => {
           const markup = html(render({ variant: look, focusRing }));
@@ -251,24 +264,35 @@ describe("every text field wears the mark in each look, with focusRing off and o
 
 // ---- The controls -----------------------------------------------------------------------------
 
-const hasMark = (markup: string, look: (typeof LOOKS)[number], edged: boolean) =>
-  markup.includes((edged ? CONTROL_FOCUS_EDGED : CONTROL_FOCUS)[look]);
-
 describe("every control that takes the keyboard focus wears the mark of its look", () => {
-  const CONTROLS: Record<string, (look: (typeof LOOKS)[number]) => React.ReactElement> = {
-    Switch: () => <Switch aria-label="x" />,
-  };
-  for (const [name, render] of Object.entries(CONTROLS)) {
+  test("Switch, Checkbox and Radio draw one edged mark, whatever the page look is", () => {
     for (const look of LOOKS) {
-      test(`${name} / ${look}`, () => {
-        const markup = html(<FieldLookProvider variant={look}>{render(look)}</FieldLookProvider>);
-        // Switch, Checkbox, Radio and the outline variants have an edge; the rest have none.
-        const edged = name === "Switch";
-        expect(hasMark(markup, look, edged), markup).toBe(true);
-        expect(markup).not.toContain("ok-focus-ring");
-      });
+      const markup = html(
+        <FieldLookProvider variant={look}>
+          <Switch aria-label="s" />
+          <Checkbox aria-label="c" />
+          <Radio aria-label="r">
+            <RadioItem value="a" aria-label="a" />
+          </Radio>
+        </FieldLookProvider>,
+      );
+      expect(markup.split(CONTROL_FOCUS_EDGED.soft).length - 1).toBe(3);
+      expect(markup).not.toContain("ok-focus-ring");
     }
-  }
+  });
+  test("Segmented draws one mark inside the track, whatever the page look is", () => {
+    for (const look of LOOKS) {
+      const markup = html(
+        <FieldLookProvider variant={look}>
+          <Segmented aria-label="x" defaultValue="a">
+            <SegmentedItem value="a">A</SegmentedItem>
+          </Segmented>
+        </FieldLookProvider>,
+      );
+      expect(markup).toContain(CONTROL_FOCUS_INSET.soft);
+      expect(markup).not.toContain("ok-focus-ring");
+    }
+  });
   test("Toggle draws one mark, whatever the page look is", () => {
     for (const look of LOOKS) {
       const markup = html(
@@ -293,47 +317,24 @@ describe("every control that takes the keyboard focus wears the mark of its look
       expect(markup).not.toContain("ok-focus-ring");
     }
   });
-  for (const look of LOOKS) {
-    test(`Checkbox, Radio / ${look}`, () => {
-      const markup = html(
-        <FieldLookProvider variant={look}>
-          <Checkbox aria-label="x" />
-          <Radio aria-label="r">
-            <RadioItem value="a" aria-label="a" />
-          </Radio>
-        </FieldLookProvider>,
-      );
-      expect(markup.split(CONTROL_FOCUS_EDGED[look]).length - 1).toBe(2);
-      expect(markup).not.toContain("ok-focus-ring");
-    });
-    test(`Segmented / ${look}: the item draws it inside the track`, () => {
-      const markup = html(
-        <FieldLookProvider variant={look}>
-          <Segmented aria-label="x" defaultValue="a">
-            <SegmentedItem value="a">A</SegmentedItem>
-          </Segmented>
-        </FieldLookProvider>,
-      );
-      expect(markup).toContain(CONTROL_FOCUS_INSET[look]);
-      expect(markup).not.toContain("ok-focus-ring");
-    });
-    test(`Calendar / ${look}: the days draw it inside the cell`, () => {
-      const markup = html(
+  test("Calendar and an interactive Card draw one mark, whatever the page look is", () => {
+    for (const look of LOOKS) {
+      const calendar = html(
         <FieldLookProvider variant={look}>
           <Calendar aria-label="x" />
         </FieldLookProvider>,
       );
-      expect(markup).toContain(CONTROL_FOCUS_INSET[look]);
-    });
-    test(`an interactive Card / ${look}: shows the mark while a control inside has the focus`, () => {
-      const markup = html(
+      expect(calendar).toContain(CONTROL_FOCUS_INSET.soft);
+      const card = html(
         <FieldLookProvider variant={look}>
           <Card interactive>x</Card>
         </FieldLookProvider>,
       );
-      expect(markup).toContain(CARD_FOCUS[look]);
-      expect(markup).not.toContain("--ok-ring-width");
-    });
+      expect(card).toContain(CARD_FOCUS.soft);
+      expect(card).not.toContain("--ok-ring-width");
+    }
+  });
+  for (const look of LOOKS) {
     test(`Menubar trigger / ${look}`, () => {
       const markup = html(
         <FieldLookProvider variant={look}>

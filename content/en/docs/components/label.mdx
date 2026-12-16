@@ -40,21 +40,6 @@ import { Input } from "@/components/okui/input";
 
 Label is built on the UI SDK Label and renders a native `label`. Clicking it focuses its control. It has no strings of its own: the text is yours.
 
-## API reference {/* #api */}
-
-### Label {/* #api-label */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                  |
-| ---------- | --------- | ------- | ------------------------------------------------------------ |
-| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
-| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
-
-</PropsTable>
-
-Other props of a native `label` pass through.
-
 ## Linking a control {/* #linking */}
 
 A label names a control in one of two ways: it points at the control with `htmlFor`, or it wraps it. Both give the same name and the same click.
@@ -153,6 +138,21 @@ One label around one switch per row, with the text at the start and the switch a
 ## RTL {/* #rtl */}
 
 The marker sits after the text, so on the left in right-to-left. Its gap uses a logical margin.
+
+## API reference {/* #api */}
+
+### Label {/* #api-label */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                  |
+| ---------- | --------- | ------- | ------------------------------------------------------------ |
+| `required` | `boolean` | `false` | Draws the required marker. It sets `data-required`.          |
+| `htmlFor`  | `string`  | none    | The `id` of the control. Not needed when the label wraps it. |
+
+</PropsTable>
+
+Other props of a native `label` pass through.
 
 ## FAQ {/* #faq */}
 

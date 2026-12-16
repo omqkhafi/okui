@@ -775,9 +775,9 @@ describe("FileDropzone on the server", () => {
     const quiet = server(<FileDropzone aria-label="x" />);
     expect(quiet).toContain("border-dashed");
     expect(quiet).toContain("has-[[data-dz-trigger]:focus-visible]:border-solid");
-    expect(quiet).not.toContain("outline:var(--ok-ring-width)");
+    expect(quiet).not.toContain("outline-(length:--ok-ring-width)");
     expect(server(<FileDropzone aria-label="x" focusRing />)).toContain(
-      "outline:var(--ok-ring-width)",
+      "outline-(length:--ok-ring-width)",
     );
     expect(server(<FileDropzone aria-label="x" variant="soft" />)).toContain("bg-muted");
   });
@@ -798,10 +798,10 @@ describe("FileDropzone source", () => {
   test("every radius is a token of the theme, and a nested one is the outer one less the space", () => {
     const radii = component.match(/rounded[\w-]*(\([^)\s]*\)|\[[^\]\s]*\])?/g) ?? [];
     for (const radius of new Set(radii)) {
-      expect(radius).toMatch(
-        /--ok-radius-|^rounded-\[max\(2px,calc\(var\(--ok-radius-control\)-9px\)\)\]$/,
-      );
+      expect(radius).toMatch(/--ok-radius-|^rounded-inner$/);
     }
+    // The nested radius is the outer one less the space, from the shared utility.
+    expect(component).toContain("[--ok-radius-outer:var(--ok-radius-control)]");
   });
 
   test("colors come from the theme, and class names are written out, not built", () => {

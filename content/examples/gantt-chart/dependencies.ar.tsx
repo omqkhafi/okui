@@ -140,7 +140,6 @@ export default function GanttChartDependenciesExample() {
             ]}
             size="sm"
             value={curve}
-            variant="soft"
           />
           {curve === "step" ? (
             <Segmented<GanttLinkCorner>
@@ -153,7 +152,6 @@ export default function GanttChartDependenciesExample() {
               ]}
               size="sm"
               value={corner}
-              variant="soft"
             />
           ) : null}
           <Segmented<"solid" | "dashed">
@@ -165,7 +163,6 @@ export default function GanttChartDependenciesExample() {
             ]}
             size="sm"
             value={line}
-            variant="soft"
           />
           <Segmented<"arrow" | "none">
             aria-label="رؤوس الأسهم"
@@ -176,7 +173,6 @@ export default function GanttChartDependenciesExample() {
             ]}
             size="sm"
             value={marker}
-            variant="soft"
           />
         </div>
         <ChartLegend

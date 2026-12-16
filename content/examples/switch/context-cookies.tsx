@@ -41,7 +41,7 @@ export default function SwitchContextCookiesExample() {
           <CardTitle as="h3">Cookie preferences</CardTitle>
           <CardDescription>Choose which cookies this site may use.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field orientation="horizontal" disabled>
               <Switch

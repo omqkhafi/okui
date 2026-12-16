@@ -49,7 +49,7 @@ export default function InputContextProfileExample() {
           <CardTitle as="h3">الملف العام</CardTitle>
           <CardDescription>هكذا يراك زملاؤك.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="name">
               <FieldLabel>الاسم المعروض</FieldLabel>

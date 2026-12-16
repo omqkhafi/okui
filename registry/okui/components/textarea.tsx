@@ -29,32 +29,40 @@ import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea";
 import * as React from "react";
 
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CONTROL_SURFACE } from "@/lib/okui/control";
-import { FIELD_FOCUS, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { controlSize, FIELD_BOX, type ControlSize } from "@/lib/okui/control";
+import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
-type Variant = "outline" | "soft" | "bare";
 
-// The same three looks as Input. `outline` is the edge and the light fill. `soft` has only a fill,
-// and the edge comes back when the field is invalid. `bare` is the text alone, for a container that
-// draws its own edge.
-// The classes are the ones an Input has (lib/okui/look-maps.ts): the same focus mark, and no halo
-// unless `focusRing` is set.
+// A Textarea is flat, in the two looks of every text field (lib/okui/control.ts): `soft` is a fill
+// with no edge, `bare` is the text alone, for a container that draws its own box. Both show the focus
+// mark of `FIELD_FOCUS`, and `focusRing` only adds the soft halo around it.
+//
+// The text and the side padding of a size are the control bundle's, so a Textarea and an Input of the
+// same size set their words alike. A textarea has a minimum height, not a fixed one: each size scales
+// the minimum from `--ok-textarea-min`, and the top and bottom padding is what lines the first line
+// up with the one of an Input (the height of the size less one line, halved). The maximum stays
+// `--ok-textarea-max`. Where the text is below 16px it is 16px on a narrow screen, so a phone does not
+// zoom in when the field is focused.
+const STEP: Record<Size, ControlSize> = {
+  xs: "xs",
+  sm: "sm",
+  default: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+};
 
-// A textarea has a minimum height, not a fixed one, so each size scales the minimum from
-// `--ok-textarea-min`. The radius and the text follow the size as they do on an Input, and the
-// maximum stays the token.
 const SIZE: Record<Size, string> = {
-  xs: "min-h-[calc(var(--ok-textarea-min)*0.75)] rounded-(--ok-radius-control-xs) px-2 py-1 md:text-xs",
-  sm: "min-h-[calc(var(--ok-textarea-min)*0.875)] rounded-(--ok-radius-control-sm)",
-  default: "min-h-(--ok-textarea-min)",
-  lg: "min-h-[calc(var(--ok-textarea-min)*1.25)] rounded-(--ok-radius-control-lg)",
-  xl: "min-h-[calc(var(--ok-textarea-min)*1.5)] rounded-(--ok-radius-control-xl) px-3 md:text-base",
-  "2xl":
-    "min-h-[calc(var(--ok-textarea-min)*1.75)] rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg",
+  xs: "min-h-[calc(var(--ok-textarea-min)*0.75)] py-1 max-md:text-base",
+  sm: "min-h-[calc(var(--ok-textarea-min)*0.875)] py-1 max-md:text-base",
+  default: "min-h-(--ok-textarea-min) py-1.5 max-md:text-base",
+  lg: "min-h-[calc(var(--ok-textarea-min)*1.25)] py-2 max-md:text-base",
+  xl: "min-h-[calc(var(--ok-textarea-min)*1.5)] py-2",
+  "2xl": "min-h-[calc(var(--ok-textarea-min)*1.75)] py-2.5",
 };
 
 type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
@@ -63,9 +71,8 @@ type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "class
   fullWidth?: boolean;
   /** The height: the minimum grows with the size, from `xs` to `2xl`. Default `"default"`. */
   size?: Size;
-  /** The look: an edge and a light fill, a fill with no edge, or no box at all. Default
-   * `"outline"`. */
-  variant?: Variant;
+  /** The look: `soft` (default), a fill with no edge, or `bare`, no box at all. */
+  variant?: FlatVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
   /** Keeps the text reading left to right and at the left, whatever the language of the page or of
@@ -89,8 +96,9 @@ function Textarea({
   ref,
   ...props
 }: TextareaProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const composed = useComposedRefs(ref, warnWhenUnnamed);
+  const { px, text } = controlSize(STEP[size]);
   return (
     <TextareaPrimitive
       ref={composed}
@@ -98,12 +106,13 @@ function Textarea({
       data-variant={variant}
       autoResize={autoResize}
       className={cn(
-        CONTROL_SURFACE,
-        "block min-w-0 overflow-y-auto px-2.5 py-1.5",
+        FIELD_BOX[variant],
+        "block min-w-0 overflow-y-auto placeholder:text-muted-foreground",
         fullWidth ? "w-full" : "w-80",
-        "text-base placeholder:text-muted-foreground md:text-sm",
+        text,
         SIZE[size],
-        TEXT_FIELD_LOOK[variant],
+        // `bare` has no box and no side padding; with the halo, `FIELD_FOCUS` gives it a box to draw on.
+        variant === "soft" && px,
         FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         // Empty, a field that follows what is typed has nothing to follow, and the browser reads

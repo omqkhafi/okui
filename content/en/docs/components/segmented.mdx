@@ -1,6 +1,6 @@
 ---
 title: Segmented
-description: Segmented picks one of a few options from a row of buttons, with a surface that glides to the checked one on a spring that reduced motion turns off, in four looks that follow the fields around it and three sizes, horizontal or vertical, with text, icons or both, items as data or as markup, disabled or read-only as a whole or per item, one tab stop with arrow keys that follow the page direction, a controller, and form submission.
+description: Segmented picks one of a few options from a row of buttons, with a surface that glides to the checked one on a spring that reduced motion turns off, in one flat style with two variants and six sizes, horizontal or vertical, with text, icons or both, items as data or as markup, disabled or read-only as a whole or per item, one tab stop with arrow keys that follow the page direction, a controller, and form submission.
 kind: component
 group: components
 order: 13
@@ -55,69 +55,6 @@ import { Segmented } from "@/components/okui/segmented";
 />;
 ```
 
-## API reference {/* #api */}
-
-### Segmented {/* #api-segmented */}
-
-The props of Segmented. It also takes the options of the UI SDK segmented control.
-
-<PropsTable>
-
-| Prop            | Type                                                 | Default               | Description                                                                                                                                                                                                                                                                |
-| --------------- | ---------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`         | `string \| null`                                     | none                  | The checked item's value. Pass it, with `onValueChange`, to control the segmented. `null` checks nothing.                                                                                                                                                                  |
-| `defaultValue`  | `string \| null`                                     | none                  | The item checked at first. A form reset returns to it. Without it nothing starts checked and Tab enters on the first enabled item.                                                                                                                                         |
-| `onValueChange` | `(value, details) => void`                           | none                  | Runs when a person or a form reset changes the value. `details.reason` says why, and `details.cancel()` keeps the current value.                                                                                                                                           |
-| `options`       | `{ value, label?, icon?, disabled?, aria-label? }[]` | none                  | The items, as data. Give children instead for markup of your own.                                                                                                                                                                                                          |
-| `orientation`   | `"horizontal" \| "vertical"`                         | `"horizontal"`        | Which way the items run. Arrow keys on both axes move between them either way.                                                                                                                                                                                             |
-| `variant`       | `"outline" \| "soft" \| "bare" \| "solid"`           | the page's field look | The look. Left out, it follows `FieldLookProvider` like an Input does, and `soft` without one. `outline` is an edge with the accent, `soft` a tinted track with a raised surface, `bare` no box, and `solid` the primary color under the choice, which is never inherited. |
-| `focusRing`     | `boolean`                                            | `false`               | Draws the soft halo of a field around the control while an item has the keyboard focus, instead of the ring on the item.                                                                                                                                                   |
-| `size`          | `"sm" \| "default" \| "lg"`                          | `"default"`           | The height of the control: the 28, 32 or 36 px control size, with its radius.                                                                                                                                                                                              |
-| `fullWidth`     | `boolean`                                            | `false`               | Fills the width of its container, and the items share it equally.                                                                                                                                                                                                          |
-| `followHover`   | `boolean`                                            | `false`               | The surface follows the item under the pointer, and goes back to the checked one when the pointer leaves. It passes over disabled items.                                                                                                                                   |
-| `drag`          | `boolean`                                            | `true`                | A press on the checked item takes hold of the surface, and each item it is dragged over is checked. `drag={false}` leaves only the click.                                                                                                                                  |
-| `indicator`     | `boolean`                                            | `true`                | Draws the gliding surface. Turn it off to place `SegmentedIndicator` yourself.                                                                                                                                                                                             |
-| `disabled`      | `boolean`                                            | `false`               | Disables every item and submits nothing. A fieldset does the same.                                                                                                                                                                                                         |
-| `readOnly`      | `boolean`                                            | `false`               | Keeps the value and the focus, and stops changes. The value still submits.                                                                                                                                                                                                 |
-| `required`      | `boolean`                                            | `false`               | Blocks form submission until an item is checked, with the browser's own message.                                                                                                                                                                                           |
-| `name`          | `string`                                             | none                  | The name the value submits under. Without one, or with nothing checked, nothing submits.                                                                                                                                                                                   |
-| `form`          | `string`                                             | none                  | The id of a form to belong to, when the control is not inside it.                                                                                                                                                                                                          |
-| `loop`          | `boolean`                                            | `true`                | Whether arrow keys wrap from the last item to the first.                                                                                                                                                                                                                   |
-| `controller`    | `SegmentedController`                                | none                  | Checks items from anywhere. Create one with `createSegmentedController()` for each mounted control.                                                                                                                                                                        |
-| `className`     | `string`                                             | none                  | Added to the root.                                                                                                                                                                                                                                                         |
-
-</PropsTable>
-
-### SegmentedItem {/* #api-item */}
-
-<PropsTable>
-
-| Prop        | Type         | Default | Description                                                                                                           |
-| ----------- | ------------ | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| `value`     | `string`     | none    | What the control's value becomes when this item is checked.                                                           |
-| `icon`      | `IconSource` | none    | An OKUI icon or an element, drawn before the text. With no text, the item is an icon alone and needs an `aria-label`. |
-| `disabled`  | `boolean`    | `false` | Skips the item: it cannot be focused or checked, and arrow keys pass it.                                              |
-| `className` | `string`     | none    | Added to the item.                                                                                                    |
-
-</PropsTable>
-
-### SegmentedIndicator {/* #api-indicator */}
-
-The surface the UI SDK places under the checked item, or under the item you point at with `followHover`. The control draws the checked item's own surface by itself; use this part only with `indicator={false}`, or to place the surface your own way.
-
-<PropsTable>
-
-| Prop          | Type      | Default | Description                                                    |
-| ------------- | --------- | ------- | -------------------------------------------------------------- |
-| `followHover` | `boolean` | `false` | Follows the item under the pointer instead of the checked one. |
-| `className`   | `string`  | none    | Added to the indicator.                                        |
-
-</PropsTable>
-
-### Styling {/* #api-styling */}
-
-Every part has a `data-slot` (`segmented-control`, `segmented-control-item`, `segmented-control-indicator`, and `segmented-control-hover` for the wash under the pointer) and the state attributes of the UI SDK: `data-checked` and `data-unchecked` on items, `data-disabled`, `data-readonly` and `data-required` on both, `data-orientation` on the control and the indicator, and `data-dragging` on the control while the surface is dragged. The look is set by four tokens on the root, `--ok-seg-fill`, `--ok-seg-line`, `--ok-seg-on` and `--ok-seg-lift`, and the size by `--ok-seg-h`; set one with a class on the root. The track, the items and the surface take the radius of a control, so the shape setting of the theme reaches them.
-
 ## Overview {/* #overview */}
 
 Three options, one checked. Choose one, then use the arrow keys: each key checks the next item and the surface follows.
@@ -140,13 +77,13 @@ A row that is wider than the room it has does not spill out: it scrolls along it
 
 ## Sizes {/* #sizes */}
 
-`size` is the height of the control: `sm`, `default` or `lg`.
+`size` is the height of the control, one of the six control sizes: `xs` (24 px), `sm` (28), `default` (32), `lg` (36), `xl` (40) or `2xl` (48), with the radius of that size. The padding, gap, icon and text of the items are the control bundle of the same size, so a Segmented beside a Button of the same `size` is as high and sets its text on the same line.
 
 <ComponentPreview name="segmented/sizes" />
 
 ## Variants {/* #variants */}
 
-`variant` is the look. Left out, the control follows the fields around it: inside a `FieldLookProvider`, or on this site with the look chosen in the settings sheet, it is `outline`, `soft` or `bare` like an Input beside it, and `soft` without one. Ask for one to pin it. `solid` puts the primary color under the choice and is never inherited. In every look the checked item is the one with the stronger text.
+The style is flat: a muted track, and under the checked item a wash of the text color one step above it, with full ink on it. There is no edge, no shadow and no depth, and the choice is told apart by the fill and the ink, not by color alone. `variant` is `default` or `solid`; `solid` puts the primary color under the choice, for a state that must not be missed. Someone who asks for more contrast gets a ring around the choice, and forced colors take the highlight.
 
 <ComponentPreview name="segmented/variants" />
 
@@ -223,7 +160,7 @@ Icons with text, in a field with a description.
 - It follows the [WAI-ARIA radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/): each item is a button with the `radio` role, and a hidden native radio takes part in forms. The surface is presentational, so screen readers skip it.
 - Name it with a Field label, an `aria-label` or an `aria-labelledby`. A control with none warns once in development, and so does an icon-only item with no `aria-label`.
 - Tab moves into the control, onto the checked item or the first enabled one, and the next Tab leaves. The arrow keys check the next or previous item and skip disabled ones, Home and End go to the ends, Space checks the focused item, and Enter submits its form.
-- The checked item is shown by the surface and by stronger text, not by color alone, and the focus ring is drawn on the item, or around the control with `focusRing`. In forced colors the surface takes the highlight color.
+- The checked item is shown by the surface and by stronger text, not by color alone, and the focus mark is drawn inside the item. In forced colors the surface takes the highlight color.
 - Dragging the surface is an extra for the pointer: everything it does, a click or the arrow keys do too. On a touch screen a drag that starts on the checked item moves the surface, and the page scrolls only across the track.
 - A press on a disabled or read-only item plays a small nudge and changes nothing. Under reduced motion the surface moves at once, a row that does not fit does not scroll smoothly, and the nudge is not played.
 
@@ -231,11 +168,73 @@ Icons with text, in a field with a description.
 
 Nothing to set. In a right-to-left page the first item is at the right, the surface glides to the left as you move on, and the arrow keys swap: the left arrow checks the next item.
 
+## API reference {/* #api */}
+
+### Segmented {/* #api-segmented */}
+
+The props of Segmented. It also takes the options of the UI SDK segmented control.
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default        | Description                                                                                                                                                    |
+| --------------- | ---------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string \| null`                                     | none           | The checked item's value. Pass it, with `onValueChange`, to control the segmented. `null` checks nothing.                                                      |
+| `defaultValue`  | `string \| null`                                     | none           | The item checked at first. A form reset returns to it. Without it nothing starts checked and Tab enters on the first enabled item.                             |
+| `onValueChange` | `(value, details) => void`                           | none           | Runs when a person or a form reset changes the value. `details.reason` says why, and `details.cancel()` keeps the current value.                               |
+| `options`       | `{ value, label?, icon?, disabled?, aria-label? }[]` | none           | The items, as data. Give children instead for markup of your own.                                                                                              |
+| `orientation`   | `"horizontal" \| "vertical"`                         | `"horizontal"` | Which way the items run. Arrow keys on both axes move between them either way.                                                                                 |
+| `variant`       | `"default" \| "solid"`                               | `"default"`    | `default` is a wash of the text color under the checked item, `solid` the primary color.                                                                       |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | The height of the control: the 24, 28, 32, 36, 40 or 48 px control size, with its radius. The items take their padding, gap, icon and text from the same size. |
+| `fullWidth`     | `boolean`                                            | `false`        | Fills the width of its container, and the items share it equally.                                                                                              |
+| `followHover`   | `boolean`                                            | `false`        | The surface follows the item under the pointer, and goes back to the checked one when the pointer leaves. It passes over disabled items.                       |
+| `drag`          | `boolean`                                            | `true`         | A press on the checked item takes hold of the surface, and each item it is dragged over is checked. `drag={false}` leaves only the click.                      |
+| `indicator`     | `boolean`                                            | `true`         | Draws the gliding surface. Turn it off to place `SegmentedIndicator` yourself.                                                                                 |
+| `disabled`      | `boolean`                                            | `false`        | Disables every item and submits nothing. A fieldset does the same.                                                                                             |
+| `readOnly`      | `boolean`                                            | `false`        | Keeps the value and the focus, and stops changes. The value still submits.                                                                                     |
+| `required`      | `boolean`                                            | `false`        | Blocks form submission until an item is checked, with the browser's own message.                                                                               |
+| `name`          | `string`                                             | none           | The name the value submits under. Without one, or with nothing checked, nothing submits.                                                                       |
+| `form`          | `string`                                             | none           | The id of a form to belong to, when the control is not inside it.                                                                                              |
+| `loop`          | `boolean`                                            | `true`         | Whether arrow keys wrap from the last item to the first.                                                                                                       |
+| `controller`    | `SegmentedController`                                | none           | Checks items from anywhere. Create one with `createSegmentedController()` for each mounted control.                                                            |
+| `className`     | `string`                                             | none           | Added to the root.                                                                                                                                             |
+
+</PropsTable>
+
+### SegmentedItem {/* #api-item */}
+
+<PropsTable>
+
+| Prop        | Type         | Default | Description                                                                                                           |
+| ----------- | ------------ | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `value`     | `string`     | none    | What the control's value becomes when this item is checked.                                                           |
+| `icon`      | `IconSource` | none    | An OKUI icon or an element, drawn before the text. With no text, the item is an icon alone and needs an `aria-label`. |
+| `disabled`  | `boolean`    | `false` | Skips the item: it cannot be focused or checked, and arrow keys pass it.                                              |
+| `className` | `string`     | none    | Added to the item.                                                                                                    |
+
+</PropsTable>
+
+### SegmentedIndicator {/* #api-indicator */}
+
+The surface the UI SDK places under the checked item, or under the item you point at with `followHover`. The control draws the checked item's own surface by itself; use this part only with `indicator={false}`, or to place the surface your own way.
+
+<PropsTable>
+
+| Prop          | Type      | Default | Description                                                    |
+| ------------- | --------- | ------- | -------------------------------------------------------------- |
+| `followHover` | `boolean` | `false` | Follows the item under the pointer instead of the checked one. |
+| `className`   | `string`  | none    | Added to the indicator.                                        |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+Every part has a `data-slot` (`segmented-control`, `segmented-control-item`, `segmented-control-indicator`, and `segmented-control-hover` for the wash under the pointer) and the state attributes of the UI SDK: `data-checked` and `data-unchecked` on items, `data-disabled`, `data-readonly` and `data-required` on both, `data-orientation` on the control and the indicator, and `data-dragging` on the control while the surface is dragged. The root sets six tokens and the parts read them: `--ok-segmented-fill` (what is under the checked item), `--ok-segmented-on` (its ink), `--ok-segmented-h` (the height of the control), `--ok-segmented-radius` (the corner of the track), `--ok-segmented-pad` (the room between the track and an item) and `--ok-segmented-item` (the height of an item, what the padding leaves). Set one with a class on the root, such as `className="[--ok-segmented-radius:var(--ok-radius-full)]"` for a round track. The track, the items and the surface take the radius of a control, so the shape setting of the theme reaches them.
+
 ## FAQ {/* #faq */}
 
 ### Does Segmented follow the look of my fields? {/* #faq-1 */}
 
-Yes. It takes `variant` and `focusRing` with the same names and defaults as an Input, from `FieldLookProvider`, so a page that sets them once gets a control that matches its inputs and selects. `solid` is its own look and is never inherited.
+No. It is one flat style and takes nothing from `FieldLookProvider`: its `variant` is `default` or `solid`, and its `size` is one of the control sizes, so it lines up with a Button or an Input of the same size.
 
 ### What is the difference between Segmented and a Toggle Group? {/* #faq-2 */}
 

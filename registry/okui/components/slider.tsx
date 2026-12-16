@@ -27,7 +27,6 @@ import {
 import { Strip } from "@/components/okui/slider-strip";
 import type { StripBackground } from "@/components/okui/slider-strip";
 import type { SliderStep, StyledVariant } from "@/components/okui/slider-styles";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
@@ -78,7 +77,7 @@ const CONTROL = [
   "relative flex shrink-0 items-center outline-none",
   "data-[orientation=horizontal]:min-h-(--ok-control-xs) data-[orientation=horizontal]:w-full pointer-coarse:data-[orientation=horizontal]:min-h-(--ok-hit-min)",
   "data-[orientation=vertical]:min-w-(--ok-control-xs) data-[orientation=vertical]:flex-1 data-[orientation=vertical]:justify-center pointer-coarse:data-[orientation=vertical]:min-w-(--ok-hit-min)",
-  "data-[orientation=horizontal]:h-[max(var(--ok-slider-thumb),var(--ok-control-xs))] data-[orientation=vertical]:w-[max(var(--ok-slider-thumb),var(--ok-control-xs))]",
+  "data-[orientation=horizontal]:h-(--ok-slider-thumb) data-[orientation=vertical]:w-(--ok-slider-thumb)",
   "data-readonly:cursor-default not-data-disabled:not-data-readonly:cursor-pointer",
 ].join(" ");
 
@@ -93,26 +92,23 @@ const INDICATOR = [
   "data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
 ].join(" ");
 
-// The thumb: a solid disc in the primary color, with no edge, a little larger than the rail. Its focus is drawn on it, from the native input inside; a drag lifts it a little. The
-// scale is its own property, so it never fights the transform that puts the thumb on its value.
+// The thumb: a flat disc in the primary color, with no edge and no shadow, a little larger than the
+// rail. Its focus is drawn on it, from the native input inside; a drag grows it a little. The scale
+// is its own property, so it never fights the transform that puts the thumb on its value.
 const THUMB = [
   "group/thumb relative block shrink-0 touch-none rounded-(--ok-radius-control)",
   "size-(--ok-slider-thumb) bg-primary in-data-invalid:bg-destructive",
-  "transition-[scale,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:[outline-offset:var(--ok-ring-offset)]",
+  "transition-[scale] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "has-focus-visible:outline-(length:--ok-ring-width) has-focus-visible:outline-solid has-focus-visible:outline-(--ok-ring-color) has-focus-visible:outline-offset-(--ok-ring-offset)",
   "not-data-disabled:not-data-readonly:data-dragging:scale-110",
   "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
-
-// The thumb with depth: it rests lit and lifted, and rises as it is pointed at and dragged.
-const THUMB_DEPTH =
-  "shadow-xs inset-shadow-lit-bordered not-data-disabled:not-data-readonly:hover:shadow-sm not-data-disabled:not-data-readonly:data-dragging:shadow-md";
 
 // The bubble with the thumb's value, above it (beside it when vertical). It appears on hover, on
 // focus and while dragging, and always with `bubble="always"`. It is for the eyes: the native input
 // inside the thumb already says its value.
 const BUBBLE = [
-  "pointer-events-none absolute z-10 whitespace-nowrap rounded-(--ok-radius-control-sm) bg-foreground px-1.5 py-0.5 text-xs font-medium tabular-nums text-background shadow-sm",
+  "pointer-events-none absolute z-(--ok-z-sticky) whitespace-nowrap rounded-(--ok-radius-control-sm) bg-foreground px-1.5 py-0.5 text-xs font-medium tabular-nums text-background",
   "opacity-0 scale-90 transition-[opacity,scale] duration-(--ok-dur-swap-out) ease-(--ok-ease-out)",
   "group-hover/thumb:scale-100 group-hover/thumb:opacity-100 group-hover/thumb:duration-(--ok-dur-swap-in)",
   "group-has-focus-visible/thumb:scale-100 group-has-focus-visible/thumb:opacity-100 group-has-focus-visible/thumb:duration-(--ok-dur-swap-in)",
@@ -141,9 +137,8 @@ type SliderThumbProps = Omit<
 function SliderThumb({ className, bubble, children, ...props }: SliderThumbProps) {
   const { format, locale } = React.useContext(FormatContext);
   const text = useFormatter(format, locale);
-  const { depth } = useFieldLook({});
   return (
-    <SliderThumbPrimitive className={cn(THUMB, depth && THUMB_DEPTH, className)} {...props}>
+    <SliderThumbPrimitive className={cn(THUMB, className)} {...props}>
       {(state) => (
         <>
           {bubble ? (
@@ -209,7 +204,7 @@ function SliderMarks({ marks = true, className, ...props }: SliderMarksProps) {
         "pointer-events-none relative",
         scale.vertical
           ? cn("w-(--ok-slider-thumb) shrink-0", labelled && "w-auto min-w-6")
-          : cn("-mt-1 h-2 w-full", labelled && "h-6"),
+          : cn("-mt-1 h-2 w-full", labelled && "h-(--ok-control-xs)"),
         className,
       )}
       {...props}

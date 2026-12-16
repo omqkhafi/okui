@@ -23,88 +23,93 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-"use client";
-
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CARD_FOCUS, SURFACE_LOOK } from "@/lib/okui/look-maps";
+import { CARD_FOCUS } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // Class names are written out in full: Tailwind finds classes by reading the source.
 //
-// The spacing is one property, `--card-spacing`: the padding above and below, the gap between
-// the parts, and the padding at the sides of each part. A card inside a card, or a project's own
-// class, can set it.
+// Component tokens (rule 13), set on the card and read by its parts:
+//   --ok-card-spacing  the padding above and below, the gap between the parts and the padding at the
+//                      sides of each part. The size sets it from `--ok-space-inset-*`; a card inside a
+//                      card, or a project's own class, can set it.
+//   --ok-card-radius   the corners of the card, which a footer band that reaches the edge repeats.
 const cardVariants = cva(
   [
-    "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing)",
+    "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing)",
+    "[--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius)",
     // A footer at the end is a band of its own that reaches the card's edge, so no space is left under it.
     "has-[>[data-slot=card-footer]:last-child]:pb-0",
-    "ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground",
+    "ok-text text-sm text-card-foreground",
+    // No edge is drawn; high contrast mode, which drops fills and shadows, gets one back.
+    "forced-colors:border",
     // An AvatarBadge ring is in the color of what the avatar sits on.
     "[--ok-avatar-ring:var(--card)]",
-    "transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
+    "transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   ],
   {
     variants: {
       size: {
-        default: "[--card-spacing:1.5rem]",
-        sm: "[--card-spacing:1rem]",
+        default: "[--ok-card-spacing:var(--ok-space-inset-lg)]",
+        sm: "[--ok-card-spacing:var(--ok-space-inset-md)]",
       },
+      // A card has no edge. A raised one is the card fill set off by `shadow-md`; a muted one is a
+      // quiet fill with no shadow; a bare one has no box.
       variant: {
-        outline: SURFACE_LOOK.soft,
-        muted: "border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
-        soft: SURFACE_LOOK.soft,
-        bare: SURFACE_LOOK.bare,
+        soft: "bg-card shadow-md",
+        muted: "bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
+        bare: "bg-transparent",
       },
       // Hover and press belong to a card the whole card answers to. The card is never focusable:
-      // the control inside it is, and the card shows the mark of its look while that control has keyboard focus.
+      // the control inside it is, and the card shows the focus mark while that control has it.
       interactive: {
-        true: ["ok-press [--ok-press-scale:var(--ok-press-scale-surface)]"].join(" "),
+        true: "ok-press [--ok-press-scale:var(--ok-press-scale-surface)]",
         false: "",
       },
     },
-    // A card that answers to the pointer rises one step on a hover: its shadow grows. A muted card
-    // has no shadow, so its fill deepens, and a bare one has no box to answer with.
+    // A card that answers to the pointer washes under it, as a control does (a hover, then a deeper
+    // press), in the quiet pair that suits a pale fill. A bare card has no box to answer with.
     compoundVariants: [
-      { variant: "outline", interactive: true, className: "hover:shadow-lg" },
-      { variant: "soft", interactive: true, className: "hover:shadow-lg" },
-      { variant: "muted", interactive: true, className: "hover:bg-muted" },
+      {
+        variant: ["soft", "muted"],
+        interactive: true,
+        className:
+          "ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+      },
     ],
     defaultVariants: { size: "default", variant: "soft", interactive: false },
   },
 );
 
-// What the card looks like when it is picked: the primary edge and a ring of the same color. It is
+// What the card looks like when it is picked: a primary ring and a tint of the same color. It is
 // visual only. Whatever the control inside says is the state, and it is the one thing announced.
-const SELECTED = "border-primary ring-1 ring-primary bg-primary/5";
+const SELECTED = "ring-2 ring-primary bg-primary/5";
 const SELECTED_AUTO =
-  "has-data-checked:border-primary has-data-checked:ring-1 has-data-checked:ring-primary has-data-checked:bg-primary/5";
+  "has-data-checked:ring-2 has-data-checked:ring-primary has-data-checked:bg-primary/5";
 
 type CardVariants = VariantProps<typeof cardVariants>;
 
 type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
   className?: string;
-  /** `default` pads with 24 px, `sm` with 16 px: the `--card-spacing` of the card. */
+  /** `default` pads with 24 px, `sm` with 16 px: the `--ok-card-spacing` of the card. */
   size?: NonNullable<CardVariants["size"]>;
   /**
-   * A card has no edge: `soft` (the default) is a fill and a shadow, `muted` a quieter fill with
-   * no shadow, and `bare` no box at all. Left out, the card takes the look the nearest
-   * `FieldLookProvider` sets; `outline` there draws the same as `soft`.
+   * A card has no edge: `soft` (the default) is a fill set off by `shadow-md`, `muted` a quieter
+   * fill with no shadow, and `bare` no box at all.
    */
   variant?: NonNullable<CardVariants["variant"]>;
   /**
-   * The whole card answers to the pointer: a deeper shadow on hover, and a small
-   * press. It takes no focus and adds no tab stop; put a link or a control inside and stretch it
+   * The whole card answers to the pointer: a wash on hover and a deeper one on press, and a small
+   * scale. It takes no focus and adds no tab stop; put a link or a control inside and stretch it
    * with `cardTargetClass`.
    */
   interactive?: boolean;
   /**
-   * The primary edge and ring of a card that is chosen. Visual only: it sets no ARIA, since the
-   * control inside owns the state. `true` or `false` is yours to set; `"auto"` follows the control
-   * inside, a Checkbox or a Radio item, through its `data-checked`.
+   * The primary ring of a card that is chosen. Visual only: it sets no ARIA, since the control
+   * inside owns the state. `true` or `false` is yours to set; `"auto"` follows the control inside,
+   * a Checkbox or a Radio item, through its `data-checked`.
    */
   selected?: boolean | "auto";
 };
@@ -117,13 +122,11 @@ type CardProps = Omit<React.ComponentProps<"div">, "className"> & {
 function Card({
   className,
   size = "default",
-  variant: own,
+  variant = "soft",
   interactive = false,
   selected,
   ...props
 }: CardProps) {
-  const { variant: look } = useFieldLook({ variant: own === "muted" ? undefined : own });
-  const variant = own ?? look;
   return (
     <div
       data-slot="card"
@@ -133,7 +136,7 @@ function Card({
       data-selected={selected === true ? "" : undefined}
       className={cn(
         cardVariants({ size, variant, interactive }),
-        interactive && CARD_FOCUS[look],
+        interactive && CARD_FOCUS.soft,
         selected === true && SELECTED,
         selected === "auto" && SELECTED_AUTO,
         className,
@@ -151,9 +154,9 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "grid auto-rows-min items-start gap-1.5 px-(--card-spacing)",
+        "grid auto-rows-min items-start gap-1.5 px-(--ok-card-spacing)",
         "has-data-[slot=card-action]:grid-cols-[1fr_auto]",
-        "[.border-b]:pb-(--card-spacing)",
+        "[.border-b]:pb-(--ok-card-spacing)",
         className,
       )}
       {...props}
@@ -201,22 +204,23 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
 
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="card-content" className={cn("px-(--card-spacing)", className)} {...props} />
+    <div data-slot="card-content" className={cn("px-(--ok-card-spacing)", className)} {...props} />
   );
 }
 
 /**
- * A row that follows the page's direction: the first child is at the inline-start. It is a band a
- * step off the card's fill, which sets the actions apart from the content without a line.
+ * A row that follows the page's direction: the first child is at the inline-start. It is a band of
+ * `--ok-fill-1`, a step off the card's fill, which sets the actions apart from the content without
+ * a line. At the end of a card it reaches the card's edge and takes its corners.
  */
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center px-(--card-spacing) py-[calc(var(--card-spacing)*0.66)] [.border-t]:pt-(--card-spacing)",
-        "bg-muted/60 group-data-[variant=bare]/card:bg-transparent",
-        "last:-mx-px last:-mb-px last:rounded-b-[inherit]",
+        "flex items-center px-(--ok-card-spacing) py-[calc(var(--ok-card-spacing)*0.66)] [.border-t]:pt-(--ok-card-spacing)",
+        "bg-(--ok-fill-1) group-data-[variant=bare]/card:bg-transparent",
+        "last:rounded-b-(--ok-card-radius)",
         className,
       )}
       {...props}

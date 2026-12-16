@@ -25,9 +25,7 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   // A control is as high as `--ok-control-<size>`, a badge as `--ok-badge-<size>`.
   height: {},
   // The text of an Input and of a Select sits on the baseline of the Button's at the same size.
-  // The Estedad metrics change (#55) moved the baseline: `md`, `lg` and the Select's `sm` now agree with the
-  // Button's, `xl` was added, and an Input's `xs`, `xl` and `2xl` stay 1px off.
-  baseline: { input: ["xs", "xl", "2xl"] },
+  baseline: {},
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
   // No text is cut off by the box that holds it.
@@ -46,10 +44,13 @@ const CONTROLS = [
   "split-button",
   "input",
   "select",
+  "segmented",
   "date-input",
   "date-picker",
   "tag-input",
   "scrub-input",
+  "pagination",
+  "expanding-search",
 ];
 /** Within this a height or a position is the same one. */
 const HEIGHT_TOLERANCE = 0.01;
@@ -121,7 +122,9 @@ test.describe("size geometry", () => {
     expect(rows).toHaveLength(3 * 2 * 4);
     // A reader that finds no words proves nothing about them.
     expect(
-      samples.filter((s) => s.component !== "button-icon" && s.texts === 0).map((s) => s.component),
+      samples
+        .filter((s) => !["button-icon", "expanding-search"].includes(s.component) && s.texts === 0)
+        .map((s) => s.component),
     ).toEqual([]);
   });
 

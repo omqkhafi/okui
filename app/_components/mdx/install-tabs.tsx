@@ -14,7 +14,6 @@ export function InstallTabs({ label, panels }: { label: string; panels: Panel[] 
   return (
     <div className="install-tabs">
       <Segmented
-        variant="soft"
         aria-label={label}
         value={active}
         onValueChange={(next) => next && setActive(next as string)}

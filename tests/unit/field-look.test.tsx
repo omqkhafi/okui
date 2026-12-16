@@ -25,7 +25,6 @@ import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
 import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
-import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { TagInput } from "../../registry/okui/components/tag-input";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
@@ -35,7 +34,7 @@ import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 const HALO = "outline:var(--ok-ring-width)";
 
 // Every field takes the same two options, with the same names and the same defaults: no halo, and
-// the `outline` variant. One list, so a new field cannot be added without them.
+// the `soft` variant. One list, so a new field cannot be added without them.
 const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElement> = {
   Input: (p) => <Input aria-label="x" {...p} />,
   Textarea: (p) => <Textarea aria-label="x" {...p} />,
@@ -88,15 +87,25 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
   FileDropzone: (p) => <FileDropzone aria-label="x" {...p} />,
   ColorPicker: (p) => <ColorPicker label="x" channels {...p} />,
-  Segmented: (p) => (
-    <Segmented aria-label="x" defaultValue="a" {...p}>
-      <SegmentedItem value="a">A</SegmentedItem>
-      <SegmentedItem value="b">B</SegmentedItem>
-    </Segmented>
-  ),
 };
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
+
+// The fields that moved to the flat style: Input, Textarea, Input group, and what is built on them.
+// They have two variants, `soft` and `bare`, and no `outline`; their soft fill is the sunken surface.
+const FLAT = new Set([
+  "Input",
+  "Textarea",
+  "InputGroup",
+  "PromptInput",
+  "TriggerMenu",
+  "PaginationGoto",
+  "NumberInput",
+  "PasswordInput",
+  "PhoneInput",
+  "ScrubInput",
+  "ColorPicker",
+]);
 
 describe("every field has the same variant and focusRing options", () => {
   for (const [name, render] of Object.entries(FIELDS)) {
@@ -113,17 +122,31 @@ describe("every field has the same variant and focusRing options", () => {
     });
     // A soft field is a solid surface (`muted`, or `secondary` for a Command, which follows the
     // popups), not a see-through tint, so a patterned page, an image or a gradient behind it never
-    // shows through the fill.
+    // shows through the fill. A flat field reads it as the sunken surface, which is `muted`.
     test(`${name}: soft is a solid fill, not a see-through tint`, () => {
       const soft = html(render({ variant: "soft" }));
-      expect(soft).toContain(name === "Command" ? "bg-secondary" : "bg-muted");
+      if (FLAT.has(name)) expect(soft).toContain("bg-(--ok-surface-sunken)");
+      else expect(soft).toContain(name === "Command" ? "bg-secondary" : "bg-muted");
       expect(soft).not.toContain("bg-foreground/8");
     });
-    test(`${name}: soft and bare differ from outline`, () => {
-      const outline = html(render({ variant: "outline" }));
-      expect(html(render({ variant: "soft" }))).not.toBe(outline);
-      expect(html(render({ variant: "bare" }))).not.toBe(outline);
-    });
+    if (FLAT.has(name)) {
+      test(`${name}: soft and bare differ, and there is no outline`, () => {
+        expect(html(render({ variant: "soft" }))).not.toBe(html(render({ variant: "bare" })));
+        // The three that are a box themselves draw no edge: the fill is all there is, and a border
+        // comes back only under forced colors.
+        if (["Input", "Textarea", "InputGroup"].includes(name)) {
+          const soft = html(render({ variant: "soft" }));
+          expect(soft).not.toMatch(/(^|[ "])border(-(?!transparent)[^ "]+)?[ "]/);
+          expect(soft).not.toMatch(/(^|[ "])(inset-)?shadow-(xs|sm|md|lg|lit)/);
+        }
+      });
+    } else {
+      test(`${name}: soft and bare differ from outline`, () => {
+        const outline = html(render({ variant: "outline" }));
+        expect(html(render({ variant: "soft" }))).not.toBe(outline);
+        expect(html(render({ variant: "bare" }))).not.toBe(outline);
+      });
+    }
   }
 });
 

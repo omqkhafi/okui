@@ -7,7 +7,7 @@ import { FolderOpenIcon } from "@/lib/okui/icons/folder-open";
 export default function CardContextEmptyExample() {
   return (
     <Card variant="muted" className="w-full max-w-md">
-      <CardContent className="flex flex-col items-center gap-4 py-(--card-spacing) text-center">
+      <CardContent className="flex flex-col items-center gap-4 py-(--ok-card-spacing) text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-background text-muted-foreground">
           <Icon icon={FolderOpenIcon} className="size-6" />
         </span>

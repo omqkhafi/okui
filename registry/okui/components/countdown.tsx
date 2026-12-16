@@ -52,21 +52,26 @@ const LOOK: Record<CountdownVariant, string> = {
   info: "border-transparent bg-info text-info-foreground",
 };
 
-// The size of the digits is one token on the root. The two large sizes follow the width of their
-// container, so four units fit a phone; they measure the root itself, so the root
-// takes the width of its parent. Classes are written out in full, since Tailwind reads the source.
+// Component tokens (rule 13). `--ok-countdown-font` is the size of the digits, set on the root by the
+// size; everything that scales with the digits (the width of a digit, the padding of a box, the gap
+// between boxes, the unit label) is a share of it, so a countdown keeps its proportions at any size.
+// The two large sizes follow the width of their container, so four units fit a phone; they measure
+// the root itself, so the root takes the width of its parent. Classes are written out in full, since
+// Tailwind reads the source.
 const DIGITS_SIZE: Record<CountdownSize, string> = {
-  sm: "w-fit max-w-full [--ok-cd-font:1.125rem]",
-  default: "w-fit max-w-full [--ok-cd-font:1.5rem]",
-  lg: "w-full [container-type:inline-size] [--ok-cd-font:min(2.5rem,8.5cqi)]",
-  xl: "w-full [container-type:inline-size] [--ok-cd-font:min(4rem,9cqi)]",
+  sm: "w-fit max-w-full [--ok-countdown-font:var(--ok-text-lg)]",
+  default: "w-fit max-w-full [--ok-countdown-font:var(--ok-text-2xl)]",
+  lg: "@container w-full [--ok-countdown-font:min(calc(var(--ok-text-3xl)*4/3),8.5cqi)]",
+  xl: "@container w-full [--ok-countdown-font:min(calc(var(--ok-text-3xl)*32/15),9cqi)]",
 };
 
+// A pill is as high as a step of the control ladder (24, 28, 36 and 48 px) and sets the digits at its
+// own text size.
 const PILL_SIZE: Record<CountdownSize, string> = {
-  sm: "h-6 px-2.5 text-xs",
-  default: "h-7 px-3 text-sm",
-  lg: "h-9 px-4 text-base",
-  xl: "h-12 px-5 text-xl",
+  sm: "h-(--ok-control-xs) px-2.5 text-xs [--ok-countdown-font:var(--ok-text-xs)]",
+  default: "h-(--ok-control-sm) px-3 text-sm [--ok-countdown-font:var(--ok-text-sm)]",
+  lg: "h-(--ok-control-lg) px-4 text-base [--ok-countdown-font:var(--ok-text-base)]",
+  xl: "h-(--ok-control-2xl) px-5 text-xl [--ok-countdown-font:var(--ok-text-xl)]",
 };
 
 const TEXT_SIZE: Record<CountdownSize, string> = {
@@ -76,26 +81,29 @@ const TEXT_SIZE: Record<CountdownSize, string> = {
   xl: "text-3xl",
 };
 
-const ROOT = "group/countdown relative max-w-full tabular-nums";
-
-// One digit's cell. The animated digits use the same classes, so a countdown that has loaded its
-// motion looks the same as it did a moment before.
-const CELL = "relative inline-grid min-w-[0.6em] overflow-hidden text-center";
+const ROOT =
+  "group/countdown relative max-w-full tabular-nums [--ok-countdown-unit:calc(var(--ok-countdown-font)*0.75)]";
 
 const BOX = [
   "inline-flex items-center justify-center rounded-(--ok-radius-control) border",
-  "px-[0.4em] py-[0.15em] text-(length:--ok-cd-font) font-semibold leading-[1.15]",
+  "px-[calc(var(--ok-countdown-font)*0.4)] py-[calc(var(--ok-countdown-font)*0.15)] text-(length:--ok-countdown-font) font-semibold leading-tight",
 ].join(" ");
 
 const PILL =
   "inline-flex items-center gap-1 whitespace-nowrap rounded-(--ok-radius-badge) border font-medium";
+
+// One digit's cell, drawn by the static digits and handed to the animated ones, so a countdown that
+// has loaded its motion looks the same as it did a moment before. The width of a digit is a share
+// of `--ok-countdown-font`, which the size sets, and the depth of a flip is a multiple of it.
+const DIGIT_CELL =
+  "relative inline-grid min-w-[calc(var(--ok-countdown-font)*0.6)] overflow-hidden text-center [--ok-countdown-depth:calc(var(--ok-countdown-font)*12)] perspective-(--ok-countdown-depth)";
 
 function StaticDigits({ text }: { text: string }) {
   const chars = [...text];
   return (
     <span dir="ltr" className="inline-flex">
       {chars.map((char, index) => (
-        <span key={chars.length - index} data-slot="countdown-digit" className={CELL}>
+        <span key={chars.length - index} data-slot="countdown-digit" className={DIGIT_CELL}>
           {char}
         </span>
       ))}
@@ -115,7 +123,7 @@ function Digits({
   if (!animation || !ready) return <StaticDigits text={text} />;
   return (
     <React.Suspense fallback={<StaticDigits text={text} />}>
-      <CountdownDigits text={text} animation={animation} />
+      <CountdownDigits text={text} animation={animation} cell={DIGIT_CELL} />
     </React.Suspense>
   );
 }
@@ -429,14 +437,19 @@ function View({
           {shown.map((part, index) => (
             <React.Fragment key={part.unit}>
               {between(index) ? (
-                <span data-slot="countdown-separator" className="px-[0.2em]">
+                <span
+                  data-slot="countdown-separator"
+                  className="px-[calc(var(--ok-countdown-font)*0.2)]"
+                >
                   {separator}
                 </span>
               ) : null}
               <span data-slot="countdown-unit" data-unit={part.unit} className="inline-flex">
                 <Digits text={write(part)} animation={animation} ready={ready} />
                 {unitName(part.unit) ? (
-                  <span className="ms-0.5 text-[0.75em] font-normal">{unitName(part.unit)}</span>
+                  <span className="ms-0.5 text-(length:--ok-countdown-unit) font-normal">
+                    {unitName(part.unit)}
+                  </span>
                 ) : null}
               </span>
             </React.Fragment>
@@ -448,13 +461,13 @@ function View({
     visual = (
       <span className="flex flex-col gap-1.5">
         {overdue ? <span className="text-xs text-muted-foreground">{overdue}</span> : null}
-        <span className="flex items-start gap-x-[0.25em] text-(length:--ok-cd-font)">
+        <span className="flex items-start gap-x-[calc(var(--ok-countdown-font)*0.25)] text-(length:--ok-countdown-font)">
           {shown.map((part, index) => (
             <React.Fragment key={part.unit}>
               {between(index) ? (
                 <span
                   data-slot="countdown-separator"
-                  className="select-none border border-transparent py-[0.15em] font-semibold leading-[1.15] text-muted-foreground"
+                  className="select-none border border-transparent py-[calc(var(--ok-countdown-font)*0.15)] font-semibold leading-tight text-muted-foreground"
                 >
                   {separator}
                 </span>

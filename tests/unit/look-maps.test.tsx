@@ -295,7 +295,7 @@ eachSize("inline edit", ["default"], () => ({
 eachSize("inline edit, editing", ["default"], () => ({
   render: () => <InlineEdit label="x" defaultValue="a" defaultEditing />,
 }));
-eachSize("segmented", THREE, (size) => ({
+eachSize("segmented", FIELD_SIZES, (size) => ({
   render: () => (
     <Segmented size={size as "sm"} aria-label="x" defaultValue="a">
       <SegmentedItem value="a">A</SegmentedItem>
@@ -303,7 +303,7 @@ eachSize("segmented", THREE, (size) => ({
     </Segmented>
   ),
 }));
-eachSize("segmented solid", THREE, (size) => ({
+eachSize("segmented solid", FIELD_SIZES, (size) => ({
   render: () => (
     <Segmented variant="solid" size={size as "sm"} aria-label="x" defaultValue="a">
       <SegmentedItem value="a">A</SegmentedItem>
@@ -433,7 +433,7 @@ eachSize("confirm button (asking)", THREE, (size) => ({
   render: () => <ConfirmButton label="x" prompt="y" defaultOpen size={size as "sm"} />,
 }));
 for (const size of ["default", "sm"] as const) {
-  for (const variant of ["outline", "muted", "soft", "bare"] as const) {
+  for (const variant of ["muted", "soft", "bare"] as const) {
     add(`card ${variant} ${size}`, {
       render: () => (
         <Card variant={variant} size={size}>

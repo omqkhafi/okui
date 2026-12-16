@@ -22,7 +22,7 @@ export default function LabelContextPreferencesExample() {
           <CardTitle as="h3">Notifications</CardTitle>
           <CardDescription>Choose what reaches your inbox.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4 py-(--card-spacing)">
+        <CardContent className="flex flex-col gap-4 py-(--ok-card-spacing)">
           <Label className="w-full justify-between">
             Comments and mentions
             <Switch

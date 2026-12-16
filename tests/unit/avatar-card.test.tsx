@@ -478,38 +478,51 @@ describe("Card on the server", () => {
   });
 
   test("the spacing is one property, set by the size", () => {
-    expect(server(<Card />)).toContain("[--card-spacing:1.5rem]");
+    expect(server(<Card />)).toContain("[--ok-card-spacing:var(--ok-space-inset-lg)]");
     const small = server(<Card size="sm" />);
-    expect(small).toContain("[--card-spacing:1rem]");
+    expect(small).toContain("[--ok-card-spacing:var(--ok-space-inset-md)]");
     expect(small).toContain('data-size="sm"');
-    expect(server(<Card />)).toContain("gap-(--card-spacing)");
-    expect(server(<CardContent />)).toContain("px-(--card-spacing)");
-    expect(server(<CardHeader />)).toContain("px-(--card-spacing)");
-    expect(server(<CardFooter />)).toContain("px-(--card-spacing)");
+    expect(server(<Card />)).toContain("gap-(--ok-card-spacing)");
+    expect(server(<CardContent />)).toContain("px-(--ok-card-spacing)");
+    expect(server(<CardHeader />)).toContain("px-(--ok-card-spacing)");
+    expect(server(<CardFooter />)).toContain("px-(--ok-card-spacing)");
   });
 
   test("the radius is the surface token, and a className radius replaces it", () => {
-    expect(server(<Card />)).toContain("rounded-(--ok-radius-surface-lg)");
+    expect(server(<Card />)).toContain("[--ok-card-radius:var(--ok-radius-surface-lg)]");
+    expect(server(<Card />)).toContain("rounded-(--ok-card-radius)");
     const own = server(<Card className="rounded-sm" />);
     expect(own).toContain("rounded-sm");
-    expect(own).not.toContain("rounded-(--ok-radius-surface-lg)");
+    expect(own).not.toContain("rounded-(--ok-card-radius)");
+    // The footer band that reaches the edge repeats the card's corners.
+    expect(server(<CardFooter />)).toContain("last:rounded-b-(--ok-card-radius)");
   });
 
-  test("the muted variant is a quiet fill with no edge", () => {
+  test("the muted variant is a quiet fill, one step, with no edge and no shadow", () => {
     const html = server(<Card variant="muted" />);
     expect(html).toContain('data-variant="muted"');
-    expect(html).toContain("bg-muted/50");
-    expect(html).toContain("border-transparent");
+    expect(html).toContain("bg-(--ok-fill-1)");
+    expect(html).not.toMatch(/(^|[ "])border([ "]|$)|border-transparent|shadow-md/);
   });
 
-  test("interactive: a deeper shadow on hover, press from the surface scale, never focusable", () => {
+  test("the footer is a band of the first fill step that reaches the edge, with no line", () => {
+    const html = server(<CardFooter />);
+    expect(html).toContain("bg-(--ok-fill-1)");
+    expect(html).toContain("group-data-[variant=bare]/card:bg-transparent");
+    expect(html).not.toMatch(/-mx-px|-mb-px|bg-muted|border(?!-t)/);
+  });
+
+  test("interactive: a wash on hover and a deeper one on press, from the surface scale, never focusable", () => {
     const html = server(<Card interactive />);
-    expect(server(<Card />)).not.toContain("hover:shadow-lg");
+    expect(server(<Card />)).not.toContain("ok-hover");
     expect(html).toContain("data-interactive");
     expect(html).toContain("ok-press");
+    expect(html).toContain("ok-hover");
+    expect(html).toContain("[--ok-hover-overlay:var(--ok-hover-quiet)]");
+    expect(html).toContain("[--ok-press-overlay:var(--ok-press-quiet)]");
     expect(html).toContain("[--ok-press-scale:var(--ok-press-scale-surface)]");
-    expect(html).toContain("hover:shadow-lg");
-    expect(html).not.toContain("hover:border-");
+    // A raised surface is `shadow-md` and nothing else: it does not rise to a deeper rung.
+    expect(html).not.toMatch(/hover:shadow|hover:border-|shadow-(lg|xl)/);
     expect(html).toContain("has-focus-visible:outline-solid");
     expect(html).toContain("duration-(--ok-dur-hover)");
     expect(html).toContain("motion-reduce:transition-none");
@@ -522,19 +535,20 @@ describe("Card on the server", () => {
     expect(plain).not.toContain("has-focus-visible");
   });
 
-  test("selected is visual only: the edge and the ring, and no ARIA", () => {
+  test("selected is visual only: the ring and a tint, and no ARIA", () => {
     const html = server(<Card selected />);
     expect(html).toContain("data-selected");
-    expect(html).toContain("border-primary");
-    expect(html).toContain("ring-1 ring-primary");
+    expect(html).toContain("ring-2 ring-primary");
+    expect(html).not.toContain("border-primary");
     expect(html).not.toMatch(/aria-|role=/);
-    expect(server(<Card selected={false} />)).not.toContain("border-primary");
+    expect(server(<Card selected={false} />)).not.toContain("ring-primary");
   });
 
   test("selected auto follows the data-checked of the control inside", () => {
     const html = server(<Card selected="auto" />);
-    expect(html).toContain("has-data-checked:border-primary");
+    expect(html).toContain("has-data-checked:ring-2");
     expect(html).toContain("has-data-checked:ring-primary");
+    expect(html).not.toContain("border-primary");
     expect(html).not.toContain("data-selected");
   });
 

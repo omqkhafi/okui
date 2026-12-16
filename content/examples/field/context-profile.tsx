@@ -53,7 +53,7 @@ export default function FieldContextProfileExample() {
           <CardTitle as="h3">Your profile</CardTitle>
           <CardDescription>This is how other people see you.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="name">
               <FieldLabel>Display name</FieldLabel>

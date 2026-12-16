@@ -49,7 +49,7 @@ export default function RadioContextFeedbackExample() {
           <CardTitle as="h3">How was your visit?</CardTitle>
           <CardDescription>It takes less than a minute.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="rating">
               <FieldLabel>Your rating</FieldLabel>

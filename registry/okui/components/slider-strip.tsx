@@ -53,15 +53,15 @@ const DIM = [
 // a coarse pointer). The box is the SDK thumb, so the keys, the name and the form are the native
 // input inside it. The bar grows on hover, on focus and while it is held.
 const HANDLE = [
-  "group/handle z-2 flex h-full w-4 cursor-ew-resize items-center justify-center border-0 bg-transparent p-0 shadow-none outline-none pointer-coarse:w-11",
+  "group/handle z-(--ok-z-raised) flex h-full w-4 cursor-ew-resize items-center justify-center border-0 bg-transparent p-0 shadow-none outline-none pointer-coarse:w-11",
   "data-readonly:cursor-default",
 ].join(" ");
 
 const BAR = [
-  "block h-6 w-1 rounded-lg bg-(--ok-slider-handle,var(--border-strong,var(--border)))",
+  "block h-(--ok-control-xs) w-1 rounded-(--ok-radius-full) bg-(--ok-slider-handle,var(--border-strong,var(--border)))",
   "transition-[height,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
-  "not-group-data-disabled/handle:group-hover/handle:h-7 group-has-focus-visible/handle:h-7 group-data-dragging/handle:h-7",
-  "group-has-focus-visible/handle:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] group-has-focus-visible/handle:outline-offset-(--ok-ring-offset)",
+  "not-group-data-disabled/handle:group-hover/handle:h-(--ok-control-sm) group-has-focus-visible/handle:h-(--ok-control-sm) group-data-dragging/handle:h-(--ok-control-sm)",
+  "group-has-focus-visible/handle:outline-(length:--ok-ring-width) group-has-focus-visible/handle:outline-solid group-has-focus-visible/handle:outline-(--ok-ring-color) group-has-focus-visible/handle:outline-offset-(--ok-ring-offset)",
   "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
@@ -226,7 +226,7 @@ function Strip({
           <span
             aria-hidden="true"
             data-slot="slider-strip-handle"
-            className={cn(BAR, active && "h-7")}
+            className={cn(BAR, active && "h-(--ok-control-sm)")}
           />
         </SliderThumbPrimitive>
       ))}

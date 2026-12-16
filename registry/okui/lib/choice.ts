@@ -17,14 +17,16 @@ export const CHOICE_SIZE = {
  * a square box and a wide track. The control must be `relative`.
  */
 export const CHOICE_HIT = [
-  "after:absolute after:content-[''] after:size-(--hit) after:inset-[calc((100%-var(--hit))/2)]",
+  "after:absolute after:size-(--hit) after:inset-[calc((100%-var(--hit))/2)]",
   "after:[--hit:max(100%,var(--ok-control-xs))] pointer-coarse:after:[--hit:max(100%,var(--ok-hit-min))]",
 ].join(" ");
 
-/** The invalid look, from the control's own `aria-invalid` or from a Field around it. */
+/**
+ * The invalid look, from the control's own `aria-invalid` or from a Field around it: the edge is
+ * the one thing that comes back, in the destructive color, and the focus mark turns red with it.
+ */
 export const CHOICE_INVALID = [
   "[&:is([aria-invalid=true],[data-invalid])]:border-destructive in-data-invalid:border-destructive",
-  "[&:is([aria-invalid=true],[data-invalid])]:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]",
   "[&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
 
@@ -44,7 +46,7 @@ export const CHOICE_DISABLED = "data-disabled:pointer-events-none data-disabled:
 export const CHOICE_SURFACE = [
   "ok-press ok-nudge relative inline-flex shrink-0 items-center justify-center",
   "size-(--ok-choice-size,var(--ok-choice-size-md)) [--ok-press-scale:var(--ok-press-scale-choice)]",
-  "[--ok-edge:var(--border-strong,var(--border))] border border-transparent bg-foreground/45 outline-transparent contrast-more:border-(--ok-edge)",
+  "[--ok-edge:var(--border-strong,var(--border))] border border-transparent bg-(--ok-fill-strong) outline-transparent contrast-more:border-(--ok-edge)",
   "transition-[transform,background-color,border-color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
   CHOICE_HIT,
   "data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary",

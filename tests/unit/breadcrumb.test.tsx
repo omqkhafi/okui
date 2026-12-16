@@ -169,9 +169,9 @@ describe("Breadcrumb", () => {
     expect(html()).toContain('data-truncate="false"');
     const out = html({ truncate: "8rem" });
     expect(out).toContain('data-truncate="true"');
-    expect(out).toContain("--ok-crumb-max:8rem");
+    expect(out).toContain("--ok-breadcrumb-max:8rem");
     expect(out).toContain('data-slot="breadcrumb-text"');
-    expect(html({ truncate: true })).not.toContain("--ok-crumb-max:true");
+    expect(html({ truncate: true })).not.toContain("--ok-breadcrumb-max:true");
   });
 
   test("an external address, or a new tab, gets a rel that keeps the other page from reaching back", () => {

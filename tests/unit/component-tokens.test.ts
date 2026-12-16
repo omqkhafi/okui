@@ -9,7 +9,7 @@ import { foundationTokens, tokenUses, tokenUsesOf } from "./helpers/tokens";
 
 // Rule 13 of docs/design-system.md: a component's own tokens are `--ok-<component>-*`, where the
 // component is one of the names in COMPONENTS. A var that a component file gives a value to
-// (`[--ok-button-gap:0.5rem]`, a style object's `"--ok-crumb-max"` key) must start with a registered
+// (`[--ok-button-gap:0.5rem]`, a style object's `"--ok-breadcrumb-max"` key) must start with a registered
 // name, whether it is the component's own or the one it sets for a part it is built on
 // (`--ok-loader-size` on a Loader). A foundation token that the file only overrides for its own
 // subtree (`--ok-ring-color`) is not a component var. Today's others are in ALLOWED, by file and
@@ -42,7 +42,7 @@ const COMPONENTS = `
   .split(/\s+/);
 
 const SHORT =
-  "A short or part name for the component's own token (ab for announcement-bar, tl for timeline, seg for segmented). It becomes --ok-<component>-* when the component is reviewed (rule 13).";
+  "A short or part name for the component's own token (ab for announcement-bar, tl for timeline). It becomes --ok-<component>-* when the component is reviewed (rule 13).";
 const SHARED =
   "A name several components set (edge, mark-share, popup-duration, draw-length, start-guess, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
 
@@ -56,9 +56,6 @@ const ALLOWED: Allowed[] = [
   ...listed("car", SHORT, {
     "components/carousel.tsx": 5,
   }),
-  ...listed("cd", SHORT, {
-    "components/countdown.tsx": 1,
-  }),
   ...listed("chip", SHORT, {
     "components/mention-input.tsx": 2,
   }),
@@ -71,12 +68,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("cropper", SHORT, {
     "components/image-cropper.tsx": 6,
-  }),
-  ...listed("crumb", SHORT, {
-    "components/breadcrumb.tsx": 2,
-  }),
-  ...listed("empty", SHORT, {
-    "components/empty-state.tsx": 8,
   }),
   ...listed("fade", SHORT, {
     "components/scroll-area.tsx": 3,
@@ -111,12 +102,6 @@ const ALLOWED: Allowed[] = [
   ...listed("panel", SHORT, {
     "components/menu.tsx": 1,
   }),
-  ...listed("pe", SHORT, {
-    "components/input.tsx": 1,
-  }),
-  ...listed("ps", SHORT, {
-    "components/input.tsx": 1,
-  }),
   ...listed("ring", SHORT, {
     "components/matrix-chart.tsx": 1,
   }),
@@ -132,16 +117,8 @@ const ALLOWED: Allowed[] = [
   ...listed("scroller", SHORT, {
     "components/message-scroller.tsx": 1,
   }),
-  ...listed("seg", SHORT, {
-    "components/code-command.tsx": 2,
-    "components/gantt-chart-labels.tsx": 2,
-    "components/segmented.tsx": 9,
-  }),
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
-  }),
-  ...listed("suffix", SHORT, {
-    "components/input.tsx": 1,
   }),
   ...listed("tl", SHORT, {
     "components/timeline.tsx": 8,
@@ -173,7 +150,6 @@ const ALLOWED: Allowed[] = [
     "components/date-picker.tsx": 1,
     "components/dialog.tsx": 1,
     "components/drawer.tsx": 1,
-    "components/expanding-search.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/inline-edit.tsx": 1,
     "components/input.tsx": 1,
@@ -183,7 +159,6 @@ const ALLOWED: Allowed[] = [
     "components/resizable.tsx": 1,
     "components/rich-text-editor.tsx": 1,
     "components/scroll-area.tsx": 1,
-    "components/segmented.tsx": 1,
     "components/select.tsx": 1,
     "components/slot-picker.tsx": 1,
     "components/switch.tsx": 1,
@@ -221,7 +196,6 @@ const ALLOWED: Allowed[] = [
     "components/toggle.tsx": 1,
   }),
   ...listed("start", SHARED, {
-    "components/input.tsx": 1,
     "components/number-input.tsx": 1,
     "components/phone-input.tsx": 1,
   }),
@@ -285,9 +259,9 @@ describe("the reader", () => {
   test("sees a var given in a class, in a style object and with setProperty", () => {
     expect(
       sets(
-        `const a = "[--ok-button-gap:0.5rem]"; const b = { "--ok-crumb-max": v }; el.style.setProperty("--ok-x", v);`,
+        `const a = "[--ok-button-gap:0.5rem]"; const b = { "--ok-breadcrumb-max": v }; el.style.setProperty("--ok-x", v);`,
       ),
-    ).toEqual(["--ok-button-gap", "--ok-crumb-max", "--ok-x"]);
+    ).toEqual(["--ok-button-gap", "--ok-breadcrumb-max", "--ok-x"]);
   });
 
   test("a new --ok-ab-px in a component is over today's list", () => {

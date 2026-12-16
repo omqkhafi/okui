@@ -430,13 +430,13 @@ describe("the components", () => {
     }
   });
 
-  test("a card that answers to the pointer rises, and it does so over the hover duration", () => {
+  test("a card that answers to the pointer washes under it, over the hover duration, and never rises a rung", () => {
     const source = readFileSync(`${root}/components/card.tsx`, "utf8");
     expect(source).toContain("duration-(--ok-dur-hover)");
-    expect(SURFACE_LOOK.soft).toContain("shadow-md");
-    expect(source).toContain(
-      '{ variant: "soft", interactive: true, className: "hover:shadow-lg" }',
-    );
+    // A raised surface is `shadow-md` and stays there: the hover is a wash, not a deeper shadow.
+    expect(source).toContain('soft: "bg-card shadow-md"');
+    expect(source).not.toMatch(/hover:shadow|shadow-(lg|xl)/);
+    expect(source).toContain("ok-hover");
     expect(source).toContain("motion-reduce:transition-none");
   });
 });

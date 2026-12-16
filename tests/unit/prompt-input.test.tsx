@@ -98,7 +98,7 @@ describe("PromptInput", () => {
   });
 
   test("looks pass through to the group", () => {
-    expect(field({ variant: "outline" })).toContain('data-variant="outline"');
+    expect(field({ variant: "soft" })).toContain('data-variant="soft"');
     expect(field({ variant: "bare" })).toContain('data-variant="bare"');
   });
 

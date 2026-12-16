@@ -56,10 +56,6 @@ const READS = [
 
 const PUBLIC: { match: string; reason: string }[] = [
   {
-    match: "--ok-row-*",
-    reason: "The list row heights (rule 3). Rows take them as they are reviewed.",
-  },
-  {
     match: "--ok-fill-*",
     reason:
       "The fill steps 1 to 4 and the strong fill (rule 4), for a project's own parts and for components as they are reviewed.",
@@ -68,10 +64,6 @@ const PUBLIC: { match: string; reason: string }[] = [
     match: "--ok-surface-*",
     reason:
       "The four surfaces: sunken, page, raised, float. Components take them as they are reviewed.",
-  },
-  {
-    match: "--ok-space-inset-*",
-    reason: "Space inside a surface, by step. Components take them as they are reviewed.",
   },
   {
     match: "--ok-space-stack-*",
@@ -99,6 +91,11 @@ const PUBLIC: { match: string; reason: string }[] = [
   {
     match: "--ok-disabled-opacity",
     reason: "The one opacity of a disabled part (rule 8). Components take it as they are reviewed.",
+  },
+  {
+    match: "--ok-dark",
+    reason:
+      "1 in a dark mode and 0 in a light one, so a calc() can pick a value by mode. Nothing shipped reads it since Segmented moved to the fill steps; a project's own CSS can.",
   },
   {
     match: "--ok-font-heading",
@@ -158,7 +155,7 @@ describe("the reader", () => {
       read(
         [
           `const a = "[--ok-button-gap:0.5rem] gap-(--ok-button-gap) text-(length:--ok-control-md-text) ${"`"}rounded-[var(--ok-radius-self,var(--ok-radius-control))]${"`"}";`,
-          `const b = { "--ok-crumb-max": v, ["--ok-cols" as string]: w };`,
+          `const b = { "--ok-breadcrumb-max": v, ["--ok-cols" as string]: w };`,
           `el.style.setProperty(\n  "--ok-remaining",\n  v,\n);`,
           `const c = "var(--ok-x)"; // --ok-in-a-comment`,
           `/* --ok-in-a-block */ const d = getComputedStyle(e).getPropertyValue("--ok-dur-ripple");`,
@@ -170,7 +167,7 @@ describe("the reader", () => {
       "read --ok-control-md-text",
       "read --ok-radius-self",
       "read --ok-radius-control",
-      "declare --ok-crumb-max",
+      "declare --ok-breadcrumb-max",
       "declare --ok-cols",
       "declare --ok-remaining",
       "read --ok-x",

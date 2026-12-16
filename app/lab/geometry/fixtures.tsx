@@ -9,8 +9,11 @@ import { ConfirmButton } from "@/components/okui/confirm-button";
 import { DateInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
+import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import { Pagination } from "@/components/okui/pagination";
 import { ScrubInput } from "@/components/okui/scrub-input";
+import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { SplitButton } from "@/components/okui/split-button";
 import { TagInput } from "@/components/okui/tag-input";
@@ -73,7 +76,7 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
   const name = (what: string) => `${what} ${size.name}`;
   return (
     <>
-      {/* One row, aligned on the centers: what a toolbar of the three does. */}
+      {/* One row, aligned on the centers: what a toolbar of the four does. */}
       <div className="flex flex-nowrap items-center gap-3" data-geo-row={`${size.name}-${lang}`}>
         <Sample component="button" size={size.name} lang={lang} token={token} baseline>
           <Button size={size.button}>
@@ -100,6 +103,17 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
               ))}
             </SelectContent>
           </Select>
+        </Sample>
+        <Sample component="segmented" size={size.name} lang={lang} token={token} baseline>
+          <Segmented
+            size={size.field}
+            aria-label={name("View")}
+            defaultValue="two"
+            options={[
+              { value: "one", label: words.tag },
+              { value: "two", label: words.label },
+            ]}
+          />
         </Sample>
       </div>
 
@@ -147,6 +161,29 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
             label={words.label}
             defaultValue={40}
           />
+        </Sample>
+        <Sample
+          component="pagination"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=pagination-link]"
+        >
+          <Pagination
+            aria-label={name("Pagination")}
+            pageCount={5}
+            defaultPage={2}
+            size={size.field}
+          />
+        </Sample>
+        <Sample
+          component="expanding-search"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=expanding-search-field]"
+        >
+          <ExpandingSearch label={name(words.label)} size={size.field} />
         </Sample>
       </div>
     </>

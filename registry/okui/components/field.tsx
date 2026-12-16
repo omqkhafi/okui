@@ -58,10 +58,11 @@ const FieldContext = React.createContext<FieldContextValue>({
 
 // The distance a field keeps between its parts. An error that appears takes this space with it,
 // and gives it back when it leaves, so nothing is left behind when it is gone.
-// `--ok-field-line` is the height of one line of the label, which a control beside it centers on.
-// Arabic text sets its own taller line (`ok-text`), so there the variable follows it.
+// Component token (rule 13): `--ok-field-line` is the height of one line of the label, which a
+// control beside it centers on. It is the label's step of the type scale; Arabic text sets its own
+// taller line (`ok-text`), so there the variable follows it.
 const fieldVariants = cva(
-  "group/field flex w-full gap-3 [--ok-field-line:1.25rem] [&:lang(ar)]:[--ok-field-line:calc(0.875rem*var(--ok-leading-sm-ar))]",
+  "group/field flex w-full gap-3 [--ok-field-line:calc(var(--ok-text-sm)*var(--ok-leading-sm))] [&:lang(ar)]:[--ok-field-line:calc(var(--ok-text-sm)*var(--ok-leading-sm-ar))]",
   {
     variants: {
       orientation: {
@@ -172,7 +173,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-content"
       className={cn(
-        "group/field-content flex flex-1 flex-col gap-1 *:data-[slot=field-description]:text-[0.8125rem] *:data-[slot=field-description]:leading-[1.125rem]",
+        "group/field-content flex flex-1 flex-col gap-1 *:data-[slot=field-description]:ok-step-xs",
         className,
       )}
       {...props}

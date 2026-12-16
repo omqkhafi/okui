@@ -22,7 +22,7 @@ export default function LabelContextPreferencesExample() {
           <CardTitle as="h3">الإشعارات</CardTitle>
           <CardDescription>اختر ما يصل إلى بريدك.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4 py-(--card-spacing)">
+        <CardContent className="flex flex-col gap-4 py-(--ok-card-spacing)">
           <Label className="w-full justify-between">
             التعليقات والإشارات
             <Switch

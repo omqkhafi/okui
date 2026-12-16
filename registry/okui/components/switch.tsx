@@ -35,8 +35,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CONTROL_DEPTH, CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
 import { CHOICE_DISABLED, CHOICE_HIT, CHOICE_INVALID } from "@/lib/okui/choice";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { SPRING_PRESS } from "@/lib/okui/motion";
@@ -61,7 +60,7 @@ const TRACK = [
   "group/switch ok-nudge relative inline-flex shrink-0 items-center outline-transparent",
   "h-(--ok-switch-height) w-(--ok-switch-width) rounded-(--ok-radius-full)",
   "p-[calc((var(--ok-switch-height)-var(--ok-switch-thumb)-2px)/2)]",
-  "[--ok-edge:var(--border-strong,var(--border))] border border-transparent bg-foreground/45 contrast-more:border-(--ok-edge)",
+  "[--ok-edge:var(--border-strong,var(--border))] border border-transparent bg-(--ok-fill-strong) contrast-more:border-(--ok-edge)",
   "transition-[background-color,border-color,box-shadow] duration-(--ok-dur-switch) ease-(--ok-ease-out)",
   CHOICE_HIT,
   "data-checked:border-primary data-checked:bg-primary",
@@ -103,11 +102,10 @@ type SwitchThumbProps = Omit<
  * the direction of the page, and under reduced motion it is simply at the other end.
  */
 function SwitchThumb({ className, ...props }: SwitchThumbProps) {
-  const { depth } = useFieldLook({});
   const reduced = useReducedMotion() ?? false;
   return (
     <SwitchThumbPrimitive
-      className={cn(THUMB, depth && CONTROL_DEPTH, className)}
+      className={cn(THUMB, className)}
       render={(rendered) => {
         const { style, ...rest } = rendered as React.ComponentProps<"span">;
         return (
@@ -138,7 +136,6 @@ function Switch({
   children,
   ...props
 }: SwitchProps) {
-  const { variant: look } = useFieldLook({});
   const emit = useFeedback();
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked);
@@ -158,7 +155,7 @@ function Switch({
         <SwitchPrimitive
           ref={composed}
           data-size={size}
-          className={cn(TRACK, CONTROL_FOCUS_EDGED[look], SWITCH_SIZE[size], className)}
+          className={cn(TRACK, CONTROL_FOCUS_EDGED.soft, SWITCH_SIZE[size], className)}
           onCheckedChange={handleChange}
           {...props}
         >

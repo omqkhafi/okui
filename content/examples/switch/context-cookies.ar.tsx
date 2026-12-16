@@ -41,7 +41,7 @@ export default function SwitchContextCookiesExample() {
           <CardTitle as="h3">تفضيلات ملفات تعريف الارتباط</CardTitle>
           <CardDescription>اختر ما يجوز لهذا الموقع استخدامه منها.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field orientation="horizontal" disabled>
               <Switch

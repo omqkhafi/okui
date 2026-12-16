@@ -51,41 +51,6 @@ The code above renders:
 
 Use Radio for one choice out of a few, where seeing every option helps the decision: a plan, a delivery method, a range. For many options, use a Select. For a yes or no answer, use a [Checkbox](/docs/components/checkbox) or a [Switch](/docs/components/switch). For several answers at once, use a Checkbox Group.
 
-## API reference {/* #api */}
-
-### Radio {/* #api-radio */}
-
-<PropsTable>
-
-| Prop            | Type                        | Default | Description                                                  |
-| --------------- | --------------------------- | ------- | ------------------------------------------------------------ |
-| `value`         | `string`                    | none    | The chosen value, when you control it.                       |
-| `defaultValue`  | `string`                    | none    | The first value, when you do not.                            |
-| `onValueChange` | `(value, details) => void`  | none    | Called when the choice changes.                              |
-| `size`          | `"sm" \| "default" \| "lg"` | none    | The size of every item: 14, 16 or 20 px. Left out, it is 16. |
-| `name`          | `string`                    | none    | The name the chosen value submits under.                     |
-| `required`      | `boolean`                   | `false` | One item must be chosen for a form to submit.                |
-| `disabled`      | `boolean`                   | `false` | Disables every item. A disabled `FieldSet` does the same.    |
-| `readOnly`      | `boolean`                   | `false` | The items take focus and cannot change the choice.           |
-
-</PropsTable>
-
-A `div` with `role="radiogroup"`, a grid with a gap by default. Name it with a Field, `aria-label` or `aria-labelledby`. Other props of the UI SDK radio group pass through, and `className` is merged last.
-
-### RadioItem {/* #api-radio-item */}
-
-<PropsTable>
-
-| Prop       | Type                        | Default | Description                     |
-| ---------- | --------------------------- | ------- | ------------------------------- |
-| `value`    | `string`                    | none    | What the group's value becomes. |
-| `size`     | `"sm" \| "default" \| "lg"` | group   | This item's size alone.         |
-| `disabled` | `boolean`                   | `false` | Disables this item.             |
-
-</PropsTable>
-
-A `button` with `role="radio"`. Other props of the UI SDK Radio pass through.
-
 ## Sizes {/* #sizes */}
 
 `size` on the group sets every item, and an item may set its own. The sizes are 14, 16 and 20 px, with a press target of at least 24 px, and 44 px on a touch screen.
@@ -182,6 +147,41 @@ Inside a `FeedbackProvider`, a choice sends `select` once. A reset, a change fro
 ## RTL {/* #rtl */}
 
 The dot glides to the real position of the next item, in either direction. Nothing inside the control mirrors. Arrow keys swap in right-to-left, by UI SDK.
+
+## API reference {/* #api */}
+
+### Radio {/* #api-radio */}
+
+<PropsTable>
+
+| Prop            | Type                        | Default | Description                                                  |
+| --------------- | --------------------------- | ------- | ------------------------------------------------------------ |
+| `value`         | `string`                    | none    | The chosen value, when you control it.                       |
+| `defaultValue`  | `string`                    | none    | The first value, when you do not.                            |
+| `onValueChange` | `(value, details) => void`  | none    | Called when the choice changes.                              |
+| `size`          | `"sm" \| "default" \| "lg"` | none    | The size of every item: 14, 16 or 20 px. Left out, it is 16. |
+| `name`          | `string`                    | none    | The name the chosen value submits under.                     |
+| `required`      | `boolean`                   | `false` | One item must be chosen for a form to submit.                |
+| `disabled`      | `boolean`                   | `false` | Disables every item. A disabled `FieldSet` does the same.    |
+| `readOnly`      | `boolean`                   | `false` | The items take focus and cannot change the choice.           |
+
+</PropsTable>
+
+A `div` with `role="radiogroup"`, a grid with a gap by default. Name it with a Field, `aria-label` or `aria-labelledby`. Other props of the UI SDK radio group pass through, and `className` is merged last.
+
+### RadioItem {/* #api-radio-item */}
+
+<PropsTable>
+
+| Prop       | Type                        | Default | Description                     |
+| ---------- | --------------------------- | ------- | ------------------------------- |
+| `value`    | `string`                    | none    | What the group's value becomes. |
+| `size`     | `"sm" \| "default" \| "lg"` | group   | This item's size alone.         |
+| `disabled` | `boolean`                   | `false` | Disables this item.             |
+
+</PropsTable>
+
+A `button` with `role="radio"`. Other props of the UI SDK Radio pass through.
 
 ## FAQ {/* #faq */}
 

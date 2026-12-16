@@ -80,10 +80,10 @@ describe("Slider strip look", () => {
 
   test("the handles are bars that grow, with a press box of 16 px and 44 px on a coarse pointer", () => {
     const out = html();
-    expect(out).toContain("h-6 w-1 rounded-lg");
-    expect(out).toContain("group-hover/handle:h-7");
-    expect(out).toContain("group-has-focus-visible/handle:h-7");
-    expect(out).toContain("var(--ok-ring-width)");
+    expect(out).toContain("h-(--ok-control-xs) w-1 rounded-(--ok-radius-full)");
+    expect(out).toContain("group-hover/handle:h-(--ok-control-sm)");
+    expect(out).toContain("group-has-focus-visible/handle:h-(--ok-control-sm)");
+    expect(out).toContain("outline-(length:--ok-ring-width)");
     expect(out).toContain("w-4");
     expect(out).toContain("pointer-coarse:w-11");
   });

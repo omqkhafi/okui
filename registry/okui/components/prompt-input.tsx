@@ -15,7 +15,7 @@ import {
   type TriggerMenuProps,
 } from "@/components/okui/trigger-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
-import { FieldLookProvider, useFieldLook } from "@/hooks/okui/use-field-look";
+import { FieldLookProvider, flatVariant, useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { ArrowUpIcon } from "@/lib/okui/icons/arrow-up";
 import { StopIcon } from "@/lib/okui/icons/stop";
@@ -197,7 +197,7 @@ function PromptInput({
       >
         <InputGroup
           fullWidth
-          variant={look.variant}
+          variant={flatVariant(look.variant)}
           focusRing={look.focusRing}
           data-dragging={dragging ? "" : undefined}
           aria-disabled={disabled || undefined}

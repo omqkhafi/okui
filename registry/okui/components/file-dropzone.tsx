@@ -102,39 +102,45 @@ const BOX = [
 
 // The three looks every field has. The edge of the outline is dashed in the strong border color, a
 // soft one is a tint of the text color with no edge, and a bare one is the content alone.
+// Hovering washes the zone, as it does a control: a quiet overlay, and a deeper one while pressed.
+const WASH =
+  "ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]";
 const VARIANT: Record<FieldVariant, string> = {
-  outline:
-    "border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50",
-  soft: "border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted",
-  bare: "border-dashed border-transparent bg-transparent hover:bg-foreground/5",
+  outline: `border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ${WASH}`,
+  soft: `border-dashed border-transparent bg-muted data-filled:bg-muted ${WASH}`,
+  bare: `border-dashed border-transparent bg-transparent ${WASH}`,
 };
 
 // The focus is the edge in the ring color, solid, on every look. `focusRing` adds the soft halo.
 const FOCUS_QUIET =
   "has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color)";
 const FOCUS_RING =
-  "has-[[data-dz-trigger]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
+  "has-[[data-dz-trigger]:focus-visible]:outline-(length:--ok-ring-width) has-[[data-dz-trigger]:focus-visible]:outline-solid has-[[data-dz-trigger]:focus-visible]:outline-(--ok-ring-color)/25 has-[[data-dz-trigger]:focus-visible]:outline-offset-0";
 
+// The padding of a full zone is a step of `--ok-space-inset-*`, and its gap a step of the scale.
 const FULL_SIZE: Record<
   Size,
-  { box: string; icon: string; iconSize: number; title: string; hint: string }
+  { box: string; gap: string; icon: string; iconSize: number; title: string; hint: string }
 > = {
   sm: {
-    box: "flex-col items-center justify-center gap-1.5 rounded-(--ok-radius-surface) p-4 text-center",
+    box: "flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-md) text-center",
+    gap: "gap-1.5",
     icon: "size-9",
     iconSize: 18,
     title: "text-sm",
     hint: "text-xs",
   },
   default: {
-    box: "flex-col items-center justify-center gap-2 rounded-(--ok-radius-surface) p-6 text-center",
+    box: "flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-lg) text-center",
+    gap: "gap-2",
     icon: "size-11",
     iconSize: 22,
     title: "text-sm",
     hint: "text-xs",
   },
   lg: {
-    box: "flex-col items-center justify-center gap-3 rounded-(--ok-radius-surface) p-10 text-center",
+    box: "flex-col items-center justify-center rounded-(--ok-radius-surface) p-[calc(var(--ok-space-inset-xl)*1.25)] text-center",
+    gap: "gap-3",
     icon: "size-14",
     iconSize: 28,
     title: "text-base",
@@ -149,7 +155,7 @@ const COMPACT_SIZE: Record<
   { box: string; button: "sm" | "default" | "lg"; style: React.CSSProperties; text: string }
 > = {
   sm: {
-    box: "min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
+    box: "min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-0.75 pe-3",
     button: "sm",
     style: {
       height: "calc(var(--ok-control-sm) - 8px)",
@@ -158,7 +164,7 @@ const COMPACT_SIZE: Record<
     text: "text-xs",
   },
   default: {
-    box: "min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
+    box: "min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-0.75 pe-3",
     button: "default",
     style: {
       height: "calc(var(--ok-control-md) - 8px)",
@@ -167,7 +173,7 @@ const COMPACT_SIZE: Record<
     text: "text-sm",
   },
   lg: {
-    box: "min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
+    box: "min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-0.75 pe-3",
     button: "lg",
     style: {
       height: "calc(var(--ok-control-lg) - 8px)",
@@ -180,7 +186,7 @@ const COMPACT_SIZE: Record<
 // The trigger of a full zone has no look of its own: it is the words and the icon, and a layer over
 // the whole box that takes the press. The focus is drawn on the box.
 const TRIGGER_FULL =
-  "ok-text flex cursor-pointer flex-col items-center gap-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-none disabled:cursor-not-allowed";
+  "ok-text flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 text-inherit outline-none after:absolute after:inset-0 focus-visible:outline-none disabled:cursor-not-allowed";
 
 const ICON_BOX =
   "grid shrink-0 place-items-center rounded-(--ok-radius-control) bg-foreground/10 text-muted-foreground motion-safe:transition-[transform,background-color,color] motion-safe:duration-(--ok-dur-hover)";
@@ -206,11 +212,11 @@ const ROW =
 const ROW_INLINE =
   "ok-focus-ring flex min-w-0 flex-1 list-none items-center gap-2 rounded-(--ok-radius-control-sm) px-1";
 
-// The thumbnail sits 8px and an edge inside its row, so its corners are the row's less 9px.
 const NOT_YET: (sentence: string) => void = () => {};
 
+// The thumbnail sits one step of inset inside its row, so its corners are the row's less that space.
 const THUMB =
-  "grid shrink-0 place-items-center overflow-hidden rounded-[max(2px,calc(var(--ok-radius-control)-9px))] bg-foreground/10 text-muted-foreground";
+  "grid shrink-0 place-items-center overflow-hidden rounded-inner [--ok-inset:var(--ok-space-inset-xs)] [--ok-radius-outer:var(--ok-radius-control)] bg-foreground/10 text-muted-foreground";
 
 const noop = () => () => {};
 
@@ -431,7 +437,7 @@ function FileRows({
   return (
     <div
       className={cn(
-        "relative z-10 flex min-w-0 flex-col gap-2",
+        "relative z-(--ok-z-sticky) flex min-w-0 flex-col gap-2",
         inline ? "flex-1" : "w-full text-start",
       )}
       data-slot="file-dropzone-list"
@@ -965,7 +971,7 @@ function FileDropzone({
                   variant="secondary"
                   size={compactSize.button}
                   style={compactSize.style}
-                  className="relative z-10 shrink-0"
+                  className="relative z-(--ok-z-sticky) shrink-0"
                 />
               }
               data-dz-trigger=""
@@ -994,7 +1000,7 @@ function FileDropzone({
   ) : (
     <FileInputDropzone
       pasteTarget={paste === "document" ? "document" : undefined}
-      className={boxClass(fullSize.box)}
+      className={boxClass(cn(fullSize.box, fullSize.gap))}
       data-layout="full"
       data-size={size}
       {...stateAttrs}
@@ -1005,7 +1011,7 @@ function FileDropzone({
         return (
           <>
             <FileInputTrigger
-              className={TRIGGER_FULL}
+              className={cn(TRIGGER_FULL, fullSize.gap)}
               data-dz-trigger=""
               aria-label={ariaLabel}
               aria-describedby={describedIds}
@@ -1041,7 +1047,7 @@ function FileDropzone({
               </p>
             ) : null}
             {listPlacement === "inside" && (files.length || remote.length) ? (
-              <div className="relative z-10 mt-2 w-full">{rows(false)}</div>
+              <div className="relative z-(--ok-z-sticky) mt-2 w-full">{rows(false)}</div>
             ) : null}
           </>
         );
@@ -1101,7 +1107,7 @@ function PageOverlay({ ctx, dropLabel }: { ctx: RowContext; dropLabel?: string }
       target="document"
       aria-hidden="true"
       data-slot="file-dropzone-overlay"
-      className="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-background/80 p-6 backdrop-blur-sm data-dragging:flex"
+      className="pointer-events-none fixed inset-0 z-(--ok-z-popup) hidden items-center justify-center bg-background/80 p-6 backdrop-blur-sm data-dragging:flex"
     >
       {(state) => (
         <div

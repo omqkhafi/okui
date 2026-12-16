@@ -89,7 +89,10 @@ export function readSamples(mode: string): SampleGeometry[] {
   const textsOf = (box: Element): Run[] => {
     const found: Run[] = [];
     const inputs = [...box.querySelectorAll("input")].filter(
-      (input) => input.type !== "hidden" && visible(input) && (input.value || input.placeholder),
+      (input) =>
+        !["hidden", "radio", "checkbox"].includes(input.type) &&
+        visible(input) &&
+        (input.value || input.placeholder),
     );
     for (const input of inputs) {
       const rect = input.getBoundingClientRect();

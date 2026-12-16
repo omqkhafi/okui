@@ -8,8 +8,6 @@ import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { CONTROL_DEPTH } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { AlertIcon } from "@/lib/okui/icons/alert";
 import { FolderOpenIcon } from "@/lib/okui/icons/folder-open";
@@ -84,38 +82,44 @@ const ROLE: Record<EmptyStateLive, "status" | "alert" | undefined> = {
   off: undefined,
 };
 
-// The padding, the gap after the media and the size of the media box and its icon are tokens of the
-// size, so every part reads the same numbers. Class names are written out in full: Tailwind finds
-// classes by reading the source.
+// Component tokens (rule 13). A size sets them from the semantic tokens, so every part reads the same
+// numbers; class names are written out in full, since Tailwind finds classes by reading the source.
+//   --ok-empty-state-px, -py  the padding of the box (`--ok-space-inset-*`)
+//   --ok-empty-state-gap      the space after the media and before the actions (`--ok-space-stack-*`)
+//   --ok-empty-state-media    the side of the media box
+//   --ok-empty-state-icon     the icon in it, half of the box
+//   --ok-empty-state-edge     the edge of `outline` and `dashed`, the strong border color
+//   --ok-empty-state-media-bg what the media box is filled with, so it reads on the variant behind it
 const emptyStateVariants = cva(
   [
     "group/empty relative min-w-0 ok-text text-foreground",
-    "rounded-(--ok-radius-surface-lg) px-(--ok-empty-px) py-(--ok-empty-py)",
+    "rounded-(--ok-radius-surface-lg) px-(--ok-empty-state-px) py-(--ok-empty-state-py)",
+    "[--ok-empty-state-icon:calc(var(--ok-empty-state-media)/2)]",
   ],
   {
     variants: {
       variant: {
         // Only the content, on whatever is behind it.
-        bare: "border border-transparent [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent]",
+        bare: "[--ok-empty-state-media-bg:var(--ok-surface-sunken)]",
         // An edge on the page, in the strong border color so it is seen at 3:1.
         outline:
-          "border border-(--ok-empty-edge) [--ok-empty-edge:var(--border-strong,var(--border))] [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent]",
+          "border border-(--ok-empty-state-edge) [--ok-empty-state-edge:var(--border-strong,var(--border))] [--ok-empty-state-media-bg:var(--ok-surface-sunken)]",
         // The same edge, dashed: a place where something is meant to go.
         dashed:
-          "border border-dashed border-(--ok-empty-edge) [--ok-empty-edge:var(--border-strong,var(--border))] [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent]",
+          "border border-dashed border-(--ok-empty-state-edge) [--ok-empty-state-edge:var(--border-strong,var(--border))] [--ok-empty-state-media-bg:var(--ok-surface-sunken)]",
         // A quiet surface, like a muted Card. The media sits on the page color so it reads on it.
-        soft: "border border-transparent bg-muted/50 [--ok-empty-media-bg:var(--background)] [--ok-empty-media-edge:transparent]",
+        soft: "bg-(--ok-fill-1) [--ok-empty-state-media-bg:var(--ok-surface-page)]",
       },
       size: {
-        sm: "[--ok-empty-px:1rem] [--ok-empty-py:1.5rem] [--ok-empty-gap:0.75rem] [--ok-empty-media:2.5rem] [--ok-empty-icon:1.25rem]",
-        md: "[--ok-empty-px:1.5rem] [--ok-empty-py:2.5rem] [--ok-empty-gap:1rem] [--ok-empty-media:3rem] [--ok-empty-icon:1.5rem]",
-        lg: "[--ok-empty-px:2rem] [--ok-empty-py:4rem] [--ok-empty-gap:1.25rem] [--ok-empty-media:4rem] [--ok-empty-icon:2rem]",
+        sm: "[--ok-empty-state-px:var(--ok-space-inset-md)] [--ok-empty-state-py:var(--ok-space-inset-lg)] [--ok-empty-state-gap:var(--ok-space-stack-md)] [--ok-empty-state-media:var(--ok-control-xl)]",
+        md: "[--ok-empty-state-px:var(--ok-space-inset-lg)] [--ok-empty-state-py:calc(var(--ok-space-inset-xl)*1.25)] [--ok-empty-state-gap:var(--ok-space-stack-lg)] [--ok-empty-state-media:var(--ok-control-2xl)]",
+        lg: "[--ok-empty-state-px:var(--ok-space-inset-xl)] [--ok-empty-state-py:calc(var(--ok-space-inset-xl)*2)] [--ok-empty-state-gap:calc(var(--ok-space-stack-lg)*1.25)] [--ok-empty-state-media:calc(var(--ok-control-2xl)*4/3)]",
       },
       orientation: {
         vertical: "flex flex-col",
         // The media is the first column and everything else is the second.
         horizontal:
-          "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-(--ok-empty-gap) text-start [&>:not([data-slot=empty-state-media])]:col-start-2",
+          "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-(--ok-empty-state-gap) text-start [&>:not([data-slot=empty-state-media])]:col-start-2",
       },
       align: {
         center: "",
@@ -311,7 +315,6 @@ function EmptyStateMedia({
 }: EmptyStateMediaProps) {
   const { preset } = useEmptyState();
   const icon = preset ? PRESETS[preset].icon : FolderOpenIcon;
-  const { depth } = useFieldLook({});
   return (
     <Part
       key={preset ?? "default"}
@@ -322,13 +325,12 @@ function EmptyStateMedia({
       aria-hidden="true"
       className={cn(
         "flex shrink-0 items-center justify-center",
-        "mb-(--ok-empty-gap) group-data-[orientation=horizontal]/empty:col-start-1 group-data-[orientation=horizontal]/empty:row-span-3 group-data-[orientation=horizontal]/empty:row-start-1 group-data-[orientation=horizontal]/empty:mb-0",
+        "mb-(--ok-empty-state-gap) group-data-[orientation=horizontal]/empty:col-start-1 group-data-[orientation=horizontal]/empty:row-span-3 group-data-[orientation=horizontal]/empty:row-start-1 group-data-[orientation=horizontal]/empty:mb-0",
         "[&_img]:max-w-full",
         // A media with no box sets its own size, so nothing of it is resized.
         shape === "none"
           ? "text-muted-foreground"
-          : "[&_svg]:size-(--ok-empty-icon) [&_svg]:shrink-0 size-(--ok-empty-media) border border-(--ok-empty-media-edge) bg-(--ok-empty-media-bg) text-muted-foreground",
-        shape !== "none" && depth && CONTROL_DEPTH,
+          : "[&_svg]:size-(--ok-empty-state-icon) [&_svg]:shrink-0 size-(--ok-empty-state-media) bg-(--ok-empty-state-media-bg) text-muted-foreground",
         shape === "square" && "rounded-(--ok-radius-surface)",
         shape === "circle" && "rounded-(--ok-radius-full)",
         className,
@@ -401,7 +403,7 @@ function EmptyStateActions({ className, ...props }: React.ComponentProps<"div">)
       index={3}
       data-slot="empty-state-actions"
       className={cn(
-        "mt-(--ok-empty-gap) flex flex-wrap items-center gap-2",
+        "mt-(--ok-empty-state-gap) flex flex-wrap items-center gap-2",
         "group-data-[align=center]/empty:justify-center group-data-[align=start]/empty:justify-start",
         className,
       )}

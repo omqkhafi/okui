@@ -176,7 +176,7 @@ describe("EmptyState on the server", () => {
       )!;
     expect(attr(shape("square"), "data-shape")).toBe("square");
     expect(attr(shape("circle"), "data-shape")).toBe("circle");
-    expect(shape("none")).not.toContain("bg-(--ok-empty-media-bg)");
+    expect(shape("none")).not.toContain("bg-(--ok-empty-state-media-bg)");
     expect(shape("circle")).toContain("rounded-(--ok-radius-full)");
     expect(shape("square")).toContain("rounded-(--ok-radius-surface)");
   });
@@ -273,9 +273,13 @@ describe("EmptyState layout", () => {
     }
     expect(emptyStateVariants({ variant: "dashed" })).toContain("border-dashed");
     expect(emptyStateVariants({ variant: "outline" })).not.toContain("border-dashed");
-    expect(emptyStateVariants({ variant: "soft" })).toContain("bg-muted/50");
-    expect(emptyStateVariants({ size: "sm" })).toContain("[--ok-empty-media:2.5rem]");
-    expect(emptyStateVariants({ size: "lg" })).toContain("[--ok-empty-media:4rem]");
+    expect(emptyStateVariants({ variant: "soft" })).toContain("bg-(--ok-fill-1)");
+    expect(emptyStateVariants({ size: "sm" })).toContain(
+      "[--ok-empty-state-media:var(--ok-control-xl)]",
+    );
+    expect(emptyStateVariants({ size: "lg" })).toContain(
+      "[--ok-empty-state-media:calc(var(--ok-control-2xl)*4/3)]",
+    );
     expect(emptyStateVariants({ fill: true })).toContain("h-full");
     expect(emptyStateVariants({ fill: false })).not.toContain("h-full");
     expect(emptyStateVariants({ align: "start" })).toContain("items-start");
@@ -396,8 +400,8 @@ const ratio = (a: Oklch, b: Oklch) => {
 
 describe("EmptyState contrast, in light and dark", () => {
   test("the surface of soft is the share the test mixes", () => {
-    expect(source).toContain("bg-muted/50");
-    expect(source).toContain("[--ok-empty-edge:var(--border-strong,var(--border))]");
+    expect(source).toContain("bg-(--ok-fill-1)");
+    expect(source).toContain("[--ok-empty-state-edge:var(--border-strong,var(--border))]");
   });
 
   for (const [name, t] of [
@@ -405,7 +409,8 @@ describe("EmptyState contrast, in light and dark", () => {
     ["dark", dark],
   ] as const) {
     const page = parse(t["background"]!);
-    const soft = mix(t["muted"]!, 0.5, t["background"]!);
+    // `--ok-fill-1` is the text color at 5% over what is behind it.
+    const soft = mix(t["foreground"]!, 0.05, t["background"]!);
 
     test(`${name}: on the page the title is 4.5:1, the reason 4.5:1, the edge 3:1`, () => {
       expect(ratio(parse(t["foreground"]!), page)).toBeGreaterThanOrEqual(4.5);
