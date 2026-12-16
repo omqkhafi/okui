@@ -518,7 +518,9 @@ describe("Countdown source", () => {
   test("it counts by the clock and never subtracts from a stored number", () => {
     const engine = readFileSync("registry/okui/lib/countdown.ts", "utf8");
     expect(engine).toContain("this.deadline - this.now()");
-    expect(engine).not.toMatch(/seconds\s*-=|remaining\s*-=|--\w+/);
+    expect(engine).not.toMatch(
+      /seconds\s*-=|remaining\s*-=|\w--(?![\w-])|(?<![\w-])--[A-Za-z_]\w*(?![\w-])/,
+    );
   });
 
   test("the engine loads no motion and no React", () => {

@@ -8,6 +8,7 @@ import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuItemIcon, MenuTrigger } from "@/components/okui/menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { controlSize } from "@/lib/okui/control";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
 import { cn } from "@/lib/utils";
@@ -143,10 +144,12 @@ function endOffset(node: HTMLElement): number {
 // reading the source.
 const BUTTON_SIZE = { sm: "sm", md: "default", lg: "xl" } as const;
 const ICON_BUTTON_SIZE = { sm: "icon-sm", md: "icon", lg: "icon-xl" } as const;
+// A size is the text and the icon of the control size of the Button it maps to: `sm`, `md` and `xl`.
+// `--ok-breadcrumb-icon` is the icon of the path, set once on the root and read by every part.
 const ROOT_SIZE: Record<BreadcrumbSize, string> = {
-  sm: "text-[0.8rem] [--ok-crumb-icon:0.875rem]",
-  md: "text-sm [--ok-crumb-icon:1rem]",
-  lg: "text-base [--ok-crumb-icon:1.125rem]",
+  sm: `${controlSize("sm").text} [--ok-breadcrumb-icon:var(--ok-control-sm-icon)]`,
+  md: `${controlSize("md").text} [--ok-breadcrumb-icon:var(--ok-control-md-icon)]`,
+  lg: `${controlSize("xl").text} [--ok-breadcrumb-icon:var(--ok-control-xl-icon)]`,
 };
 // A step that is not a link has the box of one that is.
 const BOX_SIZE: Record<BreadcrumbSize, string> = {
@@ -190,12 +193,13 @@ const PAGE_LOOK: Record<BreadcrumbVariant, string> = {
 const TEXT_LOOK: Record<BreadcrumbVariant, string> = {
   text: "text-muted-foreground",
   soft: "bg-muted text-muted-foreground",
-  outline: "border border-[color:var(--border-strong,var(--border))] text-muted-foreground",
+  outline:
+    "border border-(--ok-breadcrumb-edge) [--ok-breadcrumb-edge:var(--border-strong,var(--border))] text-muted-foreground",
 };
 
 const CRUMB =
-  "inline-flex min-w-0 max-w-full items-center whitespace-nowrap ok-text [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-crumb-icon)";
-const CLIP = "group-data-[truncate=true]/breadcrumb:max-w-(--ok-crumb-max)";
+  "inline-flex min-w-0 max-w-full items-center whitespace-nowrap ok-text [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-breadcrumb-icon)";
+const CLIP = "group-data-[truncate=true]/breadcrumb:max-w-(--ok-breadcrumb-max)";
 
 type BreadcrumbProps = Omit<React.ComponentProps<"nav">, "children"> & {
   /** The path as data. Without it, put the parts in as `children`. The last step is the page you are on. */
@@ -298,11 +302,11 @@ function Breadcrumb({
         onScroll={handleScroll}
         style={
           typeof truncate === "string"
-            ? ({ "--ok-crumb-max": truncate, ...style } as React.CSSProperties)
+            ? ({ "--ok-breadcrumb-max": truncate, ...style } as React.CSSProperties)
             : style
         }
         className={cn(
-          "group/breadcrumb max-w-full [--ok-crumb-max:12rem]",
+          "group/breadcrumb max-w-full [--ok-breadcrumb-max:12rem]",
           ROOT_SIZE[size],
           overflow === "scroll" && "-mx-1 -my-1 overflow-x-auto px-1 py-1",
           className,
@@ -602,7 +606,7 @@ function BreadcrumbSeparator({ className, children, ...props }: BreadcrumbSepara
       aria-hidden="true"
       data-slot="breadcrumb-separator"
       className={cn(
-        "inline-flex shrink-0 items-center text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-crumb-icon)",
+        "inline-flex shrink-0 items-center text-muted-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-breadcrumb-icon)",
         className,
       )}
       {...props}
@@ -643,7 +647,7 @@ function BreadcrumbEllipsis({
         data-slot="breadcrumb-ellipsis"
         {...props}
         className={cn(
-          "inline-flex items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-(--ok-crumb-icon)",
+          "inline-flex items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-(--ok-breadcrumb-icon)",
           className,
         )}
       >

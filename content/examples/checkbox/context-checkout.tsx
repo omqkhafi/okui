@@ -34,7 +34,7 @@ export default function CheckboxContextCheckoutExample() {
           <CardTitle as="h3">Shipping address</CardTitle>
           <CardDescription>Where should we send your order?</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="name">
               <FieldLabel>Full name</FieldLabel>

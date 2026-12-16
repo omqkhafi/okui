@@ -46,10 +46,12 @@ function Cell({
   char,
   animation,
   reduced,
+  cell,
 }: {
   char: string;
   animation: Animation;
   reduced: boolean;
+  cell: string;
 }) {
   const style = STYLE[animation];
   const transition = { duration: reduced ? 0 : DURATION.menu, ease: EASE_OUT };
@@ -58,7 +60,7 @@ function Cell({
       data-slot="countdown-digit"
       // Both digits sit in one cell while one leaves and the other arrives, so the box keeps the
       // width of a digit and never jumps.
-      className="relative inline-grid min-w-[0.6em] overflow-hidden text-center [perspective:12em]"
+      className={cell}
     >
       <AnimatePresence initial={false}>
         <m.span
@@ -87,10 +89,13 @@ function Cell({
 export default function CountdownDigits({
   text,
   animation,
+  cell,
 }: {
   /** The digits as written, such as `"04"`. */
   text: string;
   animation: Animation;
+  /** The classes of one digit's cell, so it is the cell of the static digits. */
+  cell: string;
 }) {
   const reduced = useReduced();
   const chars = [...text];
@@ -101,7 +106,13 @@ export default function CountdownDigits({
           {chars.map((char, index) => (
             // A digit is known by its place from the end, so a unit that gains a digit keeps the
             // others where they are.
-            <Cell key={chars.length - index} char={char} animation={animation} reduced={reduced} />
+            <Cell
+              key={chars.length - index}
+              char={char}
+              animation={animation}
+              reduced={reduced}
+              cell={cell}
+            />
           ))}
         </span>
       </MotionConfig>

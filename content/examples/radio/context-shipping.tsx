@@ -35,7 +35,7 @@ export default function RadioContextShippingExample() {
           <CardTitle as="h3">Delivery method</CardTitle>
           <CardDescription>Choose how fast your order should arrive.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4 py-(--card-spacing)">
+        <CardContent className="flex flex-col gap-4 py-(--ok-card-spacing)">
           <Radio
             aria-label="Delivery method"
             name="delivery"

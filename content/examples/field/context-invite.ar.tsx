@@ -50,7 +50,7 @@ export default function FieldContextInviteExample() {
           <CardTitle as="h3">دعوة زميل</CardTitle>
           <CardDescription>تصله رسالة فيها رابط يعمل لمدة 7 أيام.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="email" invalid={taken ? true : undefined}>
               <FieldLabel>البريد الإلكتروني</FieldLabel>

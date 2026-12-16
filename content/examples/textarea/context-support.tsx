@@ -43,7 +43,7 @@ export default function TextareaContextSupportExample() {
           <CardTitle as="h3">Contact support</CardTitle>
           <CardDescription>We reply within one working day.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="topic">
               <FieldLabel>Topic</FieldLabel>

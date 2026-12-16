@@ -58,7 +58,7 @@ export default function DatePickerContextTripExample() {
           <CardTitle as="h3">Find a stay</CardTitle>
           <CardDescription>Search hotels by city and dates.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="city">
               <FieldLabel>Where to?</FieldLabel>

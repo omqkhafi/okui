@@ -27,7 +27,7 @@ export default function CardSettingsExample() {
           <CardTitle as="h3">Project update</CardTitle>
           <CardDescription>What changed this week.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field orientation="horizontal">
               <Switch

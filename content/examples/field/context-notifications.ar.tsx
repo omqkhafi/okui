@@ -45,7 +45,7 @@ export default function FieldContextNotificationsExample() {
           <CardTitle as="h3">الإشعارات</CardTitle>
           <CardDescription>اختر كيف نتواصل معك ومتى.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <FieldSet>
               <FieldLegend>القنوات</FieldLegend>

@@ -56,7 +56,7 @@ export default function SelectContextCheckoutExample() {
           <CardTitle as="h3">Shipping</CardTitle>
           <CardDescription>Where should we send your order?</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="name">
               <FieldLabel>Full name</FieldLabel>
@@ -107,7 +107,7 @@ export default function SelectContextCheckoutExample() {
           </FieldGroup>
         </CardContent>
         <Separator />
-        <CardFooter className="flex-col items-stretch gap-4 pt-(--card-spacing)">
+        <CardFooter className="flex-col items-stretch gap-4 pt-(--ok-card-spacing)">
           <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
             <dt className="text-muted-foreground">Subtotal</dt>
             <dd className="tabular-nums">{SUBTOTAL.toFixed(2)}</dd>

@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/okui/card";
 
-// Every part is optional. The spacing is `--card-spacing`.
+// Every part is optional. The spacing is `--ok-card-spacing`.
 export default function CardBasicExample() {
   return (
     <Card className="w-full max-w-sm">

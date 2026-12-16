@@ -44,7 +44,7 @@ export default function CalendarContextTimeOffExample() {
           <CardTitle as="h3">Request time off</CardTitle>
           <CardDescription>Choose every day you will be away.</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col items-center gap-5 py-(--card-spacing)">
+        <CardContent className="flex flex-col items-center gap-5 py-(--ok-card-spacing)">
           <Calendar
             mode="multiple"
             today={TODAY}

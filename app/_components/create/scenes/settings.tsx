@@ -75,7 +75,7 @@ export default function SettingsScene({ c, lang }: { c: C; lang: "en" | "ar" }) 
                 <CardTitle as="h3">{p.title}</CardTitle>
                 <CardDescription>{p.note}</CardDescription>
               </CardHeader>
-              <CardContent className="py-(--card-spacing)">
+              <CardContent className="py-(--ok-card-spacing)">
                 <FieldGroup>
                   <div className="flex items-center gap-4">
                     <Avatar name={p.values.name} size="lg" />
@@ -148,7 +148,7 @@ export default function SettingsScene({ c, lang }: { c: C; lang: "en" | "ar" }) 
               <CardTitle as="h3">{n.title}</CardTitle>
               <CardDescription>{n.note}</CardDescription>
             </CardHeader>
-            <CardContent className="py-(--card-spacing)">
+            <CardContent className="py-(--ok-card-spacing)">
               <FieldGroup className="gap-5">
                 {n.rows.map((row) => (
                   <Field

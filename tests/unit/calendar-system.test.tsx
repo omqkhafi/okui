@@ -53,8 +53,8 @@ describe("Calendar fullWidth", () => {
     expect(full).not.toContain("w-fit");
     // The seven columns are equal, and a day keeps its height only.
     expect(full).toContain("table-fixed");
-    expect(full).toMatch(/class="[^"]*\bh-9\b/);
-    expect(full).not.toContain("size-9");
+    expect(full).toMatch(/class="[^"]*\bh-\(--ok-hit-min\)/);
+    expect(full).not.toContain("size-(--ok-hit-min)");
   });
 
   test("a calendar of another system takes it too, in its source", () => {

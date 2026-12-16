@@ -35,7 +35,7 @@ export default function InputContextPaymentExample() {
           <CardTitle as="h3">Payment</CardTitle>
           <CardDescription>Your card is charged once the order is placed.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="holder">
               <FieldLabel>Name on card</FieldLabel>

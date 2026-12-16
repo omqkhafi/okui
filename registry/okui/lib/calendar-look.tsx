@@ -3,18 +3,35 @@
 
 import * as React from "react";
 
+import { controlSize } from "@/lib/okui/control";
 import { cn } from "@/lib/utils";
 
 type CalendarSize = "sm" | "default" | "lg";
 
-// The side of a day and of a weekday column. A day is a square, so a stretch of days in a range
-// meets at the edges with no gap.
-// `row` is a day of a calendar that fills its width: only the height is set. Written out in full,
-// since Tailwind finds classes by reading the source.
-const SIZE: Record<CalendarSize, { day: string; row: string; head: string }> = {
-  sm: { day: "size-9 text-[0.8rem]", row: "h-9 text-[0.8rem]", head: "w-9" },
-  default: { day: "size-11 text-sm", row: "h-11 text-sm", head: "w-11" },
-  lg: { day: "size-12 text-base", row: "h-12 text-base", head: "w-12" },
+// The side of a day and of a weekday column, from the control ladder: `sm` is the 36 px of `lg`,
+// `default` the touch minimum of 44 px, and `lg` the 48 px of `2xl`. The text of a day is the text
+// of the ladder's `sm`, `md` and `xl`. A day is a square, so a stretch of days in a range meets at
+// the edges with no gap. `row` is a day of a calendar that fills its width: only the height is set.
+// Written out in full, since Tailwind finds classes by reading the source.
+const SIZE: Record<CalendarSize, { day: string; row: string; head: string; header: string }> = {
+  sm: {
+    day: `size-(--ok-control-lg) ${controlSize("sm").text}`,
+    row: `h-(--ok-control-lg) ${controlSize("sm").text}`,
+    head: "w-(--ok-control-lg)",
+    header: "h-(--ok-control-lg)",
+  },
+  default: {
+    day: `size-(--ok-hit-min) ${controlSize("md").text}`,
+    row: `h-(--ok-hit-min) ${controlSize("md").text}`,
+    head: "w-(--ok-hit-min)",
+    header: "h-(--ok-control-lg)",
+  },
+  lg: {
+    day: `size-(--ok-control-2xl) ${controlSize("xl").text}`,
+    row: `h-(--ok-control-2xl) ${controlSize("xl").text}`,
+    head: "w-(--ok-control-2xl)",
+    header: "h-(--ok-control-lg)",
+  },
 };
 
 // What a day shows of its state, in the marks both calendars put on it: today has a dot under its
@@ -22,9 +39,9 @@ const SIZE: Record<CalendarSize, { day: string; row: string; head: string }> = {
 // is dim; a day that cannot be chosen is dimmer. Written out in full, since Tailwind finds classes
 // by reading the source.
 const MARKS = [
-  "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current data-today:after:content-['']",
+  "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current",
   "data-outside:text-muted-foreground/50",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-30 data-disabled:hover:bg-transparent",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent",
 ].join(" ");
 
 // A chosen day. With a glide the fill belongs to the circle that moves between days, so the day
@@ -129,7 +146,7 @@ function SelectionGlide({
             "pointer-events-none absolute top-0 rounded-(--ok-radius-control-lg) bg-primary opacity-0",
             box && "opacity-100",
             glides &&
-              "transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none",
+              "transition-[transform,opacity] duration-(--ok-dur-slow) ease-(--ok-ease-out) motion-reduce:transition-none",
           )}
           style={{
             insetInlineStart: 0,

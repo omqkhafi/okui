@@ -43,47 +43,6 @@ import { EmptyState, EmptyStateAction } from "@/components/okui/empty-state";
 
 An Empty State is a plain `div` with `data-slot="empty-state"`, `data-preset`, `data-variant` and `data-size`. Every part has its own `data-slot`, so a project can style one from the outside.
 
-## API reference {/* #api */}
-
-### EmptyState {/* #api-empty-state */}
-
-<PropsTable>
-
-| Prop          | Type                                                                              | Default       | Description                                                                       |
-| ------------- | --------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------- |
-| `preset`      | `"no-results" \| "no-data" \| "error" \| "offline" \| "no-access" \| "first-use"` | none          | A ready-made state: its icon and its text. With no children it renders all three. |
-| `variant`     | `"bare" \| "outline" \| "dashed" \| "soft"`                                       | `"bare"`      | The content alone, a solid edge, a dashed edge, or a quiet surface.               |
-| `size`        | `"sm" \| "md" \| "lg"`                                                            | `"md"`        | Padding, media box, text and buttons.                                             |
-| `align`       | `"center" \| "start"`                                                             | `"center"`    | Centered, or at the inline-start.                                                 |
-| `orientation` | `"vertical" \| "horizontal"`                                                      | `"vertical"`  | The media above the text, or beside it. A horizontal one is always at the start.  |
-| `fill`        | `boolean`                                                                         | `false`       | Takes the height of its container and centers its content in it.                  |
-| `live`        | `"polite" \| "assertive" \| "off"`                                                | by the preset | `role="status"`, `role="alert"` or none. Results, errors and offline are polite.  |
-| `titleAs`     | `"h2" \| "h3" \| "h4" \| "div"`                                                   | `"h3"`        | The element of the title, for the whole state.                                    |
-| `actions`     | `ReactNode`                                                                       | none          | Placed in an `EmptyStateActions` under the text.                                  |
-| `animated`    | `boolean`                                                                         | `true`        | The entrance, replayed on the part that changes.                                  |
-| `className`   | `string`                                                                          | none          | Merged last.                                                                      |
-
-</PropsTable>
-
-Other props of a `div` pass through: `aria-label`, an `id`, `role` (which wins over `live`). **Children replace the three parts of the preset**; the preset still gives its icon and text to any part you write without children. To add only buttons to a preset, use `actions`.
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part                    | Props                                     | What it is                                                                                             |
-| ----------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `EmptyStateMedia`       | `shape`: `"square" \| "circle" \| "none"` | The picture. No children: the icon of the preset, or an open folder. Hidden from assistive technology. |
-| `EmptyStateTitle`       | `as`: `"h2" \| "h3" \| "h4" \| "div"`     | The headline. No children: the title of the preset.                                                    |
-| `EmptyStateDescription` | none                                      | The reason and what to do. No children: the text of the preset. Links keep their underline.            |
-| `EmptyStateActions`     | none                                      | The row of actions. It wraps.                                                                          |
-| `EmptyStateAction`      | every `Button` prop                       | A Button as big as the state is. `render={<a href="…" />}` makes it a link.                            |
-| `useEmptyState()`       | none                                      | `{ size, preset, titleAs, animated, fresh }` for a part of your own inside an Empty State.             |
-
-</PropsTable>
-
-`emptyStateVariants` is exported for a surface that should look like one.
-
 ## Presets {/* #presets */}
 
 A preset is an OKUI icon and two lines of text, a title and a reason, from the messages table of OKUI. So it is in Arabic on an Arabic page and in English on an English one, and `MessagesProvider` replaces any line of it for your product.
@@ -188,6 +147,49 @@ Each part rises 8 px and fades in over 300 ms, one after another with 60 ms betw
 ## RTL {/* #rtl */}
 
 Everything uses logical properties. A horizontal state puts the media at the inline-start, `align="start"` is the inline-start edge in both languages, and the text of the presets is in Arabic on an Arabic page. Directional icons are mirrored by `Icon`, and the ones the presets use never need it. Switch the direction in the toolbar to see it.
+
+## API reference {/* #api */}
+
+### EmptyState {/* #api-empty-state */}
+
+<PropsTable>
+
+| Prop          | Type                                                                              | Default       | Description                                                                       |
+| ------------- | --------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------- |
+| `preset`      | `"no-results" \| "no-data" \| "error" \| "offline" \| "no-access" \| "first-use"` | none          | A ready-made state: its icon and its text. With no children it renders all three. |
+| `variant`     | `"bare" \| "outline" \| "dashed" \| "soft"`                                       | `"bare"`      | The content alone, a solid edge, a dashed edge, or a quiet surface.               |
+| `size`        | `"sm" \| "md" \| "lg"`                                                            | `"md"`        | Padding, media box, text and buttons.                                             |
+| `align`       | `"center" \| "start"`                                                             | `"center"`    | Centered, or at the inline-start.                                                 |
+| `orientation` | `"vertical" \| "horizontal"`                                                      | `"vertical"`  | The media above the text, or beside it. A horizontal one is always at the start.  |
+| `fill`        | `boolean`                                                                         | `false`       | Takes the height of its container and centers its content in it.                  |
+| `live`        | `"polite" \| "assertive" \| "off"`                                                | by the preset | `role="status"`, `role="alert"` or none. Results, errors and offline are polite.  |
+| `titleAs`     | `"h2" \| "h3" \| "h4" \| "div"`                                                   | `"h3"`        | The element of the title, for the whole state.                                    |
+| `actions`     | `ReactNode`                                                                       | none          | Placed in an `EmptyStateActions` under the text.                                  |
+| `animated`    | `boolean`                                                                         | `true`        | The entrance, replayed on the part that changes.                                  |
+| `className`   | `string`                                                                          | none          | Merged last.                                                                      |
+
+</PropsTable>
+
+Other props of a `div` pass through: `aria-label`, an `id`, `role` (which wins over `live`). **Children replace the three parts of the preset**; the preset still gives its icon and text to any part you write without children. To add only buttons to a preset, use `actions`.
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                    | Props                                     | What it is                                                                                             |
+| ----------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `EmptyStateMedia`       | `shape`: `"square" \| "circle" \| "none"` | The picture. No children: the icon of the preset, or an open folder. Hidden from assistive technology. |
+| `EmptyStateTitle`       | `as`: `"h2" \| "h3" \| "h4" \| "div"`     | The headline. No children: the title of the preset.                                                    |
+| `EmptyStateDescription` | none                                      | The reason and what to do. No children: the text of the preset. Links keep their underline.            |
+| `EmptyStateActions`     | none                                      | The row of actions. It wraps.                                                                          |
+| `EmptyStateAction`      | every `Button` prop                       | A Button as big as the state is. `render={<a href="…" />}` makes it a link.                            |
+| `useEmptyState()`       | none                                      | `{ size, preset, titleAs, animated, fresh }` for a part of your own inside an Empty State.             |
+
+</PropsTable>
+
+The box is drawn from component tokens, declared once at the top of the file and set by `size` and `variant`: `--ok-empty-state-px`, `--ok-empty-state-py` and `--ok-empty-state-gap` (from `--ok-space-inset-*` and `--ok-space-stack-*`), `--ok-empty-state-media` and `--ok-empty-state-icon` (the media box and its icon, from `--ok-control-*`), `--ok-empty-state-edge` (the strong border of `outline` and `dashed`) and `--ok-empty-state-media-bg`. `soft` is `--ok-fill-1`.
+
+`emptyStateVariants` is exported for a surface that should look like one.
 
 ## FAQ {/* #faq */}
 

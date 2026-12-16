@@ -29,35 +29,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/okui/card
 </Card>;
 ```
 
-Every part is optional and they can be used in any order. The parts are spaced by `--card-spacing`, which the size sets, and the radius comes from `--ok-radius-surface`.
-
-## API reference {/* #api */}
-
-### Card {/* #api-card */}
-
-<PropsTable>
-
-| Prop          | Type                          | Default     | Description                                                          |
-| ------------- | ----------------------------- | ----------- | -------------------------------------------------------------------- |
-| `size`        | `"default" \| "sm"`           | `"default"` | Sets `--card-spacing`: 24 or 16 px.                                  |
-| `variant`     | `"soft" \| "muted" \| "bare"` | `"soft"`    | A fill set off by a shadow, a quieter fill, or no box.               |
-| `interactive` | `boolean`                     | `false`     | Hover and press feedback. The card still takes no focus.             |
-| `selected`    | `boolean \| "auto"`           | `false`     | The selected look. `"auto"` follows a `data-checked` control inside. |
-| `className`   | `string`                      | none        | Merged last, so a radius or a color here wins.                       |
-
-</PropsTable>
-
-### CardTitle {/* #api-title */}
-
-<PropsTable>
-
-| Prop | Type                   | Default | Description                     |
-| ---- | ---------------------- | ------- | ------------------------------- |
-| `as` | `"h2" \| "h3" \| "h4"` | `div`   | Renders the title as a heading. |
-
-</PropsTable>
-
-The other parts take the props of a `div`. `cardTargetClass` and `cardVariants` are exported.
+Every part is optional and they can be used in any order. The parts are spaced by `--ok-card-spacing`, which the size sets, and the radius comes from `--ok-radius-surface`.
 
 ## Anatomy {/* #anatomy */}
 
@@ -67,7 +39,7 @@ A Card is a header, a content area and a footer, each optional. The header holds
 
 ## Sizes {/* #sizes */}
 
-`default` spaces the parts by 24 px and `sm` by 16 px. Both are the same `--card-spacing` with a different value, so a part you write yourself can use `p-(--card-spacing)` and follow the size.
+`default` spaces the parts by 24 px and `sm` by 16 px. Both are the same `--ok-card-spacing` with a different value, so a part you write yourself can use `p-(--ok-card-spacing)` and follow the size.
 
 ### Default {/* #size-default */}
 
@@ -79,7 +51,7 @@ A Card is a header, a content area and a footer, each optional. The header holds
 
 ## Variants {/* #variants */}
 
-A card has no edge: its fill and a shadow set it off the page (`soft`, the default). `muted` is a quieter fill with no shadow, for a card on a busy surface, and `bare` is no box at all. Left out, the card takes the look of the nearest `FieldLookProvider`.
+A card has no edge: its fill and a shadow set it off the page (`soft`, the default). `muted` is a quieter fill with no shadow, for a card on a busy surface, and `bare` is no box at all. There is one style, so no `look` or `depth` to choose.
 
 ### Muted {/* #variant-muted */}
 
@@ -105,7 +77,7 @@ The footer is a row in the same direction as the page, for the actions that fini
 
 ## Interactive {/* #interactive */}
 
-`interactive` is for a card that answers to the pointer as a whole: the border and the shadow change on hover, the card is pressed in a little (`--ok-press-scale-surface`, through `ok-press`) and color changes take 200 ms. Under reduced motion there is no scale.
+`interactive` is for a card that answers to the pointer as a whole: a quiet wash over the fill answers the pointer on hover and a deeper one on press, the card is pressed in a little (`--ok-press-scale-surface`, through `ok-press`) and color changes take 200 ms. Under reduced motion there is no scale.
 
 The card itself never takes focus and is not a tab stop. The control inside it is: put the link or the button in the title and stretch it over the card with `cardTargetClass`, so the whole card is its click area. The card shows a focus ring when something inside has keyboard focus.
 
@@ -121,7 +93,7 @@ The card itself never takes focus and is not a tab stop. The control inside it i
 
 ## Selected {/* #selected */}
 
-`selected` is a look and nothing else: a primary edge and a ring. The control inside the card owns the state, so the card sets no ARIA and announces nothing. `selected` takes `true`, `false` or `"auto"`, which follows a control inside that has `data-checked`.
+`selected` is a look and nothing else: a primary ring and a faint primary tint. The control inside the card owns the state, so the card sets no ARIA and announces nothing. `selected` takes `true`, `false` or `"auto"`, which follows a control inside that has `data-checked`.
 
 <ComponentPreview name="card/selected" />
 
@@ -171,11 +143,41 @@ A muted card with one sentence that says what is missing and one action to fix i
 - An `interactive` card has no role, no `tabindex` and no key handler. The one control inside it takes the focus and is what a screen reader meets.
 - `selected` changes the look only. A choice card's state is announced by its checkbox or radio, once.
 - The title is a `div` until you say what level it is, so the outline of a page is not decided for you.
-- Edge and ring colors meet 3:1 against the page, in light and dark.
+- The focus and selected rings meet 3:1 against the page, in light and dark. Under forced colors the card gets a border back.
 
 ## RTL {/* #rtl */}
 
 The header action and the order of the footer follow the direction of the page, with no code of their own. The spacing is symmetric. Switch the page direction in the toolbar to see it.
+
+## API reference {/* #api */}
+
+### Card {/* #api-card */}
+
+<PropsTable>
+
+| Prop          | Type                          | Default     | Description                                                          |
+| ------------- | ----------------------------- | ----------- | -------------------------------------------------------------------- |
+| `size`        | `"default" \| "sm"`           | `"default"` | Sets `--ok-card-spacing`: 24 or 16 px.                               |
+| `variant`     | `"soft" \| "muted" \| "bare"` | `"soft"`    | A fill set off by a shadow, a quieter fill, or no box.               |
+| `interactive` | `boolean`                     | `false`     | Hover and press feedback. The card still takes no focus.             |
+| `selected`    | `boolean \| "auto"`           | `false`     | The selected look. `"auto"` follows a `data-checked` control inside. |
+| `className`   | `string`                      | none        | Merged last, so a radius or a color here wins.                       |
+
+</PropsTable>
+
+Two component tokens are declared once at the top of the file and can be set from the page: `--ok-card-spacing` (the space between the parts and the inset of each, from `--ok-space-inset-*`) and `--ok-card-radius` (the corner, `--ok-radius-surface-lg`). The footer band is `--ok-fill-1`, and a raised card is `shadow-md`.
+
+### CardTitle {/* #api-title */}
+
+<PropsTable>
+
+| Prop | Type                   | Default | Description                     |
+| ---- | ---------------------- | ------- | ------------------------------- |
+| `as` | `"h2" \| "h3" \| "h4"` | `div`   | Renders the title as a heading. |
+
+</PropsTable>
+
+The other parts take the props of a `div`. `cardTargetClass` and `cardVariants` are exported.
 
 ## FAQ {/* #faq */}
 

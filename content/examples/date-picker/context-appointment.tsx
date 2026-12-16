@@ -49,7 +49,7 @@ export default function DatePickerContextAppointmentExample() {
           <CardTitle as="h3">Book a visit</CardTitle>
           <CardDescription>We confirm by email within an hour.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="patient">
               <FieldLabel>Patient name</FieldLabel>

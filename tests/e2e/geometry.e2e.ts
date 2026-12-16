@@ -51,6 +51,8 @@ const CONTROLS = [
   "date-picker",
   "tag-input",
   "scrub-input",
+  "pagination",
+  "expanding-search",
 ];
 /** Within this a height or a position is the same one. */
 const HEIGHT_TOLERANCE = 0.01;
@@ -122,7 +124,9 @@ test.describe("size geometry", () => {
     expect(rows).toHaveLength(3 * 2 * 4);
     // A reader that finds no words proves nothing about them.
     expect(
-      samples.filter((s) => s.component !== "button-icon" && s.texts === 0).map((s) => s.component),
+      samples
+        .filter((s) => !["button-icon", "expanding-search"].includes(s.component) && s.texts === 0)
+        .map((s) => s.component),
     ).toEqual([]);
   });
 

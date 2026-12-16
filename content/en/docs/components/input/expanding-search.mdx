@@ -41,52 +41,6 @@ import { ExpandingSearch } from "@/components/okui/expanding-search";
 
 Press the button and the field opens, with the focus in it. Type, and the results that match appear below it, with the matching letters marked. Choose one with the arrow keys and Enter, or with the pointer, and `onSelect` gets it; the text is cleared and the field folds back into the button.
 
-## API reference {/* #api */}
-
-### ExpandingSearch {/* #api-expanding-search */}
-
-<PropsTable>
-
-| Prop                 | Type                                                 | Default          | Description                                                                                                                                         |
-| -------------------- | ---------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`              | `string`                                             | "Search"         | The name of the button, the field and the results, such as "Search projects and docs". It is also the placeholder.                                  |
-| `placeholder`        | `string`                                             | `label`          | The placeholder of the open field.                                                                                                                  |
-| `items`              | `ExpandingSearchItem[]`                              | `[]`             | What the text is searched in. An item is `{ id, title, meta?, group?, icon?, keywords?, disabled? }`.                                               |
-| `suggestions`        | `ExpandingSearchItem[]`                              | none             | Listed while the text is empty, such as recent searches. They open as the field gets focus.                                                         |
-| `suggestionsLabel`   | `string`                                             | "Recent"         | The heading over `suggestions`, in the language of the page.                                                                                        |
-| `filter`             | `false \| (item, query) => number \| boolean`        | built in         | How the text narrows `items`. A function returns a score (0 hides) or a boolean. `false` shows `items` as given, for results from a server.         |
-| `maxResults`         | `number`                                             | `6`              | The most results shown.                                                                                                                             |
-| `emptyHint`          | `ReactNode`                                          | a hint           | The tip under "No results".                                                                                                                         |
-| `onSelect`           | `(item) => void`                                     | none             | A result was chosen. The text is cleared and the field folds back.                                                                                  |
-| `open`               | `boolean`                                            | none             | Whether the field is open. Pass it to control it. `defaultOpen` starts it open.                                                                     |
-| `onOpenChange`       | `(open, reason) => void`                             | none             | `reason` is `press`, `focus`, `shortcut`, `escape`, `blur`, `select` or `imperative`.                                                               |
-| `value`              | `string`                                             | none             | The text. Pass it to control it. `defaultValue` starts it with text, and `onValueChange` hears every change.                                        |
-| `onSearch`           | `(query: string) => void`                            | none             | The trimmed text, on Enter with no result highlighted, on a press of the magnifier, and with `debounce` when typing pauses. Clearing searches `""`. |
-| `debounce`           | `number`                                             | none             | Milliseconds of quiet after typing before `onSearch` is called.                                                                                     |
-| `openOn`             | `"press" \| "focus"`                                 | `"press"`        | A press on the button, or the button getting keyboard focus.                                                                                        |
-| `shortcut`           | `string`                                             | none             | A key in the syntax of the UI SDK, such as `mod+k` or `/`. It opens the field and focuses it.                                                       |
-| `anchor`             | `"start" \| "center" \| "end"`                       | `"start"`        | Where the button sits. The field grows away from it: toward the end, both ways, or toward the start. Reversed in a right-to-left page.              |
-| `collapsedWidth`     | `number \| string`                                   | the control size | How wide the closed button is. Wider than a square, it shows the placeholder and the key cap.                                                       |
-| `expandedWidth`      | `number \| string`                                   | `320`            | How wide the open field grows, never past the room it has.                                                                                          |
-| `fill`               | `boolean`                                            | `false`          | The root takes the whole row, and the open field is as wide as it. Use it in a flexible cell.                                                       |
-| `overlay`            | `boolean`                                            | `true`           | The open field grows over its neighbors, so nothing moves. `false`: the root grows in the flow and the neighbors give way.                          |
-| `collapseOnBlur`     | `boolean`                                            | `true`           | Folds when the focus leaves the field.                                                                                                              |
-| `keepOpenWhenFilled` | `boolean`                                            | `true`           | Stays open after the focus has left, while there is text.                                                                                           |
-| `clearable`          | `boolean`                                            | `true`           | A button that clears the text.                                                                                                                      |
-| `loading`            | `boolean`                                            | `false`          | A spinner in the field, and a busy state.                                                                                                           |
-| `status`             | `"idle" \| "loading" \| "error"`                     | `"idle"`         | For results that arrive late. `error` shows a message in the list.                                                                                  |
-| `autoHighlight`      | `boolean`                                            | no `onSearch`    | Highlights the first result as you type, so Enter chooses it.                                                                                       |
-| `size`               | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`      | The control size, so it sits level with a Button or an Input.                                                                                       |
-| `variant`            | `"outline" \| "soft" \| "bare"`                      | `"soft"`         | The look, as on every field.                                                                                                                        |
-| `focusRing`          | `boolean`                                            | `false`          | The soft halo while the field has the keyboard focus.                                                                                               |
-| `disabled`           | `boolean`                                            | `false`          | A button that does nothing.                                                                                                                         |
-| `name`               | `string`                                             | none             | The name the text submits under in a form.                                                                                                          |
-| `className`          | `string`                                             | none             | On the root. `fieldClassName` is on the box of the open field, and `inputRef` reaches the input.                                                    |
-
-</PropsTable>
-
-Results are listed under their `group`, groups in the order their best result was found, and results with no group first, with no heading. Each row shows the `icon` in a small box, the `title` with the matching letters marked, and the `meta` under it. A result that is `disabled` cannot be chosen, and the arrow keys skip it.
-
 ## Examples {/* #examples */}
 
 ### Results {/* #results */}
@@ -174,6 +128,52 @@ The field grows on a spring that does not overshoot, and its content fades in a 
 ## RTL {/* #rtl */}
 
 Everything uses logical properties. The button is at the start edge, and the field grows toward the end: the left in a right-to-left page. The magnifier stays at the start of the open field, the clear button is at the end, and each result follows the direction of its own text.
+
+## API reference {/* #api */}
+
+### ExpandingSearch {/* #api-expanding-search */}
+
+<PropsTable>
+
+| Prop                 | Type                                                 | Default          | Description                                                                                                                                         |
+| -------------------- | ---------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`              | `string`                                             | "Search"         | The name of the button, the field and the results, such as "Search projects and docs". It is also the placeholder.                                  |
+| `placeholder`        | `string`                                             | `label`          | The placeholder of the open field.                                                                                                                  |
+| `items`              | `ExpandingSearchItem[]`                              | `[]`             | What the text is searched in. An item is `{ id, title, meta?, group?, icon?, keywords?, disabled? }`.                                               |
+| `suggestions`        | `ExpandingSearchItem[]`                              | none             | Listed while the text is empty, such as recent searches. They open as the field gets focus.                                                         |
+| `suggestionsLabel`   | `string`                                             | "Recent"         | The heading over `suggestions`, in the language of the page.                                                                                        |
+| `filter`             | `false \| (item, query) => number \| boolean`        | built in         | How the text narrows `items`. A function returns a score (0 hides) or a boolean. `false` shows `items` as given, for results from a server.         |
+| `maxResults`         | `number`                                             | `6`              | The most results shown.                                                                                                                             |
+| `emptyHint`          | `ReactNode`                                          | a hint           | The tip under "No results".                                                                                                                         |
+| `onSelect`           | `(item) => void`                                     | none             | A result was chosen. The text is cleared and the field folds back.                                                                                  |
+| `open`               | `boolean`                                            | none             | Whether the field is open. Pass it to control it. `defaultOpen` starts it open.                                                                     |
+| `onOpenChange`       | `(open, reason) => void`                             | none             | `reason` is `press`, `focus`, `shortcut`, `escape`, `blur`, `select` or `imperative`.                                                               |
+| `value`              | `string`                                             | none             | The text. Pass it to control it. `defaultValue` starts it with text, and `onValueChange` hears every change.                                        |
+| `onSearch`           | `(query: string) => void`                            | none             | The trimmed text, on Enter with no result highlighted, on a press of the magnifier, and with `debounce` when typing pauses. Clearing searches `""`. |
+| `debounce`           | `number`                                             | none             | Milliseconds of quiet after typing before `onSearch` is called.                                                                                     |
+| `openOn`             | `"press" \| "focus"`                                 | `"press"`        | A press on the button, or the button getting keyboard focus.                                                                                        |
+| `shortcut`           | `string`                                             | none             | A key in the syntax of the UI SDK, such as `mod+k` or `/`. It opens the field and focuses it.                                                       |
+| `anchor`             | `"start" \| "center" \| "end"`                       | `"start"`        | Where the button sits. The field grows away from it: toward the end, both ways, or toward the start. Reversed in a right-to-left page.              |
+| `collapsedWidth`     | `number \| string`                                   | the control size | How wide the closed button is. Wider than a square, it shows the placeholder and the key cap.                                                       |
+| `expandedWidth`      | `number \| string`                                   | `320`            | How wide the open field grows, never past the room it has.                                                                                          |
+| `fill`               | `boolean`                                            | `false`          | The root takes the whole row, and the open field is as wide as it. Use it in a flexible cell.                                                       |
+| `overlay`            | `boolean`                                            | `true`           | The open field grows over its neighbors, so nothing moves. `false`: the root grows in the flow and the neighbors give way.                          |
+| `collapseOnBlur`     | `boolean`                                            | `true`           | Folds when the focus leaves the field.                                                                                                              |
+| `keepOpenWhenFilled` | `boolean`                                            | `true`           | Stays open after the focus has left, while there is text.                                                                                           |
+| `clearable`          | `boolean`                                            | `true`           | A button that clears the text.                                                                                                                      |
+| `loading`            | `boolean`                                            | `false`          | A spinner in the field, and a busy state.                                                                                                           |
+| `status`             | `"idle" \| "loading" \| "error"`                     | `"idle"`         | For results that arrive late. `error` shows a message in the list.                                                                                  |
+| `autoHighlight`      | `boolean`                                            | no `onSearch`    | Highlights the first result as you type, so Enter chooses it.                                                                                       |
+| `size`               | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`      | The control size, so it sits level with a Button or an Input.                                                                                       |
+| `variant`            | `"outline" \| "soft" \| "bare"`                      | `"soft"`         | The look, as on every field.                                                                                                                        |
+| `focusRing`          | `boolean`                                            | `false`          | The soft halo while the field has the keyboard focus.                                                                                               |
+| `disabled`           | `boolean`                                            | `false`          | A button that does nothing.                                                                                                                         |
+| `name`               | `string`                                             | none             | The name the text submits under in a form.                                                                                                          |
+| `className`          | `string`                                             | none             | On the root. `fieldClassName` is on the box of the open field, and `inputRef` reaches the input.                                                    |
+
+</PropsTable>
+
+Results are listed under their `group`, groups in the order their best result was found, and results with no group first, with no heading. Each row shows the `icon` in a small box, the `title` with the matching letters marked, and the `meta` under it. A result that is `disabled` cannot be chosen, and the arrow keys skip it.
 
 ## FAQ {/* #faq */}
 
