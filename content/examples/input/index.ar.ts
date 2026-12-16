@@ -87,7 +87,6 @@ import ExampleGroupSuffix from "./group-suffix.ar";
 import ExampleGroupTextareaFooter from "./group-textarea-footer.ar";
 import ExampleGroupTextareaHeader from "./group-textarea-header.ar";
 import ExampleInvalid from "./invalid.ar";
-import ExampleMixLooks from "./mix-looks.ar";
 import ExampleNumberCurrency from "./number-currency.ar";
 import ExampleNumberCurrencyUsd from "./number-currency-usd.ar";
 import ExampleNumberDecimals from "./number-decimals.ar";
@@ -198,8 +197,6 @@ import ExampleUrlRedis from "./url-redis.ar";
 import ExampleValid from "./valid.ar";
 import ExampleVariantBarePlain from "./variant-bare-plain.ar";
 import ExampleVariantBareRing from "./variant-bare-ring.ar";
-import ExampleVariantOutlinePlain from "./variant-outline-plain.ar";
-import ExampleVariantOutlineRing from "./variant-outline-ring.ar";
 import ExampleVariantSoftPlain from "./variant-soft-plain.ar";
 import ExampleVariantSoftRing from "./variant-soft-ring.ar";
 
@@ -291,7 +288,6 @@ export const examples = {
   "group-textarea-footer": ExampleGroupTextareaFooter,
   "group-textarea-header": ExampleGroupTextareaHeader,
   invalid: ExampleInvalid,
-  "mix-looks": ExampleMixLooks,
   "number-currency": ExampleNumberCurrency,
   "number-currency-usd": ExampleNumberCurrencyUsd,
   "number-decimals": ExampleNumberDecimals,
@@ -402,8 +398,6 @@ export const examples = {
   valid: ExampleValid,
   "variant-bare-plain": ExampleVariantBarePlain,
   "variant-bare-ring": ExampleVariantBareRing,
-  "variant-outline-plain": ExampleVariantOutlinePlain,
-  "variant-outline-ring": ExampleVariantOutlineRing,
   "variant-soft-plain": ExampleVariantSoftPlain,
   "variant-soft-ring": ExampleVariantSoftRing,
 } as const;

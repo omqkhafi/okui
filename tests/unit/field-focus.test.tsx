@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Decision D82: every text field shows a mark when it takes the keyboard focus, in all three looks,
-// and `focusRing` only adds the halo. A click shows the deeper fill of a flat field without the mark:
+// Decision D82: every text field shows a mark when it takes the keyboard focus, in every look (the
+// flat fields have two, `soft` and `bare`; the rest still have three), and `focusRing` only adds the halo. A click shows the deeper fill of a flat field without the mark:
 // Foundation clears `--ok-field-mark` while the pointer moves the focus. What these tests hold:
 //
 //   - the class maps of each look carry a mark whether `focusRing` is on or off;
@@ -230,9 +230,22 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
+// The fields that moved to the flat style have the two variants `soft` and `bare`; the others still
+// have the three looks.
+const FLAT = new Set([
+  "Input",
+  "Input type=date",
+  "Input type=time",
+  "Input type=email",
+  "Textarea",
+  "InputGroup",
+  "PhoneInput",
+]);
+const FLAT_LOOKS = ["soft", "bare"] as const;
+
 describe("every text field wears the mark in each look, with focusRing off and on", () => {
   for (const [name, render] of Object.entries(FIELDS)) {
-    for (const look of LOOKS) {
+    for (const look of FLAT.has(name) ? FLAT_LOOKS : LOOKS) {
       for (const focusRing of [false, true]) {
         test(`${name} / ${look} / focusRing ${focusRing}`, () => {
           const markup = html(render({ variant: look, focusRing }));

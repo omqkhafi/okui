@@ -105,12 +105,6 @@ const ALLOWED: Allowed[] = [
   ...listed("panel", SHORT, {
     "components/menu.tsx": 1,
   }),
-  ...listed("pe", SHORT, {
-    "components/input.tsx": 1,
-  }),
-  ...listed("ps", SHORT, {
-    "components/input.tsx": 1,
-  }),
   ...listed("ring", SHORT, {
     "components/matrix-chart.tsx": 1,
   }),
@@ -128,9 +122,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
-  }),
-  ...listed("suffix", SHORT, {
-    "components/input.tsx": 1,
   }),
   ...listed("tl", SHORT, {
     "components/timeline.tsx": 8,
@@ -209,7 +200,6 @@ const ALLOWED: Allowed[] = [
     "components/toggle.tsx": 1,
   }),
   ...listed("start", SHARED, {
-    "components/input.tsx": 1,
     "components/number-input.tsx": 1,
     "components/phone-input.tsx": 1,
   }),

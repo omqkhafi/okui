@@ -36,32 +36,9 @@ import { Label } from "@/components/okui/label";
 <Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
 ```
 
-Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. `variant` sets how it looks.
+Input is built on the UI SDK Input and renders a native `input`. Use it as in HTML: `value`, `defaultValue`, `onChange`, `name`, `type`, `placeholder`, `required`, `disabled` and `form` all work. `variant` sets how it looks, and `size` sets it level with a Button.
 
 An Input needs a visible Label or an `aria-label`. In development, an unnamed one outside a field logs a warning.
-
-## API reference {/* #api */}
-
-### Input {/* #api-input */}
-
-<PropsTable>
-
-| Prop            | Type                                                 | Default                                            | Description                                                                                                                                                               |
-| --------------- | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `alwaysLeft`    | `boolean`                                            | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language. |
-| `focusRing`     | `boolean`                                            | `false`                                            | Adds the soft halo around the keyboard focus mark, which is always drawn. Off for every variant.                                                                          |
-| `fullWidth`     | `boolean`                                            | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                         |
-| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                        | Height from the `--ok-control-*` tokens: 24, 28, 32, 36, 40 or 48px.                                                                                                      |
-| `variant`       | `"outline" \| "soft" \| "bare"`                      | `"soft"`                                           | The look: an edge and a light fill, a fill with no edge, or no box at all.                                                                                                |
-| `type`          | `string`                                             | `"text"`                                           | A native input type. It also sets the direction.                                                                                                                          |
-| `dir`           | `"ltr" \| "rtl" \| "auto"`                           | by type                                            | `auto` for text and search, `ltr` for identity types. Set it to override.                                                                                                 |
-| `onValueChange` | `(value: string) => void`                            | none                                               | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                          |
-
-</PropsTable>
-
-Props that belong to one type are on its page, with its examples: [Text input](/docs/components/input/text) for `clearable`, `icon`, `loading`, `shortcut`, `prefix`, `suffix`, `affixConflict`, `characters`, `symbols`, `script` and `numerals`; [Search input](/docs/components/input/search) for `onSearch` and `debounce`; [Email input](/docs/components/input/email) for `domains`, `addDomains` and `excludeDomains`; [URL input](/docs/components/input/url) for `protocol`, `protocols`, `normalize`, `openable` and `openProtocols`.
-
-Other props of a native `input` pass through. `className` is merged last.
 
 ## Basic {/* #basic */}
 
@@ -73,24 +50,19 @@ A plain Input with a label, used as in HTML.
 
 ### Filled {/* #filled */}
 
-An input with text has a slightly stronger background.
+An input with text keeps its fill and shows the text in full ink.
 
 <ComponentPreview name="input/filled" />
 
 ## Variants {/* #variants */}
 
-Each look has one sentence. `outline` is the traditional border style: an edge and a light fill. `soft` is restrained depth and realistic surfaces: no edge and a tonal fill. A field stays flat; what is raised, such as Button, Card and the popups, carries the depth. The edge comes back only when the field is invalid. `bare` is the closest to unstyled: the text field alone, with no edge, fill, radius or inline padding, for a container of your own.
+A field has two looks. `soft` is a fill with no edge: the page's sunken surface at rest, a step lighter under the pointer, and a tint of green or red when the value is valid or invalid. `bare` is the closest to unstyled: the text field alone, with no fill, radius or inline padding, for a container of your own. High contrast mode drops fills, so a soft field gets its border back there.
 
-Every look shows a mark when the field has the keyboard focus, and the mark is always there. Each look draws it in its own language, and Button, Toggle, Switch, Checkbox, Radio, Segmented, Calendar and menu items speak the same one. `outline` makes its edge stronger, with nothing doubled. `soft` has no dark edge: a thin ring in the ring color is set slightly off the surface, and the surface lifts a step. `bare` draws a 1px line under the text, or a 1px line offset from the control. The mark is at least 3:1 away from what it sits on, in light and dark, left to right and right to left, and it stays red on an invalid field. `focusRing` never turns it off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off for all three looks. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without the halo.
+Both show a mark when the field has the keyboard focus, and the mark is always there. A soft field draws a thin ring in the ring color, set slightly off the surface, and its fill deepens a step. A bare field draws a 1px line under the text, or a 1px line offset from the control. The mark is at least 3:1 away from what it sits on, in light and dark, left to right and right to left, and it stays red on an invalid field. A click shows the fill alone. `focusRing` never turns the mark off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off by default. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without the halo.
 
-Only text fields have the halo option. The other controls, such as Button, Toggle, Switch, Checkbox and Radio, always show their own keyboard mark, in the look they have, whatever `focusRing` says.
+Only text fields have the halo option. The other controls, such as Button, Toggle, Switch, Checkbox and Radio, always show their own keyboard mark, whatever `focusRing` says.
 
-All the fields share these two options with the same names and the same defaults: Input and its types, Textarea, Select, Date input, Time input, Date picker, Code input and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus halo choices apply to every example.
-
-### Outline {/* #variant-outline */}
-
-<ComponentPreview name="input/variant-outline-plain" group="Focus ring" option="Natural" />
-<ComponentPreview name="input/variant-outline-ring" group="Focus ring" option="With ring" />
+All the fields share these two options with the same names and the same defaults: Input and its types, Textarea and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus halo choices apply to every example.
 
 ### Soft {/* #variant-soft */}
 
@@ -102,15 +74,9 @@ All the fields share these two options with the same names and the same defaults
 <ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Natural" />
 <ComponentPreview name="input/variant-bare-ring" group="Focus ring" option="With ring" />
 
-## Mix looks on one page {/* #mix-looks */}
-
-A page has a base look, set once with `FieldLookProvider`, and any one component can take its own. A component's own prop wins, then the nearest provider, then the project's default. Everything the instance draws comes from its own look: how it rests, hovers and presses, its keyboard mark, its depth and the popup it opens. A Select with `variant="outline"` opens an outline list on a soft page, and its neighbors do not change. Fields take `variant`, and Popover and Dialog take `look` and `depth` on the root. A Button is drawn in one style and takes neither.
-
-<ComponentPreview name="input/mix-looks" />
-
 ## Sizes {/* #sizes */}
 
-Heights come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height: 24px for `xs`, 28px for `sm`, 32px by default, 36px for `lg`, 40px for `xl` and 48px for `2xl`. Every size has the same radius, `--ok-radius-control`. Text is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus, and `text-sm` above it. An input is `20rem` wide; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. Textarea and InputGroup take the same prop.
+Height, side padding and text come from the `--ok-control-*` tokens, so an input and a Button of the same size are the same height and their text sits on one baseline: 24px for `xs`, 28px for `sm`, 32px by default, 36px for `lg`, 40px for `xl` and 48px for `2xl`. Every size has the same radius, `--ok-radius-control`. Below the `md` breakpoint the text of the sizes up to `lg` is `text-base`, so mobile browsers do not zoom on focus, and above it it is the size's own. An input is `20rem` wide; `fullWidth` makes it fill its container, and the second choice beside the tabs shows each size both ways. Textarea and InputGroup take the same prop.
 
 ### Tiny {/* #size-xs */}
 
@@ -144,7 +110,7 @@ Heights come from the `--ok-control-*` tokens, so an input and a Button of the s
 
 ## States {/* #states */}
 
-Hover darkens the edge, and focus from the keyboard draws the focus mark (see Variants). Both fade over `--ok-dur-hover`.
+Hover steps the fill, and focus from the keyboard draws the focus mark (see Variants). Both fade over `--ok-dur-hover`.
 
 ### Disabled {/* #disabled */}
 
@@ -160,7 +126,7 @@ A read-only input stays focusable and keeps full-contrast text, with no input ba
 
 ### Invalid {/* #invalid */}
 
-`aria-invalid` gives the destructive edge and ring, and the input shakes once. Reduced motion turns the shake off. Input only styles the state: a Field decides when it applies.
+`aria-invalid` tints the fill red and turns the focus mark red, and the input shakes once. Reduced motion turns the shake off. Input only styles the state: a Field decides when it applies.
 
 <ComponentPreview name="input/invalid" />
 
@@ -238,8 +204,8 @@ An email, a password with a show button, and a server that refuses the wrong one
 
 - An input is named by its Label or `aria-label`. An unnamed one logs a warning in development.
 - A disabled input leaves the tab order. A read-only one stays in it.
-- Text, placeholder and the field edge meet contrast in every state and in both modes. The edge uses `--border-strong`, since the softer `--border` does not reach 3:1.
-- A group with an invalid input marks its edge, and the focus mark appears on the group for keyboard focus only.
+- Text and placeholder meet contrast in every state and in both modes, and the focus mark is at least 3:1 away from the surface. Without fills, in high contrast mode, the field gets a border.
+- A group with an invalid input tints and marks the group, and the focus mark appears on the group for keyboard focus only.
 - `InputClear` is a real button with a name. Escape in a filled input clears it first.
 - Under `pointer: coarse` the clear button's hit area grows to at least 24px without changing its size.
 
@@ -248,6 +214,49 @@ An email, a password with a show button, and a server that refuses the wrong one
 - Padding, gaps and addons use logical properties. `inline-start` is the right in right-to-left.
 - Identity types read left to right and stay at the left, as `alwaysLeft` says. That needs no physical rule, because the control's own start is the left: the prefix and the icon sit before the text and the clear button after it, in a right-to-left page too.
 - Digits are written as typed. `numerals` writes them in one system, and it is `latin` for phone numbers.
+
+## API reference {/* #api */}
+
+### Input {/* #api-input */}
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default                                            | Description                                                                                                                                                               |
+| --------------- | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alwaysLeft`    | `boolean`                                            | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language. |
+| `focusRing`     | `boolean`                                            | `false`                                            | Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default.                                                                                 |
+| `fullWidth`     | `boolean`                                            | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                         |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                        | Height, side padding and text from the `--ok-control-*` tokens of the same Button size: 24, 28, 32, 36, 40 or 48px.                                                       |
+| `variant`       | `"soft" \| "bare"`                                   | `"soft"`                                           | The look: a fill with no edge, or no box at all.                                                                                                                          |
+| `type`          | `string`                                             | `"text"`                                           | A native input type. It also sets the direction.                                                                                                                          |
+| `dir`           | `"ltr" \| "rtl" \| "auto"`                           | by type                                            | `auto` for text and search, `ltr` for identity types. Set it to override.                                                                                                 |
+| `onValueChange` | `(value: string) => void`                            | none                                               | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                          |
+
+</PropsTable>
+
+Props that belong to one type are on its page, with its examples: [Text input](/docs/components/input/text) for `clearable`, `icon`, `loading`, `shortcut`, `prefix`, `suffix`, `affixConflict`, `characters`, `symbols`, `script` and `numerals`; [Search input](/docs/components/input/search) for `onSearch` and `debounce`; [Email input](/docs/components/input/email) for `domains`, `addDomains` and `excludeDomains`; [URL input](/docs/components/input/url) for `protocol`, `protocols`, `normalize`, `openable` and `openProtocols`.
+
+Other props of a native `input` pass through. `className` is merged last.
+
+### CSS variables {/* #api-tokens */}
+
+Each size points three variables at its own `--ok-control-<size>-*` tokens, and the parts inside the field read them instead of a size of their own. The others are derived from those three or measured from the field's content.
+
+<PropsTable>
+
+| Variable               | Type     | Default                                                  | Description                                                                                                  |
+| ---------------------- | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `--ok-input-px`        | `length` | `var(--ok-control-<size>-px)`                            | The side padding of the field, and of the addons of an Input Group.                                          |
+| `--ok-input-gap`       | `length` | `var(--ok-control-<size>-gap)`                           | The space between the parts of a field: an icon, the text, the clear button.                                 |
+| `--ok-input-icon`      | `length` | `var(--ok-control-<size>-icon)`                          | The size of an icon at this size.                                                                            |
+| `--ok-input-clear`     | `length` | `calc(var(--ok-input-icon) + var(--ok-input-gap) * 1.5)` | The box of the clear and open buttons.                                                                       |
+| `--ok-input-affix-gap` | `length` | `var(--ok-space-stack-sm)`                               | The air between a prefix or a suffix and the text.                                                           |
+| `--ok-input-start`     | `length` | measured                                                 | The width of the start edge: the icon and the prefix. Set on the field, and phone and number inputs read it. |
+| `--ok-input-suffix`    | `length` | measured                                                 | The width of the suffix and the air before it.                                                               |
+| `--ok-input-ps`        | `length` | from the start edge                                      | The padding the text keeps at its start.                                                                     |
+| `--ok-input-pe`        | `length` | from the end parts                                       | The padding the text keeps at its end.                                                                       |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

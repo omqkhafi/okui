@@ -60,10 +60,6 @@ const PUBLIC: { match: string; reason: string }[] = [
     reason: "The badge height scale (sm, md, lg, xl). Badge takes it when it is reviewed (rule 2).",
   },
   {
-    match: "--ok-row-*",
-    reason: "The list row heights (rule 3). Rows take them as they are reviewed.",
-  },
-  {
     match: "--ok-fill-*",
     reason:
       "The fill steps 1 to 4 and the strong fill (rule 4), for a project's own parts and for components as they are reviewed.",

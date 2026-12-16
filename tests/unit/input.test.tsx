@@ -171,7 +171,7 @@ describe("server markup", () => {
       </InputGroup>,
     );
     expect(html.indexOf("<input")).toBeLessThan(html.indexOf('data-align="inline-start"'));
-    expect(html).toContain("order-[-1]");
+    expect(html).toContain("-order-1");
     expect(html).toContain("order-2");
     expect(html).toContain('data-align="block-end"');
   });
@@ -289,19 +289,25 @@ describe("Textarea looks", () => {
   });
 
   test("soft has a fill and no edge, and bare has no box at all", () => {
-    expect(html({ variant: "soft" })).toContain("border-transparent");
+    const soft = html({ variant: "soft" });
+    expect(soft).toContain("bg-(--ok-surface-sunken)");
+    expect(soft).not.toMatch(/(^|[ "])border(-|[ "])/);
     const bare = html({ variant: "bare" });
-    expect(bare).toContain("border-0");
-    expect(bare).toContain("rounded-none");
+    expect(bare).toContain("bg-transparent");
+    expect(bare).not.toContain("bg-(--ok-surface-sunken)");
+    expect(bare).not.toMatch(/(^|[ "])(border|rounded|px)-/);
     expect(bare).toContain('data-variant="bare"');
   });
 
-  test("the size scales the minimum height, the radius and the text, and never the maximum", () => {
+  test("the size scales the minimum height, and takes its padding and text from the control size, never the maximum", () => {
     expect(html({ size: "xs" })).toContain("calc(var(--ok-textarea-min)*0.75)");
-    expect(html({ size: "xs" })).toContain("rounded-(--ok-radius-control-xs)");
+    expect(html({ size: "xs" })).toContain("px-(--ok-control-xs-px)");
+    // One radius for every size.
+    expect(html({ size: "xs" })).toContain("rounded-(--ok-radius-control)");
+    expect(html({ size: "xs" })).not.toContain("--ok-radius-control-xs");
     const large = html({ size: "2xl" });
     expect(large).toContain("calc(var(--ok-textarea-min)*1.75)");
-    expect(large).toContain("text-lg");
+    expect(large).toContain("text-(length:--ok-control-2xl-text)");
     expect(large).toContain("max-h-(--ok-textarea-max)");
   });
 });

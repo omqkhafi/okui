@@ -25,7 +25,7 @@ import {
 } from "@/components/okui/toggle";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
-import type { FieldVariant } from "@/hooks/okui/use-field-look";
+import { flatVariant, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -680,7 +680,7 @@ function ToolbarInput({ variant, size, className, render, ...props }: ToolbarInp
   const look = useToolbarLook();
   const field = render ?? (
     <Input
-      variant={variant ?? "soft"}
+      variant={flatVariant(variant ?? "soft")}
       size={size ?? look?.size ?? "default"}
       className={cn(ITEM_RADIUS, "w-48 data-disabled:opacity-50", className)}
     />

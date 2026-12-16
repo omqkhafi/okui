@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { Icon } from "@/components/okui/icon";
 import { GROUP_VARIANT, inputGroupVariants } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { Numerals } from "@/lib/okui/digits";
 import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
@@ -494,7 +494,7 @@ function ScrubInput({
         {...(onField ? handleEvents : {})}
         className={cn(
           inputGroupVariants({ size, fullWidth }),
-          GROUP_VARIANT[variant],
+          GROUP_VARIANT[flatVariant(variant)],
           FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
           // The width is ours: a value and its unit rarely need the 20rem of a text group.
           fullWidth ? "" : "w-40",
