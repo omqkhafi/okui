@@ -21,14 +21,25 @@ import { AnimatePresence, LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import * as React from "react";
 
+import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { nudge } from "@/hooks/okui/use-blocked-press";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_SURFACE, fieldFocus } from "@/lib/okui/control";
-import { FIELD_BUTTON, type FieldSize } from "@/lib/okui/date-field";
+import {
+  CHIP_BOX,
+  CHIP_REMOVE_BOX,
+  chipSize,
+  controlSize,
+  fieldFocus,
+  fieldStep,
+  GROUP_BOX,
+  LIST_BODY,
+  LIST_ROW,
+  LIST_SURFACE,
+  rowSize,
+} from "@/lib/okui/control";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -69,8 +80,6 @@ export type TagChangeDetails = {
 /** Why a tag is marked: the text of the message that says it. */
 export type TagProblem = string;
 
-type TagInputVariant = "outline" | "soft" | "bare";
-
 // What the tag a person typed is called inside the field: an identity that stays with the chip
 // while the list around it changes, the text it is compared by, the label it shows, the value it
 // submits and, if it failed a check, the reason.
@@ -91,121 +100,76 @@ const same = (text: string) => text.trim().toLocaleLowerCase();
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const QUIET_MS = 1200;
 
-// The class names are written out in full: Tailwind finds classes by reading the source.
-// The look of a field, as on a Select: `outline` is the edge and the light fill every field has,
-// `soft` a fill with no edge (the red edge still comes back when it is invalid), `bare` no box.
-const FILLED_SOFT = [
-  "has-[input:not(:placeholder-shown)]:bg-muted",
-  "has-[[data-slot=combobox-chip]]:bg-muted",
-  "has-[[data-filled]]:bg-muted",
-].join(" ");
-const FILLED_BARE = [
-  "has-[input:not(:placeholder-shown)]:bg-transparent",
-  "has-[[data-slot=combobox-chip]]:bg-transparent",
-  "has-[[data-filled]]:bg-transparent",
-].join(" ");
-const VARIANT: Record<TagInputVariant, string> = {
-  ...fieldLook({ soft: FILLED_SOFT }),
-  outline: "has-[[data-slot=combobox-chip]]:bg-input/50",
-  // `COMBOBOX_BARE` keeps a clear edge; a bare field has none at all, so its width is 0.
-  bare: `${COMBOBOX_BARE} border-0 ${FILLED_BARE}`,
+type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
+
+// Component tokens (rule 13), set on the field and read by its parts, written in full so Tailwind
+// finds each class:
+//   --ok-tag-input-field   the height of the field with one row of chips, its control size
+//   --ok-tag-input-chip    the height of a chip, of the text line and of the end buttons: the field
+//                          less the room (`--ok-chip-room`) above and below, so each sits centered
+//   --ok-tag-input-px      the side padding of a soft field, which the first part gives back less the room
+//   --ok-tag-input-icon    the icon of the field, the size of its spinner
+const TOKENS: Record<Size, string> = {
+  xs: "[--ok-tag-input-field:var(--ok-control-xs)] [--ok-tag-input-chip:var(--ok-chip-xs)] [--ok-tag-input-px:var(--ok-control-xs-px)] [--ok-tag-input-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-tag-input-field:var(--ok-control-sm)] [--ok-tag-input-chip:var(--ok-chip-sm)] [--ok-tag-input-px:var(--ok-control-sm-px)] [--ok-tag-input-icon:var(--ok-control-sm-icon)]",
+  default:
+    "[--ok-tag-input-field:var(--ok-control-md)] [--ok-tag-input-chip:var(--ok-chip-md)] [--ok-tag-input-px:var(--ok-control-md-px)] [--ok-tag-input-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-tag-input-field:var(--ok-control-lg)] [--ok-tag-input-chip:var(--ok-chip-lg)] [--ok-tag-input-px:var(--ok-control-lg-px)] [--ok-tag-input-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-tag-input-field:var(--ok-control-xl)] [--ok-tag-input-chip:var(--ok-chip-xl)] [--ok-tag-input-px:var(--ok-control-xl-px)] [--ok-tag-input-icon:var(--ok-control-xl-icon)]",
+  "2xl":
+    "[--ok-tag-input-field:var(--ok-control-2xl)] [--ok-tag-input-chip:var(--ok-chip-2xl)] [--ok-tag-input-px:var(--ok-control-2xl-px)] [--ok-tag-input-icon:var(--ok-control-2xl-icon)]",
 };
 
-// The box. Chips wrap onto more rows, so the height is a minimum, and the same 3px of space is
-// kept above, below and beside the chips, so a chip is as far from every edge of the box as from
-// the next one. The text keeps the 10px a text field has by its own padding.
-const SHELL = [
-  GROUP_SURFACE,
-  "group/field relative flex min-w-0 items-start gap-1 p-[3px]",
-  "has-[input:disabled]:opacity-50",
-  "has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]",
-].join(" ");
-
-const SHELL_SIZE: Record<FieldSize, string> = {
-  xs: "min-h-(--ok-control-xs) rounded-(--ok-radius-control-xs) text-xs",
-  sm: "min-h-(--ok-control-sm) rounded-(--ok-radius-control-sm) text-sm",
-  default: "min-h-(--ok-control-md) rounded-(--ok-radius-control) text-sm",
-  lg: "min-h-(--ok-control-lg) rounded-(--ok-radius-control-lg) text-sm",
-  xl: "min-h-(--ok-control-xl) rounded-(--ok-radius-control-xl) text-base",
-  "2xl": "min-h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) text-lg",
+// The clear button is a ghost icon button two rungs under the field, held to the side of a chip so it
+// never makes the row taller than one chip.
+const CLEAR: Record<Size, "icon-xs" | "icon-sm" | "icon" | "icon-lg"> = {
+  xs: "icon-xs",
+  sm: "icon-xs",
+  default: "icon-xs",
+  lg: "icon-sm",
+  xl: "icon",
+  "2xl": "icon-lg",
 };
 
-// A chip is the height of the field less 2px of edge and 6px of space: 16, 20, 24, 28, 32 and 40.
-const CHIP_SIZE: Record<FieldSize, string> = {
-  xs: "h-4 text-[0.6875rem]",
-  sm: "h-5 text-xs",
-  default: "h-6 text-xs",
-  lg: "h-7 text-sm",
-  xl: "h-8 text-sm",
-  "2xl": "h-10 text-base",
+// The box. Chips wrap onto more rows, so the height is a minimum: one row of chips is exactly the
+// field's height, and the same room (`--ok-chip-room`) is kept above, below and beside the chips,
+// so a chip is as far from every edge of the box as from the next one. A bare field has no box, so no
+// room at its sides.
+const SHELL =
+  "group/field relative flex min-h-(--ok-tag-input-field) min-w-0 items-start gap-(--ok-chip-room)";
+const SHELL_ROOM: Record<FlatVariant, string> = {
+  soft: "p-(--ok-chip-room)",
+  bare: "py-(--ok-chip-room)",
 };
-const INPUT_SIZE: Record<FieldSize, string> = {
-  xs: "h-4 text-xs",
-  sm: "h-5 text-sm",
-  default: "h-6 text-sm",
-  lg: "h-7 text-sm",
-  xl: "h-8 text-base",
-  "2xl": "h-10 text-lg",
-};
-const RADIUS: Record<FieldSize, string> = {
-  xs: "--ok-radius-control-xs",
-  sm: "--ok-radius-control-sm",
-  default: "--ok-radius-control",
-  lg: "--ok-radius-control-lg",
-  xl: "--ok-radius-control-xl",
-  "2xl": "--ok-radius-control-2xl",
-};
-// A chip's corners are the field's less the 4px between its edge and the chip, and the remove button
-// inside it keeps 2px more, so the curves of the three share a center.
-const chipRadius = (size: FieldSize) => `max(2px, calc(var(${RADIUS[size]}) - 4px))`;
-const removeRadius = (size: FieldSize) => `max(2px, calc(var(${RADIUS[size]}) - 6px))`;
-// The room inside the box for the controls at its ends: the field less its edge and the 3px of space
-// around the chips (8px in all). The shared button style leaves less space on `xs`, which would make
-// the row, and so the field, taller than its token.
-const CONTROL_TOKEN: Record<FieldSize, string> = {
-  xs: "--ok-control-xs",
-  sm: "--ok-control-sm",
-  default: "--ok-control-md",
-  lg: "--ok-control-lg",
-  xl: "--ok-control-xl",
-  "2xl": "--ok-control-2xl",
-};
-const innerSide = (size: FieldSize) => `calc(var(${CONTROL_TOKEN[size]}) - 8px)`;
-const endButtonStyle = (size: FieldSize): React.CSSProperties => ({
-  width: innerSide(size),
-  height: innerSide(size),
-  borderRadius: chipRadius(size),
-});
-const REMOVE_SIZE: Record<FieldSize, string> = {
-  xs: "size-3",
-  sm: "size-4",
-  default: "size-5",
-  lg: "size-6",
-  xl: "size-7",
-  "2xl": "size-9",
-};
+// The first part of a soft field keeps the field's side padding: the room already there, and the rest.
+const START_ROOM = "ps-[calc(var(--ok-tag-input-px)-var(--ok-chip-room))]";
 
+// A chip is a fill step over the field's own fill: the third on a soft field (second), the second on a
+// bare one that has none. A chip that fails a check keeps the field's own tint (a field with one is
+// the destructive wash) and takes the destructive ink and an inset mark of its own, so the state is
+// not the color alone.
+const CHIP_FILL: Record<FlatVariant, string> = {
+  soft: "bg-(--ok-fill-3) focus-visible:bg-(--ok-fill-4)",
+  bare: "bg-(--ok-fill-2) focus-visible:bg-(--ok-fill-3)",
+};
 const CHIP = [
-  // A tint of the text color, as the soft look of a field is, so the tag shows on any surface.
-  "ok-nudge ok-focus-ring inline-flex max-w-full min-w-0 shrink-0 items-center gap-1 bg-foreground/12 ps-2 pe-0.5 text-foreground",
-  "group-data-[variant=soft]/field:bg-foreground/16",
-  "data-disabled:opacity-60",
-  "data-invalid:bg-destructive/10 data-invalid:text-destructive data-invalid:ring-1 data-invalid:ring-inset data-invalid:ring-destructive/60",
-  "focus-visible:bg-foreground/28 data-invalid:focus-visible:bg-destructive/20",
+  "ok-nudge ok-focus-ring ok-text inline-flex max-w-full min-w-0 shrink-0 items-center gap-1 ps-2 pe-(--ok-chip-edge) text-foreground",
+  "forced-colors:border data-disabled:opacity-(--ok-disabled-opacity)",
+  "data-invalid:bg-transparent data-invalid:text-destructive data-invalid:inset-ring-1 data-invalid:inset-ring-destructive data-invalid:focus-visible:bg-destructive/12",
 ].join(" ");
 const CHIP_REMOVE =
-  "ok-press inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground in-data-invalid:text-destructive in-data-invalid:hover:bg-destructive/15";
+  "ok-press ok-hover inline-flex shrink-0 items-center justify-center text-muted-foreground hover:text-foreground in-data-invalid:text-destructive";
 const MORE =
-  "ok-press inline-flex shrink-0 cursor-pointer items-center justify-center bg-transparent px-2 text-muted-foreground tabular-nums transition-colors hover:text-foreground";
+  "ok-press ok-hover ok-text inline-flex shrink-0 cursor-pointer items-center justify-center bg-transparent px-2 text-muted-foreground tabular-nums hover:text-foreground";
 
+// The text line is as high as a chip, so it sits on the row with them.
 const INPUT =
-  "ok-text min-w-16 flex-1 border-0 bg-transparent px-[7px] font-[inherit] text-inherit outline-none placeholder:text-muted-foreground focus-visible:outline-none read-only:cursor-default";
+  "ok-text h-(--ok-tag-input-chip) min-w-16 flex-1 border-0 bg-transparent outline-none placeholder:text-muted-foreground focus-visible:outline-none read-only:cursor-default";
+const INPUT_ROOM = "px-[calc(var(--ok-tag-input-px)-var(--ok-chip-room))]";
 
-// The popup is the same surface as the popup of a Select.
-const POPUP =
-  "ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]";
-const ROW =
-  "relative flex min-h-8 cursor-default items-center gap-2 rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-start text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50";
+// The list is the overlay level, whatever the look of the field: the Popover's surface, as wide as
+// the field at least. Its rows are the row ladder's, of the field's size.
+const POPUP = "flex min-w-(--anchor-width) flex-col overflow-hidden";
 
 type LooseRoot = React.ComponentType<Record<string, unknown> & { children?: React.ReactNode }>;
 const Combobox = ComboboxPrimitive as unknown as LooseRoot;
@@ -277,17 +241,17 @@ export type TagInputProps<T extends TagValue = string> = Omit<
    */
   creatable?: boolean;
   /** The height of the field and the size of the chips, from the control tokens. */
-  size?: FieldSize;
+  size?: Size;
   /** The field fills the width of its container. It is `20rem` wide otherwise. */
   fullWidth?: boolean;
-  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
-  variant?: TagInputVariant;
+  /** How the field looks: `soft` (default), a fill with no edge, or `bare` with no box. */
+  variant?: FlatVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
    * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
   focusLine?: boolean;
-  /** Marks the field wrong: the edge turns red. A Field sets it for you, and an invalid tag does. */
+  /** Marks the field wrong: the fill turns red. A Field sets it for you, and an invalid tag does. */
   invalid?: boolean;
   /** A spinner at the end, while something is being checked. Suggestions on their way show it too. */
   loading?: boolean;
@@ -392,7 +356,11 @@ function TagInput<T extends TagValue = string>({
   "aria-label": ariaLabel,
   ...rest
 }: TagInputProps<T>) {
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const step = fieldStep(size);
+  const bundle = controlSize(step);
+  const chip = chipSize(step);
+  const row = rowSize(step);
   const messages = useMessages();
   const isControlled = controlled !== undefined;
   const [inner, setInner] = React.useState<readonly TagValue[]>(defaultValue ?? []);
@@ -709,17 +677,15 @@ function TagInput<T extends TagValue = string>({
   const offer = creatable && hasSuggestions && !!text.trim() && !exact;
 
   const end = (
-    <span
-      className="relative z-10 ms-auto flex shrink-0 items-center gap-1 self-start"
-      style={{ height: innerSide(size) }}
-    >
+    <span className="relative z-10 ms-auto flex h-(--ok-tag-input-chip) shrink-0 items-center gap-(--ok-chip-room)">
       {loading || remote.status === "loading" ? (
-        <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" />
+        <Loader aria-hidden size="sm" className="[--ok-loader-size:var(--ok-tag-input-icon)]" />
       ) : null}
       {showCount && max !== undefined ? (
         <span
           className={cn(
-            "px-1 text-xs text-muted-foreground tabular-nums",
+            "ok-text px-1 tabular-nums text-muted-foreground",
+            chip.text,
             atLimit && "text-foreground",
           )}
         >
@@ -729,8 +695,14 @@ function TagInput<T extends TagValue = string>({
       {clearable && !locked ? (
         <ComboboxClear
           aria-label={messages.clearSelection}
-          style={endButtonStyle(size)}
-          className={FIELD_BUTTON}
+          render={
+            <Button
+              type="button"
+              variant="ghost"
+              size={CLEAR[size]}
+              className="size-(--ok-tag-input-chip) text-muted-foreground hover:text-foreground"
+            />
+          }
           onClick={() =>
             remove(
               tags.map((tag) => tag.id),
@@ -738,7 +710,7 @@ function TagInput<T extends TagValue = string>({
             )
           }
         >
-          <Icon icon={CloseIcon} className="size-3.5" />
+          <Icon icon={CloseIcon} />
         </ComboboxClear>
       ) : null}
       {endContent}
@@ -831,9 +803,11 @@ function TagInput<T extends TagValue = string>({
           }
         }}
         className={cn(
+          GROUP_BOX[variant],
           SHELL,
-          SHELL_SIZE[size],
-          VARIANT[variant],
+          SHELL_ROOM[variant],
+          TOKENS[size],
+          bundle.text,
           fieldFocus("within", variant, { focusRing, focusLine }),
           fullWidth ? "w-full" : "w-80",
           className,
@@ -841,13 +815,16 @@ function TagInput<T extends TagValue = string>({
       >
         {startContent ? (
           <span
-            className="flex shrink-0 items-center self-start text-muted-foreground ps-[7px]"
-            style={{ height: innerSide(size) }}
+            className={cn(
+              "flex h-(--ok-tag-input-chip) shrink-0 items-center text-muted-foreground",
+              variant === "soft" && START_ROOM,
+              bundle.icon,
+            )}
           >
             {startContent}
           </span>
         ) : null}
-        <ComboboxChips className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+        <ComboboxChips className="flex min-w-0 flex-1 flex-wrap items-center gap-(--ok-chip-room)">
           <LazyMotion features={features}>
             <AnimatePresence initial={false}>
               {shown.map((tag) => (
@@ -873,15 +850,20 @@ function TagInput<T extends TagValue = string>({
                   data-invalid={tag.problem ? "" : undefined}
                   title={tag.problem && !CODES.includes(tag.problem) ? tag.problem : undefined}
                   aria-label={describe(tag)}
-                  style={{ borderRadius: chipRadius(size) }}
-                  className={cn(CHIP, CHIP_SIZE[size], locked && "pe-2")}
+                  className={cn(
+                    CHIP,
+                    CHIP_BOX,
+                    CHIP_FILL[variant],
+                    chip.height,
+                    chip.text,
+                    locked && "pe-2",
+                  )}
                 >
                   <span className="truncate">{show(tag.label)}</span>
                   {locked ? null : (
                     <ComboboxChipRemove
                       aria-label={fill(messages.removeChip, { label: show(tag.label) })}
-                      style={{ borderRadius: removeRadius(size) }}
-                      className={cn(CHIP_REMOVE, REMOVE_SIZE[size])}
+                      className={cn(CHIP_REMOVE, CHIP_REMOVE_BOX, chip.remove)}
                     >
                       <Icon icon={CloseIcon} className="size-3" />
                     </ComboboxChipRemove>
@@ -894,8 +876,7 @@ function TagInput<T extends TagValue = string>({
             <button
               type="button"
               aria-label={fill(messages.tagsHiddenMore, { n: show(String(hidden)) })}
-              style={{ borderRadius: chipRadius(size) }}
-              className={cn(MORE, CHIP_SIZE[size])}
+              className={cn(MORE, CHIP_BOX, chip.height, chip.text)}
               onClick={() => shell?.querySelector("input")?.focus()}
             >
               +{show(String(hidden))}
@@ -913,7 +894,7 @@ function TagInput<T extends TagValue = string>({
             onPaste={onPaste}
             className={cn(
               INPUT,
-              INPUT_SIZE[size],
+              variant === "soft" && INPUT_ROOM,
               // While the field rests with tags hidden, the text has no room to take, so it does not
               // push a row of its own under them.
               collapsed && "w-0 min-w-0 flex-none px-0",
@@ -933,20 +914,28 @@ function TagInput<T extends TagValue = string>({
           align="start"
           collisionPadding={8}
           data-tag-popup=""
-          data-variant={variant}
-          className={cn(POPUP, POPUP_LOOK_FLAT[variant], depth && LIT_EDGE[variant])}
+          className={cn(LIST_SURFACE, POPUP)}
         >
           <ComboboxStatus className="sr-only">
             {(status: { loading?: boolean; count?: number }) =>
               status.loading ? messages.loading : null
             }
           </ComboboxStatus>
-          <ComboboxEmpty className="px-3 py-3 text-center text-sm text-muted-foreground empty:hidden">
+          <ComboboxEmpty
+            className={cn(
+              "flex items-center justify-center text-center text-muted-foreground empty:hidden",
+              row.height,
+              row.px,
+              row.text,
+            )}
+          >
             {(state: { empty: boolean; loading?: boolean }) =>
               state.empty && !state.loading && !offer ? messages.noResults : null
             }
           </ComboboxEmpty>
-          <ComboboxList className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1">
+          <ComboboxList
+            className={cn(LIST_BODY, "min-h-0 flex-1 overflow-y-auto overscroll-contain")}
+          >
             {(listState: { items: unknown }) => (
               <>
                 {(listState.items as Suggestion[]).map((item) => (
@@ -955,7 +944,7 @@ function TagInput<T extends TagValue = string>({
                     value={item.value}
                     label={item.label}
                     disabled={item.disabled}
-                    className={ROW}
+                    className={cn(LIST_ROW, row.height, row.px, row.gap, row.text)}
                   >
                     <ComboboxItemText className="min-w-0 flex-1 truncate [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit">
                       {show(item.label)}
@@ -969,11 +958,11 @@ function TagInput<T extends TagValue = string>({
                       const kept = commit([query], "suggestion");
                       setText(kept.join(" "));
                     }}
-                    className={ROW}
+                    className={cn(LIST_ROW, row.height, row.px, row.gap, row.text, row.icon)}
                   >
                     {(createState: { query: string }) => (
                       <>
-                        <Icon icon={AddIcon} className="size-4 shrink-0 text-muted-foreground" />
+                        <Icon icon={AddIcon} className="shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1 truncate">
                           {fill(messages.tagCreate, { label: show(createState.query.trim()) })}
                         </span>

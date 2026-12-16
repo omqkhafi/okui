@@ -8,6 +8,7 @@ import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
@@ -52,16 +53,27 @@ type SlotPickerProps = {
   "aria-describedby"?: string;
 };
 
-// A day or a time is a card the size of its content: a flat fill with no edge. The chosen one takes
-// the text color as its fill, with its text inverted.
+// A day or a time is a tile the size of its content: a fill step (`--ok-fill-1`) and no edge. Hover
+// washes it with the overlay, and the chosen one steps two deeper (`--ok-fill-3`) with its text at
+// weight 500 and a mark first: a check in the corner of a time, a dot at the top of a day. It is
+// never an inverted block (layer rule 6). Under more contrast the edge comes back.
 const TILE = [
-  "group/tile ok-text ok-focus-ring ok-press relative flex min-w-0 flex-col items-center justify-center gap-1",
-  "rounded-(--ok-radius-control) border border-transparent bg-muted p-2 text-center text-foreground outline-transparent contrast-more:border-(--ok-edge)",
+  "group/tile ok-text ok-focus-ring ok-press ok-hover relative flex min-w-0 flex-col items-center justify-center gap-(--ok-space-stack-xs)",
+  "[--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+  "rounded-(--ok-radius-control) border border-transparent bg-(--ok-fill-1) p-(--ok-space-inset-xs) text-center text-foreground outline-transparent contrast-more:border-(--ok-edge)",
   "[--ok-edge:var(--border-strong,var(--border))]",
-  "transition-[transform,background-color,border-color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "not-data-checked:hover:bg-accent data-checked:bg-foreground data-checked:text-background data-checked:[&_*]:text-background",
-  "data-disabled:pointer-events-none data-disabled:opacity-50",
+  "transition-[transform,background-color,border-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "data-checked:bg-(--ok-fill-3) data-checked:font-medium",
+  "data-disabled:pointer-events-none data-disabled:opacity-(--ok-disabled-opacity)",
 ].join(" ");
+
+// The mark of the chosen tile. It is drawn always and shown only while the tile is chosen, so the
+// tile does not change size. The check is the icon of the smallest control, in the corner; the dot
+// is centered at the top, clear of the weekday, which a narrow day would reach with a corner check.
+const CHECK =
+  "pointer-events-none absolute top-(--ok-space-stack-xs) end-(--ok-space-stack-xs) hidden shrink-0 group-data-checked/tile:block";
+const DOT =
+  "pointer-events-none absolute inset-x-0 top-(--ok-space-stack-xs) mx-auto hidden size-1.5 rounded-full bg-foreground group-data-checked/tile:block";
 
 const isOpen = (slot: SlotPickerSlot) => !slot.disabled && slot.available > 0;
 const dayIsOpen = (day: SlotPickerDay) => day.slots.some(isOpen);
@@ -252,8 +264,9 @@ function SlotPicker({
               suppressHydrationWarning
               data-flow={flow}
               style={{ "--ok-i": index } as React.CSSProperties}
-              className={cn(TILE, "ok-slide py-3")}
+              className={cn(TILE, "ok-slide py-(--ok-space-inset-sm)")}
             >
+              <span aria-hidden="true" className={DOT} />
               <span className="text-sm text-muted-foreground" suppressHydrationWarning>
                 {formats.weekday.format(date)}
               </span>
@@ -304,16 +317,21 @@ function SlotPicker({
                   style={{ "--ok-i": index + 1 } as React.CSSProperties}
                   className={cn(TILE, "ok-rise")}
                 >
+                  <Icon
+                    icon={CheckIcon}
+                    aria-hidden
+                    className={cn(CHECK, "size-(--ok-control-xs-icon)")}
+                  />
                   <span className="text-base font-semibold tabular-nums">{time(slot.time)}</span>
                   {ratio === undefined ? null : (
                     <span
                       aria-hidden="true"
-                      className="h-1 w-full overflow-hidden rounded-full bg-foreground/10 group-data-checked/tile:bg-background/25"
+                      className="h-1 w-full overflow-hidden rounded-full bg-(--ok-fill-2) group-data-checked/tile:bg-(--ok-fill-4)"
                     >
                       <span
                         data-low={ratio <= 1 / 3 ? "" : undefined}
                         data-enter={enter}
-                        className="ok-grow block h-full rounded-full bg-foreground transition-[inline-size] duration-(--ok-dur-draw) ease-(--ok-ease-out) group-data-checked/tile:bg-background data-low:bg-destructive group-data-checked/tile:data-low:bg-destructive"
+                        className="ok-grow block h-full rounded-full bg-foreground transition-[inline-size] duration-(--ok-dur-draw) ease-(--ok-ease-out) data-low:bg-destructive"
                         style={{ inlineSize: `${Math.round(ratio * 100)}%` }}
                       />
                     </span>

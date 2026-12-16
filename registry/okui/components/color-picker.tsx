@@ -31,14 +31,24 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
-import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { BARE_CONTROL, fieldFocus } from "@/lib/okui/control";
+import {
+  BARE_CONTROL,
+  CHIP_BOX,
+  chipSize,
+  controlSize,
+  FIELD_BOX,
+  fieldFocus,
+  fieldStep,
+  LIST_SURFACE,
+  type ControlSize,
+} from "@/lib/okui/control";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { EyedropperIcon } from "@/lib/okui/icons/eyedropper";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 type Space = "hsv" | "hsl" | "srgb" | "oklch";
@@ -53,15 +63,36 @@ type Channel =
   | "blue"
   | "alpha";
 type Format = "hex" | "srgb" | "hsl" | "oklch";
-type Size = "sm" | "default" | "lg";
+type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 
-// The size is two tokens on the root: how wide the picker is and how tall its area. Class names are
-// written out in full, since Tailwind finds classes by reading the source.
-const SIZE = {
-  sm: "[--ok-cp-width:16rem] [--ok-cp-area:7.5rem]",
-  default: "[--ok-cp-width:20rem] [--ok-cp-area:10rem]",
-  lg: "[--ok-cp-width:24rem] [--ok-cp-area:13rem]",
-} as const;
+// Component tokens (rule 13), set on the root and read by its parts:
+//   --ok-color-picker-width  how wide the picker is, the area and the rows under it
+//   --ok-color-picker-area   how tall the area is
+// The size of the root is the size of its swatch trigger (a control size). The panel keeps three
+// widths: `xs` and `sm` read the small one, `default` the middle, `lg` and above the large one. Class
+// names are written out in full, since Tailwind finds classes by reading the source.
+const SMALL = "[--ok-color-picker-width:16rem] [--ok-color-picker-area:7.5rem]";
+const MIDDLE = "[--ok-color-picker-width:20rem] [--ok-color-picker-area:10rem]";
+const LARGE = "[--ok-color-picker-width:24rem] [--ok-color-picker-area:13rem]";
+const SIZE: Record<Size, string> = {
+  xs: SMALL,
+  sm: SMALL,
+  default: MIDDLE,
+  lg: LARGE,
+  xl: LARGE,
+  "2xl": LARGE,
+};
+
+// The trigger is at least the height of its control size: with no label it holds one line of text
+// and its swatch, and `min-h` lets a label line make it taller.
+const TRIGGER_MIN: Record<ControlSize, string> = {
+  xs: "min-h-(--ok-control-xs)",
+  sm: "min-h-(--ok-control-sm)",
+  md: "min-h-(--ok-control-md)",
+  lg: "min-h-(--ok-control-lg)",
+  xl: "min-h-(--ok-control-xl)",
+  "2xl": "min-h-(--ok-control-2xl)",
+};
 
 // What each space edits: the two channels of the area, the channel of the first slider and the
 // channels of the number inputs, in the order they are written.
@@ -101,7 +132,7 @@ const FORMAT_NAME: Record<Format, string> = { hex: "HEX", srgb: "RGB", hsl: "HSL
 // Sliders and the area keep their direction in every page: a color runs from one corner to the
 // other the same way for everyone, and the thumb is placed from the same side as its gradient.
 const AREA = [
-  "relative block h-(--ok-cp-area) w-full touch-none rounded-(--ok-radius-control)",
+  "relative block h-(--ok-color-picker-area) w-full touch-none rounded-(--ok-radius-control)",
   // An area painted by a canvas has no gradient: what lies outside the gamut shows a quiet fill.
   "[background:var(--color-area-background,color-mix(in_oklab,var(--foreground)_6%,transparent))] ring-1 ring-foreground/10 ring-inset",
   "data-disabled:opacity-50",
@@ -121,7 +152,7 @@ const SLIDER = [
   "relative block h-3 w-full touch-none rounded-(--ok-radius-control)",
   "[background:var(--color-slider-background)] ring-1 ring-foreground/10 ring-inset",
   "data-[channel=alpha]:[background:var(--color-slider-background),repeating-conic-gradient(#d4d4d8_0%_25%,#ffffff_0%_50%)_0_0/8px_8px]",
-  "data-[orientation=vertical]:h-(--ok-cp-area) data-[orientation=vertical]:w-3",
+  "data-[orientation=vertical]:h-(--ok-color-picker-area) data-[orientation=vertical]:w-3",
   "data-disabled:opacity-50",
 ].join(" ");
 
@@ -140,10 +171,20 @@ const THUMB = [
 const COLOR_FILL =
   "[background:linear-gradient(var(--color-picker-color),var(--color-picker-color)),repeating-conic-gradient(#d4d4d8_0%_25%,#ffffff_0%_50%)_0_0/8px_8px]";
 
-const SWATCH = cn(
-  "block size-9 shrink-0 rounded-(--ok-radius-control) ring-1 ring-foreground/15 ring-inset",
-  COLOR_FILL,
-);
+const SWATCH_FILL = cn("block shrink-0 ring-1 ring-foreground/15 ring-inset", COLOR_FILL);
+
+const SWATCH = cn(SWATCH_FILL, "size-9 rounded-(--ok-radius-control)");
+
+// The swatch in a trigger, and in the header that takes its place, is a chip of the trigger's size:
+// the control less the room above and below, a square, with the corners of the control less that room.
+const CHIP_SWATCH: Record<ControlSize, string> = {
+  xs: "size-(--ok-chip-xs)",
+  sm: "size-(--ok-chip-sm)",
+  md: "size-(--ok-chip-md)",
+  lg: "size-(--ok-chip-lg)",
+  xl: "size-(--ok-chip-xl)",
+  "2xl": "size-(--ok-chip-2xl)",
+};
 
 const SWATCH_ITEM = cn(
   "ok-press block size-6 shrink-0 cursor-pointer rounded-(--ok-radius-control) border-0 p-0 ring-1 ring-foreground/15 ring-inset",
@@ -154,42 +195,52 @@ const SWATCH_ITEM = cn(
   COLOR_FILL,
 );
 
-const POPUP = [
-  "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]",
-  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none",
-].join(" ");
+// What opens from the swatch is the overlay level, the same surface as a Popover. Its parts draw
+// no box or shadow of their own beyond fill steps. `--ok-edge` is the divider color of the rows.
+const POPUP = cn(LIST_SURFACE, "overflow-auto p-0 [--ok-edge:var(--border-strong,var(--border))]");
 
 // The icon of a Button reads its size's bundle; a part that wants its own icon size sets the Button's
 // icon token and takes it back through this class, which replaces the bundle's.
 const OWN_ICON = "[&_svg:not([class*='size-'])]:size-(--ok-button-icon)";
 
 // The buttons of the header are as tall as the swatch, and sit the same distance from the edge.
-const HEAD_BUTTON = `size-7 bg-foreground/10 [--ok-button-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)] ${OWN_ICON}`;
+const HEAD_BUTTON = `size-7 bg-(--ok-fill-2) [--ok-button-icon:1rem] [--ok-radius-self:var(--ok-radius-control-sm)] ${OWN_ICON}`;
 
-const HEAD_EDGE: Record<FieldVariant, string> = {
-  outline: "border-border/70",
-  soft: "border-foreground/8",
-  bare: "border-transparent",
-};
+// The swatch that opens the popup is a field: a fill step with no edge, or no box at all. It is a
+// button, so its focus mark is drawn whenever the keyboard is on it, and a bare one always has the
+// line under it (it has no caret to show the focus).
+const TRIGGER =
+  "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap";
 
-// The swatch that opens the popup is a field too: an edge, a light fill, or nothing.
-const TRIGGER_VARIANT: Record<FieldVariant, string> = {
-  outline: cn(
-    buttonVariants({ variant: "ghost" }),
-    "border border-[color:var(--border-strong,var(--border))] bg-card",
-  ),
-  soft: cn(
-    buttonVariants({ variant: "ghost" }),
-    "border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)]",
-  ),
-  bare: buttonVariants({ variant: "ghost" }),
-};
+// The text of the trigger: the color itself at the size of a control, and the optional label above it
+// one step smaller, as a chip's text is.
+const TRIGGER_TEXT = "max-w-full truncate font-medium tabular-nums";
 
-const PANEL = "flex w-(--ok-cp-width) max-w-full flex-col gap-3";
+const PANEL =
+  "flex w-(--ok-color-picker-width) max-w-full flex-col gap-3 [--ok-edge:var(--border-strong,var(--border))]";
 
 // In a popup the panel is as wide as the area plus the room on each side, and the header runs edge to edge.
 const POPUP_PANEL =
-  "flex w-[calc(var(--ok-cp-width)+1.5rem)] max-w-full flex-col group-data-[presentation=sheet]/popup:mx-auto";
+  "flex w-[calc(var(--ok-color-picker-width)+1.5rem)] max-w-full flex-col group-data-[presentation=sheet]/popup:mx-auto";
+
+/** The swatch and the color written beside it, with the label above when there is one. */
+function Readout({ step, label, shown }: { step: ControlSize; label?: string; shown: string }) {
+  return (
+    <>
+      <ColorPickerSwatchPrimitive className={cn(SWATCH_FILL, CHIP_SWATCH[step], CHIP_BOX)} />
+      <span className="flex min-w-0 flex-col items-start">
+        {label ? (
+          <span className={cn("max-w-full truncate text-muted-foreground", chipSize(step).text)}>
+            {label}
+          </span>
+        ) : null}
+        <span dir="ltr" className={cn(TRIGGER_TEXT, controlSize(step).text)}>
+          {shown}
+        </span>
+      </span>
+    </>
+  );
+}
 
 type Context = {
   space: Space;
@@ -254,10 +305,10 @@ function grade(ratio: number): "aaa" | "aa" | "aaLarge" | "fail" {
 }
 
 const GRADE_TONE = {
-  aaa: "bg-[color-mix(in_oklab,var(--success)_15%,transparent)] text-(--success)",
-  aa: "bg-[color-mix(in_oklab,var(--success)_15%,transparent)] text-(--success)",
-  aaLarge: "bg-[color-mix(in_oklab,var(--warning)_18%,transparent)] text-(--warning)",
-  fail: "bg-destructive/10 text-destructive",
+  aaa: TONE.success.soft,
+  aa: TONE.success.soft,
+  aaLarge: TONE.warning.soft,
+  fail: TONE.destructive.soft,
 } as const;
 
 // ---------------------------------------------------------------------------------------------
@@ -475,8 +526,8 @@ function ColorPickerSwatch({ className, ...props }: SwatchProps) {
 }
 
 type FieldLookProps = {
-  /** How the field looks: an edge and a light fill, a fill with no edge, or no box. */
-  variant?: FieldVariant;
+  /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box. */
+  variant?: FlatVariant;
   /** Whether the field draws a soft halo around its edge while it has the keyboard focus. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus. */
@@ -495,7 +546,7 @@ function ColorPickerInput({
   ...props
 }: InputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerInputPrimitive
       aria-label={messages.colorInput}
@@ -506,7 +557,7 @@ function ColorPickerInput({
       className={cn(
         fieldClass({
           size: "sm",
-          variant: flatVariant(variant),
+          variant,
           focusRing,
           focusLine,
           fullWidth: true,
@@ -534,7 +585,7 @@ function ColorPickerChannelInput({
   ...props
 }: ChannelInputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerChannelInputPrimitive
       channel={channel}
@@ -544,7 +595,7 @@ function ColorPickerChannelInput({
       className={cn(
         fieldClass({
           size: "sm",
-          variant: flatVariant(variant),
+          variant,
           focusRing,
           focusLine,
           fullWidth: true,
@@ -570,7 +621,7 @@ function ColorPickerEyeDropper({ className, ...props }: EyeDropperProps) {
       aria-label={messages.colorEyeDropper}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon-sm" }),
-        `size-8 bg-foreground/10 [--ok-button-icon:1.125rem] ${OWN_ICON} data-unsupported:hidden`,
+        `size-8 bg-(--ok-fill-2) [--ok-button-icon:1.125rem] ${OWN_ICON} data-unsupported:hidden`,
         className,
       )}
       {...props}
@@ -791,7 +842,9 @@ type ColorPickerProps = RootProps &
     /** Which side of the swatch a popover one opens on, and how it lines up with it. */
     side?: "top" | "bottom" | "start" | "end";
     align?: "start" | "center" | "end";
-    /** How wide the picker is and how tall its area. */
+    /** The height of the swatch of a popover picker, from the control tokens, level with an Input and
+     * a Button. It is also how wide the picker is and how tall its area: `xs` and `sm` are small,
+     * `default` middle, `lg` and above large. */
     size?: Size;
     className?: string;
     /** Parts of your own, to lay the picker out yourself. */
@@ -847,7 +900,8 @@ function ColorPicker({
   ...props
 }: ColorPickerProps) {
   const messages = useMessages();
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const step = fieldStep(size);
   const name = ariaLabel ?? label ?? messages.colorPicker;
   const [own] = React.useState(() => createColorPickerController());
   const picker = controller ?? own;
@@ -931,23 +985,10 @@ function ColorPicker({
         // on the start side, the eye dropper and the button that is done at the end. Its sides have the
         // room the rest of the panel has, so the swatch lines up with the area below it.
         <div
-          className={cn("flex min-h-12 items-center gap-2.5 border-b px-3", HEAD_EDGE[variant])}
+          className={cn("flex items-center px-(--ok-space-inset-sm)", controlSize(step).gap)}
           style={{ minHeight: Math.max(head, 48) }}
         >
-          <ColorPickerSwatch className="size-7 rounded-(--ok-radius-control-sm)" />
-          <span className="flex min-w-0 flex-1 flex-col items-start leading-tight">
-            {label ? (
-              <span className="max-w-full truncate text-[0.65rem] text-muted-foreground">
-                {label}
-              </span>
-            ) : null}
-            <span
-              dir="ltr"
-              className="max-w-full truncate text-[0.6875rem] font-medium tabular-nums"
-            >
-              {shown}
-            </span>
-          </span>
+          <Readout step={step} label={label} shown={shown} />
           <span className="flex items-center gap-1">
             {eyeDropper ? <ColorPickerEyeDropper className={HEAD_BUTTON} /> : null}
             <PopoverClose
@@ -976,7 +1017,7 @@ function ColorPicker({
             data-variant={variant}
             className={cn(
               inputGroupVariants({ size: "default", fullWidth: true }),
-              GROUP_VARIANT[flatVariant(variant)],
+              GROUP_VARIANT[variant],
               fieldFocus("within", variant, { focusRing, focusLine }),
               "flex-nowrap overflow-hidden",
             )}
@@ -1142,24 +1183,17 @@ function ColorPicker({
             disabled={disabled}
             aria-label={name}
             className={cn(
-              TRIGGER_VARIANT[variant],
-              "h-auto min-h-(--ok-control-md) max-w-full justify-start gap-2.5 py-1.5 ps-2 pe-3 text-start",
+              TRIGGER,
+              FIELD_BOX[variant],
+              TRIGGER_MIN[step],
+              controlSize(step).gap,
+              "py-(--ok-chip-room)",
+              // A bare trigger has no side padding; a soft one starts with the room a chip has.
+              variant === "soft" && [controlSize(step).px, "ps-(--ok-chip-room)"],
+              fieldFocus("self", variant, { focusRing, focusLine: true }),
             )}
           >
-            <ColorPickerSwatch className="size-7 rounded-(--ok-radius-control-sm)" />
-            <span className="flex min-w-0 flex-col items-start leading-tight">
-              {label ? (
-                <span className="max-w-full truncate text-[0.65rem] text-muted-foreground">
-                  {label}
-                </span>
-              ) : null}
-              <span
-                dir="ltr"
-                className="max-w-full truncate text-[0.6875rem] font-medium tabular-nums"
-              >
-                {shown}
-              </span>
-            </span>
+            <Readout step={step} label={label} shown={shown} />
           </PopoverTrigger>
           <PopoverContent
             side={side}
@@ -1167,7 +1201,7 @@ function ColorPicker({
             sideOffset={side === "top" || side === "bottom" ? -(head + 2) : 8}
             collisionPadding={8}
             aria-label={name}
-            className={cn(POPUP, POPUP_LOOK_FLAT[variant], depth && LIT_EDGE[variant], SIZE[size])}
+            className={cn(POPUP, SIZE[size])}
           >
             {panel}
           </PopoverContent>
@@ -1202,7 +1236,7 @@ function Contrast({
   const earned = grade(ratio);
   const shown = ratio.toFixed(2);
   return (
-    <div className="flex items-center gap-2 rounded-(--ok-radius-control) bg-foreground/5 p-1.5 text-sm">
+    <div className="flex items-center gap-2 rounded-(--ok-radius-control) bg-(--ok-fill-1) p-1.5 text-sm">
       <span
         aria-hidden="true"
         className="grid size-6 shrink-0 place-items-center rounded-(--ok-radius-control-sm) text-xs font-semibold ring-1 ring-foreground/15 ring-inset"

@@ -4,10 +4,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { Button } from "../../registry/okui/components/button";
 import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "../../registry/okui/components/select";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { Toggle } from "../../registry/okui/components/toggle";
-import { controlSize, type ControlSize } from "../../registry/okui/lib/control";
+import { chipSize, controlSize, rowSize, type ControlSize } from "../../registry/okui/lib/control";
 
 // The button family and Segmented are the users of the control size bundle (`controlSize`, rule 2 of
 // docs/design-system.md): every size takes its height, padding, gap, icon and text from
@@ -343,6 +349,150 @@ describe("Textarea", () => {
       const classes = classesOf(renderToStaticMarkup(<Textarea size={prop} aria-label="Note" />));
       for (const name of [px, ...text.split(" ")]) {
         expect(classes, `${prop}: ${name}`).toContain(name);
+      }
+    }
+  });
+});
+
+describe("Select trigger", () => {
+  type SelectSize = NonNullable<Parameters<typeof Select>[0]["size"]>;
+  const SELECT_SIZES: [prop: SelectSize, size: ControlSize][] = [
+    ["xs", "xs"],
+    ["sm", "sm"],
+    ["default", "md"],
+    ["lg", "lg"],
+    ["xl", "xl"],
+    ["2xl", "2xl"],
+  ];
+  const field = (size: SelectSize, props: Record<string, unknown> = {}) =>
+    renderToStaticMarkup(
+      <Select size={size} defaultValue="a" {...props}>
+        <SelectTrigger aria-label="Role" />
+        <SelectContent>
+          <SelectItem value="a">A</SelectItem>
+          <SelectItem value="b">B</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+  const combobox = (size: SelectSize, props: Record<string, unknown> = {}) =>
+    renderToStaticMarkup(
+      <Select
+        combobox
+        size={size}
+        items={[
+          { value: "a", label: "A" },
+          { value: "b", label: "B" },
+        ]}
+        {...props}
+      >
+        <SelectTrigger aria-label="Role" />
+        <SelectContent />
+      </Select>,
+    );
+  /** The classes of every tag of some markup that has a `data-slot`, one list each. */
+  const slotted = (html: string, slot: string) =>
+    (html.match(/<[a-z]+ [^>]*>/g) ?? [])
+      .filter((tag) => tag.includes(`data-slot="${slot}"`))
+      .map((tag) => classesOf(tag));
+
+  test("a soft field holds the whole bundle of its control size, so it lines up with a Button", () => {
+    for (const [prop, size] of SELECT_SIZES) {
+      const { height, px, gap, text } = controlSize(size);
+      for (const html of [field(prop), combobox(prop)]) {
+        const [classes] = slotted(html, "select-field");
+        for (const name of [height, px, gap, ...text.split(" ")]) {
+          expect(classes, `${prop}: ${name}`).toContain(name);
+        }
+      }
+    }
+  });
+
+  test("a bare field has the bundle's height, gap and text but no side padding", () => {
+    for (const [prop, size] of SELECT_SIZES) {
+      const { height, gap, text } = controlSize(size);
+      for (const html of [field(prop, { variant: "bare" }), combobox(prop, { variant: "bare" })]) {
+        const [classes] = slotted(html, "select-field");
+        for (const name of [height, gap, ...text.split(" ")]) {
+          expect(classes, `${prop}: ${name}`).toContain(name);
+        }
+        expect(
+          classes!.filter((name) => /^px-/.test(name)),
+          prop,
+        ).toEqual([]);
+      }
+    }
+  });
+
+  test("the handles the parts read point at the same size's height, padding and icon", () => {
+    for (const [prop, size] of SELECT_SIZES) {
+      const html = field(prop);
+      expect(html, prop).toContain(`[--ok-select-field:var(--ok-control-${size})]`);
+      expect(html, prop).toContain(`[--ok-select-px:var(--ok-control-${size}-px)]`);
+      expect(html, prop).toContain(`[--ok-select-icon:var(--ok-control-${size}-icon)]`);
+    }
+  });
+
+  test("no size writes a height, a side padding or a font size of its own", () => {
+    for (const [prop] of SELECT_SIZES) {
+      for (const variant of ["soft", "bare"] as const) {
+        for (const html of [field(prop, { variant }), combobox(prop, { variant })]) {
+          const [classes] = slotted(html, "select-field");
+          expect(
+            classes!.filter((name) => OWN.test(name)),
+            `${variant} ${prop}`,
+          ).toEqual([]);
+        }
+      }
+    }
+  });
+
+  test("a field of chips is the control's height with the chip room around one row of chips", () => {
+    for (const [prop, size] of SELECT_SIZES) {
+      const html = combobox(prop, { multiple: true, defaultValue: ["a", "b"] });
+      const [classes] = slotted(html, "select-field");
+      // One row of chips is exactly the control's height: its minimum is the control token, and the
+      // room around the chips is the chip's, so the chip has the same space above and below.
+      expect(classes, prop).toContain("min-h-(--ok-select-field)");
+      expect(classes, prop).toContain("h-auto");
+      expect(classes, prop).toContain("p-(--ok-chip-room)");
+      expect(html, prop).toContain(`[--ok-select-field:var(--ok-control-${size})]`);
+      expect(classes, prop).not.toContain(controlSize(size).height);
+      const chips = slotted(html, "combobox-chip");
+      expect(chips, prop).toHaveLength(2);
+      const chip = chipSize(size);
+      for (const one of chips) {
+        for (const name of [chip.height, ...chip.text.split(" "), "rounded-inner"]) {
+          expect(one, `${prop}: ${name}`).toContain(name);
+        }
+      }
+      for (const remove of slotted(html, "combobox-chip-remove")) {
+        expect(remove, prop).toContain(chip.remove);
+      }
+      const [input] = slotted(html, "combobox-input");
+      expect(input, prop).toContain(chip.height);
+    }
+  });
+
+  test("a bare field of chips keeps the room above and below only", () => {
+    const [classes] = slotted(
+      combobox("default", { multiple: true, defaultValue: ["a"], variant: "bare" }),
+      "select-field",
+    );
+    expect(classes).toContain("py-(--ok-chip-room)");
+    expect(classes).not.toContain("p-(--ok-chip-room)");
+  });
+
+  test("the open list's rows are the row ladder's rung of the field's size", () => {
+    for (const [prop, size] of SELECT_SIZES) {
+      const row = rowSize(size);
+      const html = field(prop, { defaultOpen: true });
+      const rows = slotted(html, "select-item");
+      expect(rows, prop).toHaveLength(2);
+      for (const classes of rows) {
+        for (const name of [row.height, row.px, row.gap, row.icon, ...row.text.split(" ")]) {
+          expect(classes, `${prop}: ${name}`).toContain(name);
+        }
+        expect(classes, prop).toContain("rounded-inner");
       }
     }
   });

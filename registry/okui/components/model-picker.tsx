@@ -18,14 +18,29 @@ import { Icon } from "@/components/okui/icon";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/okui/popover";
 import { Segmented } from "@/components/okui/segmented";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { fieldStep, LIST_BODY, rowSize } from "@/lib/okui/control";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronsUpDownIcon } from "@/lib/okui/icons/chevrons-up-down";
 import { cn } from "@/lib/utils";
+
+// Component tokens (rule 13): the picker declares none. Its trigger is a Button, which sets its own
+// `--ok-button-*` handles from `size`, and its rows read the row ladder (`--ok-row-*`) through
+// `rowSize()` and the fill steps of a list row, so nothing here needs a var of its own.
 
 // Which model a chat talks to, and how hard it thinks. A button with the model's name opens a panel
 // with a search over the models, grouped by who makes them, each with what it can do as badges; an
 // effort control sits under the list when the models have levels. It decides nothing and calls no
 // model: you pass the list and keep the choice.
+
+// A row of the list: the row ladder's height and the control size's text and icon come from
+// `rowSize()`. It rounds by what is left of the panel's corner (`LIST_BODY` sets the two numbers),
+// the highlight is a fill step, and the chosen model steps one deeper with its name at weight 500,
+// beside its check, which carries the 3:1 mark.
+const ITEM = [
+  "rounded-inner py-(--ok-space-stack-xs)",
+  "data-highlighted:bg-(--ok-fill-2) data-highlighted:text-foreground",
+  "data-selected:bg-(--ok-fill-1) data-selected:font-medium data-selected:data-highlighted:bg-(--ok-fill-3)",
+].join(" ");
 
 type ModelOption = {
   /** What `onValueChange` receives. Must be unique. */
@@ -44,6 +59,9 @@ type ModelOption = {
 type EffortOption = string | { value: string; label?: string };
 
 type ModelPickerProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> & {
+  /** Height of the button from the control tokens, level with a Button of the same size. The rows
+   * of the list follow it: `xs` and `sm` read the 28px row, `default` 32px, `lg` and above 36px. */
+  size?: "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
   models: readonly ModelOption[];
   /** The id of the chosen model. */
   value?: string;
@@ -82,6 +100,7 @@ function ModelPicker({
   onEffortChange,
   disabled,
   align = "start",
+  size = "sm",
   className,
   ...props
 }: ModelPickerProps) {
@@ -102,6 +121,7 @@ function ModelPicker({
     if (group) group.models.push(model);
     else groups.push({ provider: model.provider, models: [model] });
   }
+  const row = rowSize(fieldStep(size));
   const names = messages.modelPicker.efforts as Record<string, string>;
 
   function choose(id: string) {
@@ -119,20 +139,20 @@ function ModelPicker({
           render={
             <Button
               variant="ghost"
-              size="sm"
+              size={size}
               agentConfirm={false}
               disabled={disabled}
               aria-label={
                 current ? messages.modelPicker.label(current.name) : messages.modelPicker.choose
               }
-              className="max-w-64 gap-1.5 text-muted-foreground"
+              className="max-w-64 text-muted-foreground"
             />
           }
         >
-          <span aria-hidden className="min-w-0 truncate" dir="auto">
+          <span className="min-w-0 truncate" dir="auto">
             {current?.name ?? messages.modelPicker.choose}
           </span>
-          <Icon icon={ChevronsUpDownIcon} aria-hidden className="size-3.5 shrink-0" />
+          <Icon icon={ChevronsUpDownIcon} aria-hidden className="shrink-0" />
         </PopoverTrigger>
         <PopoverContent className="w-80 gap-0 p-0" align={align}>
           <Command variant="bare" onAction={(action) => choose(String(action))}>
@@ -141,7 +161,7 @@ function ModelPicker({
               placeholder={messages.modelPicker.search}
             />
             <CommandEmpty />
-            <CommandList className="max-h-72">
+            <CommandList className={cn("max-h-72", LIST_BODY)}>
               {groups.map((group) => (
                 <CommandGroup key={group.provider}>
                   <CommandGroupLabel>{group.provider}</CommandGroupLabel>
@@ -151,6 +171,8 @@ function ModelPicker({
                       value={model.id}
                       label={`${model.name} ${model.provider}`}
                       disabled={model.disabled}
+                      data-selected={model.id === chosen ? "" : undefined}
+                      className={cn(ITEM, row.height, row.px, row.gap, row.icon, row.text)}
                     >
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span dir="auto" className="truncate">
@@ -171,7 +193,7 @@ function ModelPicker({
                         </Badge>
                       ))}
                       {model.id === chosen ? (
-                        <Icon icon={CheckIcon} aria-hidden className="size-4 shrink-0" />
+                        <Icon icon={CheckIcon} aria-hidden className="shrink-0" />
                       ) : null}
                     </CommandItem>
                   ))}
@@ -180,7 +202,7 @@ function ModelPicker({
             </CommandList>
           </Command>
           {levels.length > 0 ? (
-            <div className="flex items-center justify-between gap-3 bg-secondary/60 px-3 py-2">
+            <div className="flex items-center justify-between gap-(--ok-space-stack-md) border-t border-border px-(--ok-space-inset-sm) py-(--ok-space-stack-sm)">
               <span className="ok-text text-sm text-muted-foreground">
                 {messages.modelPicker.effort}
               </span>

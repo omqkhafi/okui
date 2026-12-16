@@ -12,14 +12,14 @@ const people = [
   { value: "tomasz", label: "Tomasz Wójcik" },
 ];
 
-// `variant` is set once on the TriggerMenu and draws both the field and the list that opens from it,
-// as it does on every field: `outline` is the edge and a light fill, `soft` a fill with no edge,
-// and `bare` the text alone. `focusRing` adds the soft halo while the field has the keyboard focus.
+// `variant` is set once on the TriggerMenu and draws the field: `soft` is a fill with no edge and
+// `bare` the text alone. The list that opens is the same for both. `focusRing` adds the soft halo
+// while the field has the keyboard focus.
 export default function TriggerMenuVariantsExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      {(["outline", "soft", "bare"] as const).map((variant) => (
+      {(["soft", "bare"] as const).map((variant) => (
         <div key={variant} className="flex flex-col gap-2">
           <Label htmlFor={`trigger-menu-${variant}`}>{variant}</Label>
           <TriggerMenu

@@ -35,10 +35,26 @@ describe("ModelPicker", () => {
     expect(html(<ModelPicker models={MODELS} value="zzz" />)).toContain(en.modelPicker.choose);
   });
 
-  test("the visible name is not read twice and the button can be turned off", () => {
+  test("the name is the button's label, the visible name stays readable, and it can be turned off", () => {
     const out = html(<ModelPicker models={MODELS} defaultValue="a" disabled />);
-    expect(out).toMatch(/<span[^>]*aria-hidden="true"[^>]*>Atlas Large/);
+    expect(out).toContain(`aria-label="${en.modelPicker.label("Atlas Large")}"`);
+    expect(out).not.toMatch(/<span[^>]*aria-hidden[^>]*>Atlas Large/);
     expect(out).toMatch(/ disabled=""/);
+  });
+
+  test("the button takes the size of a field, 28px by default", () => {
+    expect(html(<ModelPicker models={MODELS} />)).toContain("h-(--ok-control-sm)");
+    for (const [size, token] of [
+      ["xs", "xs"],
+      ["default", "md"],
+      ["lg", "lg"],
+      ["xl", "xl"],
+      ["2xl", "2xl"],
+    ] as const) {
+      expect(html(<ModelPicker models={MODELS} size={size} />)).toContain(
+        `h-(--ok-control-${token})`,
+      );
+    }
   });
 
   test("the button is not marked for a person to confirm", () => {

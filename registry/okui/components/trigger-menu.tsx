@@ -29,17 +29,28 @@ import * as React from "react";
 import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
-import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
+import { type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
+import {
+  controlSize,
+  fieldStep,
+  LIST_BODY,
+  LIST_ROW,
+  LIST_SURFACE,
+  rowSize,
+} from "@/lib/okui/control";
 import { searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 
-// What the root hands down: the look of the field and of the list, set once on the TriggerMenu.
-// A part can still say otherwise for itself.
-type Look = { variant?: FieldVariant; focusRing?: boolean; size?: Size };
+// Component tokens (rule 13): none of its own. The list is the overlay level (`LIST_SURFACE`), its rows
+// the row ladder's (`rowSize`) of the field's size, and the one thing it sets is the duration of the
+// popup, the menu's.
+
+// What the root hands down: the look of the field and the size of the field and of the rows, set once
+// on the TriggerMenu. A part can still say otherwise for itself. The list has no look of its own.
+type Look = { variant?: FlatVariant; focusRing?: boolean; size?: Size };
 
 const LookContext = React.createContext<Look>({});
 
@@ -48,8 +59,8 @@ const LookContext = React.createContext<Look>({});
 // ---------------------------------------------------------------------------------------------
 
 type TriggerMenuProps<T = string> = Omit<TriggerMenuPrimitiveProps<T>, "container"> & {
-  /** The look of the field and of the list that opens from it: `outline`, `soft` (default), `bare`. */
-  variant?: FieldVariant;
+  /** The look of the field: `soft` (default), a fill with no edge, or `bare`, no box. The list that opens from it looks the same whatever it is. */
+  variant?: FlatVariant;
   /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
   focusRing?: boolean;
   /** The height of the field and of the rows of the list. `default` unless set. */
@@ -127,7 +138,7 @@ type TriggerMenuInputProps = Omit<
   /** The height. Taken from the TriggerMenu when omitted. */
   size?: Size;
   /** The look. Taken from the TriggerMenu, then from a `FieldLookProvider`, when omitted. */
-  variant?: FieldVariant;
+  variant?: FlatVariant;
   /** Shows the soft focus halo. Taken from the TriggerMenu when omitted. Off by default. */
   focusRing?: boolean;
   /** Fills the width of its container. Omitted, it is `20rem` wide. */
@@ -160,7 +171,7 @@ function TriggerMenuInput({
   const field = multiline ? (
     <Textarea
       size={size}
-      variant={flatVariant(variant)}
+      variant={variant}
       focusRing={focusRing}
       fullWidth={fullWidth}
       alwaysLeft={alwaysLeft}
@@ -169,7 +180,7 @@ function TriggerMenuInput({
   ) : (
     <Input
       size={size}
-      variant={flatVariant(variant)}
+      variant={variant}
       focusRing={focusRing}
       fullWidth={fullWidth}
       className={className}
@@ -182,22 +193,21 @@ function TriggerMenuInput({
 // The list.
 // ---------------------------------------------------------------------------------------------
 
+// The row ladder rung of the field's size: what a row, a heading and a message are made of.
+const useRow = () => rowSize(fieldStep(React.useContext(LookContext).size));
+
 // The box. It opens from the caret, so it has no width of its own: it is as wide as its widest
-// suggestion between a minimum and a maximum. Its radius is the surface's, and a row's is that
-// minus the padding, the nested radius. Foundation's `ok-popup` moves it over --ok-dur-menu, which
-// is a fade alone under reduced motion.
-const POPUP = [
-  "group/popup ok-popup ok-text m-0 min-w-48 max-w-[min(24rem,calc(100vw-1rem))] max-h-[min(var(--available-height),18rem)] overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-(--ok-tm-pad) text-sm whitespace-normal text-popover-foreground shadow-md outline-none",
-  "[--ok-edge:var(--border-strong,var(--border))] [--ok-tm-pad:0.25rem] [--ok-tm-inset:2.125rem] [--ok-popup-duration:var(--ok-dur-menu)]",
-].join(" ");
+// suggestion between a minimum and a maximum. It is the overlay level (`LIST_SURFACE`, the surface of
+// a Popover), and foundation's `ok-popup` moves it over --ok-dur-menu, which is a fade alone under
+// reduced motion. The scrolling is the list's, so the panel keeps its corners.
+const POPUP =
+  "flex min-w-48 flex-col overflow-hidden outline-none sm:max-w-sm [--ok-popup-duration:var(--ok-dur-menu)]";
 
 type TriggerMenuContentProps = Omit<
   React.ComponentProps<typeof TriggerMenuContentPrimitive>,
   "className"
 > & {
   className?: string;
-  /** The look of the list. Taken from the TriggerMenu when omitted. */
-  variant?: FieldVariant;
 };
 
 /**
@@ -209,7 +219,6 @@ type TriggerMenuContentProps = Omit<
  */
 function TriggerMenuContent({
   className,
-  variant: ownVariant,
   side = "bottom",
   align = "start",
   sideOffset = 6,
@@ -217,17 +226,14 @@ function TriggerMenuContent({
   children,
   ...props
 }: TriggerMenuContentProps) {
-  const look = React.useContext(LookContext);
-  const { variant, depth } = useFieldLook({ variant: ownVariant ?? look.variant });
   return (
     <TriggerMenuContentPrimitive
       side={side}
       align={align}
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
-      data-variant={variant}
       {...props}
-      className={cn(POPUP, POPUP_LOOK_FLAT[variant], depth && LIT_EDGE[variant], className)}
+      className={cn(LIST_SURFACE, POPUP, className)}
     >
       {children ?? <TriggerMenuList />}
     </TriggerMenuContentPrimitive>
@@ -251,7 +257,8 @@ function TriggerMenuList({ className, children, ...props }: TriggerMenuListProps
     <TriggerMenuListPrimitive
       {...props}
       className={cn(
-        "group/list outline-none transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) aria-busy:opacity-60",
+        LIST_BODY,
+        "group/list min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none max-h-72 transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) aria-busy:opacity-60",
         className,
       )}
     >
@@ -263,24 +270,14 @@ function TriggerMenuList({ className, children, ...props }: TriggerMenuListProps
   );
 }
 
-// A row. The highlighted one is filled and a disabled one dims; focus never moves into the list,
-// so there is no focus ring to draw. A row with no icon lines up with the ones that have one.
-const ROW = [
-  "relative flex cursor-default items-center gap-2 rounded-[calc(var(--ok-radius-surface)-var(--ok-tm-pad))] px-2.5 py-1.5 text-start outline-none select-none",
-  "data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/popup:data-highlighted:bg-foreground/10 group-data-[variant=soft]/popup:data-highlighted:text-foreground",
-  "data-disabled:opacity-50",
-  "group-data-has-icons/list:[&:not([data-has-icon])]:ps-(--ok-tm-inset)",
-  "[&_svg]:size-4 [&_svg]:shrink-0",
-].join(" ");
-
-// The height and the text of a row follow the size of the field, as in the list of an Input.
-const ROW_SIZE: Record<Size, string> = {
-  xs: "min-h-7 text-xs",
-  sm: "min-h-8 text-sm",
-  default: "min-h-9 text-sm",
-  lg: "min-h-10 text-sm",
-  xl: "min-h-11 text-base",
-  "2xl": "min-h-12 text-lg",
+// A row. The highlighted one is a fill step and a disabled one dims; focus never moves into the list,
+// so there is no focus ring to draw. A row with no icon lines up with the ones that have one: it
+// keeps what an icon and its gap take, which is the rung's.
+const ROW = "[&_svg]:shrink-0";
+const ALIGN: Record<ReturnType<typeof rowSize>["rung"], string> = {
+  sm: "group-data-has-icons/list:[&:not([data-has-icon])]:ps-[calc(var(--ok-control-sm-px)+var(--ok-control-sm-icon)+var(--ok-control-sm-gap))]",
+  md: "group-data-has-icons/list:[&:not([data-has-icon])]:ps-[calc(var(--ok-control-md-px)+var(--ok-control-md-icon)+var(--ok-control-md-gap))]",
+  lg: "group-data-has-icons/list:[&:not([data-has-icon])]:ps-[calc(var(--ok-control-lg-px)+var(--ok-control-lg-icon)+var(--ok-control-lg-gap))]",
 };
 
 type TriggerMenuItemProps = Omit<
@@ -298,11 +295,21 @@ type TriggerMenuItemProps = Omit<
  * something else with `details.insert()`.
  */
 function TriggerMenuItem({ className, ...props }: TriggerMenuItemProps) {
-  const { size } = React.useContext(LookContext);
+  const row = useRow();
   return (
     <TriggerMenuItemPrimitive
       {...props}
-      className={cn(ROW, ROW_SIZE[size ?? "default"], className)}
+      className={cn(
+        LIST_ROW,
+        ROW,
+        row.height,
+        row.px,
+        row.gap,
+        row.text,
+        row.icon,
+        ALIGN[row.rung],
+        className,
+      )}
     />
   );
 }
@@ -319,10 +326,7 @@ function TriggerMenuItemIcon({
   return (
     <TriggerMenuItemIconPrimitive
       {...props}
-      className={cn(
-        "inline-flex shrink-0 text-muted-foreground [&_svg]:size-4",
-        className as string,
-      )}
+      className={cn("inline-flex shrink-0 text-muted-foreground", className as string)}
     />
   );
 }
@@ -336,7 +340,11 @@ function TriggerMenuItemHint({ className, ...props }: React.ComponentProps<"span
     <span
       data-slot="trigger-menu-item-hint"
       {...props}
-      className={cn("ms-auto ps-3 text-xs whitespace-nowrap text-muted-foreground", className)}
+      className={cn(
+        "ms-auto ps-3 whitespace-nowrap text-muted-foreground",
+        controlSize("xs").text,
+        className,
+      )}
     />
   );
 }
@@ -351,11 +359,15 @@ function TriggerMenuGroupLabel({
   className,
   ...props
 }: React.ComponentProps<typeof TriggerMenuGroupLabelPrimitive>) {
+  const row = useRow();
   return (
     <TriggerMenuGroupLabelPrimitive
       {...props}
       className={cn(
-        "ok-text px-2.5 py-1.5 text-xs font-medium text-muted-foreground",
+        "ok-text flex items-center font-medium text-muted-foreground",
+        row.height,
+        row.px,
+        controlSize("xs").text,
         className as string,
       )}
     />
@@ -370,7 +382,7 @@ function TriggerMenuSeparator({
   return (
     <TriggerMenuSeparatorPrimitive
       {...props}
-      className={cn("-mx-(--ok-tm-pad) my-1 h-px bg-border", className as string)}
+      className={cn("-mx-(--ok-space-stack-xs) my-1 h-px bg-border", className as string)}
     />
   );
 }
@@ -387,10 +399,17 @@ type TriggerMenuEmptyProps = Omit<
  */
 function TriggerMenuEmpty({ className, children, ...props }: TriggerMenuEmptyProps) {
   const messages = useMessages();
+  const row = useRow();
   return (
     <TriggerMenuEmptyPrimitive
       {...props}
-      className={cn("px-3 py-4 text-center text-sm text-muted-foreground empty:hidden", className)}
+      className={cn(
+        "flex items-center justify-center text-center text-muted-foreground empty:hidden",
+        row.height,
+        row.px,
+        row.text,
+        className,
+      )}
     >
       {children ??
         ((state: { empty: boolean; loading: boolean }) =>
@@ -421,11 +440,14 @@ function TriggerMenuStatus({
   ...props
 }: TriggerMenuStatusProps) {
   const messages = useMessages();
+  const row = useRow();
   return (
     <TriggerMenuStatusPrimitive
       {...props}
       className={cn(
-        visible ? "px-2.5 py-1.5 text-xs text-muted-foreground empty:hidden" : "sr-only",
+        visible
+          ? cn(row.px, controlSize("xs").text, "py-1 text-muted-foreground empty:hidden")
+          : "sr-only",
         className,
       )}
     >

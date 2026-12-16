@@ -73,7 +73,7 @@ describe("TriggerMenu on the server (the real UI SDK)", () => {
     expect(own).toContain('data-variant="bare"');
   });
 
-  test("a provider sets the look, and an unnamed look is outline without a halo", () => {
+  test("a provider sets the look, and an unnamed look is soft without a halo", () => {
     const wrapped = server(
       <FieldLookProvider variant="soft" focusRing>
         {basic()}
@@ -193,16 +193,19 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/(^|[\s"'`:])(ml|mr|pl|pr)-/);
     expect(source).not.toMatch(/text-(left|right)|rounded-[lr]\b|border-[lr]\b/);
     expect(source).toContain("ms-auto");
-    expect(source).toContain("ps-(--ok-tm-inset)");
-    expect(source).toContain("text-start");
+    expect(source).toContain("group-data-has-icons/list:[&:not([data-has-icon])]:ps-");
+    expect(readFileSync("registry/okui/lib/control.ts", "utf8")).toContain("text-start");
   });
 
   test("every radius comes from a token, and a row's is the nested one", () => {
     expect(source).not.toMatch(/rounded-(none|sm|md|lg|xl|2xl|full)\b/);
     expect(source).not.toMatch(/rounded-[a-z]+-(none|sm|md|lg|xl)\b/);
     expect(source).not.toMatch(/rounded-\[\d/);
-    expect(source).toContain("rounded-(--ok-radius-surface)");
-    expect(source).toContain("rounded-[calc(var(--ok-radius-surface)-var(--ok-tm-pad))]");
+    // The panel's corner is the overlay surface's, and a row's is the nested one, from the numbers the body sets.
+    expect(source).toContain("LIST_SURFACE");
+    expect(source).toContain("LIST_BODY");
+    expect(source).not.toMatch(/rounded-\[calc/);
+    expect(readFileSync("registry/okui/lib/control.ts", "utf8")).toContain("rounded-inner");
   });
 
   test("colors are theme tokens, not literals", () => {
@@ -216,15 +219,14 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/from "motion/);
   });
 
-  test("the list follows the variant of the field, as a Select's does", () => {
-    // The three looks of the list are the shared popup map's, without the shadow `soft` lifts to.
-    expect(source).toContain("POPUP_LOOK_FLAT[variant]");
-    expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{\s*\.\.\.POPUP_LOOK,\s*soft: `border-transparent \$\{FLOATING_FILL\}`/,
+  test("the list is the overlay surface and looks the same whatever the variant of the field", () => {
+    expect(source).toContain("LIST_SURFACE");
+    expect(source).toContain("LIST_ROW");
+    expect(source).toContain("rowSize(");
+    // No look of its own: no popup map, no lit edge, no variant on the list.
+    expect(source).not.toMatch(
+      /POPUP_LOOK|LIT_EDGE|useFieldLook|data-variant=\{variant\}|group-data-\[variant/,
     );
-    expect(source).toContain("data-variant={variant}");
-    expect(source).toContain("useFieldLook({ variant: ownVariant ?? look.variant })");
-    expect(source).toContain("group-data-[variant=soft]/popup");
   });
 
   test("it is built on the Textarea and the Input, and draws icons through Icon", () => {
