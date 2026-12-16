@@ -208,3 +208,21 @@ const CONTROL_SIZE: Record<ControlSize, ControlBundle> = {
 export function controlSize(size: ControlSize) {
   return CONTROL_SIZE[size];
 }
+
+const LADDER: readonly ControlSize[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
+
+/** The control size of a field's `size` prop, where `default` is `md`. */
+export function fieldStep(
+  size: "xs" | "sm" | "default" | "lg" | "xl" | "2xl" | undefined,
+): ControlSize {
+  return size === undefined || size === "default" ? "md" : size;
+}
+
+/**
+ * The control size `steps` rungs below `size` on the ladder, held at `xs`. The parts inside a field
+ * (a chip, a stepper, a reveal button, a country trigger) are two sizes below it, so each sits with
+ * the same room around it at every size: a `md` field (32px) holds an `xs` part (24px).
+ */
+export function controlBelow(size: ControlSize, steps = 2): ControlSize {
+  return LADDER[Math.max(0, LADDER.indexOf(size) - steps)]!;
+}

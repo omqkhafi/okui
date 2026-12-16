@@ -3,6 +3,7 @@
 
 import * as React from "react";
 
+import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
@@ -14,7 +15,7 @@ import { CopyIcon } from "@/lib/okui/icons/copy";
 import { EyeIcon } from "@/lib/okui/icons/eye";
 import { EyeOffIcon } from "@/lib/okui/icons/eye-off";
 import { MagicWandIcon } from "@/lib/okui/icons/magic-wand";
-import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
+import { controlSize, fieldStep, type ControlSize } from "@/lib/okui/control";
 import {
   followsRule,
   randomPassword,
@@ -100,17 +101,62 @@ const has = (node: React.ReactNode) => node !== undefined && node !== null && no
 // The part of the password that shows while the button is hovered: the last third.
 const PEEK = 1 / 3;
 
-const BUTTON =
-  "ok-press ok-focus-ring ok-hover inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
+// The buttons and marks at the end of the field are two control sizes below the field (a `md` field
+// of 32px holds an `xs` part of 24px), so each keeps the same room around it at every size. Held at
+// `xs`: a field of 24px or 28px holds the smallest part there is. Component tokens (rule 13), set on
+// the end of the field where the parts are, written in full so Tailwind finds each class:
+//   --ok-password-input-field   the height of the field, its control size
+//   --ok-password-input-part    the height and the width of a button or a mark inside it
+const PART: Record<
+  ControlSize,
+  { tokens: string; button: "icon-xs" | "icon-sm" | "icon" | "icon-lg" }
+> = {
+  xs: {
+    tokens:
+      "[--ok-password-input-field:var(--ok-control-xs)] [--ok-password-input-gap:var(--ok-control-xs-gap)] [--ok-password-input-icon:var(--ok-control-xs-icon)] [--ok-password-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  sm: {
+    tokens:
+      "[--ok-password-input-field:var(--ok-control-sm)] [--ok-password-input-gap:var(--ok-control-sm-gap)] [--ok-password-input-icon:var(--ok-control-sm-icon)] [--ok-password-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  md: {
+    tokens:
+      "[--ok-password-input-field:var(--ok-control-md)] [--ok-password-input-gap:var(--ok-control-md-gap)] [--ok-password-input-icon:var(--ok-control-md-icon)] [--ok-password-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  lg: {
+    tokens:
+      "[--ok-password-input-field:var(--ok-control-lg)] [--ok-password-input-gap:var(--ok-control-lg-gap)] [--ok-password-input-icon:var(--ok-control-lg-icon)] [--ok-password-input-part:var(--ok-control-sm)]",
+    button: "icon-sm",
+  },
+  xl: {
+    tokens:
+      "[--ok-password-input-field:var(--ok-control-xl)] [--ok-password-input-gap:var(--ok-control-xl-gap)] [--ok-password-input-icon:var(--ok-control-xl-icon)] [--ok-password-input-part:var(--ok-control-md)]",
+    button: "icon",
+  },
+  "2xl": {
+    tokens:
+      "[--ok-password-input-field:var(--ok-control-2xl)] [--ok-password-input-gap:var(--ok-control-2xl-gap)] [--ok-password-input-icon:var(--ok-control-2xl-icon)] [--ok-password-input-part:var(--ok-control-lg)]",
+    button: "icon-lg",
+  },
+};
+
+// The parts sit the same room from the end edge as from the top and the bottom: half of what the
+// field has over the part. The field keeps its own gap and the suffix's before them, so that much is
+// taken back.
+const END_ROOM =
+  "me-[calc((var(--ok-password-input-field)-var(--ok-password-input-part))/2-var(--ok-password-input-gap)*2)]";
+
+const MARK =
+  "inline-flex size-(--ok-password-input-part) shrink-0 items-center justify-center text-muted-foreground";
+
+// The button of a part: quiet ink that comes to full ink under the pointer.
+const BUTTON = "text-muted-foreground hover:text-foreground";
 
 // The meter fills one more segment per level, in a color that warms as it goes.
-const LEVEL_COLOR = [
-  "",
-  "bg-destructive",
-  "bg-[var(--warning,var(--muted-foreground))]",
-  "bg-[var(--success,var(--foreground))]/70",
-  "bg-[var(--success,var(--foreground))]",
-];
+const LEVEL_COLOR = ["", "bg-destructive", "bg-warning", "bg-success/70", "bg-success"];
 
 /**
  * A password field. It shows what is typed on request, warns about Caps Lock, and can show how
@@ -270,38 +316,35 @@ function PasswordInput({
         Boolean(generate)));
   const inactive = Boolean(disabled || readOnly);
 
+  const step = fieldStep(size);
+  const part = PART[step];
   const group = (
     <span
-      className="pointer-events-auto flex items-center gap-0.5"
-      // Nothing follows the buttons, so they sit the same space from the edge as a button at the
-      // start of a field does.
-      style={endButtonsMargin(size)}
+      // Nothing follows the buttons, so they sit the same space from the edge as from the top.
+      className={cn("pointer-events-auto flex items-center gap-(--ok-space-stack-xs)", END_ROOM)}
     >
       {capsLockWarning && caps ? (
-        <span
-          aria-hidden="true"
-          title={messages.capsLockOn}
-          className="inline-flex size-6 items-center justify-center text-muted-foreground"
-        >
-          <Icon icon={ArrowUpIcon} className="size-4" />
+        <span aria-hidden="true" title={messages.capsLockOn} className={MARK}>
+          <Icon icon={ArrowUpIcon} className="size-(--ok-password-input-icon)" />
         </span>
       ) : null}
       {matched ? (
         <span
           aria-hidden="true"
           title={messages.passwordMatches}
-          className="inline-flex size-6 items-center justify-center text-[var(--success,currentColor)]"
+          className={cn(MARK, "text-success")}
         >
-          <Icon icon={CheckIcon} className="size-4" />
+          <Icon icon={CheckIcon} className="size-(--ok-password-input-icon)" />
         </span>
       ) : null}
       {generate ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size={part.button}
           aria-label={messages.generatePassword}
           title={messages.generatePassword}
           disabled={inactive}
-          style={squareButtonStyle(size)}
           className={BUTTON}
           onPointerDown={(event) => event.preventDefault()}
           onClick={() => {
@@ -310,16 +353,17 @@ function PasswordInput({
             setShown(true);
           }}
         >
-          <Icon icon={MagicWandIcon} className="size-4" />
-        </button>
+          <Icon icon={MagicWandIcon} />
+        </Button>
       ) : null}
       {copyable ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size={part.button}
           aria-label={copied ? messages.copiedPassword : messages.copyPassword}
           title={copied ? messages.copiedPassword : messages.copyPassword}
           disabled={disabled || text === ""}
-          style={squareButtonStyle(size)}
           className={BUTTON}
           onPointerDown={(event) => event.preventDefault()}
           onClick={() => {
@@ -329,17 +373,18 @@ function PasswordInput({
             });
           }}
         >
-          <Icon icon={copied ? CheckIcon : CopyIcon} className="size-4" />
-        </button>
+          <Icon icon={copied ? CheckIcon : CopyIcon} />
+        </Button>
       ) : null}
       {revealable ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size={part.button}
           aria-label={messages.showPassword}
           title={messages.showPassword}
           aria-pressed={shown}
           disabled={disabled}
-          style={squareButtonStyle(size)}
           className={BUTTON}
           // The field keeps the focus and its caret.
           onPointerDown={(event) => event.preventDefault()}
@@ -355,8 +400,8 @@ function PasswordInput({
             setShown((now) => !now);
           }}
         >
-          <Icon icon={shown ? EyeOffIcon : EyeIcon} className="size-4" />
-        </button>
+          <Icon icon={shown ? EyeOffIcon : EyeIcon} />
+        </Button>
       ) : null}
     </span>
   );
@@ -367,7 +412,7 @@ function PasswordInput({
     revealable ||
     Boolean(generate) ||
     copyable ? (
-      <span className="flex items-center gap-1.5">
+      <span className={cn("flex items-center gap-(--ok-password-input-gap)", part.tokens)}>
         {has(suffix) ? <span>{suffix}</span> : null}
         {group}
       </span>
@@ -437,7 +482,12 @@ function PasswordInput({
           aria-hidden="true"
           dir="ltr"
           style={{ paddingInlineStart: padding.start, paddingInlineEnd: padding.end }}
-          className="ok-text pointer-events-none absolute inset-px flex items-center overflow-hidden whitespace-pre text-base text-foreground md:text-sm"
+          className={cn(
+            "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-foreground",
+            controlSize(step).text,
+            // The field is 16px on a narrow screen, so a phone does not zoom in on it.
+            step !== "xl" && step !== "2xl" && "max-md:text-base",
+          )}
         >
           {"•".repeat(characters.length - tail) +
             characters.slice(characters.length - tail).join("")}
@@ -477,7 +527,7 @@ function PasswordInput({
               <span
                 key={segment}
                 className={cn(
-                  "h-1 flex-1 rounded-full bg-border transition-colors",
+                  "h-1 flex-1 rounded-full bg-(--ok-fill-2) transition-colors",
                   segment <= level && LEVEL_COLOR[level],
                 )}
               />

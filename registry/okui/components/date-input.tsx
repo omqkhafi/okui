@@ -17,11 +17,12 @@ import {
 } from "@ui-sdk/react/time-input";
 import * as React from "react";
 
+import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
-import { fieldFocus } from "@/lib/okui/control";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { controlSize, FIELD_BOX, fieldFocus, fieldStep } from "@/lib/okui/control";
 import {
   dateProblem,
   formatDate,
@@ -29,40 +30,85 @@ import {
   timeProblem,
   type DateMatchers,
 } from "@/lib/okui/date";
-import {
-  DATE_VARIANT,
-  FIELD_BUTTON,
-  FIELD_SIZE,
-  type DateFieldVariant,
-  type FieldSize,
-} from "@/lib/okui/date-field";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
-type Size = FieldSize;
+type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 
-const SURFACE = [
-  "ok-text ok-shake relative inline-flex min-w-0 items-center gap-1 text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))]",
-  "border border-(--ok-edge) bg-input/30",
-  "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",
-  "data-readonly:bg-transparent",
-  "data-valid:border-[color:var(--success,var(--ok-edge))]",
-  "data-[problem]:border-destructive data-[problem]:hover:border-destructive data-[problem]:[--ok-ring-color:var(--destructive)] data-[problem]:[--ok-mark-share:100%]",
-  "[&:is([data-invalid])]:border-destructive [&:is([data-invalid])]:hover:border-destructive [&:is([data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([data-invalid])]:[--ok-mark-share:100%]",
-  "data-disabled:pointer-events-none data-disabled:opacity-50",
-].join(" ");
+// Component tokens (rule 13), set on the field and read by its parts, written in full so Tailwind
+// finds each class. The clear button is two control sizes below the field (a `md` field of 32px holds
+// an `xs` button of 24px), held at `xs`:
+//   --ok-date-input-field    the height of the field, its control size
+//   --ok-date-input-button   the side of the clear button
+//   --ok-date-input-px       the side padding of the field, which the button gives back
+//   --ok-date-input-icon     the icon of the field, the size of its spinner
+const TOKENS: Record<Size, string> = {
+  xs: "[--ok-date-input-field:var(--ok-control-xs)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-xs-px)] [--ok-date-input-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-date-input-field:var(--ok-control-sm)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-sm-px)] [--ok-date-input-icon:var(--ok-control-sm-icon)]",
+  default:
+    "[--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-date-input-field:var(--ok-control-lg)] [--ok-date-input-button:var(--ok-control-sm)] [--ok-date-input-px:var(--ok-control-lg-px)] [--ok-date-input-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-date-input-field:var(--ok-control-xl)] [--ok-date-input-button:var(--ok-control-md)] [--ok-date-input-px:var(--ok-control-xl-px)] [--ok-date-input-icon:var(--ok-control-xl-icon)]",
+  "2xl":
+    "[--ok-date-input-field:var(--ok-control-2xl)] [--ok-date-input-button:var(--ok-control-lg)] [--ok-date-input-px:var(--ok-control-2xl-px)] [--ok-date-input-icon:var(--ok-control-2xl-icon)]",
+};
+
+const BUTTON: Record<Size, "icon-xs" | "icon-sm" | "icon" | "icon-lg"> = {
+  xs: "icon-xs",
+  sm: "icon-xs",
+  default: "icon-xs",
+  lg: "icon-sm",
+  xl: "icon",
+  "2xl": "icon-lg",
+};
+
+// The button sits the same room from the end edge as from the top and bottom: half of what the field
+// has over the button, less the side padding the field already keeps (a bare field has none).
+const END_ROOM =
+  "me-[calc((var(--ok-date-input-field)-var(--ok-date-input-button))/2-var(--ok-date-input-px))]";
+
+// The field is its own box (a group of parts), so it reads the states of a text field: valid and
+// invalid tint the fill, and an invalid one turns the mark red. The parts it holds are inputs.
+function fieldClass({
+  size,
+  variant,
+  focusRing,
+  focusLine,
+  fullWidth,
+}: {
+  size: Size;
+  variant: FlatVariant;
+  focusRing: boolean;
+  focusLine: boolean;
+  fullWidth?: boolean;
+}) {
+  const { height, px, gap, text } = controlSize(fieldStep(size));
+  return cn(
+    FIELD_BOX[variant],
+    "relative inline-flex min-w-0 items-center data-disabled:pointer-events-none",
+    TOKENS[size],
+    height,
+    gap,
+    text,
+    // A bare field has no side padding: the halo gives it a box, and `FIELD_FOCUS` its padding.
+    variant === "soft" && px,
+    fieldFocus("part", variant, { focusRing, focusLine }),
+    fullWidth ? "w-full" : "w-fit",
+  );
+}
 
 // A part you type in is a small input of its own: as wide as its digits, with the number lined up
-// under the one above it, and a fill that shows which one has the focus.
+// under the one above it, and a fill that shows which one has the focus. The widths are in `em`, so
+// they follow the text of the field; each part declares them on itself, so a field that is not a
+// Date input (a Date picker) reads the same ones.
 export const DATE_SEGMENT = [
-  "m-0 min-w-0 rounded-[0.25em] border-0 bg-transparent px-[0.15em] py-0 text-center font-[inherit] tabular-nums text-inherit caret-transparent outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent]",
+  "m-0 min-w-0 rounded-(--ok-radius-control) border-0 bg-transparent px-[0.15em] py-0 text-center font-[inherit] tabular-nums text-inherit caret-transparent outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent]",
   "placeholder:text-muted-foreground selection:bg-transparent",
-  "focus:bg-accent focus:text-accent-foreground",
-  "data-[type=day]:w-[2em] data-[type=month]:w-[2em] data-[type=year]:w-[3.7em]",
-  "data-[type=hour]:w-[2em] data-[type=minute]:w-[2em] data-[type=second]:w-[2em]",
-  "data-[type=dayPeriod]:w-[2.2em]",
+  "focus:bg-(--ok-fill-4) focus:text-foreground",
+  "[--ok-date-input-digits:2em] [--ok-date-input-year:3.7em] [--ok-date-input-period:2.2em]",
+  "data-[type=day]:w-(--ok-date-input-digits) data-[type=month]:w-(--ok-date-input-digits) data-[type=year]:w-(--ok-date-input-year)",
+  "data-[type=hour]:w-(--ok-date-input-digits) data-[type=minute]:w-(--ok-date-input-digits) data-[type=second]:w-(--ok-date-input-digits)",
+  "data-[type=dayPeriod]:w-(--ok-date-input-period)",
   "data-[type=literal]:w-auto data-[type=literal]:px-0 data-[type=literal]:text-muted-foreground",
 ].join(" ");
 
@@ -71,10 +117,10 @@ type FieldProps = {
   size?: Size;
   /** Fills the width of its container instead of its own. */
   fullWidth?: boolean;
-  /** Marks the value wrong: the edge turns red and the field shakes once. It is on by itself while
+  /** Marks the value wrong: the fill turns red and the field shakes once. It is on by itself while
    * the value is outside `min` and `max` or is unavailable. */
   invalid?: boolean;
-  /** The edge takes the color of success. */
+  /** The fill takes the color of success. */
   success?: boolean;
   /** A spinner at the end, while the value is checked. */
   loading?: boolean;
@@ -83,9 +129,9 @@ type FieldProps = {
   error?: React.ReactNode;
   /** A button at the end that empties every part, shown while something is typed. */
   clearable?: boolean;
-  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
-  variant?: DateFieldVariant;
-  /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
+  /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box. */
+  variant?: FlatVariant;
+  /** Adds the soft halo around the focus mark while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
    * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
@@ -167,6 +213,7 @@ function Segments<S extends DateInputSegmentData>({
 
 function EndItems({
   size,
+  variant,
   loading,
   clearable,
   filled,
@@ -176,6 +223,7 @@ function EndItems({
   onClear,
 }: {
   size: Size;
+  variant: FlatVariant;
   loading?: boolean;
   clearable?: boolean;
   filled: boolean;
@@ -188,22 +236,27 @@ function EndItems({
   if (!loading && !showClear) return null;
   return (
     <span
-      className="ms-auto flex items-center gap-1"
-      style={showClear ? endButtonsMargin(size) : undefined}
+      className={cn(
+        "ms-auto flex items-center gap-(--ok-space-stack-xs)",
+        showClear && variant === "soft" && END_ROOM,
+      )}
     >
-      {loading ? <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" /> : null}
+      {loading ? (
+        <Loader aria-hidden size="sm" className="[--ok-loader-size:var(--ok-date-input-icon)]" />
+      ) : null}
       {showClear ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size={BUTTON[size]}
           tabIndex={-1}
           aria-label={label}
-          style={squareButtonStyle(size)}
-          className={FIELD_BUTTON}
+          className="text-muted-foreground hover:text-foreground"
           onPointerDown={(event) => event.stopPropagation()}
           onClick={onClear}
         >
-          <Icon icon={CloseIcon} className="size-3.5" />
-        </button>
+          <Icon icon={CloseIcon} />
+        </Button>
       ) : null}
     </span>
   );
@@ -232,11 +285,11 @@ function Frame({
   return (
     <div
       data-slot="date-input-frame"
-      className={cn("flex flex-col gap-1.5", fullWidth ? "w-full" : "w-fit")}
+      className={cn("flex flex-col gap-(--ok-space-stack-xs)", fullWidth ? "w-full" : "w-fit")}
     >
       {children}
       {error ? (
-        <p id={errorId} role="alert" className="text-sm text-destructive">
+        <p id={errorId} role="alert" className="ok-text text-sm text-destructive">
           {error}
         </p>
       ) : null}
@@ -282,7 +335,7 @@ function DateInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
 }: DateInputProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const errorId = React.useId();
@@ -323,25 +376,19 @@ function DateInput({
         name={name}
         form={form}
         id={id}
-        data-problem={wrong ? "" : undefined}
+        data-invalid={wrong ? "" : undefined}
         data-valid={success && !wrong ? "" : undefined}
         aria-label={ariaLabel ?? (ariaLabelledby ? undefined : messages.dateLabel)}
         aria-labelledby={ariaLabelledby}
         aria-describedby={cn(ariaDescribedby, shown ? errorId : undefined) || undefined}
-        className={cn(
-          SURFACE,
-          FIELD_SIZE[size],
-          DATE_VARIANT[variant],
-          fieldFocus("part", variant, { focusRing, focusLine }),
-          fullWidth ? "w-full" : "w-fit",
-          className,
-        )}
+        className={cn(fieldClass({ size, variant, focusRing, focusLine, fullWidth }), className)}
       >
         {({ segments }) => (
           <>
             <Segments segments={segments} Segment={DateInputSegment} />
             <EndItems
               size={size}
+              variant={variant}
               loading={loading}
               clearable={clearable}
               filled={segments.some((segment) => segment.editable && !segment.empty)}
@@ -396,7 +443,7 @@ function TimeInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
 }: TimeInputProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const errorId = React.useId();
   const [controller] = React.useState(createTimeInputController);
@@ -434,25 +481,19 @@ function TimeInput({
         name={name}
         form={form}
         id={id}
-        data-problem={wrong ? "" : undefined}
+        data-invalid={wrong ? "" : undefined}
         data-valid={success && !wrong ? "" : undefined}
         aria-label={ariaLabel ?? (ariaLabelledby ? undefined : messages.timeLabel)}
         aria-labelledby={ariaLabelledby}
         aria-describedby={cn(ariaDescribedby, shown ? errorId : undefined) || undefined}
-        className={cn(
-          SURFACE,
-          FIELD_SIZE[size],
-          DATE_VARIANT[variant],
-          fieldFocus("part", variant, { focusRing, focusLine }),
-          fullWidth ? "w-full" : "w-fit",
-          className,
-        )}
+        className={cn(fieldClass({ size, variant, focusRing, focusLine, fullWidth }), className)}
       >
         {({ segments }) => (
           <>
             <Segments segments={segments} Segment={TimeInputSegment} />
             <EndItems
               size={size}
+              variant={variant}
               loading={loading}
               clearable={clearable}
               filled={segments.some((segment) => segment.editable && !segment.empty)}

@@ -24,7 +24,7 @@ import { Input, type InputProps } from "@/components/okui/input";
 import { Loader } from "@/components/okui/loader";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Textarea, type TextareaProps } from "@/components/okui/textarea";
-import { flatVariant, useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -38,12 +38,13 @@ import {
   type InlineEditRules,
 } from "@/lib/okui/inline-edit";
 import { useFeedback } from "@/lib/okui/feedback";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
-type Variant = "outline" | "soft" | "bare";
+type Variant = FlatVariant;
 type ActivationMode = "click" | "dblclick" | "focus" | "button";
 type HeadingTag = "span" | "p" | "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 type FieldType = "text" | "email" | "tel" | "url";
@@ -109,9 +110,10 @@ type InlineEditProps = Omit<
   as?: HeadingTag;
   /** The height, from `xs` to `2xl`, as on an Input. Default `"default"`. */
   size?: Size;
-  /** The look of the field: `outline`, `soft` (default), or `bare`, as on every text field. */
+  /** The look of the field: `soft` (default), a fill with no edge, or `bare`, with no box, as on every
+   * text field. */
   variant?: Variant;
-  /** Shows the soft focus halo on the field. Off by default, as on every text field. */
+  /** Adds the soft halo around the field's focus mark. Off by default, as on every text field. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while the editor has the keyboard focus. */
   focusLine?: boolean;
@@ -177,66 +179,83 @@ type InlineEditProps = Omit<
 const ID = "value";
 type EditState = { editing: string | null };
 
-// The edge, the radius and the padding of each size are those of an Input of the same size, so the
-// text does not move between the button and the field. The text size is on the root: see ROOT_SIZE.
+// The box, the radius and the padding of each size are those of an Input of the same size, so the text
+// does not move between the button and the field. Component tokens (rule 13), set on the root and
+// written in full so Tailwind finds each class:
+//   --ok-inline-edit-button   the side of the save, cancel and edit buttons, two control sizes below
+//                             the field (held at `xs`), so each has the same room around it
+//   --ok-inline-edit-room     the room the end of the text keeps for what sits there (set when there is some)
 const VIEW_SIZE: Record<Size, { box: string; area: string; room: string }> = {
   xs: {
-    box: "min-h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2",
+    box: "min-h-(--ok-control-xs) rounded-(--ok-radius-control) px-(--ok-control-xs-px)",
     area: "py-1",
-    room: "[--ok-ie-btn:var(--ok-control-xs)]",
+    room: "[--ok-inline-edit-button:var(--ok-control-xs)]",
   },
   sm: {
-    box: "min-h-(--ok-control-sm) rounded-(--ok-radius-control-sm) px-2.5",
+    box: "min-h-(--ok-control-sm) rounded-(--ok-radius-control) px-(--ok-control-sm-px)",
     area: "py-1.5",
-    room: "[--ok-ie-btn:var(--ok-control-xs)]",
+    room: "[--ok-inline-edit-button:var(--ok-control-xs)]",
   },
   default: {
-    box: "min-h-(--ok-control-md) rounded-(--ok-radius-control) px-2.5",
+    box: "min-h-(--ok-control-md) rounded-(--ok-radius-control) px-(--ok-control-md-px)",
     area: "py-1.5",
-    room: "[--ok-ie-btn:var(--ok-control-xs)]",
+    room: "[--ok-inline-edit-button:var(--ok-control-xs)]",
   },
   lg: {
-    box: "min-h-(--ok-control-lg) rounded-(--ok-radius-control-lg) px-2.5",
+    box: "min-h-(--ok-control-lg) rounded-(--ok-radius-control) px-(--ok-control-lg-px)",
     area: "py-1.5",
-    room: "[--ok-ie-btn:var(--ok-control-sm)]",
+    room: "[--ok-inline-edit-button:var(--ok-control-sm)]",
   },
   xl: {
-    box: "min-h-(--ok-control-xl) rounded-(--ok-radius-control-xl) px-3",
+    box: "min-h-(--ok-control-xl) rounded-(--ok-radius-control) px-(--ok-control-xl-px)",
     area: "py-1.5",
-    room: "[--ok-ie-btn:var(--ok-control-sm)]",
+    room: "[--ok-inline-edit-button:var(--ok-control-md)]",
   },
   "2xl": {
-    box: "min-h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) px-3.5",
+    box: "min-h-(--ok-control-2xl) rounded-(--ok-radius-control) px-(--ok-control-2xl-px)",
     area: "py-1.5",
-    room: "[--ok-ie-btn:var(--ok-control-sm)]",
+    room: "[--ok-inline-edit-button:var(--ok-control-lg)]",
   },
+};
+
+// The Button size of those parts, by the size of the field.
+const BUTTON: Record<Size, "icon-xs" | "icon-sm" | "icon" | "icon-lg"> = {
+  xs: "icon-xs",
+  sm: "icon-xs",
+  default: "icon-xs",
+  lg: "icon-sm",
+  xl: "icon",
+  "2xl": "icon-lg",
 };
 
 // The text size of a field by size, at zero specificity: a class of yours on the root, like
 // `text-2xl font-semibold` for a title, wins at every width, and the button and the field inherit it.
+// The text is the size's, and 16px on a narrow screen below `xl`, as on an Input.
 const ROOT_SIZE: Record<Size, string> = {
-  xs: "[:where(&)]:text-base md:[:where(&)]:text-xs",
-  sm: "[:where(&)]:text-base md:[:where(&)]:text-sm",
-  default: "[:where(&)]:text-base md:[:where(&)]:text-sm",
-  lg: "[:where(&)]:text-base md:[:where(&)]:text-sm",
-  xl: "[:where(&)]:text-base md:[:where(&)]:text-base",
-  "2xl": "[:where(&)]:text-lg md:[:where(&)]:text-lg",
+  xs: "[:where(&)]:text-(length:--ok-control-xs-text) [:where(&)]:leading-(--ok-control-xs-leading) [:where(&)]:max-md:text-base",
+  sm: "[:where(&)]:text-(length:--ok-control-sm-text) [:where(&)]:leading-(--ok-control-sm-leading) [:where(&)]:max-md:text-base",
+  default:
+    "[:where(&)]:text-(length:--ok-control-md-text) [:where(&)]:leading-(--ok-control-md-leading) [:where(&)]:max-md:text-base",
+  lg: "[:where(&)]:text-(length:--ok-control-lg-text) [:where(&)]:leading-(--ok-control-lg-leading) [:where(&)]:max-md:text-base",
+  xl: "[:where(&)]:text-(length:--ok-control-xl-text) [:where(&)]:leading-(--ok-control-xl-leading)",
+  "2xl":
+    "[:where(&)]:text-(length:--ok-control-2xl-text) [:where(&)]:leading-(--ok-control-2xl-leading)",
 };
 
 // What the Input or the Textarea is told so that it takes the size of the button under it: the
 // button sets the height, and the field stretches to the same box with the same text.
 const FIELD_FIT =
-  "h-auto min-h-0 w-full self-stretch text-[length:inherit] md:text-[length:inherit] font-[weight:inherit] leading-[inherit]";
+  "h-auto min-h-0 w-full self-stretch text-[length:inherit] max-md:text-[length:inherit] font-[weight:inherit] leading-[inherit]";
 const TEXT_FIT = "py-0";
 
-// The same three looks as Input, drawn on the button as far as it needs them: `bare` has no box.
+// The two looks of a field, drawn on the button as far as it needs them: `soft` shows the fill of
+// the field under the pointer, so the text reads as something to edit; `bare` has no box.
 const VIEW_VARIANT: Record<Variant, string> = {
-  outline: "hover:border-(--ok-edge) hover:bg-foreground/4 focus-visible:border-transparent",
-  soft: "hover:bg-muted",
-  bare: "rounded-none border-0 px-0 hover:bg-transparent",
+  soft: "hover:bg-(--ok-fill-2)",
+  bare: "rounded-none px-0",
 };
 
-const FIELD_ROOM = "pe-(--ok-ie-room)";
+const FIELD_ROOM = "pe-(--ok-inline-edit-room)";
 
 function InlineEdit({
   value: valueProp,
@@ -286,7 +305,7 @@ function InlineEdit({
   ...rest
 }: InlineEditProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const reduced = useReducedMotion() ?? false;
   const errorId = React.useId();
 
@@ -642,9 +661,9 @@ function InlineEdit({
   };
 
   const room = controls
-    ? "calc(var(--ok-ie-btn) * 2 + 0.75rem)"
+    ? "calc(var(--ok-inline-edit-button) * 2 + 0.75rem)"
     : activationMode === "button"
-      ? "calc(var(--ok-ie-btn) + 0.5rem)"
+      ? "calc(var(--ok-inline-edit-button) + 0.5rem)"
       : editIcon
         ? "2rem"
         : undefined;
@@ -659,7 +678,7 @@ function InlineEdit({
   const view = (
     <Wrapper
       data-slot="inline-edit-text"
-      className={cn("m-0 block min-w-0 p-0 [grid-area:1/1]", editing && "invisible")}
+      className={cn("m-0 block min-w-0 p-0 col-start-1 row-start-1", editing && "invisible")}
     >
       {locked || activationMode === "button" ? (
         <span
@@ -667,11 +686,11 @@ function InlineEdit({
           data-readonly={readOnly ? "" : undefined}
           data-disabled={disabled ? "" : undefined}
           className={cn(
-            "ok-text relative flex w-full min-w-0 border border-transparent text-start text-foreground",
+            "ok-text relative flex w-full min-w-0 text-start text-foreground",
             look.box,
             multiline ? cn("items-start", look.area) : "items-center",
             room && FIELD_ROOM,
-            variant === "bare" && "rounded-none border-0 px-0",
+            variant === "bare" && "rounded-none px-0",
             disabled && "opacity-50",
           )}
         >
@@ -696,8 +715,9 @@ function InlineEdit({
           onKeyDown={onViewKeyDown}
           onFocus={onViewFocus}
           className={cn(
-            "group/view ok-text ok-focus-ring relative flex w-full min-w-0 cursor-text border border-transparent bg-transparent text-start text-foreground [--ok-edge:var(--border-strong,var(--border))]",
-            "transition-[background-color,border-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+            "group/view ok-text relative flex w-full min-w-0 cursor-text bg-transparent text-start text-foreground outline-transparent forced-colors:border",
+            CONTROL_FOCUS.soft,
+            "transition-[background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
             look.box,
             multiline ? cn("items-start", look.area) : "items-center",
             VIEW_VARIANT[variant],
@@ -725,7 +745,7 @@ function InlineEdit({
         ref={viewRef}
         type="button"
         variant="ghost"
-        size={size === "lg" || size === "xl" || size === "2xl" ? "icon-sm" : "icon-xs"}
+        size={BUTTON[size]}
         aria-label={buttonName}
         data-inline-edit="trigger"
         state={busy ? "loading" : undefined}
@@ -749,7 +769,7 @@ function InlineEdit({
       "aria-busy": busy ? (true as const) : undefined,
       "aria-required": required ? (true as const) : undefined,
       size,
-      variant: flatVariant(variant),
+      variant,
       focusRing,
       focusLine,
       fullWidth: true,
@@ -864,7 +884,10 @@ function InlineEdit({
       data-disabled={disabled ? "" : undefined}
       {...rest}
       onBlur={onRootBlur}
-      style={{ ...(room ? ({ "--ok-ie-room": room } as React.CSSProperties) : null), ...style }}
+      style={{
+        ...(room ? ({ "--ok-inline-edit-room": room } as React.CSSProperties) : null),
+        ...style,
+      }}
       className={cn(
         "relative max-w-full min-w-0 text-foreground",
         ROOT_SIZE[size],
@@ -893,7 +916,7 @@ function InlineEdit({
                 <Button
                   type="button"
                   variant="ghost"
-                  size={size === "lg" || size === "xl" || size === "2xl" ? "icon-sm" : "icon-xs"}
+                  size={BUTTON[size]}
                   aria-label={messages.inlineEditSave}
                   state={busy ? "loading" : undefined}
                   onClick={saveFromControl}
@@ -903,7 +926,7 @@ function InlineEdit({
                 <Button
                   type="button"
                   variant="ghost"
-                  size={size === "lg" || size === "xl" || size === "2xl" ? "icon-sm" : "icon-xs"}
+                  size={BUTTON[size]}
                   aria-label={messages.inlineEditCancel}
                   disabled={busy}
                   onClick={cancelEdit}
@@ -919,7 +942,7 @@ function InlineEdit({
         id={errorId}
         data-slot="inline-edit-error"
         aria-live="polite"
-        className="mt-1 min-w-0 px-2.5 text-sm text-destructive empty:hidden"
+        className="ok-text mt-(--ok-space-stack-xs) min-w-0 px-2.5 text-sm text-destructive empty:hidden"
       >
         {error}
       </p>
@@ -1058,7 +1081,7 @@ function EditorFrame({
 }) {
   // `w-0 min-w-full`: the field has a width of its own (an Input is about twenty characters wide), and
   // that must not widen the cell. The button sets it, and the field takes the box it is given.
-  const className = "relative flex w-0 min-w-full [grid-area:1/1]";
+  const className = "relative flex w-0 min-w-full col-start-1 row-start-1";
   if (!animated) {
     return (
       <div data-slot="inline-edit-editor" className={className} onKeyDown={onKeyDown}>

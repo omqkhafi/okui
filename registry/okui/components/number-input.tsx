@@ -3,13 +3,14 @@
 
 import * as React from "react";
 
+import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { MinusIcon } from "@/lib/okui/icons/minus";
-import { endButtonsMargin, squareButtonStyle, startButtonsMargin } from "@/lib/okui/inset";
+import { fieldStep, type ControlSize } from "@/lib/okui/control";
 import {
   caretFromEnd,
   clampNumber,
@@ -22,6 +23,7 @@ import {
   valueOfParts,
   valueOfText,
 } from "@/lib/okui/number";
+import { cn } from "@/lib/utils";
 
 type NumberInputProps = Omit<
   InputProps,
@@ -132,8 +134,57 @@ function useRepeat(act: () => boolean) {
   };
 }
 
-const BUTTON =
-  "ok-press ok-focus-ring ok-hover pointer-events-auto inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
+// The two buttons are two control sizes below the field (a `md` field of 32px holds an `xs` button of
+// 24px), held at `xs`. Component tokens (rule 13), set on the parts of each edge and written in full
+// so Tailwind finds each class:
+//   --ok-number-input-field   the height of the field, its control size
+//   --ok-number-input-part    the height and the width of a button
+const PART: Record<
+  ControlSize,
+  { tokens: string; button: "icon-xs" | "icon-sm" | "icon" | "icon-lg" }
+> = {
+  xs: {
+    tokens:
+      "[--ok-number-input-field:var(--ok-control-xs)] [--ok-number-input-px:var(--ok-control-xs-px)] [--ok-number-input-gap:var(--ok-control-xs-gap)] [--ok-number-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  sm: {
+    tokens:
+      "[--ok-number-input-field:var(--ok-control-sm)] [--ok-number-input-px:var(--ok-control-sm-px)] [--ok-number-input-gap:var(--ok-control-sm-gap)] [--ok-number-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  md: {
+    tokens:
+      "[--ok-number-input-field:var(--ok-control-md)] [--ok-number-input-px:var(--ok-control-md-px)] [--ok-number-input-gap:var(--ok-control-md-gap)] [--ok-number-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  lg: {
+    tokens:
+      "[--ok-number-input-field:var(--ok-control-lg)] [--ok-number-input-px:var(--ok-control-lg-px)] [--ok-number-input-gap:var(--ok-control-lg-gap)] [--ok-number-input-part:var(--ok-control-sm)]",
+    button: "icon-sm",
+  },
+  xl: {
+    tokens:
+      "[--ok-number-input-field:var(--ok-control-xl)] [--ok-number-input-px:var(--ok-control-xl-px)] [--ok-number-input-gap:var(--ok-control-xl-gap)] [--ok-number-input-part:var(--ok-control-md)]",
+    button: "icon",
+  },
+  "2xl": {
+    tokens:
+      "[--ok-number-input-field:var(--ok-control-2xl)] [--ok-number-input-px:var(--ok-control-2xl-px)] [--ok-number-input-gap:var(--ok-control-2xl-gap)] [--ok-number-input-part:var(--ok-control-lg)]",
+    button: "icon-lg",
+  },
+};
+
+// A button sits the same room from the edge of the field as from its top and bottom: half of what the
+// field has over the button. The field keeps its own padding (start) or its gap and the suffix's
+// (end) before it, so that much is taken back.
+const START_ROOM =
+  "ms-[calc((var(--ok-number-input-field)-var(--ok-number-input-part))/2-var(--ok-number-input-px))]";
+const END_ROOM =
+  "me-[calc((var(--ok-number-input-field)-var(--ok-number-input-part))/2-var(--ok-number-input-gap)*2)]";
+
+// The field reads the pointer for its parts, so a part takes it back from the affix it sits in.
+const BUTTON = "pointer-events-auto text-muted-foreground hover:text-foreground";
 
 /**
  * A number field. It is a text field that reads numbers, so it can write the thousands apart,
@@ -275,42 +326,45 @@ function NumberInput({
   const less = useRepeat(() => stepBy(-1));
   const more = useRepeat(() => stepBy(1));
 
+  const part = PART[fieldStep(size)];
   const inactive = Boolean(disabled || readOnly);
   const atMin = number !== null && min !== undefined && number <= min;
   const atMax = number !== null && max !== undefined && number >= max;
 
   const minus = stepper ? (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size={part.button}
       tabIndex={-1}
       aria-label={messages.decrease}
       disabled={inactive || atMin}
-      style={{ ...squareButtonStyle(size), ...startButtonsMargin(size) }}
-      className={BUTTON}
+      className={cn(BUTTON, START_ROOM)}
       {...less}
     >
-      <Icon icon={MinusIcon} className="size-4" />
-    </button>
+      <Icon icon={MinusIcon} />
+    </Button>
   ) : null;
   const plus = stepper ? (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size={part.button}
       tabIndex={-1}
       aria-label={messages.increase}
       disabled={inactive || atMax}
-      style={{ ...squareButtonStyle(size), ...endButtonsMargin(size) }}
-      className={BUTTON}
+      className={cn(BUTTON, END_ROOM)}
       {...more}
     >
-      <Icon icon={AddIcon} className="size-4" />
-    </button>
+      <Icon icon={AddIcon} />
+    </Button>
   ) : null;
 
   const symbol = money ? (live ? money.symbol : currency) : undefined;
   const before = money?.before ?? false;
   const start =
     minus || (symbol && before) || has(prefix) ? (
-      <span className="flex items-center gap-1.5">
+      <span className={cn("flex items-center gap-(--ok-number-input-gap)", part.tokens)}>
         {minus}
         {symbol && before ? <span>{symbol}</span> : null}
         {has(prefix) ? <span>{prefix}</span> : null}
@@ -318,7 +372,7 @@ function NumberInput({
     ) : undefined;
   const end =
     plus || has(suffix) || has(unit) || format === "percent" || (symbol && !before) ? (
-      <span className="flex items-center gap-1.5">
+      <span className={cn("flex items-center gap-(--ok-number-input-gap)", part.tokens)}>
         {has(suffix) ? <span>{suffix}</span> : null}
         {has(unit) ? <span>{unit}</span> : null}
         {format === "percent" ? <span>%</span> : null}
@@ -330,10 +384,13 @@ function NumberInput({
   return (
     <>
       <span
-        className="contents"
+        className={cn("contents", part.tokens)}
         // Before the button is measured, the room for it is its width, less what it gives back.
         style={
-          { "--ok-start-guess": stepper && !start ? "1.1rem" : undefined } as React.CSSProperties
+          {
+            "--ok-input-start-guess":
+              stepper && !start ? "calc(var(--ok-number-input-part) * 0.75)" : undefined,
+          } as React.CSSProperties
         }
       >
         <Input
@@ -372,7 +429,7 @@ function NumberInput({
           prefix={start}
           suffix={end}
           // Between two buttons the number sits in the middle.
-          className={stepper ? ["text-center", className].filter(Boolean).join(" ") : className}
+          className={cn(stepper && "text-center", className)}
           {...props}
         />
       </span>

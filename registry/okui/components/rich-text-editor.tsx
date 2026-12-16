@@ -36,9 +36,9 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
-import { FieldLookProvider, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { CONTROL_SURFACE, fieldFocus } from "@/lib/okui/control";
+import { FIELD_BOX, fieldFocus } from "@/lib/okui/control";
 import type { IconData } from "@/lib/okui/icon-render";
 import { AlignCenterIcon } from "@/lib/okui/icons/align-center";
 import { AlignJustifyIcon } from "@/lib/okui/icons/align-justify";
@@ -73,7 +73,6 @@ import { TextStrikethroughIcon } from "@/lib/okui/icons/text-strikethrough";
 import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UploadIcon } from "@/lib/okui/icons/upload";
-import { TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
 import {
   DEFAULT_FEATURES,
@@ -109,15 +108,32 @@ type Host = "fixed" | "floating";
 // Looks.
 // ---------------------------------------------------------------------------------------------
 
-const VARIANT: Record<FieldVariant, string> = {
-  ...TEXT_FIELD_LOOK,
-  bare: "rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent",
+// Component tokens (rule 13), set on the root:
+//   --ok-rich-text-editor-edge   the color of the lines the document itself draws (a quote, a rule, a
+//                                table); the editor has no edge of its own
+// The writing area takes its text from the control size of the same name, and its padding from the
+// space tokens: `sm` is the `sm` control, `default` the `md` and `lg` the `xl` (16px, so the text of
+// a long document reads at the size of a page).
+const TEXT: Record<Size, string> = {
+  sm: "text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) max-md:text-base",
+  default: "text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) max-md:text-base",
+  lg: "text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading)",
 };
 
-const TEXT: Record<Size, string> = {
-  sm: "text-sm [&_.ProseMirror]:px-2.5 [&_.ProseMirror]:py-2",
-  default: "text-base md:text-sm [&_.ProseMirror]:px-3 [&_.ProseMirror]:py-2.5",
-  lg: "text-base [&_.ProseMirror]:px-4 [&_.ProseMirror]:py-3",
+// The room around the text. A bare editor has none at its sides: the text starts and ends at its edges.
+const PAD: Record<Size, { area: string; own: string }> = {
+  sm: {
+    area: "[&_.ProseMirror]:px-(--ok-control-sm-px) [&_.ProseMirror]:py-(--ok-space-stack-sm)",
+    own: "px-(--ok-control-sm-px) py-(--ok-space-stack-sm)",
+  },
+  default: {
+    area: "[&_.ProseMirror]:px-(--ok-space-inset-sm) [&_.ProseMirror]:py-(--ok-space-stack-md)",
+    own: "px-(--ok-space-inset-sm) py-(--ok-space-stack-md)",
+  },
+  lg: {
+    area: "[&_.ProseMirror]:px-(--ok-space-inset-md) [&_.ProseMirror]:py-(--ok-space-stack-lg)",
+    own: "px-(--ok-space-inset-md) py-(--ok-space-stack-lg)",
+  },
 };
 
 /** Gives a node to a function ref or an object ref, whichever the Field handed over. */
@@ -146,13 +162,13 @@ const CONTENT = [
   "[&_li[data-type=taskItem]>div]:min-w-0 [&_li[data-type=taskItem]>div]:flex-1",
   "[&_li[data-type=taskItem]_input]:size-4 [&_li[data-type=taskItem]_input]:accent-foreground",
   "[&_li[data-type=taskItem][data-checked=true]>div]:text-muted-foreground [&_li[data-type=taskItem][data-checked=true]>div]:line-through",
-  "[&_blockquote]:border-s-2 [&_blockquote]:border-(--ok-edge) [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground",
+  "[&_blockquote]:border-s-2 [&_blockquote]:border-(--ok-rich-text-editor-edge) [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground",
   "[&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2 [&_a]:decoration-foreground/50 hover:[&_a]:decoration-foreground [&_a]:cursor-pointer",
-  "[&_code]:rounded-(--ok-radius-control-xs) [&_code]:bg-foreground/10 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]",
-  "[&_pre]:overflow-x-auto [&_pre]:rounded-(--ok-radius-control) [&_pre]:bg-foreground/10 [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:text-start [&_pre]:[direction:ltr] [&_pre_code]:bg-transparent [&_pre_code]:p-0",
-  "[&_hr]:my-4 [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-(--ok-edge)",
+  "[&_code]:rounded-(--ok-radius-control-xs) [&_code]:bg-(--ok-fill-2) [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em]",
+  "[&_pre]:overflow-x-auto [&_pre]:rounded-(--ok-radius-control) [&_pre]:bg-(--ok-fill-2) [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:text-start [&_pre]:[direction:ltr] [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  "[&_hr]:my-4 [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-(--ok-rich-text-editor-edge)",
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-(--ok-radius-control)",
-  "[&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_th]:border [&_td]:border [&_th]:border-(--ok-edge) [&_td]:border-(--ok-edge) [&_th]:bg-foreground/10 [&_th]:p-2 [&_td]:p-2 [&_th]:text-start [&_td]:align-top [&_th]:font-semibold [&_td>p]:my-0 [&_th>p]:my-0 [&_.selectedCell]:bg-foreground/12",
+  "[&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_th]:border [&_td]:border [&_th]:border-(--ok-rich-text-editor-edge) [&_td]:border-(--ok-rich-text-editor-edge) [&_th]:bg-(--ok-fill-2) [&_th]:p-2 [&_td]:p-2 [&_th]:text-start [&_td]:align-top [&_th]:font-semibold [&_td>p]:my-0 [&_th>p]:my-0 [&_.selectedCell]:bg-(--ok-fill-3)",
   "[&_.is-empty]:before:pointer-events-none [&_.is-empty]:before:float-start [&_.is-empty]:before:h-0 [&_.is-empty]:before:text-muted-foreground [&_.is-empty]:before:content-[attr(data-placeholder)]",
   "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-solid [&_.ProseMirror-selectednode]:outline-(--ok-ring-color)",
   "[&_.ProseMirror-gapcursor:after]:border-foreground",
@@ -290,9 +306,9 @@ type RichTextEditorProps = {
   autoFocus?: boolean;
   /** The direction of the text. `auto` lets each block follow its first strong letter. */
   dir?: RichTextDirection;
-  /** The look: an edge and a light fill, a fill with no edge, or no box. Default `"outline"`. */
-  variant?: FieldVariant;
-  /** Shows the soft focus halo. Off by default, as on every field. */
+  /** The look: `soft` (default), a fill with no edge, or `bare`, with no box. */
+  variant?: FlatVariant;
+  /** Adds the soft halo around the focus mark. Off by default, as on every field. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
    * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
@@ -368,7 +384,7 @@ function RichTextEditor({
 }: RichTextEditorProps) {
   const messages = useMessages();
   const text = messages.richText;
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const field = useFieldControl();
   const scope = `okui-rte-${React.useId()}`;
   const editable = !readOnly && !disabled;
@@ -731,9 +747,8 @@ function RichTextEditor({
     toolEnabled(tool, stableFeatures),
   );
 
-  // The bar and its panels have the editor's own look, not the one around it.
   return (
-    <FieldLookProvider variant={variant} focusRing={focusRing} depth={depth}>
+    <>
       <div
         ref={rootRef}
         data-slot="rich-text-editor"
@@ -752,9 +767,8 @@ function RichTextEditor({
         }}
         onBlur={leave}
         className={cn(
-          CONTROL_SURFACE,
-          "ok-rte relative flex w-full min-w-0 flex-col overflow-hidden",
-          VARIANT[variant],
+          FIELD_BOX[variant],
+          "ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-rich-text-editor-edge:var(--border-strong,var(--border))]",
           fieldFocus("editor", variant, { focusRing, focusLine }),
           fill && "h-full",
           className,
@@ -763,10 +777,8 @@ function RichTextEditor({
         {shown ? (
           <div
             data-slot="rich-text-editor-toolbar"
-            className={cn(
-              "shrink-0 border-b border-(--ok-edge)/25",
-              variant === "bare" && "border-(--ok-edge)",
-            )}
+            // A band a step off the editor's fill, not a line; a bare editor has no box to band.
+            className={cn("shrink-0", variant === "soft" && "bg-(--ok-fill-1)")}
             // A press on a tool must not take the focus from the text, or the selection it acts on
             // would blur. Keyboard use is unchanged: the focus stays on the tool.
             onMouseDownCapture={(event) => {
@@ -797,7 +809,7 @@ function RichTextEditor({
             "min-h-0 min-w-0 overflow-y-auto",
             TEXT[size],
             // A bare editor has no side padding: the text starts and ends at its edges.
-            variant === "bare" && !focusRing && "[&_.ProseMirror]:px-0",
+            (variant === "soft" || focusRing) && PAD[size].area,
             CONTENT,
             fill && "flex-1",
           )}
@@ -820,7 +832,10 @@ function RichTextEditor({
           <div ref={mountRef} data-slot="rich-text-editor-content" className="min-h-full" />
           {!editor ? (
             <p
-              className="pointer-events-none px-3 py-2.5 text-muted-foreground"
+              className={cn(
+                "pointer-events-none text-muted-foreground",
+                (variant === "soft" || focusRing) && PAD[size].own,
+              )}
               style={{ marginBlockStart: "-0.0625rem" }}
             >
               {placeholder ?? text.placeholder}
@@ -830,7 +845,10 @@ function RichTextEditor({
         {showFooter ? (
           <div
             data-slot="rich-text-editor-footer"
-            className="flex shrink-0 items-center justify-between gap-3 border-t border-(--ok-edge)/25 px-3 py-1.5 text-xs text-muted-foreground tabular-nums"
+            className={cn(
+              "ok-text flex shrink-0 items-center justify-between gap-3 px-3 py-1.5 text-xs text-muted-foreground tabular-nums",
+              variant === "soft" && "bg-(--ok-fill-1)",
+            )}
           >
             <span>
               {text.words(counts.words)} · {text.characters(counts.characters)}
@@ -911,7 +929,7 @@ function RichTextEditor({
           </>
         ) : null}
       </div>
-    </FieldLookProvider>
+    </>
   );
 }
 
@@ -1101,7 +1119,7 @@ function FloatingLayer({
       popover="manual"
       data-slot="rich-text-editor-floating"
       className={cn(
-        "ok-popup ok-text inset-auto start-0 top-0 m-0 w-max max-w-[calc(100vw-1rem)] overflow-visible rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-0 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]",
+        "ok-popup ok-text ok-edge-contrast inset-auto start-0 top-0 m-0 w-max max-w-screen overflow-visible rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-0 text-popover-foreground shadow-lg",
         "opacity-0 transition-opacity duration-(--ok-dur-hover) [&:popover-open]:opacity-100 starting:[&:popover-open]:opacity-0",
       )}
       // A press on a tool must not take the focus from the text, or the selection would blur.

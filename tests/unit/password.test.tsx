@@ -133,7 +133,7 @@ describe("PasswordInput markup", () => {
   });
 
   test("the peek puts the field in a box of its own, and goes with the button or by itself", () => {
-    const boxes = (out: string) => out.match(/relative inline-flex/g)?.length ?? 0;
+    const boxes = (out: string) => out.match(/relative inline-flex max-w-full/g)?.length ?? 0;
     // The group around a field with buttons is one box; the peek adds the one around it.
     expect(boxes(html({}))).toBe(2);
     expect(boxes(html({ peek: false }))).toBe(1);

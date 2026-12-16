@@ -44,7 +44,7 @@ const COMPONENTS = `
 const SHORT =
   "A short or part name for the component's own token (ab for announcement-bar, tl for timeline). It becomes --ok-<component>-* when the component is reviewed (rule 13).";
 const SHARED =
-  "A name several components set (edge, mark-share, popup-duration, draw-length, start-guess, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
+  "A name several components set (edge, mark-share, popup-duration, draw-length, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
 
 const ALLOWED: Allowed[] = [
   ...listed("bar", SHORT, {
@@ -74,9 +74,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("hold", SHORT, {
     "components/hold-button.tsx": 1,
-  }),
-  ...listed("ie", SHORT, {
-    "components/inline-edit.tsx": 2,
   }),
   ...listed("inactive", SHORT, {}),
   ...listed("ink", SHORT, {
@@ -122,19 +119,14 @@ const ALLOWED: Allowed[] = [
     "components/toolbar.tsx": 1,
   }),
   ...listed("edge", SHARED, {
-    "components/code-input.tsx": 1,
     "components/color-picker.tsx": 1,
     "components/command.tsx": 1,
     "components/countdown.tsx": 1,
-    "components/date-input.tsx": 1,
     "components/date-picker.tsx": 1,
     "components/file-dropzone.tsx": 1,
-    "components/inline-edit.tsx": 1,
     "components/input.tsx": 1,
     "components/menu.tsx": 1,
-    "components/phone-input.tsx": 1,
     "components/resizable.tsx": 1,
-    "components/rich-text-editor.tsx": 1,
     "components/scroll-area.tsx": 1,
     "components/select.tsx": 1,
     "components/slot-picker.tsx": 1,
@@ -150,7 +142,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("mark", SHARED, {
     "components/code-input.tsx": 1,
-    "components/date-input.tsx": 1,
     "components/date-picker.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/rating.tsx": 1,
@@ -171,10 +162,6 @@ const ALLOWED: Allowed[] = [
     "components/color-picker.tsx": 1,
     "components/confirm-button.tsx": 1,
     "components/toggle.tsx": 1,
-  }),
-  ...listed("start", SHARED, {
-    "components/number-input.tsx": 1,
-    "components/phone-input.tsx": 1,
   }),
 ];
 

@@ -112,8 +112,8 @@ describe("CodeInput markup", () => {
   test("one edge glides to the box typing goes to, and a halo is only asked for", () => {
     const out = html();
     expect(out.match(/data-slot="code-ring"/g)).toHaveLength(1);
-    expect(out).not.toContain("outline:var(--ok-ring-width)");
-    expect(html({ focusRing: true, variant: "outline" })).toContain("outline:var(--ok-ring-width)");
+    expect(out).not.toContain("ring-ring/25");
+    expect(html({ focusRing: true })).toContain("ring-ring/25");
   });
 
   test("a countdown shows before the code can be sent again", () => {

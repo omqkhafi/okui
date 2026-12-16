@@ -12,6 +12,9 @@ import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
 import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import { NumberInput } from "@/components/okui/number-input";
+import { PasswordInput } from "@/components/okui/password-input";
+import { PhoneInput } from "@/components/okui/phone-input";
 import { Line, LineChart } from "@/components/okui/line-chart";
 import { Pagination } from "@/components/okui/pagination";
 import { ScrubInput } from "@/components/okui/scrub-input";
@@ -163,6 +166,27 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
             label={words.label}
             defaultValue={40}
           />
+        </Sample>
+        <Sample
+          component="number-input"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=input-group]"
+        >
+          <NumberInput size={size.field} aria-label={name("Quantity")} defaultValue={40} stepper />
+        </Sample>
+        <Sample component="password-input" size={size.name} lang={lang} token={token}>
+          <PasswordInput size={size.field} aria-label={name("Password")} defaultValue="secret" />
+        </Sample>
+        <Sample
+          component="phone-input"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=input-group]"
+        >
+          <PhoneInput size={size.field} aria-label={name("Phone")} defaultValue="+966512345678" />
         </Sample>
         <Sample
           component="pagination"

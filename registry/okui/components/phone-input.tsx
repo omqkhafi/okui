@@ -16,18 +16,18 @@ import {
 } from "@ui-sdk/react/select";
 import * as React from "react";
 
+import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { controlBelow, controlSize, fieldStep, type ControlSize } from "@/lib/okui/control";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { MessageIcon } from "@/lib/okui/icons/message";
 import { PhoneIcon } from "@/lib/okui/icons/phone";
 import { SearchIcon } from "@/lib/okui/icons/search";
-import { endButtonsMargin, squareButtonStyle, startButtonStyle } from "@/lib/okui/inset";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { COUNTRIES, countryName, countryOf, type Country } from "@/lib/okui/countries";
 import {
   caretAfter,
@@ -39,6 +39,7 @@ import {
   toE164,
   whatsappHref,
 } from "@/lib/okui/phone";
+import { cn } from "@/lib/utils";
 
 /** What a phone field reports with its value. */
 type PhoneNumber = {
@@ -138,24 +139,85 @@ function useCountries(
   }, [allowed, left]);
 }
 
-// The line between the code and the number.
-const DIVIDER = (
-  <span
-    aria-hidden
-    className="ms-1.5 h-4 w-px shrink-0 bg-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))]"
-  />
-);
-
-// The list follows the look of the field as the popup of a Select does: `outline` has an edge and a
-// shadow, `soft` has no edge and a filled surface, and `bare` has neither edge nor shadow.
-const LIST_LOOK: Record<FieldVariant, string> = {
-  outline: "border-(--ok-edge) bg-popover shadow-md",
-  soft: POPUP_LOOK.soft,
-  bare: "border-transparent bg-popover shadow-none",
+// The country button and the buttons at the end are two control sizes below the field (a `md` field
+// of 32px holds an `xs` part of 24px), held at `xs`. Component tokens (rule 13), set on the parts of
+// each edge and written in full so Tailwind finds each class:
+//   --ok-phone-input-field   the height of the field, its control size
+//   --ok-phone-input-part    the height of the country button and the side of an action button
+const PART: Record<
+  ControlSize,
+  { tokens: string; button: "icon-xs" | "icon-sm" | "icon" | "icon-lg" }
+> = {
+  xs: {
+    tokens:
+      "[--ok-phone-input-field:var(--ok-control-xs)] [--ok-phone-input-px:var(--ok-control-xs-px)] [--ok-phone-input-gap:var(--ok-control-xs-gap)] [--ok-phone-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  sm: {
+    tokens:
+      "[--ok-phone-input-field:var(--ok-control-sm)] [--ok-phone-input-px:var(--ok-control-sm-px)] [--ok-phone-input-gap:var(--ok-control-sm-gap)] [--ok-phone-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  md: {
+    tokens:
+      "[--ok-phone-input-field:var(--ok-control-md)] [--ok-phone-input-px:var(--ok-control-md-px)] [--ok-phone-input-gap:var(--ok-control-md-gap)] [--ok-phone-input-part:var(--ok-control-xs)]",
+    button: "icon-xs",
+  },
+  lg: {
+    tokens:
+      "[--ok-phone-input-field:var(--ok-control-lg)] [--ok-phone-input-px:var(--ok-control-lg-px)] [--ok-phone-input-gap:var(--ok-control-lg-gap)] [--ok-phone-input-part:var(--ok-control-sm)]",
+    button: "icon-sm",
+  },
+  xl: {
+    tokens:
+      "[--ok-phone-input-field:var(--ok-control-xl)] [--ok-phone-input-px:var(--ok-control-xl-px)] [--ok-phone-input-gap:var(--ok-control-xl-gap)] [--ok-phone-input-part:var(--ok-control-md)]",
+    button: "icon",
+  },
+  "2xl": {
+    tokens:
+      "[--ok-phone-input-field:var(--ok-control-2xl)] [--ok-phone-input-px:var(--ok-control-2xl-px)] [--ok-phone-input-gap:var(--ok-control-2xl-gap)] [--ok-phone-input-part:var(--ok-control-lg)]",
+    button: "icon-lg",
+  },
 };
 
-const SEARCH_ROW =
-  "flex h-10 shrink-0 items-center gap-2 border-b border-border px-3 text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0";
+// A part sits the same room from the edge of the field as from its top and bottom: half of what the
+// field has over the part. The field keeps its own padding (start) or its gap and the suffix's (end)
+// before it, so that much is taken back.
+const START_ROOM =
+  "ms-[calc((var(--ok-phone-input-field)-var(--ok-phone-input-part))/2-var(--ok-phone-input-px))]";
+const END_ROOM =
+  "me-[calc((var(--ok-phone-input-field)-var(--ok-phone-input-part))/2-var(--ok-phone-input-gap)*2)]";
+
+// The line between the code and the number.
+const DIVIDER = <span aria-hidden className="ms-1.5 h-4 w-px shrink-0 bg-border" />;
+
+// The country button is a quiet button: ink only, a wash under the pointer, deeper while pressed. Its
+// height, padding, text and icon are those of its control size.
+const TRIGGER = [
+  "ok-press ok-hover ok-text pointer-events-auto inline-flex shrink-0 items-center whitespace-nowrap",
+  "rounded-(--ok-radius-control) text-foreground outline-transparent",
+  "[--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+  "disabled:pointer-events-none data-disabled:opacity-50 forced-colors:border",
+  CONTROL_FOCUS.soft,
+].join(" ");
+
+// The list is the overlay level: the float surface, the larger shadow and the hairline of an overlay
+// (clear in light, a faint edge in dark), and a real edge under more contrast. What is set into it
+// rounds by what is left of its corner (layer rule 8).
+const LIST =
+  "ok-popup ok-text ok-edge-contrast pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-64 flex-col overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-0 text-popover-foreground shadow-lg whitespace-normal";
+
+// The search row of the list is a control of its own size, and sits on the list with a divider.
+const SEARCH_ROW = [
+  "flex shrink-0 items-center border-b border-border text-muted-foreground",
+  controlSize("xl").height,
+  controlSize("xl").px,
+  controlSize("xl").gap,
+  controlSize("xl").icon,
+].join(" ");
+
+const ROW =
+  "relative flex min-h-(--ok-row-md) cursor-default items-center gap-(--ok-control-md-gap) rounded-inner px-2.5 py-1.5 text-start select-none data-highlighted:bg-(--ok-fill-2) data-highlighted:text-foreground data-selected:font-medium";
 
 function CountryPicker({
   country,
@@ -165,7 +227,6 @@ function CountryPicker({
   disabled,
   fixed,
   size = "default",
-  variant,
 }: {
   country: Country;
   list: readonly Country[];
@@ -174,10 +235,10 @@ function CountryPicker({
   disabled?: boolean;
   fixed: boolean;
   size?: InputProps["size"];
-  /** The look of the field, which the list takes as the popup of a Select does. */
-  variant: FieldVariant;
 }) {
-  const { depth } = useFieldLook({ variant });
+  const step = fieldStep(size);
+  const part = PART[step];
+  const below = controlSize(controlBelow(step));
   const messages = useMessages();
   const locale = useLocale();
   const trigger = React.useRef<HTMLButtonElement>(null);
@@ -244,7 +305,7 @@ function CountryPicker({
         trigger.current)!.getBoundingClientRect(),
   };
   return (
-    <span className="inline-flex items-center">
+    <span className={cn("flex items-center", part.tokens)}>
       <Select
         virtualFocus
         value={country.code}
@@ -256,39 +317,42 @@ function CountryPicker({
           disabled={disabled}
           aria-label={`${messages.countryCode}: ${nameOf(country)} +${country.dial}`}
           data-slot="phone-country"
-          style={startButtonStyle(size)}
-          className="ok-press ok-focus-ring ok-hover pointer-events-auto inline-flex items-center gap-1 px-1.5 text-foreground disabled:pointer-events-none"
+          className={cn(
+            TRIGGER,
+            below.height,
+            below.px,
+            below.gap,
+            below.text,
+            below.icon,
+            START_ROOM,
+          )}
         >
           {code}
-          <Icon icon={ChevronDownIcon} className="size-3.5 text-muted-foreground" />
+          <Icon icon={ChevronDownIcon} className="text-muted-foreground" />
         </SelectTrigger>
-        <SelectContent
-          dir={dir}
-          anchor={anchor}
-          sideOffset={6}
-          align="start"
-          data-variant={variant}
-          className={`ok-popup ok-text pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) min-w-64 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-(--ok-radius-surface) border p-0 text-popover-foreground whitespace-normal [--ok-edge:var(--border-strong,var(--border))] ${LIST_LOOK[variant]} ${depth ? LIT_EDGE[variant] : ""}`}
-        >
+        <SelectContent dir={dir} anchor={anchor} sideOffset={6} align="start" className={LIST}>
           <div className={SEARCH_ROW}>
             <Icon icon={SearchIcon} />
             <SelectInput
               aria-label={messages.searchCountries}
               placeholder={messages.searchCountries}
-              className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              className={cn(
+                "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground",
+                controlSize("xl").text,
+              )}
             />
           </div>
-          <SelectEmpty className="px-3 py-6 text-center text-sm text-muted-foreground empty:hidden">
+          <SelectEmpty className="px-3 py-6 text-center text-muted-foreground empty:hidden">
             {messages.noCountries}
           </SelectEmpty>
-          <SelectList className="min-h-0 overflow-y-auto overscroll-contain p-1">
+          <SelectList className="min-h-0 overflow-y-auto overscroll-contain p-(--ok-space-stack-xs) [--ok-inset:var(--ok-space-stack-xs)] [--ok-radius-outer:var(--ok-radius-surface)]">
             {groups.sections.map((section) => {
               const items = section.countries.map((one) => (
                 <SelectItem
                   key={one.code}
                   value={one.code}
                   label={nameOf(one)}
-                  className="relative flex min-h-8 cursor-default items-center gap-2 rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-sm select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:font-medium"
+                  className={cn(ROW, controlSize("md").text)}
                 >
                   <bdi
                     dir="ltr"
@@ -297,14 +361,19 @@ function CountryPicker({
                     +{one.dial}
                   </bdi>
                   <span className="min-w-0 flex-1 truncate">{nameOf(one)}</span>
-                  <SelectItemIndicator className="inline-flex shrink-0 [&_svg]:size-4">
+                  <SelectItemIndicator className="inline-flex shrink-0 [&_svg]:size-(--ok-control-md-icon)">
                     <Icon icon={CheckIcon} />
                   </SelectItemIndicator>
                 </SelectItem>
               ));
               return section.label ? (
                 <SelectGroup key={section.label}>
-                  <SelectGroupLabel className="px-2.5 py-1.5 text-xs font-medium text-muted-foreground">
+                  <SelectGroupLabel
+                    className={cn(
+                      "px-2.5 py-1.5 font-medium text-muted-foreground",
+                      controlSize("xs").text,
+                    )}
+                  >
                     {section.label}
                   </SelectGroupLabel>
                   {items}
@@ -354,7 +423,7 @@ function PhoneInput({
   ...props
 }: PhoneInputProps) {
   const messages = useMessages();
-  const { variant } = useFieldLook({ variant: props.variant });
+  const part = PART[fieldStep(props.size)];
   const list = useCountries(countries, excludeCountries);
   const pick = React.useCallback(
     (code: string | undefined) => list.find((one) => one.code === code?.toUpperCase()) ?? list[0]!,
@@ -457,21 +526,31 @@ function PhoneInput({
   const buttons =
     whole && actions.length > 0 ? (
       <span
-        className="pointer-events-auto flex items-center gap-0.5"
         // Nothing follows them, so they sit the same space from the edge as the code button does.
-        style={endButtonsMargin(props.size)}
+        className={cn(
+          "pointer-events-auto flex items-center gap-(--ok-space-stack-xs)",
+          part.tokens,
+          END_ROOM,
+        )}
       >
         {actions.map((action) => (
-          <a
+          <Button
             key={action}
-            href={action === "tel" ? telHref(country, digits) : whatsappHref(country, digits)}
-            {...(action === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : null)}
+            variant="ghost"
+            size={part.button}
+            render={
+              <a
+                href={action === "tel" ? telHref(country, digits) : whatsappHref(country, digits)}
+                {...(action === "whatsapp"
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : null)}
+              />
+            }
             aria-label={action === "tel" ? messages.callNumber : messages.whatsappChat}
-            style={squareButtonStyle(props.size)}
-            className="ok-press ok-focus-ring ok-hover inline-flex shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground"
           >
-            <Icon icon={action === "tel" ? PhoneIcon : MessageIcon} className="size-4" />
-          </a>
+            <Icon icon={action === "tel" ? PhoneIcon : MessageIcon} />
+          </Button>
         ))}
       </span>
     ) : null;
@@ -490,7 +569,7 @@ function PhoneInput({
   const guess = `calc(${country.dial.length + 1}ch + 2.7rem)`;
   return (
     <>
-      <span className="contents" style={{ "--ok-start-guess": guess } as React.CSSProperties}>
+      <span className="contents" style={{ "--ok-input-start-guess": guess } as React.CSSProperties}>
         <Input
           ref={composed}
           type="tel"
@@ -514,7 +593,6 @@ function PhoneInput({
               disabled={disabled}
               fixed={list.length === 1}
               size={props.size}
-              variant={variant}
             />
           }
           suffix={end}

@@ -64,12 +64,6 @@ const ALLOWED: Allowed[] = [
     reason: `${FIELD}: the Input group's link is a raw <a> with its own look, not the render of a Button.`,
   },
   {
-    file: "phone-input.tsx",
-    rule: 3,
-    count: 1,
-    reason: `${FIELD}: the country's link is a raw <a> with its own look, not the render of a Button.`,
-  },
-  {
     file: "mention-input.tsx",
     rule: 2,
     count: 1,

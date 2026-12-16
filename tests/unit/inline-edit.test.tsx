@@ -176,13 +176,15 @@ describe("InlineEdit on the server", () => {
 
   test("the room for the pencil is reserved on the button and set on the root", () => {
     const html = server(<InlineEdit label="x" defaultValue="a" />);
-    expect(rootTag(html)).toContain("--ok-ie-room:2rem");
-    expect(slotTag(html, "inline-edit-view")).toContain("pe-(--ok-ie-room)");
+    expect(rootTag(html)).toContain("--ok-inline-edit-room:2rem");
+    expect(slotTag(html, "inline-edit-view")).toContain("pe-(--ok-inline-edit-room)");
     const none = server(<InlineEdit label="x" defaultValue="a" editIcon={false} />);
-    expect(rootTag(none)).not.toContain("--ok-ie-room");
+    expect(rootTag(none)).not.toContain("--ok-inline-edit-room");
     const controls = server(<InlineEdit label="x" defaultValue="a" controls />);
-    expect(rootTag(controls)).toContain("--ok-ie-btn");
-    expect(rootTag(controls)).toContain("--ok-ie-room:calc(var(--ok-ie-btn) * 2 + 0.75rem)");
+    expect(rootTag(controls)).toContain("--ok-inline-edit-button");
+    expect(rootTag(controls)).toContain(
+      "--ok-inline-edit-room:calc(var(--ok-inline-edit-button) * 2 + 0.75rem)",
+    );
   });
 
   test("readOnly is plain text with no button, and disabled is dimmed and also not a button", () => {
@@ -326,7 +328,7 @@ describe("InlineEdit with the editor open", () => {
 
   test("the look and the focus ring follow the field rules", () => {
     const soft = server(<InlineEdit label="x" defaultValue="a" defaultEditing variant="soft" />);
-    expect(soft).toContain("bg-muted");
+    expect(soft).toContain("bg-(--ok-fill-2)");
     const ringed = server(
       <FieldLookProvider variant="soft" focusRing>
         <InlineEdit label="x" defaultValue="a" defaultEditing />
@@ -521,9 +523,7 @@ const ratio = (a: Oklch, b: Oklch) => {
 
 describe("InlineEdit contrast, in light and dark", () => {
   test("the tints the button takes are the shares the test mixes", () => {
-    expect(source).toContain("hover:bg-foreground/4");
-    expect(source).toContain("hover:bg-muted");
-    expect(source).toContain("[--ok-edge:var(--border-strong,var(--border))]");
+    expect(source).toContain("hover:bg-(--ok-fill-2)");
   });
 
   for (const [name, t] of [
@@ -540,8 +540,7 @@ describe("InlineEdit contrast, in light and dark", () => {
       }
     });
 
-    test(`${name}: the edge is 3:1, and the pencil and the check are 3:1`, () => {
-      expect(ratio(parse(t["border-strong"]!), page)).toBeGreaterThanOrEqual(3);
+    test(`${name}: the pencil and the check are 3:1`, () => {
       expect(ratio(parse(t["muted-foreground"]!), page)).toBeGreaterThanOrEqual(3);
       expect(ratio(parse(t["success"]!), page)).toBeGreaterThanOrEqual(3);
     });

@@ -51,6 +51,140 @@ A `bare` field is the text alone, so while it has the keyboard focus it shows th
 
 <ComponentPreview name="inline-edit/bare-focus" />
 
+## Basic {/* #basic */}
+
+The text is a button. Click it, or focus it and press Enter or F2, and it becomes a field with its text selected. Enter saves it, Escape puts the old text back, and leaving the field saves it. The result below shows each saved value.
+
+<ComponentPreview name="inline-edit/basic" />
+
+## A title {/* #title */}
+
+`as="h1"` keeps the text a heading while it is read and while it is edited, so the outline of the page does not change. The text size and the weight come from the `className` of the root, and the button and the field inherit them, so the text is the same size in both. `variant="bare"` draws no box, so a title looks like a title until someone points at it.
+
+<ComponentPreview name="inline-edit/title" />
+
+## No layout jump {/* #layout */}
+
+The button and the field sit in one grid cell. The button is never removed: it keeps its place and is hidden while the field is open, so the field takes exactly its box. They use the same height, padding, corners and text size, from the control size you chose, the same as an Input of that size, so the text does not move by a pixel between the two. The room for the pencil and for the buttons of `controls` is reserved in both states, so a long text wraps in the same place.
+
+## Several lines {/* #multiline */}
+
+`multiline` edits in a Textarea. Enter saves, Shift+Enter adds a line, and the box grows with the text up to the maximum height of Textarea, then scrolls. The text keeps its line breaks.
+
+<ComponentPreview name="inline-edit/multiline" />
+
+## A choice {/* #select */}
+
+`options` edits in a Select that opens as soon as editing starts. Choosing an option saves it, Escape closes the list and Escape again puts the old choice back. The button shows the label of the option, and the value is what is saved.
+
+<ComponentPreview name="inline-edit/select" />
+
+## An editor of your own {/* #custom */}
+
+`renderEditor` takes the place of the Input. Spread `props` on the element that holds the text so it gets focus, a name and the invalid state, and call `commit` when the person is done. Leaving the editor saves it like any other, and Escape cancels it.
+
+<ComponentPreview name="inline-edit/custom" />
+
+## What starts editing {/* #activation */}
+
+`activationMode` is how a person starts. `click` is the default. `dblclick` is for text that is also a link or a selection target. `focus` opens the field as soon as the text takes the keyboard focus, which suits a table that people move through with Tab. `button` leaves the text as text and adds a pencil button of its own. In every mode but `button`, Enter and F2 on the focused text start editing, so a keyboard user is never left out of `dblclick`.
+
+<ComponentPreview name="inline-edit/activation" />
+
+## Saving and cancelling {/* #keys */}
+
+| Key or event        | What it does                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| Enter, on the text  | Starts editing with the text selected. F2 does the same.                                           |
+| Enter, in the field | Saves. In a multiline field Shift+Enter adds a line. Enter that confirms an input method does not. |
+| Escape              | Puts the old text back, closes the editor and says so. A save that is running cannot be cancelled. |
+| Tab                 | Saves and moves on. With `controls`, Tab goes to the buttons instead.                              |
+| Leaving the field   | Saves, unless `submitOnBlur` is off. A window that loses focus does not count.                     |
+
+When the text did not change, or only its spaces did, the editor closes and nothing is saved. When it closes, focus goes back to the button, unless the person moved it somewhere else.
+
+## Buttons {/* #controls */}
+
+`controls` adds a button that saves and a button that cancels. They are ghost Buttons two control sizes below the field: `xs` for a field of `xs`, `sm` or `default`, `sm` for `lg`, `md` for `xl` and `lg` for `2xl`. A press on them does not take the focus from the field, so the field does not save itself before the click arrives. They suit a touch screen and a field where leaving it should not save, so they usually come with `submitOnBlur={false}`.
+
+<ComponentPreview name="inline-edit/controls" />
+
+## Rules {/* #validation */}
+
+`required`, `minLength`, `maxLength` and `pattern` are checked when the person saves, and `validate` is asked first and wins. The first problem is shown under the field, the field gets `aria-invalid` and is described by the message, and the editor stays open with the text as written. The messages of the rules come from the messages table, in the language of the page. An empty text is refused only by `required`, and the length and the pattern are not asked of it.
+
+<ComponentPreview name="inline-edit/validation" />
+
+## Saving that takes time {/* #async */}
+
+When `onSave` returns a promise, the field becomes read-only and shows that it is saving, and a second Enter, a second press of Save or a blur does nothing until it is over. When it resolves, the text is saved, the editor closes and a check is drawn once. When it rejects, the editor stays open with the text as written, and the message of the error is shown and announced. An error with no message says the one in the messages table.
+
+<ComponentPreview name="inline-edit/async" />
+
+## Optimistic saving {/* #optimistic */}
+
+With `optimistic`, a save that returns a promise closes the editor at once and shows the new text with a spinner. If the promise rejects, the old text comes back through `onValueChange`, the editor opens again with what was written and the message is shown, so one press retries it.
+
+<ComponentPreview name="inline-edit/optimistic" />
+
+## Controlled {/* #controlled */}
+
+`value` and `onValueChange` own the text, and `editing` and `onEditingChange` own the editor, so a button elsewhere on the page can start a rename. When you own the text, update it in `onValueChange`: with a promise it is called after the promise resolves, or at once with `optimistic`.
+
+<ComponentPreview name="inline-edit/controlled" />
+
+## Variants {/* #variants */}
+
+The two looks of every text field. `soft` is a fill with no edge, and the text shows that fill while it is pointed at. `bare` has no box at all, so it suits a title.
+
+<ComponentPreview name="inline-edit/variants" />
+
+## Sizes {/* #sizes */}
+
+<ComponentPreview name="inline-edit/sizes" />
+
+## In a form {/* #form */}
+
+`name` puts the saved text in a hidden input, so a form sends what was saved and not the text being written. A disabled Inline Edit sends nothing. The Input inside has no name, and a press of Enter in it saves the value and never submits the form. `required` is checked when the value is saved, not when the form is submitted.
+
+<ComponentPreview name="inline-edit/form" />
+
+## States {/* #states */}
+
+`readOnly` shows the text as plain text, with no button, and `disabled` dims it and takes it out of the tab order. An empty value shows the `placeholder`, muted.
+
+<ComponentPreview name="inline-edit/states" />
+
+## Numerals {/* #numerals */}
+
+`numerals` writes every digit in one numeral system, in the field as the person types and in the text. The saved text has those digits. An Input with `type="tel"` writes Western digits by default; `numerals="arabic"` writes the Arabic-Indic digits.
+
+<ComponentPreview name="inline-edit/numerals" />
+
+## In a card {/* #card */}
+
+<ComponentPreview name="inline-edit/card" />
+
+## Announcements {/* #live */}
+
+Saved, edit canceled and a failed save are announced through the live region of UI SDK, so a screen reader says them once. The message of a validation problem is shown in a polite live region under the field, which the field points to with `aria-describedby`, so it is said when it appears and read again with the field.
+
+## Accessibility {/* #accessibility */}
+
+- The text is a native `button`, so it is focusable and activated by Enter and Space. Its name says what it is: "Project name: Atlas web app. Edit", in the language of the page. An empty text says "Empty".
+- The field has the `label` as its name, `aria-invalid` while it is refused and `aria-describedby` pointing to the message. While it saves it has `aria-busy` and is read-only, not disabled, so it keeps the focus.
+- Nothing depends on the mouse. The pencil shows on keyboard focus as it does on hover, and it is always shown on a touch screen.
+- Escape and Enter work as above, and Enter that confirms an input method does not save. Escape never reaches a dialog or a popover around the field.
+- The text is at 4.5:1 or more and the focus mark at 3:1, in light and dark, as on every text field.
+
+## Motion {/* #motion */}
+
+The field fades in over 120 ms, a new text fades in over 150 ms, and the check draws itself once. Under reduced motion the transitions are shortened and the check is simply there. `animated={false}` turns the transitions off, and the first render, including a server-rendered one, plays none.
+
+## RTL {/* #rtl */}
+
+Everything uses logical properties. The pencil and the buttons are at the inline-end, the padding reserved for them is at the inline-end, and the text of the field follows what is typed, so Arabic text in an English page is aligned to its own side in both states. The text of the buttons and of the announcements is in Arabic on an Arabic page. Switch the direction in the toolbar to see it.
+
 ## API reference {/* #api */}
 
 ### InlineEdit {/* #api-inline-edit */}
@@ -69,9 +203,9 @@ A `bare` field is the text alone, so while it has the keyboard focus it shows th
 | `label`           | `string`                                                                 | none        | The name of the field: "Project name". The button says it together with the text.                                                                                                  |
 | `placeholder`     | `string`                                                                 | none        | Shown, muted, when there is no text, on the button and in the field.                                                                                                               |
 | `as`              | `"span" \| "p" \| "div" \| "h1"` … `"h6"`                                | `"span"`    | The element that holds the text, so a title stays a heading.                                                                                                                       |
-| `size`            | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`                     | `"default"` | The height, the padding and the corners of an Input of that size.                                                                                                                  |
-| `variant`         | `"outline" \| "soft" \| "bare"`                                          | `"soft"`    | The look of the field, as on every text field.                                                                                                                                     |
-| `focusRing`       | `boolean`                                                                | `false`     | The soft halo around the field. Off by default, as on every text field.                                                                                                            |
+| `size`            | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`                     | `"default"` | The height, the padding and the corners of an Input of that size. The buttons of `controls` and the edit button are two control sizes below it.                                    |
+| `variant`         | `"soft" \| "bare"`                                                       | `"soft"`    | The look of the field: `soft` is a fill with no edge, `bare` has no box.                                                                                                           |
+| `focusRing`       | `boolean`                                                                | `false`     | The soft halo around the focus mark. Off by default, as on every text field.                                                                                                       |
 | `focusLine`       | `boolean`                                                                | `false`     | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`. |
 | `fullWidth`       | `boolean`                                                                | `false`     | Fills the width of its container. Left out, it is as wide as its text, at least `8rem`.                                                                                            |
 | `multiline`       | `boolean`                                                                | `false`     | A Textarea. Enter saves and Shift+Enter adds a line.                                                                                                                               |
@@ -123,139 +257,18 @@ Other props of a `div` pass through to the root: an `id`, `dir`, `style`, `data-
 
 </PropsTable>
 
-## Basic {/* #basic */}
+### CSS variables {/* #api-tokens */}
 
-The text is a button. Click it, or focus it and press Enter or F2, and it becomes a field with its text selected. Enter saves it, Escape puts the old text back, and leaving the field saves it. The result below shows each saved value.
+The size sets the side of the buttons, and the root sets the room for them when there is some. The parts read these instead of a size of their own.
 
-<ComponentPreview name="inline-edit/basic" />
+<PropsTable>
 
-## A title {/* #title */}
+| Variable                  | Type     | Default                    | Description                                                                                                                                                                         |
+| ------------------------- | -------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ok-inline-edit-button` | `length` | `var(--ok-control-<size>)` | The side of the save, cancel and edit buttons: the control size two steps below the field (`xs` for `xs`, `sm` and `default`, `sm` for `lg`, `md` for `xl`, `lg` for `2xl`).        |
+| `--ok-inline-edit-room`   | `length` | none                       | The room the end of the text keeps for what sits there: the pencil, or the buttons of `controls`. It is set on the root only when there is some, and it is the same in both states. |
 
-`as="h1"` keeps the text a heading while it is read and while it is edited, so the outline of the page does not change. The text size and the weight come from the `className` of the root, and the button and the field inherit them, so the text is the same size in both. `variant="bare"` draws no box, so a title looks like a title until someone points at it.
-
-<ComponentPreview name="inline-edit/title" />
-
-## No layout jump {/* #layout */}
-
-The button and the field sit in one grid cell. The button is never removed: it keeps its place and is hidden while the field is open, so the field takes exactly its box. They use the same height, padding, corners and text size, from the tokens of the size you chose, so the text does not move by a pixel between the two. The room for the pencil and for the buttons of `controls` is reserved in both states, so a long text wraps in the same place.
-
-## Several lines {/* #multiline */}
-
-`multiline` edits in a Textarea. Enter saves, Shift+Enter adds a line, and the box grows with the text up to the maximum height of Textarea, then scrolls. The text keeps its line breaks.
-
-<ComponentPreview name="inline-edit/multiline" />
-
-## A choice {/* #select */}
-
-`options` edits in a Select that opens as soon as editing starts. Choosing an option saves it, Escape closes the list and Escape again puts the old choice back. The button shows the label of the option, and the value is what is saved.
-
-<ComponentPreview name="inline-edit/select" />
-
-## An editor of your own {/* #custom */}
-
-`renderEditor` takes the place of the Input. Spread `props` on the element that holds the text so it gets focus, a name and the invalid state, and call `commit` when the person is done. Leaving the editor saves it like any other, and Escape cancels it.
-
-<ComponentPreview name="inline-edit/custom" />
-
-## What starts editing {/* #activation */}
-
-`activationMode` is how a person starts. `click` is the default. `dblclick` is for text that is also a link or a selection target. `focus` opens the field as soon as the text takes the keyboard focus, which suits a table that people move through with Tab. `button` leaves the text as text and adds a pencil button of its own. In every mode but `button`, Enter and F2 on the focused text start editing, so a keyboard user is never left out of `dblclick`.
-
-<ComponentPreview name="inline-edit/activation" />
-
-## Saving and cancelling {/* #keys */}
-
-| Key or event        | What it does                                                                                       |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| Enter, on the text  | Starts editing with the text selected. F2 does the same.                                           |
-| Enter, in the field | Saves. In a multiline field Shift+Enter adds a line. Enter that confirms an input method does not. |
-| Escape              | Puts the old text back, closes the editor and says so. A save that is running cannot be cancelled. |
-| Tab                 | Saves and moves on. With `controls`, Tab goes to the buttons instead.                              |
-| Leaving the field   | Saves, unless `submitOnBlur` is off. A window that loses focus does not count.                     |
-
-When the text did not change, or only its spaces did, the editor closes and nothing is saved. When it closes, focus goes back to the button, unless the person moved it somewhere else.
-
-## Buttons {/* #controls */}
-
-`controls` adds a button that saves and a button that cancels. A press on them does not take the focus from the field, so the field does not save itself before the click arrives. They suit a touch screen and a field where leaving it should not save, so they usually come with `submitOnBlur={false}`.
-
-<ComponentPreview name="inline-edit/controls" />
-
-## Rules {/* #validation */}
-
-`required`, `minLength`, `maxLength` and `pattern` are checked when the person saves, and `validate` is asked first and wins. The first problem is shown under the field, the field gets `aria-invalid` and is described by the message, and the editor stays open with the text as written. The messages of the rules come from the messages table, in the language of the page. An empty text is refused only by `required`, and the length and the pattern are not asked of it.
-
-<ComponentPreview name="inline-edit/validation" />
-
-## Saving that takes time {/* #async */}
-
-When `onSave` returns a promise, the field becomes read-only and shows that it is saving, and a second Enter, a second press of Save or a blur does nothing until it is over. When it resolves, the text is saved, the editor closes and a check is drawn once. When it rejects, the editor stays open with the text as written, and the message of the error is shown and announced. An error with no message says the one in the messages table.
-
-<ComponentPreview name="inline-edit/async" />
-
-## Optimistic saving {/* #optimistic */}
-
-With `optimistic`, a save that returns a promise closes the editor at once and shows the new text with a spinner. If the promise rejects, the old text comes back through `onValueChange`, the editor opens again with what was written and the message is shown, so one press retries it.
-
-<ComponentPreview name="inline-edit/optimistic" />
-
-## Controlled {/* #controlled */}
-
-`value` and `onValueChange` own the text, and `editing` and `onEditingChange` own the editor, so a button elsewhere on the page can start a rename. When you own the text, update it in `onValueChange`: with a promise it is called after the promise resolves, or at once with `optimistic`.
-
-<ComponentPreview name="inline-edit/controlled" />
-
-## Variants {/* #variants */}
-
-The three looks of every text field. `outline` shows its edge when it is pointed at, `soft` a tint, and `bare` only a tint, so it suits a title.
-
-<ComponentPreview name="inline-edit/variants" />
-
-## Sizes {/* #sizes */}
-
-<ComponentPreview name="inline-edit/sizes" />
-
-## In a form {/* #form */}
-
-`name` puts the saved text in a hidden input, so a form sends what was saved and not the text being written. A disabled Inline Edit sends nothing. The Input inside has no name, and a press of Enter in it saves the value and never submits the form. `required` is checked when the value is saved, not when the form is submitted.
-
-<ComponentPreview name="inline-edit/form" />
-
-## States {/* #states */}
-
-`readOnly` shows the text as plain text, with no button, and `disabled` dims it and takes it out of the tab order. An empty value shows the `placeholder`, muted.
-
-<ComponentPreview name="inline-edit/states" />
-
-## Numerals {/* #numerals */}
-
-`numerals` writes every digit in one numeral system, in the field as the person types and in the text. The saved text has those digits. An Input with `type="tel"` writes Western digits by default; `numerals="arabic"` writes the Arabic-Indic digits.
-
-<ComponentPreview name="inline-edit/numerals" />
-
-## In a card {/* #card */}
-
-<ComponentPreview name="inline-edit/card" />
-
-## Announcements {/* #live */}
-
-Saved, edit canceled and a failed save are announced through the live region of UI SDK, so a screen reader says them once. The message of a validation problem is shown in a polite live region under the field, which the field points to with `aria-describedby`, so it is said when it appears and read again with the field.
-
-## Accessibility {/* #accessibility */}
-
-- The text is a native `button`, so it is focusable and activated by Enter and Space. Its name says what it is: "Project name: Atlas web app. Edit", in the language of the page. An empty text says "Empty".
-- The field has the `label` as its name, `aria-invalid` while it is refused and `aria-describedby` pointing to the message. While it saves it has `aria-busy` and is read-only, not disabled, so it keeps the focus.
-- Nothing depends on the mouse. The pencil shows on keyboard focus as it does on hover, and it is always shown on a touch screen.
-- Escape and Enter work as above, and Enter that confirms an input method does not save. Escape never reaches a dialog or a popover around the field.
-- The text is at 4.5:1 or more and the edge and the focus ring at 3:1, in light and dark, as on every text field.
-
-## Motion {/* #motion */}
-
-The field fades in over 120 ms, a new text fades in over 150 ms, and the check draws itself once. Under reduced motion the transitions are shortened and the check is simply there. `animated={false}` turns the transitions off, and the first render, including a server-rendered one, plays none.
-
-## RTL {/* #rtl */}
-
-Everything uses logical properties. The pencil and the buttons are at the inline-end, the padding reserved for them is at the inline-end, and the text of the field follows what is typed, so Arabic text in an English page is aligned to its own side in both states. The text of the buttons and of the announcements is in Arabic on an Arabic page. Switch the direction in the toolbar to see it.
+</PropsTable>
 
 ## FAQ {/* #faq */}
 
