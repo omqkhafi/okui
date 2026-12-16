@@ -72,7 +72,7 @@ const columns: TableColumn<Person>[] = [
 
 ### Density and stripes {/* #density */}
 
-`density` sets the row height and `striped` fills every other row. The table draws no lines: the header is a band of fill, and a row answers the pointer with a step of its own.
+`density` sets the row height and `striped` fills every other row. The table draws no lines unless `divided` is set: the header is a band of fill, and a row answers the pointer with a step of its own.
 
 <ComponentPreview name="table/density" />
 
@@ -99,14 +99,15 @@ Nothing to set. In a right-to-left page the columns start at the right, `start` 
 
 <PropsTable>
 
-| Prop                 | Type                                      | Default     | Description                                         |
-| -------------------- | ----------------------------------------- | ----------- | --------------------------------------------------- |
-| `density`            | `"compact" \| "default" \| "comfortable"` | `"default"` | How tall the rows are.                              |
-| `striped`            | `boolean`                                 | `false`     | A step of fill on every other row.                  |
-| `hover`              | `boolean`                                 | `true`      | A step of fill on the row under the pointer.        |
-| `stickyHeader`       | `boolean`                                 | `false`     | The header stays at the top while the rows scroll.  |
-| `containerClassName` | `string`                                  | none        | Classes of the scrolling box, such as a `max-h-96`. |
-| `bare`               | `boolean`                                 | `false`     | Leaves the scrolling box out.                       |
+| Prop                 | Type                                      | Default     | Description                                               |
+| -------------------- | ----------------------------------------- | ----------- | --------------------------------------------------------- |
+| `density`            | `"compact" \| "default" \| "comfortable"` | `"default"` | The row height: 28, 32 or 36px, a step of the row ladder. |
+| `divided`            | `boolean`                                 | `false`     | A hairline between rows, in the border color.             |
+| `striped`            | `boolean`                                 | `false`     | A step of fill on every other row.                        |
+| `hover`              | `boolean`                                 | `true`      | A step of fill on the row under the pointer.              |
+| `stickyHeader`       | `boolean`                                 | `false`     | The header stays at the top while the rows scroll.        |
+| `containerClassName` | `string`                                  | none        | Classes of the scrolling box, such as a `max-h-96`.       |
+| `bare`               | `boolean`                                 | `false`     | Leaves the scrolling box out.                             |
 
 </PropsTable>
 
@@ -124,7 +125,23 @@ Nothing to set. In a right-to-left page the columns start at the right, `start` 
 
 </PropsTable>
 
-`TableRow` takes `selected`. `TableContainer`, `TableHeader`, `TableBody`, `TableFooter` and `TableCaption` take the props of their elements.
+`TableRow` takes `selected`: a step of fill (`--ok-fill-3`) that the checkbox in the row confirms, never a border. `TableContainer`, `TableHeader`, `TableBody`, `TableFooter` and `TableCaption` take the props of their elements.
+
+### Tokens {/* #api-tokens */}
+
+The table sets these on its root by `density` and by the surface it sits on, and its rows and cells read them. Set one with a class on the table, `className="[--ok-table-px:1rem]"`.
+
+<PropsTable>
+
+| Token                | Set by                            | Description                                                                                           |
+| -------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `--ok-table-h`       | `density`                         | The height of a row: `--ok-row-sm`, `--ok-row-md` or `--ok-row-lg`. Header and body rows share it.    |
+| `--ok-table-px`      | `density`                         | The room at each side of a cell.                                                                      |
+| `--ok-table-surface` | the surface the table sits on     | The opaque fill under pinned columns and the sticky header, so rows pass behind them without showing. |
+| `--ok-table-hover`   | `striped`                         | The fill of the row under the pointer: `--ok-fill-1`, a step deeper on a striped table.               |
+| `--ok-table-row`     | the row (hover, selected, stripe) | The wash of one row, which a cell draws behind its content.                                           |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

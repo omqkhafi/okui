@@ -99,27 +99,28 @@ describe("Collapsible looks", () => {
     const html = server(basic());
     expect(html).toContain('data-variant="default"');
     expect(html).toContain('data-size="default"');
-    expect(html).toContain("[--ok-co-x:0px]");
+    expect(html).not.toContain("[--ok-collapsible-x:");
+    expect(html).not.toContain("bg-(--ok-fill-1)");
     expect(html).not.toContain("border-(--ok-edge)");
   });
 
-  test("outline has an edge, soft has a fill, both a surface radius", () => {
-    const outline = server(basic({ variant: "outline" }));
-    expect(outline).toContain('data-variant="outline"');
-    expect(outline).toContain("border-(--ok-edge)");
-    expect(outline).toContain("rounded-(--ok-radius-surface)");
+  test("soft is a step of fill with a surface radius, and nothing draws an edge", () => {
     const soft = server(basic({ variant: "soft" }));
     expect(soft).toContain('data-variant="soft"');
-    expect(soft).toContain("bg-muted");
+    expect(soft).toContain("bg-(--ok-fill-1)");
+    expect(soft).toContain("rounded-(--ok-radius-surface)");
+    expect(soft).toContain("[--ok-collapsible-x:var(--ok-space-inset-sm)]");
     expect(soft).not.toContain("border-(--ok-edge)");
+    expect(source).not.toContain("border-(--ok-edge)");
   });
 
-  test("size sets the text and the padding token", () => {
-    expect(server(basic({ size: "sm" }))).toContain("[--ok-co-pad:0.5rem]");
-    expect(server(basic({ size: "sm" }))).toContain("text-xs");
-    expect(server(basic({ size: "lg" }))).toContain("[--ok-co-pad:1rem]");
-    expect(server(basic({ size: "lg" }))).toContain("text-base");
-    expect(server(basic())).toContain("[--ok-co-pad:0.75rem]");
+  test("size puts the trigger on a step of the row ladder", () => {
+    expect(server(basic({ size: "sm" }))).toContain("[--ok-collapsible-row:var(--ok-row-sm)]");
+    expect(server(basic({ size: "sm" }))).toContain("ok-step-xs");
+    expect(server(basic({ size: "lg" }))).toContain("[--ok-collapsible-row:var(--ok-row-lg)]");
+    expect(server(basic({ size: "lg" }))).toContain("ok-step-base");
+    expect(server(basic())).toContain("[--ok-collapsible-row:var(--ok-row-md)]");
+    expect(server(basic())).toContain("min-h-(--ok-collapsible-row)");
   });
 
   test("className reaches the root and the panel className reaches its content", () => {
@@ -204,19 +205,22 @@ describe("Collapsible motion", () => {
   test("a spring is the default, written as a CSS curve so it stays a transition", () => {
     const html = server(basic({ defaultOpen: true }));
     expect(html).toContain('data-motion="spring"');
-    expect(html).toContain("[--ok-co-ease:linear(0,");
-    expect(html).toContain("[--ok-co-dur:600ms]");
-    expect(html).toContain("duration-(--ok-co-dur)");
-    expect(html).toContain("ease-(--ok-co-ease)");
+    expect(html).toContain("[--ok-collapsible-ease:linear(0,");
+    expect(html).toContain("[--ok-collapsible-dur:600ms]");
+    expect(html).toContain("duration-(--ok-collapsible-dur)");
+    expect(html).toContain("ease-(--ok-collapsible-ease)");
   });
 
   test("ease uses the menu duration, none has no travel", () => {
     const ease = server(basic({ motion: "ease" }));
     expect(ease).toContain('data-motion="ease"');
-    expect(ease).toContain("[--ok-co-ease:var(--ok-ease-out)]");
-    expect(ease).toContain("[--ok-co-dur:var(--ok-dur-menu)]");
-    const none = server(basic({ motion: "none" }));
-    expect(none).toContain("[--ok-co-dur:0ms]");
+    expect(ease).toContain("[--ok-collapsible-ease:var(--ok-ease-out)]");
+    expect(ease).toContain("[--ok-collapsible-dur:var(--ok-dur-menu)]");
+    // `none` sets no curve: the panel's transition is off where it is drawn.
+    const none = server(basic({ motion: "none", defaultOpen: true }));
+    expect(none).toContain('data-motion="none"');
+    expect(none).not.toContain("[--ok-collapsible-dur:");
+    expect(none).toContain("group-data-[motion=none]/collapsible:transition-none");
   });
 
   test("a closing panel always takes the quick ease-out", () => {
@@ -226,7 +230,7 @@ describe("Collapsible motion", () => {
   });
 
   test("the curve is written into the source as a whole class, where Tailwind can read it", () => {
-    expect(source).toContain('"[--ok-co-ease:linear(0,0.059,');
+    expect(source).toContain('"[--ok-collapsible-ease:linear(0,0.059,');
     expect(source).not.toContain("${SPRING}");
   });
 

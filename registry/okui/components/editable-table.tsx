@@ -467,7 +467,10 @@ function EditableTable<T>(props: EditableTableProps<T>) {
         />
         <div
           role="status"
-          className={cn("flex items-center gap-2 text-sm", !removed && !refused && "sr-only")}
+          className={cn(
+            "ok-text ok-step-sm flex items-center gap-2",
+            !removed && !refused && "sr-only",
+          )}
         >
           {removed ? (
             <>

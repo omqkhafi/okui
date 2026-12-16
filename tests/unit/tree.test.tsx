@@ -168,8 +168,10 @@ describe("Tree on the server (the real UI SDK)", () => {
 
   test("the size and the guides are set on the root", () => {
     expect(html()).toContain('data-size="default"');
-    expect(html({ size: "sm" })).toContain("[--ok-tree-row:1.75rem]");
-    expect(html({ size: "lg" })).toContain("[--ok-tree-row:2.25rem]");
+    // The height of a row is a step of the row ladder.
+    expect(html({ size: "sm" })).toContain("[--ok-tree-row:var(--ok-row-sm)]");
+    expect(html()).toContain("[--ok-tree-row:var(--ok-row-md)]");
+    expect(html({ size: "lg" })).toContain("[--ok-tree-row:var(--ok-row-lg)]");
     expect(html()).not.toContain("data-guides");
     expect(html({ guides: true })).toContain("data-guides");
   });
@@ -222,7 +224,10 @@ describe("Tree source", () => {
 
   test("colors come from the theme, never a literal", () => {
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgb\(|\bhsl\(|\boklch\(/);
-    expect(source).toContain("bg-accent");
+    // Hover is a step of fill, the selected row two steps deeper; no inverted block.
+    expect(source).toContain("hover:bg-(--ok-fill-1)");
+    expect(source).toContain("data-selected:bg-(--ok-fill-3)");
+    expect(source).not.toContain("bg-accent");
     expect(source).toContain("text-muted-foreground");
   });
 

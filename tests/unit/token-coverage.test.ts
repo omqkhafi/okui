@@ -62,11 +62,6 @@ const PUBLIC: { match: string; reason: string }[] = [
       "The radius of a thing set into a surface (layer rule 8) at the default outer radius and inset, for a project's own CSS. `rounded-inner` writes the same formula in place, so a part's own --ok-radius-outer and --ok-inset are read.",
   },
   {
-    match: "--ok-space-stack-*",
-    reason:
-      "Space between the things stacked in a surface, by step. Components take them as they are reviewed.",
-  },
-  {
     match: "--ok-z-*",
     reason:
       "The layers (raised, sticky, float, overlay, popup, toast) that replace a raw z-index (rule 10).",

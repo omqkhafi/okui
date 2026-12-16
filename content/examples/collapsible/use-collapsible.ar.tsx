@@ -18,7 +18,7 @@ function Details() {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4 px-(--ok-co-x) py-(--ok-co-y)">
+      <div className="flex items-center justify-between gap-4 min-h-(--ok-collapsible-row) px-(--ok-collapsible-x)">
         <span className="text-sm font-medium">معلومات إضافية</span>
         <CollapsibleTrigger render={<Button variant="ghost" size="sm" />} indicator={false}>
           {open ? "إخفاء التفاصيل" : "إظهار التفاصيل"}

@@ -27,14 +27,22 @@ import { RefreshIcon } from "@/lib/okui/icons/refresh";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
-// A size sets the height of a row and the icon inside it. The indent of a level and the padding at
-// the start of a row are tokens of the root too, so a row, its guide line and the arrow all agree
-// on where a level begins. Class names are written out in full, since Tailwind finds classes by
+// Component tokens (rule 13), set on the root by its size, read by every row, arrow, icon and guide:
+//
+//   --ok-tree-row     the height of a row: a step of the row ladder (`--ok-row-sm`, `-md`, `-lg`)
+//   --ok-tree-icon    the icon of a row and the arrow of a branch: the icon of the control size beside it
+//   --ok-tree-indent  how far a level moves in: an icon and a gap, so a child's arrow sits under its
+//                     parent's icon
+//   --ok-tree-pad     the room at the start of a row, before the arrow of the first level
+//
+// A row, its guide line and the arrow all agree on where a level begins. Hover is a step of fill
+// (`--ok-fill-1`) and the selected row two steps deeper with its label at weight 500, so the state is
+// not told by the fill alone. Class names are written out in full, since Tailwind finds classes by
 // reading the source.
 const SIZE = {
-  sm: "text-xs [--ok-tree-row:1.75rem] [--ok-tree-icon:0.875rem] [--ok-tree-indent:1rem]",
-  default: "text-sm [--ok-tree-row:2rem] [--ok-tree-icon:1rem] [--ok-tree-indent:1.25rem]",
-  lg: "text-base [--ok-tree-row:2.25rem] [--ok-tree-icon:1.125rem] [--ok-tree-indent:1.5rem]",
+  sm: "ok-step-xs [--ok-tree-row:var(--ok-row-sm)] [--ok-tree-icon:var(--ok-control-sm-icon)]",
+  default: "ok-step-sm [--ok-tree-row:var(--ok-row-md)] [--ok-tree-icon:var(--ok-control-md-icon)]",
+  lg: "ok-step-base [--ok-tree-row:var(--ok-row-lg)] [--ok-tree-icon:var(--ok-control-xl-icon)]",
 } as const;
 
 type Size = keyof typeof SIZE;
@@ -57,7 +65,7 @@ type TreeContextValue = { checkable: boolean; icons: boolean };
 const TreeContext = React.createContext<TreeContextValue>({ checkable: false, icons: false });
 
 const ROOT =
-  "group/tree ok-text flex w-full min-w-0 flex-col outline-transparent [--ok-tree-pad:0.375rem]";
+  "group/tree ok-text flex w-full min-w-0 flex-col outline-transparent [--ok-tree-indent:calc(var(--ok-tree-icon)+var(--ok-space-stack-xs))] [--ok-tree-pad:var(--ok-space-stack-sm)]";
 
 type TreeProps<Mode extends TreeMode = "single"> = Omit<
   React.ComponentProps<typeof TreePrimitive<Mode>>,
@@ -231,9 +239,9 @@ const LABEL = [
   "min-h-(--ok-tree-row) pointer-coarse:min-h-(--ok-hit-min) rounded-(--ok-radius-control) pe-2",
   "ps-[calc(var(--ok-tree-pad)+(var(--tree-level)-1)*var(--ok-tree-indent))]",
   "text-foreground transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "hover:bg-accent/60 data-selected:bg-accent data-selected:text-accent-foreground",
-  "data-current:bg-accent data-current:font-medium",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent",
+  "hover:bg-(--ok-fill-1) data-selected:bg-(--ok-fill-3) data-selected:font-medium",
+  "data-current:bg-(--ok-fill-3) data-current:font-medium",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-(--ok-disabled-opacity) data-disabled:hover:bg-transparent",
   "forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText]",
 ].join(" ");
 
@@ -322,8 +330,8 @@ type TreeItemCheckboxProps = Omit<
 
 const CHECKBOX = [
   "group/tree-checkbox relative inline-flex size-(--ok-choice-size-md) shrink-0 items-center justify-center",
-  "[--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-check) border border-(--ok-edge) bg-input/30 text-primary-foreground",
-  "transition-[background-color,border-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "[--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-check) border border-transparent bg-(--ok-fill-strong) text-primary-foreground contrast-more:border-(--ok-edge)",
+  "transition-[background-color,border-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary",
   "forced-colors:data-checked:bg-[Highlight] forced-colors:data-indeterminate:bg-[Highlight]",
 ].join(" ");
@@ -430,7 +438,7 @@ const GROUP = [
   "relative h-(--tree-group-height) overflow-hidden",
   "transition-[height] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
   "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
-  "group-data-guides/tree:before:pointer-events-none group-data-guides/tree:before:absolute group-data-guides/tree:before:inset-y-0 group-data-guides/tree:before:w-px group-data-guides/tree:before:bg-border group-data-guides/tree:before:content-['']",
+  "group-data-guides/tree:before:pointer-events-none group-data-guides/tree:before:absolute group-data-guides/tree:before:inset-y-0 group-data-guides/tree:before:w-px group-data-guides/tree:before:bg-border",
   "group-data-guides/tree:before:start-[calc(var(--ok-tree-pad)+(var(--tree-level)-1)*var(--ok-tree-indent)+var(--ok-tree-icon)/2)]",
 ].join(" ");
 
@@ -463,7 +471,10 @@ function TreeItems({ items }: { items: TreeNode[] }) {
           {icon ? <TreeItemIcon icon={icon} openIcon={openIcon} /> : null}
           <TreeItemText>{item.label}</TreeItemText>
           {item.end ? (
-            <span data-slot="tree-end" className="ms-auto shrink-0 text-xs text-muted-foreground">
+            <span
+              data-slot="tree-end"
+              className="ok-step-xs ms-auto shrink-0 text-muted-foreground"
+            >
               {item.end}
             </span>
           ) : null}

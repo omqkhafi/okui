@@ -55,7 +55,6 @@ const REASON = {
 
 const ALLOWED = [
   ...listed("text-size", REASON.textSize, {
-    "components/accordion.tsx": 1,
     "components/activity.tsx": 1,
     "components/attachment.tsx": 2,
     "components/code.tsx": 2,
@@ -68,7 +67,6 @@ const ALLOWED = [
     "components/morph-select.tsx": 1,
     "components/password-input.tsx": 1,
     "components/rich-text-editor.tsx": 3,
-    "components/table.tsx": 1,
     "components/tag-input.tsx": 1,
     "components/terminal.tsx": 1,
     "components/tool.tsx": 1,
@@ -97,7 +95,6 @@ const ALLOWED = [
     "components/carousel.tsx": 1,
     "components/code-input.tsx": 1,
     "components/code.tsx": 1,
-    "components/data-grid.tsx": 3,
     "components/date-picker.tsx": 2,
     "components/float-button.tsx": 3,
     "components/float.tsx": 3,
@@ -108,9 +105,7 @@ const ALLOWED = [
     "components/scroll-area.tsx": 4,
     "components/scrub-input.tsx": 5,
     "components/select.tsx": 1,
-    "components/table.tsx": 3,
     "components/tag-input.tsx": 1,
-    "components/timeline.tsx": 1,
     "components/toggle.tsx": 1,
     "components/toolbar.tsx": 1,
     "components/voice.tsx": 2,
@@ -128,7 +123,6 @@ const ALLOWED = [
     "components/question.tsx": 1,
     "components/resizable.tsx": 1,
     "components/select.tsx": 4,
-    "components/spreadsheet.tsx": 1,
     "components/tag-input.tsx": 8,
     "components/voice-note.tsx": 1,
     "components/waterfall.tsx": 1,
@@ -161,8 +155,6 @@ const ALLOWED = [
   }),
   ...listed("opacity", REASON.opacity, {
     "components/code.tsx": 1,
-    "components/data-grid.tsx": 2,
-    "components/data-table.tsx": 2,
     "components/mention-input.tsx": 1,
     "components/menu.tsx": 1,
     "components/number-input.tsx": 1,
@@ -175,7 +167,6 @@ const ALLOWED = [
   }),
   ...listed("radius", REASON.radius, {
     "components/code-input.tsx": 1,
-    "components/data-grid.tsx": 1,
     "components/markdown.tsx": 1,
   }),
   ...listed(

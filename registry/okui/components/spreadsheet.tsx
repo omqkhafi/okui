@@ -163,7 +163,7 @@ function Spreadsheet(props: SpreadsheetProps) {
           <span
             dir="ltr"
             aria-hidden="true"
-            className="flex h-8 min-w-14 items-center justify-center rounded-(--ok-radius-control) bg-muted px-2 text-sm font-medium tabular-nums"
+            className="ok-step-sm flex h-(--ok-control-sm) min-w-14 items-center justify-center rounded-(--ok-radius-control) bg-(--ok-fill-2) px-2 font-medium tabular-nums"
           >
             {name || "—"}
           </span>

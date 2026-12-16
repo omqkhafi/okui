@@ -16,24 +16,32 @@ import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { cn } from "@/lib/utils";
 
-// The padding is two tokens set on the root, so every trigger and panel agree on it: a size sets
-// the base, and the variant decides how much of it reaches the sides. Class names are written out
-// in full, since Tailwind finds classes by reading the source.
+// Component tokens (rule 13), set on the root by its size, variant and motion, read by the parts:
+//
+//   --ok-accordion-row   the height of a closed trigger of one line: a step of the row ladder
+//   --ok-accordion-pad   the room above and below the text of a trigger
+//   --ok-accordion-x     the room at each side of a trigger and of its panel in `cards`, where the text
+//                        sits off the edge of its card; `bare` has none
+//   --ok-accordion-ease  the curve the height of a panel travels on
+//   --ok-accordion-dur   how long it takes
+//
+// A trigger sits on the row ladder (`--ok-row-sm`, `-md`, `-lg`), so a closed one is as high as a
+// row of a list or a table of the same size. The style is flat: `bare` sits in the flow of the page
+// with no surface, and `cards` gives each item a step of fill, one step deeper while it is open
+// (layer rule 4); neither draws an edge or a shadow. Class names are written out in full, since
+// Tailwind finds classes by reading the source.
 const SIZE = {
-  sm: "text-xs [--ok-ac-pad:0.5rem]",
-  default: "text-sm [--ok-ac-pad:0.75rem]",
-  lg: "text-base [--ok-ac-pad:1rem]",
+  sm: "ok-step-xs [--ok-accordion-row:var(--ok-row-sm)] [--ok-accordion-pad:var(--ok-space-stack-xs)]",
+  default:
+    "ok-step-sm [--ok-accordion-row:var(--ok-row-md)] [--ok-accordion-pad:var(--ok-space-stack-xs)]",
+  lg: "ok-step-base [--ok-accordion-row:var(--ok-row-lg)] [--ok-accordion-pad:var(--ok-space-stack-xs)]",
 } as const;
 
 const VARIANT = {
-  // Plain rows with no line and no surface: sits in the flow of the page, flush with the text.
-  bare: "[--ok-ac-x:0px] [--ok-ac-y:var(--ok-ac-pad)]",
-  // One edge around the whole set, with a line between items.
-  outline:
-    "rounded-(--ok-radius-surface) border border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] [--ok-ac-x:calc(var(--ok-ac-pad)*1.25)] [--ok-ac-y:var(--ok-ac-pad)]",
-  // Each item is a card of its own with a gap between them, and the open one takes a fill.
-  cards:
-    "gap-2 [--ok-edge:var(--border-strong,var(--border))] [--ok-ac-x:calc(var(--ok-ac-pad)*1.25)] [--ok-ac-y:var(--ok-ac-pad)]",
+  // Plain rows with no surface: sits in the flow of the page, flush with the text.
+  bare: "",
+  // Each item is a card of its own with a gap between them, and the open one takes a deeper fill.
+  cards: "gap-(--ok-space-stack-xs) [--ok-accordion-x:var(--ok-space-inset-sm)]",
 } as const;
 
 // How the height of a panel travels, and with it every item below it, since they move as it grows.
@@ -47,15 +55,15 @@ const VARIANT = {
 // curve joined from a constant would never reach the style sheet.
 const MOTION = {
   spring:
-    "[--ok-ac-ease:linear(0,0.059,0.195,0.362,0.528,0.675,0.796,0.889,0.954,0.997,1.023,1.035,1.038,1.036,1.031,1.025,1.018,1.013,1.008,1.004,1.002,1,0.999,0.999,0.999,0.999,0.999,0.999,1)] [--ok-ac-dur:600ms]",
+    "[--ok-accordion-ease:linear(0,0.059,0.195,0.362,0.528,0.675,0.796,0.889,0.954,0.997,1.023,1.035,1.038,1.036,1.031,1.025,1.018,1.013,1.008,1.004,1.002,1,0.999,0.999,0.999,0.999,0.999,0.999,1)] [--ok-accordion-dur:600ms]",
   bouncy:
-    "[--ok-ac-ease:linear(0,0.048,0.167,0.326,0.497,0.662,0.807,0.925,1.014,1.075,1.11,1.125,1.124,1.112,1.094,1.072,1.051,1.031,1.015,1.002,0.993,0.988,0.985,0.984,0.985,0.987,0.99,0.992,0.995,0.997,0.999,1,1.001,1.002,1.002,1.002,1)] [--ok-ac-dur:900ms]",
-  ease: "[--ok-ac-ease:var(--ok-ease-out)] [--ok-ac-dur:var(--ok-dur-menu)]",
-  none: "[--ok-ac-ease:linear] [--ok-ac-dur:0ms]",
+    "[--ok-accordion-ease:linear(0,0.048,0.167,0.326,0.497,0.662,0.807,0.925,1.014,1.075,1.11,1.125,1.124,1.112,1.094,1.072,1.051,1.031,1.015,1.002,0.993,0.988,0.985,0.984,0.985,0.987,0.99,0.992,0.995,0.997,0.999,1,1.001,1.002,1.002,1.002,1)] [--ok-accordion-dur:900ms]",
+  ease: "[--ok-accordion-ease:var(--ok-ease-out)] [--ok-accordion-dur:var(--ok-dur-menu)]",
+  // No travel: the panel's transition is switched off where it is drawn (`PANEL`).
+  none: "",
 } as const;
 
-// `default` is the old name of `bare`, still accepted.
-type Variant = keyof typeof VARIANT | "default";
+type Variant = keyof typeof VARIANT;
 type Size = keyof typeof SIZE;
 type Motion = keyof typeof MOTION;
 
@@ -79,7 +87,7 @@ type AccordionProps = Omit<
   "className" | "render"
 > & {
   className?: string;
-  /** `default` has lines between items, `outline` one edge around all, `cards` a card for each. */
+  /** `bare` sits in the flow of the page, `cards` is a step of fill for each item. */
   variant?: Variant;
   /** Text size and padding of the triggers and the panels. */
   size?: Size;
@@ -100,7 +108,7 @@ type AccordionProps = Omit<
  */
 function Accordion({
   className,
-  variant: variantProp = "bare",
+  variant = "bare",
   size = "default",
   motion = "spring",
   items,
@@ -110,7 +118,6 @@ function Accordion({
   onValueChange,
   ...props
 }: AccordionProps) {
-  const variant = variantProp === "default" ? "bare" : variantProp;
   const emit = useFeedback();
   // The open items before a change, to tell an opening from a closing: a controlled value is read
   // each render, an uncontrolled one is kept here.
@@ -175,10 +182,9 @@ type AccordionItemProps = Omit<
 
 const ITEM = [
   "group/accordion-item",
-  "group-data-[variant=outline]/accordion:not-last:border-b group-data-[variant=outline]/accordion:border-(--ok-edge) group-data-[variant=outline]/accordion:first:rounded-t-(--ok-radius-surface) group-data-[variant=outline]/accordion:last:rounded-b-(--ok-radius-surface)",
-  "group-data-[variant=cards]/accordion:rounded-(--ok-radius-surface) group-data-[variant=cards]/accordion:bg-muted/50",
-  "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "group-data-[variant=cards]/accordion:data-open:bg-muted",
+  "group-data-[variant=cards]/accordion:rounded-(--ok-radius-surface) group-data-[variant=cards]/accordion:bg-(--ok-fill-1)",
+  "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
+  "group-data-[variant=cards]/accordion:data-open:bg-(--ok-fill-2)",
 ].join(" ");
 
 /** One section: a heading with its trigger, and the panel it opens. Give it a unique `value`. */
@@ -199,7 +205,7 @@ type AccordionHeaderProps = Omit<
 function AccordionHeader({ className, as = "h3", ...props }: AccordionHeaderProps) {
   return (
     <AccordionHeaderPrimitive
-      className={cn("m-0 flex text-[length:inherit] font-[inherit]", className)}
+      className={cn("m-0 flex", className)}
       render={(rendered) =>
         React.createElement(as, rendered as React.HTMLAttributes<HTMLHeadingElement>)
       }
@@ -227,11 +233,12 @@ type AccordionTriggerProps = Omit<
 };
 
 const TRIGGER = [
-  "group/accordion-trigger ok-text ok-focus-ring flex w-full min-w-0 items-center gap-3 border-0 bg-transparent",
-  "px-(--ok-ac-x) py-(--ok-ac-y) text-start font-medium text-foreground outline-transparent",
-  "rounded-[inherit] transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "group/accordion-trigger ok-text ok-focus-ring flex w-full min-w-0 items-center gap-(--ok-space-stack-md) border-0 bg-transparent",
+  "min-h-(--ok-accordion-row) py-(--ok-accordion-pad) group-data-[variant=cards]/accordion:px-(--ok-accordion-x) text-start font-medium text-foreground outline-transparent",
+  "rounded-(--ok-radius-surface)",
+  "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "not-data-disabled:cursor-pointer not-data-disabled:hover:text-foreground/80",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-(--ok-disabled-opacity)",
   // The one item that must stay open (collapsible={false}) cannot be pressed, but it is not off.
   "aria-disabled:not-data-disabled:cursor-default",
 ].join(" ");
@@ -313,7 +320,7 @@ function AccordionDescription({ className, ...props }: React.ComponentProps<"spa
   return (
     <span
       data-slot="accordion-description"
-      className={cn("text-xs font-normal text-muted-foreground", className)}
+      className={cn("ok-step-xs font-normal text-muted-foreground", className)}
       {...props}
     />
   );
@@ -331,7 +338,7 @@ type AccordionPanelProps = Omit<
 // The panel animates its height from the measured --accordion-panel-height, so it cannot carry
 // padding of its own: that sits on the content inside. It stays mounted until the close finishes.
 const PANEL =
-  "ok-text h-(--accordion-panel-height) overflow-hidden transition-[height] duration-(--ok-ac-dur) ease-(--ok-ac-ease) data-ending-style:h-0 data-ending-style:duration-(--ok-dur-menu) data-ending-style:ease-(--ok-ease-out) data-starting-style:h-0 motion-reduce:transition-none";
+  "ok-text h-(--accordion-panel-height) overflow-hidden transition-[height] duration-(--ok-accordion-dur) ease-(--ok-accordion-ease) data-ending-style:h-0 data-ending-style:duration-(--ok-dur-menu) data-ending-style:ease-(--ok-ease-out) data-starting-style:h-0 group-data-[motion=none]/accordion:transition-none motion-reduce:transition-none";
 
 /**
  * What a trigger shows and hides. Closed, it leaves the page (and the tab order) after its height
@@ -343,7 +350,10 @@ function AccordionPanel({ className, children, ...props }: AccordionPanelProps) 
     <AccordionPanelPrimitive className={PANEL} {...props}>
       <div
         data-slot="accordion-content"
-        className={cn("px-(--ok-ac-x) pb-(--ok-ac-y) text-muted-foreground", className)}
+        className={cn(
+          "pb-(--ok-space-inset-sm) text-muted-foreground group-data-[variant=cards]/accordion:px-(--ok-accordion-x)",
+          className,
+        )}
       >
         {children}
       </div>

@@ -226,7 +226,7 @@ function TraceCollapsible({
       variant="default"
       size="default"
       motion={motion}
-      className={cn("[--ok-co-x:0.5rem] [--ok-co-y:0.125rem]", className)}
+      className={cn("[--ok-collapsible-x:0.5rem] [--ok-collapsible-pad:0.125rem]", className)}
       controller={controller}
       onOpenChange={handleOpenChange}
       {...(driven ? { open } : { open: followed })}
@@ -257,7 +257,10 @@ function TraceCollapsibleContent({ className, ...props }: CollapsiblePanelProps)
   return (
     <CollapsiblePanel
       data-slot="trace-collapsible-content"
-      className={cn("ps-[calc(var(--ok-co-x)+1.5rem)] pe-(--ok-co-x) pt-1 pb-1", className)}
+      className={cn(
+        "ps-[calc(var(--ok-collapsible-x)+1.5rem)] pe-(--ok-collapsible-x) pt-1 pb-1",
+        className,
+      )}
       {...props}
     />
   );
