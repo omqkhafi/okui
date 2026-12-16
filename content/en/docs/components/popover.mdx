@@ -55,101 +55,15 @@ import {
 
 Popover is built on the UI SDK Popover. The trigger is any element you give to `render`, usually a [Button](/docs/components/button); there is no `asChild`. The exports are `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`, `PopoverClose`, `PopoverHeader`, `PopoverFooter`, `PopoverArrow`, `PopoverAnchor`, `PopoverShortcut` and `createPopoverController`.
 
-## API reference {/* #api */}
-
-### Popover {/* #api-popover */}
-
-<PropsTable>
-
-| Prop                   | Type                                  | Default          | Description                                                                                                                                          |
-| ---------------------- | ------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`                 | `boolean`                             | none             | Controls it.                                                                                                                                         |
-| `defaultOpen`          | `boolean`                             | `false`          | Starts it open.                                                                                                                                      |
-| `onOpenChange`         | `(open, details) => void`             | none             | `details.reason` says why, and `details.cancel()` stops it.                                                                                          |
-| `onOpenChangeComplete` | `(open) => void`                      | none             | Runs once it has finished opening or closing, after the animation.                                                                                   |
-| `modal`                | `boolean \| "trap-focus"`             | `false`          | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` does neither.                                         |
-| `trigger`              | `"press" \| "hover"`                  | `"press"`        | `"hover"` makes it a [Hover Card](#hover-card): a preview of a link, opened by hover and keyboard focus.                                             |
-| `openOnHover`          | `boolean`                             | `false`          | Resting the pointer on the trigger opens it. Pressing it still does.                                                                                 |
-| `delay`                | `number`                              | none             | Milliseconds the pointer rests before it opens, with `openOnHover`.                                                                                  |
-| `closeDelay`           | `number`                              | none             | Milliseconds before it closes once the pointer has left the trigger and the panel, with `openOnHover`.                                               |
-| `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"popover"`      | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                                                                   |
-| `dismissible`          | `boolean`                             | `true`           | Whether Escape, an outside press, focus leaving, Back and a swipe can close it.                                                                      |
-| `onDismissAttempt`     | `({ reason, event }) => void`         | none             | Runs when `dismissible` refused a dismissal made on purpose.                                                                                         |
-| `onPayloadChange`      | `(payload, details) => void`          | none             | Runs when a trigger with another payload takes over the open panel.                                                                                  |
-| `controller`           | `PopoverController`                   | none             | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                                                       |
-| `container`            | `Element \| DocumentFragment \| null` | in place         | Renders the panel into this element instead.                                                                                                         |
-| `look`                 | `"outline" \| "soft" \| "bare"`       | the page's       | The look of this popover and its panel, over the page's. What is inside keeps the look it has. Left out, it follows the nearest `FieldLookProvider`. |
-| `depth`                | `boolean`                             | follows the look | Whether this popover has depth: the lit edge. Only `soft` has it unless you say so.                                                                  |
-
-</PropsTable>
-
-### PopoverTrigger {/* #api-trigger */}
-
-<PropsTable>
-
-| Prop                    | Type                 | Default       | Description                                                                     |
-| ----------------------- | -------------------- | ------------- | ------------------------------------------------------------------------------- |
-| `render`                | element              | button        | The element to use, such as a Button. Its props merge with the trigger's.       |
-| `disabled`              | `boolean`            | `false`       | Stops it from opening the popover.                                              |
-| `focusableWhenDisabled` | `boolean`            | `false`       | Keeps a disabled trigger in the tab order with `aria-disabled`.                 |
-| `shortcut`              | `string`             | none          | A keyboard shortcut that toggles it, like `"mod+i"`. Sets `aria-keyshortcuts`.  |
-| `payload`               | `unknown`            | none          | Data for the content when this trigger opens it, such as the row it belongs to. |
-| `trigger`               | `"press" \| "hover"` | the Popover's | Which kind of Popover a trigger outside it connects to.                         |
-| `controller`            | `PopoverController`  | none          | Connects a trigger outside the Popover.                                         |
-
-</PropsTable>
-
-The trigger has `data-open` while its popover is open from it, and `aria-expanded`.
-
-### PopoverContent {/* #api-content */}
-
-<PropsTable>
-
-| Prop               | Type                                                                                           | Default                   | Description                                                                       |
-| ------------------ | ---------------------------------------------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
-| `side`             | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | `"bottom"`                | Where it opens. It flips when there is no room. Exposed as `data-side`.           |
-| `align`            | `"start" \| "center" \| "end"`                                                                 | `"center"`                | Along the side. `start` and `end` follow the reading direction.                   |
-| `sideOffset`       | `number`                                                                                       | `8`, or `12` with `arrow` | Gap to the trigger, in pixels.                                                    |
-| `alignOffset`      | `number`                                                                                       | `0`                       | Shift along the trigger, in pixels.                                               |
-| `collisionPadding` | `number`                                                                                       | `8`                       | Space kept from the edges of the window.                                          |
-| `arrowPadding`     | `number`                                                                                       | `12`                      | Space kept between the arrow and the corners of the panel.                        |
-| `arrow`            | `boolean`                                                                                      | `false`                   | A pointer toward the trigger. The panel then stops clipping, so scroll inside it. |
-| `showClose`        | `boolean`                                                                                      | `false`                   | A close button in the corner, named in the page's language.                       |
-| `anchor`           | `string \| Element \| { x, y } \| { getBoundingClientRect }`                                   | the trigger               | Positions it against this instead. A `PopoverAnchor` sets it for you.             |
-| `initialFocus`     | `"auto" \| "content" \| "none" \| string \| Element \| () => Element`                          | `"auto"`                  | Where focus goes when it opens.                                                   |
-| `finalFocus`       | `"none" \| string \| Element \| () => Element`                                                 | the trigger               | Where focus goes when it closes while focus is inside it.                         |
-| `keepMounted`      | `boolean`                                                                                      | `false`                   | Keeps the closed panel in the page, hidden, with its state.                       |
-| `inline`           | `boolean`                                                                                      | `false`                   | Renders it where it is in the page, and leaves placing it to your CSS.            |
-| `container`        | `Element \| DocumentFragment \| null`                                                          | in place                  | Renders it into this element instead.                                             |
-| `className`        | `string`                                                                                       | none                      | Merged after the defaults.                                                        |
-
-</PropsTable>
-
-`children` may be a function that receives the state, whose `payload` is the one of the trigger that opened it. Every other prop of a `div` passes through. `data-presentation` says how it presents (`popover` or `sheet`), and `data-starting-style` and `data-ending-style` mark the first frame and the exit.
-
-### The other parts {/* #api-parts */}
-
-- **PopoverTitle** renders an `h2` that names the dialog. **PopoverDescription** renders a `p` that describes it.
-- **PopoverHeader** keeps a title and a description a little closer than the other children. **PopoverFooter** is a row for the buttons that end the task, at the end of the line. Both are plain `div`s.
-- **PopoverClose** renders a `button` that closes the popover and has no style of its own: pass a Button to `render`. A popover can hold several.
-- **PopoverArrow** is the arrow that `arrow` adds. Use it only to move or restyle it.
-- **PopoverAnchor** is an element the panel lines up with in place of the trigger.
-- **PopoverShortcut** shows the keys of the trigger's `shortcut` inside the trigger. It has `dir="ltr"` and `aria-hidden`.
-- **createPopoverController** is the UI SDK's, re-exported.
-
-| Token                   | Default                 | What it is                                                                       |
-| ----------------------- | ----------------------- | -------------------------------------------------------------------------------- |
-| `--ok-popup-scale`      | `0.96`                  | The scale it grows from and shrinks to.                                          |
-| `--ok-popup-slide`      | `4px`                   | How far it slides in from its side.                                              |
-| `--ok-popup-exit-ratio` | `0.65`                  | The exit's share of the enter's duration.                                        |
-| `--ok-popup-fade`       | `100ms`                 | The fade under reduced motion, which has no duration token of its own to borrow. |
-| `--ok-popup-duration`   | `var(--ok-dur-popover)` | The enter. Set it on the content to make this one slower or faster.              |
-
 ## Anatomy {/* #anatomy */}
 
 A Popover, its trigger and its content. The trigger is a Button, the title and the description name the dialog, and a footer holds the buttons that end the task.
 
 <ComponentPreview name="popover/basic" />
+
+## Surface {/* #surface */}
+
+The panel is the overlay level of the layer rules: `--ok-surface-float` under exactly `shadow-lg`, white in light and a step lighter than a card in dark. It has no edge in light. In dark it has a 1px hairline, `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the popup layer, `--ok-z-popup`, so a popover opened from a [Dialog](/docs/components/dialog) or a [Drawer](/docs/components/drawer) sits above it. Nothing inside it draws a shadow of its own: a field is a fill step, and a part set into the panel takes `rounded-inner`, because the panel sets `--ok-radius-outer` and `--ok-inset` for its children. There is no `look` and no `depth` to choose.
 
 ## A form {/* #form */}
 
@@ -394,11 +308,105 @@ Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade 
 - **Touch.** Opening with touch focuses the panel itself, so no on-screen keyboard appears. A sheet can be swiped down, and it is also closed by Escape, a Close part and the dimmed area.
 - **Hover.** `openOnHover` is an addition: press, Enter, Space and touch still open it, and the panel stays while the pointer is on it (WCAG 1.4.13).
 - An icon-only trigger needs an `aria-label`. The close button of `showClose` has one, in the page's language.
-- The panel is `text-popover-foreground` on `bg-popover` with the border-strong edge, the same pair the cards use, in light and in dark.
+- The panel is `text-popover-foreground` on the float surface, the ink the cards use, in light and in dark. Its edge is the hairline in dark and `border-strong` under more contrast and in forced colors, so a person who asks for an edge gets one at 3:1.
 
 ## RTL {/* #rtl */}
 
 `side` and `align` follow the page direction when you use `inline-start`, `inline-end`, `start` and `end`; UI SDK resolves them, so there is no mapping in OKUI. `data-side` still reports the physical side the panel landed on, which is what the slide and the arrow use. The arrow keeps its own left-to-right direction so its offset is the edge's whatever the page is, and it points at the middle of the trigger in both directions. The close button sits at the `end` corner and the title leaves room on that side. The shortcut keeps its own left-to-right direction and Western digits. Arabic text in the panel has no letter spacing and a taller line height, as in the other components.
+
+## API reference {/* #api */}
+
+### Popover {/* #api-popover */}
+
+<PropsTable>
+
+| Prop                   | Type                                  | Default     | Description                                                                                                  |
+| ---------------------- | ------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `open`                 | `boolean`                             | none        | Controls it.                                                                                                 |
+| `defaultOpen`          | `boolean`                             | `false`     | Starts it open.                                                                                              |
+| `onOpenChange`         | `(open, details) => void`             | none        | `details.reason` says why, and `details.cancel()` stops it.                                                  |
+| `onOpenChangeComplete` | `(open) => void`                      | none        | Runs once it has finished opening or closing, after the animation.                                           |
+| `modal`                | `boolean \| "trap-focus"`             | `false`     | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` does neither. |
+| `trigger`              | `"press" \| "hover"`                  | `"press"`   | `"hover"` makes it a [Hover Card](#hover-card): a preview of a link, opened by hover and keyboard focus.     |
+| `openOnHover`          | `boolean`                             | `false`     | Resting the pointer on the trigger opens it. Pressing it still does.                                         |
+| `delay`                | `number`                              | none        | Milliseconds the pointer rests before it opens, with `openOnHover`.                                          |
+| `closeDelay`           | `number`                              | none        | Milliseconds before it closes once the pointer has left the trigger and the panel, with `openOnHover`.       |
+| `presentation`         | `"popover" \| "sheet" \| "auto"`      | `"popover"` | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                           |
+| `dismissible`          | `boolean`                             | `true`      | Whether Escape, an outside press, focus leaving, Back and a swipe can close it.                              |
+| `onDismissAttempt`     | `({ reason, event }) => void`         | none        | Runs when `dismissible` refused a dismissal made on purpose.                                                 |
+| `onPayloadChange`      | `(payload, details) => void`          | none        | Runs when a trigger with another payload takes over the open panel.                                          |
+| `controller`           | `PopoverController`                   | none        | Opens, closes and inspects it from anywhere, and connects triggers outside it.                               |
+| `container`            | `Element \| DocumentFragment \| null` | in place    | Renders the panel into this element instead.                                                                 |
+
+</PropsTable>
+
+### PopoverTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| Prop                    | Type                 | Default       | Description                                                                     |
+| ----------------------- | -------------------- | ------------- | ------------------------------------------------------------------------------- |
+| `render`                | element              | button        | The element to use, such as a Button. Its props merge with the trigger's.       |
+| `disabled`              | `boolean`            | `false`       | Stops it from opening the popover.                                              |
+| `focusableWhenDisabled` | `boolean`            | `false`       | Keeps a disabled trigger in the tab order with `aria-disabled`.                 |
+| `shortcut`              | `string`             | none          | A keyboard shortcut that toggles it, like `"mod+i"`. Sets `aria-keyshortcuts`.  |
+| `payload`               | `unknown`            | none          | Data for the content when this trigger opens it, such as the row it belongs to. |
+| `trigger`               | `"press" \| "hover"` | the Popover's | Which kind of Popover a trigger outside it connects to.                         |
+| `controller`            | `PopoverController`  | none          | Connects a trigger outside the Popover.                                         |
+
+</PropsTable>
+
+The trigger has `data-open` while its popover is open from it, and `aria-expanded`.
+
+### PopoverContent {/* #api-content */}
+
+<PropsTable>
+
+| Prop               | Type                                                                                           | Default                   | Description                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `side`             | `"top" \| "bottom" \| "left" \| "right" \| "start" \| "end" \| "inline-start" \| "inline-end"` | `"bottom"`                | Where it opens. It flips when there is no room. Exposed as `data-side`.           |
+| `align`            | `"start" \| "center" \| "end"`                                                                 | `"center"`                | Along the side. `start` and `end` follow the reading direction.                   |
+| `sideOffset`       | `number`                                                                                       | `8`, or `12` with `arrow` | Gap to the trigger, in pixels.                                                    |
+| `alignOffset`      | `number`                                                                                       | `0`                       | Shift along the trigger, in pixels.                                               |
+| `collisionPadding` | `number`                                                                                       | `8`                       | Space kept from the edges of the window.                                          |
+| `arrowPadding`     | `number`                                                                                       | `12`                      | Space kept between the arrow and the corners of the panel.                        |
+| `arrow`            | `boolean`                                                                                      | `false`                   | A pointer toward the trigger. The panel then stops clipping, so scroll inside it. |
+| `showClose`        | `boolean`                                                                                      | `false`                   | A close button in the corner, named in the page's language.                       |
+| `anchor`           | `string \| Element \| { x, y } \| { getBoundingClientRect }`                                   | the trigger               | Positions it against this instead. A `PopoverAnchor` sets it for you.             |
+| `initialFocus`     | `"auto" \| "content" \| "none" \| string \| Element \| () => Element`                          | `"auto"`                  | Where focus goes when it opens.                                                   |
+| `finalFocus`       | `"none" \| string \| Element \| () => Element`                                                 | the trigger               | Where focus goes when it closes while focus is inside it.                         |
+| `keepMounted`      | `boolean`                                                                                      | `false`                   | Keeps the closed panel in the page, hidden, with its state.                       |
+| `inline`           | `boolean`                                                                                      | `false`                   | Renders it where it is in the page, and leaves placing it to your CSS.            |
+| `container`        | `Element \| DocumentFragment \| null`                                                          | in place                  | Renders it into this element instead.                                             |
+| `className`        | `string`                                                                                       | none                      | Merged after the defaults.                                                        |
+
+</PropsTable>
+
+`children` may be a function that receives the state, whose `payload` is the one of the trigger that opened it. Every other prop of a `div` passes through. `data-presentation` says how it presents (`popover` or `sheet`), and `data-starting-style` and `data-ending-style` mark the first frame and the exit.
+
+### The other parts {/* #api-parts */}
+
+- **PopoverTitle** renders an `h2` that names the dialog. **PopoverDescription** renders a `p` that describes it.
+- **PopoverHeader** keeps a title and a description a little closer than the other children. **PopoverFooter** is a row for the buttons that end the task, at the end of the line. Both are plain `div`s.
+- **PopoverClose** renders a `button` that closes the popover and has no style of its own: pass a Button to `render`. A popover can hold several.
+- **PopoverArrow** is the arrow that `arrow` adds. Use it only to move or restyle it.
+- **PopoverAnchor** is an element the panel lines up with in place of the trigger.
+- **PopoverShortcut** shows the keys of the trigger's `shortcut` inside the trigger. It has `dir="ltr"` and `aria-hidden`.
+- **createPopoverController** is the UI SDK's, re-exported.
+
+| Token                    | Default                        | What it is                                                                                           |
+| ------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `--ok-popover-pad`       | `var(--ok-space-inset-md)`     | The padding of the panel, and the space between its edge and a part set into it (`rounded-inner`).   |
+| `--ok-popover-gap`       | `var(--ok-space-stack-md)`     | The space between the parts stacked in the panel.                                                    |
+| `--ok-popover-title-end` | `var(--ok-control-sm)`         | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0. |
+| `--ok-surface-float`     | the popover color              | The surface. In dark it is a step lighter than a card.                                               |
+| `--ok-edge-overlay`      | clear; 12% of the text in dark | The hairline of an overlay.                                                                          |
+| `--ok-z-popup`           | `50`                           | The layer. A popover opened from a dialog sits above it.                                             |
+| `--ok-popup-scale`       | `0.96`                         | The scale it grows from and shrinks to.                                                              |
+| `--ok-popup-slide`       | `4px`                          | How far it slides in from its side.                                                                  |
+| `--ok-popup-exit-ratio`  | `0.65`                         | The exit's share of the enter's duration.                                                            |
+| `--ok-popup-fade`        | `100ms`                        | The fade under reduced motion, which has no duration token of its own to borrow.                     |
+| `--ok-popup-duration`    | `var(--ok-dur-popover)`        | The enter. Set it on the content to make this one slower or faster.                                  |
 
 ## FAQ {/* #faq */}
 

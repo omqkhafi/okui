@@ -26,7 +26,6 @@ import ExampleSideTop from "./side-top.ar";
 import ExampleSizes from "./sizes.ar";
 import ExampleSnapControlled from "./snap-controlled.ar";
 import ExampleSnapPoints from "./snap-points.ar";
-import ExampleVariants from "./variants.ar";
 
 export const examples = {
   "action-sheet": ExampleActionSheet,
@@ -55,5 +54,4 @@ export const examples = {
   sizes: ExampleSizes,
   "snap-controlled": ExampleSnapControlled,
   "snap-points": ExampleSnapPoints,
-  variants: ExampleVariants,
 } as const;

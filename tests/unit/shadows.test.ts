@@ -394,7 +394,7 @@ describe("the components", () => {
     }
   });
 
-  test("dialog and drawer are a rung above toast, which is above a popup", () => {
+  test("dialog and drawer are a rung above toast, and a popover and a tooltip are on the toast's rung", () => {
     const rank = (component: string) => {
       const rungs = SHADOW_LEVELS.filter((level) =>
         level.uses.some(
@@ -405,7 +405,9 @@ describe("the components", () => {
     };
     expect(rank("dialog")).toBeGreaterThan(rank("toast"));
     expect(rank("drawer")).toBeGreaterThan(rank("toast"));
-    expect(rank("toast")).toBeGreaterThan(rank("popover"));
+    // The overlay level of the layer rules: a popover, a tooltip and a toast share `shadow-lg`.
+    expect(rank("popover")).toBe(rank("toast"));
+    expect(rank("tooltip")).toBe(rank("toast"));
   });
 
   test("a soft surface takes a deeper shadow than an outline one, and bare takes none", () => {

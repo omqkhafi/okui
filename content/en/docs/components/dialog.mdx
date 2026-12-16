@@ -58,101 +58,15 @@ import {
 
 Dialog is built on the UI SDK Dialog, and its `alert` form on the UI SDK Alert Dialog; there is no separate component for it. The trigger is any element you give to `render`, usually a [Button](/docs/components/button); there is no `asChild`. There is no portal and no overlay part either: the content opens in the browser's top layer, and `DialogContent` puts the dim behind it. The exports are `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogClose`, `DialogHeader`, `DialogBody`, `DialogFooter`, `DialogShortcut`, `DialogCancel`, `DialogAction`, `createDialogController`, `createAlertDialogController` and `createConfirm`.
 
-## API reference {/* #api */}
-
-### Dialog {/* #api-dialog */}
-
-<PropsTable>
-
-| Prop                   | Type                                       | Default          | Description                                                                                                                                         |
-| ---------------------- | ------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`                 | `boolean`                                  | none             | Controls it.                                                                                                                                        |
-| `defaultOpen`          | `boolean`                                  | `false`          | Starts it open. Focus moves in once it is on the page.                                                                                              |
-| `onOpenChange`         | `(open, details) => void`                  | none             | `details.reason` says why, `details.returnValue` carries what closed it, and `details.cancel()` stops it.                                           |
-| `onOpenChangeComplete` | `(open) => void`                           | none             | Runs once it has finished opening or closing, after the animation.                                                                                  |
-| `modal`                | `boolean \| "trap-focus"`                  | `true`           | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` puts it beside the page.                             |
-| `closeOnOutsidePress`  | `boolean`                                  | see below        | Whether a press outside, such as on the dim, closes it. It is on for a modal dialog and off for a non-modal one.                                    |
-| `dismissible`          | `boolean`                                  | `true`           | Whether Escape, an outside press and Back can close it. A Close part, the trigger and the controller always can.                                    |
-| `onDismissAttempt`     | `({ reason, event }) => void`              | none             | Runs when a dismissal was refused. Ask "Discard changes?" here.                                                                                     |
-| `presentation`         | `"dialog" \| "sheet" \| "auto"`            | `"dialog"`       | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens, each time it opens.                                              |
-| `persistentElements`   | `(string \| Element)[] \| () => Element[]` | none             | Elements that stay usable while a modal dialog makes the page inert, such as a chat launcher.                                                       |
-| `pendingAnnouncement`  | `string`                                   | "Loading"        | What a screen reader hears once a Close part's action has run for a second. It is in the page's language.                                           |
-| `onPayloadChange`      | `(payload, details) => void`               | none             | Runs when a trigger with another payload takes over an open dialog.                                                                                 |
-| `alert`                | `boolean`                                  | `false`          | Makes it an alert dialog: a question that must be answered. See [Alert dialog](#alert).                                                             |
-| `controller`           | `DialogController`                         | none             | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                                                      |
-| `container`            | `Element \| DocumentFragment \| null`      | in place         | Renders it into this element instead, such as a shadow root.                                                                                        |
-| `look`                 | `"outline" \| "soft" \| "bare"`            | the page's       | The look of this dialog and its panel, over the page's. What is inside keeps the look it has. Left out, it follows the nearest `FieldLookProvider`. |
-| `depth`                | `boolean`                                  | follows the look | Whether this dialog has depth: the lit edge. Only `soft` has it unless you say so.                                                                  |
-
-</PropsTable>
-
-### DialogTrigger {/* #api-trigger */}
-
-<PropsTable>
-
-| Prop                    | Type               | Default | Description                                                                     |
-| ----------------------- | ------------------ | ------- | ------------------------------------------------------------------------------- |
-| `render`                | element            | button  | The element to use, such as a Button. Its props merge with the trigger's.       |
-| `disabled`              | `boolean`          | `false` | Stops it from opening the dialog.                                               |
-| `focusableWhenDisabled` | `boolean`          | `false` | Keeps a disabled trigger in the tab order with `aria-disabled`.                 |
-| `shortcut`              | `string`           | none    | A keyboard shortcut that opens it, like `"mod+j"`. Sets `aria-keyshortcuts`.    |
-| `payload`               | `unknown`          | none    | Data for the content when this trigger opens it, such as the row it belongs to. |
-| `controller`            | `DialogController` | none    | Connects a trigger outside the Dialog.                                          |
-
-</PropsTable>
-
-The trigger has `data-open` while its dialog is open from it, and `aria-expanded`.
-
-### DialogContent {/* #api-content */}
-
-<PropsTable>
-
-| Prop           | Type                                                                  | Default           | Description                                                                  |
-| -------------- | --------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------- |
-| `size`         | `"sm" \| "default" \| "lg" \| "full"`                                 | `"default"`       | How wide it may be: 24rem, 32rem, 48rem, or the whole screen minus a margin. |
-| `overlay`      | `boolean`                                                             | `true` when modal | The dim behind the panel. A dialog that leaves the page usable has none.     |
-| `showClose`    | `boolean`                                                             | `false`           | A close button in the corner, named in the page's language.                  |
-| `initialFocus` | `"auto" \| "content" \| "none" \| string \| Element \| () => Element` | `"auto"`          | Where focus goes when it opens.                                              |
-| `finalFocus`   | `"none" \| string \| Element \| () => Element`                        | the trigger       | Where focus goes when it closes while focus is inside it.                    |
-| `keepMounted`  | `boolean`                                                             | `false`           | Keeps the closed panel in the page, hidden, with its state.                  |
-| `inline`       | `boolean`                                                             | `false`           | Renders it where it is in the page, and leaves placing it to your CSS.       |
-| `container`    | `Element \| DocumentFragment \| null`                                 | in place          | Renders it into this element instead.                                        |
-| `className`    | `string`                                                              | none              | Merged after the defaults.                                                   |
-
-</PropsTable>
-
-`children` may be a function that receives the state, whose `payload` is the one of the trigger that opened it. Every other prop of a `div` passes through. `data-presentation` says how it presents (`dialog` or `sheet`), `data-size` is the size, and `data-starting-style` and `data-ending-style` mark the first frame and the exit.
-
-### The other parts {/* #api-parts */}
-
-- **DialogTitle** renders an `h2` that names the dialog. **DialogDescription** renders a `p` that describes it.
-- **DialogHeader** keeps a title and a description a little closer than the other children. **DialogFooter** is a row for the buttons that end the task, at the end of the line, which is the left in a right-to-left page. On a narrow screen the buttons stack, the one that goes on on top. Both are plain `div`s.
-- **DialogBody** is the part that scrolls. It runs to the edges of the panel and keeps the panel's padding inside, so what is in it lines up with the header and the footer.
-- **DialogClose** renders a `button` that closes the dialog and has no style of its own: pass a Button to `render`. Its `value` is the `returnValue`, and its `action` may return a Promise to keep the dialog open, busy, until it settles. A dialog can hold several.
-- **DialogShortcut** shows the keys of the trigger's `shortcut` inside the trigger. It has `dir="ltr"` and `aria-hidden`.
-- **createDialogController** is the UI SDK's, re-exported.
-
-### The alert form {/* #api-alert */}
-
-`alert` makes a Dialog an alert dialog. It takes the options of a Dialog except `modal`, `closeOnOutsidePress` and `presentation`, which it ignores: it is always modal, has the `alertdialog` role, ignores a press outside, never becomes a sheet and starts on its first answer. Its `DialogContent` is `size="sm"` unless told otherwise and has no corner button; it takes the other props of `DialogContent`. Every part, `DialogTrigger` to `DialogShortcut`, is the same part in both forms.
-
-- **DialogCancel** is a secondary Button that closes it. Put it first, so focus starts on the safe answer.
-- **DialogAction** is a Button that closes it with `value="confirm"`, the value `createConfirm` reads as a yes. `destructive` makes it a destructive Button, which carries `data-agent-confirm`, so an agent asks a person before it presses it. Its `action` may return a Promise. Both parts also work in a plain dialog.
-- **DialogClose** is the unstyled Close part, for an answer of your own.
-- **createConfirm** makes a function that asks through an alert dialog connected to `confirm.controller` and resolves `true` for `"confirm"`. **createAlertDialogController** is the plain controller of an alert dialog.
-
-| Token                    | Default             | What it is                                                                       |
-| ------------------------ | ------------------- | -------------------------------------------------------------------------------- |
-| `--ok-dialog-pad`        | `1.5rem`            | The padding of the panel, set on the content. The body's edges use the same one. |
-| `--ok-dur-modal`         | `300ms`             | The enter. It leaves in `--ok-popup-exit-ratio` of that.                         |
-| `--ok-popup-fade`        | `100ms`             | The fade under reduced motion, which has no duration token of its own to borrow. |
-| `--ok-radius-surface-lg` | `1.5 × --ok-radius` | The corners, which follow the page's shape.                                      |
-
 ## Anatomy {/* #anatomy */}
 
 A Dialog, its trigger and its content. The trigger is a Button, the title and the description name the dialog, and the footer holds the buttons that end the task.
 
 <ComponentPreview name="dialog/basic" />
+
+## Surface {/* #surface */}
+
+The panel is the modal level of the layer rules: `--ok-surface-modal` under exactly `shadow-xl`, with a dim over the page behind it. It has no edge in light. In dark it has the 1px hairline `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the overlay layer, `--ok-z-overlay`, so a [Popover](/docs/components/popover), a menu or a tooltip opened from it sits above. Nothing inside it draws a shadow of its own, and a part set into it takes `rounded-inner`: the panel sets `--ok-radius-outer` and `--ok-inset` (its padding). The footer holds the actions as Buttons on the control ladder, the one that backs out first and the one that goes on last in reading order, so it ends the row in English and in Arabic. There is no `look` and no `depth` to choose.
 
 ## Sizes {/* #sizes */}
 
@@ -294,11 +208,104 @@ Under `prefers-reduced-motion: reduce` there is no scale and no rise. The fade s
 - **Touch.** Opening with touch focuses the panel itself, so no on-screen keyboard appears. A sheet can be swiped down.
 - An icon-only trigger needs an `aria-label`. The close button of `showClose` has one, in the page's language.
 - A destructive action carries `data-agent-confirm`, so an agent asks a person first.
-- The panel is `text-popover-foreground` on `bg-popover` with the border-strong edge, the same pair the cards use, in light and in dark.
+- The panel is `text-popover-foreground` on the modal surface, the ink the cards use, in light and in dark. Its edge is the hairline in dark and `border-strong` under more contrast and in forced colors.
 
 ## RTL {/* #rtl */}
 
 The close button sits at the `end` corner and the title leaves room on that side. The footer is a row that ends at the `end` edge, so the buttons sit at the left in a right-to-left page, in the same order of meaning: the one that backs out comes first, and so is at the right of the one that goes on. The shortcut keeps its own left-to-right direction and Western digits. Arabic text in the panel has no letter spacing and a taller line height, as in the other components.
+
+## API reference {/* #api */}
+
+### Dialog {/* #api-dialog */}
+
+<PropsTable>
+
+| Prop                   | Type                                       | Default    | Description                                                                                                             |
+| ---------------------- | ------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `open`                 | `boolean`                                  | none       | Controls it.                                                                                                            |
+| `defaultOpen`          | `boolean`                                  | `false`    | Starts it open. Focus moves in once it is on the page.                                                                  |
+| `onOpenChange`         | `(open, details) => void`                  | none       | `details.reason` says why, `details.returnValue` carries what closed it, and `details.cancel()` stops it.               |
+| `onOpenChangeComplete` | `(open) => void`                           | none       | Runs once it has finished opening or closing, after the animation.                                                      |
+| `modal`                | `boolean \| "trap-focus"`                  | `true`     | `true` makes the page inert and locks scrolling, `"trap-focus"` only keeps Tab inside, `false` puts it beside the page. |
+| `closeOnOutsidePress`  | `boolean`                                  | see below  | Whether a press outside, such as on the dim, closes it. It is on for a modal dialog and off for a non-modal one.        |
+| `dismissible`          | `boolean`                                  | `true`     | Whether Escape, an outside press and Back can close it. A Close part, the trigger and the controller always can.        |
+| `onDismissAttempt`     | `({ reason, event }) => void`              | none       | Runs when a dismissal was refused. Ask "Discard changes?" here.                                                         |
+| `presentation`         | `"dialog" \| "sheet" \| "auto"`            | `"dialog"` | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens, each time it opens.                  |
+| `persistentElements`   | `(string \| Element)[] \| () => Element[]` | none       | Elements that stay usable while a modal dialog makes the page inert, such as a chat launcher.                           |
+| `pendingAnnouncement`  | `string`                                   | "Loading"  | What a screen reader hears once a Close part's action has run for a second. It is in the page's language.               |
+| `onPayloadChange`      | `(payload, details) => void`               | none       | Runs when a trigger with another payload takes over an open dialog.                                                     |
+| `alert`                | `boolean`                                  | `false`    | Makes it an alert dialog: a question that must be answered. See [Alert dialog](#alert).                                 |
+| `controller`           | `DialogController`                         | none       | Opens, closes and inspects it from anywhere, and connects triggers outside it.                                          |
+| `container`            | `Element \| DocumentFragment \| null`      | in place   | Renders it into this element instead, such as a shadow root.                                                            |
+
+</PropsTable>
+
+### DialogTrigger {/* #api-trigger */}
+
+<PropsTable>
+
+| Prop                    | Type               | Default | Description                                                                     |
+| ----------------------- | ------------------ | ------- | ------------------------------------------------------------------------------- |
+| `render`                | element            | button  | The element to use, such as a Button. Its props merge with the trigger's.       |
+| `disabled`              | `boolean`          | `false` | Stops it from opening the dialog.                                               |
+| `focusableWhenDisabled` | `boolean`          | `false` | Keeps a disabled trigger in the tab order with `aria-disabled`.                 |
+| `shortcut`              | `string`           | none    | A keyboard shortcut that opens it, like `"mod+j"`. Sets `aria-keyshortcuts`.    |
+| `payload`               | `unknown`          | none    | Data for the content when this trigger opens it, such as the row it belongs to. |
+| `controller`            | `DialogController` | none    | Connects a trigger outside the Dialog.                                          |
+
+</PropsTable>
+
+The trigger has `data-open` while its dialog is open from it, and `aria-expanded`.
+
+### DialogContent {/* #api-content */}
+
+<PropsTable>
+
+| Prop           | Type                                                                  | Default           | Description                                                                  |
+| -------------- | --------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------- |
+| `size`         | `"sm" \| "default" \| "lg" \| "full"`                                 | `"default"`       | How wide it may be: 24rem, 32rem, 48rem, or the whole screen minus a margin. |
+| `overlay`      | `boolean`                                                             | `true` when modal | The dim behind the panel. A dialog that leaves the page usable has none.     |
+| `showClose`    | `boolean`                                                             | `false`           | A close button in the corner, named in the page's language.                  |
+| `initialFocus` | `"auto" \| "content" \| "none" \| string \| Element \| () => Element` | `"auto"`          | Where focus goes when it opens.                                              |
+| `finalFocus`   | `"none" \| string \| Element \| () => Element`                        | the trigger       | Where focus goes when it closes while focus is inside it.                    |
+| `keepMounted`  | `boolean`                                                             | `false`           | Keeps the closed panel in the page, hidden, with its state.                  |
+| `inline`       | `boolean`                                                             | `false`           | Renders it where it is in the page, and leaves placing it to your CSS.       |
+| `container`    | `Element \| DocumentFragment \| null`                                 | in place          | Renders it into this element instead.                                        |
+| `className`    | `string`                                                              | none              | Merged after the defaults.                                                   |
+
+</PropsTable>
+
+`children` may be a function that receives the state, whose `payload` is the one of the trigger that opened it. Every other prop of a `div` passes through. `data-presentation` says how it presents (`dialog` or `sheet`), `data-size` is the size, and `data-starting-style` and `data-ending-style` mark the first frame and the exit.
+
+### The other parts {/* #api-parts */}
+
+- **DialogTitle** renders an `h2` that names the dialog. **DialogDescription** renders a `p` that describes it.
+- **DialogHeader** keeps a title and a description a little closer than the other children. **DialogFooter** is a row for the buttons that end the task, at the end of the line, which is the left in a right-to-left page. On a narrow screen the buttons stack, the one that goes on on top. Both are plain `div`s.
+- **DialogBody** is the part that scrolls. It runs to the edges of the panel and keeps the panel's padding inside, so what is in it lines up with the header and the footer.
+- **DialogClose** renders a `button` that closes the dialog and has no style of its own: pass a Button to `render`. Its `value` is the `returnValue`, and its `action` may return a Promise to keep the dialog open, busy, until it settles. A dialog can hold several.
+- **DialogShortcut** shows the keys of the trigger's `shortcut` inside the trigger. It has `dir="ltr"` and `aria-hidden`.
+- **createDialogController** is the UI SDK's, re-exported.
+
+### The alert form {/* #api-alert */}
+
+`alert` makes a Dialog an alert dialog. It takes the options of a Dialog except `modal`, `closeOnOutsidePress` and `presentation`, which it ignores: it is always modal, has the `alertdialog` role, ignores a press outside, never becomes a sheet and starts on its first answer. Its `DialogContent` is `size="sm"` unless told otherwise and has no corner button; it takes the other props of `DialogContent`. Every part, `DialogTrigger` to `DialogShortcut`, is the same part in both forms.
+
+- **DialogCancel** is a secondary Button that closes it. Put it first, so focus starts on the safe answer.
+- **DialogAction** is a Button that closes it with `value="confirm"`, the value `createConfirm` reads as a yes. `destructive` makes it a destructive Button, which carries `data-agent-confirm`, so an agent asks a person before it presses it. Its `action` may return a Promise. Both parts also work in a plain dialog.
+- **DialogClose** is the unstyled Close part, for an answer of your own.
+- **createConfirm** makes a function that asks through an alert dialog connected to `confirm.controller` and resolves `true` for `"confirm"`. **createAlertDialogController** is the plain controller of an alert dialog.
+
+| Token                    | Default                        | What it is                                                                                           |
+| ------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `--ok-dialog-pad`        | `var(--ok-space-inset-lg)`     | The padding of the panel, set on the content. The body's edges use the same one.                     |
+| `--ok-dialog-gap`        | `var(--ok-space-stack-lg)`     | The space between the parts stacked in the panel.                                                    |
+| `--ok-dialog-title-end`  | `var(--ok-control-md)`         | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0. |
+| `--ok-surface-modal`     | the popover color              | The surface. In dark it is a step lighter than a card.                                               |
+| `--ok-edge-overlay`      | clear; 12% of the text in dark | The hairline of a modal.                                                                             |
+| `--ok-z-overlay`         | `40`                           | The layer of the panel and its dim.                                                                  |
+| `--ok-dur-modal`         | `300ms`                        | The enter. It leaves in `--ok-popup-exit-ratio` of that.                                             |
+| `--ok-popup-fade`        | `100ms`                        | The fade under reduced motion, which has no duration token of its own to borrow.                     |
+| `--ok-radius-surface-lg` | `1.5 × --ok-radius`            | The corners, which follow the page's shape.                                                          |
 
 ## FAQ {/* #faq */}
 
