@@ -126,6 +126,12 @@ A disabled select cannot be focused. A read-only one keeps its focus and its val
 
 <ComponentPreview name="morph-select/states" />
 
+## Motion {/* #motion */}
+
+The surface is drawn under a header and a list that are already at their final size, and clipped to it, so nothing in them is laid out again while it grows. It grows by moving its four edges from the trigger's to the popup's and its corner radius from the trigger's to the surface's, over `--ok-dur-modal` with an ease-out curve, and it folds back in the exit ratio of that while it fades. One highlight glides between the rows. The chosen label in the header rolls up when the new option is later in the list and down when it is earlier.
+
+Under reduced motion the durations are 1ms, so the surface jumps to its size, the highlight jumps between rows and the label changes with a short fade.
+
 ## Accessibility {/* #accessibility */}
 
 - The trigger is a `combobox` with `aria-haspopup="listbox"` and `aria-expanded`, and the list is a `listbox` of `option`s with `aria-selected`, named by the label. Groups are named by their headings.
@@ -149,12 +155,6 @@ A disabled select cannot be focused. A read-only one keeps its focus and its val
 | Letters                                                     | Jump to the next option that starts with them, or start the search when there is one.            |
 | <kbd>Esc</kbd>                                              | Closes the list without choosing, and returns the focus to the trigger.                          |
 | <kbd>Tab</kbd>                                              | Closes the list and moves the focus on.                                                          |
-
-## Motion {/* #motion */}
-
-The surface is drawn under a header and a list that are already at their final size, and clipped to it, so nothing in them is laid out again while it grows. It grows by moving its four edges from the trigger's to the popup's and its corner radius from the trigger's to the surface's, over `--ok-dur-modal` with an ease-out curve, and it folds back in the exit ratio of that while it fades. One highlight glides between the rows. The chosen label in the header rolls up when the new option is later in the list and down when it is earlier.
-
-Under reduced motion the durations are 1ms, so the surface jumps to its size, the highlight jumps between rows and the label changes with a short fade.
 
 ## RTL {/* #rtl */}
 

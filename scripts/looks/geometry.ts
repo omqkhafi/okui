@@ -231,7 +231,7 @@ export function readSamples(mode: string): SampleGeometry[] {
 async function openList(page: Page, list: Locator, component: string) {
   const options = page.getByRole("option").filter({ visible: true });
   if (component === "mention-input") {
-    await list.locator("[data-slot=mention-input]").click();
+    await list.locator("[data-slot=token-input-editor]").click();
     await page.keyboard.type("@");
   } else if (component === "tag-input" || component === "select-combobox") {
     await list.locator("input").first().click();

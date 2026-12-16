@@ -305,9 +305,11 @@ test.describe("geometry", () => {
     await input.pressSequentially("ne");
     const rows = page.getByRole("option");
     await expect(rows).toHaveCount(2);
-    const row = (await rows.first().boundingBox())!;
     const host = (await box.boundingBox())!;
-    expect(row.height).toBeCloseTo(host.height, 0);
+    // The popup grows into place, so a row is read once it has settled.
+    await expect
+      .poll(async () => (await rows.first().boundingBox())!.height)
+      .toBeCloseTo(host.height, 0);
     // The list is one surface whatever the field: the overlay level, not a box of the field's look.
     const popup = page.locator("[data-tag-popup]");
     await expect(popup).toHaveCSS("z-index", /\d+/);

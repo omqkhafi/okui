@@ -488,8 +488,10 @@ function DatePicker({
                   </DateInput>
                   <span
                     aria-hidden="true"
-                    className="mx-(--ok-space-stack-xs) h-4 w-px shrink-0 self-center bg-border"
-                  />
+                    className="mx-(--ok-space-stack-xs) shrink-0 self-center text-muted-foreground"
+                  >
+                    –
+                  </span>
                   <DateInput
                     {...limits}
                     value={pair[1]}

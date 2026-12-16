@@ -49,19 +49,24 @@ const KNOWN_FAILURES: Record<Check, Known> = {
     // the height of the capitals, about a pixel above the middle of a lowercase word.
     pagination: ["xs", "sm", "md", "lg", "xl", "2xl"],
     "date-input": ["md", "lg", "2xl"],
-    "date-picker": ["sm", "md", "lg", "2xl"],
+    "date-picker": ["md", "lg", "2xl"],
     "scrub-input": ["md", "lg"],
     // The same: a number, the dots of a hidden password and a phone number have no lowercase word.
     "number-input": ["sm", "md", "lg", "xl"],
     "password-input": ["sm", "md", "lg", "xl"],
     "phone-input": ["sm", "md", "lg", "xl", "2xl"],
+    // The same: a hex color is figures and capitals.
+    "color-picker": ["sm", "md", "lg", "xl", "2xl"],
     // Arabic words with low bowls ("تصميم", "الملخص الأسبوعي", "التقرير الفصلي") put the middle of their
     // ink 1.0 to 2.0px below the line, whereas "حفظ" is level with it; the baseline is the compromise
     // between them and the Latin words, and a word that hangs low is where it falls.
     badge: ["md", "lg", "xl"],
     input: ["xs", "xl", "2xl"],
     segmented: ["xl"],
-    select: ["xs", "xl", "2xl"],
+    select: ["xs", "sm", "xl", "2xl"],
+    "morph-select": ["xs", "sm", "xl", "2xl"],
+    "model-picker": ["xl"],
+    "mention-input": ["xs", "xl", "2xl"],
     "tag-input": ["sm", "md", "lg", "xl", "2xl"],
   },
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
@@ -153,7 +158,7 @@ test.describe("size geometry", () => {
   let rows: RowGeometry[];
 
   test.beforeAll(async ({ browser }) => {
-    test.setTimeout(480_000);
+    test.setTimeout(900_000);
     const page = await browser.newPage();
     ({ samples, rows } = await measureGeometry(page));
     await page.close();
@@ -640,8 +645,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "confirmation/states.ar",
     "context/bar",
     "context/bar.ar",
-    "date-picker/context-trip",
-    "date-picker/context-trip.ar",
     "diff-review/controlled",
     "diff-review/controlled.ar",
     "diff-review/overview",

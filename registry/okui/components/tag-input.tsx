@@ -896,8 +896,9 @@ function TagInput<T extends TagValue = string>({
               INPUT,
               variant === "soft" && INPUT_ROOM,
               // While the field rests with tags hidden, the text has no room to take, so it does not
-              // push a row of its own under them.
-              collapsed && "w-0 min-w-0 flex-none px-0",
+              // push a row of its own under them. One pixel stays, so the field can still be clicked
+              // into and reached.
+              collapsed && "w-px min-w-0 flex-none px-0",
             )}
           />
         </ComboboxChips>

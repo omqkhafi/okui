@@ -210,12 +210,13 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
             items={OPTIONS[lang]}
             defaultValue={[OPTIONS[lang][0]!]}
           >
-            <SelectTrigger aria-label={name("Select several")} />
+            <SelectTrigger aria-label={name("Select several")} className="w-96" />
             <SelectContent />
           </Select>
         </Sample>
         <Sample component="mention-input" size={size.name} lang={lang} token={token}>
           <MentionInput
+            multiline={false}
             size={size.field}
             aria-label={name("Mention")}
             defaultValue={{ text: words.value, mentions: [] }}
@@ -411,6 +412,7 @@ function Rows({ lang }: { lang: Lang }) {
           className="flex"
         >
           <MentionInput
+            multiline={false}
             size={size.field}
             aria-label={`Mention rows ${size.name}`}
             triggers={[{ char: "@", type: "person", items: PEOPLE[lang] }]}
