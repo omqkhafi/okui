@@ -21,8 +21,6 @@ import * as React from "react";
 
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { LIT_EDGE, POPUP_EDGE } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -63,7 +61,7 @@ function DrawerTrigger(props: DrawerTriggerProps) {
 // page behind is usable (`modalAbove`), and the backdrop then lets presses through. UA styles of a
 // `popover` element (a box of its own size, a border, a margin) are taken off.
 const BACKDROP =
-  "fixed inset-0 z-50 m-0 size-auto border-0 bg-black/50 p-0 data-interactive:pointer-events-none";
+  "fixed inset-0 z-(--ok-z-overlay) m-0 size-auto border-0 bg-black/50 p-0 data-interactive:pointer-events-none";
 
 /**
  * The dim behind the drawer. `DrawerContent` adds it; use this one only to place it yourself, with
@@ -82,21 +80,32 @@ function DrawerBackdrop({
 }
 
 type DrawerSize = "sm" | "default" | "lg" | "xl" | "full";
-type DrawerVariant = "outline" | "soft" | "bare";
 type DrawerHandleStyle = "grip" | "button" | false;
 
-// The sheet. `data-side` is the physical edge it comes from, whatever `start` and `end` resolved to,
-// so the edge on the page's side is chosen with `ltr:` and `rtl:`. The drawer places the sheet and
-// moves it with `translate`; it only has a size, a surface and corners here. The text is `ok-text`
-// so Arabic gets its line height, and the sheet is a column so the body can scroll between a header
-// and a footer that stay.
+// The sheet. It is the modal level of the layer rules: the modal surface (`--ok-surface-modal`) under
+// exactly `shadow-xl`, with the hairline of a modal (`--ok-edge-overlay`, clear in light, a faint line
+// of the text color in dark) on the side that faces the page, and the edge `ok-edge-contrast` gives
+// back under more contrast and in forced colors. Nothing inside it casts a shadow. It sits on the
+// overlay layer, below a popover or a tooltip opened from it. `data-side` is the physical edge it
+// comes from, whatever `start` and `end` resolved to, so the edge on the page's side is chosen with
+// `ltr:` and `rtl:`. The drawer places the sheet and moves it with `translate`; it only has a size, a
+// surface and corners here. The text is `ok-text` so Arabic gets its line height, and the sheet is a
+// column so the body can scroll between a header and a footer that stay. A part set into the sheet
+// rounds by what is left of its corner (`rounded-inner`), from the two numbers set here.
+//
+// Component tokens (rule 13), set on the sheet and read by its parts:
+//   --ok-drawer-pad    the padding of the sheet at the sides and at its edge.
+//   --ok-drawer-gap    the space between the parts stacked in the sheet.
+//   --ok-drawer-title-end  the room the title leaves at its end for the close button. Set only while
+//                      the close button is there; the title reads it with 0 as its fallback.
 const SHEET = [
-  "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge)",
-  "data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full",
+  "group/drawer ok-text ok-edge-contrast relative flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay)",
+  "[--ok-drawer-pad:var(--ok-space-inset-lg)] [--ok-drawer-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-drawer-pad)]",
+  "data-[side=bottom]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=top]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full",
   "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg)",
   "data-[side=bottom]:border-t data-[side=top]:border-b",
   "data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))]",
-  "data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)]",
+  "data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=right]:max-w-[calc(100vw-var(--ok-space-inset-xl))]",
   "data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e",
   // A sheet with another open above it steps back as that one rises, by `--drawer-stack`, which the
   // drawer eases from 0 to 1. Reduced motion leaves it where it is.
@@ -116,7 +125,7 @@ const SIZE: Record<DrawerSize, string> = {
   default:
     "data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80",
   lg: "data-[side=bottom]:max-w-2xl data-[side=top]:max-w-2xl data-[side=left]:w-96 data-[side=right]:w-96",
-  xl: "data-[side=bottom]:max-w-4xl data-[side=top]:max-w-4xl data-[side=left]:w-[32rem] data-[side=right]:w-[32rem]",
+  xl: "data-[side=bottom]:max-w-4xl data-[side=top]:max-w-4xl data-[side=left]:w-lg data-[side=right]:w-lg",
   full: "data-[side=bottom]:max-w-none data-[side=top]:max-w-none data-[side=left]:w-full data-[side=right]:w-full",
 };
 
@@ -129,8 +138,6 @@ type DrawerContentProps<Payload = unknown> = Omit<
   children?: React.ReactNode | ((state: DrawerContentState<Payload>) => React.ReactNode);
   /** The width of the sheet: the largest of one from the top or the bottom, the width of one from a side. */
   size?: DrawerSize;
-  /** The surface: an edge and a raised fill (`outline`), a filled surface with no edge (`soft`) or neither (`bare`). */
-  variant?: DrawerVariant;
   /**
    * The bar at the edge a sheet is dragged by. `"grip"` (the default) is a decorative bar, for a
    * sheet that opens and closes; `"button"` is a handle that steps through `snapPoints` by a press,
@@ -156,7 +163,6 @@ function DrawerContent<Payload = unknown>({
   className,
   children,
   size = "default",
-  variant: ownVariant,
   handle = "grip",
   handleLabel,
   showClose = false,
@@ -164,7 +170,6 @@ function DrawerContent<Payload = unknown>({
   ...props
 }: DrawerContentProps<Payload>) {
   const messages = useMessages();
-  const { variant, depth } = useFieldLook({ variant: ownVariant });
 
   const extras = (
     <>
@@ -178,7 +183,7 @@ function DrawerContent<Payload = unknown>({
           data-slot="drawer-close-button"
           className={cn(
             buttonVariants({ variant: "ghost", size: "icon-sm" }),
-            "absolute end-3 top-3 z-10",
+            "absolute end-(--ok-space-inset-sm) top-(--ok-space-inset-sm) z-(--ok-z-raised)",
           )}
         >
           <Icon icon={CloseIcon} />
@@ -192,15 +197,12 @@ function DrawerContent<Payload = unknown>({
       {backdrop ? <DrawerBackdrop /> : null}
       <DrawerContentPrimitive<Payload>
         {...props}
-        data-variant={variant}
         data-size={size}
         className={cn(
           SHEET,
           SIZE[size],
-          POPUP_EDGE[variant],
-          depth && LIT_EDGE[variant],
           // The title leaves room for the close button, which sits over the corner.
-          showClose && "[--ok-drawer-title-end:2rem]",
+          showClose && "[--ok-drawer-title-end:var(--ok-control-md)]",
           className,
         )}
       >
@@ -225,7 +227,7 @@ function DrawerContent<Payload = unknown>({
 // The bar. A sheet from a side has no use for one, and one from the top has it at the bottom, the
 // edge a person drags from, after everything else.
 const GRIP =
-  "mx-auto -mb-1 h-1 w-10 shrink-0 rounded-(--ok-radius-full) bg-(--ok-edge) group-data-[side=left]/drawer:hidden group-data-[side=right]/drawer:hidden group-data-[side=top]/drawer:order-last group-data-[side=top]/drawer:-mt-1 group-data-[side=top]/drawer:mb-0";
+  "mx-auto -mb-1 h-1 w-10 shrink-0 rounded-(--ok-radius-full) bg-(--ok-fill-4) group-data-[side=left]/drawer:hidden group-data-[side=right]/drawer:hidden group-data-[side=top]/drawer:order-last group-data-[side=top]/drawer:-mt-1 group-data-[side=top]/drawer:mb-0";
 
 /**
  * A decorative bar at the edge of the sheet, for one that has a single resting place. Hidden from
@@ -240,8 +242,8 @@ function DrawerGrip({ className, ...props }: React.ComponentProps<"div">) {
 // The handle is a button with a bar in it. The button is a larger target than the bar, and takes
 // the focus ring, which the bar alone would be too thin to carry.
 const HANDLE = [
-  "ok-focus-ring ok-press mx-auto -mt-2 -mb-3 flex h-6 w-24 shrink-0 cursor-grab touch-none items-center justify-center rounded-(--ok-radius-control) border-0 bg-transparent p-0 active:cursor-grabbing",
-  "before:block before:h-1 before:w-10 before:rounded-(--ok-radius-full) before:bg-(--ok-edge) before:transition-colors hover:before:bg-muted-foreground",
+  "ok-focus-ring ok-press mx-auto -mt-2 -mb-3 flex h-(--ok-control-xs) w-24 shrink-0 cursor-grab touch-none items-center justify-center rounded-(--ok-radius-control) border-0 bg-transparent p-0 active:cursor-grabbing",
+  "before:block before:h-1 before:w-10 before:rounded-(--ok-radius-full) before:bg-(--ok-fill-4) before:transition-colors hover:before:bg-(--ok-fill-strong)",
   "group-data-[side=left]/drawer:hidden group-data-[side=right]/drawer:hidden group-data-[side=top]/drawer:order-last",
 ].join(" ");
 
@@ -265,7 +267,7 @@ function DrawerTitle({ className, ...props }: React.ComponentProps<typeof Drawer
     <DrawerTitlePrimitive
       {...props}
       className={cn(
-        "m-0 text-lg leading-snug font-semibold pe-(--ok-drawer-title-end,0)",
+        "m-0 text-lg leading-snug font-semibold pe-(--ok-drawer-title-end,0px)",
         typeof className === "string" ? className : undefined,
       )}
     />
@@ -293,7 +295,10 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-header"
-      className={cn("flex flex-col gap-1.5 px-(--ok-drawer-pad) text-start", className)}
+      className={cn(
+        "flex flex-col gap-(--ok-space-stack-xs) px-(--ok-drawer-pad) text-start",
+        className,
+      )}
       {...props}
     />
   );
@@ -326,7 +331,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-footer"
       className={cn(
-        "mt-auto flex flex-col-reverse gap-2 px-(--ok-drawer-pad) sm:flex-row sm:items-center sm:justify-end",
+        "mt-auto flex flex-col-reverse gap-(--ok-space-stack-sm) px-(--ok-drawer-pad) sm:flex-row sm:items-center sm:justify-end",
         className,
       )}
       {...props}
@@ -411,6 +416,5 @@ export type {
   DrawerSide,
   DrawerSize,
   DrawerTriggerProps,
-  DrawerVariant,
   SnapPoint,
 };

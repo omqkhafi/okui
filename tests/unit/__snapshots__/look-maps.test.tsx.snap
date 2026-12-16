@@ -2899,35 +2899,35 @@ exports[`every look map renders the same classes in each look, size and depth ri
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 84,
-    "hash": "27d66a49c17f9693",
+    "hash": "62f4ddc2132dedfb",
   },
   "bare/flat": {
-    "hash": "27d66a49c17f9693",
+    "hash": "62f4ddc2132dedfb",
   },
   "bare/raised": {
-    "hash": "27d66a49c17f9693",
+    "hash": "62f4ddc2132dedfb",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[.ProseMirror:focus-visible]:border-(--ok-mark)!",
     "classes": 84,
-    "hash": "917370c5302519aa",
+    "hash": "c04b9349dbcfe08c",
   },
   "outline/flat": {
-    "hash": "917370c5302519aa",
+    "hash": "c04b9349dbcfe08c",
   },
   "outline/raised": {
-    "hash": "917370c5302519aa",
+    "hash": "c04b9349dbcfe08c",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
     "classes": 84,
-    "hash": "52397c72a34653c7",
+    "hash": "2f5789f17aec4704",
   },
   "soft/flat": {
-    "hash": "52397c72a34653c7",
+    "hash": "2f5789f17aec4704",
   },
   "soft/raised": {
-    "hash": "52397c72a34653c7",
+    "hash": "2f5789f17aec4704",
   },
 }
 `;
@@ -2937,35 +2937,35 @@ exports[`every look map renders the same classes in each look, size and depth ri
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 84,
-    "hash": "73ecfb316182c4f8",
+    "hash": "a961c1d98e916c54",
   },
   "bare/flat": {
-    "hash": "73ecfb316182c4f8",
+    "hash": "a961c1d98e916c54",
   },
   "bare/raised": {
-    "hash": "73ecfb316182c4f8",
+    "hash": "a961c1d98e916c54",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[.ProseMirror:focus-visible]:border-(--ok-mark)!",
     "classes": 84,
-    "hash": "00eaf3c4aea73e4d",
+    "hash": "f81c84315ac0d063",
   },
   "outline/flat": {
-    "hash": "00eaf3c4aea73e4d",
+    "hash": "f81c84315ac0d063",
   },
   "outline/raised": {
-    "hash": "00eaf3c4aea73e4d",
+    "hash": "f81c84315ac0d063",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
     "classes": 84,
-    "hash": "2feae1208424d3e9",
+    "hash": "ebb0afcbdc490ddb",
   },
   "soft/flat": {
-    "hash": "2feae1208424d3e9",
+    "hash": "ebb0afcbdc490ddb",
   },
   "soft/raised": {
-    "hash": "2feae1208424d3e9",
+    "hash": "ebb0afcbdc490ddb",
   },
 }
 `;
@@ -2975,35 +2975,35 @@ exports[`every look map renders the same classes in each look, size and depth ri
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden rounded-none border-0 bg-transparent shadow-none hover:bg-transparent data-filled:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 84,
-    "hash": "605a0537fb4d5c38",
+    "hash": "f7155583a5a5a57e",
   },
   "bare/flat": {
-    "hash": "605a0537fb4d5c38",
+    "hash": "f7155583a5a5a57e",
   },
   "bare/raised": {
-    "hash": "605a0537fb4d5c38",
+    "hash": "f7155583a5a5a57e",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 data-readonly:bg-transparent data-valid:border-[color:var(--success,var(--ok-edge))] [&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[.ProseMirror:focus-visible]:border-(--ok-mark)!",
     "classes": 84,
-    "hash": "a9a42db3458c9cbb",
+    "hash": "d7cf172d2da58c44",
   },
   "outline/flat": {
-    "hash": "a9a42db3458c9cbb",
+    "hash": "d7cf172d2da58c44",
   },
   "outline/raised": {
-    "hash": "a9a42db3458c9cbb",
+    "hash": "d7cf172d2da58c44",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] rounded-(--ok-radius-control) border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none ok-rte relative flex w-full min-w-0 flex-col overflow-hidden border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted data-filled:hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] data-valid:border-transparent data-valid:bg-success/10 [&:is([aria-invalid=true],[data-invalid])]:border-transparent [&:is([aria-invalid=true],[data-invalid])]:hover:border-transparent [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2",
     "classes": 84,
-    "hash": "05032a1a93ff10a1",
+    "hash": "4058f4b3d427ca13",
   },
   "soft/flat": {
-    "hash": "05032a1a93ff10a1",
+    "hash": "4058f4b3d427ca13",
   },
   "soft/raised": {
-    "hash": "05032a1a93ff10a1",
+    "hash": "4058f4b3d427ca13",
   },
 }
 `;
@@ -3888,40 +3888,40 @@ exports[`every look map renders the same classes in each look, size and depth co
 exports[`every look map renders the same classes in each look, size and depth command dialog (open) 1`] = `
 {
   "bare/default": {
-    "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
+    "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "0c1d1ffc5f48dab8",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent shadow-none",
+    "hash": "2fde705078d71483",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent shadow-none",
   },
   "bare/flat": {
-    "hash": "0c1d1ffc5f48dab8",
+    "hash": "2fde705078d71483",
   },
   "bare/raised": {
-    "hash": "0c1d1ffc5f48dab8",
+    "hash": "2fde705078d71483",
   },
   "outline/default": {
-    "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
+    "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "6ddc45aefb52eea6",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge) bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2",
+    "hash": "3a6b7b978c8508c4",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2",
   },
   "outline/flat": {
-    "hash": "6ddc45aefb52eea6",
+    "hash": "3a6b7b978c8508c4",
   },
   "outline/raised": {
-    "hash": "2c0f838c9124b155",
+    "hash": "ed0c00b7606af772",
   },
   "soft/default": {
-    "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
+    "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 10,
-    "hash": "5c9c99cb615f8316",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg",
+    "hash": "7a6936d6afab07d2",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground outline-none [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg gap-0 overflow-hidden [--ok-dialog-pad:0px] not-data-[presentation=sheet]:top-[min(12dvh,6rem)] not-data-[presentation=sheet]:bottom-auto data-[presentation=sheet]:before:my-2 border-transparent bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] shadow-lg",
   },
   "soft/flat": {
-    "hash": "5c9c99cb615f8316",
+    "hash": "7a6936d6afab07d2",
   },
   "soft/raised": {
-    "hash": "bafc36d2b5d4c299",
+    "hash": "a38b0b981a7aa946",
   },
 }
 `;
@@ -4010,38 +4010,38 @@ exports[`every look map renders the same classes in each look, size and depth dr
   "bare/default": {
     "box": null,
     "classes": 4,
-    "hash": "8359ee01d14f8e13",
-    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80 border-transparent",
+    "hash": "7a36ed265b59b142",
+    "popup": "group/drawer ok-text ok-edge-contrast relative flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay) [--ok-drawer-pad:var(--ok-space-inset-lg)] [--ok-drawer-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-drawer-pad)] data-[side=bottom]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=top]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=right]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80",
   },
   "bare/flat": {
-    "hash": "8359ee01d14f8e13",
+    "hash": "7a36ed265b59b142",
   },
   "bare/raised": {
-    "hash": "8359ee01d14f8e13",
+    "hash": "7a36ed265b59b142",
   },
   "outline/default": {
     "box": null,
     "classes": 4,
-    "hash": "e808f8f129b458ea",
-    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80",
+    "hash": "7a36ed265b59b142",
+    "popup": "group/drawer ok-text ok-edge-contrast relative flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay) [--ok-drawer-pad:var(--ok-space-inset-lg)] [--ok-drawer-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-drawer-pad)] data-[side=bottom]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=top]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=right]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80",
   },
   "outline/flat": {
-    "hash": "e808f8f129b458ea",
+    "hash": "7a36ed265b59b142",
   },
   "outline/raised": {
-    "hash": "a8a975405d8755a3",
+    "hash": "7a36ed265b59b142",
   },
   "soft/default": {
     "box": null,
     "classes": 4,
-    "hash": "8359ee01d14f8e13",
-    "popup": "group/drawer ok-text relative flex flex-col gap-4 py-(--ok-drawer-pad) bg-popover text-sm text-popover-foreground shadow-xl outline-none [--ok-drawer-pad:1.25rem] [--ok-edge:var(--border-strong,var(--border))] data-[side=bottom]:max-h-[calc(100dvh-2rem)] data-[side=top]:max-h-[calc(100dvh-2rem)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-2.5rem)] data-[side=right]:max-w-[calc(100vw-2.5rem)] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80 border-transparent",
+    "hash": "7a36ed265b59b142",
+    "popup": "group/drawer ok-text ok-edge-contrast relative flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay) [--ok-drawer-pad:var(--ok-space-inset-lg)] [--ok-drawer-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-drawer-pad)] data-[side=bottom]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=top]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg) data-[side=bottom]:border-t data-[side=top]:border-b data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))] data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=right]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e [scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top after:pointer-events-none after:absolute after:bg-inherit data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=top]:after:inset-x-0 data-[side=top]:after:bottom-full data-[side=top]:after:h-24 data-[side=left]:after:inset-y-0 data-[side=left]:after:w-24 data-[side=left]:ltr:after:end-full data-[side=left]:rtl:after:start-full data-[side=right]:after:inset-y-0 data-[side=right]:after:w-24 data-[side=right]:ltr:after:start-full data-[side=right]:rtl:after:end-full data-[side=bottom]:max-w-lg data-[side=top]:max-w-lg data-[side=left]:w-80 data-[side=right]:w-80",
   },
   "soft/flat": {
-    "hash": "8359ee01d14f8e13",
+    "hash": "7a36ed265b59b142",
   },
   "soft/raised": {
-    "hash": "6caa8c9c76f521e9",
+    "hash": "7a36ed265b59b142",
   },
 }
 `;
@@ -4051,38 +4051,38 @@ exports[`every look map renders the same classes in each look, size and depth po
   "bare/default": {
     "box": null,
     "classes": 1,
-    "hash": "97435a8c70772acd",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent overflow-auto",
+    "hash": "e22f4b1110352e0e",
+    "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-(--ok-popover-gap) [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-popover-pad) text-sm whitespace-normal text-popover-foreground shadow-lg [--ok-popover-pad:var(--ok-space-inset-md)] [--ok-popover-gap:var(--ok-space-stack-md)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-popover-pad)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-popover-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4) overflow-auto",
   },
   "bare/flat": {
-    "hash": "97435a8c70772acd",
+    "hash": "e22f4b1110352e0e",
   },
   "bare/raised": {
-    "hash": "97435a8c70772acd",
+    "hash": "e22f4b1110352e0e",
   },
   "outline/default": {
     "box": null,
     "classes": 1,
-    "hash": "34dd5829ece32232",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) overflow-auto",
+    "hash": "e22f4b1110352e0e",
+    "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-(--ok-popover-gap) [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-popover-pad) text-sm whitespace-normal text-popover-foreground shadow-lg [--ok-popover-pad:var(--ok-space-inset-md)] [--ok-popover-gap:var(--ok-space-stack-md)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-popover-pad)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-popover-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4) overflow-auto",
   },
   "outline/flat": {
-    "hash": "34dd5829ece32232",
+    "hash": "e22f4b1110352e0e",
   },
   "outline/raised": {
-    "hash": "4e1971361a0d4176",
+    "hash": "e22f4b1110352e0e",
   },
   "soft/default": {
     "box": null,
     "classes": 1,
-    "hash": "97435a8c70772acd",
-    "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent overflow-auto",
+    "hash": "e22f4b1110352e0e",
+    "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-(--ok-popover-gap) [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-popover-pad) text-sm whitespace-normal text-popover-foreground shadow-lg [--ok-popover-pad:var(--ok-space-inset-md)] [--ok-popover-gap:var(--ok-space-stack-md)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-popover-pad)] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-popover-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4) overflow-auto",
   },
   "soft/flat": {
-    "hash": "97435a8c70772acd",
+    "hash": "e22f4b1110352e0e",
   },
   "soft/raised": {
-    "hash": "1388b3ab3f4f332a",
+    "hash": "e22f4b1110352e0e",
   },
 }
 `;
@@ -4090,40 +4090,40 @@ exports[`every look map renders the same classes in each look, size and depth po
 exports[`every look map renders the same classes in each look, size and depth dialog (open) 1`] = `
 {
   "bare/default": {
-    "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
+    "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 3,
-    "hash": "6922105dbd5fa2ac",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
+    "hash": "f966dd8892f38268",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col gap-(--ok-dialog-gap) overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:var(--ok-space-inset-lg)] [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
   },
   "bare/flat": {
-    "hash": "6922105dbd5fa2ac",
+    "hash": "f966dd8892f38268",
   },
   "bare/raised": {
-    "hash": "6922105dbd5fa2ac",
+    "hash": "f966dd8892f38268",
   },
   "outline/default": {
-    "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
+    "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 3,
-    "hash": "ed78752d3953396f",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge) bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
+    "hash": "f966dd8892f38268",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col gap-(--ok-dialog-gap) overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:var(--ok-space-inset-lg)] [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
   },
   "outline/flat": {
-    "hash": "ed78752d3953396f",
+    "hash": "f966dd8892f38268",
   },
   "outline/raised": {
-    "hash": "355ccd55a9ac51da",
+    "hash": "f966dd8892f38268",
   },
   "soft/default": {
-    "box": "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
+    "box": "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal) data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
     "classes": 3,
-    "hash": "6922105dbd5fa2ac",
-    "popup": "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))] not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge) border-transparent [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
+    "hash": "f966dd8892f38268",
+    "popup": "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col gap-(--ok-dialog-gap) overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:var(--ok-space-inset-lg)] [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)] not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4) [&:not([data-presentation=sheet])]:transition-opacity [&:not([data-presentation=sheet])]:duration-(--ok-popup-fade) [&:not([data-presentation=sheet])]:ease-(--ok-ease-out) [&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:opacity-0 motion-safe:[&:not([data-presentation=sheet])]:transition-[opacity,scale,translate] motion-safe:[&:not([data-presentation=sheet])]:duration-(--ok-dur-modal) motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:translate-y-2 motion-safe:[&:not([data-presentation=sheet]):is([data-starting-style],[data-ending-style])]:scale-95 motion-safe:[&:not([data-presentation=sheet])[data-ending-style]]:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))] max-w-lg",
   },
   "soft/flat": {
-    "hash": "6922105dbd5fa2ac",
+    "hash": "f966dd8892f38268",
   },
   "soft/raised": {
-    "hash": "1b4d3daa0c9c668c",
+    "hash": "f966dd8892f38268",
   },
 }
 `;
@@ -6518,44 +6518,6 @@ exports[`every look map renders the same classes in each look, size and depth em
   },
   "soft/raised": {
     "hash": "a3aba42a5874df1c",
-  },
-}
-`;
-
-exports[`every look map renders the same classes in each look, size and depth line chart surface 1`] = `
-{
-  "bare/default": {
-    "box": "ok-text relative flex w-full min-w-0 flex-col gap-3 rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground border-transparent bg-transparent shadow-none",
-    "classes": 8,
-    "hash": "cca8fa85a92f86a2",
-  },
-  "bare/flat": {
-    "hash": "cca8fa85a92f86a2",
-  },
-  "bare/raised": {
-    "hash": "cca8fa85a92f86a2",
-  },
-  "outline/default": {
-    "box": "ok-text relative flex w-full min-w-0 flex-col gap-3 rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground border-border bg-card",
-    "classes": 8,
-    "hash": "7ee54e09ebb0ccf8",
-  },
-  "outline/flat": {
-    "hash": "7ee54e09ebb0ccf8",
-  },
-  "outline/raised": {
-    "hash": "14fac98a462a55a0",
-  },
-  "soft/default": {
-    "box": "ok-text relative flex w-full min-w-0 flex-col gap-3 rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground border-transparent bg-card shadow-md",
-    "classes": 8,
-    "hash": "615bb4d90e3fb97c",
-  },
-  "soft/flat": {
-    "hash": "615bb4d90e3fb97c",
-  },
-  "soft/raised": {
-    "hash": "a1aec02c0b9887bd",
   },
 }
 `;

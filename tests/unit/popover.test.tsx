@@ -87,22 +87,60 @@ describe("Popover on the server (the real UI SDK)", () => {
     expect(content(kept)).toContain('hidden=""');
   });
 
-  test("the panel is Foundation's popup surface: edge, radius of the theme, shadow, a small form wide", () => {
+  test("the panel is the overlay level: the float surface, exactly shadow-lg, the overlay hairline and the contrast edge", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "ok-popup",
       "ok-text",
+      "ok-edge-contrast",
       "w-72",
-      "bg-popover",
+      "bg-(--ok-surface-float)",
       "text-popover-foreground",
       "border",
-      "shadow-md",
+      "border-(--ok-edge-overlay)",
+      "shadow-lg",
       "rounded-(--ok-radius-surface)",
       "max-h-(--available-height)",
       "overflow-auto",
+      "p-(--ok-popover-pad)",
+      "gap-(--ok-popover-gap)",
     ]) {
       expect(classes).toContain(name);
     }
+    // One flat surface: no look, no depth, no other shadow and no lit edge.
+    expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-lg"]);
+    expect(classes.some((name) => /lit/.test(name))).toBe(false);
+  });
+
+  test("it sits on the popup layer by token, above a dialog, never by a number", () => {
+    const html = server(basic);
+    expect(classesOf(content(html))).toContain("z-(--ok-z-popup)");
+    expect(source).not.toMatch(/["' ]z-\d/);
+  });
+
+  test("it sets the two numbers a part set into it rounds by", () => {
+    const classes = classesOf(content(server(basic)));
+    expect(classes).toContain("[--ok-radius-outer:var(--ok-radius-surface)]");
+    expect(classes).toContain("[--ok-inset:var(--ok-popover-pad)]");
+  });
+
+  test("it takes no look and no depth: a leftover prop changes nothing and the maps are gone", () => {
+    expect(source).not.toMatch(/useFieldLook|POPUP_EDGE|LIT_EDGE|OwnLook|look-maps/);
+    const html = server(
+      <Popover defaultOpen {...({ look: "bare", depth: true } as object)}>
+        <PopoverTrigger>Share</PopoverTrigger>
+        <PopoverContent>
+          <PopoverHeader>
+            <PopoverTitle>Share this document</PopoverTitle>
+            <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+          </PopoverHeader>
+          <PopoverFooter>
+            <PopoverClose>Cancel</PopoverClose>
+          </PopoverFooter>
+        </PopoverContent>
+      </Popover>,
+    );
+    expect(classesOf(content(html))).toEqual(classesOf(content(server(basic))));
   });
 
   test("it is shown as a flex column only while shown: a display of its own would defeat `hidden`", () => {
@@ -111,14 +149,13 @@ describe("Popover on the server (the real UI SDK)", () => {
     expect(classes).not.toContain("flex");
   });
 
-  test("a sheet fills the width, loses its lower corners and its shadow, and shows a handle", () => {
+  test("a sheet fills the width, loses its lower corners, and shows a handle", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "data-[presentation=sheet]:w-full",
       "data-[presentation=sheet]:max-w-none",
       "data-[presentation=sheet]:rounded-b-none",
-      "data-[presentation=sheet]:shadow-none",
-      "data-[presentation=sheet]:before:bg-(--ok-edge)",
+      "data-[presentation=sheet]:before:bg-(--ok-fill-4)",
     ]) {
       expect(classes).toContain(name);
     }
@@ -186,6 +223,10 @@ describe("Popover on the server (the real UI SDK)", () => {
     expect(classes).toContain("data-[side=top]:border-b");
     expect(classes).toContain("data-[side=top]:border-e");
     expect(classes).toContain("group-data-[presentation=sheet]/popup:hidden");
+    // The surface and the edge of the body: the same tokens, the contrast edge included.
+    expect(classes).toContain("bg-(--ok-surface-float)");
+    expect(classes).toContain("border-(--ok-edge-overlay)");
+    expect(classes).toContain("contrast-more:border-(--border-strong)");
   });
 
   test("showClose adds a close button named in the language of the page, and leaves room for it", () => {
@@ -199,7 +240,7 @@ describe("Popover on the server (the real UI SDK)", () => {
     );
     const html = server(element);
     expect(html).toContain(`aria-label="${en.popoverClose}"`);
-    expect(classesOf(content(html))).toContain("[--ok-popover-title-end:1.75rem]");
+    expect(classesOf(content(html))).toContain("[--ok-popover-title-end:var(--ok-control-sm)]");
     const arabic = server(<MessagesProvider lang="ar">{element}</MessagesProvider>);
     expect(arabic).toContain(`aria-label="${ar.popoverClose}"`);
     expect(arabic).not.toContain(`aria-label="${en.popoverClose}"`);
@@ -215,8 +256,8 @@ describe("Popover on the server (the real UI SDK)", () => {
     );
     const button = /<button[^>]*aria-label="Close"[^>]*>/.exec(html)![0];
     const classes = classesOf(button);
-    expect(classes).toContain("end-2");
-    expect(classes).toContain("top-2");
+    expect(classes).toContain("end-(--ok-space-inset-xs)");
+    expect(classes).toContain("top-(--ok-space-inset-xs)");
   });
 
   test("the shortcut sits in the trigger with the keys of the platform, left to right and hidden", () => {
@@ -267,10 +308,10 @@ describe("Popover on the server (the real UI SDK)", () => {
   test("header and footer lay their children out in a column and a row at the end", () => {
     const html = server(basic);
     expect(classesOf(/<div[^>]*data-slot="popover-header"[^>]*>/.exec(html)![0])).toEqual(
-      expect.arrayContaining(["flex", "flex-col", "gap-1"]),
+      expect.arrayContaining(["flex", "flex-col", "gap-(--ok-space-stack-xs)"]),
     );
     expect(classesOf(/<div[^>]*data-slot="popover-footer"[^>]*>/.exec(html)![0])).toEqual(
-      expect.arrayContaining(["flex", "justify-end", "gap-2"]),
+      expect.arrayContaining(["flex", "justify-end", "gap-(--ok-space-stack-sm)"]),
     );
   });
 
@@ -333,7 +374,12 @@ describe('Popover as a Hover Card (trigger="hover", the real UI SDK)', () => {
     const tag = /<div[^>]*data-slot="hover-card-content"[^>]*>/.exec(html)![0];
     expect(tag).not.toContain('role="dialog"');
     const classes = classesOf(tag);
-    for (const c of ["ok-popup", "bg-popover", "rounded-(--ok-radius-surface)", "w-72"]) {
+    for (const c of [
+      "ok-popup",
+      "bg-(--ok-surface-float)",
+      "rounded-(--ok-radius-surface)",
+      "w-72",
+    ]) {
       expect(classes).toContain(c);
     }
     expect(classes).toContain("[&:is(:popover-open,:not([popover],[hidden]))]:flex");

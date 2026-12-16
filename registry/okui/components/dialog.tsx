@@ -29,11 +29,9 @@ import * as React from "react";
 
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { LIT_EDGE, POPUP_EDGE } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // Whether the page is dimmed behind the dialog: only a modal one (`true`) dims it, because one
@@ -87,34 +85,18 @@ function useParts(): Parts {
 type DialogOptions = React.ComponentProps<typeof DialogPrimitive>;
 type AlertOptions = React.ComponentProps<typeof AlertDialogPrimitive>;
 
-/** The look and the depth one dialog takes for itself, over the look around it. */
-type OwnLookProps = {
+type DialogProps = Omit<DialogOptions, "controller"> & {
   /**
-   * The look this dialog draws: `outline`, `soft` or `bare`. Left out, it is the look of the
-   * nearest `FieldLookProvider`, then the project's default. It sets this dialog only: the fields
-   * and buttons inside keep the look they have.
+   * Makes it an alert dialog, a question that must be answered before the page goes on, such as
+   * "Delete this project?". It has the `alertdialog` role, is always modal, ignores a press outside,
+   * never becomes a sheet and starts on its first Close part, the safe answer, so put it first.
+   * `modal`, `closeOnOutsidePress` and `presentation` do not apply to it, and its content is
+   * `size="sm"` unless told otherwise. Off by default.
    */
-  look?: FieldVariant;
-  /** Whether this dialog has depth: the lit edge. Left out, only the `soft` look has it. */
-  depth?: boolean;
+  alert?: boolean;
+  /** Opens, closes and inspects it from anywhere. `createDialogController()`, or for an alert dialog `createConfirm()` or `createAlertDialogController()`. */
+  controller?: DialogOptions["controller"] | AlertOptions["controller"];
 };
-
-// What the root says about its own look, read by the panel it opens (a portal keeps React context).
-const OwnLookContext = React.createContext<OwnLookProps>({});
-
-type DialogProps = Omit<DialogOptions, "controller"> &
-  OwnLookProps & {
-    /**
-     * Makes it an alert dialog, a question that must be answered before the page goes on, such as
-     * "Delete this project?". It has the `alertdialog` role, is always modal, ignores a press outside,
-     * never becomes a sheet and starts on its first Close part, the safe answer, so put it first.
-     * `modal`, `closeOnOutsidePress` and `presentation` do not apply to it, and its content is
-     * `size="sm"` unless told otherwise. Off by default.
-     */
-    alert?: boolean;
-    /** Opens, closes and inspects it from anywhere. `createDialogController()`, or for an alert dialog `createConfirm()` or `createAlertDialogController()`. */
-    controller?: DialogOptions["controller"] | AlertOptions["controller"];
-  };
 
 /**
  * A task in its own space over the page. Put a `DialogTrigger` and a `DialogContent` in it.
@@ -123,9 +105,8 @@ type DialogProps = Omit<DialogOptions, "controller"> &
  * `dismissible` or `closeOnOutsidePress` says otherwise. `presentation="auto"` turns it into a
  * sheet on a small touch screen, and `"sheet"` always does. `alert` turns it into an alert dialog.
  */
-function Dialog({ look, depth, ...props }: DialogProps) {
+function Dialog(props: DialogProps) {
   const messages = useMessages();
-  const own = React.useMemo(() => ({ look, depth }), [look, depth]);
   // A dialog a person opens or closes reports it to the feedback seam, for sound and haptics.
   const onOpenChange = useOpenFeedback(props.onOpenChange as never);
   const alert = props.alert ?? false;
@@ -149,30 +130,26 @@ function Dialog({ look, depth, ...props }: DialogProps) {
       ...rest
     } = props;
     return (
-      <OwnLookContext.Provider value={own}>
-        <ModeContext.Provider value={mode}>
-          <AlertDialogPrimitive
-            {...(rest as AlertOptions)}
-            onOpenChange={onOpenChange as never}
-            pendingAnnouncement={announcement}
-          />
-        </ModeContext.Provider>
-      </OwnLookContext.Provider>
+      <ModeContext.Provider value={mode}>
+        <AlertDialogPrimitive
+          {...(rest as AlertOptions)}
+          onOpenChange={onOpenChange as never}
+          pendingAnnouncement={announcement}
+        />
+      </ModeContext.Provider>
     );
   }
 
   const { alert: _alert, modal: _modal, pendingAnnouncement: _pending, ...rest } = props;
   return (
-    <OwnLookContext.Provider value={own}>
-      <ModeContext.Provider value={mode}>
-        <DialogPrimitive
-          {...(rest as DialogOptions)}
-          onOpenChange={onOpenChange as never}
-          modal={modal}
-          pendingAnnouncement={announcement}
-        />
-      </ModeContext.Provider>
-    </OwnLookContext.Provider>
+    <ModeContext.Provider value={mode}>
+      <DialogPrimitive
+        {...(rest as DialogOptions)}
+        onOpenChange={onOpenChange as never}
+        modal={modal}
+        pendingAnnouncement={announcement}
+      />
+    </ModeContext.Provider>
   );
 }
 
@@ -186,28 +163,41 @@ function DialogTrigger(props: DialogTriggerProps) {
 
 type Size = "sm" | "default" | "lg" | "full";
 
-// The width a size allows. Every size is as wide as the screen minus a margin until it reaches
-// its maximum, so a small screen never clips it. `full` is the whole screen minus the margin.
+// The width a size allows. A dialog is as wide as the screen less a margin until it reaches its
+// maximum, so a small screen never clips it (the margin is the panel's inset, below). `full` is the
+// whole screen less the margin.
 const SIZES: Record<Size, string> = {
   sm: "max-w-sm",
   default: "max-w-lg",
   lg: "max-w-3xl",
-  full: "not-data-[presentation=sheet]:h-[calc(100dvh-2rem)] max-w-none",
+  full: "not-data-[presentation=sheet]:h-auto max-w-none",
 };
 
-// The panel: a raised surface with the edge of a card. Its padding is one token, so the body can
-// run to the edge and still line up with the header. `flex` is set only while the panel is shown:
-// a `display` of its own would replace the browser's `display: none` for a closed one. A dialog
-// is centered: its edges and its margin are explicit, because UI SDK takes the browser's popover
-// placement away, and its height is its content's, or the edges would stretch it. An alert
-// dialog never says how it presents (it cannot be a sheet), so "not a sheet" is what a dialog is.
-// A sheet fills the width, loses its lower corners and its shadow, and gets a handle to swipe by;
-// UI SDK places and moves it, so nothing here positions it.
+// The panel. It is the modal level of the layer rules: the modal surface (`--ok-surface-modal`) under
+// exactly `shadow-xl`, with the hairline of a modal (`--ok-edge-overlay`, clear in light, a faint line
+// of the text color in dark) and the edge `ok-edge-contrast` gives back under more contrast and in
+// forced colors. Nothing inside it casts a shadow. It sits on the overlay layer, below a popover or a
+// tooltip opened from it. `flex` is set only while the panel is shown: a `display` of its own would
+// replace the browser's `display: none` for a closed one. A dialog is centered: its edges and its
+// margin are explicit, because UI SDK takes the browser's popover placement away, its width is what
+// is left between the edges up to the size's maximum (auto margins center it), and its height is its
+// content's, or the edges would stretch it. An alert dialog never says how it presents (it cannot be
+// a sheet), so "not a sheet" is what a dialog is. A sheet fills the width, loses its lower corners
+// and gets a handle to swipe by; UI SDK places and moves it, so nothing here
+// positions it. A part set into the panel rounds by what is left of its corner (`rounded-inner`),
+// from the two numbers set here.
+//
+// Component tokens (rule 13), set on the panel and read by its parts:
+//   --ok-dialog-pad    the padding of the panel. The body runs to the edge and keeps it inside.
+//   --ok-dialog-gap    the space between the parts stacked in the panel.
+//   --ok-dialog-title-end  the room the title leaves at its end for the close button. Set only while
+//                      the close button is there; the title reads it with 0 as its fallback.
 const PANEL = [
-  "group/dialog ok-text pointer-events-auto w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge) bg-popover p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none [--ok-dialog-pad:1.5rem] [--ok-edge:var(--border-strong,var(--border))]",
-  "not-data-[presentation=sheet]:inset-0 not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)]",
-  "data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none",
-  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-edge)",
+  "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col gap-(--ok-dialog-gap) overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none",
+  "[--ok-dialog-pad:var(--ok-space-inset-lg)] [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)]",
+  "not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)]",
+  "data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))]",
+  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-(--ok-radius-full) data-[presentation=sheet]:before:bg-(--ok-fill-4)",
 ].join(" ");
 
 // The enter and exit of a centered dialog. Under reduced motion only a fade is left, as long as
@@ -222,7 +212,7 @@ const MOTION = [
 
 // The cover. The color is the one every theme dims with; a sheet's own dim is driven by UI SDK.
 const BACKDROP = [
-  "fixed inset-0 bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal)",
+  "fixed inset-0 z-(--ok-z-overlay) bg-black/50 transition-opacity duration-(--ok-popup-fade) ease-(--ok-ease-out) motion-safe:duration-(--ok-dur-modal)",
   "data-starting-style:opacity-0 data-ending-style:opacity-0",
   "motion-safe:data-ending-style:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]",
 ].join(" ");
@@ -261,8 +251,6 @@ function DialogContent<Payload = unknown>({
   const { modal, alert } = React.useContext(ModeContext);
   const { Backdrop, Content, Close } = useParts();
   const messages = useMessages();
-  const own = React.useContext(OwnLookContext);
-  const { variant, depth } = useFieldLook({ variant: own.look, depth: own.depth });
   const dim = overlay ?? modal === true;
   const width = size ?? (alert ? "sm" : "default");
 
@@ -273,7 +261,7 @@ function DialogContent<Payload = unknown>({
         data-slot="dialog-close-button"
         className={cn(
           buttonVariants({ variant: "ghost", size: "icon-sm" }),
-          "absolute end-3 top-3",
+          "absolute end-(--ok-space-inset-sm) top-(--ok-space-inset-sm)",
         )}
       >
         <Icon icon={CloseIcon} />
@@ -288,12 +276,10 @@ function DialogContent<Payload = unknown>({
         data-size={width}
         className={cn(
           PANEL,
-          POPUP_EDGE[variant],
-          depth && LIT_EDGE[variant],
           MOTION,
           SIZES[width],
           // The title leaves room for the close button, which sits over the corner.
-          close && "[--ok-dialog-title-end:2rem]",
+          close && "[--ok-dialog-title-end:var(--ok-control-md)]",
           className,
         )}
       >
@@ -315,7 +301,7 @@ function DialogContent<Payload = unknown>({
   );
 }
 
-const TITLE = "m-0 text-lg leading-snug font-semibold pe-(--ok-dialog-title-end,0)";
+const TITLE = "m-0 text-lg leading-snug font-semibold pe-(--ok-dialog-title-end,0px)";
 const DESCRIPTION = "m-0 text-sm text-muted-foreground";
 
 /** The dialog's name: a level 2 heading, the one the dialog is named by. For an alert dialog, its question. */
@@ -338,7 +324,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex shrink-0 flex-col gap-1.5 text-start", className)}
+      className={cn("flex shrink-0 flex-col gap-(--ok-space-stack-xs) text-start", className)}
       {...props}
     />
   );
@@ -354,7 +340,7 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dialog-body"
       className={cn(
-        "-mx-(--ok-dialog-pad) min-h-0 flex-1 overflow-y-auto px-(--ok-dialog-pad) py-1 -my-1",
+        "-mx-(--ok-dialog-pad) -my-(--ok-space-stack-xs) min-h-0 flex-1 overflow-y-auto px-(--ok-dialog-pad) py-(--ok-space-stack-xs)",
         className,
       )}
       {...props}
@@ -372,7 +358,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dialog-footer"
       className={cn(
-        "flex shrink-0 flex-wrap items-center justify-end gap-2 max-sm:flex-col-reverse max-sm:items-stretch",
+        "flex shrink-0 flex-wrap items-center justify-end gap-(--ok-space-stack-sm) max-sm:flex-col-reverse max-sm:items-stretch",
         className,
       )}
       {...props}

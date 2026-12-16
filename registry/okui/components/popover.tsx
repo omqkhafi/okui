@@ -25,11 +25,9 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useOpenFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { LIT_EDGE, POPUP_EDGE } from "@/lib/okui/look-maps";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -57,25 +55,8 @@ function useHoverPreviewWarning(active: boolean) {
   }, [active]);
 }
 
-/** The look and the depth one popup takes for itself, over the look around it. */
-type OwnLookProps = {
-  /**
-   * The look this popover draws: `outline`, `soft` or `bare`. Left out, it is the look of the nearest
-   * `FieldLookProvider`, then the project's default. It sets this one only: what is inside keeps
-   * the look it has.
-   */
-  look?: FieldVariant;
-  /** Whether this popover has depth: the lit edge. Left out, only the `soft` look has it. */
-  depth?: boolean;
-};
-
-// What the root says about its own look, read by the panel it opens (a portal keeps React context).
-const OwnLookContext = React.createContext<OwnLookProps>({});
-
-type PressProps = React.ComponentProps<typeof PopoverPrimitive> &
-  OwnLookProps & { trigger?: "press" };
-type HoverProps = React.ComponentProps<typeof HoverCardPrimitive> &
-  OwnLookProps & { trigger: "hover" };
+type PressProps = React.ComponentProps<typeof PopoverPrimitive> & { trigger?: "press" };
+type HoverProps = React.ComponentProps<typeof HoverCardPrimitive> & { trigger: "hover" };
 type PopoverProps = PressProps | HoverProps;
 
 /**
@@ -89,7 +70,7 @@ type PopoverProps = PressProps | HoverProps;
  * link or keyboard focus stays on it, while the link still works as a link. It is not a dialog, so
  * it has no Close part, shortcut, modal, sheet or focus handling of its own.
  */
-function Popover({ trigger = "press", look, depth, ...props }: PopoverProps) {
+function Popover({ trigger = "press", ...props }: PopoverProps) {
   // A popover a person opens or closes reports it to the feedback seam. A hover card does not:
   // resting the pointer on a link is not something to answer with a sound.
   const onOpenChange = useOpenFeedback(
@@ -97,21 +78,18 @@ function Popover({ trigger = "press", look, depth, ...props }: PopoverProps) {
   );
   const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
   const value = React.useMemo(() => ({ anchor, setAnchor }), [anchor]);
-  const own = React.useMemo(() => ({ look, depth }), [look, depth]);
   return (
     <AnchorContext.Provider value={value}>
-      <OwnLookContext.Provider value={own}>
-        <ModeContext.Provider value={trigger}>
-          {trigger === "hover" ? (
-            <HoverCardPrimitive {...(props as React.ComponentProps<typeof HoverCardPrimitive>)} />
-          ) : (
-            <PopoverPrimitive
-              {...(props as React.ComponentProps<typeof PopoverPrimitive>)}
-              onOpenChange={onOpenChange as never}
-            />
-          )}
-        </ModeContext.Provider>
-      </OwnLookContext.Provider>
+      <ModeContext.Provider value={trigger}>
+        {trigger === "hover" ? (
+          <HoverCardPrimitive {...(props as React.ComponentProps<typeof HoverCardPrimitive>)} />
+        ) : (
+          <PopoverPrimitive
+            {...(props as React.ComponentProps<typeof PopoverPrimitive>)}
+            onOpenChange={onOpenChange as never}
+          />
+        )}
+      </ModeContext.Provider>
     </AnchorContext.Provider>
   );
 }
@@ -123,7 +101,8 @@ type PopoverTriggerProps =
   | (HoverTriggerProps & { trigger: "hover" });
 
 // A hover trigger is a link with no look of its own. A render element, such as a Button, brings its own.
-const LINK = "rounded-sm font-medium text-primary underline-offset-4 ok-focus-ring hover:underline";
+const LINK =
+  "rounded-(--ok-radius-control) font-medium text-primary underline-offset-4 ok-focus-ring hover:underline";
 
 /**
  * The button that opens the popover. `render` takes the element to use, usually a Button. With
@@ -155,14 +134,25 @@ function PopoverAnchor({ ref, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="popover-anchor" ref={composed} {...props} />;
 }
 
-// The panel: a raised surface with the edge of a card, as wide as a small form. A sheet fills the
-// width and loses its lower corners and its shadow, and gets a handle to swipe by. The enter and
-// exit are Foundation's `ok-popup`, so reduced motion keeps only a fade. `flex` is set only while the
-// panel is shown: a `display` of its own would replace the browser's `display: none` for a closed one.
+// The panel. It is the overlay level of the layer rules: the float surface (`--ok-surface-float`)
+// under exactly `shadow-lg`, with the hairline of an overlay (`--ok-edge-overlay`, clear in light, a
+// faint line of the text color in dark) and the edge `ok-edge-contrast` gives back under more
+// contrast and in forced colors. It sits on the popup layer, so one opened from a dialog is above it.
+// A sheet fills the width and loses its lower corners, and gets a handle to swipe by. The enter and exit are Foundation's `ok-popup`, so reduced motion keeps only a fade.
+// `flex` is set only while the panel is shown: a `display` of its own would replace the browser's
+// `display: none` for a closed one. A part set into the panel rounds by what is left of its corner
+// (`rounded-inner`), from the two numbers set here.
+//
+// Component tokens (rule 13), set on the panel and read by its parts:
+//   --ok-popover-pad    the padding of the panel, and the space between its edge and a part set into it.
+//   --ok-popover-gap    the space between the parts stacked in the panel.
+//   --ok-popover-title-end  the room the title leaves at its end for the close button. Set only while
+//                       the close button is there; the title reads it with 0 as its fallback.
 const POPUP = [
-  "group/popup ok-popup ok-text pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-3 [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-4 text-sm whitespace-normal text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]",
-  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(1rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none",
-  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-edge)",
+  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-(--ok-popover-gap) [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-popover-pad) text-sm whitespace-normal text-popover-foreground shadow-lg",
+  "[--ok-popover-pad:var(--ok-space-inset-md)] [--ok-popover-gap:var(--ok-space-stack-md)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-popover-pad)]",
+  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-popover-pad),env(safe-area-inset-bottom))]",
+  "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4)",
 ].join(" ");
 
 // A panel with an arrow cannot clip, or the arrow's tip would be cut: scrolling goes on an inner
@@ -222,7 +212,7 @@ function PopoverContent<Payload = unknown>({
           data-slot="popover-close-button"
           className={cn(
             buttonVariants({ variant: "ghost", size: "icon-sm" }),
-            "absolute end-2 top-2",
+            "absolute end-(--ok-space-inset-xs) top-(--ok-space-inset-xs)",
           )}
         >
           <Icon icon={CloseIcon} />
@@ -232,15 +222,11 @@ function PopoverContent<Payload = unknown>({
     </>
   );
 
-  const own = React.useContext(OwnLookContext);
-  const { variant, depth } = useFieldLook({ variant: own.look, depth: own.depth });
   const classes = cn(
     POPUP,
-    POPUP_EDGE[variant],
-    depth && LIT_EDGE[variant],
     arrow ? NO_CLIP : CLIP,
     // The title leaves room for the close button, which sits over the corner.
-    showClose && !hover && "[--ok-popover-title-end:1.75rem]",
+    showClose && !hover && "[--ok-popover-title-end:var(--ok-control-sm)]",
     className,
   );
   const shared = {
@@ -281,14 +267,14 @@ function PopoverContent<Payload = unknown>({
   );
 }
 
-// The arrow is a square turned 45 degrees, the color of the panel, with the panel's edge on the two
-// sides that show. UI SDK puts --arrow-offset on the content: how far along the edge the trigger's
-// center is. The arrow's own direction is pinned to ltr, so its logical offsets are the edge
-// offsets whatever the page direction is. The square is 0.625rem and the panel's edge 1px, so the
-// start is half the square and the edge before the measured offset. A sheet has no trigger to point
-// at, so it has no arrow.
+// The arrow is a square turned 45 degrees with the panel's surface and edge on the two sides that
+// show. UI SDK puts --arrow-offset on the content: how far along the edge the trigger's center is.
+// The arrow's own direction is pinned to ltr, so its logical offsets are the edge offsets whatever
+// the page direction is. The square is 0.625rem and the panel's edge 1px, so the start is half the
+// square and the edge before the measured offset. A sheet has no trigger to point at, so it has no
+// arrow.
 const ARROW = [
-  "pointer-events-none absolute size-2.5 rotate-45 rounded-[1px] border-(--ok-edge) bg-popover [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "pointer-events-none absolute size-2.5 rotate-45 rounded-[1px] border-(--ok-edge-overlay) bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
   "group-data-[presentation=sheet]/popup:hidden",
   "data-[side=top]:-bottom-1.5 data-[side=top]:start-(--arrow-from) data-[side=top]:border-e data-[side=top]:border-b",
   "data-[side=bottom]:-top-1.5 data-[side=bottom]:start-(--arrow-from) data-[side=bottom]:border-s data-[side=bottom]:border-t",
@@ -309,7 +295,7 @@ function PopoverArrow({ className, ...props }: React.ComponentProps<typeof Popov
 /** The popover's name: a level 2 heading, the one the dialog is named by. */
 function PopoverTitle({ className, ...props }: React.ComponentProps<typeof PopoverTitlePrimitive>) {
   const classes = cn(
-    "m-0 text-base leading-snug font-semibold pe-(--ok-popover-title-end,0)",
+    "m-0 text-base leading-snug font-semibold pe-(--ok-popover-title-end,0px)",
     className,
   );
   // A preview is not a dialog, so there is nothing for a title to name: it is a plain heading.
@@ -346,7 +332,11 @@ function PopoverDescription({
 /** The title and the description together, a little closer than the other children of the panel. */
 function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="popover-header" className={cn("flex flex-col gap-1", className)} {...props} />
+    <div
+      data-slot="popover-header"
+      className={cn("flex flex-col gap-(--ok-space-stack-xs)", className)}
+      {...props}
+    />
   );
 }
 
@@ -355,7 +345,7 @@ function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-footer"
-      className={cn("flex flex-wrap items-center justify-end gap-2", className)}
+      className={cn("flex flex-wrap items-center justify-end gap-(--ok-space-stack-sm)", className)}
       {...props}
     />
   );

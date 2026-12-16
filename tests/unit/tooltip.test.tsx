@@ -86,7 +86,7 @@ describe("Tooltip on the server (the real UI SDK)", () => {
     expect(/<button[^>]*>/.exec(named)![0]).toContain("aria-describedby=");
   });
 
-  test("the content classes are the inverted surface of the theme, with the surface radius", () => {
+  test("the content is the overlay level: the float surface, exactly shadow-lg, the inset tokens, text at xs", () => {
     const html = server(
       <Tooltip>
         <TooltipTrigger>x</TooltipTrigger>
@@ -97,8 +97,14 @@ describe("Tooltip on the server (the real UI SDK)", () => {
     for (const name of [
       "ok-popup",
       "ok-text",
-      "bg-foreground",
-      "text-background",
+      "ok-edge-contrast",
+      "z-(--ok-z-popup)",
+      "bg-(--ok-surface-float)",
+      "border-(--ok-edge-overlay)",
+      "text-popover-foreground",
+      "shadow-lg",
+      "px-(--ok-space-inset-sm)",
+      "py-(--ok-space-inset-xs)",
       "max-w-xs",
       "text-xs",
       "rounded-(--ok-radius-surface)",
@@ -343,6 +349,30 @@ describe("the shipped source", () => {
   test("it asks for its words from the messages, and writes none", () => {
     expect(source).toContain('warnOnce("tooltipPlainText")');
     expect(source).not.toMatch(/console\./);
+  });
+
+  test("the shortcut is muted ink on the same surface, and no class is the inverted pair", () => {
+    expect(source).toContain("text-muted-foreground");
+    expect(source).not.toMatch(/bg-foreground|text-background/);
+  });
+
+  test("the arrow takes the surface and the edge of the body, on the two sides that show", () => {
+    const arrow = source.slice(
+      source.indexOf("const ARROW"),
+      source.indexOf("].join", source.indexOf("const ARROW")),
+    );
+    for (const name of [
+      "bg-(--ok-surface-float)",
+      "border-(--ok-edge-overlay)",
+      "contrast-more:border-(--border-strong)",
+      "data-[side=top]:border-b",
+      "data-[side=top]:border-e",
+      "data-[side=bottom]:border-t",
+      "data-[side=bottom]:border-s",
+    ]) {
+      expect(arrow).toContain(name);
+    }
+    expect(source).not.toMatch(/["' ]z-\d/);
   });
 
   test("the arrow keeps a left-to-right direction so the offset UI SDK measures lands on the edge", () => {

@@ -47,7 +47,7 @@ It is not part of a rung. A surface asks for it, on itself, so it never reaches 
 
 ## Depth {/* #depth */}
 
-The style is flat, so nothing has depth until you ask for it. A card, a menu or a toast still casts its own shadow, which is how it stands without an edge. Depth adds the light on top of that: to popovers, dialogs, drawers and the lists that open from fields, to a calendar and a chart panel, and to the icon box of an Empty state.
+The style is flat, so nothing has depth until you ask for it. A card, a menu or a toast still casts its own shadow, which is how it stands without an edge. Depth adds the light on top of that: to the lists that open from fields, to a calendar and a chart panel, and to the icon box of an Empty state.
 
 `depth` works like `variant` and `focusRing`: on a `FieldLookProvider` for a part of the page, or in `lib/okui/look.ts` for the whole project. On this site it is the Depth choice of Preview settings, and a preset carries it. The difference is small on a light page and shows best on a dark one.
 
@@ -107,7 +107,7 @@ Each rung has a meaning, and every component has the one that fits what it is. A
 
 <ShadowUses />
 
-A menu or a list has no edge, so it is at `lg`, and a popover is at `md`. A card rests at `md`, and one that answers the pointer rises to `lg` on hover.
+A menu, a list, a popover and a tooltip have no edge, so they are at `lg`. A card rests at `md`, and one that answers the pointer rises to `lg` on hover.
 
 ## Soft, muted and bare {/* #looks */}
 
