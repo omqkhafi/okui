@@ -36,7 +36,7 @@ export default function LabelContextCheckoutExample() {
           <CardTitle as="h3">عنوان التوصيل</CardTitle>
           <CardDescription>إلى أين نرسل طلبك؟</CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4 py-(--card-spacing)">
+        <CardContent className="flex flex-col gap-4 py-(--ok-card-spacing)">
           <div className="flex flex-col gap-2">
             <Label htmlFor="label-checkout-name" required>
               الاسم الكامل

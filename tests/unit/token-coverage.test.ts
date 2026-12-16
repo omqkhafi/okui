@@ -167,7 +167,7 @@ describe("the reader", () => {
       read(
         [
           `const a = "[--ok-button-gap:0.5rem] gap-(--ok-button-gap) text-(length:--ok-control-md-text) ${"`"}rounded-[var(--ok-radius-self,var(--ok-radius-control))]${"`"}";`,
-          `const b = { "--ok-crumb-max": v, ["--ok-cols" as string]: w };`,
+          `const b = { "--ok-breadcrumb-max": v, ["--ok-cols" as string]: w };`,
           `el.style.setProperty(\n  "--ok-remaining",\n  v,\n);`,
           `const c = "var(--ok-x)"; // --ok-in-a-comment`,
           `/* --ok-in-a-block */ const d = getComputedStyle(e).getPropertyValue("--ok-dur-ripple");`,
@@ -179,7 +179,7 @@ describe("the reader", () => {
       "read --ok-control-md-text",
       "read --ok-radius-self",
       "read --ok-radius-control",
-      "declare --ok-crumb-max",
+      "declare --ok-breadcrumb-max",
       "declare --ok-cols",
       "declare --ok-remaining",
       "read --ok-x",

@@ -35,7 +35,7 @@ export default function InputContextPaymentExample() {
           <CardTitle as="h3">الدفع</CardTitle>
           <CardDescription>تُخصم قيمة الطلب من بطاقتك عند تأكيده.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="holder">
               <FieldLabel>الاسم على البطاقة</FieldLabel>

@@ -22,7 +22,7 @@ export default function CheckboxContextSignupExample() {
           <CardTitle as="h3">أنشئ حسابك</CardTitle>
           <CardDescription>مجاني لأول 30 يومًا.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="email">
               <FieldLabel>البريد الإلكتروني</FieldLabel>

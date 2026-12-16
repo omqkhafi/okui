@@ -304,24 +304,24 @@ describe("every control that takes the keyboard focus wears the mark of its look
       expect(markup).not.toContain("ok-focus-ring");
     }
   });
-  for (const look of LOOKS) {
-    test(`Calendar / ${look}: the days draw it inside the cell`, () => {
-      const markup = html(
+  test("Calendar and an interactive Card draw one mark, whatever the page look is", () => {
+    for (const look of LOOKS) {
+      const calendar = html(
         <FieldLookProvider variant={look}>
           <Calendar aria-label="x" />
         </FieldLookProvider>,
       );
-      expect(markup).toContain(CONTROL_FOCUS_INSET[look]);
-    });
-    test(`an interactive Card / ${look}: shows the mark while a control inside has the focus`, () => {
-      const markup = html(
+      expect(calendar).toContain(CONTROL_FOCUS_INSET.soft);
+      const card = html(
         <FieldLookProvider variant={look}>
           <Card interactive>x</Card>
         </FieldLookProvider>,
       );
-      expect(markup).toContain(CARD_FOCUS[look]);
-      expect(markup).not.toContain("--ok-ring-width");
-    });
+      expect(card).toContain(CARD_FOCUS.soft);
+      expect(card).not.toContain("--ok-ring-width");
+    }
+  });
+  for (const look of LOOKS) {
     test(`Menubar trigger / ${look}`, () => {
       const markup = html(
         <FieldLookProvider variant={look}>

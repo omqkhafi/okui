@@ -5,10 +5,9 @@ import { Nav as DayPickerNav, useDayPicker, type DayPickerProps } from "@daypick
 import * as React from "react";
 
 import { Button, buttonVariants } from "@/components/okui/button";
-import type { FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { SIZE, SelectionGlide, dayMarks } from "@/lib/okui/calendar-look";
-import { CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
+import { CARD_FOCUS, CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 // The calendars of other systems, drawn by DayPicker (https://daypicker.dev), which the UI SDK
@@ -42,8 +41,6 @@ type CalendarSystemProps = {
   size?: CalendarSize;
   /** Fills the width it is given: the days share it equally and keep their height. On by default. */
   fullWidth?: boolean;
-  /** The look the days draw their keyboard focus in. */
-  look?: FieldVariant;
   /** `"en"` writes names and digits in English; any other keeps the system's own language. */
   locale?: string;
   dir?: "ltr" | "rtl";
@@ -73,9 +70,9 @@ function fromIso(value: string): Date {
 // Cutting it to the Gregorian month would put the calendar back on the month before.
 const fromMonth = (value: string) => fromIso(value.length <= 7 ? `${value}-01` : value);
 
-// ---- The look ---------------------------------------------------------------------------------
+// ---- The days ---------------------------------------------------------------------------------
 
-// The cell carries the look and the button inside fills it, so a range is one band: the cell reads
+// The cell carries the fill and the button inside fills it, so a range is one band: the cell reads
 // its state from the `data-*` marks DayPicker puts on it, and the range ends from their classes.
 const DAY = (glide: boolean) =>
   cn(
@@ -86,7 +83,7 @@ const DAY = (glide: boolean) =>
   );
 
 const DAY_BUTTON =
-  "size-full cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 font-[inherit] text-inherit disabled:cursor-not-allowed";
+  "size-full cursor-pointer rounded-(--ok-radius-control-lg) border-0 bg-transparent p-0 text-inherit disabled:cursor-not-allowed";
 
 function classNamesFor(
   size: CalendarSize,
@@ -94,14 +91,13 @@ function classNamesFor(
   months: number,
   fullWidth: boolean,
   glide: boolean,
-  look: FieldVariant,
 ) {
-  const { day, row, head } = SIZE[size];
+  const { day, row, head, header } = SIZE[size];
   return {
     root: cn("ok-text text-foreground", fullWidth ? "w-full" : "w-fit"),
     months: cn("relative flex gap-4", fullWidth ? "flex-nowrap" : "flex-wrap"),
     month: cn("flex flex-col gap-4", fullWidth && "min-w-0 flex-1"),
-    month_caption: "flex h-9 items-center justify-start",
+    month_caption: cn("flex items-center justify-start", header),
     caption_label: cn(
       "text-base font-medium",
       selects && "flex items-center gap-1 text-xs [&_svg]:size-3.5",
@@ -117,17 +113,18 @@ function classNamesFor(
     chevron: "size-4 fill-current",
     dropdowns: "flex items-center justify-center gap-2",
     dropdown_root: cn(
-      "relative inline-flex h-(--ok-control-xs) items-center rounded-(--ok-radius-control-xs) bg-secondary px-2 hover:bg-secondary/70",
-      "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--ok-ring-color) contrast-more:has-focus-visible:outline-[color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))]",
+      "ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
+      "relative inline-flex h-(--ok-control-xs) items-center rounded-(--ok-radius-control-xs) bg-secondary px-2",
+      CARD_FOCUS.soft,
     ),
     dropdown: "absolute inset-0 size-full cursor-pointer opacity-0",
     month_grid: cn("ok-text border-separate border-spacing-0", fullWidth && "w-full table-fixed"),
     weekdays: "",
-    weekday: cn("h-9 p-0 text-xs font-normal text-muted-foreground", !fullWidth && head),
+    weekday: cn(header, "p-0 text-xs font-normal text-muted-foreground", !fullWidth && head),
     weeks: "",
     week: "",
     day: cn(DAY(glide), fullWidth ? row : day),
-    day_button: cn(DAY_BUTTON, CONTROL_FOCUS_INSET[look]),
+    day_button: cn(DAY_BUTTON, CONTROL_FOCUS_INSET.soft),
     range_start: "rounded-e-none border-e-0 data-selected:rounded-e-none data-selected:bg-primary",
     range_end: "rounded-s-none border-s-0 data-selected:rounded-s-none data-selected:bg-primary",
     range_middle:
@@ -190,7 +187,12 @@ function SystemNav(props: React.ComponentProps<typeof DayPickerNav>) {
   const today = React.useContext(TodayContext);
   const { className: _className, ...rest } = props;
   return (
-    <div className="absolute end-0 top-0 z-10 flex h-9 items-center gap-1">
+    <div
+      className={cn(
+        "absolute end-0 top-0 z-(--ok-z-raised) flex items-center gap-1",
+        SIZE.default.header,
+      )}
+    >
       {today ? (
         <Button
           variant="ghost"
@@ -223,7 +225,6 @@ function CalendarSystem({
   readOnly = false,
   size = "default",
   fullWidth = true,
-  look = "outline",
   locale = "en",
   dir,
   weekStartsOn,
@@ -309,7 +310,7 @@ function CalendarSystem({
     today: todayDate,
     timeZone,
     dir: dir ?? (RTL_LANGUAGES.includes(language) ? "rtl" : "ltr"),
-    classNames: classNamesFor(size, selects, months, fullWidth, glide, look),
+    classNames: classNamesFor(size, selects, months, fullWidth, glide),
     components: { Nav: SystemNav },
     animate: false,
     // The two buttons are named in the language of the page, as on `Calendar`.

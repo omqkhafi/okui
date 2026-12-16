@@ -1490,38 +1490,38 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] has-[[data-filled]]:bg-input/50 has-[[data-readonly]]:bg-transparent has-[[data-valid]]:border-[color:var(--success,var(--ok-edge))] has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none inline-flex min-w-0 items-center gap-1 has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)] has-[[data-problem]]:[--ok-mark-share:100%] h-(--ok-control-md) text-sm rounded-none border-0 bg-transparent px-0 shadow-none hover:bg-transparent data-[problem]:text-destructive [&:has([data-problem])]:text-destructive [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:has-[[data-type]:focus-visible]:shadow-[inset_0_-2px_0_0_var(--ok-mark)] w-60",
     "classes": 80,
-    "hash": "8003d396c9bd5387",
+    "hash": "4877254d1f4b393d",
     "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-w-[calc(100vw-1rem)] whitespace-normal [--ok-edge:var(--border-strong,var(--border))] text-popover-foreground max-h-(--available-height) overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 shadow-md data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:p-0 data-[presentation=popover]:shadow-none data-[presentation=popover]:inset-shadow-none data-[presentation=popover]:outline-none data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "bare/flat": {
-    "hash": "8003d396c9bd5387",
+    "hash": "4877254d1f4b393d",
   },
   "bare/raised": {
-    "hash": "c5d7e6934aed8aa3",
+    "hash": "65363c1293e23696",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border border-(--ok-edge) bg-input/30 transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] has-[[data-filled]]:bg-input/50 has-[[data-readonly]]:bg-transparent has-[[data-valid]]:border-[color:var(--success,var(--ok-edge))] has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none inline-flex min-w-0 items-center gap-1 has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)] has-[[data-problem]]:[--ok-mark-share:100%] h-(--ok-control-md) rounded-(--ok-radius-control) px-2.5 text-sm [--ok-mark:color-mix(in_oklab,var(--ok-ring-color)_15%,var(--foreground))] has-[[data-type]:focus-visible]:border-(--ok-mark)! w-60",
     "classes": 80,
-    "hash": "1ebd16d9364dad7e",
+    "hash": "496e2db25888600d",
     "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-w-[calc(100vw-1rem)] whitespace-normal [--ok-edge:var(--border-strong,var(--border))] text-popover-foreground max-h-(--available-height) overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 shadow-md data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:p-0 data-[presentation=popover]:shadow-none data-[presentation=popover]:inset-shadow-none data-[presentation=popover]:outline-none data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "outline/flat": {
-    "hash": "1ebd16d9364dad7e",
+    "hash": "496e2db25888600d",
   },
   "outline/raised": {
-    "hash": "1d9aa41d2920f195",
+    "hash": "7b1810505b628367",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))] border transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) has-[[data-filled]]:bg-input/50 has-[[data-readonly]]:bg-transparent has-[[data-valid]]:border-[color:var(--success,var(--ok-edge))] has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none inline-flex min-w-0 items-center gap-1 has-[[data-problem]]:border-destructive has-[[data-problem]]:hover:border-destructive has-[[data-problem]]:[--ok-ring-color:var(--destructive)] has-[[data-problem]]:[--ok-mark-share:100%] h-(--ok-control-md) rounded-(--ok-radius-control) px-2.5 text-sm border-transparent bg-muted hover:border-transparent hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-readonly:bg-transparent [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 80,
-    "hash": "7c81af2c41b7b75d",
+    "hash": "4a1dd40e4325f5f9",
     "popup": "group/popup ok-popup ok-text pointer-events-auto m-0 max-w-[calc(100vw-1rem)] whitespace-normal [--ok-edge:var(--border-strong,var(--border))] text-popover-foreground max-h-(--available-height) overflow-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-3 shadow-md data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(0.75rem,env(safe-area-inset-bottom))] data-[presentation=sheet]:shadow-none [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:p-0 data-[presentation=popover]:shadow-none data-[presentation=popover]:inset-shadow-none data-[presentation=popover]:outline-none data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "soft/flat": {
-    "hash": "7c81af2c41b7b75d",
+    "hash": "4a1dd40e4325f5f9",
   },
   "soft/raised": {
-    "hash": "3388bd4df8473583",
+    "hash": "1104d02d37532405",
   },
 }
 `;
@@ -2441,37 +2441,37 @@ exports[`every look map renders the same classes in each look, size and depth me
 exports[`every look map renders the same classes in each look, size and depth expanding search, open xs 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "ea1d0a26d1015031",
+    "hash": "b1c21050a4cd28bf",
   },
   "bare/flat": {
-    "hash": "ea1d0a26d1015031",
+    "hash": "b1c21050a4cd28bf",
   },
   "bare/raised": {
-    "hash": "ea1d0a26d1015031",
+    "hash": "b1c21050a4cd28bf",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "c3ba62ac56148747",
+    "hash": "52668e621ea119fb",
   },
   "outline/flat": {
-    "hash": "c3ba62ac56148747",
+    "hash": "52668e621ea119fb",
   },
   "outline/raised": {
-    "hash": "c3ba62ac56148747",
+    "hash": "52668e621ea119fb",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "5acce3e3ab90bd67",
+    "hash": "06e6e03272e0518e",
   },
   "soft/flat": {
-    "hash": "5acce3e3ab90bd67",
+    "hash": "06e6e03272e0518e",
   },
   "soft/raised": {
-    "hash": "5acce3e3ab90bd67",
+    "hash": "06e6e03272e0518e",
   },
 }
 `;
@@ -2479,37 +2479,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, open sm 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "c4ece2706972b527",
+    "hash": "a34c53f8af1ca941",
   },
   "bare/flat": {
-    "hash": "c4ece2706972b527",
+    "hash": "a34c53f8af1ca941",
   },
   "bare/raised": {
-    "hash": "c4ece2706972b527",
+    "hash": "a34c53f8af1ca941",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "cb32542f347ada52",
+    "hash": "ddaa1b1a1f5f3d14",
   },
   "outline/flat": {
-    "hash": "cb32542f347ada52",
+    "hash": "ddaa1b1a1f5f3d14",
   },
   "outline/raised": {
-    "hash": "cb32542f347ada52",
+    "hash": "ddaa1b1a1f5f3d14",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "30508f2a92703ebe",
+    "hash": "b1740b71eed2a7a5",
   },
   "soft/flat": {
-    "hash": "30508f2a92703ebe",
+    "hash": "b1740b71eed2a7a5",
   },
   "soft/raised": {
-    "hash": "30508f2a92703ebe",
+    "hash": "b1740b71eed2a7a5",
   },
 }
 `;
@@ -2517,37 +2517,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, open default 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "de7e856c898e8533",
+    "hash": "e98de4a59ab3faac",
   },
   "bare/flat": {
-    "hash": "de7e856c898e8533",
+    "hash": "e98de4a59ab3faac",
   },
   "bare/raised": {
-    "hash": "de7e856c898e8533",
+    "hash": "e98de4a59ab3faac",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "2001584099cab974",
+    "hash": "532e72264af1d3f3",
   },
   "outline/flat": {
-    "hash": "2001584099cab974",
+    "hash": "532e72264af1d3f3",
   },
   "outline/raised": {
-    "hash": "2001584099cab974",
+    "hash": "532e72264af1d3f3",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "5069ed561e8af72f",
+    "hash": "a0addaf3a9e8c12b",
   },
   "soft/flat": {
-    "hash": "5069ed561e8af72f",
+    "hash": "a0addaf3a9e8c12b",
   },
   "soft/raised": {
-    "hash": "5069ed561e8af72f",
+    "hash": "a0addaf3a9e8c12b",
   },
 }
 `;
@@ -2555,37 +2555,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, open lg 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "db4ec9c16a525cce",
+    "hash": "a1bbec93e9da76d6",
   },
   "bare/flat": {
-    "hash": "db4ec9c16a525cce",
+    "hash": "a1bbec93e9da76d6",
   },
   "bare/raised": {
-    "hash": "db4ec9c16a525cce",
+    "hash": "a1bbec93e9da76d6",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "5d8ce0b58b9ce779",
+    "hash": "81827f4958882220",
   },
   "outline/flat": {
-    "hash": "5d8ce0b58b9ce779",
+    "hash": "81827f4958882220",
   },
   "outline/raised": {
-    "hash": "5d8ce0b58b9ce779",
+    "hash": "81827f4958882220",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "1dc09fb5faea193e",
+    "hash": "cedff357c2eb179d",
   },
   "soft/flat": {
-    "hash": "1dc09fb5faea193e",
+    "hash": "cedff357c2eb179d",
   },
   "soft/raised": {
-    "hash": "1dc09fb5faea193e",
+    "hash": "cedff357c2eb179d",
   },
 }
 `;
@@ -2593,37 +2593,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, open xl 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "c1590079554f0eb0",
+    "hash": "679122c7a20a3ce8",
   },
   "bare/flat": {
-    "hash": "c1590079554f0eb0",
+    "hash": "679122c7a20a3ce8",
   },
   "bare/raised": {
-    "hash": "c1590079554f0eb0",
+    "hash": "679122c7a20a3ce8",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "a9381b5a2997a78c",
+    "hash": "a2646d9f44142e22",
   },
   "outline/flat": {
-    "hash": "a9381b5a2997a78c",
+    "hash": "a2646d9f44142e22",
   },
   "outline/raised": {
-    "hash": "a9381b5a2997a78c",
+    "hash": "a2646d9f44142e22",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "1fc5f70cfcd82de2",
+    "hash": "3dde840a23e7aa76",
   },
   "soft/flat": {
-    "hash": "1fc5f70cfcd82de2",
+    "hash": "3dde840a23e7aa76",
   },
   "soft/raised": {
-    "hash": "1fc5f70cfcd82de2",
+    "hash": "3dde840a23e7aa76",
   },
 }
 `;
@@ -2631,37 +2631,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, open 2xl 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "5717a2621946749f",
+    "hash": "b54981e1f4a715a9",
   },
   "bare/flat": {
-    "hash": "5717a2621946749f",
+    "hash": "b54981e1f4a715a9",
   },
   "bare/raised": {
-    "hash": "5717a2621946749f",
+    "hash": "b54981e1f4a715a9",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "f4a8bec46cc59df2",
+    "hash": "6129744f7e9fb733",
   },
   "outline/flat": {
-    "hash": "f4a8bec46cc59df2",
+    "hash": "6129744f7e9fb733",
   },
   "outline/raised": {
-    "hash": "f4a8bec46cc59df2",
+    "hash": "6129744f7e9fb733",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0 bg-background",
+    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
     "classes": 9,
-    "hash": "edae03f3ae6af1f9",
+    "hash": "bb24014e1b2e884e",
   },
   "soft/flat": {
-    "hash": "edae03f3ae6af1f9",
+    "hash": "bb24014e1b2e884e",
   },
   "soft/raised": {
-    "hash": "edae03f3ae6af1f9",
+    "hash": "bb24014e1b2e884e",
   },
 }
 `;
@@ -2669,37 +2669,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, closed xs 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "8fc79f3add963e34",
+    "hash": "4b3da42aee9e6ab1",
   },
   "bare/flat": {
-    "hash": "8fc79f3add963e34",
+    "hash": "4b3da42aee9e6ab1",
   },
   "bare/raised": {
-    "hash": "8fc79f3add963e34",
+    "hash": "4b3da42aee9e6ab1",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "4dbeb017b1e7d6bc",
+    "hash": "f92eb231d3643c35",
   },
   "outline/flat": {
-    "hash": "4dbeb017b1e7d6bc",
+    "hash": "f92eb231d3643c35",
   },
   "outline/raised": {
-    "hash": "4dbeb017b1e7d6bc",
+    "hash": "f92eb231d3643c35",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "3e548ad1e4bb31ed",
+    "hash": "f4864e548a6eb3bc",
   },
   "soft/flat": {
-    "hash": "3e548ad1e4bb31ed",
+    "hash": "f4864e548a6eb3bc",
   },
   "soft/raised": {
-    "hash": "3e548ad1e4bb31ed",
+    "hash": "f4864e548a6eb3bc",
   },
 }
 `;
@@ -2707,37 +2707,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, closed sm 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "4af7ac85c46a9826",
+    "hash": "2755fc7140016d5b",
   },
   "bare/flat": {
-    "hash": "4af7ac85c46a9826",
+    "hash": "2755fc7140016d5b",
   },
   "bare/raised": {
-    "hash": "4af7ac85c46a9826",
+    "hash": "2755fc7140016d5b",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "8945253a47a26fdf",
+    "hash": "6c1167d5086903cc",
   },
   "outline/flat": {
-    "hash": "8945253a47a26fdf",
+    "hash": "6c1167d5086903cc",
   },
   "outline/raised": {
-    "hash": "8945253a47a26fdf",
+    "hash": "6c1167d5086903cc",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "1d211b359886c72b",
+    "hash": "f411dba8e0706d69",
   },
   "soft/flat": {
-    "hash": "1d211b359886c72b",
+    "hash": "f411dba8e0706d69",
   },
   "soft/raised": {
-    "hash": "1d211b359886c72b",
+    "hash": "f411dba8e0706d69",
   },
 }
 `;
@@ -2745,37 +2745,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, closed default 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "0c8ba062ccd41722",
+    "hash": "78179f1bc2d6e1f6",
   },
   "bare/flat": {
-    "hash": "0c8ba062ccd41722",
+    "hash": "78179f1bc2d6e1f6",
   },
   "bare/raised": {
-    "hash": "0c8ba062ccd41722",
+    "hash": "78179f1bc2d6e1f6",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "355962a5d6be0dac",
+    "hash": "17d6a9bd8b71c705",
   },
   "outline/flat": {
-    "hash": "355962a5d6be0dac",
+    "hash": "17d6a9bd8b71c705",
   },
   "outline/raised": {
-    "hash": "355962a5d6be0dac",
+    "hash": "17d6a9bd8b71c705",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "a9716ac945725c23",
+    "hash": "a24383ad548ae9af",
   },
   "soft/flat": {
-    "hash": "a9716ac945725c23",
+    "hash": "a24383ad548ae9af",
   },
   "soft/raised": {
-    "hash": "a9716ac945725c23",
+    "hash": "a24383ad548ae9af",
   },
 }
 `;
@@ -2783,37 +2783,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, closed lg 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "518c98b6d0f1a136",
+    "hash": "865d7c469fd2913f",
   },
   "bare/flat": {
-    "hash": "518c98b6d0f1a136",
+    "hash": "865d7c469fd2913f",
   },
   "bare/raised": {
-    "hash": "518c98b6d0f1a136",
+    "hash": "865d7c469fd2913f",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "11470722f529f4a3",
+    "hash": "4db0df9016fe6e08",
   },
   "outline/flat": {
-    "hash": "11470722f529f4a3",
+    "hash": "4db0df9016fe6e08",
   },
   "outline/raised": {
-    "hash": "11470722f529f4a3",
+    "hash": "4db0df9016fe6e08",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "34ecf403ccb789a2",
+    "hash": "b5b2e740a00e87b1",
   },
   "soft/flat": {
-    "hash": "34ecf403ccb789a2",
+    "hash": "b5b2e740a00e87b1",
   },
   "soft/raised": {
-    "hash": "34ecf403ccb789a2",
+    "hash": "b5b2e740a00e87b1",
   },
 }
 `;
@@ -2821,37 +2821,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, closed xl 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "3329aa2558f2cb70",
+    "hash": "b1a6721d8b71d0c7",
   },
   "bare/flat": {
-    "hash": "3329aa2558f2cb70",
+    "hash": "b1a6721d8b71d0c7",
   },
   "bare/raised": {
-    "hash": "3329aa2558f2cb70",
+    "hash": "b1a6721d8b71d0c7",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "1bdfb36ea88227fa",
+    "hash": "35d0ecd8f52e9a37",
   },
   "outline/flat": {
-    "hash": "1bdfb36ea88227fa",
+    "hash": "35d0ecd8f52e9a37",
   },
   "outline/raised": {
-    "hash": "1bdfb36ea88227fa",
+    "hash": "35d0ecd8f52e9a37",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "fe7455f54906a614",
+    "hash": "f486498a8cc54875",
   },
   "soft/flat": {
-    "hash": "fe7455f54906a614",
+    "hash": "f486498a8cc54875",
   },
   "soft/raised": {
-    "hash": "fe7455f54906a614",
+    "hash": "f486498a8cc54875",
   },
 }
 `;
@@ -2859,37 +2859,37 @@ exports[`every look map renders the same classes in each look, size and depth ex
 exports[`every look map renders the same classes in each look, size and depth expanding search, closed 2xl 1`] = `
 {
   "bare/default": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "ff4847ace56b8b20",
+    "hash": "cc9d8d592ea01db8",
   },
   "bare/flat": {
-    "hash": "ff4847ace56b8b20",
+    "hash": "cc9d8d592ea01db8",
   },
   "bare/raised": {
-    "hash": "ff4847ace56b8b20",
+    "hash": "cc9d8d592ea01db8",
   },
   "outline/default": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "e44a0a87aa77e5a8",
+    "hash": "47015870577eb623",
   },
   "outline/flat": {
-    "hash": "e44a0a87aa77e5a8",
+    "hash": "47015870577eb623",
   },
   "outline/raised": {
-    "hash": "e44a0a87aa77e5a8",
+    "hash": "47015870577eb623",
   },
   "soft/default": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)] start-0",
+    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
     "classes": 14,
-    "hash": "ad35536e3de23b4e",
+    "hash": "3c77447e226dd586",
   },
   "soft/flat": {
-    "hash": "ad35536e3de23b4e",
+    "hash": "3c77447e226dd586",
   },
   "soft/raised": {
-    "hash": "ad35536e3de23b4e",
+    "hash": "3c77447e226dd586",
   },
 }
 `;
@@ -3011,37 +3011,37 @@ exports[`every look map renders the same classes in each look, size and depth ri
 exports[`every look map renders the same classes in each look, size and depth file dropzone sm 1`] = `
 {
   "bare/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-1.5 rounded-(--ok-radius-surface) p-4 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-md) text-center gap-1.5",
     "classes": 6,
-    "hash": "7b26685ba0fa2db0",
+    "hash": "c5a2279be584cf03",
   },
   "bare/flat": {
-    "hash": "7b26685ba0fa2db0",
+    "hash": "c5a2279be584cf03",
   },
   "bare/raised": {
-    "hash": "7b26685ba0fa2db0",
+    "hash": "c5a2279be584cf03",
   },
   "outline/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-1.5 rounded-(--ok-radius-surface) p-4 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-md) text-center gap-1.5",
     "classes": 6,
-    "hash": "653210e934ca3734",
+    "hash": "5d966cd6b2e7c706",
   },
   "outline/flat": {
-    "hash": "653210e934ca3734",
+    "hash": "5d966cd6b2e7c706",
   },
   "outline/raised": {
-    "hash": "653210e934ca3734",
+    "hash": "5d966cd6b2e7c706",
   },
   "soft/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-1.5 rounded-(--ok-radius-surface) p-4 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-md) text-center gap-1.5",
     "classes": 6,
-    "hash": "8dbd0b6f59838879",
+    "hash": "cd5284cd11dc25cb",
   },
   "soft/flat": {
-    "hash": "8dbd0b6f59838879",
+    "hash": "cd5284cd11dc25cb",
   },
   "soft/raised": {
-    "hash": "8dbd0b6f59838879",
+    "hash": "cd5284cd11dc25cb",
   },
 }
 `;
@@ -3049,37 +3049,37 @@ exports[`every look map renders the same classes in each look, size and depth fi
 exports[`every look map renders the same classes in each look, size and depth file dropzone default 1`] = `
 {
   "bare/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-2 rounded-(--ok-radius-surface) p-6 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-lg) text-center gap-2",
     "classes": 6,
-    "hash": "1b641e316cce79b5",
+    "hash": "5c48a3e4cd990ce3",
   },
   "bare/flat": {
-    "hash": "1b641e316cce79b5",
+    "hash": "5c48a3e4cd990ce3",
   },
   "bare/raised": {
-    "hash": "1b641e316cce79b5",
+    "hash": "5c48a3e4cd990ce3",
   },
   "outline/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-2 rounded-(--ok-radius-surface) p-6 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-lg) text-center gap-2",
     "classes": 6,
-    "hash": "418799a2394aec64",
+    "hash": "182ba643828ee49e",
   },
   "outline/flat": {
-    "hash": "418799a2394aec64",
+    "hash": "182ba643828ee49e",
   },
   "outline/raised": {
-    "hash": "418799a2394aec64",
+    "hash": "182ba643828ee49e",
   },
   "soft/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-2 rounded-(--ok-radius-surface) p-6 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-lg) text-center gap-2",
     "classes": 6,
-    "hash": "e32672b59e6b6e98",
+    "hash": "cc6a186b0df66c65",
   },
   "soft/flat": {
-    "hash": "e32672b59e6b6e98",
+    "hash": "cc6a186b0df66c65",
   },
   "soft/raised": {
-    "hash": "e32672b59e6b6e98",
+    "hash": "cc6a186b0df66c65",
   },
 }
 `;
@@ -3087,37 +3087,37 @@ exports[`every look map renders the same classes in each look, size and depth fi
 exports[`every look map renders the same classes in each look, size and depth file dropzone lg 1`] = `
 {
   "bare/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-3 rounded-(--ok-radius-surface) p-10 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-[calc(var(--ok-space-inset-xl)*1.25)] text-center gap-3",
     "classes": 6,
-    "hash": "361eb30c0a6b964a",
+    "hash": "4b11166231121d50",
   },
   "bare/flat": {
-    "hash": "361eb30c0a6b964a",
+    "hash": "4b11166231121d50",
   },
   "bare/raised": {
-    "hash": "361eb30c0a6b964a",
+    "hash": "4b11166231121d50",
   },
   "outline/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-3 rounded-(--ok-radius-surface) p-10 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-[calc(var(--ok-space-inset-xl)*1.25)] text-center gap-3",
     "classes": 6,
-    "hash": "fb0d4d3157fba260",
+    "hash": "2ec5da76403f923b",
   },
   "outline/flat": {
-    "hash": "fb0d4d3157fba260",
+    "hash": "2ec5da76403f923b",
   },
   "outline/raised": {
-    "hash": "fb0d4d3157fba260",
+    "hash": "2ec5da76403f923b",
   },
   "soft/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center gap-3 rounded-(--ok-radius-surface) p-10 text-center",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-[calc(var(--ok-space-inset-xl)*1.25)] text-center gap-3",
     "classes": 6,
-    "hash": "44a85ee67d435fb5",
+    "hash": "fa1ca7c0daf254fa",
   },
   "soft/flat": {
-    "hash": "44a85ee67d435fb5",
+    "hash": "fa1ca7c0daf254fa",
   },
   "soft/raised": {
-    "hash": "44a85ee67d435fb5",
+    "hash": "fa1ca7c0daf254fa",
   },
 }
 `;
@@ -3125,37 +3125,37 @@ exports[`every look map renders the same classes in each look, size and depth fi
 exports[`every look map renders the same classes in each look, size and depth file dropzone compact sm 1`] = `
 {
   "bare/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-0.75 pe-3",
     "classes": 6,
-    "hash": "f81e8461b5734ee4",
+    "hash": "1cfaa725a8feba4e",
   },
   "bare/flat": {
-    "hash": "f81e8461b5734ee4",
+    "hash": "1cfaa725a8feba4e",
   },
   "bare/raised": {
-    "hash": "f81e8461b5734ee4",
+    "hash": "1cfaa725a8feba4e",
   },
   "outline/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-0.75 pe-3",
     "classes": 6,
-    "hash": "71225e750d0a6c17",
+    "hash": "51fc7e258ac8a05c",
   },
   "outline/flat": {
-    "hash": "71225e750d0a6c17",
+    "hash": "51fc7e258ac8a05c",
   },
   "outline/raised": {
-    "hash": "71225e750d0a6c17",
+    "hash": "51fc7e258ac8a05c",
   },
   "soft/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-0.75 pe-3",
     "classes": 6,
-    "hash": "e1b28a1cc9b1ef2e",
+    "hash": "8187b1019eb5c719",
   },
   "soft/flat": {
-    "hash": "e1b28a1cc9b1ef2e",
+    "hash": "8187b1019eb5c719",
   },
   "soft/raised": {
-    "hash": "e1b28a1cc9b1ef2e",
+    "hash": "8187b1019eb5c719",
   },
 }
 `;
@@ -3163,37 +3163,37 @@ exports[`every look map renders the same classes in each look, size and depth fi
 exports[`every look map renders the same classes in each look, size and depth file dropzone compact default 1`] = `
 {
   "bare/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-0.75 pe-3",
     "classes": 6,
-    "hash": "fa350074c162ab6e",
+    "hash": "7c748e8c68006da9",
   },
   "bare/flat": {
-    "hash": "fa350074c162ab6e",
+    "hash": "7c748e8c68006da9",
   },
   "bare/raised": {
-    "hash": "fa350074c162ab6e",
+    "hash": "7c748e8c68006da9",
   },
   "outline/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-0.75 pe-3",
     "classes": 6,
-    "hash": "b1e0c1d5af1ee885",
+    "hash": "db3afd303febc5f0",
   },
   "outline/flat": {
-    "hash": "b1e0c1d5af1ee885",
+    "hash": "db3afd303febc5f0",
   },
   "outline/raised": {
-    "hash": "b1e0c1d5af1ee885",
+    "hash": "db3afd303febc5f0",
   },
   "soft/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-0.75 pe-3",
     "classes": 6,
-    "hash": "148a42f9bf5c995b",
+    "hash": "a78b14205c3e2792",
   },
   "soft/flat": {
-    "hash": "148a42f9bf5c995b",
+    "hash": "a78b14205c3e2792",
   },
   "soft/raised": {
-    "hash": "148a42f9bf5c995b",
+    "hash": "a78b14205c3e2792",
   },
 }
 `;
@@ -3201,37 +3201,37 @@ exports[`every look map renders the same classes in each look, size and depth fi
 exports[`every look map renders the same classes in each look, size and depth file dropzone compact lg 1`] = `
 {
   "bare/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent hover:bg-foreground/5 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-0.75 pe-3",
     "classes": 6,
-    "hash": "9d1d23767f6cb808",
+    "hash": "d6a4fc6b04a2ae33",
   },
   "bare/flat": {
-    "hash": "9d1d23767f6cb808",
+    "hash": "d6a4fc6b04a2ae33",
   },
   "bare/raised": {
-    "hash": "9d1d23767f6cb808",
+    "hash": "d6a4fc6b04a2ae33",
   },
   "outline/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))] data-filled:bg-input/50 has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-0.75 pe-3",
     "classes": 6,
-    "hash": "df7a7f7eb8102e5a",
+    "hash": "988da2d3003c2ba7",
   },
   "outline/flat": {
-    "hash": "df7a7f7eb8102e5a",
+    "hash": "988da2d3003c2ba7",
   },
   "outline/raised": {
-    "hash": "df7a7f7eb8102e5a",
+    "hash": "988da2d3003c2ba7",
   },
   "soft/default": {
-    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_5%)] data-filled:bg-muted has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-[3px] pe-3",
+    "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-0.75 pe-3",
     "classes": 6,
-    "hash": "7a759c37f615c8c3",
+    "hash": "bfa6784b79d99c2b",
   },
   "soft/flat": {
-    "hash": "7a759c37f615c8c3",
+    "hash": "bfa6784b79d99c2b",
   },
   "soft/raised": {
-    "hash": "7a759c37f615c8c3",
+    "hash": "bfa6784b79d99c2b",
   },
 }
 `;
@@ -6180,78 +6180,40 @@ exports[`every look map renders the same classes in each look, size and depth co
 }
 `;
 
-exports[`every look map renders the same classes in each look, size and depth card outline default 1`] = `
-{
-  "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-card shadow-md",
-    "classes": 4,
-    "hash": "a2592915bb83696c",
-  },
-  "bare/flat": {
-    "hash": "a2592915bb83696c",
-  },
-  "bare/raised": {
-    "hash": "a2592915bb83696c",
-  },
-  "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-card shadow-md",
-    "classes": 4,
-    "hash": "a2592915bb83696c",
-  },
-  "outline/flat": {
-    "hash": "a2592915bb83696c",
-  },
-  "outline/raised": {
-    "hash": "a2592915bb83696c",
-  },
-  "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-card shadow-md",
-    "classes": 4,
-    "hash": "a2592915bb83696c",
-  },
-  "soft/flat": {
-    "hash": "a2592915bb83696c",
-  },
-  "soft/raised": {
-    "hash": "a2592915bb83696c",
-  },
-}
-`;
-
 exports[`every look map renders the same classes in each look, size and depth card muted default 1`] = `
 {
   "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
     "classes": 4,
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "bare/flat": {
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "bare/raised": {
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
     "classes": 4,
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "outline/flat": {
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "outline/raised": {
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
     "classes": 4,
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "soft/flat": {
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
   "soft/raised": {
-    "hash": "5960dab3045f09a9",
+    "hash": "e5630d1d65d6f8ec",
   },
 }
 `;
@@ -6259,37 +6221,37 @@ exports[`every look map renders the same classes in each look, size and depth ca
 exports[`every look map renders the same classes in each look, size and depth card soft default 1`] = `
 {
   "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-card shadow-md",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-card shadow-md",
     "classes": 4,
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "bare/flat": {
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "bare/raised": {
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-card shadow-md",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-card shadow-md",
     "classes": 4,
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "outline/flat": {
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "outline/raised": {
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-card shadow-md",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-card shadow-md",
     "classes": 4,
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "soft/flat": {
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
   "soft/raised": {
-    "hash": "a2592915bb83696c",
+    "hash": "c1129df6eb311748",
   },
 }
 `;
@@ -6297,75 +6259,37 @@ exports[`every look map renders the same classes in each look, size and depth ca
 exports[`every look map renders the same classes in each look, size and depth card bare default 1`] = `
 {
   "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-transparent shadow-none",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-transparent",
     "classes": 4,
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "bare/flat": {
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "bare/raised": {
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-transparent shadow-none",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-transparent",
     "classes": 4,
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "outline/flat": {
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "outline/raised": {
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1.5rem] border-transparent bg-transparent shadow-none",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-lg)] bg-transparent",
     "classes": 4,
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "soft/flat": {
-    "hash": "e0668d9a6d695155",
+    "hash": "22f922c7de34cfe3",
   },
   "soft/raised": {
-    "hash": "e0668d9a6d695155",
-  },
-}
-`;
-
-exports[`every look map renders the same classes in each look, size and depth card outline sm 1`] = `
-{
-  "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-card shadow-md",
-    "classes": 4,
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "bare/flat": {
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "bare/raised": {
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-card shadow-md",
-    "classes": 4,
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "outline/flat": {
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "outline/raised": {
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-card shadow-md",
-    "classes": 4,
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "soft/flat": {
-    "hash": "d6fe9d3c001c1be3",
-  },
-  "soft/raised": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "22f922c7de34cfe3",
   },
 }
 `;
@@ -6373,37 +6297,37 @@ exports[`every look map renders the same classes in each look, size and depth ca
 exports[`every look map renders the same classes in each look, size and depth card muted sm 1`] = `
 {
   "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
     "classes": 4,
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "bare/flat": {
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "bare/raised": {
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
     "classes": 4,
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "outline/flat": {
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "outline/raised": {
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-muted/50 [--ok-avatar-ring:var(--muted)]",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-(--ok-fill-1) [--ok-avatar-ring:var(--muted)]",
     "classes": 4,
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "soft/flat": {
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
   "soft/raised": {
-    "hash": "fce05b7b753e26f1",
+    "hash": "c24bf7ad360b6075",
   },
 }
 `;
@@ -6411,37 +6335,37 @@ exports[`every look map renders the same classes in each look, size and depth ca
 exports[`every look map renders the same classes in each look, size and depth card soft sm 1`] = `
 {
   "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-card shadow-md",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-card shadow-md",
     "classes": 4,
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "bare/flat": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "bare/raised": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-card shadow-md",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-card shadow-md",
     "classes": 4,
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "outline/flat": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "outline/raised": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-card shadow-md",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-card shadow-md",
     "classes": 4,
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "soft/flat": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
   "soft/raised": {
-    "hash": "d6fe9d3c001c1be3",
+    "hash": "dd1846af043810cd",
   },
 }
 `;
@@ -6449,37 +6373,37 @@ exports[`every look map renders the same classes in each look, size and depth ca
 exports[`every look map renders the same classes in each look, size and depth card bare sm 1`] = `
 {
   "bare/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-transparent shadow-none",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-transparent",
     "classes": 4,
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "bare/flat": {
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "bare/raised": {
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "outline/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-transparent shadow-none",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-transparent",
     "classes": 4,
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "outline/flat": {
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "outline/raised": {
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "soft/default": {
-    "box": "group/card relative flex min-w-0 flex-col gap-(--card-spacing) py-(--card-spacing) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text rounded-(--ok-radius-surface-lg) border text-sm text-card-foreground [--ok-avatar-ring:var(--card)] transition-[transform,border-color,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--card-spacing:1rem] border-transparent bg-transparent shadow-none",
+    "box": "group/card relative flex min-w-0 flex-col gap-(--ok-card-spacing) py-(--ok-card-spacing) [--ok-card-radius:var(--ok-radius-surface-lg)] rounded-(--ok-card-radius) has-[>[data-slot=card-footer]:last-child]:pb-0 ok-text text-sm text-card-foreground forced-colors:border [--ok-avatar-ring:var(--card)] transition-[transform,box-shadow,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none [--ok-card-spacing:var(--ok-space-inset-md)] bg-transparent",
     "classes": 4,
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "soft/flat": {
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
   "soft/raised": {
-    "hash": "8e4e5f1edee6ab87",
+    "hash": "3417be86e697918b",
   },
 }
 `;
@@ -6487,37 +6411,37 @@ exports[`every look map renders the same classes in each look, size and depth ca
 exports[`every look map renders the same classes in each look, size and depth calendar 1`] = `
 {
   "bare/default": {
-    "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground border-transparent bg-transparent shadow-none",
+    "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) bg-card p-(--ok-space-inset-md) text-card-foreground shadow-md forced-colors:border",
     "classes": 60,
-    "hash": "d68086fb7f26e728",
+    "hash": "241949eebdd5b739",
   },
   "bare/flat": {
-    "hash": "d68086fb7f26e728",
+    "hash": "241949eebdd5b739",
   },
   "bare/raised": {
-    "hash": "d68086fb7f26e728",
+    "hash": "241949eebdd5b739",
   },
   "outline/default": {
-    "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground border-border bg-card",
+    "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) bg-card p-(--ok-space-inset-md) text-card-foreground shadow-md forced-colors:border",
     "classes": 60,
-    "hash": "7b95ab07c370bb2a",
+    "hash": "241949eebdd5b739",
   },
   "outline/flat": {
-    "hash": "7b95ab07c370bb2a",
+    "hash": "241949eebdd5b739",
   },
   "outline/raised": {
-    "hash": "e87a993b7e36e33b",
+    "hash": "241949eebdd5b739",
   },
   "soft/default": {
-    "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground border-transparent bg-card shadow-md",
+    "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) bg-card p-(--ok-space-inset-md) text-card-foreground shadow-md forced-colors:border",
     "classes": 60,
-    "hash": "af36419df239e426",
+    "hash": "241949eebdd5b739",
   },
   "soft/flat": {
-    "hash": "af36419df239e426",
+    "hash": "241949eebdd5b739",
   },
   "soft/raised": {
-    "hash": "1393561d891444e9",
+    "hash": "241949eebdd5b739",
   },
 }
 `;
@@ -6563,37 +6487,37 @@ exports[`every look map renders the same classes in each look, size and depth sw
 exports[`every look map renders the same classes in each look, size and depth empty state 1`] = `
 {
   "bare/default": {
-    "box": "group/empty relative min-w-0 ok-text text-foreground rounded-(--ok-radius-surface-lg) px-(--ok-empty-px) py-(--ok-empty-py) border border-transparent [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent] [--ok-empty-px:1.5rem] [--ok-empty-py:2.5rem] [--ok-empty-gap:1rem] [--ok-empty-media:3rem] [--ok-empty-icon:1.5rem] flex flex-col items-center text-center",
+    "box": "group/empty relative min-w-0 ok-text text-foreground rounded-(--ok-radius-surface-lg) px-(--ok-empty-state-px) py-(--ok-empty-state-py) [--ok-empty-state-icon:calc(var(--ok-empty-state-media)/2)] [--ok-empty-state-media-bg:var(--ok-surface-sunken)] [--ok-empty-state-px:var(--ok-space-inset-lg)] [--ok-empty-state-py:calc(var(--ok-space-inset-xl)*1.25)] [--ok-empty-state-gap:var(--ok-space-stack-lg)] [--ok-empty-state-media:var(--ok-control-2xl)] flex flex-col items-center text-center",
     "classes": 3,
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "bare/flat": {
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "bare/raised": {
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "outline/default": {
-    "box": "group/empty relative min-w-0 ok-text text-foreground rounded-(--ok-radius-surface-lg) px-(--ok-empty-px) py-(--ok-empty-py) border border-transparent [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent] [--ok-empty-px:1.5rem] [--ok-empty-py:2.5rem] [--ok-empty-gap:1rem] [--ok-empty-media:3rem] [--ok-empty-icon:1.5rem] flex flex-col items-center text-center",
+    "box": "group/empty relative min-w-0 ok-text text-foreground rounded-(--ok-radius-surface-lg) px-(--ok-empty-state-px) py-(--ok-empty-state-py) [--ok-empty-state-icon:calc(var(--ok-empty-state-media)/2)] [--ok-empty-state-media-bg:var(--ok-surface-sunken)] [--ok-empty-state-px:var(--ok-space-inset-lg)] [--ok-empty-state-py:calc(var(--ok-space-inset-xl)*1.25)] [--ok-empty-state-gap:var(--ok-space-stack-lg)] [--ok-empty-state-media:var(--ok-control-2xl)] flex flex-col items-center text-center",
     "classes": 3,
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "outline/flat": {
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "outline/raised": {
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "soft/default": {
-    "box": "group/empty relative min-w-0 ok-text text-foreground rounded-(--ok-radius-surface-lg) px-(--ok-empty-px) py-(--ok-empty-py) border border-transparent [--ok-empty-media-bg:var(--muted)] [--ok-empty-media-edge:transparent] [--ok-empty-px:1.5rem] [--ok-empty-py:2.5rem] [--ok-empty-gap:1rem] [--ok-empty-media:3rem] [--ok-empty-icon:1.5rem] flex flex-col items-center text-center",
+    "box": "group/empty relative min-w-0 ok-text text-foreground rounded-(--ok-radius-surface-lg) px-(--ok-empty-state-px) py-(--ok-empty-state-py) [--ok-empty-state-icon:calc(var(--ok-empty-state-media)/2)] [--ok-empty-state-media-bg:var(--ok-surface-sunken)] [--ok-empty-state-px:var(--ok-space-inset-lg)] [--ok-empty-state-py:calc(var(--ok-space-inset-xl)*1.25)] [--ok-empty-state-gap:var(--ok-space-stack-lg)] [--ok-empty-state-media:var(--ok-control-2xl)] flex flex-col items-center text-center",
     "classes": 3,
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "soft/flat": {
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
   "soft/raised": {
-    "hash": "5d9cf89613534678",
+    "hash": "14aa77575af0d7de",
   },
 }
 `;

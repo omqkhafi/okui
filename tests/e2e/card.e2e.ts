@@ -21,6 +21,17 @@ const visible = async (page: Page, id: string) => {
 const css = (page: Page, id: string, property: string) =>
   tid(page, id).evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property);
 
+// The primary color as the browser writes it in a box-shadow.
+const primary = (page: Page) =>
+  page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.color = "var(--primary)";
+    document.body.append(probe);
+    const value = getComputedStyle(probe).color;
+    probe.remove();
+    return value;
+  });
+
 // The tab stops of the page in order, as the test ids of the elements that hold them.
 const tabStops = (page: Page) =>
   page.evaluate(() =>
@@ -32,8 +43,8 @@ const tabStops = (page: Page) =>
 test.describe("card: the box", () => {
   test("the spacing is one property: 24 px by default, 16 px for sm", async ({ page }) => {
     await fixtures(page);
-    expect(await css(page, "card-default", "--card-spacing")).toBe("1.5rem");
-    expect(await css(page, "card-sm", "--card-spacing")).toBe("1rem");
+    expect(await css(page, "card-default", "--ok-card-spacing")).toBe("1.5rem");
+    expect(await css(page, "card-sm", "--ok-card-spacing")).toBe("1rem");
     expect(await css(page, "card-default", "padding-top")).toBe("24px");
     expect(await css(page, "card-sm", "padding-top")).toBe("16px");
     expect(await css(page, "card-default", "row-gap")).toBe("24px");
@@ -41,12 +52,13 @@ test.describe("card: the box", () => {
     // The parts pad their sides with the same property.
     const card = await rect(tid(page, "card-default"));
     const title = await rect(tid(page, "card-default").getByText("Default", { exact: true }));
-    expect(title.left - card.left).toBeCloseTo(24 + 1, 0);
+    expect(title.left - card.left).toBeCloseTo(24, 0);
   });
 
-  test("the muted variant has a quiet fill and no visible edge", async ({ page }) => {
+  test("no variant has an edge, and muted has a quiet fill", async ({ page }) => {
     await fixtures(page);
-    expect(await css(page, "card-muted", "border-top-color")).toBe("rgba(0, 0, 0, 0)");
+    for (const id of ["card-default", "card-muted", "card-link"])
+      expect(await css(page, id, "border-top-width"), id).toBe("0px");
     const fill = await toRgba(page, await css(page, "card-muted", "background-color"));
     expect(fill[3]).toBeGreaterThan(0);
     expect(fill[3]).toBeLessThan(255);
@@ -84,13 +96,12 @@ test.describe("card: the header action and the footer follow the page direction"
     const title = await rect(tid(page, "title-action"));
     const action = await rect(tid(page, "action"));
     expect(title.left).toBeLessThan(action.left);
-    expect(action.right).toBeCloseTo(card.right - 24 - 1, 0);
+    expect(action.right).toBeCloseTo(card.right - 24, 0);
     expect(title.top).toBeCloseTo(action.top, -1);
     const first = await rect(tid(page, "footer-first"));
     const last = await rect(tid(page, "footer-last"));
     expect(first.left).toBeLessThan(last.left);
-    // The footer is a band (#40): it runs to the card's edge, so its padding is measured from there,
-    // where the header's is measured from inside the 1px edge.
+    // The footer is a band: it runs to the card's edge, and the header pads from the same edge.
     expect(first.left).toBeCloseTo(card.left + 24, 0);
   });
 
@@ -100,8 +111,8 @@ test.describe("card: the header action and the footer follow the page direction"
     const title = await rect(tid(page, "title-action"));
     const action = await rect(tid(page, "action"));
     expect(title.right).toBeGreaterThan(action.right);
-    expect(action.left).toBeCloseTo(card.left + 24 + 1, 0);
-    expect(title.right).toBeCloseTo(card.right - 24 - 1, 0);
+    expect(action.left).toBeCloseTo(card.left + 24, 0);
+    expect(title.right).toBeCloseTo(card.right - 24, 0);
     const first = await rect(tid(page, "footer-first"));
     const last = await rect(tid(page, "footer-last"));
     expect(first.left).toBeGreaterThan(last.left);
@@ -160,25 +171,27 @@ test.describe("card: interactive", () => {
     await expect(tid(page, "clicks")).toHaveText("1");
   });
 
-  // Flat style (#40): the card has no visible edge, so hover raises the shadow and leaves the edge as it is.
-  test("hover: a deeper shadow, and nothing for a card that is not interactive", async ({
+  // The card is raised by `shadow-md` and stays there: hover is a quiet wash over its fill, and the
+  // press a deeper one, so a card never rises a rung.
+  test("hover: a wash over the fill, the shadow stays, and nothing for a card that is not interactive", async ({
     page,
   }) => {
     await fixtures(page);
     const rest = {
-      edge: await css(page, "card-link", "border-top-color"),
+      wash: await css(page, "card-link", "background-image"),
       shadow: await css(page, "card-link", "box-shadow"),
     };
+    expect(rest.wash).toBe("none");
     await tid(page, "card-link").hover();
-    await expect.poll(() => css(page, "card-link", "box-shadow")).not.toBe(rest.shadow);
-    expect(await css(page, "card-link", "border-top-color")).toBe(rest.edge);
+    await expect.poll(() => css(page, "card-link", "background-image")).not.toBe(rest.wash);
+    expect(await css(page, "card-link", "box-shadow")).toBe(rest.shadow);
     const still = {
-      edge: await css(page, "card-static", "border-top-color"),
+      wash: await css(page, "card-static", "background-image"),
       shadow: await css(page, "card-static", "box-shadow"),
     };
     await tid(page, "card-static").hover();
     await page.waitForTimeout(400);
-    expect(await css(page, "card-static", "border-top-color")).toBe(still.edge);
+    expect(await css(page, "card-static", "background-image")).toBe(still.wash);
     expect(await css(page, "card-static", "box-shadow")).toBe(still.shadow);
   });
 
@@ -186,7 +199,7 @@ test.describe("card: interactive", () => {
   test("the colors change over 150 ms", async ({ page }) => {
     await fixtures(page);
     await expect(tid(page, "card-link")).toHaveCSS("transition-duration", "0.15s");
-    expect(await css(page, "card-link", "transition-property")).toContain("border-color");
+    expect(await css(page, "card-link", "transition-property")).toContain("background-color");
     expect(await css(page, "card-link", "transition-property")).toContain("box-shadow");
   });
 
@@ -250,17 +263,14 @@ test.describe("card: interactive", () => {
 });
 
 test.describe("card: selected", () => {
-  test("selected is the primary edge and a ring, and nothing is announced", async ({ page }) => {
+  test("selected is a primary ring, and nothing is announced", async ({ page }) => {
     await fixtures(page);
-    const primary = await toRgba(page, await css(page, "card-selected", "--primary"));
-    const edge = await toRgba(page, await css(page, "card-selected", "border-top-color"));
-    expect(edge).toEqual(primary);
-    expect(await css(page, "card-selected", "box-shadow")).toContain(
-      await css(page, "card-selected", "border-top-color"),
+    expect(await css(page, "card-selected", "box-shadow")).toContain(await primary(page));
+    expect(await css(page, "card-unselected", "box-shadow")).not.toContain(await primary(page));
+    expect(await css(page, "card-unselected", "box-shadow")).not.toBe(
+      await css(page, "card-selected", "box-shadow"),
     );
-    expect(await css(page, "card-unselected", "border-top-color")).not.toBe(
-      await css(page, "card-selected", "border-top-color"),
-    );
+    expect(await css(page, "card-selected", "border-top-width")).toBe("0px");
     // Visual only: not one ARIA attribute on the card.
     const attributes = await tid(page, "card-selected").evaluate((el) =>
       el.getAttributeNames().filter((name) => name.startsWith("aria-") || name === "role"),
@@ -270,12 +280,12 @@ test.describe("card: selected", () => {
     await expect(tid(page, "card-unselected")).not.toHaveAttribute("data-selected", /.*/);
   });
 
-  test("a hovered selected card keeps its primary edge", async ({ page }) => {
+  test("a hovered selected card keeps its primary ring", async ({ page }) => {
     await fixtures(page);
-    const before = await css(page, "card-selected-interactive", "border-top-color");
+    const before = await css(page, "card-selected-interactive", "box-shadow");
     await tid(page, "card-selected-interactive").hover();
     await page.waitForTimeout(400);
-    expect(await css(page, "card-selected-interactive", "border-top-color")).toBe(before);
+    expect(await css(page, "card-selected-interactive", "box-shadow")).toBe(before);
   });
 });
 
@@ -287,7 +297,7 @@ test.describe("card: the choice card", () => {
   }) => {
     await fixtures(page);
     const control = tid(page, "choice-checkbox-control");
-    const rest = await css(page, "choice-checkbox", "border-top-color");
+    const rest = await css(page, "choice-checkbox", "box-shadow");
     expect(await checked(page, "choice-checkbox-control")).toBe("false");
 
     // A press at the far corner of the card, nowhere near the box, toggles it.
@@ -295,18 +305,17 @@ test.describe("card: the choice card", () => {
     await page.mouse.click(box.right - 8, box.bottom - 8);
     await expect(control).toHaveAttribute("data-checked", "");
     expect(await checked(page, "choice-checkbox-control")).toBe("true");
-    await expect.poll(() => css(page, "choice-checkbox", "border-top-color")).not.toBe(rest);
-    const primary = await toRgba(page, await css(page, "choice-checkbox", "--primary"));
+    await expect.poll(() => css(page, "choice-checkbox", "box-shadow")).not.toBe(rest);
     await expect
-      .poll(async () => toRgba(page, await css(page, "choice-checkbox", "border-top-color")))
-      .toEqual(primary);
+      .poll(() => css(page, "choice-checkbox", "box-shadow"))
+      .toContain(await primary(page));
 
     // The label is the name, and the keyboard toggles it back.
     await expect(page.getByRole("checkbox", { name: "Product updates" })).toBeChecked();
     await control.focus();
     await page.keyboard.press("Space");
     await expect(control).not.toHaveAttribute("data-checked", /.*/);
-    await expect.poll(() => css(page, "choice-checkbox", "border-top-color")).toBe(rest);
+    await expect.poll(() => css(page, "choice-checkbox", "box-shadow")).toBe(rest);
   });
 
   test("the press does not shrink the target away from the pointer", async ({ page }) => {
@@ -357,7 +366,7 @@ test.describe("card: the choice card", () => {
     page,
   }) => {
     await fixtures(page);
-    const edge = (id: string) => css(page, id, "border-top-color");
+    const edge = (id: string) => css(page, id, "box-shadow");
     expect(await checked(page, "choice-pro-control")).toBe("true");
     expect(await edge("choice-pro")).not.toBe(await edge("choice-free"));
     expect(await edge("choice-free")).toBe(await edge("choice-team"));
@@ -366,7 +375,7 @@ test.describe("card: the choice card", () => {
     await page.mouse.click(free.right - 8, free.bottom - 8);
     await expect.poll(() => checked(page, "choice-free-control")).toBe("true");
     expect(await checked(page, "choice-pro-control")).toBe("false");
-    // The edges move over 200 ms: wait for them to settle.
+    // The rings move over 150 ms: wait for them to settle.
     await expect.poll(() => edge("choice-pro")).toBe(await edge("choice-team"));
     expect(await edge("choice-free")).not.toBe(await edge("choice-team"));
     await expect(page.getByRole("radio", { name: /^free/ })).toBeChecked();

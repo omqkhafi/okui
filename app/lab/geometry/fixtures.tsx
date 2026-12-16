@@ -9,7 +9,9 @@ import { ConfirmButton } from "@/components/okui/confirm-button";
 import { DateInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
+import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import { Pagination } from "@/components/okui/pagination";
 import { ScrubInput } from "@/components/okui/scrub-input";
 import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
@@ -159,6 +161,29 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
             label={words.label}
             defaultValue={40}
           />
+        </Sample>
+        <Sample
+          component="pagination"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=pagination-link]"
+        >
+          <Pagination
+            aria-label={name("Pagination")}
+            pageCount={5}
+            defaultPage={2}
+            size={size.field}
+          />
+        </Sample>
+        <Sample
+          component="expanding-search"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=expanding-search-field]"
+        >
+          <ExpandingSearch label={name(words.label)} size={size.field} />
         </Sample>
       </div>
     </>

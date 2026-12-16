@@ -30,6 +30,7 @@ import {
 } from "@/components/okui/select";
 import { FieldLookProvider, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { controlSize, type ControlSize } from "@/lib/okui/control";
 import { toWesternDigits } from "@/lib/okui/digits";
 import { ArrowDoubleLeftIcon } from "@/lib/okui/icons/arrow-double-left";
 import { ArrowDoubleRightIcon } from "@/lib/okui/icons/arrow-double-right";
@@ -37,26 +38,30 @@ import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
-type Size = "xs" | "sm" | "default" | "lg" | "xl";
+type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 type ButtonLook = "default" | "secondary" | "ghost";
 type Shape = "rounded" | "pill";
 type Steps = "icon" | "text" | "both";
 
 // A page is as wide as it is tall, and grows with its digits. The classes are written out in full,
-// since Tailwind finds classes by reading the source.
+// since Tailwind finds classes by reading the source. Every size is a size of the control ladder
+// (`default` is its `md`), so a page, a step, a status, a select and a field are as high as a Button
+// of the same size.
+const BUNDLE: Record<Size, ControlSize> = {
+  xs: "xs",
+  sm: "sm",
+  default: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+};
 const MIN_WIDTH: Record<Size, string> = {
   xs: "min-w-(--ok-control-xs)",
   sm: "min-w-(--ok-control-sm)",
   default: "min-w-(--ok-control-md)",
   lg: "min-w-(--ok-control-lg)",
   xl: "min-w-(--ok-control-xl)",
-};
-const HEIGHT: Record<Size, string> = {
-  xs: "h-(--ok-control-xs)",
-  sm: "h-(--ok-control-sm)",
-  default: "h-(--ok-control-md)",
-  lg: "h-(--ok-control-lg)",
-  xl: "h-(--ok-control-xl)",
+  "2xl": "min-w-(--ok-control-2xl)",
 };
 const ICON_SIZE = {
   xs: "icon-xs",
@@ -64,6 +69,7 @@ const ICON_SIZE = {
   default: "icon",
   lg: "icon-lg",
   xl: "icon-xl",
+  "2xl": "icon-2xl",
 } as const;
 const INPUT_WIDTH: Record<Size, string> = {
   xs: "w-12",
@@ -71,6 +77,7 @@ const INPUT_WIDTH: Record<Size, string> = {
   default: "w-16",
   lg: "w-18",
   xl: "w-20",
+  "2xl": "w-24",
 };
 const SELECT_WIDTH: Record<Size, string> = {
   xs: "w-20",
@@ -78,6 +85,7 @@ const SELECT_WIDTH: Record<Size, string> = {
   default: "w-24",
   lg: "w-24",
   xl: "w-28",
+  "2xl": "w-32",
 };
 
 // The page buttons of a joined bar share their edges: the corners that meet are square, and a
@@ -131,7 +139,7 @@ type PaginationProps = Omit<
   variant?: ButtonLook;
   /** The look of the current page. A filled `default` unless it is told otherwise. */
   currentVariant?: ButtonLook;
-  /** The height of every button and field, from the control tokens. */
+  /** The size of every button and field: a size of the control ladder, `xs` to `2xl`, `default` being `md`. */
   size?: Size;
   /** `rounded` (default) follows the radius of the theme, `pill` is fully round. */
   shape?: Shape;
@@ -666,13 +674,15 @@ function PaginationEllipsis({ page, className, children, ...props }: PaginationE
 function PaginationStatus({ className, ...props }: React.ComponentProps<"span">) {
   const c = usePagination("PaginationStatus");
   const messages = useMessages();
+  const { height, px, text } = controlSize(BUNDLE[c.size]);
   return (
     <span
       data-slot="pagination-status"
       className={cn(
-        "ok-text flex items-center justify-center px-2 text-sm font-medium whitespace-nowrap tabular-nums",
-        c.joined && "bg-secondary px-3 text-muted-foreground",
-        c.joined && HEIGHT[c.size],
+        "ok-text flex items-center justify-center font-medium whitespace-nowrap tabular-nums",
+        px,
+        text,
+        c.joined && ["bg-secondary text-muted-foreground", height],
         className,
       )}
       {...props}

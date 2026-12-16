@@ -52,7 +52,7 @@ export default function FieldContextCheckoutExample() {
           <CardTitle as="h3">الدفع</CardTitle>
           <CardDescription>طلبك 3 منتجات، بمبلغ 48.00 دولارًا مع التوصيل.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldSet>
             <FieldLegend variant="label">طريقة الدفع</FieldLegend>
             <Radio

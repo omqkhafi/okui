@@ -43,7 +43,7 @@ export default function TextareaContextSupportExample() {
           <CardTitle as="h3">تواصل مع الدعم</CardTitle>
           <CardDescription>نردّ خلال يوم عمل واحد.</CardDescription>
         </CardHeader>
-        <CardContent className="py-(--card-spacing)">
+        <CardContent className="py-(--ok-card-spacing)">
           <FieldGroup>
             <Field name="topic">
               <FieldLabel>الموضوع</FieldLabel>

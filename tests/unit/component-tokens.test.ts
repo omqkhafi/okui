@@ -9,7 +9,7 @@ import { foundationTokens, tokenUses, tokenUsesOf } from "./helpers/tokens";
 
 // Rule 13 of docs/design-system.md: a component's own tokens are `--ok-<component>-*`, where the
 // component is one of the names in COMPONENTS. A var that a component file gives a value to
-// (`[--ok-button-gap:0.5rem]`, a style object's `"--ok-crumb-max"` key) must start with a registered
+// (`[--ok-button-gap:0.5rem]`, a style object's `"--ok-breadcrumb-max"` key) must start with a registered
 // name, whether it is the component's own or the one it sets for a part it is built on
 // (`--ok-loader-size` on a Loader). A foundation token that the file only overrides for its own
 // subtree (`--ok-ring-color`) is not a component var. Today's others are in ALLOWED, by file and
@@ -59,9 +59,6 @@ const ALLOWED: Allowed[] = [
   ...listed("car", SHORT, {
     "components/carousel.tsx": 5,
   }),
-  ...listed("cd", SHORT, {
-    "components/countdown.tsx": 1,
-  }),
   ...listed("chip", SHORT, {
     "components/mention-input.tsx": 2,
   }),
@@ -74,12 +71,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("cropper", SHORT, {
     "components/image-cropper.tsx": 6,
-  }),
-  ...listed("crumb", SHORT, {
-    "components/breadcrumb.tsx": 2,
-  }),
-  ...listed("empty", SHORT, {
-    "components/empty-state.tsx": 8,
   }),
   ...listed("fade", SHORT, {
     "components/scroll-area.tsx": 3,
@@ -172,7 +163,6 @@ const ALLOWED: Allowed[] = [
     "components/date-picker.tsx": 1,
     "components/dialog.tsx": 1,
     "components/drawer.tsx": 1,
-    "components/expanding-search.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/inline-edit.tsx": 1,
     "components/input.tsx": 1,
@@ -283,9 +273,9 @@ describe("the reader", () => {
   test("sees a var given in a class, in a style object and with setProperty", () => {
     expect(
       sets(
-        `const a = "[--ok-button-gap:0.5rem]"; const b = { "--ok-crumb-max": v }; el.style.setProperty("--ok-x", v);`,
+        `const a = "[--ok-button-gap:0.5rem]"; const b = { "--ok-breadcrumb-max": v }; el.style.setProperty("--ok-x", v);`,
       ),
-    ).toEqual(["--ok-button-gap", "--ok-crumb-max", "--ok-x"]);
+    ).toEqual(["--ok-button-gap", "--ok-breadcrumb-max", "--ok-x"]);
   });
 
   test("a new --ok-ab-px in a component is over today's list", () => {

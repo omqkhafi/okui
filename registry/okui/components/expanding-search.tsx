@@ -25,7 +25,7 @@ import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { fieldLook, FIELD_FOCUS, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_SURFACE } from "@/lib/okui/control";
+import { controlSize, GROUP_SURFACE, type ControlSize } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { SearchIcon } from "@/lib/okui/icons/search";
@@ -156,12 +156,22 @@ type ExpandingSearchProps = {
   inputRef?: React.Ref<HTMLInputElement>;
 };
 
-// The sizes are the control tokens, so the button and the field sit level with a Button or an Input
-// of the same size. `button` is the icon size of Button; the text follows Input.
+// The sizes are the control bundle, so the button and the field sit level with a Button or an Input
+// of the same size: `box` is the bundle's height, `side` the square of the magnifier, `row` the room
+// the open row leaves for it, and `button` the icon size of Button. The text of the field follows
+// Input: 16 px on a narrow screen, where a smaller one would make a phone zoom in on focus.
+const BUNDLE: Record<ExpandingSearchSize, ControlSize> = {
+  xs: "xs",
+  sm: "sm",
+  default: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+};
+
 const SIZE: Record<
   ExpandingSearchSize,
   {
-    box: string;
     radius: string;
     side: string;
     button: "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl" | "icon-2xl";
@@ -171,57 +181,51 @@ const SIZE: Record<
   }
 > = {
   xs: {
-    box: "h-(--ok-control-xs)",
     radius: "rounded-(--ok-radius-control-xs)",
     side: "size-(--ok-control-xs)",
     button: "icon-xs",
     text: "text-base md:text-xs",
-    row: "ps-[calc(var(--ok-control-xs)+0.25rem)]",
+    row: "ps-(--ok-control-xs)",
     token: "var(--ok-control-xs)",
   },
   sm: {
-    box: "h-(--ok-control-sm)",
     radius: "rounded-(--ok-radius-control-sm)",
     side: "size-(--ok-control-sm)",
     button: "icon-sm",
     text: "text-base md:text-sm",
-    row: "ps-[calc(var(--ok-control-sm)+0.25rem)]",
+    row: "ps-(--ok-control-sm)",
     token: "var(--ok-control-sm)",
   },
   default: {
-    box: "h-(--ok-control-md)",
     radius: "rounded-(--ok-radius-control)",
     side: "size-(--ok-control-md)",
     button: "icon",
     text: "text-base md:text-sm",
-    row: "ps-[calc(var(--ok-control-md)+0.25rem)]",
+    row: "ps-(--ok-control-md)",
     token: "var(--ok-control-md)",
   },
   lg: {
-    box: "h-(--ok-control-lg)",
     radius: "rounded-(--ok-radius-control-lg)",
     side: "size-(--ok-control-lg)",
     button: "icon-lg",
     text: "text-base md:text-sm",
-    row: "ps-[calc(var(--ok-control-lg)+0.25rem)]",
+    row: "ps-(--ok-control-lg)",
     token: "var(--ok-control-lg)",
   },
   xl: {
-    box: "h-(--ok-control-xl)",
     radius: "rounded-(--ok-radius-control-xl)",
     side: "size-(--ok-control-xl)",
     button: "icon-xl",
     text: "text-base",
-    row: "ps-[calc(var(--ok-control-xl)+0.25rem)]",
+    row: "ps-(--ok-control-xl)",
     token: "var(--ok-control-xl)",
   },
   "2xl": {
-    box: "h-(--ok-control-2xl)",
     radius: "rounded-(--ok-radius-control-2xl)",
     side: "size-(--ok-control-2xl)",
     button: "icon-2xl",
     text: "text-lg",
-    row: "ps-[calc(var(--ok-control-2xl)+0.25rem)]",
+    row: "ps-(--ok-control-2xl)",
     token: "var(--ok-control-2xl)",
   },
 };
@@ -231,7 +235,7 @@ const VARIANT: Record<FieldVariant, string> = fieldLook({ soft: "has-[[data-fill
 
 // The list follows the look of its field, as the list of a Select does.
 const POPUP =
-  "group/popup ok-popup ok-text m-0 max-h-[min(22rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]";
+  "group/popup ok-popup ok-text m-0 max-h-[min(22rem,var(--available-height))] w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) bg-popover p-1 text-popover-foreground shadow-lg forced-colors:border";
 
 const ROW = [
   "group/result flex min-h-11 cursor-default items-center gap-3 rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-start select-none",
@@ -310,9 +314,9 @@ function KeyCap({ text, size }: { text: string; size: ExpandingSearchSize }) {
       aria-hidden
       dir="ltr"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-(--ok-radius-control-xs) border border-border bg-muted/50 font-sans text-muted-foreground",
+        "inline-flex items-center gap-0.5 rounded-(--ok-radius-control-xs) bg-(--ok-fill-2) font-sans text-2xs text-muted-foreground",
         // The size sets the line height too, so `leading-none` comes after it.
-        size === "xs" ? "h-4 px-1 text-[10px] leading-none" : "h-5 px-1.5 text-[11px] leading-none",
+        size === "xs" ? "h-4 px-1 leading-none" : "h-5 px-1.5 leading-none",
       )}
     >
       {text}
@@ -422,7 +426,7 @@ function ExpandingSearch({
   const reduced = useReducedMotion();
   const label = ownLabel ?? messages.search;
   const placeholder = ownPlaceholder ?? label;
-  const look = SIZE[size];
+  const look = { ...SIZE[size], box: controlSize(BUNDLE[size]).height };
   const fieldId = React.useId();
 
   // Open: its own state, or the parent's.
@@ -583,7 +587,7 @@ function ExpandingSearch({
   const place =
     !fill && overlay
       ? cn(
-          "absolute inset-y-0 z-10 max-w-[calc(100vw-2rem)]",
+          "absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)]",
           anchor === "start" && "start-0",
           anchor === "end" && "end-0",
           anchor === "center" && "start-0 end-0 mx-auto",
@@ -680,7 +684,8 @@ function ExpandingSearch({
                     <div
                       inert={!open}
                       className={cn(
-                        "absolute inset-0 flex items-center overflow-hidden rounded-[inherit] transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
+                        "absolute inset-0 flex items-center overflow-hidden transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
+                        look.radius,
                         look.row,
                         open ? "opacity-100 delay-75 motion-reduce:delay-0" : "opacity-0",
                       )}
@@ -696,7 +701,7 @@ function ExpandingSearch({
                         aria-keyshortcuts={hint?.keys}
                         aria-busy={busy || undefined}
                         className={cn(
-                          "ok-text h-full min-w-0 flex-1 appearance-none border-0 bg-transparent pe-1 pb-0.5 text-foreground shadow-none outline-none placeholder:text-muted-foreground focus-visible:outline-none not-data-filled:[direction:inherit]",
+                          "ok-text h-full min-w-0 flex-1 appearance-none border-0 bg-transparent ps-1 pe-1 pb-0.5 text-foreground shadow-none outline-none placeholder:text-muted-foreground focus-visible:outline-none not-data-filled:[direction:inherit]",
                           "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
                           look.text,
                         )}
@@ -711,13 +716,7 @@ function ExpandingSearch({
                         }}
                       />
                       <span className={END_EDGE}>
-                        {busy ? (
-                          <Loader
-                            aria-hidden
-                            size="sm"
-                            className="size-4 [--ok-loader-size:1rem]"
-                          />
-                        ) : null}
+                        {busy ? <Loader aria-hidden size="sm" /> : null}
                         {hint && !filled ? (
                           <span className="group-focus-within/expanding-search:hidden">
                             <KeyCap text={hint.text} size={size} />
@@ -751,8 +750,9 @@ function ExpandingSearch({
                       title={hint && !open ? `${label} (${hint.text})` : undefined}
                       data-slot="expanding-search-trigger"
                       className={cn(
-                        "absolute inset-y-0 start-0 z-10 rounded-[inherit] text-muted-foreground hover:bg-transparent hover:text-foreground aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:text-foreground",
+                        "absolute inset-y-0 start-0 z-(--ok-z-sticky) text-muted-foreground hover:bg-transparent hover:text-foreground aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:text-foreground",
                         open && "hover:bg-none!",
+                        look.radius,
                         open ? look.side : wide ? "w-full justify-start" : "w-full",
                       )}
                       onFocus={() => {

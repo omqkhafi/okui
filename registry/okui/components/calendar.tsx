@@ -22,8 +22,7 @@ import * as React from "react";
 import { Button, buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Select, SelectContent, SelectTrigger } from "@/components/okui/select";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { CONTROL_FOCUS_INSET, SURFACE_LOOK, SURFACE_DEPTH } from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import type { CalendarSystemName } from "@/lib/okui/calendar-system";
 import { SIZE, SelectionGlide, dayMarks, type CalendarSize } from "@/lib/okui/calendar-look";
@@ -36,9 +35,9 @@ import { cn } from "@/lib/utils";
 // when `calendar` names one, so a Gregorian calendar carries none of it.
 const CalendarSystem = React.lazy(() => import("@/lib/okui/calendar-system"));
 
-const DAY = (glide: boolean, look: FieldVariant) =>
+const DAY = (glide: boolean) =>
   cn(
-    CONTROL_FOCUS_INSET[look],
+    CONTROL_FOCUS_INSET.soft,
     "relative table-cell cursor-pointer select-none rounded-(--ok-radius-control-lg) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
     "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "hover:bg-accent hover:text-accent-foreground",
@@ -69,7 +68,7 @@ const HIDDEN = "sr-only";
 // keeps a short one from making the header jump. The year is an input with no width of its own, so
 // it gets four digits and a chevron at the size of the text.
 const SELECT_WIDTH = (size: CalendarSize, combobox?: boolean) =>
-  combobox ? (size === "lg" ? "w-[5.5rem]" : "w-[4.5rem]") : "w-auto min-w-[6.5rem]";
+  combobox ? (size === "lg" ? "w-22" : "w-18") : "w-auto min-w-26";
 
 type BodyProps = {
   /** How many months are shown side by side. It must match `months` on the calendar. */
@@ -89,8 +88,6 @@ type BodyProps = {
    * and a list of dates fill their days. Off by default here, on in `Calendar` when it chooses one.
    */
   glide?: boolean;
-  /** The look the days draw their keyboard focus in. Left out, it is the look around the body. */
-  look?: FieldVariant;
   /** A button that brings the month of today into view, written "Today". Left out when absent. */
   onToday?: () => void;
   className?: string;
@@ -154,16 +151,15 @@ function CalendarBody({
   fullWidth = false,
   renderDay,
   glide = false,
-  look: ownLook,
   onToday,
   className,
 }: BodyProps) {
   const messages = useMessages();
-  const { variant: ambient } = useFieldLook({});
-  const look = ownLook ?? ambient;
   // Full width drops the width of a day and of a weekday: the table is fixed, so its seven columns
   // are equal, and only the height stays.
-  const { day, head } = fullWidth ? { day: SIZE[size].row, head: "" } : SIZE[size];
+  const { day, head, header } = fullWidth
+    ? { ...SIZE[size], day: SIZE[size].row, head: "" }
+    : SIZE[size];
   return (
     <div data-slot="calendar-body" className={cn("flex flex-col gap-4", className)}>
       <div className="flex items-center gap-1">
@@ -233,7 +229,7 @@ function CalendarBody({
                 <CalendarWeekday
                   index={index}
                   suppressHydrationWarning
-                  className={cn(head, "h-9 text-xs font-normal text-muted-foreground")}
+                  className={cn(head, header, "text-xs font-normal text-muted-foreground")}
                 />
               )}
             </CalendarWeekdays>
@@ -243,7 +239,7 @@ function CalendarBody({
                 // comma differently ("٣١ أكتوبر، ٢٠٢٦" or "٣١ أكتوبر ٢٠٢٦"), so it may differ at hydration.
                 <CalendarDay
                   value={cell.date}
-                  className={cn(DAY(glide, look), day)}
+                  className={cn(DAY(glide), day)}
                   suppressHydrationWarning
                 >
                   {renderDay}
@@ -257,8 +253,10 @@ function CalendarBody({
   );
 }
 
-// The card the calendar sits on: as round as a surface, with room around the header and the days.
-const SURFACE = "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground";
+// The card the calendar sits on: a raised surface, set off by `shadow-md` and no edge (high contrast
+// mode draws one), as round as a surface, with room around the header and the days.
+const SURFACE =
+  "rounded-(--ok-radius-surface-lg) bg-card p-(--ok-space-inset-md) text-card-foreground shadow-md forced-colors:border";
 
 // Today as an ISO date, in the time zone the calendar counts by.
 function todayIso(today?: string, timeZone?: string) {
@@ -282,13 +280,8 @@ type CalendarProps = Omit<
      * `timeZone`.
      */
     calendar?: "gregorian" | CalendarSystemName;
-    /** Drops the card: its border, fill and padding, for a calendar that sits in one of your own. */
+    /** Drops the card: its fill, shadow and padding, for a calendar that sits in one of your own. */
     bare?: boolean;
-    /**
-     * The look of the card: `outline` (an edge), `soft` (no edge, a deeper shadow) or `bare` (no
-     * box, the padding stays). Left out, it takes the look of the nearest `FieldLookProvider`.
-     */
-    variant?: FieldVariant;
     className?: string;
   };
 
@@ -307,14 +300,12 @@ function Calendar({
   calendar = "gregorian",
   fixedWeeks = true,
   bare = false,
-  variant,
   className,
   ...props
 }: CalendarProps) {
   const language = useLocale();
-  const { variant: look, depth } = useFieldLook({ variant });
   const [own] = React.useState(() => createCalendarController());
-  const surface = bare ? undefined : cn(SURFACE, SURFACE_LOOK[look], depth && SURFACE_DEPTH[look]);
+  const surface = bare ? undefined : SURFACE;
   // Choosing a day answers with a sound if the page has a provider.
   const handleValueChange = useSelectFeedback(
     props.onValueChange as ((...args: unknown[]) => unknown) | undefined,
@@ -339,7 +330,6 @@ function Calendar({
           size={size}
           fullWidth={fullWidth}
           fixedWeeks={fixedWeeks}
-          look={look}
           locale={typeof rest.locale === "string" ? rest.locale : language}
           className={cn(surface, className)}
         />
@@ -369,7 +359,6 @@ function Calendar({
         fullWidth={fullWidth}
         renderDay={renderDay}
         glide={choosesOne}
-        look={look}
         onToday={() => controller.focus(todayIso(props.today, props.timeZone))}
       />
     </CalendarPrimitive>
