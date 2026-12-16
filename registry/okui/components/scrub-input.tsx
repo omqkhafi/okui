@@ -6,11 +6,11 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { Icon } from "@/components/okui/icon";
-import { GROUP_VARIANT, inputGroupVariants } from "@/components/okui/input";
+import { inputGroupVariants } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
-import { fieldFocus } from "@/lib/okui/control";
+import { fieldFocus, GROUP_BOX } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
 import { decimalsOf } from "@/lib/okui/number";
@@ -78,8 +78,8 @@ type ScrubInputProps = {
   unit?: React.ReactNode;
   /** Draws how far the value is between `min` and `max` as a quiet fill. Needs both limits. */
   track?: boolean;
-  /** `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
-  variant?: FieldVariant;
+  /** `soft` (default), a fill with no edge, or `bare`, with no box. */
+  variant?: FlatVariant;
   /** Draws the soft halo around the field while it has the keyboard focus. Off by default. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -107,6 +107,18 @@ type ScrubInputProps = {
 };
 
 export type { ScrubDetails, ScrubInputProps, ScrubSource };
+
+// The label, the unit and the control keep the padding, the gap and the icon of the control size.
+const TOKENS: Record<NonNullable<ScrubInputProps["size"]>, string> = {
+  xs: "[--ok-scrub-input-px:var(--ok-control-xs-px)] [--ok-scrub-input-gap:var(--ok-control-xs-gap)] [--ok-scrub-input-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-scrub-input-px:var(--ok-control-sm-px)] [--ok-scrub-input-gap:var(--ok-control-sm-gap)] [--ok-scrub-input-icon:var(--ok-control-sm-icon)]",
+  default:
+    "[--ok-scrub-input-px:var(--ok-control-md-px)] [--ok-scrub-input-gap:var(--ok-control-md-gap)] [--ok-scrub-input-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-scrub-input-px:var(--ok-control-lg-px)] [--ok-scrub-input-gap:var(--ok-control-lg-gap)] [--ok-scrub-input-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-scrub-input-px:var(--ok-control-xl-px)] [--ok-scrub-input-gap:var(--ok-control-xl-gap)] [--ok-scrub-input-icon:var(--ok-control-xl-icon)]",
+  "2xl":
+    "[--ok-scrub-input-px:var(--ok-control-2xl-px)] [--ok-scrub-input-gap:var(--ok-control-2xl-gap)] [--ok-scrub-input-icon:var(--ok-control-2xl-icon)]",
+};
 
 // The numbering systems of Intl for the digits OKUI writes.
 const SYSTEM: Record<Numerals, string> = {
@@ -198,7 +210,7 @@ function ScrubInput({
   className,
   ref,
 }: ScrubInputProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const generated = React.useId();
@@ -498,7 +510,8 @@ function ScrubInput({
         {...(onField ? handleEvents : {})}
         className={cn(
           inputGroupVariants({ size, fullWidth }),
-          GROUP_VARIANT[flatVariant(variant)],
+          TOKENS[size],
+          GROUP_BOX[variant],
           fieldFocus("within", variant, { focusRing, focusLine }),
           // The width is ours: a value and its unit rarely need the 20rem of a text group.
           fullWidth ? "" : "w-40",
@@ -511,7 +524,11 @@ function ScrubInput({
           <span
             aria-hidden="true"
             data-slot="scrub-input-track"
-            className="pointer-events-none absolute inset-y-0 start-0 bg-foreground/12 transition-[width] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none data-scrubbing:transition-none"
+            // A step of fill deeper than the field's own, so the share shows on it and on the page.
+            className={cn(
+              "pointer-events-none absolute inset-y-0 start-0 transition-[width] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none data-scrubbing:transition-none",
+              variant === "bare" ? "bg-(--ok-fill-3)" : "bg-(--ok-fill-4)",
+            )}
             data-scrubbing={scrubbing ? "" : undefined}
             style={{ width: `${share * 100}%` }}
           />
@@ -522,11 +539,9 @@ function ScrubInput({
             data-slot="scrub-input-handle"
             data-scrubbing={scrubbing ? "" : undefined}
             className={cn(
-              "ok-text relative z-10 flex h-full shrink-0 items-center pe-1 text-sm font-medium text-muted-foreground transition-colors select-none [&_svg:not([class*='size-'])]:size-4",
+              "ok-text relative z-(--ok-z-raised) flex h-full shrink-0 items-center pe-(--ok-scrub-input-gap) font-medium text-muted-foreground transition-colors select-none [&_svg:not([class*='size-'])]:size-(--ok-scrub-input-icon)",
               // A bare field has no side padding at the edge.
-              variant === "bare"
-                ? "ps-0"
-                : "ps-2.5 group-data-[size=xs]/input-group:ps-2 group-data-[size=xl]/input-group:ps-3 group-data-[size=2xl]/input-group:ps-3.5",
+              variant === "bare" ? "ps-0" : "ps-(--ok-scrub-input-px)",
               onHandle
                 ? "cursor-ew-resize touch-pan-y hover:text-foreground data-scrubbing:text-foreground"
                 : "cursor-default",
@@ -539,7 +554,7 @@ function ScrubInput({
         {prefix !== undefined && prefix !== null ? (
           <span
             data-slot="scrub-input-prefix"
-            className="relative z-10 flex shrink-0 items-center ps-1.5 text-sm text-muted-foreground"
+            className="ok-text relative z-(--ok-z-raised) flex shrink-0 items-center ps-(--ok-scrub-input-gap) text-muted-foreground"
           >
             {prefix}
           </span>
@@ -574,24 +589,30 @@ function ScrubInput({
             onValueCommit?.(next, { source: "key" });
           }}
           className={cn(
-            "relative z-10 h-full min-w-0 flex-1 rounded-none border-0 bg-transparent text-base text-start rtl:text-end text-foreground tabular-nums shadow-none outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground focus-visible:outline-none md:text-sm",
-            "group-data-[size=xs]/input-group:md:text-xs group-data-[size=xl]/input-group:md:text-base group-data-[size=2xl]/input-group:text-lg group-data-[size=2xl]/input-group:md:text-lg",
+            // The text is the group's (its control size), and 16px on a narrow screen below `xl`, so a
+            // phone does not zoom in on it.
+            "ok-text relative z-(--ok-z-raised) h-full min-w-0 flex-1 rounded-none border-0 bg-transparent text-start rtl:text-end text-foreground tabular-nums shadow-none outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground focus-visible:outline-none",
+            size !== "xl" && size !== "2xl" && "max-md:text-base",
             // The handle sits before the number, so the number keeps only a little room.
             // A bare field has no side padding at the edges, only the gap to the handle and the unit.
             label !== undefined && label !== null && label !== false
-              ? "ps-1.5"
+              ? "ps-(--ok-scrub-input-gap)"
               : variant === "bare"
                 ? "ps-0"
-                : "ps-2.5",
-            unit !== undefined && unit !== null ? "pe-1" : variant === "bare" ? "pe-0" : "pe-2.5",
+                : "ps-(--ok-scrub-input-px)",
+            unit !== undefined && unit !== null
+              ? "pe-(--ok-scrub-input-gap)"
+              : variant === "bare"
+                ? "pe-0"
+                : "pe-(--ok-scrub-input-px)",
           )}
         />
         {unit !== undefined && unit !== null ? (
           <span
             data-slot="scrub-input-unit"
             className={cn(
-              "ok-text relative z-10 flex shrink-0 items-center text-sm text-muted-foreground select-none",
-              variant === "bare" ? "pe-0" : "pe-2.5",
+              "ok-text relative z-(--ok-z-raised) flex shrink-0 items-center text-muted-foreground select-none",
+              variant === "bare" ? "pe-0" : "pe-(--ok-scrub-input-px)",
             )}
           >
             {unit}
@@ -609,10 +630,10 @@ function ScrubInput({
               aria-hidden="true"
               dir="ltr"
               data-slot="scrub-input-cursor"
-              className="pointer-events-none fixed start-0 top-0 z-[2147483647] flex size-6 items-center justify-center rounded-(--ok-radius-control) bg-foreground text-background shadow-sm"
+              className="pointer-events-none fixed start-0 top-0 z-(--ok-z-toast) flex size-6 items-center justify-center rounded-(--ok-radius-control) bg-foreground text-background shadow-lg"
               style={{ translate: `${cursor.x - 12}px ${cursor.y - 12}px` }}
             >
-              <Icon icon={ArrowLeftRightIcon} className="size-4" />
+              <Icon icon={ArrowLeftRightIcon} className="size-(--ok-control-md-icon)" />
             </span>,
             document.body,
           )

@@ -426,7 +426,7 @@ describe("the components", () => {
         maps,
       );
     expect(soft?.[1]).toBe("shadow-lg");
-    for (const name of ["menu", "select", "input", "phone-input", "command", "expanding-search"]) {
+    for (const name of ["menu", "select", "input", "command", "expanding-search"]) {
       const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
       expect({ name, shared: /\bPOPUP_LOOK\b/.test(source) }).toEqual({ name, shared: true });
     }

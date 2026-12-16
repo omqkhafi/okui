@@ -351,8 +351,8 @@ const KBD_WIDE_ROOM = "calc(var(--spacing) * 16)";
 const HAS_MODIFIER = /(^|\s)(mod|cmd|command|meta|ctrl|control|alt|option)\+/i;
 // What a field puts in each affix before it is measured, so the first paint is close.
 // A field that knows its prefix better (a phone field, whose code button has a known width) sets
-// `--ok-start-guess` on an element above it.
-const GUESS_START = "var(--ok-start-guess, 2.5rem)";
+// `--ok-input-start-guess` on an element above it.
+const GUESS_START = "var(--ok-input-start-guess, 2.5rem)";
 const GUESS_SUFFIX = "2rem";
 
 type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "focusLine" | "fullWidth">;

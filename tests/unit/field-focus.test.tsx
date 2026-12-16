@@ -243,6 +243,9 @@ const FLAT = new Set([
   "Textarea",
   "InputGroup",
   "PhoneInput",
+  "DateInput",
+  "TimeInput",
+  "CodeInput",
 ]);
 const FLAT_LOOKS = ["soft", "bare"] as const;
 
@@ -251,16 +254,26 @@ describe("every text field wears the mark in each look, with focusRing off and o
     for (const look of FLAT.has(name) ? FLAT_LOOKS : LOOKS) {
       for (const focusRing of [false, true]) {
         test(`${name} / ${look} / focusRing ${focusRing}`, () => {
+          // A bare code draws the glider only when asked: with `focusLine` or `focusRing`.
+          const bareQuiet = name === "CodeInput" && look === "bare" && !focusRing;
           const markup = html(render({ variant: look, focusRing }));
+          if (bareQuiet) {
+            expect(markup).not.toContain("--ok-mark");
+            expect(html(render({ variant: look, focusLine: true }))).toContain(
+              "after:bg-(--ok-mark)",
+            );
+            return;
+          }
           expect(markup).toContain("--ok-mark");
-          // The class that draws it, as the look draws it (the Code input draws a box instead).
+          // The class that draws it, as the look draws it (the Code input draws one gliding box).
           const draws =
             name === "CodeInput"
-              ? [look === "soft" ? "outline-(--ok-mark)" : "border-(--ok-mark)"]
+              ? look === "soft"
+                ? ["outline-solid", "outline-1", "outline-offset-2", "outline-(--ok-mark)"]
+                : ["ring-ring/25"]
               : DRAWS[look];
           for (const cls of draws) expect(markup).toContain(cls);
-          // A bare field has no line of its own; it takes `focusLine` to draw one (the Code input's
-          // box is its own mark, and every other look always draws).
+          // A bare field has no line of its own; it takes `focusLine` to draw one.
           if (look === "bare" && name !== "CodeInput") {
             expect(markup).not.toContain("shadow-[inset_0_-1px_0_0_var(--ok-mark)]");
             expect(html(render({ variant: look, focusRing, focusLine: true }))).toContain(

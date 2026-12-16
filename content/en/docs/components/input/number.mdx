@@ -31,37 +31,7 @@ import { NumberInput } from "@/components/okui/number-input";
 />;
 ```
 
-`type="number"` on an `Input` is the number field of the browser: it reads left to right, takes `min`, `max` and `step`, and leaves the rest to the browser, which lets `e` and `+` through, does not take the Arabic decimal point, and does not write the thousands apart. A field that reads numbers is `NumberInput`. It is an `Input` that shows text and reads it, so it can do those things, and its value is a number, or `null` while there is none. It takes the props of `Input` that apply to a text field, and adds the options below.
-
-## API reference {/* #api */}
-
-### NumberInput {/* #api-number-input */}
-
-A number field, from `@/components/okui/number-input`. It is an `Input` that shows text and reads numbers, so it takes the props of `Input` that apply to a text field, and adds these. `type`, `characters`, `symbols`, `script`, `numerals` and the options of links, search and addresses are its own and are not taken.
-
-<PropsTable>
-
-| Prop            | Type                                   | Default                 | Description                                                                                                                                |
-| --------------- | -------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `value`         | `number \| null`                       | none                    | The number, when you hold it. Use it with `onValueChange`.                                                                                 |
-| `defaultValue`  | `number \| null`                       | none                    | The number before anything is typed.                                                                                                       |
-| `onValueChange` | `(value: number \| null) => void`      | none                    | Called with the number as it is typed, `null` while there is none, and again if leaving the field changes it.                              |
-| `min`           | `number`                               | none                    | The lowest number. A `min` above zero takes the minus away.                                                                                |
-| `max`           | `number`                               | none                    | The highest number.                                                                                                                        |
-| `step`          | `number`                               | `1`                     | What the arrow keys and the buttons add or take away. Page Up and Page Down, and an arrow with Shift, take ten.                            |
-| `stepper`       | `boolean`                              | `false`                 | Minus and plus buttons inside the edges. Holding one repeats it, and it is off at `min` and `max`.                                         |
-| `clamp`         | `boolean`                              | `true`                  | Holds the number to `min` and `max` when the field is left. `false` leaves it and makes the field invalid.                                 |
-| `decimals`      | `number`                               | as many as a number has | The most digits after the point.                                                                                                           |
-| `integer`       | `boolean`                              | `false`                 | Whole numbers only. The same as `decimals={0}`.                                                                                            |
-| `allowNegative` | `boolean`                              | on unless `min` > 0     | Whether a minus sign is taken.                                                                                                             |
-| `grouping`      | `boolean`                              | `true`                  | Writes the thousands apart as they are typed. The value has no separators.                                                                 |
-| `format`        | `"decimal" \| "currency" \| "percent"` | `"decimal"`             | `currency` writes the symbol of `currency` on the side the language writes it, with its decimals. `percent` writes a `%` after the number. |
-| `currency`      | `string`                               | `"SAR"`                 | The ISO code of the currency for `format="currency"`.                                                                                      |
-| `unit`          | `ReactNode`                            | none                    | A unit after the number, for display.                                                                                                      |
-| `fixed`         | `boolean`                              | on for currency         | Writes every decimal place there is room for when the field is left, so `2` is `2.00`.                                                     |
-| `name`          | `string`                               | none                    | The name the form sends the number under: the number alone, from a hidden field. The visible field has no name.                            |
-
-</PropsTable>
+`type="number"` on an `Input` is the number field of the browser: it reads left to right, takes `min`, `max` and `step`, and leaves the rest to the browser, which lets `e` and `+` through, does not take the Arabic decimal point, and does not write the thousands apart. A field that reads numbers is `NumberInput`. It is an `Input` that shows text and reads it, so it can do those things, and its value is a number, or `null` while there is none. It takes the props of `Input` that apply to a text field, and adds the options below. The stepper buttons (minus and plus) are real `Button`s, `ghost`, two control sizes below the field.
 
 ## Examples {/* #examples */}
 
@@ -157,6 +127,52 @@ Digits in any numeral system are written as Western ones. A number pasted in Ara
 
 - The number reads left to right and stays at the left in every page. Digits in any numeral system are written as Western ones, and both decimal points are taken as `.`.
 - A currency symbol is written on the side the language of the page writes it.
+
+## API reference {/* #api */}
+
+### NumberInput {/* #api-number-input */}
+
+A number field, from `@/components/okui/number-input`. It is an `Input` that shows text and reads numbers, so it takes the props of `Input` that apply to a text field, and adds these. `type`, `characters`, `symbols`, `script`, `numerals` and the options of links, search and addresses are its own and are not taken.
+
+<PropsTable>
+
+| Prop            | Type                                   | Default                 | Description                                                                                                                                |
+| --------------- | -------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `variant`       | `"soft" \| "bare"`                     | `"soft"`                | The look, as on `Input`: `soft` is a fill with no edge, `bare` has no box at all.                                                          |
+| `focusRing`     | `boolean`                              | `false`                 | Adds the soft halo around the keyboard focus mark, which is always drawn.                                                                  |
+| `focusLine`     | `boolean`                              | `false`                 | A `bare` field only: a thin line under the text while it has the keyboard focus. It means nothing on `soft`.                               |
+| `value`         | `number \| null`                       | none                    | The number, when you hold it. Use it with `onValueChange`.                                                                                 |
+| `defaultValue`  | `number \| null`                       | none                    | The number before anything is typed.                                                                                                       |
+| `onValueChange` | `(value: number \| null) => void`      | none                    | Called with the number as it is typed, `null` while there is none, and again if leaving the field changes it.                              |
+| `min`           | `number`                               | none                    | The lowest number. A `min` above zero takes the minus away.                                                                                |
+| `max`           | `number`                               | none                    | The highest number.                                                                                                                        |
+| `step`          | `number`                               | `1`                     | What the arrow keys and the buttons add or take away. Page Up and Page Down, and an arrow with Shift, take ten.                            |
+| `stepper`       | `boolean`                              | `false`                 | Minus and plus buttons inside the edges. Holding one repeats it, and it is off at `min` and `max`.                                         |
+| `clamp`         | `boolean`                              | `true`                  | Holds the number to `min` and `max` when the field is left. `false` leaves it and makes the field invalid.                                 |
+| `decimals`      | `number`                               | as many as a number has | The most digits after the point.                                                                                                           |
+| `integer`       | `boolean`                              | `false`                 | Whole numbers only. The same as `decimals={0}`.                                                                                            |
+| `allowNegative` | `boolean`                              | on unless `min` > 0     | Whether a minus sign is taken.                                                                                                             |
+| `grouping`      | `boolean`                              | `true`                  | Writes the thousands apart as they are typed. The value has no separators.                                                                 |
+| `format`        | `"decimal" \| "currency" \| "percent"` | `"decimal"`             | `currency` writes the symbol of `currency` on the side the language writes it, with its decimals. `percent` writes a `%` after the number. |
+| `currency`      | `string`                               | `"SAR"`                 | The ISO code of the currency for `format="currency"`.                                                                                      |
+| `unit`          | `ReactNode`                            | none                    | A unit after the number, for display.                                                                                                      |
+| `fixed`         | `boolean`                              | on for currency         | Writes every decimal place there is room for when the field is left, so `2` is `2.00`.                                                     |
+| `name`          | `string`                               | none                    | The name the form sends the number under: the number alone, from a hidden field. The visible field has no name.                            |
+
+</PropsTable>
+
+### CSS variables {/* #api-tokens */}
+
+Each size sets these two variables on the field, from the control ladder: `xs`, `sm` and the default size hold an `xs` part, `lg` holds `sm`, `xl` holds `md` and `2xl` holds `lg`. They are read-only: set the `size` prop, not the variables.
+
+<PropsTable>
+
+| Variable                  | Type     | Default                         | Description                                                                                              |
+| ------------------------- | -------- | ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `--ok-number-input-field` | `length` | `var(--ok-control-<size>)`      | The height of the field.                                                                                 |
+| `--ok-number-input-part`  | `length` | `var(--ok-control-<part-size>)` | The height and the width of a stepper button, the minus and the plus. Two control sizes below the field. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

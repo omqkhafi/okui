@@ -30,7 +30,8 @@ export const MARKS =
  * fill (AGENTS.md), one region of the surface, so a button in it sits in the card and not in a box in
  * the card. A band is not counted as an ancestor, and it may itself sit in the surface.
  */
-export const BANDS = "[data-slot=card-footer]";
+export const BANDS =
+  "[data-slot=card-footer],[data-slot=rich-text-editor-toolbar],[data-slot=rich-text-editor-footer]";
 
 /** The selectors the reader skips: what the spec passes in, so the page function uses nothing outside itself. */
 export type LayerSelectors = { marks: string; bands: string };

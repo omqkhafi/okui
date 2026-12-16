@@ -44,72 +44,6 @@ import { ScrubInput } from "@/components/okui/scrub-input";
 
 The label names the field, since it is a real `label` for it. A label that is an icon has no text, so give the field an `aria-label`. A field with neither warns once in development.
 
-## API reference {/* #api */}
-
-### ScrubInput {/* #api-scrub-input */}
-
-The props of ScrubInput. `value`, `defaultValue` and the two callbacks take `number | null`, and `details.source` of a callback says what changed the number: `"scrub"`, `"key"`, `"type"`, `"wheel"` or `"reset"`.
-
-<PropsTable>
-
-| Prop            | Type                                                            | Default          | Description                                                                                                                                                                        |
-| --------------- | --------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`         | `ReactNode`                                                     | none             | The handle, written before the number. Dragging it changes the value, and a click focuses the field.                                                                               |
-| `scrubArea`     | `"label" \| "field"`                                            | `"label"`        | Where a drag starts: on the label, or anywhere on the field.                                                                                                                       |
-| `value`         | `number \| null`                                                | none             | The number, when you hold it. Use it with `onValueChange`.                                                                                                                         |
-| `defaultValue`  | `number \| null`                                                | none             | The number at first. A form reset returns to it.                                                                                                                                   |
-| `onValueChange` | `(value, details) => void`                                      | none             | Runs on every change, each step of a drag included.                                                                                                                                |
-| `onValueCommit` | `(value, details) => void`                                      | none             | Runs once a change settles: the pointer is let go, a key comes up, or typing is committed. Save here.                                                                              |
-| `min`           | `number`                                                        | none             | The lowest value.                                                                                                                                                                  |
-| `max`           | `number`                                                        | none             | The highest value.                                                                                                                                                                 |
-| `step`          | `number`                                                        | `1`              | One step: an arrow key, and one step of a drag.                                                                                                                                    |
-| `smallStep`     | `number`                                                        | `step / 10`      | The step while Alt (Option) is held.                                                                                                                                               |
-| `largeStep`     | `number`                                                        | `step * 10`      | The step while Shift is held, and for Page Up and Page Down.                                                                                                                       |
-| `wrap`          | `boolean`                                                       | `false`          | Takes the value from the highest to the lowest, and back, instead of stopping. Needs `min` and `max`.                                                                              |
-| `precision`     | `number`                                                        | from the step    | The digits after the point a drag keeps. The most `step` and `smallStep` have by default.                                                                                          |
-| `pixelsPerStep` | `number`                                                        | `2`              | How far the pointer goes for one step, in pixels.                                                                                                                                  |
-| `accelerate`    | `boolean`                                                       | `false`          | Lets a quick drag go further than a slow one, up to six times.                                                                                                                     |
-| `pointerLock`   | `boolean`                                                       | `true`           | Locks the mouse during a drag so it can pass the edge of the screen. Mouse only, where the browser allows it.                                                                      |
-| `wheel`         | `boolean`                                                       | `false`          | Lets the mouse wheel step the value while the field has the focus.                                                                                                                 |
-| `format`        | `Intl.NumberFormatOptions`                                      | from `precision` | How the number is written: `{ style: "percent" }`. A percent is a fraction: 0.5 is 50%.                                                                                            |
-| `locale`        | `string`                                                        | the page's       | The locale the number is written and read in.                                                                                                                                      |
-| `numerals`      | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `"latin"`        | The digits the number is written in. Typing takes any of them.                                                                                                                     |
-| `prefix`        | `ReactNode`                                                     | none             | Text before the number.                                                                                                                                                            |
-| `unit`          | `ReactNode`                                                     | none             | Text after the number: `px`, `°`. It is for the eyes and is not part of the value. A text unit is part of `aria-valuetext`.                                                        |
-| `track`         | `boolean`                                                       | `false`          | Draws where the value sits between `min` and `max` as a quiet fill. Needs both.                                                                                                    |
-| `variant`       | `"outline" \| "soft" \| "bare"`                                 | `"soft"`         | The look, from the nearest `FieldLookProvider` when left out.                                                                                                                      |
-| `focusRing`     | `boolean`                                                       | `false`          | Draws the soft halo while the field has the keyboard focus.                                                                                                                        |
-| `focusLine`     | `boolean`                                                       | `false`          | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`. |
-| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`            | `"default"`      | The height, from the control tokens.                                                                                                                                               |
-| `fullWidth`     | `boolean`                                                       | `false`          | Fills the container. Left out, the field is 10rem wide.                                                                                                                            |
-| `disabled`      | `boolean`                                                       | `false`          | Disables the field. It cannot be focused or changed, and is not submitted.                                                                                                         |
-| `readOnly`      | `boolean`                                                       | `false`          | Keeps it focusable and submitted, but a drag, a key and typing leave it as it is.                                                                                                  |
-| `required`      | `boolean`                                                       | `false`          | Blocks form submission while it is empty.                                                                                                                                          |
-| `invalid`       | `boolean`                                                       | `false`          | Marks it invalid with the destructive edge and `aria-invalid`.                                                                                                                     |
-| `name`          | `string`                                                        | none             | The name the form sends the number under: the bare number, with no separators or unit.                                                                                             |
-| `ref`           | `Ref`                                                           | none             | The text field.                                                                                                                                                                    |
-
-</PropsTable>
-
-It also takes `form`, `id`, `placeholder`, `aria-label`, `aria-labelledby`, `aria-describedby` and `className`, which goes on the box.
-
-### Behavior {/* #api-behavior */}
-
-How a drag works, in the order things happen:
-
-- A press that moves less than three pixels is a click. It focuses the field and selects the number.
-- A drag moves the value one `step` for every `pixelsPerStep` pixels, counted from where the drag began, so going back over the same distance returns to the same number. Past a limit the value stops, or goes round with `wrap`.
-- Shift switches to `largeStep` and Alt to `smallStep`, and the switch can be made in the middle of a drag: the count starts again from the value at that moment.
-- The direction follows the language. A drag toward the end adds: to the right in a left-to-right page and to the left in a right-to-left one, as the thumb of a Slider does.
-- With a mouse, the pointer is locked after the first few pixels, so the drag never runs out of screen, and a round stand-in cursor is drawn that comes back at the other edge of the window. When the drag ends the pointer is where it began. `pointerLock={false}` leaves the pointer free.
-- Escape, or the browser letting go of the pointer, cancels the drag and puts the value back where the drag began, with no commit.
-- Letting go calls `onValueCommit` once, if the value changed.
-- A screen reader hears a short polite note once the drag ends, "Set to 42", and not a word during it.
-
-### Styling {/* #api-styling */}
-
-The root keeps the SDK's `data-slot="number-input"` and adds `data-variant`, `data-size`, `data-scrub-area` and, while a drag is in progress, `data-scrubbing`. The number is the SDK's `number-input-control`, the handle is `scrub-input-handle`, and the unit, the prefix and the fill are `scrub-input-unit`, `scrub-input-prefix` and `scrub-input-track`. The box is the one of an Input Group, so the radius and the heights come from the control tokens and the colors from the theme.
-
 ## Overview {/* #overview */}
 
 A width with a unit. Drag the W, or focus the field and use the arrow keys, Page Up and Page Down, and type a number.
@@ -156,7 +90,7 @@ A mouse drag locks the pointer so it can go on past the edge of the screen. The 
 
 ## Looks and sizes {/* #looks */}
 
-Like every field, it takes `variant` and `focusRing` and follows `FieldLookProvider`. The six sizes match the heights of a Button.
+Like every field, it takes `variant` (`soft`, a fill with no edge, or `bare`, no box), `focusRing` and, for a bare one, `focusLine`. The six sizes match the heights of a Button.
 
 <ComponentPreview name="scrub-input/looks" />
 
@@ -164,7 +98,7 @@ Like every field, it takes `variant` and `focusRing` and follows `FieldLookProvi
 
 ## Track {/* #track */}
 
-`track` draws the place of the value between the limits as a quiet fill, from the side the language starts on.
+`track` draws the place of the value between the limits as a quiet fill, a step deeper than the field, from the side the language starts on.
 
 <ComponentPreview name="scrub-input/track" />
 
@@ -200,12 +134,82 @@ Save in `onValueCommit`, which runs once per drag, and use `onValueChange` for w
 - A drag announces nothing while it moves. When it ends, a polite status says "Set to 42", or "Back to 40" after Escape.
 - The cursor is `ew-resize` over the handle only when it can drag. The only motion is the glide of the fill, and `prefers-reduced-motion` turns it off; the stand-in cursor is the pointer itself and is never animated.
 - On a touch screen the handle takes `touch-action: pan-y`: a sideways drag scrubs and a vertical one still scrolls the page.
-- Text is at 4.5:1 and the edge and the ring at 3:1, in light and dark.
+- Text is at 4.5:1 and the focus mark at 3:1, in light and dark.
 
 ## RTL {/* #rtl */}
 
 - A drag toward the end adds, so in a right-to-left page it adds to the left. The label sits at the start and the unit at the end, and the fill grows from the start.
 - The number is written with the digits you choose, and a minus sign stays before the digits.
+
+## API reference {/* #api */}
+
+### ScrubInput {/* #api-scrub-input */}
+
+The props of ScrubInput. `value`, `defaultValue` and the two callbacks take `number | null`, and `details.source` of a callback says what changed the number: `"scrub"`, `"key"`, `"type"`, `"wheel"` or `"reset"`.
+
+<PropsTable>
+
+| Prop            | Type                                                            | Default          | Description                                                                                                                                                                        |
+| --------------- | --------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `ReactNode`                                                     | none             | The handle, written before the number. Dragging it changes the value, and a click focuses the field.                                                                               |
+| `scrubArea`     | `"label" \| "field"`                                            | `"label"`        | Where a drag starts: on the label, or anywhere on the field.                                                                                                                       |
+| `value`         | `number \| null`                                                | none             | The number, when you hold it. Use it with `onValueChange`.                                                                                                                         |
+| `defaultValue`  | `number \| null`                                                | none             | The number at first. A form reset returns to it.                                                                                                                                   |
+| `onValueChange` | `(value, details) => void`                                      | none             | Runs on every change, each step of a drag included.                                                                                                                                |
+| `onValueCommit` | `(value, details) => void`                                      | none             | Runs once a change settles: the pointer is let go, a key comes up, or typing is committed. Save here.                                                                              |
+| `min`           | `number`                                                        | none             | The lowest value.                                                                                                                                                                  |
+| `max`           | `number`                                                        | none             | The highest value.                                                                                                                                                                 |
+| `step`          | `number`                                                        | `1`              | One step: an arrow key, and one step of a drag.                                                                                                                                    |
+| `smallStep`     | `number`                                                        | `step / 10`      | The step while Alt (Option) is held.                                                                                                                                               |
+| `largeStep`     | `number`                                                        | `step * 10`      | The step while Shift is held, and for Page Up and Page Down.                                                                                                                       |
+| `wrap`          | `boolean`                                                       | `false`          | Takes the value from the highest to the lowest, and back, instead of stopping. Needs `min` and `max`.                                                                              |
+| `precision`     | `number`                                                        | from the step    | The digits after the point a drag keeps. The most `step` and `smallStep` have by default.                                                                                          |
+| `pixelsPerStep` | `number`                                                        | `2`              | How far the pointer goes for one step, in pixels.                                                                                                                                  |
+| `accelerate`    | `boolean`                                                       | `false`          | Lets a quick drag go further than a slow one, up to six times.                                                                                                                     |
+| `pointerLock`   | `boolean`                                                       | `true`           | Locks the mouse during a drag so it can pass the edge of the screen. Mouse only, where the browser allows it.                                                                      |
+| `wheel`         | `boolean`                                                       | `false`          | Lets the mouse wheel step the value while the field has the focus.                                                                                                                 |
+| `format`        | `Intl.NumberFormatOptions`                                      | from `precision` | How the number is written: `{ style: "percent" }`. A percent is a fraction: 0.5 is 50%.                                                                                            |
+| `locale`        | `string`                                                        | the page's       | The locale the number is written and read in.                                                                                                                                      |
+| `numerals`      | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `"latin"`        | The digits the number is written in. Typing takes any of them.                                                                                                                     |
+| `prefix`        | `ReactNode`                                                     | none             | Text before the number.                                                                                                                                                            |
+| `unit`          | `ReactNode`                                                     | none             | Text after the number: `px`, `°`. It is for the eyes and is not part of the value. A text unit is part of `aria-valuetext`.                                                        |
+| `track`         | `boolean`                                                       | `false`          | Draws where the value sits between `min` and `max` as a quiet fill. Needs both.                                                                                                    |
+| `variant`       | `"soft" \| "bare"`                                              | `"soft"`         | The look: a fill with no edge, or no box at all.                                                                                                                                   |
+| `focusRing`     | `boolean`                                                       | `false`          | Draws the soft halo while the field has the keyboard focus.                                                                                                                        |
+| `focusLine`     | `boolean`                                                       | `false`          | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`. |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"`            | `"default"`      | The height, from the control tokens.                                                                                                                                               |
+| `fullWidth`     | `boolean`                                                       | `false`          | Fills the container. Left out, the field is 10rem wide.                                                                                                                            |
+| `disabled`      | `boolean`                                                       | `false`          | Disables the field. It cannot be focused or changed, and is not submitted.                                                                                                         |
+| `readOnly`      | `boolean`                                                       | `false`          | Keeps it focusable and submitted, but a drag, a key and typing leave it as it is.                                                                                                  |
+| `required`      | `boolean`                                                       | `false`          | Blocks form submission while it is empty.                                                                                                                                          |
+| `invalid`       | `boolean`                                                       | `false`          | Marks it invalid with the destructive fill and `aria-invalid`.                                                                                                                     |
+| `name`          | `string`                                                        | none             | The name the form sends the number under: the bare number, with no separators or unit.                                                                                             |
+| `ref`           | `Ref`                                                           | none             | The text field.                                                                                                                                                                    |
+
+</PropsTable>
+
+It also takes `form`, `id`, `placeholder`, `aria-label`, `aria-labelledby`, `aria-describedby` and `className`, which goes on the box.
+
+### Behavior {/* #api-behavior */}
+
+How a drag works, in the order things happen:
+
+- A press that moves less than three pixels is a click. It focuses the field and selects the number.
+- A drag moves the value one `step` for every `pixelsPerStep` pixels, counted from where the drag began, so going back over the same distance returns to the same number. Past a limit the value stops, or goes round with `wrap`.
+- Shift switches to `largeStep` and Alt to `smallStep`, and the switch can be made in the middle of a drag: the count starts again from the value at that moment.
+- The direction follows the language. A drag toward the end adds: to the right in a left-to-right page and to the left in a right-to-left one, as the thumb of a Slider does.
+- With a mouse, the pointer is locked after the first few pixels, so the drag never runs out of screen, and a round stand-in cursor is drawn that comes back at the other edge of the window. When the drag ends the pointer is where it began. `pointerLock={false}` leaves the pointer free.
+- Escape, or the browser letting go of the pointer, cancels the drag and puts the value back where the drag began, with no commit.
+- Letting go calls `onValueCommit` once, if the value changed.
+- A screen reader hears a short polite note once the drag ends, "Set to 42", and not a word during it.
+
+### Styling {/* #api-styling */}
+
+The root keeps the SDK's `data-slot="number-input"` and adds `data-variant`, `data-size`, `data-scrub-area` and, while a drag is in progress, `data-scrubbing`. The number is the SDK's `number-input-control`, the handle is `scrub-input-handle`, and the unit, the prefix and the fill are `scrub-input-unit`, `scrub-input-prefix` and `scrub-input-track`. The box is the one of an Input Group, so the radius and the heights come from the control tokens and the colors from the theme. The label and the unit take their side padding from the size.
+
+### CSS variables {/* #api-tokens */}
+
+Scrub Input sets no variables of its own. It is built on the Input Group and reads the `--ok-input-*` variables of Input (`--ok-input-px`, `--ok-input-gap`, `--ok-input-icon`), which follow the size; they are listed on the [Input](/docs/components/input#api-tokens) page. The track is the one fill of the field, a step deeper than it.
 
 ## FAQ {/* #faq */}
 

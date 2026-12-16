@@ -10,11 +10,12 @@ import {
 } from "@ui-sdk/react/otp-input";
 import * as React from "react";
 
+import { Button } from "@/components/okui/button";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { formatCountdown, groupSizes, shownCharacter } from "@/lib/okui/code";
-import { FIELD_MARK_SLOT, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
+import { controlSize, fieldStep } from "@/lib/okui/control";
 import { cn } from "@/lib/utils";
 
 type CodeSize = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -41,12 +42,16 @@ type CodeInputProps = {
   autoSubmit?: boolean;
   autoFocus?: boolean;
   size?: CodeSize;
-  /** Puts a soft halo around the box typing goes to, as `focusRing` does on an `Input`. Off by
-   * default: the edge that glides from box to box is enough. A `FieldLookProvider` can set it. */
+  /** Adds the soft halo around the box typing goes to, as `focusRing` does on an `Input`. Off by
+   * default: the mark that glides from box to box is enough. A `FieldLookProvider` can set it. */
   focusRing?: boolean;
-  /** How the boxes look: `outline`, `soft` (default) with a fill and no edge, or `bare` with a line
-   * under each character. */
-  variant?: FieldVariant;
+  /** A `bare` code only: a thin line under the box typing goes to, in the mark color. A bare code
+   * shows nothing but the blinking caret without it, so use it unless the place itself shows that
+   * a code is asked for. It means nothing on `soft`, which always draws its mark. */
+  focusLine?: boolean;
+  /** How the boxes look: `soft` (default), a fill with no edge, or `bare`, with no box: the
+   * characters alone, and a dot where one is still to be typed. */
+  variant?: FlatVariant;
   /** Shows a dot in place of each character, and the one just typed for a moment. It hides the
    * characters on the screen only: the field still holds them, and a screen reader reads them. */
   mask?: boolean;
@@ -79,65 +84,71 @@ type CodeInputProps = {
 
 export type { CodeInputProps };
 
-// The box of each size is wider than a text field of the same size: a code is read a character at
-// a time, and a box the height of a text field would be too narrow for its digit.
-const BOX: Record<CodeSize, string> = {
-  xs: "size-7 text-sm",
-  sm: "size-9 text-base",
-  default: "size-11 text-lg",
-  lg: "size-12 text-xl",
-  xl: "size-14 text-2xl",
-  "2xl": "size-16 text-3xl",
-};
-const RADIUS: Record<CodeSize, string> = {
-  xs: "rounded-(--ok-radius-control-xs)",
-  sm: "rounded-(--ok-radius-control-sm)",
-  default: "rounded-(--ok-radius-control)",
-  lg: "rounded-(--ok-radius-control-lg)",
-  xl: "rounded-(--ok-radius-control-xl)",
-  "2xl": "rounded-(--ok-radius-control-2xl)",
+// Component tokens (rule 13), declared once on the root and read by every part:
+//   --ok-code-gap    the space between two boxes, and between a box and the dash of a group
+//   --ok-code-cell   the side of a box: the height of the field's control size, so a code of a size
+//                    is as high as an Input of it and its boxes are square
+const CELL_TOKENS: Record<CodeSize, string> = {
+  xs: "[--ok-code-gap:var(--ok-space-stack-sm)] [--ok-code-cell:var(--ok-control-xs)]",
+  sm: "[--ok-code-gap:var(--ok-space-stack-sm)] [--ok-code-cell:var(--ok-control-sm)]",
+  default: "[--ok-code-gap:var(--ok-space-stack-sm)] [--ok-code-cell:var(--ok-control-md)]",
+  lg: "[--ok-code-gap:var(--ok-space-stack-sm)] [--ok-code-cell:var(--ok-control-lg)]",
+  xl: "[--ok-code-gap:var(--ok-space-stack-sm)] [--ok-code-cell:var(--ok-control-xl)]",
+  "2xl": "[--ok-code-gap:var(--ok-space-stack-sm)] [--ok-code-cell:var(--ok-control-2xl)]",
 };
 
-// The edge that shows where typing goes is one box that glides from slot to slot, not a border on
-// each: it is the focus mark of the look (look-maps.ts), and with `focusRing` a soft halo sits
-// against it. An invalid code turns the mark red.
-const RING = [
-  "pointer-events-none absolute start-0 top-0 z-10",
-  "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
+// The mark that shows where typing goes is one box that glides from box to box, not an edge on each:
+// the focus mark of a field, always drawn (a code has no pointer focus to tell apart). An invalid
+// code turns it red. `soft` draws the 1px ring set off the fill; `bare` draws nothing unless
+// `focusLine` (a line under the box) or `focusRing` (the halo) asks for it.
+const GLIDER = [
+  "pointer-events-none absolute start-0 top-0 z-(--ok-z-raised)",
+  "rounded-(--ok-radius-control)",
+  "[--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,var(--foreground))]",
   "group-data-[invalid]/code:[--ok-mark:var(--destructive)]",
+  "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
 ].join(" ");
-const HALO: Record<FieldVariant, string> = {
-  outline: [
-    "[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-    "group-data-[invalid]/code:[outline-color:color-mix(in_oklab,var(--destructive)_25%,transparent)]",
-  ].join(" "),
-  soft: [
-    "ring-2 ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-    "group-data-[invalid]/code:ring-[color-mix(in_oklab,var(--destructive)_25%,transparent)]",
-  ].join(" "),
-  bare: [
-    "[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-    "group-data-[invalid]/code:[outline-color:color-mix(in_oklab,var(--destructive)_25%,transparent)]",
-  ].join(" "),
+const GLIDER_MARK: Record<FlatVariant, string> = {
+  soft: "outline-1 outline-solid outline-offset-2 outline-(--ok-mark) contrast-more:outline-2",
+  bare: "",
 };
+const GLIDER_LINE =
+  "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--ok-mark) contrast-more:after:h-0.5";
+const GLIDER_HALO = "ring-2 ring-ring/25 group-data-[invalid]/code:ring-destructive/25";
 
-// The same three looks as an Input, drawn on each box. `soft` is a fill with no edge, and the edge
-// comes back when the code is invalid. `bare` keeps only a line under each character.
-const SLOT_VARIANT: Record<FieldVariant, string> = {
-  ...TEXT_FIELD_LOOK,
-  bare: "rounded-none border-0 border-b bg-transparent hover:bg-transparent data-filled:bg-transparent",
-};
-
-const SLOT = [
-  "group relative flex shrink-0 items-center justify-center border border-(--ok-edge) bg-input/30 tabular-nums text-foreground",
-  "[--ok-edge:var(--border-strong,var(--border))]",
-  "transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "hover:border-[color-mix(in_oklab,var(--ok-edge)_50%,var(--foreground))]",
-  "data-filled:bg-input/50",
-  "group-data-[success]/code:border-[color:var(--success,var(--ok-edge))]",
-  "group-data-[invalid]/code:border-destructive group-data-[invalid]/code:hover:border-destructive",
+// A box is a control of the field's size: the soft look is the fill of an Input, one step deeper
+// under the pointer, tinted when the code is right or wrong. The bare look has no box at all.
+const CELL = [
+  "ok-text group relative flex shrink-0 items-center justify-center tabular-nums text-foreground",
+  "aspect-square",
   "data-disabled:opacity-50",
 ].join(" ");
+const CELL_LOOK: Record<FlatVariant, string> = {
+  soft: [
+    "rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border",
+    "transition-[background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+    "hover:bg-(--ok-fill-3)",
+    "group-data-[success]/code:bg-success/10 group-data-[success]/code:hover:bg-success/15",
+    "group-data-[invalid]/code:bg-destructive/12 group-data-[invalid]/code:hover:bg-destructive/16",
+  ].join(" "),
+  bare: [
+    "bg-transparent outline-none forced-colors:border",
+    "group-data-[invalid]/code:text-destructive",
+  ].join(" "),
+};
+
+// A bare box that is still to be typed shows a dot, so the places are told apart.
+const DOT = "size-1 rounded-full bg-(--ok-fill-strong) group-data-[fake-caret]:hidden";
+
+// The resend button is a quiet text button two control sizes below the field, held at `xs`.
+const RESEND: Record<CodeSize, "xs" | "sm" | "default" | "lg"> = {
+  xs: "xs",
+  sm: "xs",
+  default: "xs",
+  lg: "sm",
+  xl: "default",
+  "2xl": "lg",
+};
 
 /**
  * A one-time code, a PIN or a recovery code: one box for each character over one real field, so a
@@ -157,6 +168,7 @@ function CodeInput({
   autoFocus,
   size = "default",
   focusRing: ownRing,
+  focusLine = false,
   variant: ownVariant,
   mask = false,
   invalid,
@@ -178,7 +190,10 @@ function CodeInput({
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
 }: CodeInputProps) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const step = fieldStep(size);
+  const { text: cellText } = controlSize(step);
+  const resend = RESEND[size];
   const messages = useMessages();
   const root = React.useRef<HTMLDivElement>(null);
   const errorId = React.useId();
@@ -241,6 +256,9 @@ function CodeInput({
     return () => observer.disconnect();
   }, [length, size, groups]);
 
+  // A bare code draws a mark only when asked to: a line under the box, or the halo.
+  const markShown = variant === "soft" || focusLine || focusRing;
+
   // Characters roll in once the person has started typing, not when the page loads with a code.
   const [typing, setTyping] = React.useState(false);
 
@@ -261,16 +279,16 @@ function CodeInput({
           <OTPInputSeparator className="flex items-center">
             <span
               aria-hidden="true"
-              className="block h-0.5 w-2.5 rounded-full bg-muted-foreground"
+              className="block h-0.5 w-(--ok-code-gap) rounded-full bg-muted-foreground"
             />
           </OTPInputSeparator>
         ) : null}
-        <OTPInputGroup className="flex items-center gap-2">
+        <OTPInputGroup className="flex items-center gap-(--ok-code-gap)">
           {slots.map((slot) => (
             <OTPInputSlot
               key={slot}
               index={slot}
-              className={cn(SLOT, BOX[size], RADIUS[size], SLOT_VARIANT[variant])}
+              className={cn(CELL, "h-(--ok-code-cell)", cellText, CELL_LOOK[variant])}
             >
               {text[slot] ? (
                 <span
@@ -280,9 +298,12 @@ function CodeInput({
                   {shownCharacter(text[slot], { mask, revealed: revealed === slot })}
                 </span>
               ) : null}
+              {variant === "bare" && !text[slot] ? (
+                <span aria-hidden="true" className={DOT} />
+              ) : null}
               <span
                 aria-hidden="true"
-                className="hidden h-[1.1em] w-px animate-pulse bg-foreground group-data-[fake-caret]:block motion-reduce:animate-none"
+                className="hidden h-lh w-px animate-pulse bg-foreground group-data-[fake-caret]:block motion-reduce:animate-none"
               />
             </OTPInputSlot>
           ))}
@@ -292,8 +313,11 @@ function CodeInput({
   });
 
   return (
-    <div className={cn("inline-flex flex-col gap-3", className)} data-slot="code-input">
-      <div className="flex items-center gap-3">
+    <div
+      className={cn("inline-flex flex-col gap-(--ok-space-stack-md)", CELL_TOKENS[size], className)}
+      data-slot="code-input"
+    >
+      <div className="flex items-center gap-(--ok-space-stack-md)">
         <OTPInput
           ref={root}
           dir="ltr"
@@ -321,7 +345,7 @@ function CodeInput({
           aria-busy={loading ? true : undefined}
           data-invalid={wrong ? "" : undefined}
           data-success={success && !wrong ? "" : undefined}
-          className="ok-shake group/code relative flex items-center gap-2"
+          className="ok-shake group/code relative flex items-center gap-(--ok-code-gap)"
           onFocus={() => setTyping(true)}
           onValueChange={(next) => {
             const changed = uppercase ? next.toUpperCase() : next;
@@ -335,42 +359,51 @@ function CodeInput({
           }}
         >
           {groupsOf}
-          <span
-            aria-hidden="true"
-            data-slot="code-ring"
-            style={{
-              translate: `${ring.x}px ${ring.y}px`,
-              width: ring.width,
-              height: ring.height,
-              opacity: ring.visible ? 1 : 0,
-              ...(ring.snap ? { transitionDuration: "0ms" } : null),
-            }}
-            className={cn(RING, RADIUS[size], FIELD_MARK_SLOT[variant], focusRing && HALO[variant])}
-          />
+          {markShown ? (
+            <span
+              aria-hidden="true"
+              data-slot="code-ring"
+              style={{
+                translate: `${ring.x}px ${ring.y}px`,
+                width: ring.width,
+                height: ring.height,
+                opacity: ring.visible ? 1 : 0,
+                ...(ring.snap ? { transitionDuration: "0ms" } : null),
+              }}
+              className={cn(
+                GLIDER,
+                GLIDER_MARK[variant],
+                variant === "bare" && focusLine && GLIDER_LINE,
+                focusRing && GLIDER_HALO,
+              )}
+            />
+          ) : null}
         </OTPInput>
         {loading ? <Loader size="sm" /> : null}
       </div>
       {wrong && error ? (
-        <p id={errorId} role="alert" className="text-sm text-destructive">
+        <p id={errorId} role="alert" className="ok-text text-sm text-destructive">
           {error}
         </p>
       ) : null}
       {resendAfter !== undefined ? (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="ok-text flex items-center gap-(--ok-space-stack-sm) text-sm text-muted-foreground">
           {left > 0 ? (
             <span aria-live="off">{messages.resendIn(formatCountdown(left))}</span>
           ) : (
-            <button
+            <Button
               type="button"
+              variant="link"
+              size={resend}
               disabled={disabled}
               onClick={() => {
                 onResend?.();
                 setLeft(resendAfter);
               }}
-              className="ok-press ok-focus-ring rounded-sm text-foreground underline-offset-4 hover:underline disabled:pointer-events-none disabled:opacity-50"
+              className="px-0 text-foreground"
             >
               {messages.resendCode}
-            </button>
+            </Button>
           )}
         </div>
       ) : null}

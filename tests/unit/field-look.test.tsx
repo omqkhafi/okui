@@ -104,6 +104,11 @@ const FLAT = new Set([
   "PasswordInput",
   "PhoneInput",
   "ScrubInput",
+  "DateInput",
+  "TimeInput",
+  "CodeInput",
+  "InlineEdit",
+  "RichTextEditor",
   "ColorPicker",
 ]);
 
@@ -179,16 +184,14 @@ describe("FieldLookProvider", () => {
   });
 });
 
-describe("the popup of a field follows its variant", () => {
-  // The list of countries only exists while open, so its source is what is checked: it must read
-  // the look of the field and draw each variant, as the popup of a Select does.
-  test("PhoneInput's country list takes the variant of the field", () => {
+describe("the popup of a field is flat", () => {
+  // The list of countries only exists while open, so its source is what is checked: it is the
+  // float surface at the overlay level, with no look of its own.
+  test("PhoneInput's country list has no look of its own", () => {
     const source = readFileSync("registry/okui/components/phone-input.tsx", "utf8");
-    expect(source).toMatch(/useFieldLook\(\{ variant: props\.variant \}\)/);
-    expect(source).toMatch(/data-variant=\{variant\}/);
-    // The list has its own `outline` and `bare`; its `soft` is the shared popup one.
-    expect(source).toMatch(/outline: "border-/);
-    expect(source).toContain("soft: POPUP_LOOK.soft");
-    expect(source).toMatch(/bare: "border-/);
+    expect(source).not.toContain("useFieldLook");
+    expect(source).not.toContain("POPUP_LOOK");
+    expect(source).toContain("bg-(--ok-surface-float)");
+    expect(source).toContain("border-(--ok-edge-overlay)");
   });
 });

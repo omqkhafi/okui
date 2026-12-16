@@ -48,9 +48,13 @@ const KNOWN_FAILURES: Record<Check, Known> = {
     // Figures and marks: the ink of "1", of "40" or of the dashes and slashes of an empty date sits at
     // the height of the capitals, about a pixel above the middle of a lowercase word.
     pagination: ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "date-input": ["sm", "md", "lg", "2xl"],
+    "date-input": ["md", "lg", "2xl"],
     "date-picker": ["sm", "md", "lg", "2xl"],
-    "scrub-input": ["sm", "md", "lg"],
+    "scrub-input": ["md", "lg"],
+    // The same: a number, the dots of a hidden password and a phone number have no lowercase word.
+    "number-input": ["sm", "md", "lg", "xl"],
+    "password-input": ["sm", "md", "lg", "xl"],
+    "phone-input": ["sm", "md", "lg", "xl", "2xl"],
     // Arabic words with low bowls ("تصميم", "الملخص الأسبوعي", "التقرير الفصلي") put the middle of their
     // ink 1.0 to 2.0px below the line, whereas "حفظ" is level with it; the baseline is the compromise
     // between them and the Latin words, and a word that hangs low is where it falls.
@@ -83,6 +87,9 @@ const CONTROLS = [
   "date-picker",
   "tag-input",
   "scrub-input",
+  "number-input",
+  "password-input",
+  "phone-input",
   "pagination",
   "expanding-search",
 ];
