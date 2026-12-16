@@ -1,17 +1,13 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Context } from "@/components/okui/context";
 
 // It turns to a warning at 70% and an error at 90%. The words never depend on the color.
 export default function ContextBarExample() {
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle>A bar instead of a ring</CardTitle>
-        <CardDescription>
-          `variant="bar"` suits a toolbar with room. The percentage is written either way.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col items-end gap-1">
+    <div className="flex flex-col gap-4 w-full max-w-md">
+      <p className="text-sm text-muted-foreground">
+        `variant="bar"` suits a toolbar with room. The percentage is written either way.
+      </p>
+      <div className="flex flex-col items-end gap-1">
         <Context
           variant="bar"
           used={40_000}
@@ -30,7 +26,7 @@ export default function ContextBarExample() {
           limit={200_000}
           usage={{ input: 150_000, output: 42_000 }}
         />
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

@@ -4,14 +4,6 @@ import { useEffect, useState } from "react";
 
 import { Attachment, Attachments } from "@/components/okui/attachment";
 import { Button } from "@/components/okui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/okui/card";
 
 // `status` and `progress`. A failed file keeps its remove button, and says why it failed.
 export default function AttachmentUploadExample() {
@@ -24,14 +16,11 @@ export default function AttachmentUploadExample() {
   }, [round]);
 
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>Uploads</CardTitle>
-        <CardDescription>
-          Progress, a spinner when it is not known, and a failure that says why.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">
+        Progress, a spinner when it is not known, and a failure that says why.
+      </p>
+      <div className="flex flex-col gap-3">
         <Attachments>
           <Attachment
             name="design.fig"
@@ -56,19 +45,19 @@ export default function AttachmentUploadExample() {
           />
           <Attachment name="draft.docx" size={18000} onRemove={() => {}} />
         </Attachments>
-      </CardContent>
-      <CardFooter>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setProgress(0);
-            setRound((value) => value + 1);
-          }}
-        >
-          Start over
-        </Button>
-      </CardFooter>
-    </Card>
+      </div>
+
+      <Button
+        variant="ghost"
+        className="self-start"
+        size="sm"
+        onClick={() => {
+          setProgress(0);
+          setRound((value) => value + 1);
+        }}
+      >
+        Start over
+      </Button>
+    </div>
   );
 }

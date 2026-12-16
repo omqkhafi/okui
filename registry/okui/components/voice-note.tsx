@@ -8,17 +8,29 @@ import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { BUTTON_SIZE, controlBelow, controlSize, type ControlSize } from "@/lib/okui/control";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { ArrowUpIcon } from "@/lib/okui/icons/arrow-up";
 import { MicIcon } from "@/lib/okui/icons/mic";
 import { TrashIcon } from "@/lib/okui/icons/trash";
 import { clamp01, rmsLevel } from "@/lib/okui/voice";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // The bar of a voice message: a microphone button that turns into a recording bar with the waveform of
 // the last moments, a timer, and the two ways out, send or throw away. It never opens a microphone and
 // never keeps audio: you start the recording when `onRecordingChange(true)` fires, give it the level
 // of the voice (a number, a motion value or an analyser) and take the result in `onSend`.
+//
+// Flat, and on the control ladder: the bar is a control of the rung `size` says (one fill step, no
+// border or shadow, the control radius), and the buttons in it are two rungs below it, so each sits
+// with the same room around it at every size. The microphone is a ghost icon Button of the bar's own
+// rung and the send button the one primary Button. The recording dot is the destructive tone's fill and
+// the timer a number. Motion is the foundation's: the bars move on `--ok-dur-instant`, and the dot
+// dims on `--ok-pulse-min` once a second (and does not move under reduced motion).
+//
+// Component tokens (rule 13):
+//   --ok-voice-note-bar   the height of the waveform, set from the rung of the bar
 
 type VoiceNoteSend = {
   /** How long it recorded, in seconds. */
@@ -48,6 +60,8 @@ type VoiceNoteProps = Omit<React.ComponentProps<"div">, "children" | "onError"> 
   disabled?: boolean;
   /** The digits of the timer: `latin` (default), `arabic`, `persian`, `devanagari` or `bengali`. */
   numerals?: Numerals;
+  /** The rung of the control ladder the bar is drawn at. Its buttons are two rungs below. Default `lg`. */
+  size?: ControlSize;
   /** Your own words, in place of the built-in ones. */
   labels?: Partial<Record<"record" | "recording" | "discard" | "send", string>>;
 };
@@ -58,6 +72,17 @@ const EVERY = 70;
 const EVERY_REDUCED = 280;
 // The shortest a bar gets, so a quiet voice still leaves a line.
 const FLOOR = 0.14;
+
+// The height of the waveform at each rung: the control token of the bar's buttons, so the bars are
+// as tall as the buttons beside them. Written in full so Tailwind finds each class.
+const WAVE: Record<ControlSize, string> = {
+  xs: "[--ok-voice-note-bar:var(--ok-control-xs)]",
+  sm: "[--ok-voice-note-bar:var(--ok-control-xs)]",
+  md: "[--ok-voice-note-bar:var(--ok-control-xs)]",
+  lg: "[--ok-voice-note-bar:var(--ok-control-sm)]",
+  xl: "[--ok-voice-note-bar:var(--ok-control-md)]",
+  "2xl": "[--ok-voice-note-bar:var(--ok-control-lg)]",
+};
 
 function clock(seconds: number, numerals: Numerals) {
   const whole = Math.max(0, Math.floor(seconds));
@@ -123,14 +148,17 @@ function Waveform({
   });
 
   return (
-    <span aria-hidden className="flex h-6 min-w-0 flex-1 items-center justify-between gap-0.5">
+    <span
+      aria-hidden
+      className="flex h-(--ok-voice-note-bar) min-w-0 flex-1 items-center justify-between gap-0.5"
+    >
       {Array.from({ length: BARS }, (_, index) => (
         <span
           key={index}
           ref={(node) => {
             bars.current[index] = node;
           }}
-          className="h-full w-0.5 origin-center rounded-full bg-current opacity-70 transition-transform duration-100 ease-out motion-reduce:transition-none"
+          className="h-full w-0.5 origin-center rounded-(--ok-radius-full) bg-current opacity-70 transition-transform duration-(--ok-dur-instant) ease-(--ok-ease-out) motion-reduce:transition-none"
           style={{ transform: `scaleY(${FLOOR})` }}
         />
       ))}
@@ -155,11 +183,14 @@ function VoiceNote({
   onDiscard,
   disabled = false,
   numerals = "latin",
+  size = "lg",
   labels,
   className,
   ...props
 }: VoiceNoteProps) {
   const messages = useMessages();
+  const bar = controlSize(size);
+  const part = BUTTON_SIZE[controlBelow(size)].icon;
   const words = { ...messages.voiceNote, ...labels };
   const [own, setOwn] = React.useState(defaultRecording);
   const controlled = recording !== undefined;
@@ -230,7 +261,12 @@ function VoiceNote({
             event.stopPropagation();
             finish("discard");
           }}
-          className="flex w-full min-w-0 items-center gap-2 rounded-full bg-muted p-1 ps-1.5 pe-1 text-foreground"
+          className={cn(
+            "flex w-full min-w-0 items-center rounded-(--ok-radius-control) bg-(--ok-fill-2) p-(--ok-space-stack-xs) text-foreground forced-colors:border",
+            WAVE[size],
+            bar.height,
+            bar.gap,
+          )}
         >
           <Hint
             label={words.discard}
@@ -238,8 +274,8 @@ function VoiceNote({
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-sm"
-                className="rounded-full text-destructive"
+                size={part}
+                className={TONE.destructive.ink}
                 data-agent-confirm={messages.confirmByPerson}
                 onClick={() => finish("discard")}
               />
@@ -252,9 +288,18 @@ function VoiceNote({
           </span>
           <span
             aria-hidden
-            className="size-2 shrink-0 animate-pulse rounded-full bg-destructive motion-reduce:animate-none"
+            data-tick={seconds % 2 === 0 ? "even" : "odd"}
+            className={cn(
+              "size-2 shrink-0 rounded-(--ok-radius-full) transition-opacity duration-(--ok-dur-slower) ease-(--ok-ease-out) data-[tick=odd]:opacity-(--ok-pulse-min) motion-reduce:transition-none motion-reduce:data-[tick=odd]:opacity-100",
+              TONE.destructive.fill,
+            )}
           />
-          <bdi dir="ltr" role="timer" aria-live="off" className="shrink-0 text-sm tabular-nums">
+          <bdi
+            dir="ltr"
+            role="timer"
+            aria-live="off"
+            className={cn("shrink-0 tabular-nums", bar.text)}
+          >
             {clock(seconds, numerals)}
           </bdi>
           <Waveform level={level} analyser={analyser} />
@@ -264,9 +309,8 @@ function VoiceNote({
               <Button
                 ref={send}
                 type="button"
-                size="icon-sm"
+                size={part}
                 agentConfirm={false}
-                className="rounded-full"
                 onClick={() => finish("send")}
               />
             }
@@ -282,9 +326,8 @@ function VoiceNote({
               ref={record}
               type="button"
               variant="ghost"
-              size="icon-sm"
+              size={BUTTON_SIZE[size].icon}
               agentConfirm={false}
-              className="rounded-full"
               disabled={disabled}
               onClick={() => {
                 focusTo.current = "send";

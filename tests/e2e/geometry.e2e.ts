@@ -92,6 +92,8 @@ const CONTROLS = [
   "phone-input",
   "pagination",
   "expanding-search",
+  "prompt-input",
+  "prompt-input-bare",
 ];
 /** Within this a height or a position is the same one. */
 const HEIGHT_TOLERANCE = 0.01;
@@ -100,7 +102,7 @@ const BASELINE_TOLERANCE = 0.5;
 /** The words of a control sit this far, at most, from the vertical middle of its box (the badge spec's). */
 const CENTER_TOLERANCE = 1;
 /** Controls whose words are not drawn: an icon button and a search that is closed. */
-const NO_WORDS = ["button-icon", "expanding-search"];
+const NO_WORDS = ["button-icon", "expanding-search", "prompt-input", "prompt-input-bare"];
 /** A layout unit is 1/64 px, and a position is the difference of two. */
 const WHOLE_TOLERANCE = 0.03;
 
@@ -460,6 +462,76 @@ test.describe("the chart frame", () => {
   });
 });
 
+// The conversation: what the lab draws for a prompt input and a message pair, read as computed
+// styles. A prompt input is measured by its send button above; here its box is read (soft is a fill,
+// bare has none), and so are the turns: the person's is one step of fill, the model's has no box, and
+// no message or question casts a shadow.
+test.describe("the conversation", () => {
+  for (const { theme, dir } of MODES) {
+    test(`${theme}, ${dir}`, async ({ page }) => {
+      await openPage(page, GEOMETRY_PATH, theme, dir);
+      const read = await page.evaluate(() => {
+        const style = (node: Element) => getComputedStyle(node);
+        const probe = document.createElement("div");
+        probe.style.backgroundColor = "var(--ok-fill-2)";
+        document.body.append(probe);
+        const fill2 = style(probe).backgroundColor;
+        probe.remove();
+        const clear = "rgba(0, 0, 0, 0)";
+        // A ring that is not showing is still a list of transparent, zero-size shadows.
+        const casts = (value: string) =>
+          value !== "none" && !/^(rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?)+$/.test(value);
+        const shadows = (root: Element) =>
+          [root, ...root.querySelectorAll("*")]
+            .filter((node) => casts(style(node).boxShadow))
+            .map(
+              (node) => `${node.tagName.toLowerCase()}[${node.getAttribute("data-slot") ?? ""}]`,
+            );
+        const fields = [...document.querySelectorAll("[data-geo^=prompt-input]")].map((sample) => {
+          const box = sample.querySelector("[data-slot=input-group]")!;
+          const textarea = box.querySelector("textarea")!;
+          return {
+            key: `${sample.getAttribute("data-geo")}/${sample.getAttribute("data-size")}/${sample.getAttribute("data-lang")}`,
+            bare: sample.getAttribute("data-geo") === "prompt-input-bare",
+            fill: style(box).backgroundColor,
+            shadow: casts(style(box).boxShadow),
+            textareaFill: style(textarea).backgroundColor,
+            textareaShadow: casts(style(textarea).boxShadow),
+          };
+        });
+        const turns = [...document.querySelectorAll("[data-conversation]")].map((root) => {
+          const pair = root.querySelector("[data-conversation-pair]")!;
+          const user = pair.querySelector("[data-from=user] [data-slot=message-content]")!;
+          const model = pair.querySelector("[data-from=assistant] [data-slot=message-content]")!;
+          return {
+            lang: root.getAttribute("data-conversation"),
+            userFill: style(user).backgroundColor,
+            modelFill: style(model).backgroundColor,
+            pairShadows: shadows(pair),
+            questionShadows: shadows(root.querySelector("[data-conversation-question]")!),
+          };
+        });
+        return { fill2, clear, fields, turns };
+      });
+      expect(read.fields.length, "prompt inputs drawn").toBe(2 * SIZES.length * 2);
+      for (const field of read.fields) {
+        expect(field.shadow, `${field.key}: the box casts a shadow`).toBe(false);
+        expect(field.textareaFill, field.key).toBe(read.clear);
+        expect(field.textareaShadow, `${field.key}: the textarea casts a shadow`).toBe(false);
+        if (field.bare) expect(field.fill, field.key).toBe(read.clear);
+        else expect(field.fill, field.key).not.toBe(read.clear);
+      }
+      expect(read.turns.map((turn) => turn.lang)).toEqual(["en", "ar"]);
+      for (const turn of read.turns) {
+        expect(turn.userFill, turn.lang!).toBe(read.fill2);
+        expect(turn.modelFill, turn.lang!).toBe(read.clear);
+        expect(turn.pairShadows, turn.lang!).toEqual([]);
+        expect(turn.questionShadows, turn.lang!).toEqual([]);
+      }
+    });
+  }
+});
+
 // The checks above are only as good as what reads the page. This puts a fault in front of the reader
 // and expects to see it.
 test("the readers see a fault when there is one", async ({ page }) => {
@@ -537,12 +609,6 @@ test.describe("the reader of the middle", () => {
 
 const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
   nesting: [
-    "attachment/overview",
-    "attachment/overview.ar",
-    "attachment/upload",
-    "attachment/upload.ar",
-    "attachment/variants",
-    "attachment/variants.ar",
     "avatar/context-comments",
     "avatar/context-comments.ar",
     "avatar/context-share",
@@ -561,8 +627,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "calendar/context-time-off.ar",
     "card/profile",
     "card/profile.ar",
-    "chat/overview",
-    "chat/overview.ar",
     "code-command/use-command",
     "code-command/use-command.ar",
     "code-command/use-convert",
@@ -601,8 +665,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "confirmation/overview.ar",
     "confirmation/states",
     "confirmation/states.ar",
-    "context/bar",
-    "context/bar.ar",
     "date-picker/context-trip",
     "date-picker/context-trip.ar",
     "diff-review/controlled",
@@ -635,18 +697,8 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "input/context-profile.ar",
     "markdown/overview",
     "markdown/overview.ar",
-    "message/overview",
-    "message/overview.ar",
     "meter/context-usage",
     "meter/context-usage.ar",
-    "prompt-input/files",
-    "prompt-input/files.ar",
-    "prompt-input/mod-enter",
-    "prompt-input/mod-enter.ar",
-    "prompt-input/overview",
-    "prompt-input/overview.ar",
-    "prompt-input/triggers",
-    "prompt-input/triggers.ar",
     "segmented/context-pricing",
     "segmented/context-pricing.ar",
     "select/context-invite",
@@ -657,8 +709,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "swap-button/overview.ar",
     "toolbar/vertical",
     "toolbar/vertical.ar",
-    "voice/overview",
-    "voice/overview.ar",
     "wave/playground",
     "wave/playground.ar",
   ],
@@ -677,16 +727,8 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "calendar/context-time-off.ar",
     "card/profile",
     "card/profile.ar",
-    "chat/overview",
-    "chat/overview.ar",
     "field/context-checkout",
     "field/context-checkout.ar",
-    "message-scroller/history",
-    "message-scroller/history.ar",
-    "message-scroller/jump",
-    "message-scroller/jump.ar",
-    "message-scroller/overview",
-    "message-scroller/overview.ar",
     "radio/context-plan",
     "radio/context-plan.ar",
     "radio/context-shipping",

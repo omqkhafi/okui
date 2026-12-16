@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import {
   PromptInput,
   PromptInputFooter,
@@ -28,15 +27,12 @@ export default function PromptInputTriggersExample() {
   const outcome = useOutcome(); // @outcome
 
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>أوامر وملفات</CardTitle>
-        <CardDescription>
-          اكتب / لأوامر جاهزة، أو @ لإشارة إلى ملف. تفتح القائمة عند المؤشر، وEnter يختار منها ولا يرسل
-          ما دامت مفتوحة.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">
+        اكتب / لأوامر جاهزة، أو @ لإشارة إلى ملف. تفتح القائمة عند المؤشر، وEnter يختار منها ولا يرسل
+        ما دامت مفتوحة.
+      </p>
+      <div className="flex flex-col gap-3">
         <PromptInput
           onSubmit={outcome} // @outcome
         >
@@ -52,7 +48,7 @@ export default function PromptInputTriggersExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

@@ -46,30 +46,6 @@ import { AgentStatus } from "@/components/okui/agent-status";
 />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop        | Type                                                                              | Default     | Description                                                                      |
-| ----------- | --------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
-| `phase`     | `"idle" \| "thinking" \| "working" \| "waiting" \| "paused" \| "done" \| "error"` | `"idle"`    | What the agent is doing.                                                         |
-| `label`     | `ReactNode`                                                                       | none        | A line about the work.                                                           |
-| `turn`      | `"agent" \| "you"`                                                                | by phase    | Whose move it is. Yours while `waiting` or `paused`, the agent's while it works. |
-| `startedAt` | `Date \| number`                                                                  | none        | When the run began. The clock counts from it while the phase runs.               |
-| `endedAt`   | `Date \| number`                                                                  | none        | When it ended. The clock stops there.                                            |
-| `elapsed`   | `number`                                                                          | none        | The time in seconds when you keep the clock. It wins over `startedAt`.           |
-| `cost`      | `number`                                                                          | none        | What the run has cost so far.                                                    |
-| `currency`  | `string`                                                                          | `"USD"`     | An ISO 4217 code for `cost`.                                                     |
-| `budget`    | `number`                                                                          | none        | The most you will spend. The cost warns from 80% and errors over it.             |
-| `tokens`    | `number`                                                                          | none        | Tokens used, in a compact form.                                                  |
-| `onStop`    | `() => void`                                                                      | none        | Shows a stop button while the phase runs.                                        |
-| `onResume`  | `() => void`                                                                      | none        | Shows a resume button while the phase is `paused`.                               |
-| `size`      | `"sm" \| "default"`                                                               | `"default"` | A smaller, quieter pill.                                                         |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 The seven phases, each with a line about the work and the time it took.
@@ -98,6 +74,42 @@ Move the cost. From 80% of the budget it turns to a warning and over it to an er
 ## RTL {/* #rtl */}
 
 The pill follows the page's direction. Times and prices keep their Western digits and read left to right inside it, and the line of the work follows the direction of its own text.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop        | Type                                                                              | Default  | Description                                                                      |
+| ----------- | --------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `phase`     | `"idle" \| "thinking" \| "working" \| "waiting" \| "paused" \| "done" \| "error"` | `"idle"` | What the agent is doing.                                                         |
+| `label`     | `ReactNode`                                                                       | none     | A line about the work.                                                           |
+| `turn`      | `"agent" \| "you"`                                                                | by phase | Whose move it is. Yours while `waiting` or `paused`, the agent's while it works. |
+| `startedAt` | `Date \| number`                                                                  | none     | When the run began. The clock counts from it while the phase runs.               |
+| `endedAt`   | `Date \| number`                                                                  | none     | When it ended. The clock stops there.                                            |
+| `elapsed`   | `number`                                                                          | none     | The time in seconds when you keep the clock. It wins over `startedAt`.           |
+| `cost`      | `number`                                                                          | none     | What the run has cost so far.                                                    |
+| `currency`  | `string`                                                                          | `"USD"`  | An ISO 4217 code for `cost`.                                                     |
+| `budget`    | `number`                                                                          | none     | The most you will spend. The cost warns from 80% and errors over it.             |
+| `tokens`    | `number`                                                                          | none     | Tokens used, in a compact form.                                                  |
+| `onStop`    | `() => void`                                                                      | none     | Shows a stop button while the phase runs.                                        |
+| `onResume`  | `() => void`                                                                      | none     | Shows a resume button while the phase is `paused`.                               |
+| `size`      | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                                   | `"md"`   | The rung of the pill on the control ladder. Stop and resume sit two rungs below. |
+
+</PropsTable>
+
+### Tokens {/* #api-tokens */}
+
+The component sets these; the parts read them. Set one with a class on the root.
+
+<PropsTable>
+
+| Token                    | Set by | Description                                           |
+| ------------------------ | ------ | ----------------------------------------------------- |
+| `--ok-agent-status-icon` | `size` | The box of the phase icon: the icon size of the rung. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

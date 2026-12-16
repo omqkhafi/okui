@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import {
   PromptInput,
   PromptInputFooter,
@@ -13,12 +12,11 @@ import { useOutcome } from "@/docs/outcome"; // @outcome
 export default function PromptInputModEnterExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>Long messages</CardTitle>
-        <CardDescription>Enter writes a new line. Cmd or Ctrl+Enter sends.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">
+        Enter writes a new line. Cmd or Ctrl+Enter sends.
+      </p>
+      <div className="flex flex-col gap-3">
         <PromptInput
           submitOn="mod-enter"
           onSubmit={(text) => outcome({ lines: text.split("\n").length })} // @outcome
@@ -29,7 +27,7 @@ export default function PromptInputModEnterExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

@@ -206,7 +206,6 @@ const ALLOWED = [
     "components/inline-edit.tsx": 1,
     "components/markdown.tsx": 1,
     "components/menu.tsx": 9,
-    "components/message.tsx": 1,
     "components/morph-select.tsx": 4,
     "components/popover.tsx": 1,
     "components/rating.tsx": 2,

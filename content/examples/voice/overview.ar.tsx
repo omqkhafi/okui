@@ -4,7 +4,6 @@ import { useAnimationFrame, useMotionValue } from "motion/react";
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 import { Voice, type VoiceProps } from "@/components/okui/voice";
 
@@ -28,12 +27,9 @@ export default function VoiceOverviewExample() {
     activity.set(playing ? voiceAt(time / 1000) : 0);
   });
   return (
-    <Card className="w-full max-w-2xl">
-      <CardHeader>
-        <CardTitle>ساحة التجربة</CardTitle>
-        <CardDescription>اختر شكلًا وحالة. والصوت مصطنع، كمن يقول كلمات.</CardDescription>
-      </CardHeader>
-      <CardContent className="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
+    <div className="flex flex-col gap-4 w-full max-w-2xl">
+      <p className="text-sm text-muted-foreground">اختر شكلًا وحالة. والصوت مصطنع، كمن يقول كلمات.</p>
+      <div className="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
         <div className="flex min-h-72 flex-col items-center justify-center gap-6">
           <Voice
             type={type}
@@ -104,7 +100,7 @@ export default function VoiceOverviewExample() {
             </Segmented>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
