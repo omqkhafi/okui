@@ -7,11 +7,11 @@ export default function AlertIconExample() {
     <div className="flex w-xl max-w-full flex-col gap-3">
       <Alert tone="info" icon={<Icon icon={BellRingIcon} />}>
         <AlertTitle>أيقونة من اختيارك</AlertTitle>
-        <AlertDescription>يبقى النوع يلوّن الحافة والخلفية.</AlertDescription>
+        <AlertDescription>يبقى قارئ الشاشة ينطق النوع.</AlertDescription>
       </Alert>
       <Alert tone="info" icon={false}>
         <AlertTitle>بلا أيقونة</AlertTitle>
-        <AlertDescription>يبقى النوع يلوّن الحافة والخلفية.</AlertDescription>
+        <AlertDescription>يبقى قارئ الشاشة ينطق النوع.</AlertDescription>
       </Alert>
       <Alert tone="info" iconAlign="center">
         <AlertTitle>الأيقونة في المنتصف</AlertTitle>

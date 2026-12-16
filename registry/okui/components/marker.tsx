@@ -4,6 +4,7 @@
 import * as React from "react";
 
 import { SourceIcon, type IconSource } from "@/components/okui/icon";
+import { TONE as STATUS } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // A line in the middle of a conversation that is not a message: a day, "new messages", "you
@@ -28,9 +29,9 @@ type MarkerProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 const TONE: Record<MarkerTone, string> = {
   default: "",
-  success: "text-success",
-  warning: "text-warning",
-  destructive: "text-destructive",
+  success: STATUS.success.ink,
+  warning: STATUS.warning.ink,
+  destructive: STATUS.destructive.ink,
 };
 
 const LINE = "block h-px bg-border forced-colors:bg-[CanvasText]";
@@ -103,7 +104,7 @@ function Marker({
       {...props}
     >
       {variant === "soft" ? (
-        <span className="inline-flex min-w-0 items-center gap-1.5 rounded-(--ok-radius-control) bg-secondary px-2.5 py-1 text-xs">
+        <span className="inline-flex min-w-0 items-center gap-1.5 rounded-(--ok-radius-control) bg-(--ok-fill-2) px-2.5 py-1 text-xs forced-colors:border">
           {body}
         </span>
       ) : (

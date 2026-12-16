@@ -13,7 +13,7 @@ export default function BadgeFullWidthExample() {
       <Badge fullWidth variant="warning" size="lg">
         Awaiting payment
       </Badge>
-      <Badge fullWidth variant="outline">
+      <Badge fullWidth variant="secondary">
         Draft
       </Badge>
     </div>

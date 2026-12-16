@@ -17,6 +17,7 @@ import {
 } from "../../registry/okui/components/alert";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
+import { TONE } from "../../registry/okui/lib/tone";
 import { luminance, type Oklch } from "./helpers/color";
 import { root } from "./helpers/files";
 import { findPhysical } from "./helpers/physical";
@@ -239,9 +240,15 @@ describe("Alert on the server", () => {
   });
 
   test("the sizes set their own tokens", () => {
-    expect(alertVariants({ size: "sm" })).toContain("[--ok-alert-px:0.75rem]");
-    expect(alertVariants({ size: "default" })).toContain("[--ok-alert-px:1rem]");
-    expect(alertVariants({ size: "lg" })).toContain("[--ok-alert-px:1.25rem]");
+    expect(alertVariants({ size: "sm" })).toContain("[--ok-alert-px:var(--ok-space-inset-sm)]");
+    expect(alertVariants({ size: "default" })).toContain(
+      "[--ok-alert-px:var(--ok-space-inset-md)]",
+    );
+    expect(alertVariants({ size: "lg" })).toContain("[--ok-alert-px:var(--ok-space-inset-lg)]");
+    // Every size reads tokens of the system, never a length of its own.
+    for (const size of ["sm", "default", "lg"] as const) {
+      expect(alertVariants({ size })).not.toMatch(/--ok-alert-[a-z]+:[\d.]/);
+    }
   });
 
   test("rendering twice gives the same markup, so a rerender is not a new element", () => {
@@ -280,11 +287,19 @@ describe("Alert source", () => {
     expect(radii).toEqual(["rounded-(--ok-radius-surface)"]);
   });
 
-  test("the wash of each tone in the test is the one the component sets", () => {
-    expect(source).toMatch(/neutral:\s*"\[--ok-alert-wash:4%\]/);
-    for (const tone of ["info", "success", "warning", "destructive"]) {
-      expect(source).toMatch(new RegExp(`${tone}:\\s*"\\[--ok-alert-wash:8%\\]`));
+  test("the fill of each tone is the status recipe, flat: no border, no shadow, no mixed color", () => {
+    for (const tone of TONES) {
+      const soft = alertVariants({ tone, variant: "soft" });
+      const solid = alertVariants({ tone, variant: "solid" });
+      for (const part of TONE[tone].wash.split(" ")) expect(soft).toContain(part);
+      for (const part of TONE[tone].solid.split(" ")) expect(solid).toContain(part);
+      for (const classes of [soft, solid]) {
+        expect(classes).not.toMatch(/(^|\s)(border|shadow)(-|\s|$)/);
+        expect(classes).not.toContain("color-mix");
+      }
     }
+    expect(source).not.toMatch(/color-mix|--ok-alert-(wash|tone|on|edge)/);
+    expect(source).not.toMatch(/"outline"/);
   });
 
   test("colors come from the theme, never a fixed one", () => {
@@ -321,8 +336,8 @@ describe("Alert source", () => {
   });
 });
 
-// The contrast of every tone in every look, from the generated theme. A fill that is a mix of the
-// tone and the page is computed in the space the browser mixes in (OKLab).
+// The contrast of every tone in both fills, from the generated theme. A fill that is a share of the
+// text color over the page (`--ok-fill-1`) is computed in the space the browser mixes in (OKLab).
 function tokens(block: string) {
   return Object.fromEntries(
     [...block.matchAll(/--([\w-]+):\s*(oklch\([^)]+\));/g)].map((match) => [match[1]!, match[2]!]),
@@ -358,14 +373,12 @@ const ratio = (a: Oklch, b: Oklch) => {
 };
 
 // What each tone reads: the status color and the color on it, or the text colors for neutral.
-const PAIRS = (
-  t: Record<string, string>,
-): Record<AlertTone, { tone: string; on: string; edge: string }> => ({
-  neutral: { tone: t["foreground"]!, on: t["background"]!, edge: t["border-strong"]! },
-  info: { tone: t["info"]!, on: t["info-foreground"]!, edge: t["info"]! },
-  success: { tone: t["success"]!, on: t["success-foreground"]!, edge: t["success"]! },
-  warning: { tone: t["warning"]!, on: t["warning-foreground"]!, edge: t["warning"]! },
-  destructive: { tone: t["danger"]!, on: t["danger-foreground"]!, edge: t["danger"]! },
+const PAIRS = (t: Record<string, string>): Record<AlertTone, { tone: string; on: string }> => ({
+  neutral: { tone: t["foreground"]!, on: t["background"]! },
+  info: { tone: t["info"]!, on: t["info-foreground"]! },
+  success: { tone: t["success"]!, on: t["success-foreground"]! },
+  warning: { tone: t["warning"]!, on: t["warning-foreground"]! },
+  destructive: { tone: t["danger"]!, on: t["danger-foreground"]! },
 });
 
 describe("Alert contrast, in light and dark", () => {
@@ -375,20 +388,13 @@ describe("Alert contrast, in light and dark", () => {
   ] as const) {
     for (const tone of TONES) {
       const pair = PAIRS(t)[tone];
-      const page = parse(t["background"]!);
-      const wash = mix(pair.tone, tone === "neutral" ? 0.04 : 0.08, t["background"]!);
+      // `--ok-fill-1`: 5% of the text color over the page.
+      const wash = mix(t["foreground"]!, 0.05, t["background"]!);
 
       test(`${name} ${tone}, soft: text 4.5:1, description 4.5:1, icon 3:1`, () => {
         expect(ratio(parse(t["foreground"]!), wash)).toBeGreaterThanOrEqual(4.5);
         expect(ratio(parse(t["muted-foreground"]!), wash)).toBeGreaterThanOrEqual(4.5);
         expect(ratio(parse(pair.tone), wash)).toBeGreaterThanOrEqual(3);
-      });
-
-      test(`${name} ${tone}, outline: text 4.5:1, edge and icon 3:1 on the page`, () => {
-        expect(ratio(parse(t["foreground"]!), page)).toBeGreaterThanOrEqual(4.5);
-        expect(ratio(parse(t["muted-foreground"]!), page)).toBeGreaterThanOrEqual(4.5);
-        expect(ratio(parse(pair.edge), page)).toBeGreaterThanOrEqual(3);
-        expect(ratio(parse(pair.tone), page)).toBeGreaterThanOrEqual(3);
       });
 
       test(`${name} ${tone}, solid: the text and the icon on the fill are 4.5:1`, () => {

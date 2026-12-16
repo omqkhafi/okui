@@ -7,9 +7,9 @@ import { Button } from "@/components/okui/button";
 export default function AnnouncementBarComposeExample() {
   return (
     <div className="w-full overflow-hidden rounded-(--ok-radius-surface) border border-border">
-      <AnnouncementBar tone="info" variant="outline" label="Event">
+      <AnnouncementBar tone="info" label="Event">
         <AnnouncementBarMessage
-          badge={<Badge variant="outline">Live</Badge>}
+          badge={<Badge variant="secondary">Live</Badge>}
           countdown={{ to: "2030-01-01T00:00:00Z", label: "Starts in" }}
         >
           Join the launch event.{" "}

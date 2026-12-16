@@ -38,6 +38,7 @@ import { Icon } from "@/components/okui/icon";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { UserIcon } from "@/lib/okui/icons/user";
+import { TONE } from "@/lib/okui/tone";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -108,14 +109,14 @@ const avatarVariants = cva(
   [
     "group/avatar relative isolate inline-flex size-(--ok-avatar-size) shrink-0 select-none items-center justify-center",
     "ok-text ok-focus-ring rounded-(--ok-radius-avatar) bg-muted text-foreground",
-    // The faint edge sits over the image, so a photo with a light edge still has one.
-    "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-foreground/10",
+    // No edge is drawn; high contrast mode, which drops fills, gets one back.
+    "forced-colors:border",
     "[a&,button&]:cursor-pointer",
   ],
   {
     variants: {
       size: {
-        sm: "[--ok-avatar-size:var(--ok-avatar-sm)] text-[0.625rem]",
+        sm: "[--ok-avatar-size:var(--ok-avatar-sm)] text-2xs",
         default: "[--ok-avatar-size:var(--ok-avatar-md)] text-xs",
         lg: "[--ok-avatar-size:var(--ok-avatar-lg)] text-sm",
         xl: "[--ok-avatar-size:var(--ok-avatar-xl)] text-lg",
@@ -212,7 +213,7 @@ type AvatarImageProps = Omit<React.ComponentProps<typeof AvatarImagePrimitive>, 
 // image that is already there when the avatar first renders, which has nothing to change from.
 // The avatar's own fill stays behind it, so the fade never leaves a hole.
 const IMAGE =
-  "aspect-square size-full rounded-[inherit] object-cover transition-opacity duration-200 ease-(--ok-ease-out) motion-reduce:transition-none";
+  "aspect-square size-full rounded-[inherit] object-cover transition-opacity duration-(--ok-dur-base) ease-(--ok-ease-out) motion-reduce:transition-none";
 
 /** The photo. `alt` falls back to the avatar's `name`; pass `alt=""` when a name beside it says it. */
 function AvatarImage({ className, alt, ...props }: AvatarImageProps) {
@@ -307,7 +308,8 @@ function AvatarBadge({ className, label, ...props }: AvatarBadgeProps) {
       aria-label={label}
       aria-hidden={named ? undefined : true}
       className={cn(
-        "pointer-events-none absolute end-0 bottom-0 z-10 block size-2.5 rounded-full bg-success",
+        "pointer-events-none absolute end-0 bottom-0 z-(--ok-z-raised) block size-2.5 rounded-full",
+        TONE.success.fill,
         "group-data-[size=sm]/avatar:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=xl]/avatar:size-3.5",
         RING,
         className,
@@ -332,7 +334,7 @@ const PARTING = [
 
 // An avatar that joins a group after it has mounted grows in from 0.6. The group marks itself
 // once it is mounted, so the avatars that are there from the start do not play it on load.
-const ENTERING = "data-mounted:motion-safe:*:starting:scale-[0.6]";
+const ENTERING = "data-mounted:motion-safe:*:starting:scale-60";
 
 const groupVariants = cva(
   [
@@ -414,7 +416,7 @@ type AvatarGroupCountProps = Omit<
 const COUNT_BOX = [
   "ok-text relative isolate inline-flex size-(--ok-avatar-size) shrink-0 select-none items-center justify-center",
   "rounded-(--ok-radius-avatar) bg-muted text-xs font-medium text-foreground tabular-nums",
-  "group-data-[size=sm]/avatar-group:text-[0.625rem] group-data-[size=lg]/avatar-group:text-sm group-data-[size=xl]/avatar-group:text-lg",
+  "group-data-[size=sm]/avatar-group:text-2xs group-data-[size=lg]/avatar-group:text-sm group-data-[size=xl]/avatar-group:text-lg",
 ].join(" ");
 
 const numbers = new Intl.NumberFormat("en");
@@ -467,7 +469,7 @@ function AvatarGroupCount({
       onClick={onClick}
       className={cn(
         COUNT_BOX,
-        "ok-focus-ring cursor-pointer hover:bg-accent hover:text-accent-foreground",
+        "ok-focus-ring ok-hover cursor-pointer [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
         className,
       )}
       {...props}

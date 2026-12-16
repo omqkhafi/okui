@@ -6,7 +6,7 @@ export default function BadgeLinkExample() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Badge render={<a href="#changelog" />}>ما الجديد</Badge>
-      <Badge variant="outline" render={<a href="#docs" />}>
+      <Badge variant="secondary" render={<a href="#docs" />}>
         التوثيق
       </Badge>
       <Badge variant="link" render={<a href="#more" />}>

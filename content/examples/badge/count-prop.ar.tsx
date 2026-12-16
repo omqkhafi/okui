@@ -17,7 +17,7 @@ export default function BadgeCountPropExample() {
         <Badge count={count} animated variant="destructive" size="lg" />
         <Badge count={count} max={9} variant="secondary" />
         <Badge count={count} numerals="arabic" variant="info" appearance="soft" />
-        <Badge count={0} showZero variant="outline">
+        <Badge count={0} showZero variant="secondary">
           0
         </Badge>
       </div>

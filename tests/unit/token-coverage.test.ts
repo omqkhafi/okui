@@ -56,10 +56,6 @@ const READS = [
 
 const PUBLIC: { match: string; reason: string }[] = [
   {
-    match: "--ok-badge-*",
-    reason: "The badge height scale (sm, md, lg, xl). Badge takes it when it is reviewed (rule 2).",
-  },
-  {
     match: "--ok-fill-*",
     reason:
       "The fill steps 1 to 4 and the strong fill (rule 4), for a project's own parts and for components as they are reviewed.",
@@ -68,10 +64,6 @@ const PUBLIC: { match: string; reason: string }[] = [
     match: "--ok-surface-*",
     reason:
       "The four surfaces: sunken, page, raised, float. Components take them as they are reviewed.",
-  },
-  {
-    match: "--ok-space-inset-*",
-    reason: "Space inside a surface, by step. Components take them as they are reviewed.",
   },
   {
     match: "--ok-space-stack-*",

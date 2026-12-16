@@ -1,6 +1,6 @@
 ---
 title: Announcement Bar
-description: A slim bar for the whole site, above the header, with five tones and three looks that match Alert, three sizes, an icon, a badge, a call to action made by Button, a countdown, a close button that is remembered between visits without a flash, rotating announcements with Previous, Next and pause, a place in the page, sticky or fixed that keeps its space, and a motion that is only a fade under reduced motion.
+description: A slim bar for the whole site, above the header, with five tones and two fills that match Alert, three sizes, an icon, a badge, a call to action made by Button, a countdown, a close button that is remembered between visits without a flash, rotating announcements with Previous, Next and pause, a place in the page, sticky or fixed that keeps its space, and a motion that is only a fade under reduced motion.
 kind: component
 group: components
 order: 43
@@ -60,79 +60,6 @@ import { AnnouncementBar, AnnouncementBarMessage } from "@/components/okui/annou
 </AnnouncementBar>;
 ```
 
-## API reference {/* #api */}
-
-### AnnouncementBar {/* #api-bar */}
-
-The props of the bar. It also takes the props of a `div`.
-
-<PropsTable>
-
-| Prop             | Type                                                             | Default     | Description                                                                                                                            |
-| ---------------- | ---------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `messages`       | `Announcement[]`                                                 | none        | The announcements as data: `{ id, message, icon?, badge?, countdown?, action? }`. More than one rotate. Without it, give `children`.   |
-| `tone`           | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning: color and default icon. A neutral bar has no icon of its own.                                                             |
-| `variant`        | `"soft" \| "outline" \| "solid"`                                 | `"soft"`    | A wash of the tone, an edge on the page, or a fill. A neutral solid bar is the inverted one.                                           |
-| `size`           | `"sm" \| "default" \| "lg"`                                      | `"default"` | Text, padding and buttons. The bar is never shorter than its buttons.                                                                  |
-| `icon`           | `ReactNode \| false`                                             | the tone's  | An icon of your own, or `false` for none. An announcement can set its own.                                                             |
-| `inset`          | `boolean`                                                        | `false`     | A card with margins and the radius of surfaces, in place of an edge-to-edge bar.                                                       |
-| `position`       | `"static" \| "sticky" \| "fixed"`                                | `"static"`  | In the page, stuck to the edge of its scroll container, or pinned to the window with the space it leaves kept in the page.             |
-| `edge`           | `"top" \| "bottom"`                                              | `"top"`     | The edge of the page it sits on, and the side of its line.                                                                             |
-| `label`          | `string`                                                         | built in    | The name of the region, in the language of the page.                                                                                   |
-| `dismissible`    | `boolean`                                                        | `true`      | Shows the close button, at the inline-end.                                                                                             |
-| `closeLabel`     | `string`                                                         | built in    | The name of the close button.                                                                                                          |
-| `open`           | `boolean`                                                        | none        | Controls whether the bar is shown. A stored dismissal is ignored while it is set.                                                      |
-| `defaultOpen`    | `boolean`                                                        | `true`      | Whether an uncontrolled bar starts shown.                                                                                              |
-| `onOpenChange`   | `(open, details) => void`                                        | none        | Called with `false` when the close button is pressed, and with `true` when a stored dismissal is cleared. `details.source` says which. |
-| `storageKey`     | `string`                                                         | none        | Remembers a dismissal in `localStorage` under this key.                                                                                |
-| `version`        | `string \| number`                                               | none        | Which announcement is remembered. A different value is a new announcement, and the bar shows again.                                    |
-| `rememberFor`    | `number`                                                         | none        | How long a dismissal is remembered, in milliseconds. Without it, until the version changes.                                            |
-| `nonce`          | `string`                                                         | none        | The nonce of your content security policy, for the one inline script that hides a dismissed bar.                                       |
-| `index`          | `number`                                                         | none        | The shown announcement, from 0. Use it with `onIndexChange`.                                                                           |
-| `defaultIndex`   | `number`                                                         | `0`         | The announcement it starts on.                                                                                                         |
-| `onIndexChange`  | `(index: number) => void`                                        | none        | Called when rotation or the buttons change the announcement.                                                                           |
-| `interval`       | `number`                                                         | `6000`      | How long each announcement stays, in milliseconds.                                                                                     |
-| `autoPlay`       | `boolean`                                                        | `true`      | Rotates by itself. It never starts for a person who asks for reduced motion.                                                           |
-| `controls`       | `boolean`                                                        | `false`     | With more than one announcement: Previous, Next, a pause toggle and a line that shows the time left.                                   |
-| `onAction`       | `(announcement) => void`                                         | none        | Called when the call to action of an announcement in `messages` is pressed, after its own `onClick`.                                   |
-| `onCountdownEnd` | `(announcement) => void`                                         | none        | Called once when the countdown of an announcement in `messages` reaches zero.                                                          |
-| `className`      | `string`                                                         | none        | Classes for the bar.                                                                                                                   |
-
-</PropsTable>
-
-### An announcement {/* #api-announcement */}
-
-The shape of an item of `messages`, and the props of `AnnouncementBarMessage`, which takes the text as its children.
-
-<PropsTable>
-
-| Field       | Type                                                                            | Description                                                                                          |
-| ----------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `id`        | `string`                                                                        | Its key. Required in `messages`.                                                                     |
-| `message`   | `ReactNode`                                                                     | The text. Keep it to one short sentence.                                                             |
-| `icon`      | `ReactNode \| false`                                                            | Replaces the icon of the tone for this announcement, or removes it.                                  |
-| `badge`     | `ReactNode`                                                                     | A string is a Badge in the tone of the bar; any other node is shown as it is.                        |
-| `countdown` | `{ to: Date \| number \| string; label?: string }`                              | A live countdown to `to`, with the words before it. It leaves, with its label, when it reaches zero. |
-| `action`    | `{ label: ReactNode; href?: string; onClick?: (event) => void; target?; rel? }` | The call to action. With `href` it is a link, without it a button. Both are made by `Button`.        |
-
-</PropsTable>
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part                         | Props                                              | Description                                                                                                          |
-| ---------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `AnnouncementBarMessage`     | `icon`, `badge`, `countdown`, `action`, `children` | One announcement: icon, badge, text, countdown and action, in a row that wraps on a narrow bar.                      |
-| `AnnouncementBarCountdown`   | `to`, `label`, `onEnd`, `className`                | The countdown alone, for a layout of your own.                                                                       |
-| `clearAnnouncementDismissal` | `(storageKey: string) => void`                     | A function: forgets a remembered dismissal, so the bar with this key shows again, in this tab and on the next visit. |
-
-</PropsTable>
-
-### Styling {/* #api-styling */}
-
-The size sets `--ok-ab-px`, `--ok-ab-py`, `--ok-ab-btn` and `--ok-ab-icon` on the bar's frame, and the tone sets `--ok-ab-tone`, `--ok-ab-on` and `--ok-ab-edge`. Change them with a class on the bar. The UI SDK sets `data-playing` and `data-paused` on a rotating bar, and `data-active` on the shown announcement.
-
 ## Tones {/* #tones */}
 
 The tone is the meaning. The four statuses use the color pairs of the theme, and a neutral bar uses the text color on the page color, so a project's own theme changes them all. The tone also says its name to a screen reader before the text, so it is not carried by color alone.
@@ -141,7 +68,7 @@ The tone is the meaning. The four statuses use the color pairs of the theme, and
 
 ## Variants {/* #variants */}
 
-`soft` is a wash of the tone over the page, `outline` an edge on the page, and `solid` a fill with the paired text color on it. A neutral solid bar is the inverted bar: the text color as the surface. In every look the text is at 4.5:1 and the icon and the edge at 3:1, in light and dark.
+`soft` is a faint wash of the text color with the icon in the color of the tone, and `solid` a fill of the tone with the paired text color on it. A neutral solid bar is the inverted bar: the text color as the surface. Neither has a border or a shadow; high contrast mode draws an edge. In both the text is at 4.5:1 and the icon at 3:1, in light and dark.
 
 <ComponentPreview name="announcement-bar/variants" />
 
@@ -199,7 +126,7 @@ A transform on an ancestor makes `fixed` pin to that ancestor and not to the win
 
 ## Bottom edge {/* #bottom */}
 
-`edge="bottom"` puts the bar on the bottom edge of the page, with its line on the side that faces the content. A fixed one at the end of the page leaves its space there, so the last lines are never hidden under it.
+`edge="bottom"` puts the bar on the bottom edge of the page. A fixed one at the end of the page leaves its space there, so the last lines are never hidden under it.
 
 <ComponentPreview name="announcement-bar/bottom" />
 
@@ -217,12 +144,101 @@ A transform on an ancestor makes `fixed` pin to that ancestor and not to the win
 - The call to action is a real link when it has an `href`, and the close button, Previous, Next and the pause toggle are named by what they do. The pause toggle is named by what pressing it does.
 - Tab reaches the action, then the buttons. Focus inside a rotating bar stops it, and it does not start again until the person asks.
 - The countdown is a `timer` that is not a live region. Its spoken label changes only when a minute does.
-- The text is at 4.5:1 and the icon and the edge at 3:1, in light and dark, in every tone and look.
+- The text is at 4.5:1 and the icon at 3:1, in light and dark, in every tone and fill.
 - Under reduced motion the bar does not rotate by itself, its close is a fade with no change of height, and the countdown and the time line do not animate.
 
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the close button and the controls are at the left, the arrows of Previous, Next and the action turn, the slides start at the right and the keys swap, and the line that shows the time left fills from the right. A countdown keeps its digits in reading order inside the Arabic text.
+
+## API reference {/* #api */}
+
+### AnnouncementBar {/* #api-bar */}
+
+The props of the bar. It also takes the props of a `div`.
+
+<PropsTable>
+
+| Prop             | Type                                                             | Default     | Description                                                                                                                            |
+| ---------------- | ---------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `messages`       | `Announcement[]`                                                 | none        | The announcements as data: `{ id, message, icon?, badge?, countdown?, action? }`. More than one rotate. Without it, give `children`.   |
+| `tone`           | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning: color and default icon. A neutral bar has no icon of its own.                                                             |
+| `variant`        | `"soft" \| "solid"`                                              | `"soft"`    | A wash of the text color with the tone on the icon, or the tone as a fill. A neutral solid bar is the inverted one.                    |
+| `size`           | `"sm" \| "default" \| "lg"`                                      | `"default"` | Text, padding and buttons. The bar is never shorter than its buttons.                                                                  |
+| `icon`           | `ReactNode \| false`                                             | the tone's  | An icon of your own, or `false` for none. An announcement can set its own.                                                             |
+| `inset`          | `boolean`                                                        | `false`     | A card with margins and the radius of surfaces, in place of an edge-to-edge bar.                                                       |
+| `position`       | `"static" \| "sticky" \| "fixed"`                                | `"static"`  | In the page, stuck to the edge of its scroll container, or pinned to the window with the space it leaves kept in the page.             |
+| `edge`           | `"top" \| "bottom"`                                              | `"top"`     | The edge of the page it sits on.                                                                                                       |
+| `label`          | `string`                                                         | built in    | The name of the region, in the language of the page.                                                                                   |
+| `dismissible`    | `boolean`                                                        | `true`      | Shows the close button, at the inline-end.                                                                                             |
+| `closeLabel`     | `string`                                                         | built in    | The name of the close button.                                                                                                          |
+| `open`           | `boolean`                                                        | none        | Controls whether the bar is shown. A stored dismissal is ignored while it is set.                                                      |
+| `defaultOpen`    | `boolean`                                                        | `true`      | Whether an uncontrolled bar starts shown.                                                                                              |
+| `onOpenChange`   | `(open, details) => void`                                        | none        | Called with `false` when the close button is pressed, and with `true` when a stored dismissal is cleared. `details.source` says which. |
+| `storageKey`     | `string`                                                         | none        | Remembers a dismissal in `localStorage` under this key.                                                                                |
+| `version`        | `string \| number`                                               | none        | Which announcement is remembered. A different value is a new announcement, and the bar shows again.                                    |
+| `rememberFor`    | `number`                                                         | none        | How long a dismissal is remembered, in milliseconds. Without it, until the version changes.                                            |
+| `nonce`          | `string`                                                         | none        | The nonce of your content security policy, for the one inline script that hides a dismissed bar.                                       |
+| `index`          | `number`                                                         | none        | The shown announcement, from 0. Use it with `onIndexChange`.                                                                           |
+| `defaultIndex`   | `number`                                                         | `0`         | The announcement it starts on.                                                                                                         |
+| `onIndexChange`  | `(index: number) => void`                                        | none        | Called when rotation or the buttons change the announcement.                                                                           |
+| `interval`       | `number`                                                         | `6000`      | How long each announcement stays, in milliseconds.                                                                                     |
+| `autoPlay`       | `boolean`                                                        | `true`      | Rotates by itself. It never starts for a person who asks for reduced motion.                                                           |
+| `controls`       | `boolean`                                                        | `false`     | With more than one announcement: Previous, Next, a pause toggle and a line that shows the time left.                                   |
+| `onAction`       | `(announcement) => void`                                         | none        | Called when the call to action of an announcement in `messages` is pressed, after its own `onClick`.                                   |
+| `onCountdownEnd` | `(announcement) => void`                                         | none        | Called once when the countdown of an announcement in `messages` reaches zero.                                                          |
+| `className`      | `string`                                                         | none        | Classes for the bar.                                                                                                                   |
+
+</PropsTable>
+
+### An announcement {/* #api-announcement */}
+
+The shape of an item of `messages`, and the props of `AnnouncementBarMessage`, which takes the text as its children.
+
+<PropsTable>
+
+| Field       | Type                                                                            | Description                                                                                          |
+| ----------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `id`        | `string`                                                                        | Its key. Required in `messages`.                                                                     |
+| `message`   | `ReactNode`                                                                     | The text. Keep it to one short sentence.                                                             |
+| `icon`      | `ReactNode \| false`                                                            | Replaces the icon of the tone for this announcement, or removes it.                                  |
+| `badge`     | `ReactNode`                                                                     | A string is a Badge in the tone of the bar; any other node is shown as it is.                        |
+| `countdown` | `{ to: Date \| number \| string; label?: string }`                              | A live countdown to `to`, with the words before it. It leaves, with its label, when it reaches zero. |
+| `action`    | `{ label: ReactNode; href?: string; onClick?: (event) => void; target?; rel? }` | The call to action. With `href` it is a link, without it a button. Both are made by `Button`.        |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                         | Props                                              | Description                                                                                                          |
+| ---------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `AnnouncementBarMessage`     | `icon`, `badge`, `countdown`, `action`, `children` | One announcement: icon, badge, text, countdown and action, in a row that wraps on a narrow bar.                      |
+| `AnnouncementBarCountdown`   | `to`, `label`, `onEnd`, `className`                | The countdown alone, for a layout of your own.                                                                       |
+| `clearAnnouncementDismissal` | `(storageKey: string) => void`                     | A function: forgets a remembered dismissal, so the bar with this key shows again, in this tab and on the next visit. |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+The size sets the variables below on the bar's frame, each read from a token of the system. Change them with a class on the bar. The UI SDK sets `data-playing` and `data-paused` on a rotating bar, and `data-active` on the shown announcement.
+
+<PropsTable>
+
+| Variable                      | Type     | Default (`sm` / `default` / `lg`)                                                       | Description                                                                                 |
+| ----------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `--ok-announcement-bar-px`    | `length` | `var(--ok-space-inset-sm)` / `var(--ok-space-inset-md)` / `var(--ok-space-inset-lg)`    | The space at the inline sides.                                                              |
+| `--ok-announcement-bar-py`    | `length` | `var(--ok-space-stack-xs)` / `var(--ok-space-stack-xs)` / `var(--ok-space-stack-sm)`    | The space above and below.                                                                  |
+| `--ok-announcement-bar-btn`   | `length` | `var(--ok-control-xs)` / `var(--ok-control-sm)` / `var(--ok-control-md)`                | The width and height of the buttons at the end.                                             |
+| `--ok-announcement-bar-min`   | `length` | `calc(btn + py * 2)`                                                                    | The least height: a button and the padding, so a button appearing never changes the height. |
+| `--ok-announcement-bar-icon`  | `length` | `var(--ok-control-sm-icon)` / `var(--ok-control-md-icon)` / `var(--ok-control-xl-icon)` | The size of the icon.                                                                       |
+| `--ok-announcement-bar-d`     | `number` | `0`, `1` when `dismissible`                                                             | Whether the close button takes a place in the end gutter.                                   |
+| `--ok-announcement-bar-c`     | `number` | `0`, `1` with `controls` (`3` from `sm` up)                                             | How many of the paging and pause buttons take a place in the end gutter.                    |
+| `--ok-announcement-bar-end`   | `length` | `px + (d + c) * (btn + var(--ok-space-stack-xs))`                                       | The gutter at the end that holds those buttons.                                             |
+| `--ok-announcement-bar-start` | `length` | `px`, and `end` from `sm` up                                                            | The gutter at the start. A wide bar mirrors the end gutter, so the message is centered.     |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

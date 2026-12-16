@@ -6,7 +6,6 @@ export default function BadgeVariantsExample() {
       <Badge>افتراضية</Badge>
       <Badge variant="secondary">ثانوية</Badge>
       <Badge variant="destructive">حذف</Badge>
-      <Badge variant="outline">بإطار</Badge>
       <Badge variant="ghost">بلا تعبئة</Badge>
       <Badge variant="link">رابط</Badge>
     </div>

@@ -7,11 +7,11 @@ export default function AlertIconExample() {
     <div className="flex w-xl max-w-full flex-col gap-3">
       <Alert tone="info" icon={<Icon icon={BellRingIcon} />}>
         <AlertTitle>An icon of your own</AlertTitle>
-        <AlertDescription>The tone still colors the edge and the wash.</AlertDescription>
+        <AlertDescription>A screen reader still hears the tone.</AlertDescription>
       </Alert>
       <Alert tone="info" icon={false}>
         <AlertTitle>No icon</AlertTitle>
-        <AlertDescription>The tone still colors the edge and the wash.</AlertDescription>
+        <AlertDescription>A screen reader still hears the tone.</AlertDescription>
       </Alert>
       <Alert tone="info" iconAlign="center">
         <AlertTitle>Icon in the middle</AlertTitle>

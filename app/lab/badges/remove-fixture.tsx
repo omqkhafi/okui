@@ -44,7 +44,7 @@ export function RemoveFixture() {
         </Badge>
       ))}
       <Badge
-        variant="outline"
+        variant="secondary"
         onRemove={() => {}}
         removeLabel="Clear filter"
         data-testid="remove-own"

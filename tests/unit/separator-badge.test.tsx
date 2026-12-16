@@ -13,6 +13,7 @@ import {
 } from "../../registry/okui/components/badge";
 import { Separator, SEPARATOR_DECORATIVE } from "../../registry/okui/components/separator";
 import { ar, en } from "../../registry/okui/lib/messages";
+import { TONE } from "../../registry/okui/lib/tone";
 import { root } from "./helpers/files";
 
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -155,12 +156,11 @@ describe("Badge on the server", () => {
     expect(html).not.toContain("aria-live");
   });
 
-  test("has nine variants, and the sizes are 16, 20, 24 and 28 px", () => {
+  test("has eight variants, and the heights are the badge tokens", () => {
     for (const variant of [
       "default",
       "secondary",
       "destructive",
-      "outline",
       "ghost",
       "link",
       "success",
@@ -169,25 +169,49 @@ describe("Badge on the server", () => {
     ] as const) {
       expect(server(<Badge variant={variant}>x</Badge>)).toContain(`data-variant="${variant}"`);
     }
-    expect(badgeVariants({ size: "sm" })).toContain("h-4");
-    expect(badgeVariants({ size: "default" })).toContain("h-5");
-    expect(badgeVariants({ size: "lg" })).toContain("h-6");
-    expect(badgeVariants({ size: "xl" })).toContain("h-7");
+    expect(badgeVariants({ size: "sm" })).toContain("h-(--ok-badge-sm)");
+    expect(badgeVariants({ size: "default" })).toContain("h-(--ok-badge-md)");
+    expect(badgeVariants({ size: "lg" })).toContain("h-(--ok-badge-lg)");
+    expect(badgeVariants({ size: "xl" })).toContain("h-(--ok-badge-xl)");
+    // The smallest badge is set in the smallest step of the type scale.
+    expect(badgeVariants({ size: "sm" })).toContain("text-2xs");
+    expect(badgeVariants({ size: "sm" })).not.toMatch(/text-\[/);
   });
 
-  test("the statuses use the status token pairs, and destructive uses the danger pair", () => {
-    const pair = (variant: "success" | "warning" | "info" | "destructive", token: string) => {
-      const classes = badgeVariants({ variant });
-      expect(classes).toContain(`[--ok-badge-tone:var(--${token})]`);
-      expect(classes).toContain(`[--ok-badge-on:var(--${token}-foreground)]`);
-      // The solid appearance is the tone as a fill with its paired text on it.
-      expect(classes).toContain("bg-(color:--ok-badge-tone)");
-      expect(classes).toContain("text-(color:--ok-badge-on)");
-    };
-    pair("success", "success");
-    pair("warning", "warning");
-    pair("info", "info");
-    pair("destructive", "danger");
+  test("a badge is flat: no border and no shadow in any variant, size or appearance", () => {
+    for (const variant of [
+      "default",
+      "secondary",
+      "destructive",
+      "ghost",
+      "link",
+      "success",
+      "warning",
+      "info",
+    ] as const) {
+      for (const appearance of ["solid", "soft"] as const) {
+        const classes = badgeVariants({ variant, appearance }).split(" ");
+        // The edge comes back in high contrast mode only.
+        expect(classes.filter((c) => /^(border|shadow)(-|$)/.test(c))).toEqual([]);
+        // No mix and no opacity on a color (`bg-info/10`); a fill is a step or a role.
+        expect(classes.filter((c) => /color-mix|^[a-z-]+\/\d+$/.test(c))).toEqual([]);
+      }
+    }
+    expect(badgeVariants()).not.toMatch(/outline-(?!transparent)\w/);
+  });
+
+  test("the statuses are the tone recipe, and destructive is the danger role", () => {
+    for (const variant of ["success", "warning", "info", "destructive"] as const) {
+      // Solid is the tone as a fill with its paired text on it, soft a fill step with the tone as ink.
+      for (const part of TONE[variant].solid.split(" ")) {
+        expect(badgeVariants({ variant }).split(" ")).toContain(part);
+      }
+      for (const part of TONE[variant].soft.split(" ")) {
+        expect(badgeVariants({ variant, appearance: "soft" }).split(" ")).toContain(part);
+      }
+    }
+    expect(badgeVariants({ variant: "destructive" })).toContain("bg-danger text-danger-foreground");
+    expect(badgeVariants({ variant: "destructive", appearance: "soft" })).toContain("text-danger");
   });
 
   test("the radius is the badge token, and a className radius replaces it", () => {
@@ -197,22 +221,33 @@ describe("Badge on the server", () => {
     expect(html).not.toContain("rounded-(--ok-radius-badge)");
   });
 
-  test("only a link is hovered, and focus is always the ring", () => {
-    const classes = badgeVariants({ variant: "default" });
-    expect(classes).toContain("[a&]:hover:");
-    expect(classes).toContain("ok-focus-ring");
-    // No unconditional hover rule: every hover class is behind the link selector.
-    for (const part of badgeVariants({ variant: "ghost" }).split(" ")) {
-      if (part.includes("hover:")) expect(part).toContain("[a&]:");
+  test("only a link is hovered, by the overlay, and focus is always the ring", () => {
+    expect(badgeVariants({ variant: "default" })).toContain("ok-focus-ring");
+    // A badge answers a pointer only when it is a link (`render`): the overlay, never a new fill.
+    for (const variant of ["default", "secondary", "ghost", "success"] as const) {
+      expect(badgeVariants({ variant }).split(" ")).not.toContain("ok-hover");
+      expect(badgeVariants({ variant, interactive: true }).split(" ")).toContain("ok-hover");
+      expect(badgeVariants({ variant, interactive: true })).not.toMatch(/hover:bg-|hover:text-/);
     }
     expect(badgeVariants({ variant: "link" })).toContain("[a&]:hover:underline");
+    expect(server(<Badge>x</Badge>)).not.toMatch(/[\s"]ok-hover[\s"]/);
+    expect(server(<Badge render={<a href="https://example.com/x" />}>x</Badge>)).toMatch(
+      /[\s"]ok-hover[\s"]/,
+    );
   });
 
-  test("icons are spaced by logical padding and sized 12 px", () => {
+  test("icons are spaced by logical padding and sized by the badge's icon token", () => {
     const classes = badgeVariants();
     expect(classes).toContain("has-data-[icon=inline-start]:ps-1.5");
     expect(classes).toContain("has-data-[icon=inline-end]:pe-1.5");
-    expect(classes).toContain("[&_svg:not([class*='size-'])]:size-3");
+    expect(classes).toContain("[&_svg:not([class*='size-'])]:size-(--ok-badge-icon)");
+    // The gap and the icon come from the control bundle: xs for the three small sizes, md for xl.
+    for (const size of ["sm", "default", "lg"] as const) {
+      expect(badgeVariants({ size })).toContain("[--ok-badge-icon:var(--ok-control-xs-icon)]");
+      expect(badgeVariants({ size })).toContain("[--ok-badge-gap:var(--ok-control-xs-gap)]");
+    }
+    expect(badgeVariants({ size: "xl" })).toContain("[--ok-badge-icon:var(--ok-control-md-icon)]");
+    expect(badgeVariants({ size: "xl" })).toContain("[--ok-badge-gap:var(--ok-control-md-gap)]");
   });
 
   test("Arabic typography: the shared rule, and no tracking", () => {
@@ -240,14 +275,14 @@ describe("Badge on the server", () => {
 
   test("render makes a link that keeps the badge's attributes", () => {
     const html = server(
-      <Badge variant="outline" render={<a href="https://example.com/next" />}>
+      <Badge variant="secondary" render={<a href="https://example.com/next" />}>
         Next
       </Badge>,
     );
     expect(html).toMatch(/^<a /);
     expect(html).toContain('href="https://example.com/next"');
     expect(html).toContain('data-slot="badge"');
-    expect(html).toContain('data-variant="outline"');
+    expect(html).toContain('data-variant="secondary"');
     expect(html).toContain(">Next</a>");
   });
 
@@ -280,22 +315,21 @@ describe("Badge appearances, colors, dot, count and remove", () => {
     expect(html).not.toContain('data-slot="badge-remove"');
   });
 
-  test("soft and outline redraw the five tones from the tone, and the rest ignore them", () => {
+  test("soft redraws the five colors as a fill step with the color as text, and the rest ignore it", () => {
     for (const variant of TONES) {
-      const soft = badgeVariants({ variant, appearance: "soft" });
-      expect(soft).toContain("color-mix(in_oklab,var(--ok-badge-tone)_14%,var(--background))");
-      expect(soft).toContain("text-(color:--ok-badge-ink)");
-      expect(soft).toContain("[--ok-badge-dot:var(--ok-badge-tone)]");
-      const outline = badgeVariants({ variant, appearance: "outline" });
-      expect(outline).toContain("border-(color:--ok-badge-tone)");
-      expect(outline).toContain("bg-transparent");
+      const soft = badgeVariants({ variant, appearance: "soft" }).split(" ");
+      expect(soft).toContain("bg-(--ok-fill-1)");
+      expect(
+        soft.filter((c) => /^text-(primary|danger|success|warning|info)$/.test(c)),
+      ).toHaveLength(1);
+      expect(soft).not.toContain("bg-primary");
     }
-    for (const variant of ["secondary", "outline", "ghost", "link"] as const) {
+    for (const variant of ["secondary", "ghost", "link"] as const) {
       expect(badgeVariants({ variant, appearance: "soft" })).toBe(badgeVariants({ variant }));
     }
   });
 
-  test("a categorical color replaces the tone, from the info pair, in every appearance", () => {
+  test("a categorical color replaces the variant's color, from the info pair, in every appearance", () => {
     for (const color of ["teal", "sky", "violet", "orchid", "rose", "amber"] as const) {
       const html = server(
         <Badge color={color} appearance="soft">
@@ -303,13 +337,18 @@ describe("Badge appearances, colors, dot, count and remove", () => {
         </Badge>,
       );
       expect(html).toContain(`data-color="${color}"`);
-      expect(html).toContain("[--ok-badge-tone:oklch(from_var(--info)_l_c_");
-      // The color wins over the tone of the variant it replaces.
-      expect(html.match(/--ok-badge-tone:/g)).toHaveLength(1);
+      expect(html).toContain("[--ok-badge-hue:oklch(from_var(--info)_l_c_");
+      // A soft one writes in the hue on a fill step; the fill of the variant it replaces is gone.
+      expect(html).toContain("text-(color:--ok-badge-hue)");
+      expect(html).not.toContain("bg-primary");
+      expect(html.match(/--ok-badge-hue:/g)).toHaveLength(1);
     }
+    const solid = server(<Badge color="teal">x</Badge>);
+    expect(solid).toContain("bg-(color:--ok-badge-hue) text-info-foreground");
+    expect(solid).not.toContain("bg-primary");
   });
 
-  test("a dot is a round mark that the tone colors, and pulse adds a ring that motion can still", () => {
+  test("a dot is a round mark in the color of the text, and pulse adds a ring that motion can still", () => {
     const html = server(
       <Badge dot pulse variant="success">
         Online
@@ -326,7 +365,7 @@ describe("Badge appearances, colors, dot, count and remove", () => {
   test("a dot with no text is the whole badge, a circle with the tone as its fill", () => {
     const html = server(<Badge dot pulse variant="warning" aria-label="Delayed" />);
     expect(html).toContain("rounded-(--ok-radius-full)");
-    expect(html).toContain("bg-(color:--ok-badge-tone)");
+    expect(html).toContain("bg-warning");
     expect(html).toContain('data-slot="badge-pulse"');
     expect(html).not.toContain('data-slot="badge-dot"');
     expect(html).toContain('aria-label="Delayed"');

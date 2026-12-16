@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 const members = [
   { name: "Ada Lovelace", email: "ada@example.com", role: "Owner", variant: "default" },
   { name: "Grace Hopper", email: "grace@example.com", role: "Admin", variant: "secondary" },
-  { name: "Linus Torvalds", email: "linus@example.com", role: "Member", variant: "outline" },
+  { name: "Linus Torvalds", email: "linus@example.com", role: "Member", variant: "ghost" },
   { name: "Margaret Hamilton", email: "margaret@example.com", role: "Invited", variant: "warning" },
 ] as const;
 

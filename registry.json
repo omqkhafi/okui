@@ -79,6 +79,11 @@
           "target": "lib/okui/control.ts"
         },
         {
+          "path": "registry/okui/lib/tone.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/tone.ts"
+        },
+        {
           "path": "registry/okui/lib/choice.ts",
           "type": "registry:lib",
           "target": "lib/okui/choice.ts"

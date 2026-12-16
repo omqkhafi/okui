@@ -14,13 +14,13 @@ describe("Marker", () => {
     expect(out).toContain('data-slot="marker"');
     expect(out).toContain('data-variant="default"');
     expect(out).not.toContain("role=");
-    expect(out).not.toContain("bg-secondary");
+    expect(out).not.toContain("bg-(--ok-fill-2)");
   });
 
   test("soft puts the words on a fill", () => {
     const out = html(<Marker variant="soft">New messages</Marker>);
     expect(out).toContain('data-variant="soft"');
-    expect(out).toContain("bg-secondary");
+    expect(out).toContain("bg-(--ok-fill-2)");
   });
 
   test("a separator is a divider with the words in the line", () => {
@@ -28,7 +28,7 @@ describe("Marker", () => {
     expect(out).toContain('data-variant="separator"');
     expect(out.match(/h-px/g)?.length).toBe(2);
     expect(out).toContain("Today");
-    expect(out).not.toContain("bg-secondary");
+    expect(out).not.toContain("bg-(--ok-fill-2)");
   });
 
   test("align moves the words along the line, and in a separator the lines", () => {

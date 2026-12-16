@@ -13,7 +13,7 @@ function focusField(name: string) {
 export default function AlertContextFormExample() {
   return (
     <form className="flex w-sm max-w-full flex-col gap-4" noValidate>
-      <Alert tone="destructive" variant="outline">
+      <Alert tone="destructive">
         <AlertTitle>حقلان يحتاجان انتباهك</AlertTitle>
         <AlertDescription>
           <ul>

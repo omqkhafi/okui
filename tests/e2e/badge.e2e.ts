@@ -11,7 +11,6 @@ const VARIANTS = [
   "default",
   "secondary",
   "destructive",
-  "outline",
   "ghost",
   "link",
   "success",
@@ -69,17 +68,21 @@ test.describe("badge: variants and statuses", () => {
       }
     });
 
-    test(`an outline badge has an edge of at least 3:1 against the page, in ${theme}`, async ({
+    test(`a badge is flat: no border and no shadow in any variant, in ${theme}`, async ({
       page,
     }) => {
       await fixtures(page, "ltr", theme);
-      const outline = badge(page, "variant-outline");
-      const edge = await toRgba(page, await style(outline, "border-top-color"));
-      const pageFill = await toRgba(
-        page,
-        await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
-      );
-      expect(contrast(edge, pageFill)).toBeGreaterThanOrEqual(3);
+      for (const variant of VARIANTS) {
+        const target = badge(page, `variant-${variant}`);
+        expect({ variant, border: await px(target, "border-top-width") }).toEqual({
+          variant,
+          border: 0,
+        });
+        expect({ variant, shadow: await style(target, "box-shadow") }).toEqual({
+          variant,
+          shadow: "none",
+        });
+      }
     });
   }
 
@@ -372,12 +375,12 @@ test.describe("badge: link", () => {
 });
 
 const TONES = ["default", "destructive", "success", "warning", "info"] as const;
-const APPEARANCES = ["solid", "soft", "outline"] as const;
+const APPEARANCES = ["solid", "soft"] as const;
 const COLORS = ["teal", "sky", "violet", "orchid", "rose", "amber"] as const;
 
 test.describe("badge: appearances and colors", () => {
   for (const theme of ["light", "dark"] as const) {
-    test(`every tone and color in every appearance has text of 4.5:1 and an edge of 3:1, in ${theme}`, async ({
+    test(`every tone and color in every appearance has text of 4.5:1, in ${theme}`, async ({
       page,
     }) => {
       await fixtures(page, "ltr", theme);
@@ -389,10 +392,6 @@ test.describe("badge: appearances and colors", () => {
           COLORS.map((color) => `color-${appearance}-${color}`),
         ),
       ];
-      const pageFill = await toRgba(
-        page,
-        await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
-      );
       for (const id of ids) {
         const target = badge(page, id);
         const text = await toRgba(page, await style(target, "color"));
@@ -400,16 +399,11 @@ test.describe("badge: appearances and colors", () => {
         expect({ id, theme, ok: ratio >= 4.5, ratio: ratio.toFixed(2) }).toMatchObject({
           ok: true,
         });
-        if (id.includes("-outline-")) {
-          const edge = await toRgba(page, await style(target, "border-top-color"));
-          const edgeRatio = contrast(over(edge, pageFill), pageFill);
-          expect({ id, theme, ok: edgeRatio >= 3 }).toMatchObject({ ok: true });
-        }
       }
     });
   }
 
-  test("a soft badge is a wash, an outline badge has no fill, and a solid one is unchanged", async ({
+  test("a soft badge is a step of the fill with the tone as its text, and a solid one is the tone", async ({
     page,
   }) => {
     await fixtures(page);
@@ -418,10 +412,16 @@ test.describe("badge: appearances and colors", () => {
     expect(soft).not.toEqual(solid);
     // The wash is much lighter than the fill in a light page.
     expect(soft[0]! + soft[1]! + soft[2]!).toBeGreaterThan(solid[0]! + solid[1]! + solid[2]!);
-    expect(await style(badge(page, "appearance-outline-success"), "background-color")).toBe(
-      "rgba(0, 0, 0, 0)",
+    // The soft fill is the text color's wash, the same for every tone; the tone is the ink.
+    expect(await style(badge(page, "appearance-soft-success"), "background-color")).toBe(
+      await style(badge(page, "appearance-soft-info"), "background-color"),
     );
-    expect(await px(badge(page, "appearance-outline-success"), "border-top-width")).toBe(1);
+    expect(await style(badge(page, "appearance-soft-success"), "color")).not.toBe(
+      await style(badge(page, "appearance-soft-info"), "color"),
+    );
+    for (const id of ["appearance-soft-success", "appearance-solid-success"]) {
+      expect(await px(badge(page, id), "border-top-width"), id).toBe(0);
+    }
   });
 
   test("a color is a different hue on the same lightness as the info pair", async ({ page }) => {
@@ -458,7 +458,7 @@ test.describe("badge: sizes, dot, count, remove, truncate and overlay", () => {
     expect(await style(dot, "background-color")).toBe(
       await style(badge(page, "dot-soft").locator("[data-slot=badge-dot]"), "background-color"),
     );
-    expect((await rect(badge(page, "dot-only-sm"))).width).toBe(7);
+    expect((await rect(badge(page, "dot-only-sm"))).width).toBe(8);
     expect((await rect(badge(page, "dot-only-xl"))).width).toBe(10);
     // The dot beside text is 6 px, hidden from assistive technology.
     const inner = badge(page, "dot-soft").locator("[data-slot=badge-dot]");
@@ -493,12 +493,12 @@ test.describe("badge: sizes, dot, count, remove, truncate and overlay", () => {
         await rect(end.locator("[data-icon=inline-end]")),
         await rect(end),
       ];
-      // 6 px of padding and the 1 px edge, on the side the flow of the page names.
+      // 6 px of padding, and no edge, on the side the flow of the page names.
       const before =
         dir === "ltr" ? startIcon.left - startBox.left : startBox.right - startIcon.right;
       const after = dir === "ltr" ? endBox.right - endIcon.right : endIcon.left - endBox.left;
-      expect(Math.round(before)).toBe(7);
-      expect(Math.round(after)).toBe(7);
+      expect(Math.round(before)).toBe(6);
+      expect(Math.round(after)).toBe(6);
     }
   });
 

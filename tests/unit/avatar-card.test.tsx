@@ -217,7 +217,7 @@ describe("Avatar on the server", () => {
     );
     expect(html).toContain('<img alt="Ada"');
     expect(html).toContain("transition-opacity");
-    expect(html).toContain("duration-200");
+    expect(html).toContain("duration-(--ok-dur-base)");
     expect(html).toContain("motion-reduce:transition-none");
     expect(html).toContain('data-loading-status="idle"');
   });
@@ -334,7 +334,7 @@ describe("AvatarGroup", () => {
 
   test("entering avatars start from 0.6 in a starting style, once the group is mounted", () => {
     const html = server(<AvatarGroup aria-label="Team" />);
-    expect(html).toContain("data-mounted:motion-safe:*:starting:scale-[0.6]");
+    expect(html).toContain("data-mounted:motion-safe:*:starting:scale-60");
     expect(html).toContain("*:transition-[translate,scale]");
     expect(html).toContain("*:duration-(--ok-dur-swap-in)");
     // Not mounted on the server: the entrance is for avatars that arrive later.

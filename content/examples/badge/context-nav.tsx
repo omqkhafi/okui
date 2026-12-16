@@ -31,7 +31,7 @@ export default function BadgeContextNavExample() {
       <Button variant="ghost" className="justify-start">
         <Icon icon={FolderIcon} data-icon="inline-start" />
         Drafts
-        <Badge variant="outline" className="ms-auto">
+        <Badge variant="secondary" className="ms-auto">
           2
         </Badge>
       </Button>

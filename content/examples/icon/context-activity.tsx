@@ -51,7 +51,7 @@ export default function IconContextActivityExample() {
                 <span className="text-sm font-medium">{event.title}</span>
                 <span className="text-sm text-muted-foreground">{event.detail}</span>
               </div>
-              <Badge variant="outline">{event.time}</Badge>
+              <Badge variant="secondary">{event.time}</Badge>
             </li>
           ))}
         </ul>

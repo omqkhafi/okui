@@ -8,7 +8,7 @@ export default function BadgeCountExample() {
       <Badge>+3</Badge>
       <Badge variant="secondary">{12}</Badge>
       <Badge variant="secondary">99+</Badge>
-      <Badge variant="outline">
+      <Badge variant="secondary">
         غير مقروء <BadgeCount>+3</BadgeCount>
       </Badge>
     </div>

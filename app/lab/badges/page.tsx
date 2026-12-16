@@ -23,7 +23,6 @@ const VARIANTS = [
   "default",
   "secondary",
   "destructive",
-  "outline",
   "ghost",
   "link",
   "success",
@@ -32,7 +31,7 @@ const VARIANTS = [
 ] as const;
 
 const TONES = ["default", "destructive", "success", "warning", "info"] as const;
-const APPEARANCES = ["solid", "soft", "outline"] as const;
+const APPEARANCES = ["solid", "soft"] as const;
 const COLORS: BadgeColor[] = ["teal", "sky", "violet", "orchid", "rose", "amber"];
 
 // A page of static badges for the browser specs. It is a fixture, not a demo, and it has no
@@ -62,10 +61,10 @@ export default function Page() {
           <Badge variant="secondary" size="lg" data-testid="size-lg-ar" lang="ar">
             شارة كبيرة
           </Badge>
-          <Badge variant="outline" data-testid="caps-default">
+          <Badge variant="secondary" data-testid="caps-default">
             HEH
           </Badge>
-          <Badge variant="outline" size="lg" data-testid="caps-lg">
+          <Badge variant="secondary" size="lg" data-testid="caps-lg">
             HEH
           </Badge>
           <Badge variant="success" data-testid="size-default-ar-marks" lang="ar">
@@ -123,10 +122,10 @@ export default function Page() {
           <Badge variant="secondary" data-testid="count-more">
             99+
           </Badge>
-          <Badge variant="outline" data-testid="count-inside">
+          <Badge variant="secondary" data-testid="count-inside">
             Unread <BadgeCount>+3</BadgeCount>
           </Badge>
-          <Badge variant="outline" data-testid="not-a-count">
+          <Badge variant="secondary" data-testid="not-a-count">
             3 new
           </Badge>
         </section>

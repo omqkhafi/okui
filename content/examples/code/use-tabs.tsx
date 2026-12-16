@@ -8,7 +8,7 @@ import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 
 const FILES = {
   "button.tsx": `<Button variant="secondary">Save changes</Button>`,
-  "badge.tsx": `<Badge variant="outline">New</Badge>`,
+  "badge.tsx": `<Badge variant="secondary">New</Badge>`,
   "kbd.tsx": `<Kbd>Ctrl K</Kbd>`,
 } as const;
 

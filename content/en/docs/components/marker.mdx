@@ -37,22 +37,6 @@ import { Marker } from "@/components/okui/marker";
 <Marker variant="separator">Today</Marker>;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop      | Type                                                   | Default     | Description                                                               |
-| --------- | ------------------------------------------------------ | ----------- | ------------------------------------------------------------------------- |
-| `variant` | `"default" \| "soft" \| "separator"`                   | `"default"` | A quiet line, the same on a soft fill, or a divider with the words in it. |
-| `tone`    | `"default" \| "success" \| "warning" \| "destructive"` | `"default"` | Colors the icon only. The words say what it means.                        |
-| `icon`    | OKUI icon or element                                   | none        | Drawn before the words. Not drawn in a separator.                         |
-| `live`    | `boolean`                                              | `false`     | Announces it as a status when it is added.                                |
-| `align`   | `"start" \| "center" \| "end"`                         | `"center"`  | Where it sits in the line, in the writing direction.                      |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 A quiet note, a note on a soft fill, and a divider with words in it.
@@ -81,6 +65,22 @@ Markers sit between messages. The two added by the button are `live`: a screen r
 ## RTL {/* #rtl */}
 
 `start` and `end` follow the page's direction, the words follow the direction of their own text, and the lines of a separator run to each side of them in either direction.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop      | Type                                                   | Default     | Description                                                               |
+| --------- | ------------------------------------------------------ | ----------- | ------------------------------------------------------------------------- |
+| `variant` | `"default" \| "soft" \| "separator"`                   | `"default"` | A quiet line, the same on a soft fill, or a divider with the words in it. |
+| `tone`    | `"default" \| "success" \| "warning" \| "destructive"` | `"default"` | Colors the icon only. The words say what it means.                        |
+| `icon`    | OKUI icon or element                                   | none        | Drawn before the words. Not drawn in a separator.                         |
+| `live`    | `boolean`                                              | `false`     | Announces it as a status when it is added.                                |
+| `align`   | `"start" \| "center" \| "end"`                         | `"center"`  | Where it sits in the line, in the writing direction.                      |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

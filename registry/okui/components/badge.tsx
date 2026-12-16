@@ -34,6 +34,7 @@ import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import { TONE } from "@/lib/okui/tone";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -41,25 +42,36 @@ import { cn } from "@/lib/utils";
 // animated badge renders, so a page of static badges does not carry any of it.
 const BadgeAnimated = React.lazy(() => import("./badge-animated"));
 
-// Link hover is one rule for the variants that have a fill or an edge: a faint overlay of the text
-// color. It applies to an anchor only, so a badge that is not a link never answers a pointer.
-const HOVER =
-  "[a&]:hover:[background-image:linear-gradient(var(--ok-hover-overlay),var(--ok-hover-overlay))]";
+// A badge is flat in every variant: no border, no shadow. A fill and its ink tell the variants apart,
+// and a status says itself with the tone recipe (`lib/tone.ts`), soft or solid. A badge that is a
+// link washes on hover and deepens on press, like every control (`ok-hover`).
 
-// Every variant names its tone in `--ok-badge-tone`, which the soft and outline appearances, the status
-// dot and a dot-only badge read. The five that are a color (`default` and the four statuses) also
-// name the text that sits on that color in `--ok-badge-on`.
-const FILL = "bg-(color:--ok-badge-tone) text-(color:--ok-badge-on)";
+// Component tokens (rule 13), declared once here and written in full so Tailwind finds each class.
+// The gap and the icon of a badge are the control bundle's: `xs` at `sm`, `default` and `lg`, `md` at
+// `xl`. The dot is half the icon. `--ok-spinner-size` follows the icon, so a loader in a badge fits.
+const TOKENS = {
+  sm: "h-(--ok-badge-sm) px-1.5 text-2xs [--ok-badge-gap:var(--ok-control-xs-gap)] [--ok-badge-icon:var(--ok-control-xs-icon)] has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 has-data-[slot=badge-dot]:ps-1",
+  default:
+    "h-(--ok-badge-md) px-2 text-xs [--ok-badge-gap:var(--ok-control-xs-gap)] [--ok-badge-icon:var(--ok-control-xs-icon)]",
+  lg: "h-(--ok-badge-lg) px-2.5 text-xs [--ok-badge-gap:var(--ok-control-xs-gap)] [--ok-badge-icon:var(--ok-control-xs-icon)]",
+  xl: "h-(--ok-badge-xl) px-3 text-sm [--ok-badge-gap:var(--ok-control-md-gap)] [--ok-badge-icon:var(--ok-control-md-icon)] has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 has-data-[slot=badge-dot]:ps-2",
+} as const;
+
+// A pale fill (soft, secondary, ghost) takes the quiet pair of overlays, which a full wash turns grey.
+const QUIET =
+  "[--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]";
+
+// The four variants that are a status, and the one that is the project's own color. Each is a solid
+// fill with its paired text, or a soft fill with the tone as its text.
+const STATUS_VARIANTS = ["destructive", "success", "warning", "info"] as const;
 
 const badgeVariants = cva(
   [
     "group/badge inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap",
-    "rounded-(--ok-radius-badge) border border-transparent bg-clip-padding font-medium ok-text ok-focus-ring",
-    "gap-(--ok-badge-gap) [--ok-badge-gap:0.25rem] [--ok-spinner-size:0.75rem]",
-    // The dot is the tone of the badge on a wash or an edge, and the color of the text on a fill.
-    "[--ok-badge-dot:currentColor]",
-    // Icons are 12 px unless they set their own size, and never take the pointer.
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
+    "rounded-(--ok-radius-badge) font-medium ok-text ok-focus-ring",
+    "gap-(--ok-badge-gap) [--ok-spinner-size:var(--ok-badge-icon)] [--ok-badge-dot:calc(var(--ok-badge-icon)/2)]",
+    // Icons are the size of the badge's icon unless they set their own, and never take the pointer.
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--ok-badge-icon)",
     // An icon, a dot or a remove button at an edge gets less padding on that side, written with
     // the flow of the page.
     "has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5",
@@ -68,51 +80,58 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: `[--ok-badge-tone:var(--primary)] [--ok-badge-on:var(--primary-foreground)] ${FILL} ${HOVER}`,
-        secondary: `[--ok-badge-tone:var(--muted-foreground)] bg-secondary text-secondary-foreground ${HOVER}`,
-        // The same pair as a danger status.
-        destructive: `[--ok-badge-tone:var(--danger)] [--ok-badge-on:var(--danger-foreground)] ${FILL} ${HOVER}`,
-        outline: `[--ok-badge-tone:var(--foreground)] [--ok-edge:var(--border-strong,var(--border))] border-(--ok-edge) text-foreground ${HOVER}`,
-        ghost: `[--ok-badge-tone:var(--muted-foreground)] text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground`,
-        link: "[--ok-badge-tone:var(--primary)] text-primary underline-offset-4 [a&]:hover:underline",
-        success: `[--ok-badge-tone:var(--success)] [--ok-badge-on:var(--success-foreground)] ${FILL} ${HOVER}`,
-        warning: `[--ok-badge-tone:var(--warning)] [--ok-badge-on:var(--warning-foreground)] ${FILL} ${HOVER}`,
-        info: `[--ok-badge-tone:var(--info)] [--ok-badge-on:var(--info-foreground)] ${FILL} ${HOVER}`,
+        // The surfaces of `default` and the four statuses come from the compound variants below, by
+        // appearance.
+        default: "",
+        secondary: `bg-secondary text-secondary-foreground forced-colors:border ${QUIET}`,
+        destructive: "",
+        ghost: `text-foreground ${QUIET}`,
+        link: "text-primary underline-offset-4 [a&]:hover:underline",
+        success: "",
+        warning: "",
+        info: "",
       },
       size: {
-        sm: "h-4 px-1.5 text-[0.6875rem] [--ok-badge-gap:0.1875rem] [--ok-badge-dot-size:0.3125rem] [--ok-spinner-size:0.625rem] has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 has-data-[slot=badge-dot]:ps-1 [&_svg:not([class*='size-'])]:size-2.5",
-        default: "h-5 px-2 text-xs [--ok-badge-dot-size:0.375rem]",
-        lg: "h-6 px-2.5 text-xs [--ok-badge-dot-size:0.375rem]",
-        xl: "h-7 px-3 text-sm [--ok-badge-gap:0.375rem] [--ok-badge-dot-size:0.5rem] [--ok-spinner-size:1rem] has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 has-data-[slot=badge-dot]:ps-2 [&_svg:not([class*='size-'])]:size-4",
+        sm: TOKENS.sm,
+        default: TOKENS.default,
+        lg: TOKENS.lg,
+        xl: TOKENS.xl,
       },
       /**
-       * `solid` is the tone as a fill, `soft` a wash of it with the tone as text, `outline` an edge
-       * of it. Only the five variants that are a color follow it.
+       * `solid` is the tone as a fill, `soft` a step of the fill with the tone as text. Only the five
+       * variants that are a color follow it.
        */
-      appearance: { solid: "", soft: "", outline: "" },
+      appearance: { solid: "", soft: "" },
       /** Fills the width of its container. */
       fullWidth: { true: "w-full", false: "" },
       /** Lets the label shrink and end in an ellipsis when its container is narrower. */
       truncate: { true: "max-w-full min-w-0 shrink", false: "" },
       /** A badge that is only a dot: the whole badge is the mark, with no text. */
       dotOnly: {
-        true: "size-[calc(var(--ok-badge-dot-size)+0.125rem)] min-w-0 rounded-(--ok-radius-full) border-transparent bg-(color:--ok-badge-tone) p-0",
+        true: "size-[calc(var(--ok-badge-dot)+var(--ok-space-stack-xs)/2)] min-w-0 rounded-(--ok-radius-full) p-0",
         false: "",
       },
+      /** A badge that is a link: it washes on hover and deepens on press. */
+      interactive: { true: "ok-hover", false: "" },
     },
     compoundVariants: [
       {
-        variant: ["default", "destructive", "success", "warning", "info"],
-        appearance: "soft",
-        className:
-          "[--ok-badge-ink:color-mix(in_oklab,var(--ok-badge-tone)_80%,var(--foreground))] [--ok-badge-dot:var(--ok-badge-tone)] border-transparent bg-[color-mix(in_oklab,var(--ok-badge-tone)_14%,var(--background))] text-(color:--ok-badge-ink)",
+        variant: "default",
+        appearance: "solid",
+        className: "bg-primary text-primary-foreground forced-colors:border",
       },
       {
-        variant: ["default", "destructive", "success", "warning", "info"],
-        appearance: "outline",
-        className:
-          "[--ok-badge-ink:color-mix(in_oklab,var(--ok-badge-tone)_80%,var(--foreground))] [--ok-badge-dot:var(--ok-badge-tone)] border-(color:--ok-badge-tone) bg-transparent text-(color:--ok-badge-ink)",
+        variant: "default",
+        appearance: "soft",
+        className: `bg-(--ok-fill-1) text-primary forced-colors:border ${QUIET}`,
       },
+      ...STATUS_VARIANTS.flatMap((variant) => [
+        { variant, appearance: "solid" as const, className: TONE[variant].solid },
+        { variant, appearance: "soft" as const, className: `${TONE[variant].soft} ${QUIET}` },
+      ]),
+      // A dot with nothing beside it is the color of its variant, even where the variant has no fill.
+      { dotOnly: true, variant: ["secondary", "ghost"], className: "bg-muted-foreground" },
+      { dotOnly: true, variant: "link", className: "bg-primary" },
     ],
     defaultVariants: {
       variant: "default",
@@ -121,20 +140,27 @@ const badgeVariants = cva(
       fullWidth: false,
       truncate: false,
       dotOnly: false,
+      interactive: false,
     },
   },
 );
 
 // A categorical color is a hue on the lightness and chroma of the `info` pair, so it keeps the
-// contrast the theme gives that pair, in light and in dark, and follows a project's own theme.
-// Class names are written out in full: Tailwind finds classes by reading the source.
+// contrast the theme gives that pair, in light and in dark, and follows a project's own theme. It
+// sets `--ok-badge-hue`, which a solid badge fills with and a soft one writes in. Class names are
+// written out in full: Tailwind finds classes by reading the source.
 const COLOR = {
-  teal: "[--ok-badge-tone:oklch(from_var(--info)_l_c_190)]",
-  sky: "[--ok-badge-tone:oklch(from_var(--info)_l_c_225)]",
-  violet: "[--ok-badge-tone:oklch(from_var(--info)_l_c_295)]",
-  orchid: "[--ok-badge-tone:oklch(from_var(--info)_l_c_335)]",
-  rose: "[--ok-badge-tone:oklch(from_var(--info)_l_c_5)]",
-  amber: "[--ok-badge-tone:oklch(from_var(--info)_l_c_85)]",
+  teal: "[--ok-badge-hue:oklch(from_var(--info)_l_c_190)]",
+  sky: "[--ok-badge-hue:oklch(from_var(--info)_l_c_225)]",
+  violet: "[--ok-badge-hue:oklch(from_var(--info)_l_c_295)]",
+  orchid: "[--ok-badge-hue:oklch(from_var(--info)_l_c_335)]",
+  rose: "[--ok-badge-hue:oklch(from_var(--info)_l_c_5)]",
+  amber: "[--ok-badge-hue:oklch(from_var(--info)_l_c_85)]",
+} as const;
+
+const COLOR_FILL = {
+  solid: "bg-(color:--ok-badge-hue) text-info-foreground forced-colors:border",
+  soft: `bg-(--ok-fill-1) text-(color:--ok-badge-hue) forced-colors:border ${QUIET}`,
 } as const;
 
 type BadgeColor = keyof typeof COLOR;
@@ -175,7 +201,7 @@ function countText(count: number, max: number, numerals: Numerals) {
 }
 
 type BadgeProps = Omit<React.ComponentProps<"span">, "className"> &
-  Omit<BadgeVariants, "dotOnly"> & {
+  Omit<BadgeVariants, "dotOnly" | "interactive"> & {
     className?: string;
     /** Renders another element in its place, such as a link: `render={<a href="/new" />}`. */
     render?: RenderProp;
@@ -185,7 +211,7 @@ type BadgeProps = Omit<React.ComponentProps<"span">, "className"> &
      * Never use one to say success or failure: that is what the status variants are for.
      */
     color?: BadgeColor;
-    /** A small round mark before the text, in the tone of the badge. With no text, it is the badge. */
+    /** A small round mark before the text, in the color of the text. With no text, it is the badge. */
     dot?: boolean;
     /** A ring that spreads from the dot and fades, for a live state. Stills under reduced motion. */
     pulse?: boolean;
@@ -297,19 +323,19 @@ function Badge({
       <span
         aria-hidden="true"
         data-slot="badge-pulse"
-        className="absolute inset-0 animate-ping rounded-[inherit] bg-(color:--ok-badge-tone) opacity-60 motion-reduce:animate-none"
+        className="absolute inset-0 animate-ping rounded-(--ok-radius-full) bg-inherit opacity-50 motion-reduce:animate-none"
       />
     ) : null
   ) : dot ? (
     <span
       aria-hidden="true"
       data-slot="badge-dot"
-      className="relative inline-flex size-(--ok-badge-dot-size) shrink-0 rounded-(--ok-radius-full) bg-(color:--ok-badge-dot)"
+      className="relative inline-flex size-(--ok-badge-dot) shrink-0 rounded-(--ok-radius-full) bg-current"
     >
       {ring ? (
         <span
           data-slot="badge-pulse"
-          className="absolute inset-0 animate-ping rounded-[inherit] bg-inherit opacity-60 motion-reduce:animate-none"
+          className="absolute inset-0 animate-ping rounded-(--ok-radius-full) bg-inherit opacity-50 motion-reduce:animate-none"
         />
       ) : null}
     </span>
@@ -362,12 +388,14 @@ function Badge({
           badgeVariants({
             variant: color ? "default" : variant,
             size,
-            appearance,
+            // A dot with nothing beside it is the tone as a fill: a soft one would be a blank.
+            appearance: dotOnly ? "solid" : appearance,
             fullWidth,
             truncate,
             dotOnly,
+            interactive: Boolean(render),
           }),
-          color && COLOR[color],
+          color && [COLOR[color], COLOR_FILL[dotOnly || !appearance ? "solid" : appearance]],
           dotOnly && "relative",
           className,
         ),
@@ -389,7 +417,7 @@ function Badge({
                 aria-label={removeLabel ?? messages.badgeRemove}
                 aria-labelledby={removeLabel ? undefined : `${removeId} ${labelId}`}
                 onClick={onRemove}
-                className="relative -me-0.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-(--ok-radius-full) opacity-70 transition-opacity before:absolute before:-inset-1 before:content-[''] hover:opacity-100 ok-focus-ring motion-reduce:transition-none"
+                className="relative -me-0.5 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-(--ok-radius-full) opacity-70 transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) before:absolute before:-inset-1 hover:opacity-100 ok-focus-ring motion-reduce:transition-none"
               >
                 <Icon icon={CloseIcon} className="size-2.5" />
               </button>
@@ -441,7 +469,7 @@ function BadgeOverlay({
       data-slot="badge-overlay"
       data-placement={placement}
       className={cn(
-        "absolute z-10 flex [&>[data-slot=badge]]:ring-2 [&>[data-slot=badge]]:ring-background",
+        "absolute z-(--ok-z-sticky) flex [&>[data-slot=badge]]:ring-2 [&>[data-slot=badge]]:ring-background",
         PLACEMENT[placement],
         className,
       )}

@@ -8,7 +8,7 @@ import {
 
 export default function AlertDestructiveActionExample() {
   return (
-    <Alert tone="destructive" variant="outline" className="w-xl max-w-full">
+    <Alert tone="destructive" className="w-xl max-w-full">
       <AlertTitle>This project will be deleted</AlertTitle>
       <AlertDescription>Its files, members and history are removed for good.</AlertDescription>
       <AlertActions>

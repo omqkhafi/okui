@@ -24,28 +24,23 @@ import { CloseCircleIcon } from "@/lib/okui/icons/close-circle";
 import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
 import { StickyNoteIcon } from "@/lib/okui/icons/sticky-note";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
+import { TONE, type Tone, type ToneFill } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
-type AlertTone = "neutral" | "info" | "success" | "warning" | "destructive";
-type AlertVariant = "soft" | "outline" | "solid";
+type AlertTone = Tone;
+type AlertVariant = ToneFill;
 type AlertSize = "sm" | "default" | "lg";
 type AlertLive = "assertive" | "polite" | "off";
 
-// One tone is two colors: the status color, for the icon and the edge, and the color of what sits on
-// it when it is a fill. The four statuses use the pairs of the theme, so a project's own theme
-// changes them all. Neutral is the text color on the page color, with the strong border for an edge.
-// Class names are written out in full: Tailwind finds classes by reading the source.
-const TONE = {
-  neutral:
-    "[--ok-alert-wash:4%] [--ok-alert-tone:var(--foreground)] [--ok-alert-on:var(--background)] [--ok-alert-edge:var(--border-strong,var(--border))]",
-  info: "[--ok-alert-wash:8%] [--ok-alert-tone:var(--info)] [--ok-alert-on:var(--info-foreground)] [--ok-alert-edge:var(--info)]",
-  success:
-    "[--ok-alert-wash:8%] [--ok-alert-tone:var(--success)] [--ok-alert-on:var(--success-foreground)] [--ok-alert-edge:var(--success)]",
-  warning:
-    "[--ok-alert-wash:8%] [--ok-alert-tone:var(--warning)] [--ok-alert-on:var(--warning-foreground)] [--ok-alert-edge:var(--warning)]",
-  destructive:
-    "[--ok-alert-wash:8%] [--ok-alert-tone:var(--danger)] [--ok-alert-on:var(--danger-foreground)] [--ok-alert-edge:var(--danger)]",
-} as const satisfies Record<AlertTone, string>;
+// Component tokens (rule 13), written once here and in full so Tailwind finds each class. A size is
+// four variables: the padding, the gap before the icon and the icon, each read from a token of the
+// system (`--ok-space-inset-*`, `--ok-space-stack-*`, the icon of the control ladder).
+const SIZE = {
+  sm: "text-xs [--ok-alert-px:var(--ok-space-inset-sm)] [--ok-alert-py:var(--ok-space-inset-xs)] [--ok-alert-gap:var(--ok-space-stack-sm)] [--ok-alert-icon:var(--ok-control-sm-icon)]",
+  default:
+    "text-sm [--ok-alert-px:var(--ok-space-inset-md)] [--ok-alert-py:var(--ok-space-inset-sm)] [--ok-alert-gap:var(--ok-space-stack-md)] [--ok-alert-icon:var(--ok-control-md-icon)]",
+  lg: "text-base [--ok-alert-px:var(--ok-space-inset-lg)] [--ok-alert-py:var(--ok-space-inset-md)] [--ok-alert-gap:var(--ok-space-stack-lg)] [--ok-alert-icon:var(--ok-control-2xl-icon)]",
+} as const satisfies Record<AlertSize, string>;
 
 const ICONS = {
   neutral: StickyNoteIcon,
@@ -55,35 +50,28 @@ const ICONS = {
   destructive: CloseCircleIcon,
 } as const satisfies Record<AlertTone, unknown>;
 
-// The padding, the space after the icon and the icon itself are tokens of the size, so every part
-// reads the same numbers. The icon sits in a box one line high (`1lh`) and is centered in it, so it
-// is level with the first line of text in Latin and in Arabic, whatever the line height is.
+const TONES = Object.keys(TONE) as AlertTone[];
+
+// Alert is flat: no border, no shadow. The fill is the shared status recipe (lib/tone.ts): a faint
+// wash of the text color with the icon in the tone's color, or the tone as a fill.
 const alertVariants = cva(
   [
     "group/alert relative grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-start",
-    "rounded-(--ok-radius-surface) border px-(--ok-alert-px) py-(--ok-alert-py) text-start ok-text",
-    "text-(--ok-alert-fg) [--ok-alert-fg:var(--foreground)] [--ok-alert-muted:var(--muted-foreground)] [--ok-alert-icon-color:var(--ok-alert-tone)]",
-    "transition-[background-color,border-color,color] duration-200 ease-(--ok-ease-out) motion-reduce:transition-none",
+    "rounded-(--ok-radius-surface) px-(--ok-alert-px) py-(--ok-alert-py) text-start ok-text",
+    "transition-[background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   ],
   {
     variants: {
-      variant: {
-        // A faint wash of the tone over the page, with no edge.
-        soft: "border-transparent bg-[color-mix(in_oklab,var(--ok-alert-tone)_var(--ok-alert-wash),var(--background))]",
-        // The page's own surface and the edge at full strength.
-        outline: "border-(--ok-alert-edge) bg-background",
-        // The tone as a fill, with its paired text color on it.
-        solid:
-          "border-(--ok-alert-tone) bg-(--ok-alert-tone) [--ok-alert-fg:var(--ok-alert-on)] [--ok-alert-muted:var(--ok-alert-on)] [--ok-alert-icon-color:var(--ok-alert-on)]",
-      },
-      size: {
-        sm: "text-xs [--ok-alert-px:0.75rem] [--ok-alert-py:0.5rem] [--ok-alert-gap:0.5rem] [--ok-alert-icon:0.875rem]",
-        default:
-          "text-sm [--ok-alert-px:1rem] [--ok-alert-py:0.75rem] [--ok-alert-gap:0.75rem] [--ok-alert-icon:1rem]",
-        lg: "text-base [--ok-alert-px:1.25rem] [--ok-alert-py:1rem] [--ok-alert-gap:0.875rem] [--ok-alert-icon:1.25rem]",
-      },
+      tone: { neutral: "", info: "", success: "", warning: "", destructive: "" },
+      /** `soft` is a wash of the text color, `solid` the tone as a fill. */
+      variant: { soft: "", solid: "" },
+      size: SIZE,
     },
-    defaultVariants: { variant: "soft", size: "default" },
+    compoundVariants: TONES.flatMap((tone) => [
+      { tone, variant: "soft" as const, className: TONE[tone].wash },
+      { tone, variant: "solid" as const, className: TONE[tone].solid },
+    ]),
+    defaultVariants: { tone: "neutral", variant: "soft", size: "default" },
   },
 );
 
@@ -107,7 +95,7 @@ type AlertProps = Omit<React.ComponentProps<"div">, "className"> & {
   className?: string;
   /** The meaning, as color and a default icon: `neutral` (the default), `info`, `success`, `warning` or `destructive`. */
   tone?: AlertTone;
-  /** `soft` is a wash of the tone, `outline` an edge on the page, `solid` a fill. */
+  /** `soft` is a wash of the text color with the tone on the icon, `solid` the tone as a fill. */
   variant?: AlertVariant;
   /** Padding, text and icon: `sm`, `default` or `lg`. */
   size?: AlertSize;
@@ -229,7 +217,7 @@ function Alert({
       data-size={size}
       data-icon-align={iconAlign}
       role={ROLE[mode]}
-      className={cn(alertVariants({ variant, size }), TONE[tone], className)}
+      className={cn(alertVariants({ tone, variant, size }), className)}
       ref={ref}
       {...props}
     >
@@ -301,13 +289,15 @@ type AlertIconProps = Omit<React.ComponentProps<"span">, "className"> & {
  * Alert puts it there for you; use it yourself with `icon={false}` to place it among your own parts.
  */
 function AlertIcon({ className, children, ...props }: AlertIconProps) {
-  const { tone } = useAlert();
+  const { tone, variant } = useAlert();
   return (
     <span
       data-slot="alert-icon"
       aria-hidden="true"
       className={cn(
-        "col-start-1 row-start-1 me-(--ok-alert-gap) flex h-[1lh] shrink-0 items-center justify-center text-(--ok-alert-icon-color)",
+        "col-start-1 row-start-1 me-(--ok-alert-gap) flex h-lh shrink-0 items-center justify-center",
+        // On the wash the icon carries the tone; on the fill it takes the color of the text.
+        variant === "solid" ? "text-current" : TONE[tone].ink,
         "[&_svg]:size-(--ok-alert-icon) [&_svg]:shrink-0",
         "group-data-[icon-align=center]/alert:row-span-3 group-data-[icon-align=center]/alert:h-auto group-data-[icon-align=center]/alert:self-center",
         className,
@@ -342,7 +332,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="alert-description"
       className={cn(
-        "col-start-2 min-w-0 text-(--ok-alert-muted) [[data-slot=alert-title]+&]:mt-0.5",
+        "col-start-2 min-w-0 text-muted-foreground group-data-[variant=solid]/alert:text-current [[data-slot=alert-title]+&]:mt-0.5",
         "[&_p+p]:mt-2 [&_a]:underline [&_a]:underline-offset-2",
         "[&_ul]:mt-1.5 [&_ul]:list-outside [&_ul]:list-disc [&_ul]:ps-5 [&_ul]:space-y-0.5",
         "[&_ol]:mt-1.5 [&_ol]:list-outside [&_ol]:list-decimal [&_ol]:ps-5 [&_ol]:space-y-0.5",
@@ -420,8 +410,8 @@ function AlertClose({
       aria-label={bare ? (ariaLabel ?? messages.alertClose) : ariaLabel}
       className={cn(
         bare && "col-start-4 row-start-1 ms-2 -me-1 -mt-0.5 self-start",
-        // On a fill, the button takes the color of the text on it and tints with it.
-        "group-data-[variant=solid]/alert:text-(--ok-alert-on) group-data-[variant=solid]/alert:hover:bg-[color-mix(in_oklab,var(--ok-alert-on)_18%,transparent)] group-data-[variant=solid]/alert:hover:text-(--ok-alert-on)",
+        // On a fill, the button takes the color of the text on it; its hover is a wash of that color.
+        "group-data-[variant=solid]/alert:text-current",
         className,
       )}
       {...props}

@@ -13,7 +13,7 @@ export default function BadgeTruncateExample() {
       >
         التخطيط الربعي والمالية والشؤون القانونية
       </Badge>
-      <Badge truncate variant="outline" title="قصيرة">
+      <Badge truncate variant="secondary" title="قصيرة">
         قصيرة
       </Badge>
     </div>

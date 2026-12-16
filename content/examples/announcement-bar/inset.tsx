@@ -8,7 +8,6 @@ export default function AnnouncementBarInsetExample() {
       <AnnouncementBar
         inset
         tone="success"
-        variant="outline"
         messages={[
           {
             id: "inset",
