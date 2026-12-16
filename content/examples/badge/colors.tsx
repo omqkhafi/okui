@@ -5,7 +5,7 @@ import { Badge } from "@/components/okui/badge";
 export default function BadgeColorsExample() {
   return (
     <div className="flex flex-col gap-3">
-      {(["soft", "solid", "outline"] as const).map((appearance) => (
+      {(["soft", "solid"] as const).map((appearance) => (
         <div key={appearance} className="flex flex-wrap items-center gap-2">
           <Badge color="teal" appearance={appearance}>
             GET

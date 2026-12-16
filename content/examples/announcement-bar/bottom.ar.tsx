@@ -1,6 +1,6 @@
 import { AnnouncementBar } from "@/components/okui/announcement-bar";
 
-// `edge="bottom"` puts the bar on the bottom edge, with its line on the side that faces the page. A
+// `edge="bottom"` puts the bar on the bottom edge of the page. A
 // fixed one leaves its space at the end of the page, so the last lines are never hidden under it.
 export default function AnnouncementBarBottomExample() {
   return (

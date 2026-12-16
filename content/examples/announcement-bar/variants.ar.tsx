@@ -1,8 +1,8 @@
 import { AnnouncementBar, type AnnouncementVariant } from "@/components/okui/announcement-bar";
 
-const variants: AnnouncementVariant[] = ["soft", "outline", "solid"];
+const variants: AnnouncementVariant[] = ["soft", "solid"];
 
-// `soft` is a wash of the tone, `outline` an edge on the page, `solid` a fill. A neutral solid bar
+// `soft` is a wash of the text color with the tone on the icon, `solid` the tone as a fill. A neutral solid bar
 // is the inverted one: the text color as the surface.
 export default function AnnouncementBarVariantsExample() {
   return (

@@ -38,12 +38,12 @@ const three = [
 
 describe("AnnouncementBar on the server", () => {
   test("is a named region with its tone, variant, size and edge as data", () => {
-    const html = server(<AnnouncementBar messages={one} tone="info" variant="outline" size="lg" />);
+    const html = server(<AnnouncementBar messages={one} tone="info" variant="solid" size="lg" />);
     const tag = bar(html);
     expect(attr(tag, "role")).toBe("region");
     expect(attr(tag, "aria-label")).toBe(en.announcementRegion);
     expect(attr(tag, "data-tone")).toBe("info");
-    expect(attr(tag, "data-variant")).toBe("outline");
+    expect(attr(tag, "data-variant")).toBe("solid");
     expect(attr(tag, "data-size")).toBe("lg");
     expect(attr(tag, "data-edge")).toBe("top");
     expect(attr(tag, "data-position")).toBe("static");
@@ -328,16 +328,16 @@ describe("colors", () => {
     return { l: m.l, c: Math.hypot(m.a, m.b), h: (Math.atan2(m.b, m.a) * 180) / Math.PI };
   };
 
-  const tones: Record<AnnouncementTone, [string, string, string]> = {
-    neutral: ["foreground", "background", "border-strong"],
-    info: ["info", "info-foreground", "info"],
-    success: ["success", "success-foreground", "success"],
-    warning: ["warning", "warning-foreground", "warning"],
-    destructive: ["danger", "danger-foreground", "danger"],
+  const tones: Record<AnnouncementTone, [string, string]> = {
+    neutral: ["foreground", "background"],
+    info: ["info", "info-foreground"],
+    success: ["success", "success-foreground"],
+    warning: ["warning", "warning-foreground"],
+    destructive: ["danger", "danger-foreground"],
   };
-  const variants: AnnouncementVariant[] = ["soft", "outline", "solid"];
+  const variants: AnnouncementVariant[] = ["soft", "solid"];
 
-  test("text is 4.5:1 and the icon and the edge are 3:1, in every tone and look, light and dark", () => {
+  test("text is 4.5:1 and the icon is 3:1, in every tone and fill, light and dark", () => {
     const themes = [...BASE_NAMES.map((name) => ({ kind: "palette", name }) as const)].flatMap(
       (base) =>
         [undefined, ...ACCENT_NAMES.slice(0, 2)].map((accent) =>
@@ -351,27 +351,19 @@ describe("colors", () => {
       for (const mode of [theme.light, theme.dark]) {
         const color = (token: string) => parseOklchString(mode[token]!)!;
         const page = color("background");
-        for (const [tone, [toneToken, onToken, edgeToken]] of Object.entries(tones)) {
+        for (const [tone, [toneToken, onToken]] of Object.entries(tones)) {
           const toneColor = color(toneToken);
           const on = color(onToken);
-          const edge = color(edgeToken);
           for (const variant of variants) {
-            const surface =
-              variant === "soft"
-                ? mix(toneColor, page, 0.08)
-                : variant === "outline"
-                  ? page
-                  : toneColor;
-            // Text: the text color on a wash or the page, the paired color on a fill. A neutral
+            // `--ok-fill-1` is 5% of the text color over the page; a solid fill is the tone.
+            const surface = variant === "soft" ? mix(color("foreground"), page, 0.05) : toneColor;
+            // Text: the text color on the wash, the paired color on a fill. A neutral
             // fill is the text color with the page color on it, which is the same pair.
             const text =
               variant === "solid" ? (tone === "neutral" ? page : on) : color("foreground");
             const icon = variant === "solid" ? text : toneColor;
             expect(contrastRatio(text, surface)).toBeGreaterThanOrEqual(4.5);
             expect(contrastRatio(icon, surface)).toBeGreaterThanOrEqual(3);
-            // The edge of a fill is the fill itself, so it is seen against the page.
-            const line = variant === "solid" ? toneColor : edge;
-            expect(contrastRatio(line, page)).toBeGreaterThanOrEqual(3);
           }
         }
       }
@@ -391,6 +383,14 @@ describe("source", () => {
     }
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(source).not.toMatch(/\b(?:rgb|hsl)a?\(/);
+  });
+
+  test("the bar is flat and takes its fills from the status recipe", () => {
+    expect(source).toContain('from "@/lib/okui/tone"');
+    expect(source).not.toMatch(/color-mix|--ok-ab-|--ok-announcement-bar-(tone|on|edge|fg|muted)/);
+    expect(source).not.toMatch(/"outline"/);
+    // No class draws an edge: `border`, `data-inset:border`, `border-b`, `border-(--x)`.
+    expect(source).not.toMatch(/(?:^|[\s"'`:])border(?:-[\w(-]+)?(?=[\s"'`])/m);
   });
 
   test("class names are written out in full, never built from a template", () => {

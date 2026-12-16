@@ -38,27 +38,13 @@ import { PauseIcon } from "@/lib/okui/icons/pause";
 import { PlayIcon } from "@/lib/okui/icons/play";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { useFeedback } from "@/lib/okui/feedback";
+import { TONE, type Tone, type ToneFill } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
-type AnnouncementTone = "neutral" | "info" | "success" | "warning" | "destructive";
-type AnnouncementVariant = "soft" | "outline" | "solid";
+type AnnouncementTone = Tone;
+type AnnouncementVariant = ToneFill;
 type AnnouncementSize = "sm" | "default" | "lg";
 type AnnouncementPosition = "static" | "sticky" | "fixed";
-
-// One tone is two colors, as in Alert: the status color, for the icon and the edge, and the color of
-// what sits on it when the bar is a fill. Neutral is the text color on the page color, so a neutral
-// solid bar is the inverted one. Class names are written out in full: Tailwind reads the source.
-const TONE = {
-  neutral:
-    "[--ok-ab-tone:var(--foreground)] [--ok-ab-on:var(--background)] [--ok-ab-edge:var(--border-strong,var(--border))]",
-  info: "[--ok-ab-tone:var(--info)] [--ok-ab-on:var(--info-foreground)] [--ok-ab-edge:var(--info)]",
-  success:
-    "[--ok-ab-tone:var(--success)] [--ok-ab-on:var(--success-foreground)] [--ok-ab-edge:var(--success)]",
-  warning:
-    "[--ok-ab-tone:var(--warning)] [--ok-ab-on:var(--warning-foreground)] [--ok-ab-edge:var(--warning)]",
-  destructive:
-    "[--ok-ab-tone:var(--danger)] [--ok-ab-on:var(--danger-foreground)] [--ok-ab-edge:var(--danger)]",
-} as const satisfies Record<AnnouncementTone, string>;
 
 // A neutral bar has no icon of its own: it is the site speaking, not a status.
 const ICONS = {
@@ -68,47 +54,48 @@ const ICONS = {
   destructive: CloseCircleIcon,
 } as const;
 
-// The size is four tokens. The buttons at the end are `--ok-ab-btn` wide, and the bar keeps room for
-// them with a gutter on both sides, so the text is centered on the bar whatever sits at the end.
+// Component tokens (rule 13), declared once here in full so Tailwind finds each class. The buttons at
+// the end are `--ok-announcement-bar-btn` wide, and the bar keeps room for them with a gutter on both
+// sides, so the text is centered on the bar whatever sits at the end. A size is the padding, the
+// button, the least height (a button and the padding, so the bar never changes height when a button
+// appears) and the icon, each read from a token of the system. The frame wraps the bar and reads them
+// too, for the space it keeps while a fixed bar leaves the page.
+const SIZE = {
+  sm: "text-xs [--ok-announcement-bar-px:var(--ok-space-inset-sm)] [--ok-announcement-bar-py:var(--ok-space-stack-xs)] [--ok-announcement-bar-btn:var(--ok-control-xs)] [--ok-announcement-bar-min:calc(var(--ok-announcement-bar-btn)+var(--ok-announcement-bar-py)*2)] [--ok-announcement-bar-icon:var(--ok-control-sm-icon)]",
+  default:
+    "text-sm [--ok-announcement-bar-px:var(--ok-space-inset-md)] [--ok-announcement-bar-py:var(--ok-space-stack-xs)] [--ok-announcement-bar-btn:var(--ok-control-sm)] [--ok-announcement-bar-min:calc(var(--ok-announcement-bar-btn)+var(--ok-announcement-bar-py)*2)] [--ok-announcement-bar-icon:var(--ok-control-md-icon)]",
+  lg: "text-base [--ok-announcement-bar-px:var(--ok-space-inset-lg)] [--ok-announcement-bar-py:var(--ok-space-stack-sm)] [--ok-announcement-bar-btn:var(--ok-control-md)] [--ok-announcement-bar-min:calc(var(--ok-announcement-bar-btn)+var(--ok-announcement-bar-py)*2)] [--ok-announcement-bar-icon:var(--ok-control-xl-icon)]",
+} as const satisfies Record<AnnouncementSize, string>;
+
+// The bar is flat: no border, no shadow. Its fill is the shared status recipe (lib/tone.ts): a faint
+// wash of the text color with the icon in the tone's color, or the tone as a fill. A neutral solid bar
+// is the inverted one.
 const barVariants = cva(
   [
-    "group/ab relative isolate w-full min-w-0 border-0 ok-text text-(--ok-ab-fg)",
-    "[--ok-ab-fg:var(--foreground)] [--ok-ab-muted:var(--muted-foreground)] [--ok-ab-icon-color:var(--ok-ab-tone)]",
-    "min-h-(--ok-ab-min) ps-(--ok-ab-start) pe-(--ok-ab-end) py-(--ok-ab-py)",
+    "group/announcement-bar relative isolate w-full min-w-0 ok-text",
+    "min-h-(--ok-announcement-bar-min) ps-(--ok-announcement-bar-start) pe-(--ok-announcement-bar-end) py-(--ok-announcement-bar-py)",
     "flex items-center",
-    "data-inset:border data-inset:rounded-(--ok-radius-surface)",
-    "not-data-inset:data-[edge=top]:border-b not-data-inset:data-[edge=bottom]:border-t",
+    "data-inset:rounded-(--ok-radius-surface)",
     // The end gutter holds what sits at the end: the close button (`d`), and with controls the three
     // that page and pause (`c`). On a narrow screen only the pause toggle stays, so `c` is 1 there.
-    "[--ok-ab-d:0] data-dismissible:[--ok-ab-d:1] [--ok-ab-c:0] data-controls:[--ok-ab-c:1] sm:data-controls:[--ok-ab-c:3]",
-    "[--ok-ab-end:calc(var(--ok-ab-px)+(var(--ok-ab-d)+var(--ok-ab-c))*(var(--ok-ab-btn)+0.25rem))]",
+    "[--ok-announcement-bar-d:0] data-dismissible:[--ok-announcement-bar-d:1] [--ok-announcement-bar-c:0] data-controls:[--ok-announcement-bar-c:1] sm:data-controls:[--ok-announcement-bar-c:3]",
+    "[--ok-announcement-bar-end:calc(var(--ok-announcement-bar-px)+(var(--ok-announcement-bar-d)+var(--ok-announcement-bar-c))*(var(--ok-announcement-bar-btn)+var(--ok-space-stack-xs)))]",
     // A wide bar mirrors the end gutter, so the message is centered on the bar. A narrow one starts at the edge.
-    "[--ok-ab-start:var(--ok-ab-px)] sm:[--ok-ab-start:var(--ok-ab-end)]",
+    "[--ok-announcement-bar-start:var(--ok-announcement-bar-px)] sm:[--ok-announcement-bar-start:var(--ok-announcement-bar-end)]",
   ],
   {
     variants: {
-      variant: {
-        // A faint wash of the tone over the page, with no edge.
-        soft: "border-transparent bg-[color-mix(in_oklab,var(--ok-ab-tone)_8%,var(--background))]",
-        // The page's own surface and the edge at full strength.
-        outline: "border-(--ok-ab-edge) bg-background",
-        // The tone as a fill, with its paired text color on it.
-        solid:
-          "border-(--ok-ab-tone) bg-(--ok-ab-tone) [--ok-ab-fg:var(--ok-ab-on)] [--ok-ab-muted:var(--ok-ab-on)] [--ok-ab-icon-color:var(--ok-ab-on)]",
-      },
+      tone: { neutral: "", info: "", success: "", warning: "", destructive: "" },
+      /** `soft` is a wash of the text color, `solid` the tone as a fill. */
+      variant: { soft: "", solid: "" },
     },
-    defaultVariants: { variant: "soft" },
+    compoundVariants: (Object.keys(TONE) as AnnouncementTone[]).flatMap((tone) => [
+      { tone, variant: "soft" as const, className: TONE[tone].wash },
+      { tone, variant: "solid" as const, className: TONE[tone].solid },
+    ]),
+    defaultVariants: { tone: "neutral", variant: "soft" },
   },
 );
-
-// The padding, the buttons and the least height of a size. The least height holds a button and the
-// padding, so the bar never changes height when a button appears.
-const SIZE = {
-  sm: "text-xs [--ok-ab-px:0.75rem] [--ok-ab-py:0.25rem] [--ok-ab-btn:1.5rem] [--ok-ab-min:calc(var(--ok-ab-btn)+var(--ok-ab-py)*2)] [--ok-ab-icon:0.875rem]",
-  default:
-    "text-sm [--ok-ab-px:1rem] [--ok-ab-py:0.375rem] [--ok-ab-btn:1.75rem] [--ok-ab-min:calc(var(--ok-ab-btn)+var(--ok-ab-py)*2)] [--ok-ab-icon:1rem]",
-  lg: "text-base [--ok-ab-px:1.25rem] [--ok-ab-py:0.5rem] [--ok-ab-btn:2rem] [--ok-ab-min:calc(var(--ok-ab-btn)+var(--ok-ab-py)*2)] [--ok-ab-icon:1.125rem]",
-} as const satisfies Record<AnnouncementSize, string>;
 
 const BUTTON_SIZE = { sm: "icon-xs", default: "icon-sm", lg: "icon" } as const;
 const ACTION_SIZE = { sm: "xs", default: "sm", lg: "default" } as const;
@@ -285,7 +272,7 @@ type AnnouncementBarProps = Omit<
   children?: React.ReactNode;
   /** The meaning, as color and a default icon: `neutral` (the default), `info`, `success`, `warning` or `destructive`. */
   tone?: AnnouncementTone;
-  /** `soft` is a wash of the tone, `outline` an edge on the page, `solid` a fill. A neutral solid bar is the inverted one. */
+  /** `soft` is a wash of the text color with the tone on the icon, `solid` the tone as a fill. A neutral solid bar is the inverted one. */
   variant?: AnnouncementVariant;
   /** Padding, text and buttons: `sm`, `default` or `lg`. */
   size?: AnnouncementSize;
@@ -474,10 +461,10 @@ function AnnouncementBar({
     role: "region",
     "aria-label": label ?? messages.announcementRegion,
     className: cn(
-      barVariants({ variant }),
-      TONE[tone],
+      barVariants({ tone, variant }),
       inset && "mx-2 my-2 w-auto",
-      position === "fixed" && cn("fixed inset-x-0 z-40", edge === "top" ? "top-0" : "bottom-0"),
+      position === "fixed" &&
+        cn("fixed inset-x-0 z-(--ok-z-overlay)", edge === "top" ? "top-0" : "bottom-0"),
       className,
     ),
   };
@@ -492,12 +479,12 @@ function AnnouncementBar({
           key={shownPage}
           aria-hidden="true"
           data-slot="announcement-bar-timer"
-          className="ok-timer pointer-events-none absolute start-0 bottom-0 hidden h-0.5 w-full bg-current opacity-35 group-data-[edge=bottom]/ab:top-0 group-data-[edge=bottom]/ab:bottom-auto group-data-playing/ab:block"
+          className="ok-timer pointer-events-none absolute start-0 bottom-0 hidden h-0.5 w-full bg-current opacity-35 group-data-[edge=bottom]/announcement-bar:top-0 group-data-[edge=bottom]/announcement-bar:bottom-auto group-data-playing/announcement-bar:block"
         />
       ) : null}
       <div
         data-slot="announcement-bar-end"
-        className="absolute inset-y-0 end-[calc(var(--ok-ab-px)/2)] z-10 flex items-center gap-1"
+        className="absolute inset-y-0 end-[calc(var(--ok-announcement-bar-px)/2)] z-(--ok-z-sticky) flex items-center gap-1"
       >
         {withControls ? (
           <>
@@ -646,7 +633,7 @@ function AnnouncementFrame({
         className={cn(
           "relative data-dismissed:hidden data-moving:overflow-hidden",
           SIZE[size],
-          position === "sticky" && "sticky z-40",
+          position === "sticky" && "sticky z-(--ok-z-overlay)",
           position === "sticky" && (edge === "top" ? "top-0" : "bottom-0"),
         )}
         initial={gone}
@@ -665,7 +652,7 @@ function AnnouncementFrame({
           <div
             aria-hidden="true"
             data-slot="announcement-bar-space"
-            className="min-h-(--ok-ab-min)"
+            className="min-h-(--ok-announcement-bar-min)"
             style={{ height: placeholder || undefined }}
           />
         )}
@@ -823,7 +810,11 @@ function AnnouncementBarMessage({
         <span
           data-slot="announcement-bar-icon"
           aria-hidden="true"
-          className="flex h-[1lh] shrink-0 items-center text-(--ok-ab-icon-color) [&_svg]:size-(--ok-ab-icon) [&_svg]:shrink-0"
+          className={cn(
+            "flex h-lh shrink-0 items-center [&_svg]:size-(--ok-announcement-bar-icon) [&_svg]:shrink-0",
+            // On the wash the icon carries the tone; on the fill it takes the color of the text.
+            solid ? "text-current" : TONE[tone].ink,
+          )}
         >
           {iconNode}
         </span>
@@ -832,7 +823,7 @@ function AnnouncementBarMessage({
         <Badge
           data-slot="announcement-bar-badge"
           variant={BADGE_VARIANT[tone]}
-          className={cn(solid && "bg-(--ok-ab-on) text-(--ok-ab-tone)")}
+          className={cn(solid && TONE[tone].inverse)}
         >
           {badge}
         </Badge>

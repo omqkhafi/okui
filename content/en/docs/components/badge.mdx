@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: A short status, count or label in nine variants, four sizes and three appearances, with categorical colors, a status dot, a count with a maximum, a remove button and a corner overlay, icons and counts that follow the flow of the page, a link form, and an animated status change.
+description: A short status, count or label in eight variants, four sizes and two appearances, with categorical colors, a status dot, a count with a maximum, a remove button and a corner overlay, icons and counts that follow the flow of the page, a link form, and an animated status change.
 kind: component
 group: components
 order: 34
@@ -32,68 +32,27 @@ import { Badge } from "@/components/okui/badge";
 
 Badge is a plain `span` with `data-slot="badge"` and `data-variant`. It is built on UI SDK's `mergeProps` and `renderElement`, so `render` works. It takes no focus and answers no pointer unless it is a link or has a remove button.
 
-## API reference {/* #api */}
-
-### Badge {/* #api-badge */}
-
-<PropsTable>
-
-| Prop          | Type                                                                                                              | Default               | Description                                                                           |
-| ------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------- |
-| `variant`     | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link" \| "success" \| "warning" \| "info"` | `"default"`           | The kind of badge. `destructive` is the danger pair.                                  |
-| `appearance`  | `"solid" \| "soft" \| "outline"`                                                                                  | `"solid"`             | How a tone is drawn: a fill, a wash, or an edge. For `default` and the four statuses. |
-| `color`       | `"teal" \| "sky" \| "violet" \| "orchid" \| "rose" \| "amber"`                                                    | none                  | A categorical color for a tag. It replaces the color of `variant`.                    |
-| `size`        | `"sm" \| "default" \| "lg" \| "xl"`                                                                               | `"default"`           | 16, 20, 24 or 28 px high.                                                             |
-| `fullWidth`   | `boolean`                                                                                                         | `false`               | Fills the width of its container.                                                     |
-| `truncate`    | `boolean`                                                                                                         | `false`               | The label shrinks to its container and ends in an ellipsis.                           |
-| `dot`         | `boolean`                                                                                                         | `false`               | A round mark before the text. With no text it is the whole badge.                     |
-| `pulse`       | `boolean`                                                                                                         | `false`               | A ring that spreads from the dot, for a live state.                                   |
-| `icon`        | `ReactNode`                                                                                                       | none                  | An icon at the inline-start.                                                          |
-| `iconEnd`     | `ReactNode`                                                                                                       | none                  | An icon at the inline-end.                                                            |
-| `count`       | `number`                                                                                                          | none                  | A number to show. It replaces `children`, and at zero nothing renders.                |
-| `max`         | `number`                                                                                                          | `99`                  | The largest count shown whole. Past it the badge reads `99+`.                         |
-| `showZero`    | `boolean`                                                                                                         | `false`               | Shows the badge when `count` is zero.                                                 |
-| `numerals`    | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"`                                                   | `"latin"`             | The digits of `count`.                                                                |
-| `onRemove`    | `(event) => void`                                                                                                 | none                  | Adds a remove button at the inline-end and calls this when it is pressed.             |
-| `removeLabel` | `string`                                                                                                          | "Remove" and the text | The name of the remove button.                                                        |
-| `render`      | element or function                                                                                               | none                  | Renders another element in its place, such as `<a href="…" />`.                       |
-| `animated`    | `boolean`                                                                                                         | `false`               | Animates a change of `contentKey`, and announces it.                                  |
-| `contentKey`  | `React.Key`                                                                                                       | the text              | What the content is. A new key is a change of status.                                 |
-| `className`   | `string`                                                                                                          | none                  | Merged last, so a radius or a color here wins.                                        |
-
-</PropsTable>
-
-Other props of a `span` pass through. `badgeVariants` is exported for a link or a button that should look like a badge. Every prop above is new except `variant`, `size` (which gains `sm` and `xl`), `fullWidth`, `render`, `animated`, `contentKey` and `className`, so a badge written before keeps working as it was.
-
-### BadgeCount {/* #api-badge-count */}
-
-A `bdi` with `dir="ltr"` and tabular digits, for a count among other text. Badge wraps a lone count in one by itself.
-
-### BadgeAnchor and BadgeOverlay {/* #api-overlay */}
-
-`BadgeAnchor` is a relatively positioned `span` that holds an element. `BadgeOverlay` goes beside that element inside it and puts its badge on a corner. `placement` is `"top-end"` (the default), `"top-start"`, `"bottom-end"` or `"bottom-start"`.
-
 ## Variants {/* #variants */}
 
-The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and `link`. `ghost` and `link` have no fill, so they are for a badge that is a link.
+`default`, `secondary`, `destructive`, `ghost` and `link`, and every one is flat: no border and no shadow. A fill tells them apart, and `ghost` and `link` have none, so they are for a badge that is a link.
 
 <ComponentPreview name="badge/variants" />
 
 ## Statuses {/* #statuses */}
 
-`success`, `warning` and `info` join `destructive`. Each is a fill with its own text color from the status token pairs, and `destructive` is the `danger` pair: the same two colors. A status always has text, and an icon helps: color alone is never the message.
+`success`, `warning` and `info` join `destructive`. Each is the tone recipe that Alert, Announcement Bar, Marker and Meter share: the color role as a fill with its own foreground on it, or, softly, a step of the fill with the role as text. `destructive` is the `danger` role. A status always has text, and an icon helps: color alone is never the message.
 
 <ComponentPreview name="badge/statuses" />
 
 ## Sizes {/* #sizes */}
 
-`sm` is 16 px for counts and marks, `default` is 20 px, `lg` is 24 px and `xl` is 28 px. Text, icon, dot and the space between them grow with the size. The text is centered in the box in Latin and in Arabic.
+`sm` is 16 px for counts and marks, `default` is 20 px, `lg` is 24 px and `xl` is 28 px: the heights are `--ok-badge-sm` to `--ok-badge-xl`. The text of `sm` is the `2xs` step of the type scale. Icon, dot and the space between them grow with the size. The text is centered in the box in Latin and in Arabic.
 
 <ComponentPreview name="badge/sizes" />
 
 ## Appearance {/* #appearance */}
 
-`appearance` is how a tone is drawn. `solid` is the fill that every badge has always had, `soft` is a wash of the tone with the tone as text, and `outline` is an edge of the tone on the page. It follows the five variants that are a color: `default` and the four statuses. `secondary`, `outline`, `ghost` and `link` ignore it. Text meets 4.5:1 on every wash, and the edge meets 3:1 against the page, in light and dark.
+`appearance` is how a tone is drawn. `solid` is the tone as a fill with its foreground on it, and `soft` is the lightest step of the fill (`--ok-fill-1`, a wash of the text color) with the tone as text. It follows the five variants that are a color: `default` and the four statuses. `secondary`, `ghost` and `link` ignore it. Text meets 4.5:1 on every fill, in light and dark.
 
 <ComponentPreview name="badge/appearance" />
 
@@ -105,7 +64,7 @@ The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and
 
 ## Dot and pulse {/* #dot */}
 
-`dot` puts a round mark before the text, in the tone of the badge: the text color on a fill, the tone on a wash or an edge. `pulse` adds a ring that spreads from the dot and fades, for a live state such as syncing, and it stills under reduced motion. A dot with no text is the whole badge, at 8 px by default. It has no words, so it needs an `aria-label`, and it is announced as an image.
+`dot` puts a round mark before the text, in the color of the text: the foreground on a solid badge, the tone on a soft one. `pulse` adds a ring that spreads from the dot and fades, for a live state such as syncing, and it stills under reduced motion. A dot with no text is the whole badge, at 8 px by default, and always the tone as a fill. It has no words, so it needs an `aria-label`, and it is announced as an image.
 
 <ComponentPreview name="badge/dot" />
 
@@ -117,7 +76,7 @@ The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and
 
 ## With an icon {/* #icon */}
 
-`icon` and `iconEnd` put an icon at either edge. For your own child, mark it with `data-icon="inline-start"` or `"inline-end"`. The padding on that side is 6 px instead of 8, written with the flow of the page, so it is the same in both directions. Icons are 12 px (`size-3`) unless they set their own size, and they are spaced from the text by 4 px. A directional icon flips in right-to-left through `Icon`.
+`icon` and `iconEnd` put an icon at either edge. For your own child, mark it with `data-icon="inline-start"` or `"inline-end"`. The padding on that side is 6 px instead of 8, written with the flow of the page, so it is the same in both directions. Icons are 12 px (16 px at `xl`) unless they set their own size, and they are spaced from the text by 4 px (6 px at `xl`). A directional icon flips in right-to-left through `Icon`.
 
 <ComponentPreview name="badge/icon" />
 
@@ -135,7 +94,7 @@ The six of shadcn: `default`, `secondary`, `destructive`, `outline`, `ghost` and
 
 ## Hover and focus {/* #hover */}
 
-Only a link badge answers the pointer: a faint overlay of the text color for the filled variants, an accent fill for `ghost`, and an underline for `link`. Text stays at 4.5:1 or more over each hover state. The focus ring is the 3 px ring of the other controls, offset by 2 px, and the badge never clips it.
+Only a link badge answers the pointer, and it answers like a button: an overlay of the text color that washes on hover and deepens on press, a quiet one on a pale fill, and an underline for `link`. The fill itself never changes. Text stays at 4.5:1 or more over each hover state. The focus ring is the 3 px ring of the other controls, offset by 2 px, and the badge never clips it.
 
 ## Counts {/* #count */}
 
@@ -229,7 +188,7 @@ A role is a short label at the end of a row, and an invitation that is still ope
 ## Accessibility {/* #accessibility */}
 
 - A badge is a `span`. A static one is read as the text it holds, and says nothing when it changes.
-- Text on each fill, in each variant and status, meets 4.5:1, in light and dark. The edge of `outline` against the page meets 3:1.
+- Text on each fill, in each variant, status and appearance, meets 4.5:1, in light and dark. A badge draws no edge; in high contrast mode, which drops fills, it gets a border back.
 - An icon-only badge with an `aria-label` is `role="img"`. Icons are hidden from assistive technology.
 - A link badge is a link: it is in the tab order and Enter follows it. The only other focusable part is the remove button, which is a `button` named after the badge.
 - A badge does not announce a change by itself, so a count that changes silently stays silent. Add `animated` to say a change once, politely, or put the badge in a live region of your own.
@@ -238,6 +197,62 @@ A role is a short label at the end of a row, and an invitation that is still ope
 ## RTL {/* #rtl */}
 
 Padding for an icon, a dot or the remove button at an edge, and the order of icon and text, follow the flow of the page. A badge on a corner swaps sides. A count keeps its sign in front of the digit. Switch the page direction in the toolbar to see it.
+
+## API reference {/* #api */}
+
+### Badge {/* #api-badge */}
+
+<PropsTable>
+
+| Prop          | Type                                                                                                 | Default               | Description                                                                                                                |
+| ------------- | ---------------------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `variant`     | `"default" \| "secondary" \| "destructive" \| "ghost" \| "link" \| "success" \| "warning" \| "info"` | `"default"`           | The kind of badge. `destructive` is the danger role.                                                                       |
+| `appearance`  | `"solid" \| "soft"`                                                                                  | `"solid"`             | How a tone is drawn: the tone as a fill, or a step of the fill with the tone as text. For `default` and the four statuses. |
+| `color`       | `"teal" \| "sky" \| "violet" \| "orchid" \| "rose" \| "amber"`                                       | none                  | A categorical color for a tag. It replaces the color of `variant`.                                                         |
+| `size`        | `"sm" \| "default" \| "lg" \| "xl"`                                                                  | `"default"`           | As high as `--ok-badge-sm`, `-md`, `-lg` or `-xl`: 16, 20, 24 or 28 px.                                                    |
+| `fullWidth`   | `boolean`                                                                                            | `false`               | Fills the width of its container.                                                                                          |
+| `truncate`    | `boolean`                                                                                            | `false`               | The label shrinks to its container and ends in an ellipsis.                                                                |
+| `dot`         | `boolean`                                                                                            | `false`               | A round mark before the text. With no text it is the whole badge.                                                          |
+| `pulse`       | `boolean`                                                                                            | `false`               | A ring that spreads from the dot, for a live state.                                                                        |
+| `icon`        | `ReactNode`                                                                                          | none                  | An icon at the inline-start.                                                                                               |
+| `iconEnd`     | `ReactNode`                                                                                          | none                  | An icon at the inline-end.                                                                                                 |
+| `count`       | `number`                                                                                             | none                  | A number to show. It replaces `children`, and at zero nothing renders.                                                     |
+| `max`         | `number`                                                                                             | `99`                  | The largest count shown whole. Past it the badge reads `99+`.                                                              |
+| `showZero`    | `boolean`                                                                                            | `false`               | Shows the badge when `count` is zero.                                                                                      |
+| `numerals`    | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"`                                      | `"latin"`             | The digits of `count`.                                                                                                     |
+| `onRemove`    | `(event) => void`                                                                                    | none                  | Adds a remove button at the inline-end and calls this when it is pressed.                                                  |
+| `removeLabel` | `string`                                                                                             | "Remove" and the text | The name of the remove button.                                                                                             |
+| `render`      | element or function                                                                                  | none                  | Renders another element in its place, such as `<a href="…" />`.                                                            |
+| `animated`    | `boolean`                                                                                            | `false`               | Animates a change of `contentKey`, and announces it.                                                                       |
+| `contentKey`  | `React.Key`                                                                                          | the text              | What the content is. A new key is a change of status.                                                                      |
+| `className`   | `string`                                                                                             | none                  | Merged last, so a radius or a color here wins.                                                                             |
+
+</PropsTable>
+
+Other props of a `span` pass through. `badgeVariants` is exported for a link or a button that should look like a badge.
+
+### BadgeCount {/* #api-badge-count */}
+
+A `bdi` with `dir="ltr"` and tabular digits, for a count among other text. Badge wraps a lone count in one by itself.
+
+### BadgeAnchor and BadgeOverlay {/* #api-overlay */}
+
+`BadgeAnchor` is a relatively positioned `span` that holds an element. `BadgeOverlay` goes beside that element inside it and puts its badge on a corner. `placement` is `"top-end"` (the default), `"top-start"`, `"bottom-end"` or `"bottom-start"`.
+
+### CSS variables {/* #api-tokens */}
+
+Each size sets three variables from the control bundle. What is built inside a badge (the animated content, a loader you place in it) reads them instead of a size of its own. A size's height is the `--ok-badge-*` token itself.
+
+<PropsTable>
+
+| Variable          | Type     | Default                                                                                      | Description                                                                                                     |
+| ----------------- | -------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `--ok-badge-gap`  | `length` | `var(--ok-control-xs-gap)` at `sm`, `default` and `lg`; `var(--ok-control-md-gap)` at `xl`   | The space between an icon, a dot and the text.                                                                  |
+| `--ok-badge-icon` | `length` | `var(--ok-control-xs-icon)` at `sm`, `default` and `lg`; `var(--ok-control-md-icon)` at `xl` | The size of an icon, and of a loader (`--ok-spinner-size`). An icon with its own `size-*` class keeps its size. |
+| `--ok-badge-dot`  | `length` | `calc(var(--ok-badge-icon) / 2)`                                                             | The size of the dot beside the text. A dot with no text is this and two pixels more.                            |
+| `--ok-badge-hue`  | `color`  | set by `color`                                                                               | The hue of a categorical color, which a solid badge fills with and a soft one writes in.                        |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

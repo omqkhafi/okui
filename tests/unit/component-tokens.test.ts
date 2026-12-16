@@ -47,9 +47,6 @@ const SHARED =
   "A name several components set (edge, mark-share, popup-duration, draw-length, start-guess, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
 
 const ALLOWED: Allowed[] = [
-  ...listed("ab", SHORT, {
-    "components/announcement-bar.tsx": 15,
-  }),
   ...listed("ac", SHORT, {
     "components/accordion.tsx": 5,
   }),
@@ -167,7 +164,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("edge", SHARED, {
     "components/accordion.tsx": 1,
-    "components/badge.tsx": 1,
     "components/code-input.tsx": 1,
     "components/collapsible.tsx": 1,
     "components/color-picker.tsx": 1,

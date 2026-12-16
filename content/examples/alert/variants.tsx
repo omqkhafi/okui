@@ -7,10 +7,6 @@ export default function AlertVariantsExample() {
         <AlertTitle>Soft, the default</AlertTitle>
         <AlertDescription>Storage is 90% full. Remove files or upgrade your plan.</AlertDescription>
       </Alert>
-      <Alert tone="warning" variant="outline">
-        <AlertTitle>Outline</AlertTitle>
-        <AlertDescription>Storage is 90% full. Remove files or upgrade your plan.</AlertDescription>
-      </Alert>
       <Alert tone="warning" variant="solid">
         <AlertTitle>Solid</AlertTitle>
         <AlertDescription>Storage is 90% full. Remove files or upgrade your plan.</AlertDescription>

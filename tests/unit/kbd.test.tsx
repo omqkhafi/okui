@@ -39,7 +39,7 @@ describe("Kbd on the server", () => {
     const html = server(<Kbd>Esc</Kbd>);
     expect(html).toMatch(/^<kbd /);
     expect(attr(html, "data-slot")).toBe("kbd");
-    expect(attr(html, "data-variant")).toBe("outline");
+    expect(attr(html, "data-variant")).toBe("soft");
     expect(attr(html, "data-size")).toBe("md");
     expect(html).toContain(">Esc</kbd>");
     expect(group(html)).toBeUndefined();
@@ -320,9 +320,8 @@ describe("Kbd pressed", () => {
     expect(html.match(/data-pressed=""/g)).toHaveLength(1);
   });
 
-  test("the press moves the cap by one pixel, and not at all under reduced motion", () => {
-    expect(kbdVariants()).toContain("data-pressed:translate-y-px");
-    expect(kbdVariants()).toContain("motion-reduce:data-pressed:translate-y-0");
+  test("the press scales the cap by the press token, which is 1 under reduced motion", () => {
+    expect(kbdVariants()).toContain("data-pressed:scale-(--ok-press-scale)");
     expect(kbdVariants()).toContain("motion-reduce:transition-none");
   });
 });
@@ -373,16 +372,28 @@ describe("KbdGroup", () => {
 });
 
 describe("Kbd sizes and looks", () => {
-  test("the height of each size is the one the page says", () => {
-    expect(kbdVariants({ size: "sm" })).toContain("h-4.5");
-    expect(kbdVariants({ size: "md" })).toContain("h-5.5");
-    expect(kbdVariants({ size: "lg" })).toContain("h-7");
-    expect(kbdVariants({ size: "inherit" })).toContain("h-[1.6em]");
+  test("the height of each size is its own token, and no size has a height of its own", () => {
+    expect(kbdVariants({ size: "sm" })).toContain("[--ok-kbd-height:var(--ok-badge-sm)]");
+    expect(kbdVariants({ size: "md" })).toContain("[--ok-kbd-height:var(--ok-badge-md)]");
+    expect(kbdVariants({ size: "lg" })).toContain("[--ok-kbd-height:var(--ok-badge-lg)]");
+    expect(kbdVariants({ size: "inherit" })).toContain("[--ok-kbd-height:1.6em]");
+    for (const size of ["sm", "md", "lg", "inherit"] as const) {
+      const classes = kbdVariants({ size }).split(" ");
+      expect(classes).toContain("h-(--ok-kbd-height)");
+      expect(classes).toContain("min-w-(--ok-kbd-height)");
+      expect(classes.filter((name) => /^h-\d|^h-\[/.test(name))).toEqual([]);
+    }
+  });
+
+  test("the type of each size is a step of the scale", () => {
+    expect(kbdVariants({ size: "sm" })).toContain("text-2xs");
+    expect(kbdVariants({ size: "md" })).toContain("text-xs");
+    expect(kbdVariants({ size: "lg" })).toContain("text-sm");
   });
 
   test("every look and every size is a different set of classes", () => {
-    const variants = ["outline", "soft", "solid", "inherit"] as const;
-    expect(new Set(variants.map((variant) => kbdVariants({ variant }))).size).toBe(4);
+    const variants = ["soft", "solid", "inherit"] as const;
+    expect(new Set(variants.map((variant) => kbdVariants({ variant }))).size).toBe(3);
     const sizes = ["sm", "md", "lg", "inherit"] as const;
     expect(new Set(sizes.map((size) => kbdVariants({ size }))).size).toBe(4);
   });
@@ -390,7 +401,20 @@ describe("Kbd sizes and looks", () => {
   test("the inherited look takes the color of its container", () => {
     const classes = kbdVariants({ variant: "inherit" });
     expect(classes).toContain("text-inherit");
-    expect(classes).toContain("currentColor");
+    // Its face is a wash of that color: the hover overlay, which reads `currentColor`.
+    expect(classes).toContain("from-(--ok-hover-overlay)");
+  });
+
+  test("a cap is flat: no border, no shadow, no edge to close, and a press is an overlay", () => {
+    for (const variant of ["soft", "solid", "inherit"] as const) {
+      const classes = kbdVariants({ variant });
+      expect(classes).not.toMatch(/(^| )border( |$)|shadow|--ok-kbd-edge|color-mix|outline/);
+      expect(classes).toContain("data-pressed:from-(--ok-press-overlay)");
+      expect(classes).toContain("data-pressed:scale-(--ok-press-scale)");
+      // High contrast mode drops fills, so the edge comes back there.
+      expect(classes).toContain("forced-colors:border");
+    }
+    expect(source).not.toContain("outline");
   });
 });
 
@@ -512,14 +536,15 @@ const ratio = (a: Oklch, b: Oklch) => {
 };
 
 describe("Kbd contrast, in light and dark", () => {
-  test("the shares the test mixes are the ones the component sets", () => {
-    expect(source).toContain(
-      "data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_10%)]",
-    );
-    expect(source).toContain(
-      "data-pressed:bg-[color-mix(in_oklab,var(--foreground)_86%,var(--background))]",
-    );
+  test("the washes the test mixes are the ones the component sets", () => {
+    // A soft cap is the second fill step, and its quiet press is the one foundation sets.
+    expect(source).toContain("bg-(--ok-fill-2)");
+    expect(source).toContain("[--ok-press-overlay:var(--ok-press-quiet)]");
+    expect(source).not.toContain("color-mix");
   });
+
+  // --ok-fill-2 is 10% of the text color; the quiet press is another 10% (light) or 4% (dark) of it.
+  const PRESS = { light: 0.1, dark: 0.04 } as const;
 
   for (const [name, t] of [
     ["light", light],
@@ -527,23 +552,19 @@ describe("Kbd contrast, in light and dark", () => {
   ] as const) {
     const page = parse(t["background"]!);
     const foreground = parse(t["foreground"]!);
+    const wash = mix(t["foreground"]!, 0.1, t["background"]!);
 
-    test(`${name} outline: text 4.5:1 on the face and the pressed face, edge 3:1 on the page`, () => {
-      expect(ratio(foreground, page)).toBeGreaterThanOrEqual(4.5);
-      expect(ratio(foreground, parse(t["muted"]!))).toBeGreaterThanOrEqual(4.5);
-      expect(ratio(parse(t["border-strong"]!), page)).toBeGreaterThanOrEqual(3);
-    });
-
-    test(`${name} soft: text 4.5:1 on the wash and on the pressed wash`, () => {
-      expect(ratio(foreground, parse(t["muted"]!))).toBeGreaterThanOrEqual(4.5);
-      expect(ratio(foreground, mix(t["foreground"]!, 0.1, t["muted"]!))).toBeGreaterThanOrEqual(
-        4.5,
-      );
+    test(`${name} soft: text 4.5:1 on the wash, on a card and on the pressed wash`, () => {
+      expect(ratio(foreground, wash)).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(foreground, mix(t["foreground"]!, 0.1, t["card"]!))).toBeGreaterThanOrEqual(4.5);
+      const pressed = mix(t["foreground"]!, PRESS[name], `oklch(${wash.l} ${wash.c} ${wash.h})`);
+      expect(ratio(foreground, pressed)).toBeGreaterThanOrEqual(4.5);
     });
 
     test(`${name} solid: the text on the fill and on the pressed fill is 4.5:1`, () => {
       expect(ratio(page, foreground)).toBeGreaterThanOrEqual(4.5);
-      expect(ratio(page, mix(t["foreground"]!, 0.86, t["background"]!))).toBeGreaterThanOrEqual(
+      // The press overlay is 16% of the text color, which on a solid cap is the page color.
+      expect(ratio(page, mix(t["background"]!, 0.16, t["foreground"]!))).toBeGreaterThanOrEqual(
         4.5,
       );
     });

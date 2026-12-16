@@ -580,7 +580,7 @@ export const ROWS: Row[] = [
   })),
 
   // Feedback.
-  ...(["default", "secondary", "outline", "success"] as const).flatMap((variant) =>
+  ...(["default", "secondary", "ghost", "success"] as const).flatMap((variant) =>
     (["sm", "default", "lg", "xl"] as const).map((size): Row => ({
       group: "feedback",
       component: "badge",
@@ -594,7 +594,7 @@ export const ROWS: Row[] = [
       ),
     })),
   ),
-  ...(["soft", "outline", "solid"] as const).flatMap((variant) =>
+  ...(["soft", "solid"] as const).flatMap((variant) =>
     (["sm", "default", "lg"] as const).map((size): Row => ({
       group: "feedback",
       radius: "--ok-radius-surface",
@@ -637,7 +637,7 @@ export const ROWS: Row[] = [
       </Avatar>
     ),
   })),
-  ...(["outline", "soft", "solid"] as const).flatMap((variant) =>
+  ...(["soft", "solid"] as const).flatMap((variant) =>
     (["sm", "md", "lg"] as const).map((size): Row => ({
       group: "display",
       component: "kbd",

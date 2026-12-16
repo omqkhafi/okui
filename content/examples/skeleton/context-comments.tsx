@@ -77,7 +77,7 @@ export default function SkeletonContextCommentsExample() {
                     <div className="flex flex-1 flex-col gap-1">
                       <div className="flex items-center gap-2 text-sm">
                         <span className="font-medium">{comment.name}</span>
-                        {comment.author ? <Badge variant="outline">Author</Badge> : null}
+                        {comment.author ? <Badge variant="secondary">Author</Badge> : null}
                         <span className="text-muted-foreground">{comment.time}</span>
                       </div>
                       <p className="text-sm">{comment.text}</p>

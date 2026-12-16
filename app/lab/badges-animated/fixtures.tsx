@@ -60,10 +60,10 @@ export function Fixtures() {
         >
           <Content step={step} />
         </Badge>
-        <Badge animated contentKey="static-key" variant="outline" data-testid="steady-badge">
+        <Badge animated contentKey="static-key" variant="secondary" data-testid="steady-badge">
           Steady {renders}
         </Badge>
-        <Badge variant="outline" data-testid="plain-badge">
+        <Badge variant="secondary" data-testid="plain-badge">
           Plain {step}
         </Badge>
         <Badge

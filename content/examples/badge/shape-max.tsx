@@ -17,7 +17,7 @@ export default function BadgeShapeMaxExample() {
     >
       <Badge>Default</Badge>
       <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="outline">Outline</Badge>
+      <Badge variant="secondary">Outline</Badge>
       <Badge variant="success">Success</Badge>
       <Button size="sm">Button</Button>
       <Checkbox

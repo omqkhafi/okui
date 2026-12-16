@@ -102,7 +102,7 @@ export default function SelectContextFiltersExample() {
           {shown.map((task) => (
             <li key={task.title} className="flex items-center justify-between gap-3 px-4 py-3">
               <span className="min-w-0 flex-1 truncate text-sm">{task.title}</span>
-              <Badge variant="outline">{label(teams, task.team)}</Badge>
+              <Badge variant="secondary">{label(teams, task.team)}</Badge>
               <Badge variant="secondary">{label(statuses, task.status)}</Badge>
             </li>
           ))}

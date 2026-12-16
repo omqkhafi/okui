@@ -11,7 +11,7 @@ export default function BadgeShapeRoundedExample() {
     <div data-ok-shape="rounded" className="flex flex-wrap items-center gap-3">
       <Badge>افتراضية</Badge>
       <Badge variant="secondary">ثانوية</Badge>
-      <Badge variant="outline">بإطار</Badge>
+      <Badge variant="secondary">بإطار</Badge>
       <Badge variant="success">نجاح</Badge>
       <Button size="sm">زر</Button>
       <Checkbox

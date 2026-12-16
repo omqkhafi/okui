@@ -14,38 +14,46 @@ import { CornerDownLeftIcon } from "@/lib/okui/icons/corner-down-left";
 import type { Messages } from "@/lib/okui/messages";
 import { cn } from "@/lib/utils";
 
+// Component tokens (rule 13). `--ok-kbd-height` is the height of a cap, and its least width. Each
+// size takes it from the badge heights, so a cap beside a badge is as high as the badge of its size;
+// `inherit` is as high as the text around it. Written once here, in full, so Tailwind finds each class.
+const SIZE_TOKENS = {
+  sm: "[--ok-kbd-height:var(--ok-badge-sm)]",
+  md: "[--ok-kbd-height:var(--ok-badge-md)]",
+  lg: "[--ok-kbd-height:var(--ok-badge-lg)]",
+  inherit: "[--ok-kbd-height:1.6em]",
+} as const;
+
 // A key cap. Every cap is a `kbd`, and a combination is a `kbd` holding one `kbd` per key, which is
-// how HTML marks up keys that are pressed together. The look is a face on a hairline ledge: a
-// border, and a shadow of one pixel under it that closes when the cap is pressed.
+// how HTML marks up keys that are pressed together. A cap is a flat fill with no edge and no shadow;
+// a cap that is down washes deeper (the press overlay) and sits a little smaller. High contrast mode,
+// which drops fills, gets an edge back.
 const kbdVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center align-baseline whitespace-nowrap select-none",
-    "border font-sans font-medium leading-none tabular-nums",
-    "border-(--ok-kbd-edge) shadow-[0_1px_0_var(--ok-kbd-edge)] data-pressed:translate-y-px data-pressed:shadow-[0_0_0_var(--ok-kbd-edge)]",
-    "transition-[transform,box-shadow,background-color] duration-100 motion-reduce:transition-none motion-reduce:data-pressed:translate-y-0",
+    "h-(--ok-kbd-height) min-w-(--ok-kbd-height) font-sans font-medium leading-none tabular-nums forced-colors:border",
+    "transition-[scale,background-color] duration-(--ok-dur-press) ease-(--ok-ease-out) motion-reduce:transition-none",
+    "data-pressed:scale-(--ok-press-scale) data-pressed:bg-linear-to-b data-pressed:from-(--ok-press-overlay) data-pressed:to-(--ok-press-overlay)",
   ],
   {
     variants: {
       variant: {
-        // The edge of a field: the page's own face on a ledge in the strong border color.
-        outline:
-          "[--ok-kbd-edge:var(--border-strong,var(--border))] bg-background text-foreground data-pressed:bg-muted",
-        // A wash with no edge of its own, for a list or a menu.
-        soft: "[--ok-kbd-edge:color-mix(in_oklab,var(--foreground)_14%,transparent)] border-transparent bg-muted text-foreground data-pressed:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_10%)]",
+        // A fill step of the text color, for a list, a menu or a paragraph.
+        soft: "bg-(--ok-fill-2) text-foreground [--ok-press-overlay:var(--ok-press-quiet)]",
         // The inverted cap: the text color as the face.
-        solid:
-          "[--ok-kbd-edge:color-mix(in_oklab,var(--foreground)_55%,var(--background))] border-transparent bg-foreground text-background data-pressed:bg-[color-mix(in_oklab,var(--foreground)_86%,var(--background))]",
+        solid: "bg-foreground text-background",
         // No color of its own: the text color of the container, so a cap reads on a primary
-        // button, a tooltip or a menu item whatever fill it has.
-        inherit:
-          "[--ok-kbd-edge:color-mix(in_oklab,currentColor_38%,transparent)] bg-transparent text-inherit data-pressed:bg-[color-mix(in_oklab,currentColor_14%,transparent)]",
+        // button, a tooltip or a menu item whatever fill it has. The face is the hover wash of
+        // that color, and the cap that is down is the press wash.
+        inherit: "bg-linear-to-b from-(--ok-hover-overlay) to-(--ok-hover-overlay) text-inherit",
       },
       size: {
-        sm: "h-4.5 min-w-4.5 rounded-(--ok-radius-control-xs) px-1 text-[0.6875rem]",
-        md: "h-5.5 min-w-5.5 rounded-(--ok-radius-control-sm) px-1.5 text-xs",
-        lg: "h-7 min-w-7 rounded-(--ok-radius-control) px-2 text-sm",
-        // Scales with the text around it, so one cap suits a button, a menu and a paragraph.
-        inherit: "h-[1.6em] min-w-[1.6em] rounded-(--ok-radius-control-xs) px-[0.4em] text-[0.8em]",
+        sm: `${SIZE_TOKENS.sm} rounded-(--ok-radius-control-xs) px-1 text-2xs`,
+        md: `${SIZE_TOKENS.md} rounded-(--ok-radius-control-sm) px-1.5 text-xs`,
+        lg: `${SIZE_TOKENS.lg} rounded-(--ok-radius-control) px-2 text-sm`,
+        // Scales with the text around it, so one cap suits a button, a menu and a paragraph. The
+        // em has no token: it is the one thing a cap of this size takes from its surroundings.
+        inherit: `${SIZE_TOKENS.inherit} rounded-(--ok-radius-control-xs) px-[0.4em] text-[0.8em]`,
       },
     },
     defaultVariants: { variant: "soft", size: "md" },
@@ -56,7 +64,7 @@ const groupVariants = cva(
   "inline-flex shrink-0 items-center align-baseline whitespace-nowrap font-sans",
   {
     variants: {
-      size: { sm: "gap-0.5", md: "gap-1", lg: "gap-1.5", inherit: "gap-[0.25em]" },
+      size: { sm: "gap-0.5", md: "gap-1", lg: "gap-1.5", inherit: "gap-1" },
     },
     defaultVariants: { size: "md" },
   },
@@ -232,7 +240,7 @@ const GroupContext = React.createContext<GroupContext>({});
 type KbdBaseProps = Omit<React.ComponentProps<"kbd">, "className"> &
   KbdVariants & {
     className?: string;
-    /** Draws a cap that is down: the face moves onto its ledge. For a key that is held, or a click that runs the same action. */
+    /** Draws a cap that is down: its face washes deeper and it sits a little smaller. For a key that is held, or a click that runs the same action. */
     pressed?: boolean;
     /**
      * What a screen reader says. Without it a key says its own name ("Command Shift K") and free
@@ -286,7 +294,7 @@ function Cap({
   return (
     <kbd
       data-slot="kbd"
-      data-variant={variant ?? group.variant ?? "outline"}
+      data-variant={variant ?? group.variant ?? "soft"}
       data-size={size ?? group.size ?? "md"}
       data-pressed={isPressed ? "" : undefined}
       aria-hidden={hidden}
@@ -378,7 +386,7 @@ function KbdGroup({
           key={`sep-${index}`}
           aria-hidden={context.silent ? true : undefined}
           data-slot="kbd-then"
-          className="px-0.5 text-[0.9em] font-normal opacity-70"
+          className="px-0.5 font-normal opacity-70"
         >
           {messages.kbdThen}
         </span>,

@@ -29,60 +29,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/okui/avatar";
 
 Avatar is built on the UI SDK Avatar parts, so `render`, `onLoadingStatusChange` and the `delay` of `AvatarFallback` work as they do there. An Avatar with no children renders its own fallback.
 
-## API reference {/* #api */}
-
-### Avatar {/* #api-avatar */}
-
-<PropsTable>
-
-| Prop                    | Type                                | Default     | Description                                                                               |
-| ----------------------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
-| `size`                  | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | 24, 32, 40 or 56 px.                                                                      |
-| `shape`                 | `"circle" \| "rounded"`             | preset      | `circle` is always round, `rounded` uses `--ok-radius-control`. Unset follows the preset. |
-| `name`                  | `string`                            | none        | The person's or team's name: the alt of the image, the initials and the button name.      |
-| `render`                | element or function                 | none        | Renders another element in its place, such as `<button type="button" />`.                 |
-| `onLoadingStatusChange` | `(status) => void`                  | none        | Called with `idle`, `loading`, `loaded` or `error`.                                       |
-| `className`             | `string`                            | none        | Merged last, so a radius here wins.                                                       |
-
-</PropsTable>
-
-### AvatarImage and AvatarFallback {/* #api-parts */}
-
-`AvatarImage` takes the props of an `img`. Its `alt` is `name` of the Avatar unless you give one, and an empty `alt` is kept. `AvatarFallback` takes `delay` in milliseconds. Its children win; otherwise it shows the initials of `name`, and otherwise the glyph.
-
-### AvatarBadge {/* #api-badge */}
-
-<PropsTable>
-
-| Prop    | Type     | Default | Description                                                                 |
-| ------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `label` | `string` | none    | The text alternative. With it the badge is `role="img"`, without it hidden. |
-
-</PropsTable>
-
-### AvatarGroup {/* #api-group */}
-
-<PropsTable>
-
-| Prop         | Type                                | Default     | Description                                  |
-| ------------ | ----------------------------------- | ----------- | -------------------------------------------- |
-| `size`       | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | The size of every avatar in the group.       |
-| `aria-label` | `string`                            | none        | The name of the group. Required in practice. |
-
-</PropsTable>
-
-### AvatarGroupCount {/* #api-count */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                                      |
-| ---------- | --------- | ------- | -------------------------------------------------------------------------------- |
-| `count`    | `number`  | none    | How many there are. Shown as `+N` unless there are children.                     |
-| `onClick`  | function  | none    | Makes it a button, named by the messages `avatarShowMore` and `avatarShowFewer`. |
-| `expanded` | `boolean` | none    | Sets `aria-expanded` and chooses the name of the button.                         |
-
-</PropsTable>
-
 ## Sizes {/* #sizes */}
 
 `sm` is 24 px, `default` 32, `lg` 40 and `xl` 56. They come from the `--ok-avatar-sm`, `--ok-avatar-md`, `--ok-avatar-lg` and `--ok-avatar-xl` tokens, so a project can change them in one place.
@@ -246,6 +192,75 @@ The avatar is a button, named by the person from the first render, beside a noti
 ## RTL {/* #rtl */}
 
 The badge is at the inline end, so at the bottom left in right-to-left. The group's overlap, the direction of the parting and the order of the avatars follow the page. `+3` keeps its plus in front. Switch the page direction in the toolbar to see it.
+
+## API reference {/* #api */}
+
+### Avatar {/* #api-avatar */}
+
+<PropsTable>
+
+| Prop                    | Type                                | Default     | Description                                                                               |
+| ----------------------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `size`                  | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | 24, 32, 40 or 56 px.                                                                      |
+| `shape`                 | `"circle" \| "rounded"`             | preset      | `circle` is always round, `rounded` uses `--ok-radius-control`. Unset follows the preset. |
+| `name`                  | `string`                            | none        | The person's or team's name: the alt of the image, the initials and the button name.      |
+| `render`                | element or function                 | none        | Renders another element in its place, such as `<button type="button" />`.                 |
+| `onLoadingStatusChange` | `(status) => void`                  | none        | Called with `idle`, `loading`, `loaded` or `error`.                                       |
+| `className`             | `string`                            | none        | Merged last, so a radius here wins.                                                       |
+
+</PropsTable>
+
+### AvatarImage and AvatarFallback {/* #api-parts */}
+
+`AvatarImage` takes the props of an `img`. Its `alt` is `name` of the Avatar unless you give one, and an empty `alt` is kept. `AvatarFallback` takes `delay` in milliseconds. Its children win; otherwise it shows the initials of `name`, and otherwise the glyph.
+
+### AvatarBadge {/* #api-badge */}
+
+<PropsTable>
+
+| Prop    | Type     | Default | Description                                                                 |
+| ------- | -------- | ------- | --------------------------------------------------------------------------- |
+| `label` | `string` | none    | The text alternative. With it the badge is `role="img"`, without it hidden. |
+
+</PropsTable>
+
+### AvatarGroup {/* #api-group */}
+
+<PropsTable>
+
+| Prop         | Type                                | Default     | Description                                  |
+| ------------ | ----------------------------------- | ----------- | -------------------------------------------- |
+| `size`       | `"sm" \| "default" \| "lg" \| "xl"` | `"default"` | The size of every avatar in the group.       |
+| `aria-label` | `string`                            | none        | The name of the group. Required in practice. |
+
+</PropsTable>
+
+### AvatarGroupCount {/* #api-count */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                                      |
+| ---------- | --------- | ------- | -------------------------------------------------------------------------------- |
+| `count`    | `number`  | none    | How many there are. Shown as `+N` unless there are children.                     |
+| `onClick`  | function  | none    | Makes it a button, named by the messages `avatarShowMore` and `avatarShowFewer`. |
+| `expanded` | `boolean` | none    | Sets `aria-expanded` and chooses the name of the button.                         |
+
+</PropsTable>
+
+### CSS variables {/* #api-tokens */}
+
+The size of an avatar is one variable that its box, text, glyph, badge and group all read. A group and a card set the others.
+
+<PropsTable>
+
+| Variable              | Type     | Default                               | Description                                                                                                   |
+| --------------------- | -------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `--ok-avatar-size`    | `length` | `var(--ok-avatar-<size>)`             | The width and height of the avatar, set by `size`. An `AvatarGroup` sets it for the avatars inside.           |
+| `--ok-avatar-ring`    | `color`  | `var(--background)`                   | The color of the ring around an avatar and its badge, so the overlap reads. A `Card` sets it to its own fill. |
+| `--ok-avatar-overlap` | `length` | `calc(var(--ok-avatar-size) * 0.25)`  | How far an avatar of a group overlaps the one before it.                                                      |
+| `--ok-avatar-part`    | `length` | `calc(var(--ok-avatar-size) * 0.125)` | How far the neighbors of the hovered avatar step aside.                                                       |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

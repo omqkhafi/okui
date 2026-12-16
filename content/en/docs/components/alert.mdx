@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: A message that stays in the page until something changes, with five tones and icons, three looks, three sizes, actions made of Buttons, a close button that collapses it, a live region that is polite or assertive, and text, icon and edge colors that meet their contrast in light and dark.
+description: A message that stays in the page until something changes, with five tones and icons, two fills, three sizes, actions made of Buttons, a close button that collapses it, a live region that is polite or assertive, and text and icon colors that meet their contrast in light and dark.
 kind: component
 group: components
 order: 39.5
@@ -42,50 +42,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/okui/alert";
 
 An Alert is a plain `div` with `data-slot="alert"`, `data-tone` and `data-variant`. Every part is optional: use a title, a description, or both.
 
-## API reference {/* #api */}
-
-### Alert {/* #api-alert */}
-
-<PropsTable>
-
-| Prop           | Type                                                             | Default     | Description                                                                         |
-| -------------- | ---------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `tone`         | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning: color and default icon.                                                |
-| `variant`      | `"soft" \| "outline" \| "solid"`                                 | `"soft"`    | A wash of the tone, an edge on the page, or a fill.                                 |
-| `size`         | `"sm" \| "default" \| "lg"`                                      | `"default"` | Padding, text and icon.                                                             |
-| `icon`         | `ReactNode \| false`                                             | the tone's  | An icon of your own, or `false` for none.                                           |
-| `iconAlign`    | `"start" \| "center"`                                            | `"start"`   | Level with the first line, or in the middle of the whole alert.                     |
-| `dismissible`  | `boolean`                                                        | `false`     | Adds a close button at the inline-end.                                              |
-| `open`         | `boolean`                                                        | none        | Controls whether it is shown.                                                       |
-| `defaultOpen`  | `boolean`                                                        | `true`      | Whether an uncontrolled alert starts shown.                                         |
-| `onOpenChange` | `(open: boolean, details: { source: "close-button" }) => void`   | none        | Called when the close button hides it.                                              |
-| `live`         | `"assertive" \| "polite" \| "off"`                               | by the tone | `role="alert"`, `role="status"` or none. Destructive is assertive, the rest polite. |
-| `toneLabel`    | `string \| false`                                                | the tone's  | The tone, said before the text. `false` says nothing.                               |
-| `closeLabel`   | `string`                                                         | built in    | The name of the close button.                                                       |
-| `className`    | `string`                                                         | none        | Merged last.                                                                        |
-
-</PropsTable>
-
-Other props of a `div` pass through, `role` included: one you set wins over `live`.
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part               | Props                                                                        | What it is                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `AlertIcon`        | none                                                                         | The icon box. Alert adds it; use it with `icon={false}` to place it yourself.                   |
-| `AlertTitle`       | `as`: `"h2" \| "h3" \| "h4"`                                                 | The headline. A `div` unless `as` makes it a heading.                                           |
-| `AlertDescription` | none                                                                         | The details. Paragraphs, links, and lists keep the look of the alert.                           |
-| `AlertActions`     | `placement`: `"below" \| "end"`, `orientation`: `"horizontal" \| "vertical"` | The row or column of actions.                                                                   |
-| `AlertAction`      | every `Button` prop                                                          | A small outlined Button. `render={<a href="…" />}` makes it a link.                             |
-| `AlertClose`       | every `Button` prop                                                          | Closes the alert. Alert adds an icon one when `dismissible`; with children it is a text button. |
-| `useAlert()`       | none                                                                         | `{ tone, variant, close }` for a part of your own inside an alert.                              |
-
-</PropsTable>
-
-`alertVariants` is exported for a surface that should look like an alert.
-
 ## Tones {/* #tones */}
 
 `neutral` is the text color on the page color. `info`, `success`, `warning` and `destructive` read the status color pairs of the theme, so a theme of your own changes them all. Each tone has its own icon, and a screen reader hears the tone before the text, so the meaning is never only a color.
@@ -94,7 +50,7 @@ Other props of a `div` pass through, `role` included: one you set wins over `liv
 
 ## Variants {/* #variants */}
 
-`soft` is a faint wash of the tone with a quiet edge, and is the default. `outline` is the page's own surface with the edge at full strength. `solid` fills the alert with the tone and puts the paired text color on it. The colors move over 200 ms when the tone or the variant changes, and not at all under reduced motion.
+`soft` is a faint wash of the text color with the icon in the color of the tone, and is the default. `solid` fills the alert with the tone and puts the paired text color on it. Neither has a border or a shadow; high contrast mode, which drops fills, draws an edge instead. The fill moves over `--ok-dur-hover` when the tone or the variant changes, and not at all under reduced motion.
 
 <ComponentPreview name="alert/variants" />
 
@@ -118,7 +74,7 @@ A title alone, a description alone, or a description with paragraphs and a list:
 
 ## Actions {/* #actions */}
 
-`AlertActions` holds `AlertAction` buttons. `placement` puts the row `below` the text or `end` beside it, and `orientation` makes it a row that wraps or a column. An `AlertAction` is a `Button`: small and outlined by default, any variant works, and `render` makes it a link.
+`AlertActions` holds `AlertAction` buttons. `placement` puts the row `below` the text or `end` beside it, and `orientation` makes it a row that wraps or a column. An `AlertAction` is a `Button`: small and `secondary` by default, any variant works, and `render` makes it a link.
 
 <ComponentPreview name="alert/actions" />
 
@@ -179,12 +135,71 @@ An alert that is leaving is hidden from assistive technology as soon as it start
 - A destructive alert is `role="alert"` (assertive). The other tones are `role="status"` (polite). `live="off"` has no role.
 - The tone is said before the text: "Warning: Card expires soon". The icon is hidden from assistive technology. Neutral says nothing.
 - The close button has a name from the messages table, and Enter and Space activate it. Pass `closeLabel` to name it after the alert.
-- The text is at 4.5:1 or more on every fill, and the icon and the edge are at 3:1 or more, in light and dark, for every tone. A test computes them from the theme.
+- The text is at 4.5:1 or more on every fill, and the icon is at 3:1 or more, in light and dark, for every tone. A test computes them from the theme.
 - Focus is not moved when an alert appears or closes. After a close, move it yourself to where the person was.
 
 ## RTL {/* #rtl */}
 
 The icon is at the inline-start, the close button and an `end` row of actions at the inline-end, and the padding, the lists and the order of the actions follow the direction of the page. Switch the direction in the toolbar to see it.
+
+## API reference {/* #api */}
+
+### Alert {/* #api-alert */}
+
+<PropsTable>
+
+| Prop           | Type                                                             | Default     | Description                                                                         |
+| -------------- | ---------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| `tone`         | `"neutral" \| "info" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The meaning: color and default icon.                                                |
+| `variant`      | `"soft" \| "solid"`                                              | `"soft"`    | A wash of the text color with the tone on the icon, or the tone as a fill.          |
+| `size`         | `"sm" \| "default" \| "lg"`                                      | `"default"` | Padding, text and icon.                                                             |
+| `icon`         | `ReactNode \| false`                                             | the tone's  | An icon of your own, or `false` for none.                                           |
+| `iconAlign`    | `"start" \| "center"`                                            | `"start"`   | Level with the first line, or in the middle of the whole alert.                     |
+| `dismissible`  | `boolean`                                                        | `false`     | Adds a close button at the inline-end.                                              |
+| `open`         | `boolean`                                                        | none        | Controls whether it is shown.                                                       |
+| `defaultOpen`  | `boolean`                                                        | `true`      | Whether an uncontrolled alert starts shown.                                         |
+| `onOpenChange` | `(open: boolean, details: { source: "close-button" }) => void`   | none        | Called when the close button hides it.                                              |
+| `live`         | `"assertive" \| "polite" \| "off"`                               | by the tone | `role="alert"`, `role="status"` or none. Destructive is assertive, the rest polite. |
+| `toneLabel`    | `string \| false`                                                | the tone's  | The tone, said before the text. `false` says nothing.                               |
+| `closeLabel`   | `string`                                                         | built in    | The name of the close button.                                                       |
+| `className`    | `string`                                                         | none        | Merged last.                                                                        |
+
+</PropsTable>
+
+Other props of a `div` pass through, `role` included: one you set wins over `live`.
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part               | Props                                                                        | What it is                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `AlertIcon`        | none                                                                         | The icon box. Alert adds it; use it with `icon={false}` to place it yourself.                   |
+| `AlertTitle`       | `as`: `"h2" \| "h3" \| "h4"`                                                 | The headline. A `div` unless `as` makes it a heading.                                           |
+| `AlertDescription` | none                                                                         | The details. Paragraphs, links, and lists keep the look of the alert.                           |
+| `AlertActions`     | `placement`: `"below" \| "end"`, `orientation`: `"horizontal" \| "vertical"` | The row or column of actions.                                                                   |
+| `AlertAction`      | every `Button` prop                                                          | A small secondary Button. `render={<a href="…" />}` makes it a link.                            |
+| `AlertClose`       | every `Button` prop                                                          | Closes the alert. Alert adds an icon one when `dismissible`; with children it is a text button. |
+| `useAlert()`       | none                                                                         | `{ tone, variant, close }` for a part of your own inside an alert.                              |
+
+</PropsTable>
+
+`alertVariants` is exported for a surface that should look like an alert: `alertVariants({ tone, variant, size })`.
+
+### CSS variables {/* #api-tokens */}
+
+The size sets four variables on the alert, each read from a token of the system. The parts read them, so a class on the alert that sets one changes every part.
+
+<PropsTable>
+
+| Variable          | Type     | Default (`sm` / `default` / `lg`)                                                        | Description                                      |
+| ----------------- | -------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `--ok-alert-px`   | `length` | `var(--ok-space-inset-sm)` / `var(--ok-space-inset-md)` / `var(--ok-space-inset-lg)`     | The space at the inline sides.                   |
+| `--ok-alert-py`   | `length` | `var(--ok-space-inset-xs)` / `var(--ok-space-inset-sm)` / `var(--ok-space-inset-md)`     | The space above and below.                       |
+| `--ok-alert-gap`  | `length` | `var(--ok-space-stack-sm)` / `var(--ok-space-stack-md)` / `var(--ok-space-stack-lg)`     | The space after the icon and before the actions. |
+| `--ok-alert-icon` | `length` | `var(--ok-control-sm-icon)` / `var(--ok-control-md-icon)` / `var(--ok-control-2xl-icon)` | The size of the icon.                            |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

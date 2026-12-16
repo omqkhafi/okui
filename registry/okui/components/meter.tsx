@@ -11,47 +11,55 @@ import {
 import * as React from "react";
 
 import { useLocale } from "@/hooks/okui/use-messages";
+import { TONE } from "@/lib/okui/tone";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 // The size is one token on the root: how thick the track is. Class names are written out in full,
 // since Tailwind finds classes by reading the source.
+// Component tokens (rule 13). `--ok-meter-track` is how thick the track is, set by the size from the
+// stack spacing steps (4, 8 and 12px). Written once here, in full, so Tailwind finds each class.
 const SIZE = {
-  sm: "[--ok-meter-track:0.25rem]",
-  default: "[--ok-meter-track:0.5rem]",
-  lg: "[--ok-meter-track:0.75rem]",
+  sm: "[--ok-meter-track:var(--ok-space-stack-xs)]",
+  default: "[--ok-meter-track:var(--ok-space-stack-sm)]",
+  lg: "[--ok-meter-track:var(--ok-space-stack-md)]",
 } as const;
 
-// The tone is the color of the fill, one token on the root that the indicator reads.
-const TONE = {
-  default: "[--ok-meter-fill:var(--primary)]",
-  success: "[--ok-meter-fill:var(--success)]",
-  warning: "[--ok-meter-fill:var(--warning)]",
-  destructive: "[--ok-meter-fill:var(--destructive)]",
+// The fill of the indicator is the status recipe's, and `default` is the primary color.
+const TONE_FILL = {
+  default: "bg-primary",
+  success: TONE.success.fill,
+  warning: TONE.warning.fill,
+  destructive: TONE.destructive.fill,
 } as const;
 
 type Size = keyof typeof SIZE;
-type Tone = keyof typeof TONE;
+type Tone = keyof typeof TONE_FILL;
+type MeterTone = Tone | ((reading: MeterReading) => Tone);
 
 /** What a reading is, for a tone that depends on it: the value as given and its place from 0 to 100. */
 type MeterReading = { value: number; percent: number };
 
 const SegmentsContext = React.createContext<number | undefined>(undefined);
 
+// The tone of the meter as it was given: a name, or a function of the reading. The indicator, which
+// is the part that draws it, resolves it against its own reading.
+const ToneContext = React.createContext<MeterTone>("default");
+
 const ROOT = "group/meter flex w-full min-w-0 flex-col gap-2 text-sm";
 
 // A track is a bar of the secondary color, as round as a control. It clips its fill, so the fill
 // needs no corners of its own where it meets the track's end.
 const TRACK = [
-  "relative block h-(--ok-meter-track) w-full overflow-hidden rounded-(--ok-radius-control) bg-secondary",
+  "relative block h-(--ok-meter-track) w-full overflow-hidden rounded-(--ok-radius-control) bg-(--ok-fill-2)",
   "forced-colors:border forced-colors:border-[CanvasText]",
 ].join(" ");
 
 // The fill follows the value on an ease, and the color of a tone that changes with it too. Under
 // reduced motion it moves at once.
 const INDICATOR = [
-  "block h-full rounded-(--ok-radius-control) bg-(--ok-meter-fill)",
-  "transition-[width,background-color] duration-500 ease-(--ok-ease-out) motion-reduce:transition-none",
+  "block h-full rounded-(--ok-radius-control)",
+  "transition-[width,background-color] duration-(--ok-dur-slower) ease-(--ok-ease-out) motion-reduce:transition-none",
   "forced-colors:bg-[Highlight]",
 ].join(" ");
 
@@ -84,9 +92,17 @@ type MeterIndicatorProps = Omit<
   "className"
 > & { className?: string };
 
-/** The fill: as wide as the value reaches along the track. */
+/** The fill: as wide as the value reaches along the track, in the tone of the meter. */
 function MeterIndicator({ className, ...props }: MeterIndicatorProps) {
-  return <MeterIndicatorPrimitive className={cn(INDICATOR, className)} {...props} />;
+  const tone = React.useContext(ToneContext);
+  return (
+    <MeterIndicatorPrimitive
+      className={(state) =>
+        cn(INDICATOR, TONE_FILL[typeof tone === "function" ? tone(state) : tone], className)
+      }
+      {...props}
+    />
+  );
 }
 
 type MeterLabelProps = Omit<React.ComponentProps<typeof MeterLabelPrimitive>, "className"> & {
@@ -128,7 +144,7 @@ type MeterProps = Omit<React.ComponentProps<typeof MeterPrimitive>, "className">
    * The color of the fill: `default` (the primary color), `success`, `warning` or `destructive`, or
    * a function of the reading that picks one, so the color follows the value.
    */
-  tone?: Tone | ((reading: MeterReading) => Tone);
+  tone?: MeterTone;
   /** The visible name, written above the track. Without it, name the meter with `aria-label`. */
   label?: React.ReactNode;
   /** Writes the formatted value at the end of the label line. */
@@ -166,32 +182,32 @@ function Meter({
   }, [named]);
   return (
     <SegmentsContext value={segments && segments > 1 ? Math.floor(segments) : undefined}>
-      <MeterPrimitive
-        data-slot="meter"
-        locale={resolved}
-        min={min}
-        max={max}
-        className={(state) =>
-          cn(ROOT, SIZE[size], TONE[typeof tone === "function" ? tone(state) : tone], className)
-        }
-        {...props}
-      >
-        {given ? (
-          children
-        ) : (
-          <>
-            {label || showValue ? (
-              <div className="flex items-baseline justify-between gap-3">
-                {label ? <MeterLabel>{label}</MeterLabel> : null}
-                {showValue ? <MeterValue /> : null}
-              </div>
-            ) : null}
-            <MeterTrack>
-              <MeterIndicator />
-            </MeterTrack>
-          </>
-        )}
-      </MeterPrimitive>
+      <ToneContext value={tone}>
+        <MeterPrimitive
+          data-slot="meter"
+          locale={resolved}
+          min={min}
+          max={max}
+          className={cn(ROOT, SIZE[size], className)}
+          {...props}
+        >
+          {given ? (
+            children
+          ) : (
+            <>
+              {label || showValue ? (
+                <div className="flex items-baseline justify-between gap-3">
+                  {label ? <MeterLabel>{label}</MeterLabel> : null}
+                  {showValue ? <MeterValue /> : null}
+                </div>
+              ) : null}
+              <MeterTrack>
+                <MeterIndicator />
+              </MeterTrack>
+            </>
+          )}
+        </MeterPrimitive>
+      </ToneContext>
     </SegmentsContext>
   );
 }

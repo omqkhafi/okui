@@ -90,21 +90,29 @@ describe("Meter", () => {
   });
 
   test("the size sets the thickness of the track", () => {
-    expect(html({ size: "sm" })).toContain("[--ok-meter-track:0.25rem]");
-    expect(html()).toContain("[--ok-meter-track:0.5rem]");
-    expect(html({ size: "lg" })).toContain("[--ok-meter-track:0.75rem]");
+    expect(html({ size: "sm" })).toContain("[--ok-meter-track:var(--ok-space-stack-xs)]");
+    expect(html()).toContain("[--ok-meter-track:var(--ok-space-stack-sm)]");
+    expect(html({ size: "lg" })).toContain("[--ok-meter-track:var(--ok-space-stack-md)]");
   });
 
   test("the tone sets the color of the fill, or a function of the reading picks it", () => {
-    expect(html()).toContain("[--ok-meter-fill:var(--primary)]");
-    expect(html({ tone: "success" })).toContain("[--ok-meter-fill:var(--success)]");
-    expect(html({ tone: "warning" })).toContain("[--ok-meter-fill:var(--warning)]");
-    expect(html({ tone: "destructive" })).toContain("[--ok-meter-fill:var(--destructive)]");
+    // The indicator carries the fill, from the status recipe; the root carries nothing of it.
+    const fill = (options?: Parameters<typeof html>[0]) =>
+      /data-slot="meter-indicator"[^>]*class="([^"]*)"|class="([^"]*)"[^>]*data-slot="meter-indicator"/
+        .exec(html(options))
+        ?.slice(1)
+        .find(Boolean)
+        ?.split(" ") ?? [];
+    expect(fill()).toContain("bg-primary");
+    expect(fill({ tone: "success" })).toContain("bg-success");
+    expect(fill({ tone: "warning" })).toContain("bg-warning");
+    expect(fill({ tone: "destructive" })).toContain("bg-danger");
+    expect(html()).not.toContain("--ok-meter-fill");
     const byLevel = ({ percent }: { percent: number }) =>
       percent >= 90 ? "destructive" : percent >= 70 ? "warning" : "success";
-    expect(html({ tone: byLevel, value: 30 })).toContain("var(--success)");
-    expect(html({ tone: byLevel, value: 75 })).toContain("var(--warning)");
-    expect(html({ tone: byLevel, value: 95 })).toContain("var(--destructive)");
+    expect(fill({ tone: byLevel, value: 30 })).toContain("bg-success");
+    expect(fill({ tone: byLevel, value: 75 })).toContain("bg-warning");
+    expect(fill({ tone: byLevel, value: 95 })).toContain("bg-danger");
   });
 
   test("segments cut the track with a mask", () => {

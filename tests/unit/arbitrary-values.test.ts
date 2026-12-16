@@ -35,6 +35,10 @@ import {
 const REASON = {
   componentVar:
     "Sets its own component var to a raw value in a class, per size or state. The value becomes a control-bundle or --ok-<component>-* token (rules 2 and 13) when the component is reviewed.",
+  gutterSwitch:
+    "A unitless 0, 1 or 3 that switches a part of the end gutter on (the close button, the paging buttons) from a data attribute or a breakpoint. A number has no token and no unit; the lengths it multiplies are tokens.",
+  categoricalHue:
+    "The six categorical hues of Badge (`color`): each is the lightness and chroma of the `info` role at its own hue angle, written as a relative color. A role cannot say a hue angle, and a token for each would be a theme change of its own.",
   cssProperty:
     "A CSS property with no Tailwind utility, written as an arbitrary property (direction, clip-path, mask-image, outline, scrollbar-width). A utility or a token replaces it where it carries a visual value.",
   size: "A raw size, offset, ratio or grid track in a class. A token or a step of the scale replaces it when the component is reviewed (rules 1 and 2).",
@@ -50,8 +54,6 @@ const REASON = {
 const ALLOWED = [
   ...listed("shape", REASON.shape, {
     "components/accordion.tsx": 1,
-    "components/avatar.tsx": 5,
-    "components/badge.tsx": 2,
     "components/button.tsx": 4,
     "components/card.tsx": 1,
     "components/choropleth-chart-tooltip.tsx": 1,
@@ -81,11 +83,19 @@ const ALLOWED = [
     "lib/calendar-system.tsx": 2,
     "lib/look-maps.ts": 4,
   }),
+  ...listed(
+    "shape",
+    "The image and the fallback take the radius of the avatar (`rounded-[inherit]`, which has no utility), and the ring is the color a Card sets in `--ok-avatar-ring`, with the page color as its fallback, which a utility cannot say.",
+    { "components/avatar.tsx": 4 },
+  ),
+  ...listed("component-var", REASON.gutterSwitch, {
+    "components/announcement-bar.tsx": 5,
+  }),
+  ...listed("component-var", REASON.categoricalHue, {
+    "components/badge.tsx": 6,
+  }),
   ...listed("component-var", REASON.componentVar, {
     "components/accordion.tsx": 10,
-    "components/alert.tsx": 17,
-    "components/announcement-bar.tsx": 18,
-    "components/badge.tsx": 19,
     "components/breadcrumb.tsx": 4,
     "components/button.tsx": 3,
     "components/card.tsx": 2,
@@ -109,11 +119,9 @@ const ALLOWED = [
     "components/image-cropper.tsx": 12,
     "components/inline-edit.tsx": 1,
     "components/input.tsx": 2,
-    "components/kbd.tsx": 3,
     "components/marquee.tsx": 4,
     "components/mention-input.tsx": 1,
     "components/menu.tsx": 9,
-    "components/meter.tsx": 3,
     "components/morph-select.tsx": 22,
     "components/popover.tsx": 2,
     "components/rating.tsx": 4,
@@ -142,9 +150,15 @@ const ALLOWED = [
     "lib/control.ts": 2,
     "lib/look-maps.ts": 3,
   }),
+  ...listed(
+    "component-var",
+    "The `inherit` size is as high as the text around it, so its height is `1.6em`: an em has no token, and it is the one value a cap of this size takes from its surroundings.",
+    {
+      "components/kbd.tsx": 1,
+    },
+  ),
   ...listed("css-property", REASON.cssProperty, {
     "components/announcement-bar.tsx": 1,
-    "components/badge.tsx": 1,
     "components/button.tsx": 2,
     "components/carousel.tsx": 1,
     "components/chart-brush.tsx": 4,
@@ -198,7 +212,6 @@ const ALLOWED = [
     "lib/look-maps.ts": 8,
   }),
   ...listed("content", REASON.content, {
-    "components/badge.tsx": 1,
     "components/button.tsx": 1,
     "components/carousel.tsx": 1,
     "components/code.tsx": 4,
@@ -218,10 +231,7 @@ const ALLOWED = [
     "lib/choice.ts": 1,
   }),
   ...listed("size", REASON.size, {
-    "components/alert.tsx": 2,
-    "components/announcement-bar.tsx": 1,
-    "components/avatar.tsx": 1,
-    "components/badge.tsx": 1,
+    "components/alert.tsx": 1,
     "components/button.tsx": 1,
     "components/calendar.tsx": 3,
     "components/card.tsx": 1,
@@ -254,7 +264,6 @@ const ALLOWED = [
     "components/hold-button.tsx": 1,
     "components/inline-edit.tsx": 1,
     "components/input.tsx": 2,
-    "components/kbd.tsx": 4,
     "components/markdown.tsx": 1,
     "components/menu.tsx": 9,
     "components/message.tsx": 1,
@@ -283,10 +292,14 @@ const ALLOWED = [
     "lib/chart-core.ts": 1,
     "lib/choice.ts": 1,
   }),
+  ...listed(
+    "size",
+    "The `inherit` size pads the cap by `0.4em` of the text around it, with no token for an em; it is the pair of its height `1.6em`.",
+    {
+      "components/kbd.tsx": 1,
+    },
+  ),
   ...listed("color", REASON.color, {
-    "components/alert.tsx": 2,
-    "components/announcement-bar.tsx": 1,
-    "components/badge.tsx": 1,
     "components/bar-chart.tsx": 4,
     "components/breadcrumb.tsx": 1,
     "components/chart-legend.tsx": 2,
@@ -302,7 +315,6 @@ const ALLOWED = [
     "components/gantt-chart-connect.tsx": 2,
     "components/gantt-chart-labels.tsx": 1,
     "components/hold-button.tsx": 1,
-    "components/kbd.tsx": 3,
     "components/mention-input.tsx": 2,
     "components/menu.tsx": 6,
     "components/morph-select.tsx": 1,

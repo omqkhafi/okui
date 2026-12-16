@@ -46,51 +46,6 @@ import { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@/com
 </Meter>;
 ```
 
-## API reference {/* #api */}
-
-### Meter {/* #api-meter */}
-
-The props of Meter. It also takes the options of the UI SDK meter.
-
-<PropsTable>
-
-| Prop            | Type                                                         | Default                 | Description                                                                                                                                           |
-| --------------- | ------------------------------------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`         | `number`                                                     | none                    | The reading. Outside `min` and `max` the fill and `aria-valuenow` are clamped, while the number keeps what you passed. A meter always has a value.    |
-| `min`           | `number`                                                     | `0`                     | The lowest value.                                                                                                                                     |
-| `max`           | `number`                                                     | `100`                   | The highest value.                                                                                                                                    |
-| `format`        | `Intl.NumberFormatOptions \| (value) => string`              | percent                 | How the value reads, for the eyes and for a screen reader. A percent style is the place between `min` and `max`; any other style is the value itself. |
-| `locale`        | `string`                                                     | the page's              | The locale of the digits and the separators. Numbers are written with Western digits in both languages unless you set it.                             |
-| `getValueLabel` | `(value, details) => string`                                 | none                    | What a screen reader announces in place of the formatted value, such as "3 of 12 files". `details` holds `formatted`, `percent`, `min` and `max`.     |
-| `label`         | `ReactNode`                                                  | none                    | The visible name, above the track. Without it, name the meter with `aria-label`.                                                                      |
-| `showValue`     | `boolean`                                                    | `false`                 | Writes the formatted value at the end of the label line.                                                                                              |
-| `size`          | `"sm" \| "default" \| "lg"`                                  | `"default"`             | How thick the track is: 4, 8 or 12 px.                                                                                                                |
-| `tone`          | `"default" \| "success" \| "warning" \| "destructive" \| fn` | `"default"`             | The color of the fill. A function of `{ value, percent }` picks one, so the color follows the reading.                                                |
-| `segments`      | `number`                                                     | none                    | Cuts the track into that many parts. The fill reaches into the one the value is in.                                                                   |
-| `className`     | `string`                                                     | none                    | Added to the root. The root sets `--ok-meter-track` and `--ok-meter-fill`.                                                                            |
-| `children`      | `ReactNode`                                                  | the label and the track | Your own layout, from the parts below.                                                                                                                |
-
-</PropsTable>
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part             | Takes       | What it is                                                                                     |
-| ---------------- | ----------- | ---------------------------------------------------------------------------------------------- |
-| `MeterLabel`     | `className` | The visible name. It names the root, so a screen reader reads it with the value.               |
-| `MeterValue`     | `className` | The formatted value as text. It is hidden from a screen reader, which hears the value already. |
-| `MeterTrack`     | `className` | The bar. It is as round as a control, and the root's segments cut it.                          |
-| `MeterIndicator` | `className` | The fill. It is as wide as the value reaches along the track.                                  |
-
-</PropsTable>
-
-Every part also takes the props of the UI SDK part it is built on, and a `children` that is a function of the part's state, `{ value, percent }`.
-
-### Styling {/* #api-styling */}
-
-The root sets `--ok-meter-track`, the thickness of the track, and `--ok-meter-fill`, the color of the fill; set either with a class on the root, `className="[--ok-meter-track:1rem]"`. The UI SDK also writes `--meter-value` on the root, the place of the value from 0% to 100%, for anything that should follow it. The track and the fill take the radius of a control, so the shape setting of the theme reaches them.
-
 ## Overview {/* #overview */}
 
 A reading and its name. `showValue` writes the value at the end of the label line, and the fill is as wide as the value reaches between `min` and `max`.
@@ -180,12 +135,65 @@ Several meters of one account, each with its own unit and limit, the tone turnin
 - It has the `meter` role, with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` set from the value and `format`, and it is named by its label.
 - Name it with `label`, a `MeterLabel`, or `aria-label`. A meter with none warns once in development.
 - The visible value is hidden from a screen reader, which already hears the value from the meter; `getValueLabel` replaces the spoken text when it needs more.
-- Color is never the only sign: the label and the value carry the meaning, and the fill is the primary color or a status color against the secondary track.
-- In forced colors the track gets an outline and the fill uses the highlight color.
+- Color is never the only sign: the label and the value carry the meaning, and the fill is the primary color or a status color against a track that is a step of the fill.
+- In forced colors the track gets an edge and the fill uses the highlight color.
 
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the fill grows from the right, the value sits at the left end of the label line, and the segments are cut the same way. Numbers stay in Western digits unless you set `locale`.
+
+## API reference {/* #api */}
+
+### Meter {/* #api-meter */}
+
+The props of Meter. It also takes the options of the UI SDK meter.
+
+<PropsTable>
+
+| Prop            | Type                                                         | Default                 | Description                                                                                                                                           |
+| --------------- | ------------------------------------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `number`                                                     | none                    | The reading. Outside `min` and `max` the fill and `aria-valuenow` are clamped, while the number keeps what you passed. A meter always has a value.    |
+| `min`           | `number`                                                     | `0`                     | The lowest value.                                                                                                                                     |
+| `max`           | `number`                                                     | `100`                   | The highest value.                                                                                                                                    |
+| `format`        | `Intl.NumberFormatOptions \| (value) => string`              | percent                 | How the value reads, for the eyes and for a screen reader. A percent style is the place between `min` and `max`; any other style is the value itself. |
+| `locale`        | `string`                                                     | the page's              | The locale of the digits and the separators. Numbers are written with Western digits in both languages unless you set it.                             |
+| `getValueLabel` | `(value, details) => string`                                 | none                    | What a screen reader announces in place of the formatted value, such as "3 of 12 files". `details` holds `formatted`, `percent`, `min` and `max`.     |
+| `label`         | `ReactNode`                                                  | none                    | The visible name, above the track. Without it, name the meter with `aria-label`.                                                                      |
+| `showValue`     | `boolean`                                                    | `false`                 | Writes the formatted value at the end of the label line.                                                                                              |
+| `size`          | `"sm" \| "default" \| "lg"`                                  | `"default"`             | How thick the track is: 4, 8 or 12 px.                                                                                                                |
+| `tone`          | `"default" \| "success" \| "warning" \| "destructive" \| fn` | `"default"`             | The color of the fill. A function of `{ value, percent }` picks one, so the color follows the reading.                                                |
+| `segments`      | `number`                                                     | none                    | Cuts the track into that many parts. The fill reaches into the one the value is in.                                                                   |
+| `className`     | `string`                                                     | none                    | Added to the root. The root sets `--ok-meter-track`.                                                                                                  |
+| `children`      | `ReactNode`                                                  | the label and the track | Your own layout, from the parts below.                                                                                                                |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part             | Takes       | What it is                                                                                     |
+| ---------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `MeterLabel`     | `className` | The visible name. It names the root, so a screen reader reads it with the value.               |
+| `MeterValue`     | `className` | The formatted value as text. It is hidden from a screen reader, which hears the value already. |
+| `MeterTrack`     | `className` | The bar. It is as round as a control, and the root's segments cut it.                          |
+| `MeterIndicator` | `className` | The fill. It is as wide as the value reaches along the track.                                  |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, and a `children` that is a function of the part's state, `{ value, percent }`.
+
+### CSS variables {/* #api-tokens */}
+
+The root sets the thickness of the track from its size. The color of the fill is not a variable: `tone` picks a class from the status recipe, and a class of your own on `MeterIndicator`, `className="bg-info"`, replaces it. The UI SDK also writes `--meter-value` on the root, the place of the value from 0% to 100%, for anything that should follow it. The track and the fill take the radius of a control, so the shape setting of the theme reaches them.
+
+<PropsTable>
+
+| Variable           | Type     | Default                              | Description                                                                                                                                  |
+| ------------------ | -------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ok-meter-track` | `length` | `var(--ok-space-stack-<xs\|sm\|md>)` | How thick the track is: 4, 8 or 12 px by `size`. Set it with a class on the root, `className="[--ok-meter-track:var(--ok-space-inset-md)]"`. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

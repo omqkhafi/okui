@@ -8,7 +8,7 @@ export default function BadgeTruncateExample() {
       <Badge truncate variant="secondary" size="lg" title="Quarterly planning, finance and legal">
         Quarterly planning, finance and legal
       </Badge>
-      <Badge truncate variant="outline" title="Short">
+      <Badge truncate variant="secondary" title="Short">
         Short
       </Badge>
     </div>
