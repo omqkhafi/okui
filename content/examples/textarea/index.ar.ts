@@ -22,6 +22,8 @@ import ExampleSizeXl from "./size-xl.ar";
 import ExampleSizeXs from "./size-xs.ar";
 import ExampleSubmitShortcut from "./submit-shortcut.ar";
 import ExampleVariantBare from "./variant-bare.ar";
+import ExampleVariantBareLine from "./variant-bare-line.ar";
+import ExampleVariantBareRing from "./variant-bare-ring.ar";
 import ExampleVariantSoft from "./variant-soft.ar";
 
 export const examples = {
@@ -47,5 +49,7 @@ export const examples = {
   "size-xs": ExampleSizeXs,
   "submit-shortcut": ExampleSubmitShortcut,
   "variant-bare": ExampleVariantBare,
+  "variant-bare-line": ExampleVariantBareLine,
+  "variant-bare-ring": ExampleVariantBareRing,
   "variant-soft": ExampleVariantSoft,
 } as const;

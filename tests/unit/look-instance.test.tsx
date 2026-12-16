@@ -42,11 +42,15 @@ describe("a field with its own variant inside a page look", () => {
     const bare = inSoft(<Input aria-label="x" variant="bare" />);
     // A field is flat in every look: depth goes to what is raised (see the Button below).
     expect(soft).not.toMatch(/(^|[ "])(inset-)?shadow-(xs|sm|md|lg|lit)/);
-    // The mark of a soft field is a ring off its surface, a bare one's is a line under it.
+    // The mark of a soft field is a ring off its surface. A bare one has none: the caret alone, until
+    // it is given `focusLine`, a line under the text.
     expect(soft).toContain("focus-visible:outline-offset-2");
     expect(soft).not.toContain("focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]");
-    expect(bare).toContain("focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]");
+    expect(bare).not.toContain("focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]");
     expect(bare).not.toContain("focus-visible:outline-offset-2");
+    expect(inSoft(<Input aria-label="x" variant="bare" focusLine />)).toContain(
+      "focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)]",
+    );
   });
 });
 

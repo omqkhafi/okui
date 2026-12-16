@@ -23,9 +23,9 @@ import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { fieldLook, FIELD_FOCUS, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { controlSize, GROUP_SURFACE, type ControlSize } from "@/lib/okui/control";
+import { controlSize, GROUP_SURFACE, type ControlSize, fieldFocus } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { SearchIcon } from "@/lib/okui/icons/search";
@@ -146,6 +146,9 @@ type ExpandingSearchProps = {
   variant?: FieldVariant;
   /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   disabled?: boolean;
   name?: string;
   className?: string;
@@ -414,6 +417,7 @@ function ExpandingSearch({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   disabled = false,
   name,
   className,
@@ -426,7 +430,14 @@ function ExpandingSearch({
   const reduced = useReducedMotion();
   const label = ownLabel ?? messages.search;
   const placeholder = ownPlaceholder ?? label;
-  const look = { ...SIZE[size], box: controlSize(BUNDLE[size]).height };
+  // A bare field has no box: no radius, and no fill under the open field, even where it covers what is
+  // beside it. With the halo it has the box the halo is drawn on, with its radius.
+  const flat = variant === "bare" && !focusRing;
+  const look = {
+    ...SIZE[size],
+    radius: flat ? "rounded-none" : SIZE[size].radius,
+    box: controlSize(BUNDLE[size]).height,
+  };
   const fieldId = React.useId();
 
   // Open: its own state, or the parent's.
@@ -665,7 +676,7 @@ function ExpandingSearch({
                     place,
                     // An overlay covers what is beside it, so the open field has a fill of its own
                     // under the translucent one of the look.
-                    open && !fill && overlay && "bg-background",
+                    open && !fill && overlay && variant !== "bare" && "bg-background",
                   )}
                 >
                   <div
@@ -674,7 +685,7 @@ function ExpandingSearch({
                       "relative flex size-full items-center",
                       look.radius,
                       VARIANT[variant],
-                      FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+                      fieldFocus("within", variant, { focusRing, focusLine }),
                       !open && "cursor-pointer",
                       fieldClassName,
                     )}

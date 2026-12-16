@@ -579,7 +579,8 @@ describe("shipped source", () => {
   });
 
   test("every radius comes from a token, and a row's is the nested one", () => {
-    expect(source).not.toMatch(/rounded-(none|sm|md|lg|xl|2xl|full)\b/);
+    // `rounded-none` is the bare field, which has no box and so no radius.
+    expect(source).not.toMatch(/rounded-(sm|md|lg|xl|2xl|full)\b/);
     expect(source).not.toMatch(/rounded-[a-z]+-(none|sm|md|lg|xl)\b/);
     expect(source).not.toMatch(/rounded-\[\d/);
     expect(source).toContain("rounded-(--ok-command-radius)");
@@ -616,7 +617,7 @@ describe("shipped source", () => {
 
   test("the field follows the shared look hook and the shared focus classes", () => {
     expect(source).toContain("useFieldLook({ variant: ownVariant, focusRing: ownRing })");
-    expect(source).toContain('FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"]');
+    expect(source).toContain('fieldFocus("within", variant, { focusRing, focusLine })');
   });
 
   test("a press on a row keeps the focus in the field", () => {

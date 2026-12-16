@@ -37,6 +37,12 @@ import { TagInput } from "@/components/okui/tag-input";
 
 Tag Input is built on the UI SDK Combobox with `multiple`, so the behavior is the SDK's: the text field is a combobox, the tags are chips that the arrow keys move between, Backspace removes one, and the suggestions are a listbox that the arrow keys walk through with `aria-activedescendant`. The field needs a name, from a Field label or from `aria-label`.
 
+## Bare focus {/* #bare-focus */}
+
+A `bare` field is the text alone, so while it has the keyboard focus it shows the caret and nothing else: no fill, no edge, no line. Use it only where the place itself shows that the text can be edited, such as a title in an editor. Anywhere else give it `focusLine`, a thin line under the text while it has the focus, or `focusRing`, a rounded box with its halo, or use `soft`, which always draws its own mark. The example shows each of the three.
+
+<ComponentPreview name="tag-input/bare-focus" />
+
 ## API reference {/* #api */}
 
 ### TagInput {/* #api-tag-input */}
@@ -65,6 +71,7 @@ Tag Input is built on the UI SDK Combobox with `multiple`, so the behavior is th
 | `size`                                        | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                 | The height of the field and of its tags, from the control tokens.                                                                                                                       |
 | `variant`                                     | `"outline" \| "soft" \| "bare"`                      | `"soft"`                    | The look: an edge and a light fill, a fill with no edge, or no box. A `FieldLookProvider` sets it for every field below it.                                                             |
 | `focusRing`                                   | `boolean`                                            | `false`                     | Draws the soft halo around the edge while the field has the keyboard focus.                                                                                                             |
+| `focusLine`                                   | `boolean`                                            | `false`                     | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`.      |
 | `fullWidth`                                   | `boolean`                                            | `false`                     | Fills the width of its container. The field is `20rem` wide otherwise.                                                                                                                  |
 | `invalid`                                     | `boolean`                                            | `false`                     | Marks the field wrong. A Field sets it for you, and an invalid tag marks the field too.                                                                                                 |
 | `loading`                                     | `boolean`                                            | `false`                     | A spinner at the end. It shows by itself while `loadSuggestions` is running.                                                                                                            |

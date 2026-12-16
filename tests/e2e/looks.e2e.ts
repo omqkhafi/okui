@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, test } from "@playwright/test";
 
-import { focusRows, LOOK_NAMES, MARK_CONTRAST, measureFocus } from "../../scripts/looks/focus";
+import {
+  BARE_HAS_NO_MARK,
+  focusRows,
+  LOOK_NAMES,
+  MARK_CONTRAST,
+  measureFocus,
+} from "../../scripts/looks/focus";
 import { open } from "./helpers";
 
 // The page of the three looks is a review page: this only checks that it draws. What it shows is
@@ -38,7 +44,8 @@ test.describe("looks page", () => {
 });
 
 // Decision D82: every text field, and every control beside it, shows a mark when it takes the keyboard focus, in all three looks,
-// whether or not `focusRing` is on. The mark must change something a person can see (an edge, an
+// whether or not `focusRing` is on. The one exception is a bare text field, which shows the caret alone
+// (`focusLine` and `focusRing` bring a mark back); the spec holds that it draws none. The mark must change something a person can see (an edge, an
 // outline, an inset line or a fill) and differ from the unfocused field by 3:1 (WCAG 1.4.11). The
 // numbers are the same ones `bun run looks:audit` prints.
 test.describe("keyboard focus mark of the fields and controls", () => {
@@ -61,6 +68,14 @@ test.describe("keyboard focus mark of the fields and controls", () => {
           for (const look of LOOK_NAMES) {
             const sample = page.getByTestId(`looks-${row}-${look}`);
             const result = await measureFocus(page, sample, component);
+            // A bare text field shows the caret alone, and that is the rule: no mark of 3:1 or more. The
+            // date fields keep the faint fill of the active segment, which is not a mark of the field.
+            if (look === "bare" && BARE_HAS_NO_MARK.has(component)) {
+              if (!result.focused || result.contrast >= MARK_CONTRAST) {
+                weak.push(`${row} / ${look}: draws a mark it should not`);
+              }
+              continue;
+            }
             if (!result.focused || result.changes.length === 0 || result.contrast < MARK_CONTRAST) {
               weak.push(`${row} / ${look}: ${result.contrast.toFixed(2)}:1`);
             }

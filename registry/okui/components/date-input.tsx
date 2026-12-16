@@ -20,6 +20,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { fieldFocus } from "@/lib/okui/control";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import {
   dateProblem,
@@ -36,7 +37,6 @@ import {
   type FieldSize,
 } from "@/lib/okui/date-field";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
@@ -87,6 +87,9 @@ type FieldProps = {
   variant?: DateFieldVariant;
   /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   /** The language whose order, separators and clock it shows. Defaults to the page's. */
   locale?: string;
   disabled?: boolean;
@@ -259,6 +262,7 @@ function DateInput({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   fullWidth,
   invalid,
   success,
@@ -328,7 +332,7 @@ function DateInput({
           SURFACE,
           FIELD_SIZE[size],
           DATE_VARIANT[variant],
-          FIELD_FOCUS.part[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("part", variant, { focusRing, focusLine }),
           fullWidth ? "w-full" : "w-fit",
           className,
         )}
@@ -372,6 +376,7 @@ function TimeInput({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   fullWidth,
   invalid,
   success,
@@ -438,7 +443,7 @@ function TimeInput({
           SURFACE,
           FIELD_SIZE[size],
           DATE_VARIANT[variant],
-          FIELD_FOCUS.part[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("part", variant, { focusRing, focusLine }),
           fullWidth ? "w-full" : "w-fit",
           className,
         )}

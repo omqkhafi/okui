@@ -10,9 +10,9 @@ import { GROUP_VARIANT, inputGroupVariants } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { fieldFocus } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { ArrowLeftRightIcon } from "@/lib/okui/icons/arrow-left-right";
-import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import { decimalsOf } from "@/lib/okui/number";
 import {
   boost,
@@ -82,6 +82,9 @@ type ScrubInputProps = {
   variant?: FieldVariant;
   /** Draws the soft halo around the field while it has the keyboard focus. Off by default. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   size?: "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
   /** Fills the width of its container. Left out, the field is 10rem wide. */
   fullWidth?: boolean;
@@ -178,6 +181,7 @@ function ScrubInput({
   track = false,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   size = "default",
   fullWidth = false,
   disabled,
@@ -495,7 +499,7 @@ function ScrubInput({
         className={cn(
           inputGroupVariants({ size, fullWidth }),
           GROUP_VARIANT[flatVariant(variant)],
-          FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("within", variant, { focusRing, focusLine }),
           // The width is ours: a value and its unit rarely need the 20rem of a text group.
           fullWidth ? "" : "w-40",
           "relative flex-nowrap overflow-hidden",
@@ -518,8 +522,11 @@ function ScrubInput({
             data-slot="scrub-input-handle"
             data-scrubbing={scrubbing ? "" : undefined}
             className={cn(
-              "ok-text relative z-10 flex h-full shrink-0 items-center ps-2.5 pe-1 text-sm font-medium text-muted-foreground transition-colors select-none [&_svg:not([class*='size-'])]:size-4",
-              "group-data-[size=xs]/input-group:ps-2 group-data-[size=xl]/input-group:ps-3 group-data-[size=2xl]/input-group:ps-3.5",
+              "ok-text relative z-10 flex h-full shrink-0 items-center pe-1 text-sm font-medium text-muted-foreground transition-colors select-none [&_svg:not([class*='size-'])]:size-4",
+              // A bare field has no side padding at the edge.
+              variant === "bare"
+                ? "ps-0"
+                : "ps-2.5 group-data-[size=xs]/input-group:ps-2 group-data-[size=xl]/input-group:ps-3 group-data-[size=2xl]/input-group:ps-3.5",
               onHandle
                 ? "cursor-ew-resize touch-pan-y hover:text-foreground data-scrubbing:text-foreground"
                 : "cursor-default",
@@ -567,17 +574,25 @@ function ScrubInput({
             onValueCommit?.(next, { source: "key" });
           }}
           className={cn(
-            "relative z-10 h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2.5 text-base text-start rtl:text-end text-foreground tabular-nums shadow-none outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground focus-visible:outline-none md:text-sm",
+            "relative z-10 h-full min-w-0 flex-1 rounded-none border-0 bg-transparent text-base text-start rtl:text-end text-foreground tabular-nums shadow-none outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground focus-visible:outline-none md:text-sm",
             "group-data-[size=xs]/input-group:md:text-xs group-data-[size=xl]/input-group:md:text-base group-data-[size=2xl]/input-group:text-lg group-data-[size=2xl]/input-group:md:text-lg",
             // The handle sits before the number, so the number keeps only a little room.
-            label !== undefined && label !== null && label !== false ? "ps-1.5" : "",
-            unit !== undefined && unit !== null ? "pe-1" : "",
+            // A bare field has no side padding at the edges, only the gap to the handle and the unit.
+            label !== undefined && label !== null && label !== false
+              ? "ps-1.5"
+              : variant === "bare"
+                ? "ps-0"
+                : "ps-2.5",
+            unit !== undefined && unit !== null ? "pe-1" : variant === "bare" ? "pe-0" : "pe-2.5",
           )}
         />
         {unit !== undefined && unit !== null ? (
           <span
             data-slot="scrub-input-unit"
-            className="ok-text relative z-10 flex shrink-0 items-center pe-2.5 text-sm text-muted-foreground select-none"
+            className={cn(
+              "ok-text relative z-10 flex shrink-0 items-center text-sm text-muted-foreground select-none",
+              variant === "bare" ? "pe-0" : "pe-2.5",
+            )}
           >
             {unit}
           </span>

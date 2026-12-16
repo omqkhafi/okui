@@ -155,6 +155,7 @@ describe("shipped-file hygiene", () => {
     // `rounded-inner` is the one that is not named ok-*: it is a radius, and reads like the radius
     // utilities beside it.
     expect(names.sort()).toEqual([
+      "ok-bare-autofill",
       "ok-edge-contrast",
       "ok-flash",
       "ok-focus-ring",

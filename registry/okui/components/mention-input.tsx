@@ -36,9 +36,9 @@ import {
 } from "@/components/okui/trigger-menu";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { CONTROL_SURFACE } from "@/lib/okui/control";
+import { CONTROL_SURFACE, fieldFocus } from "@/lib/okui/control";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { fieldLook, FIELD_FOCUS } from "@/lib/okui/look-maps";
+import { fieldLook } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -323,6 +323,9 @@ type MentionInputProps = Omit<
   variant?: FieldVariant;
   /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   /** Fills the width of its container. Left out, it is `20rem` wide. */
   fullWidth?: boolean;
   /** The lines a multi-line field starts with. */
@@ -368,6 +371,7 @@ function MentionInput({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   fullWidth = false,
   minRows,
   maxRows,
@@ -581,7 +585,7 @@ function MentionInput({
             : "overflow-x-auto overflow-y-hidden whitespace-nowrap [scrollbar-width:none]",
           multiline ? AREA_SIZE[size] : LINE_SIZE[size],
           VARIANT[variant],
-          FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("self", variant, { focusRing, focusLine }),
           className,
         )}
       />

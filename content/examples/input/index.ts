@@ -29,6 +29,7 @@ import ExampleContextPayment from "./context-payment";
 import ExampleContextProfile from "./context-profile";
 import ExampleContextSignIn from "./context-sign-in";
 import ExampleControlled from "./controlled";
+import ExampleDateBareFocus from "./date-bare-focus";
 import ExampleDateClearable from "./date-clearable";
 import ExampleDateDisabled from "./date-disabled";
 import ExampleDateField from "./date-field";
@@ -74,6 +75,9 @@ import ExampleEmailDomainsExclude from "./email-domains-exclude";
 import ExampleEmailSuffix from "./email-suffix";
 import ExampleFilled from "./filled";
 import ExampleForm from "./form";
+import ExampleGroupBareLine from "./group-bare-line";
+import ExampleGroupBarePlain from "./group-bare-plain";
+import ExampleGroupBareRing from "./group-bare-ring";
 import ExampleGroupButton from "./group-button";
 import ExampleGroupClear from "./group-clear";
 import ExampleGroupDisabled from "./group-disabled";
@@ -169,6 +173,7 @@ import ExampleTextShortcut from "./text-shortcut";
 import ExampleTextSymbols from "./text-symbols";
 import ExampleTextSymbolsSet from "./text-symbols-set";
 import ExampleTime24 from "./time-24";
+import ExampleTimeBareFocus from "./time-bare-focus";
 import ExampleTimeField from "./time-field";
 import ExampleTimeLimits from "./time-limits";
 import ExampleTimeSeconds from "./time-seconds";
@@ -195,6 +200,7 @@ import ExampleUrlProtocolOff from "./url-protocol-off";
 import ExampleUrlProtocols from "./url-protocols";
 import ExampleUrlRedis from "./url-redis";
 import ExampleValid from "./valid";
+import ExampleVariantBareLine from "./variant-bare-line";
 import ExampleVariantBarePlain from "./variant-bare-plain";
 import ExampleVariantBareRing from "./variant-bare-ring";
 import ExampleVariantSoftPlain from "./variant-soft-plain";
@@ -230,6 +236,7 @@ export const examples = {
   "context-profile": ExampleContextProfile,
   "context-sign-in": ExampleContextSignIn,
   controlled: ExampleControlled,
+  "date-bare-focus": ExampleDateBareFocus,
   "date-clearable": ExampleDateClearable,
   "date-disabled": ExampleDateDisabled,
   "date-field": ExampleDateField,
@@ -275,6 +282,9 @@ export const examples = {
   "email-suffix": ExampleEmailSuffix,
   filled: ExampleFilled,
   form: ExampleForm,
+  "group-bare-line": ExampleGroupBareLine,
+  "group-bare-plain": ExampleGroupBarePlain,
+  "group-bare-ring": ExampleGroupBareRing,
   "group-button": ExampleGroupButton,
   "group-clear": ExampleGroupClear,
   "group-disabled": ExampleGroupDisabled,
@@ -370,6 +380,7 @@ export const examples = {
   "text-symbols": ExampleTextSymbols,
   "text-symbols-set": ExampleTextSymbolsSet,
   "time-24": ExampleTime24,
+  "time-bare-focus": ExampleTimeBareFocus,
   "time-field": ExampleTimeField,
   "time-limits": ExampleTimeLimits,
   "time-seconds": ExampleTimeSeconds,
@@ -396,6 +407,7 @@ export const examples = {
   "url-protocols": ExampleUrlProtocols,
   "url-redis": ExampleUrlRedis,
   valid: ExampleValid,
+  "variant-bare-line": ExampleVariantBareLine,
   "variant-bare-plain": ExampleVariantBarePlain,
   "variant-bare-ring": ExampleVariantBareRing,
   "variant-soft-plain": ExampleVariantSoftPlain,

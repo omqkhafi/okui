@@ -38,7 +38,7 @@ import {
 } from "@/components/okui/tooltip";
 import { FieldLookProvider, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { CONTROL_SURFACE } from "@/lib/okui/control";
+import { CONTROL_SURFACE, fieldFocus } from "@/lib/okui/control";
 import type { IconData } from "@/lib/okui/icon-render";
 import { AlignCenterIcon } from "@/lib/okui/icons/align-center";
 import { AlignJustifyIcon } from "@/lib/okui/icons/align-justify";
@@ -73,7 +73,7 @@ import { TextStrikethroughIcon } from "@/lib/okui/icons/text-strikethrough";
 import { TextUnderlineIcon } from "@/lib/okui/icons/text-underline";
 import { UndoIcon } from "@/lib/okui/icons/undo";
 import { UploadIcon } from "@/lib/okui/icons/upload";
-import { FIELD_FOCUS, TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
+import { TEXT_FIELD_LOOK } from "@/lib/okui/look-maps";
 import type { EngineState, Editor, TableAction } from "@/lib/okui/rich-text-engine";
 import {
   DEFAULT_FEATURES,
@@ -294,6 +294,9 @@ type RichTextEditorProps = {
   variant?: FieldVariant;
   /** Shows the soft focus halo. Off by default, as on every field. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   size?: Size;
   /** The least height of the writing area. A number is pixels. */
   minHeight?: number | string;
@@ -348,6 +351,7 @@ function RichTextEditor({
   dir = "auto",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   size = "default",
   minHeight,
   maxHeight,
@@ -751,7 +755,7 @@ function RichTextEditor({
           CONTROL_SURFACE,
           "ok-rte relative flex w-full min-w-0 flex-col overflow-hidden",
           VARIANT[variant],
-          FIELD_FOCUS.editor[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("editor", variant, { focusRing, focusLine }),
           fill && "h-full",
           className,
         )}
@@ -789,7 +793,14 @@ function RichTextEditor({
         ) : null}
         <div
           data-slot="rich-text-editor-scroll"
-          className={cn("min-h-0 min-w-0 overflow-y-auto", TEXT[size], CONTENT, fill && "flex-1")}
+          className={cn(
+            "min-h-0 min-w-0 overflow-y-auto",
+            TEXT[size],
+            // A bare editor has no side padding: the text starts and ends at its edges.
+            variant === "bare" && !focusRing && "[&_.ProseMirror]:px-0",
+            CONTENT,
+            fill && "flex-1",
+          )}
           style={
             fill
               ? undefined

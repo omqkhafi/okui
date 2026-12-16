@@ -90,6 +90,22 @@ A counter is a line of text in the group, not a feature of the Textarea.
 
 <ComponentPreview name="input/group-textarea-footer" />
 
+### Bare {/* #group-bare */}
+
+`variant="bare"` takes the box away: no fill, no edge, no radius and no side padding at the edge that has no addon. While a control in it has the focus it shows the caret and nothing else, which is right only where the place shows that the text can be edited. Anywhere else give the group `focusLine`, a thin line under it while a control inside has the focus, or `focusRing`, a rounded box with its halo.
+
+Caret only:
+
+<ComponentPreview name="input/group-bare-plain" />
+
+With `focusLine`:
+
+<ComponentPreview name="input/group-bare-line" />
+
+With `focusRing`:
+
+<ComponentPreview name="input/group-bare-ring" />
+
 ## Accessibility {/* #accessibility */}
 
 - The input inside a group still needs a visible Label or an `aria-label`.
@@ -107,12 +123,13 @@ A counter is a line of text in the group, not a feature of the Textarea.
 
 <PropsTable>
 
-| Prop        | Type                                                 | Default     | Description                                                                                                                                                           |
-| ----------- | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height, text and side padding of the group, from the same `--ok-control-*` tokens as a Button of the size.                                                            |
-| `variant`   | `"soft" \| "bare"`                                   | `"soft"`    | The look: a fill with no edge, or no box at all. The same two on every field.                                                                                         |
-| `focusRing` | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
-| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                     |
+| Prop        | Type                                                 | Default     | Description                                                                                                                                                                        |
+| ----------- | ---------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height, text and side padding of the group, from the same `--ok-control-*` tokens as a Button of the size.                                                                         |
+| `variant`   | `"soft" \| "bare"`                                   | `"soft"`    | The look: a fill with no edge, or no box at all. The same two on every field.                                                                                                      |
+| `focusRing` | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree.              |
+| `focusLine` | `boolean`                                            | `false`     | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`. |
+| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                                  |
 
 </PropsTable>
 
