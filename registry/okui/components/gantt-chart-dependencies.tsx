@@ -411,7 +411,10 @@ function DependencyLink({
 }) {
   const { d, end, dir, ends } = item;
   return (
-    <g data-slot="gantt-chart-link" style={{ opacity, transition: "opacity 0.2s ease-out" }}>
+    <g
+      data-slot="gantt-chart-link"
+      style={{ opacity, transition: "opacity var(--ok-dur-base) var(--ok-ease-out)" }}
+    >
       {enter ? (
         <mask height={1e5} id={maskId} maskUnits="userSpaceOnUse" width={1e5} x={-5e4} y={-5e4}>
           <m.path
@@ -487,7 +490,7 @@ function RemoveLinkButton({
     >
       <Button
         aria-label={messages.ganttRemoveDependency}
-        className="ok-focus-ring flex size-4 cursor-pointer items-center justify-center rounded-full text-danger-foreground outline-transparent transition-[scale] duration-150 ease-out hover:scale-115 active:scale-[0.96] motion-reduce:transition-none"
+        className="ok-focus-ring flex size-4 cursor-pointer items-center justify-center rounded-full text-danger-foreground outline-transparent transition-[scale] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:scale-115 active:scale-(--ok-press-scale) motion-reduce:transition-none"
         data-agent-confirm={messages.confirmByPerson}
         onClick={(e) => {
           e.stopPropagation();
@@ -537,7 +540,7 @@ function LinkMarkers({
           cy={start[1]}
           initial={enter ? { opacity: 0 } : false}
           r={markerSize / 2}
-          style={{ fill: color, transition: "fill 0.2s ease-out" }}
+          style={{ fill: color, transition: "fill var(--ok-dur-base) var(--ok-ease-out)" }}
           transition={{ duration: 0.25, delay: delay - 0.05 }}
         />
       ) : null}
@@ -546,7 +549,7 @@ function LinkMarkers({
           animate={{ opacity: 1 }}
           d={ganttMarkerPath(markerEnd, end, dir, markerSize)}
           initial={enter ? { opacity: 0 } : false}
-          style={{ fill: color, transition: "fill 0.2s ease-out" }}
+          style={{ fill: color, transition: "fill var(--ok-dur-base) var(--ok-ease-out)" }}
           transition={{ duration: 0.2, delay: delay + 0.55 }}
         />
       )}

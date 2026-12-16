@@ -46,10 +46,8 @@ type GanttKindConfig = {
 /** The look of each segment `kind`. `default` styles segments with no kind. */
 type GanttConfig = Record<string, GanttKindConfig>;
 
-const GANTT_DEFAULT_COLOR =
-  "color-mix(in oklab, var(--chart-foreground-muted, var(--muted-foreground)) 32%, transparent)";
-const GANTT_PATTERN_DEFAULT_COLOR =
-  "color-mix(in oklab, var(--chart-foreground-muted, var(--muted-foreground)) 55%, transparent)";
+const GANTT_DEFAULT_COLOR = "var(--ok-fill-3)";
+const GANTT_PATTERN_DEFAULT_COLOR = "var(--ok-fill-strong)";
 
 const FALLBACK_KIND: GanttKindConfig = { color: GANTT_DEFAULT_COLOR };
 
@@ -81,7 +79,7 @@ function ganttFillStyle(kind: GanttKindConfig, rtl = false): React.CSSProperties
     // A patterned kind with a color gets a faint wash of it under the pattern.
     background = kind.pattern ? `color-mix(in oklab, ${kind.color} 14%, transparent)` : kind.color;
   } else if (kind.pattern) {
-    background = "color-mix(in oklab, var(--chart-foreground, var(--foreground)) 6%, transparent)";
+    background = "var(--ok-fill-1)";
   } else if (!kind.stroke) {
     background = GANTT_DEFAULT_COLOR;
   }
@@ -120,7 +118,7 @@ function GanttPatternFill({ patternId }: { patternId: string }) {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute start-0 top-1/2 h-10 w-full -translate-y-1/2"
+      className="pointer-events-none absolute start-0 top-1/2 h-(--ok-control-2xl) w-full -translate-y-1/2"
     >
       <rect fill={`url(#${patternId})`} height="100%" width="100%" />
     </svg>
@@ -139,7 +137,7 @@ function GanttSwatch({ kind, className }: GanttSwatchProps) {
     <span
       aria-hidden="true"
       className={cn(
-        "relative inline-block h-2.5 w-4 shrink-0 overflow-hidden rounded-[3px] rtl:-scale-x-100",
+        "relative inline-block h-2.5 w-4 shrink-0 overflow-hidden rounded-(--ok-radius-control-xs) rtl:-scale-x-100",
         className,
       )}
       data-slot="gantt-chart-swatch"

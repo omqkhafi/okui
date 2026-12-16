@@ -11,8 +11,6 @@ import {
 import * as m from "motion/react-m";
 import * as React from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -20,6 +18,7 @@ import {
   type DirProp,
   type Direction,
   resolveColor,
+  CHART_SURFACE,
 } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import {
@@ -144,7 +143,7 @@ type FunnelChartProps = {
   grid?: boolean | FunnelGridConfig;
   /** Plays the reveal. On by default; it does not run for people who ask for less motion. */
   animate?: boolean;
-  /** Puts the chart on a surface like a Card. Off by default, so the chart is transparent. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** `auto` reads the direction of the page. */
   dir?: DirProp;
@@ -502,7 +501,7 @@ function SegmentLabel({
     <span className="text-sm font-semibold whitespace-nowrap text-foreground">{display}</span>
   );
   const pctEl = showPercentage && (
-    <span className="rounded-full bg-foreground px-3 py-1 text-xs font-bold text-background shadow-sm">
+    <span className="inline-flex h-(--ok-badge-lg) items-center rounded-(--ok-radius-badge) bg-foreground px-3 text-xs font-bold text-background">
       {formatPercentage(pct)}
     </span>
   );
@@ -534,15 +533,23 @@ function SegmentLabel({
       >
         {isHorizontal ? (
           <>
-            <div className="flex h-[16%] items-end justify-center pb-1">{valueEl}</div>
+            <div className="flex h-(--ok-funnel-chart-gutter) items-end justify-center pb-1">
+              {valueEl}
+            </div>
             <div className="flex flex-1 items-center justify-center">{pctEl}</div>
-            <div className="flex h-[16%] items-start justify-center pt-1">{labelEl}</div>
+            <div className="flex h-(--ok-funnel-chart-gutter) items-start justify-center pt-1">
+              {labelEl}
+            </div>
           </>
         ) : (
           <>
-            <div className="flex w-[16%] items-center justify-end pe-2">{valueEl}</div>
+            <div className="flex w-(--ok-funnel-chart-gutter) items-center justify-end pe-2">
+              {valueEl}
+            </div>
             <div className="flex flex-1 items-center justify-center">{pctEl}</div>
-            <div className="flex w-[16%] items-center justify-start ps-2">{labelEl}</div>
+            <div className="flex w-(--ok-funnel-chart-gutter) items-center justify-start ps-2">
+              {labelEl}
+            </div>
           </>
         )}
       </m.div>
@@ -633,7 +640,6 @@ function FunnelChart({
   "aria-labelledby": ariaLabelledby,
 }: FunnelChartProps) {
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag), [tag]);
@@ -792,13 +798,7 @@ function FunnelChart({
           dir={dirProp === "auto" ? undefined : dirProp}
           className={cn(
             "ok-text relative w-full min-w-0",
-            surface
-              ? cn(
-                  "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-                  SURFACE_LOOK[look],
-                  depth && SURFACE_DEPTH[look],
-                )
-              : "text-foreground",
+            surface ? CHART_SURFACE : "text-foreground",
           )}
         >
           <div

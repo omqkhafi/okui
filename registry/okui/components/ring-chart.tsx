@@ -28,8 +28,6 @@ import {
   useState,
 } from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -39,11 +37,12 @@ import {
   keyMove,
   moveIndex,
   resolveColor,
-} from "@/lib/okui/chart-core";
-import {
   CHART_CENTER_CONTAINER_CLASS as chartCenterContainerClassName,
   CHART_CENTER_LABEL_CLASS as chartCenterLabelClassName,
   CHART_CENTER_VALUE_CLASS as chartCenterValueClassName,
+  CHART_SURFACE,
+} from "@/lib/okui/chart-core";
+import {
   GRID_ANGLE_LABEL_FADE_S,
   GRID_ANGLE_LABEL_STAGGER_S,
   GRID_RING_STAGGER_S,
@@ -333,7 +332,7 @@ export interface RingChartProps {
   palette?: ChartPalette;
   /** The language numbers are written in. The language of the page by default. */
   locale?: string;
-  /** Draw the chart on a card: a border, a fill and room around it. Transparent by default. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** The accessible name of the chart. It needs this or `aria-labelledby`. */
   "aria-label"?: string;
@@ -746,7 +745,6 @@ export function RingChart({
   children,
 }: RingChartProps) {
   const messages = useMessages();
-  const look = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = useMemo(() => createFormatters(tag), [tag]);
@@ -986,19 +984,7 @@ export function RingChart({
 
   return (
     <LazyMotion features={domAnimation}>
-      {surface ? (
-        <div
-          className={cn(
-            "ok-text rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-            SURFACE_LOOK[look.variant],
-            look.depth && SURFACE_DEPTH[look.variant],
-          )}
-        >
-          {chart}
-        </div>
-      ) : (
-        chart
-      )}
+      {surface ? <div className={cn("ok-text", CHART_SURFACE)}>{chart}</div> : chart}
     </LazyMotion>
   );
 }
@@ -1137,7 +1123,7 @@ export const Ring = memo(function Ring({
 
   const groupStyle = {
     transformOrigin: "0px 0px",
-    filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
+    filter: showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${color})` : "none",
   };
 
   // Static hit band (does not scale with hover) so the pointer can't fall

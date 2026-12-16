@@ -73,7 +73,7 @@ export default function GanttChartControlledExample() {
 
   return (
     <div className="w-full">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border bg-muted/40 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <GanttScaleToggle value={scale} onValueChange={setScale} />
           <Button

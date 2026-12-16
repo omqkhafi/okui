@@ -131,7 +131,10 @@ const StaticFeatureLayer = React.memo(function StaticFeatureLayer({
 
   return (
     <>
-      <g opacity={dimOpacity} style={{ transition: "opacity 0.18s ease-out" }}>
+      <g
+        opacity={dimOpacity}
+        style={{ transition: "opacity var(--ok-dur-popover) var(--ok-ease-out)" }}
+      >
         {records
           .filter((record) => !isLit(record.index))
           .map((record) => (
@@ -143,7 +146,7 @@ const StaticFeatureLayer = React.memo(function StaticFeatureLayer({
           key={`highlight-${record.index}`}
           opacity={1}
           record={record}
-          style={{ transition: "opacity 0.18s ease-out" }}
+          style={{ transition: "opacity var(--ok-dur-popover) var(--ok-ease-out)" }}
           {...path}
         />
       ))}

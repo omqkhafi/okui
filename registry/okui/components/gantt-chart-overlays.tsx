@@ -280,7 +280,7 @@ function GanttDeadline({
       {showLine && label ? (
         <span
           className={cn(
-            "absolute text-[11px] font-medium whitespace-nowrap",
+            "absolute text-2xs font-medium whitespace-nowrap",
             labelPosition === "bottom" ? "bottom-1.5" : "top-1.5",
             flipped ? "-translate-x-full pe-1.5 rtl:translate-x-full" : "ps-1.5",
           )}

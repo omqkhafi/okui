@@ -19,7 +19,6 @@ import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactElement } from "react";
 
-import { BarChart } from "../../registry/okui/components/bar-chart";
 import { Button } from "../../registry/okui/components/button";
 import { Calendar } from "../../registry/okui/components/calendar";
 import { Card, CardContent, CardHeader, CardTitle } from "../../registry/okui/components/card";
@@ -50,8 +49,6 @@ import {
 } from "../../registry/okui/components/empty-state";
 import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
 import { FileDropzone } from "../../registry/okui/components/file-dropzone";
-import { FunnelChart } from "../../registry/okui/components/funnel-chart";
-import { Gauge } from "../../registry/okui/components/gauge-chart";
 import { InlineEdit } from "../../registry/okui/components/inline-edit";
 import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
 import { MentionInput } from "../../registry/okui/components/mention-input";
@@ -59,10 +56,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "../../registry/okui/co
 import { Menubar } from "../../registry/okui/components/menu";
 import { PhoneInput } from "../../registry/okui/components/phone-input";
 import { Popover, PopoverContent, PopoverTrigger } from "../../registry/okui/components/popover";
-import { RadialBar, RadialChart } from "../../registry/okui/components/radial-chart";
 import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
-import { Ring, RingChart } from "../../registry/okui/components/ring-chart";
-import { SankeyChart, SankeyLink, SankeyNode } from "../../registry/okui/components/sankey-chart";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import {
   Select,
@@ -154,14 +148,6 @@ function recordCase(sample: Sample) {
 }
 
 const items = [{ value: "a", label: "A" }];
-const data = [
-  { month: "Jan", a: 3, b: 5 },
-  { month: "Feb", a: 2, b: 4 },
-];
-const rings = [
-  { label: "Email", value: 42, maxValue: 100, color: "chart-1" },
-  { label: "Social", value: 28, maxValue: 100, color: "chart-2" },
-];
 
 const CASES: Record<string, Sample> = {};
 const add = (name: string, sample: Sample) => {
@@ -453,78 +439,6 @@ add("empty state", {
       <EmptyStateTitle>T</EmptyStateTitle>
       <EmptyStateDescription>D</EmptyStateDescription>
     </EmptyState>
-  ),
-});
-
-// ---- Charts (their surface follows the look) -------------------------------------------------------
-
-add("bar chart surface", {
-  render: () => (
-    <BarChart
-      data={data}
-      x="month"
-      series={[{ key: "a", label: "A" }]}
-      aria-label="x"
-      width={400}
-      height={240}
-      animate={false}
-      surface
-    />
-  ),
-});
-add("funnel chart surface", {
-  render: () => (
-    <FunnelChart
-      data={[
-        { label: "A", value: 10 },
-        { label: "B", value: 5 },
-      ]}
-      aria-label="x"
-      surface
-    />
-  ),
-});
-add("gauge surface", {
-  render: () => <Gauge aria-label="x" height={300} value={66} width={400} surface />,
-});
-add("radial chart surface", {
-  render: () => (
-    <RadialChart
-      angleType="band"
-      data={data}
-      xDataKey="month"
-      series={[{ dataKey: "a", label: "A" }]}
-      maxValue="stacked"
-      aria-label="x"
-      surface
-    >
-      <RadialBar />
-    </RadialChart>
-  ),
-});
-add("ring chart surface", {
-  render: () => (
-    <RingChart data={rings} aria-label="x" surface>
-      {rings.map((ring, index) => (
-        <Ring index={index} key={ring.label} animate={false} />
-      ))}
-    </RingChart>
-  ),
-});
-add("sankey chart surface", {
-  render: () => (
-    <SankeyChart
-      data={{
-        nodes: [{ name: "A" }, { name: "B" }],
-        links: [{ source: 0, target: 1, value: 3 }],
-      }}
-      aria-label="x"
-      animate={false}
-      surface
-    >
-      <SankeyLink />
-      <SankeyNode />
-    </SankeyChart>
   ),
 });
 

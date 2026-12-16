@@ -61,8 +61,8 @@ describe("SankeyChart markup", () => {
   });
 
   test("the chart is transparent unless a surface is asked for", () => {
-    expect(render()).not.toContain("border");
-    expect(render({ surface: true })).toContain("border");
+    expect(render()).not.toContain("shadow-md");
+    expect(render({ surface: true })).toContain("shadow-md");
   });
 
   test("the aspect ratio is the one given", () => {

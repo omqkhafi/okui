@@ -11,6 +11,7 @@ import {
   useHeatmapInteraction,
   useHeatmapWords,
 } from "@/components/okui/heatmap-chart-context";
+import { CHART_CHOSEN } from "@/lib/okui/chart-core";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import {
   formatHeatmapDay,
@@ -120,7 +121,7 @@ function HeatmapDayButtons() {
       {days.map((day) => (
         <TogglePrimitive
           aria-label={`${words.date(day.bin.date)}: ${valueText(day.bin)}`}
-          className="ok-focus-ring absolute cursor-pointer outline-transparent data-pressed:ring-2 data-pressed:ring-foreground"
+          className={`ok-focus-ring absolute cursor-pointer outline-transparent ${CHART_CHOSEN}`}
           data-date={day.day}
           key={day.day}
           onBlur={away}
@@ -133,13 +134,16 @@ function HeatmapDayButtons() {
             if (source && pressed) emit("select", { source });
           }}
           pressed={chosen === day.day}
-          style={{
-            insetInlineStart: margin.start + day.cell.x,
-            top: margin.top + day.cell.y,
-            width: day.cell.width,
-            height: day.cell.height,
-            borderRadius: radius,
-          }}
+          style={
+            {
+              insetInlineStart: margin.start + day.cell.x,
+              top: margin.top + day.cell.y,
+              width: day.cell.width,
+              height: day.cell.height,
+              borderRadius: radius,
+              "--ok-chart-mark-radius": typeof radius === "number" ? `${radius}px` : radius,
+            } as React.CSSProperties
+          }
           tabIndex={tabbable === day.day ? 0 : -1}
         />
       ))}

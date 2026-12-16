@@ -24,7 +24,7 @@ import {
   useHeatmapInteraction,
 } from "@/components/okui/heatmap-chart-context";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { CHART_FLOAT, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
+import { CHART_FLOAT, CHART_FLOAT_MUTED, CHART_FLOAT_TEXT } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import { formatHeatmapDay } from "@/lib/okui/heatmap-chart-core";
 import { cn } from "@/lib/utils";
@@ -364,7 +364,7 @@ function TipPanel({
         transition={PANEL_SPRING}
       >
         <div
-          className="overflow-hidden rounded-[calc(var(--ok-radius-surface)-1px)]"
+          className="overflow-hidden rounded-inner [--ok-inset:var(--ok-chart-edge)] [--ok-radius-outer:var(--ok-radius-surface)]"
           ref={clipRef}
           style={ORIGIN_TOP_LEFT}
         >
@@ -519,7 +519,7 @@ function TipBox({
   const origin = side.toRight ? "left top" : "right top";
   const shared = {
     "aria-hidden": true,
-    className: cn("pointer-events-none absolute z-50", className),
+    className: cn("pointer-events-none absolute z-(--ok-z-popup)", className),
     "data-slot": "heatmap-chart-tooltip",
     ref,
   } as const;
@@ -697,16 +697,16 @@ const HeatmapTooltip = React.memo(function HeatmapTooltip({
             <div
               className={cn(
                 CHART_FLOAT_TEXT,
-                "border-b border-foreground/10 px-3.5 py-2.5 text-start",
+                "relative px-3 py-2 text-start after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--ok-fill-2)",
               )}
             >
               <div className="text-sm font-medium">{words.date(shown.date)}</div>
-              <div className="mt-0.5 text-xs text-(color:--chart-tooltip-muted,var(--muted-foreground))">
+              <div className={cn("mt-0.5 text-xs", CHART_FLOAT_MUTED)}>
                 {words.weekday(shown.date)}
               </div>
             </div>
             <div
-              className={cn(CHART_FLOAT_TEXT, "px-3.5 py-3 text-start text-sm")}
+              className={cn(CHART_FLOAT_TEXT, "px-3 py-2 text-start text-sm")}
               // A scale that goes both ways says which way in the color of the value.
               style={
                 belowStyles && !shown.missing && shown.count !== 0

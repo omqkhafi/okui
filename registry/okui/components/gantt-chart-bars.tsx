@@ -32,6 +32,14 @@ import { cn } from "@/lib/utils";
 // that are out of view leave a pill that says where their bar is.
 
 const ENTER_EASE = [0.85, 0, 0.15, 1] as const;
+
+/** The selected bar: an outline in the focus color, drawn inside its edge. */
+const GANTT_SELECTED_MARK = "outline-2 -outline-offset-2 outline-(--ok-ring-color)";
+/** The bar the keyboard is on: the focus ring, outside the bar. */
+const GANTT_FOCUS_MARK =
+  "outline-(length:--ok-ring-width) outline-offset-(--ok-ring-offset) outline-(--ok-ring-color)";
+/** A bar under the pointer (or its day under the cursor) steps up by a wash of the text color. */
+const GANTT_BAR_HOVER = "after:absolute after:inset-0 after:bg-(--ok-fill-2)";
 const ROW_STAGGER = 0.035;
 
 type RowLabel<T> = boolean | ((row: GanttRow<T>) => React.ReactNode);
@@ -78,7 +86,7 @@ function GanttBars<T = Record<string, unknown>>(props: GanttBarsProps<T>) {
         {hover ? (
           <m.div
             animate={{ opacity: 1, y: hover.row * rowHeight }}
-            className="pointer-events-none absolute inset-x-0 top-0 bg-foreground/[0.035]"
+            className="pointer-events-none absolute inset-x-0 top-0 bg-(--ok-fill-1)"
             exit={{ opacity: 0 }}
             initial={{ opacity: 0, y: hover.row * rowHeight }}
             key="band"
@@ -172,22 +180,21 @@ const GanttBarRow = React.memo(function GanttBarRow({
   };
 
   const trackHeight = barHeight + trackPadding * 2;
-  const dim = state === "dim" ? "opacity-40" : undefined;
+  const dim = state === "dim" ? "opacity-(--ok-disabled-opacity)" : undefined;
 
   /** A box over one segment, for the selection and the keyboard focus. */
-  const overlay = (slot: string, segment: GanttDaySegment, shadow: string) => (
+  const overlay = (slot: string, segment: GanttDaySegment, mark: string) => (
     <m.div
       animate={{ opacity: 1 }}
-      className="pointer-events-none absolute top-1/2"
+      className={cn("pointer-events-none absolute top-1/2", mark)}
       data-slot={slot}
       initial={{ opacity: 0 }}
-      key={`${shadow}-${segment.from}`}
+      key={`${slot}-${segment.from}`}
       style={{
         ...ganttSegmentStyle(segment.from, segment.to ?? openEnd, gap),
         height: barHeight,
         marginTop: -barHeight / 2,
         borderRadius: radius,
-        boxShadow: shadow,
       }}
       transition={{ duration: reduceMotion ? 0 : 0.12, ease: "easeOut" }}
     />
@@ -199,7 +206,7 @@ const GanttBarRow = React.memo(function GanttBarRow({
         <m.div
           animate={{ opacity: 1, scaleX: 1 }}
           className={cn(
-            "absolute top-1/2 -translate-y-1/2 bg-foreground/[0.04] transition-opacity duration-200 ltr:origin-left rtl:origin-right",
+            "absolute top-1/2 -translate-y-1/2 bg-(--ok-fill-1) transition-opacity duration-(--ok-dur-base) ltr:origin-left rtl:origin-right",
             dim,
           )}
           initial={enter ? { opacity: 0, scaleX: 0.96 } : false}
@@ -222,8 +229,7 @@ const GanttBarRow = React.memo(function GanttBarRow({
       <m.div
         animate={{ "--gantt-wipe": "0%" }}
         className={cn(
-          "absolute inset-0 transition-opacity duration-200 motion-reduce:[clip-path:none]!",
-          "[clip-path:inset(-30%_var(--gantt-wipe,0%)_-30%_0%)] rtl:[clip-path:inset(-30%_0%_-30%_var(--gantt-wipe,0%))]",
+          "ok-gantt-wipe absolute inset-0 transition-opacity duration-(--ok-dur-base)",
           dim,
         )}
         initial={enter ? { "--gantt-wipe": "100%" } : false}
@@ -231,7 +237,7 @@ const GanttBarRow = React.memo(function GanttBarRow({
       >
         {startLabel ? (
           <span
-            className="absolute top-1/2 -translate-x-full -translate-y-1/2 pe-3 text-[11px] whitespace-nowrap text-muted-foreground tabular-nums rtl:translate-x-full"
+            className="absolute top-1/2 -translate-x-full -translate-y-1/2 pe-3 text-2xs whitespace-nowrap text-muted-foreground tabular-nums rtl:translate-x-full"
             style={{ insetInlineStart: ganttX(start) }}
           >
             {renderLabel(startLabel, fmt(start))}
@@ -273,7 +279,7 @@ const GanttBarRow = React.memo(function GanttBarRow({
 
         {/* Started before the view: its start date, held at the start edge. */}
         <span
-          className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-[11px] whitespace-nowrap text-foreground/60 tabular-nums"
+          className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-2xs whitespace-nowrap text-muted-foreground tabular-nums"
           style={{ opacity: startedBeforeViewCss(start, end) }}
         >
           ‹ {fmt(start)}
@@ -281,7 +287,7 @@ const GanttBarRow = React.memo(function GanttBarRow({
 
         {end !== null && endLabel ? (
           <span
-            className="absolute top-1/2 -translate-y-1/2 ps-3 text-[11px] whitespace-nowrap text-muted-foreground tabular-nums"
+            className="absolute top-1/2 -translate-y-1/2 ps-3 text-2xs whitespace-nowrap text-muted-foreground tabular-nums"
             style={{ insetInlineStart: ganttX(end) }}
           >
             {renderLabel(endLabel, fmt(end))}
@@ -289,18 +295,11 @@ const GanttBarRow = React.memo(function GanttBarRow({
         ) : null}
       </m.div>
 
-      {/* Selected: a foreground border that hugs the bar, above any progress mask. */}
-      {selectedSeg
-        ? overlay("gantt-chart-selected", selectedSeg, "inset 0 0 0 1.5px var(--foreground)")
-        : null}
+      {/* Selected: an outline in the focus color that hugs the bar, above any progress mask. It is an
+          outline, so it casts no shadow and sits with the keyboard focus ring. */}
+      {selectedSeg ? overlay("gantt-chart-selected", selectedSeg, GANTT_SELECTED_MARK) : null}
       {/* The keyboard's bar. */}
-      {focusedSeg
-        ? overlay(
-            "gantt-chart-focus",
-            focusedSeg,
-            "0 0 0 2px var(--background), 0 0 0 4px var(--ring)",
-          )
-        : null}
+      {focusedSeg ? overlay("gantt-chart-focus", focusedSeg, GANTT_FOCUS_MARK) : null}
 
       {/* Where the bar is, while it is out of sight. */}
       {end === null ? null : (
@@ -361,7 +360,7 @@ function OffViewPill({
     <m.span
       animate={{ "--gantt-slide": 0 }}
       className={cn(
-        "pointer-events-none absolute top-1/2 -translate-y-1/2 transition-opacity duration-200 motion-reduce:transform-none!",
+        "pointer-events-none absolute top-1/2 -translate-y-1/2 transition-opacity duration-(--ok-dur-base) motion-reduce:transform-none!",
         className,
       )}
       initial={enter ? { "--gantt-slide": 1 } : false}
@@ -371,7 +370,7 @@ function OffViewPill({
       transition={reduceMotion ? { duration: 0 } : { duration: 0.5, delay }}
     >
       <span
-        className="block rounded-[9px] bg-foreground/[0.04] px-2.5 py-1.5 text-[11px] whitespace-nowrap text-muted-foreground/70 tabular-nums"
+        className="block rounded-(--ok-radius-badge) bg-(--ok-fill-1) px-2.5 py-1.5 text-2xs whitespace-nowrap text-muted-foreground tabular-nums"
         style={{ opacity }}
       >
         {children}
@@ -432,9 +431,9 @@ function Segment({
     <m.div
       animate={partial ? { "--gantt-progress": progressTo } : undefined}
       className={cn(
-        "absolute top-1/2 -translate-y-1/2 overflow-hidden transition-[filter,box-shadow,opacity] duration-200 ease-out",
+        "absolute top-1/2 -translate-y-1/2 overflow-hidden transition-[filter,box-shadow,opacity] duration-(--ok-dur-base) ease-(--ok-ease-out)",
         rowActive && "brightness-110 dark:brightness-125",
-        hovered && "shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_25%,transparent)]",
+        hovered && GANTT_BAR_HOVER,
         dimmed && "opacity-25",
         look.className,
       )}
@@ -463,17 +462,14 @@ function Segment({
         />
       ))}
       {children ? (
-        <span className="absolute inset-y-0 start-2 flex items-center text-[10px] font-medium whitespace-nowrap text-foreground [text-shadow:0_1px_2px_rgb(0_0_0/0.35)]">
+        <span className="absolute inset-y-0 start-2 flex items-center text-2xs font-medium whitespace-nowrap text-foreground">
           {children}
         </span>
       ) : null}
       {partial && progress > 0 ? (
         <span
-          className="absolute inset-y-1 w-0.5 -translate-x-full rounded-full rtl:translate-x-full"
-          style={{
-            insetInlineStart: "var(--gantt-progress)",
-            backgroundColor: "color-mix(in srgb, white 45%, transparent)",
-          }}
+          className="absolute inset-y-1 w-0.5 -translate-x-full rounded-full bg-(--ok-fill-strong) rtl:translate-x-full"
+          style={{ insetInlineStart: "var(--gantt-progress)" }}
         />
       ) : null}
     </m.div>

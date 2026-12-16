@@ -988,7 +988,7 @@ export function RadarLabels({
             <text
               className={
                 interactive
-                  ? "cursor-pointer transition-opacity duration-150 hover:opacity-100"
+                  ? "cursor-pointer transition-opacity duration-(--ok-dur-hover) hover:opacity-100"
                   : ""
               }
               dominantBaseline="middle"
@@ -1168,7 +1168,8 @@ export const RadarArea = React.memo(function RadarArea({
           strokeLinejoin="round"
           strokeWidth={showStroke ? getStrokeWidth(isHovered) : 0}
           style={{
-            filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
+            filter:
+              showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${color})` : "none",
           }}
         />
       ) : (
@@ -1183,7 +1184,8 @@ export const RadarArea = React.memo(function RadarArea({
           stroke={showStroke ? color : "none"}
           strokeLinejoin="round"
           style={{
-            filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
+            filter:
+              showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${color})` : "none",
           }}
           transition={{
             fillOpacity: { duration: 0.2 },

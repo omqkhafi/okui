@@ -130,7 +130,7 @@ const ChoroplethMarker = React.memo(function ChoroplethMarker({
         <circle cy={headY * 0.6} fill="transparent" r={Math.max(r * 2, 22)} />
         <circle
           className={cn(
-            "pointer-events-none origin-center [transform-box:fill-box] motion-reduce:animate-none",
+            "pointer-events-none origin-center transform-fill motion-reduce:animate-none",
             pulseClass,
           )}
           cy={headY}
@@ -150,7 +150,7 @@ const ChoroplethMarker = React.memo(function ChoroplethMarker({
             <path
               className={cn(
                 hoverable && "group-hover/marker:scale-115 group-hover/marker:opacity-100",
-                "pointer-events-none opacity-55 transition-[opacity,scale] duration-150 ease-out [transform-box:fill-box] group-data-active/marker:opacity-100 motion-reduce:transition-none",
+                "pointer-events-none opacity-55 transition-[opacity,scale] duration-(--ok-dur-hover) ease-(--ok-ease-out) transform-fill group-data-active/marker:opacity-100 motion-reduce:transition-none",
                 isPin ? "origin-bottom" : "origin-center",
               )}
               d={d}
@@ -162,14 +162,14 @@ const ChoroplethMarker = React.memo(function ChoroplethMarker({
         <path
           className={cn(
             hoverScale,
-            "transition-[scale] duration-150 ease-out [transform-box:fill-box] group-data-active/marker:stroke-foreground motion-reduce:transition-none",
+            "transition-[scale] duration-(--ok-dur-hover) ease-(--ok-ease-out) transform-fill group-data-active/marker:stroke-(--ok-ring-color) motion-reduce:transition-none",
             isPin ? "origin-bottom" : "origin-center",
           )}
           d={d}
           fill={color}
           paintOrder="stroke"
           // No outline unless asked for; the keyboard still draws one.
-          stroke={stroke ?? (active ? "var(--ring)" : "none")}
+          stroke={stroke ?? (active ? "var(--ok-ring-color)" : "none")}
           strokeWidth={stroke && !active ? strokeWidth : 3}
         />
         {isPin ? (
@@ -182,7 +182,7 @@ const ChoroplethMarker = React.memo(function ChoroplethMarker({
         ) : null}
         {showLabel ? (
           <text
-            className="pointer-events-none select-none text-[11px] font-medium"
+            className="pointer-events-none select-none text-2xs font-medium"
             dy="0.35em"
             fill="var(--foreground)"
             paintOrder="stroke"

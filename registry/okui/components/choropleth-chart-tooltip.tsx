@@ -358,7 +358,7 @@ function TipPanel({
         transition={PANEL_SPRING}
       >
         <div
-          className="overflow-hidden rounded-[calc(var(--ok-radius-surface)-1px)]"
+          className="overflow-hidden rounded-inner [--ok-inset:var(--ok-chart-edge)] [--ok-radius-outer:var(--ok-radius-surface)]"
           ref={clipRef}
           style={ORIGIN_TOP_START}
         >
@@ -567,7 +567,7 @@ function CursorPanel({
       aria-hidden="true"
       // The box is placed by a physical x, so its own start is the left edge; the text inside
       // follows the chart again.
-      className={cn("pointer-events-none absolute start-0 top-0 z-50", className)}
+      className={cn("pointer-events-none absolute start-0 top-0 z-(--ok-z-popup)", className)}
       data-slot="choropleth-chart-tooltip"
       dir="ltr"
       exit={exit ? { opacity: 0 } : undefined}
@@ -611,15 +611,16 @@ function ChoroplethTooltipContent({
         <div
           className={cn(
             CHART_FLOAT_TEXT,
-            "px-3.5 py-2.5 text-start text-sm font-medium",
-            hasBody && "border-b border-foreground/10",
+            "relative px-3 py-2 text-start text-sm font-medium",
+            hasBody &&
+              "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--ok-fill-2)",
           )}
         >
           {title}
         </div>
       ) : null}
       {hasBody ? (
-        <div className="flex flex-col gap-2 px-3.5 py-3 text-start">
+        <div className="flex flex-col gap-2 px-3 py-2 text-start">
           {rows.map((row) => (
             <div
               className="flex items-center justify-between gap-6"
@@ -770,7 +771,7 @@ const ChoroplethTooltip = React.memo(function ChoroplethTooltip({
       className={className}
       containerRef={containerRef}
       exit={exit}
-      panelClassName={cn(CHART_FLOAT, CHART_FLOAT_TEXT, "relative min-w-40 backdrop-blur-md")}
+      panelClassName={cn(CHART_FLOAT, CHART_FLOAT_TEXT, "relative min-w-40")}
       panelStyle={{ ...(backgroundColor ? { backgroundColor } : null), ...panelStyle }}
       reduced={reduced}
       rtl={rtl}

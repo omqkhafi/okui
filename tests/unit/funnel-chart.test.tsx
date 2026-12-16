@@ -62,8 +62,8 @@ describe("FunnelChart markup", () => {
   });
 
   test("the chart is transparent unless a surface is asked for", () => {
-    expect(render()).not.toContain("bg-card");
-    expect(render({ surface: true })).toContain("bg-card");
+    expect(render()).not.toContain("bg-(--ok-surface-raised)");
+    expect(render({ surface: true })).toContain("bg-(--ok-surface-raised)");
   });
 
   test("no data says so, and draws no table", () => {

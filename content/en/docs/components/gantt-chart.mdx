@@ -325,7 +325,7 @@ Only the rows in the window render bars, labels and row dividers. Dependency lin
 
 ## Controlled selection {/* #selection */}
 
-`selected` and `onSelectedChange` tie the chart to the rest of your page.
+`selected` and `onSelectedChange` tie the chart to the rest of your page. The selected bar is marked by an outline in the focus color, and the bar the keyboard is on by the focus ring; a hovered bar steps its fill up, with no shadow.
 
 <ComponentPreview name="gantt-chart/selection" />
 
@@ -334,6 +334,26 @@ Only the rows in the window render bars, labels and row dividers. Dependency lin
 The chart has no background, border or padding of its own, so in a card it takes the card's. `GanttHeader` is a toolbar row inside the chart, here with the scale toggle.
 
 <ComponentPreview name="gantt-chart/in-card" />
+
+## Accessibility {/* #accessibility */}
+
+The chart is a group with the name you give it. The plot is one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that sums up the tasks and the dates, how to move with the keys, a polite announcement of each bar with its task, kind, dates and progress, and a table with a row for every task, its status, dates, progress and what it depends on. When the rows are windowed, the table lists the rows rendered and says which they are.
+
+The Today chip and the remove button of a link are buttons with their own names, and the scale toggle is a radio group. Status is not told by color alone when a kind has a pattern or an outline, and the tooltip names it. With reduced motion, the intro is skipped and every change of view jumps.
+
+| Key                       | Action                                                                  |
+| ------------------------- | ----------------------------------------------------------------------- |
+| `Tab`                     | Moves into the plot.                                                    |
+| `ArrowUp`, `ArrowDown`    | The row above or below.                                                 |
+| `ArrowRight`, `ArrowLeft` | The next or previous bar of the row (mirrored in a right-to-left page). |
+| `Home`, `End`             | The first and the last row.                                             |
+| `PageUp`, `PageDown`      | Ten rows at a time.                                                     |
+| `Enter`, `Space`          | Selects the bar, or clears its selection.                               |
+| `Escape`                  | Leaves the bar and clears the selection.                                |
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the label column is on the right and time runs to the left, the bars, grid, dependency links and arrowheads are mirrored, the tooltip flips, the arrow keys follow the reading direction and dates and numbers are written in Arabic with Western digits. Set `dir` to force a direction.
 
 ## API reference {/* #api */}
 
@@ -462,26 +482,6 @@ The math is exported from `@/lib/okui/gantt-chart-core` for your own parts and t
 ## Theming {/* #theming */}
 
 The kinds of a config take any CSS color, and `--chart-1` to `--chart-5` follow the accent of the theme in light and dark. Weekend bands and deadlines read `--chart-foreground-muted` and `--chart-negative`, and links read `--chart-link` and `--chart-link-active`. The demos on this page read `--ok-series-N` first, so the color switch of a preview reaches them.
-
-## Accessibility {/* #accessibility */}
-
-The chart is a group with the name you give it. The plot is one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that sums up the tasks and the dates, how to move with the keys, a polite announcement of each bar with its task, kind, dates and progress, and a table with a row for every task, its status, dates, progress and what it depends on. When the rows are windowed, the table lists the rows rendered and says which they are.
-
-The Today chip and the remove button of a link are buttons with their own names, and the scale toggle is a radio group. Status is not told by color alone when a kind has a pattern or an outline, and the tooltip names it. With reduced motion, the intro is skipped and every change of view jumps.
-
-| Key                       | Action                                                                  |
-| ------------------------- | ----------------------------------------------------------------------- |
-| `Tab`                     | Moves into the plot.                                                    |
-| `ArrowUp`, `ArrowDown`    | The row above or below.                                                 |
-| `ArrowRight`, `ArrowLeft` | The next or previous bar of the row (mirrored in a right-to-left page). |
-| `Home`, `End`             | The first and the last row.                                             |
-| `PageUp`, `PageDown`      | Ten rows at a time.                                                     |
-| `Enter`, `Space`          | Selects the bar, or clears its selection.                               |
-| `Escape`                  | Leaves the bar and clears the selection.                                |
-
-## RTL {/* #rtl */}
-
-Nothing to set. In a right-to-left page the label column is on the right and time runs to the left, the bars, grid, dependency links and arrowheads are mirrored, the tooltip flips, the arrow keys follow the reading direction and dates and numbers are written in Arabic with Western digits. Set `dir` to force a direction.
 
 ## FAQ {/* #faq */}
 

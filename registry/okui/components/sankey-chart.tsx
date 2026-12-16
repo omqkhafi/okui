@@ -22,11 +22,14 @@ import * as m from "motion/react-m";
 import * as React from "react";
 import { createPortal, flushSync } from "react-dom";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_FLOAT,
+  CHART_FLOAT_BODY,
+  CHART_FLOAT_DOT,
+  CHART_FLOAT_MUTED,
+  CHART_FLOAT_ROW,
+  CHART_FLOAT_RULE,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   type ChartPalette,
@@ -36,6 +39,7 @@ import {
   type Formatters,
   type Margin,
   resolveColor,
+  CHART_SURFACE,
 } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import {
@@ -306,7 +310,7 @@ type SankeyChartProps = {
   palette?: ChartPalette;
   /** Your own node colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`, and a node's own `color` wins over them. */
   colors?: string[];
-  /** Puts the chart on a surface like a Card. Off by default, so the chart is transparent. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** Plays the reveal. On by default; it does not run for people who ask for less motion. */
   animate?: boolean;
@@ -649,7 +653,6 @@ function SankeyChart({
   "aria-labelledby": ariaLabelledby,
 }: SankeyChartProps) {
   const messages = useMessages();
-  const { variant: look, depth } = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag), [tag]);
@@ -683,13 +686,7 @@ function SankeyChart({
           dir={dirProp === "auto" ? undefined : dirProp}
           className={cn(
             "ok-text relative flex w-full min-w-0 flex-col gap-3",
-            surface
-              ? cn(
-                  "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-                  SURFACE_LOOK[look],
-                  depth && SURFACE_DEPTH[look],
-                )
-              : "text-foreground",
+            surface ? CHART_SURFACE : "text-foreground",
             className,
           )}
         >
@@ -1205,7 +1202,7 @@ function AnimatedNode({
       {showLabels ? (
         <>
           <NodeLabel
-            className="fill-foreground font-medium text-[13px]"
+            className="fill-foreground font-medium text-sm"
             dir={dir}
             key={`name-${index}-${revealEpoch}`}
             layout={labelLayouts.name}
@@ -1217,7 +1214,7 @@ function AnimatedNode({
           </NodeLabel>
           {labelLayouts.value ? (
             <NodeLabel
-              className="fill-foreground text-[11px]"
+              className="fill-foreground text-2xs"
               dir={dir}
               key={`value-${index}-${revealEpoch}`}
               layout={labelLayouts.value}
@@ -1354,8 +1351,6 @@ const BORDER_BOX: ResizeObserverOptions = { box: "border-box" };
 const ORIGIN_TOP_START: React.CSSProperties = { transformOrigin: "0 0" };
 // The tokens the tooltip reads; each falls back to the theme's own.
 const TOKEN = {
-  tipMuted: "var(--chart-tooltip-muted, var(--muted-foreground))",
-  tipText: "var(--chart-tooltip-foreground, var(--popover-foreground))",
   dotNode: "var(--chart-line-primary, var(--foreground))",
   dotLink: "var(--chart-foreground-muted, var(--muted-foreground))",
 } as const;
@@ -1636,7 +1631,7 @@ function TipPanel({
         transition={PANEL_SPRING}
       >
         <div
-          className="overflow-hidden rounded-[calc(var(--ok-radius-surface)-1px)]"
+          className="overflow-hidden rounded-inner [--ok-inset:var(--ok-chart-edge)] [--ok-radius-outer:var(--ok-radius-surface)]"
           ref={clipRef}
           style={ORIGIN_TOP_START}
         >
@@ -1770,7 +1765,7 @@ function TipBox({
     <m.div
       animate={{ opacity: 1 }}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute z-50", className)}
+      className={cn("pointer-events-none absolute z-(--ok-z-popup)", className)}
       data-slot="sankey-chart-tooltip"
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
@@ -1797,44 +1792,18 @@ type TipRow = { color: string; label: string; value: string };
 /** The default body of a tooltip: a title and rows of a dot, a label and a figure. */
 function TipContent({ title, rows }: { title?: string; rows: TipRow[] }) {
   return (
-    <div style={{ color: TOKEN.tipText }}>
-      {title ? (
-        <div
-          className={cn(
-            CHART_FLOAT_TEXT,
-            "border-b border-foreground/10 px-3.5 py-2.5 text-start font-medium text-sm",
-          )}
-        >
-          {title}
+    <div className={CHART_FLOAT_BODY}>
+      {title ? <div className={cn(CHART_FLOAT_TEXT, "font-medium")}>{title}</div> : null}
+      {title && rows.length > 0 ? <div className={CHART_FLOAT_RULE} /> : null}
+      {rows.map((row) => (
+        <div className={CHART_FLOAT_ROW} key={`${row.label}-${row.color}`}>
+          <span aria-hidden="true" className={CHART_FLOAT_DOT} style={{ background: row.color }} />
+          <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED)}>{row.label}</span>
+          <span className={cn(CHART_FLOAT_VALUE, "ms-auto ps-3 font-medium tabular-nums")}>
+            {row.value}
+          </span>
         </div>
-      ) : null}
-      {rows.length > 0 ? (
-        <div className="space-y-2 px-3.5 py-3">
-          {rows.map((row) => (
-            <div
-              className="flex items-center justify-between gap-6"
-              key={`${row.label}-${row.color}`}
-            >
-              <div className="flex min-w-0 items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="size-2 shrink-0 rounded-full"
-                  style={{ background: row.color }}
-                />
-                <span
-                  className={cn(CHART_FLOAT_TEXT, "truncate text-sm")}
-                  style={{ color: TOKEN.tipMuted }}
-                >
-                  {row.label}
-                </span>
-              </div>
-              <span className={cn(CHART_FLOAT_VALUE, "text-end font-medium text-sm tabular-nums")}>
-                {row.value}
-              </span>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      ))}
     </div>
   );
 }

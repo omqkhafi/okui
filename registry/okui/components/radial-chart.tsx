@@ -47,8 +47,6 @@ import {
   useState,
 } from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -58,6 +56,7 @@ import {
   createFormatters,
   keyMove,
   moveIndex,
+  CHART_SURFACE,
 } from "@/lib/okui/chart-core";
 import { type PatternPresetId, patternPresetTileSize } from "@/lib/okui/chart-fills";
 import {
@@ -116,7 +115,7 @@ import {
   CHART_CENTER_CONTAINER_CLASS as chartCenterContainerClassName,
   CHART_CENTER_LABEL_CLASS as chartCenterLabelClassName,
   CHART_CENTER_VALUE_CLASS as chartCenterValueClassName,
-} from "@/lib/okui/polar-core";
+} from "@/lib/okui/chart-core";
 import { ChartStatFlow, type ChartStatFlowFormat } from "@/components/okui/polar-stat";
 
 export interface RadialChartContextValue {
@@ -291,7 +290,7 @@ export interface RadialChartProps {
   palette?: ChartPalette;
   /** The language numbers and dates are written in. The language of the page by default. */
   locale?: string;
-  /** Draw the chart on a card: a border, a fill and room around it. Transparent by default. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** The accessible name of the chart. It needs this or `aria-labelledby`. */
   "aria-label"?: string;
@@ -530,7 +529,6 @@ export function RadialChart({
   children,
 }: RadialChartProps) {
   const messages = useMessages();
-  const look = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = useMemo(() => createFormatters(tag), [tag]);
@@ -1043,13 +1041,7 @@ export function RadialChart({
         <div
           className={cn(
             "ok-text mx-auto flex w-full flex-col items-center",
-            surface
-              ? cn(
-                  "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-                  SURFACE_LOOK[look.variant],
-                  look.depth && SURFACE_DEPTH[look.variant],
-                )
-              : "text-foreground",
+            surface ? CHART_SURFACE : "text-foreground",
             className,
           )}
           data-slot="radial-chart"
@@ -2149,7 +2141,7 @@ const RadialBarSegment = memo(function RadialBarSegment({
     <g
       style={{
         opacity: segment.opacity * (dimmed ? seriesFadedOpacity : 1),
-        transition: "opacity 0.15s ease-out",
+        transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       <m.path clipPath={clipPath} d={d} fill={segment.fill} />
@@ -2220,7 +2212,7 @@ const RadialBarColumn = memo(function RadialBarColumn({
     <g
       style={{
         opacity: faded ? fadedOpacity : 1,
-        transition: "opacity 0.15s ease-out",
+        transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       {useClip ? (
@@ -2573,7 +2565,7 @@ const RingSegmentPath = memo(function RingSegmentPath({
     <g
       style={{
         opacity: segment.opacity * (dimmed ? seriesFadedOpacity : 1),
-        transition: "opacity 0.15s ease-out",
+        transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       {isStatic ? (
@@ -2656,7 +2648,7 @@ const RingRow = memo(function RingRow({
     <g
       style={{
         opacity: faded ? fadedOpacity : 1,
-        transition: "opacity 0.15s ease-out",
+        transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       {!animate || expandDone ? (
@@ -3032,7 +3024,7 @@ const DotGroups = memo(function DotGroups({
             strokeWidth={group.strokeWidth}
             style={{
               opacity: dimmed ? fadedOpacity : 1,
-              transition: "opacity 0.15s ease-out",
+              transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
             }}
           >
             {group.dots.map((dot) => (
@@ -3047,7 +3039,7 @@ const DotGroups = memo(function DotGroups({
                   transformBox: "fill-box",
                   transformOrigin: "center",
                   transition: animate
-                    ? `opacity ${DOT_ENTER_DURATION_S}s ease-out ${dot.delay}s, transform ${DOT_ENTER_DURATION_S}s cubic-bezier(0.2, 0.8, 0.2, 1) ${dot.delay}s`
+                    ? `opacity ${DOT_ENTER_DURATION_S}s var(--ok-ease-out) ${dot.delay}s, transform ${DOT_ENTER_DURATION_S}s var(--ok-ease-out) ${dot.delay}s`
                     : undefined,
                 }}
               />
@@ -3323,7 +3315,9 @@ export function RadialDotBar({
             pointerEvents="none"
             style={{
               opacity: revealed ? 1 : 0,
-              transition: animate ? `opacity 0.4s ease-out ${DOT_ENTER_SPREAD_S}s` : undefined,
+              transition: animate
+                ? `opacity var(--ok-dur-slow) var(--ok-ease-out) ${DOT_ENTER_SPREAD_S}s`
+                : undefined,
             }}
             textAnchor={anchor}
             x={p.x}
@@ -3425,7 +3419,7 @@ const NowMarker = memo(function NowMarker({
     <g
       style={{
         opacity: visible ? 1 : 0,
-        transition: animate ? `opacity 0.3s ease-out ${delay}s` : undefined,
+        transition: animate ? `opacity var(--ok-dur-slow) var(--ok-ease-out) ${delay}s` : undefined,
       }}
       transform={`translate(${point.x},${point.y})`}
     >
@@ -3626,7 +3620,7 @@ export function RadialLine({
       pointerEvents="none"
       style={{
         opacity: dimmed ? fadedOpacity : 1,
-        transition: "opacity 0.15s ease-out",
+        transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       {animate ? (
@@ -4284,7 +4278,7 @@ export function RadialArea({
               key={layer.key}
               style={{
                 opacity: dimmed ? fadedOpacity : 1,
-                transition: "opacity 0.15s ease-out",
+                transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
               }}
             >
               <AreaLayerPaths
@@ -4443,7 +4437,7 @@ export function RadialScrubber({
       pointerEvents="none"
       style={{
         opacity: hidden ? 0 : 1,
-        transition: "opacity 0.15s ease-out",
+        transition: "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       {gradient ? (
@@ -4635,7 +4629,7 @@ export function RadialLegend({
         return (
           <li
             className={cn(
-              "flex cursor-default items-center gap-2 rounded-(--ok-radius-control) px-2 py-1.5 transition-all duration-150 ease-out motion-reduce:transition-none",
+              "flex cursor-default items-center gap-2 rounded-(--ok-radius-control) px-2 py-1.5 transition-all duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
               isHovered && "bg-(--chart-legend-muted,var(--muted))",
             )}
             data-hovered={isHovered ? "" : undefined}

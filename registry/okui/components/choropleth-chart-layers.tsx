@@ -49,7 +49,10 @@ const ChoroplethGraticule = React.memo(function ChoroplethGraticule({
   return (
     <g
       data-slot="choropleth-chart-graticule"
-      style={{ opacity: hidden ? 0 : 1, transition: "opacity 0.3s ease-out" }}
+      style={{
+        opacity: hidden ? 0 : 1,
+        transition: "opacity var(--ok-dur-slow) var(--ok-ease-out)",
+      }}
     >
       <path d={d} fill="none" stroke={stroke} strokeWidth={strokeWidth} />
     </g>
@@ -79,7 +82,12 @@ function ChoroplethBackground({
   const { focusedKey } = useChoroplethCamera();
   const hidden = hideOnFocus && focusedKey !== null;
   return (
-    <g style={{ opacity: hidden ? 0 : 1, transition: "opacity 0.3s ease-out" }}>
+    <g
+      style={{
+        opacity: hidden ? 0 : 1,
+        transition: "opacity var(--ok-dur-slow) var(--ok-ease-out)",
+      }}
+    >
       <m.g
         animate={{ opacity: isLoaded ? 1 : 0 }}
         initial={{ opacity: 0 }}

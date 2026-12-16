@@ -90,6 +90,238 @@ import { HeatmapTooltip } from "@/components/okui/heatmap-chart-tooltip";
 
 <ComponentPreview name="heatmap-chart/year" />
 
+## من أجزاء {/* #usage-example */}
+
+أسبوعان من أعمدة الأسابيع، وكل جزء مسمّى.
+
+<ComponentPreview name="heatmap-chart/usage" />
+
+## الأشكال {/* #shapes */}
+
+`shape` هو `square` بزوايا حادة، أو `rounded` بنصف القطر الصغير للسمة، أو `circle` دائرية بالكامل. و`gap` يضبط المسافة بين الخلايا.
+
+### مربعة {/* #shape-square */}
+
+<ComponentPreview name="heatmap-chart/shape-square" />
+
+### بزوايا مدورة {/* #shape-rounded */}
+
+<ComponentPreview name="heatmap-chart/shape-rounded" />
+
+### دائرية {/* #shape-circle */}
+
+<ComponentPreview name="heatmap-chart/shape-circle" />
+
+## الألوان والدرجات {/* #tones */}
+
+`tone` درجة من السمة للتظليل و`levels` عدد الدرجات. وبلا `tone` تكون الدرجات مقياس المخططات في السمة، ويتبع لون التمييز، فيتغير المخطط مع السمة ومع الفاتح والداكن. و`accent` يمزج لون التمييز في خلفية الصفحة، و`neutral` رمادي، والباقي ألوان ثابتة.
+
+<ComponentPreview name="heatmap-chart/tones" />
+
+## ألوانك الخاصة {/* #colors */}
+
+`colors` سلّم ألوان من اختيارك، من الفاتح إلى الغامق، فيمكن أن يمرّ بعدة ألوان، ويتبعه مفتاح التدرج. و`legendLabels` يعيد تسمية طرفي المفتاح.
+
+<ComponentPreview name="heatmap-chart/colors" />
+
+## أنماط المستويات {/* #level-styles */}
+
+تأخذ `levelStyles` مدخلًا لكل مستوى، الفارغ أولًا، وتلوّن الخلايا والمفتاح معًا. يكون المستوى صافيًا أو بنقش جاهز (`"diagonal-up"` افتراضيًا). اترك `patternColor` ليأخذه من لون المستوى، أو اضبط `var(--chart-scale-pattern-color)` ليأخذ لون السمة. والنقش يفرّق بين المستويات دون اللون.
+
+<ComponentPreview name="heatmap-chart/level-styles" />
+
+تأخذ `levelStyles` أي ألوان، و`lessLabel` و`moreLabel` يسمّيان طرفي المفتاح.
+
+<ComponentPreview name="heatmap-chart/custom-scale" />
+
+## النقوش {/* #pattern */}
+
+`pattern` يميّز كل درجة بنقاط أو خطوط أو تنقيط متدرج إضافة إلى لونها، فتُعرف الدرجات دون اللون. وتدقّ النقاط والخطوط كلما غمقت الدرجة. والتنقيط المتدرج يرسم الدرجات نقاطًا مسطحة بلون واحد. وقائمة تعطي كل درجة نقشها.
+
+### نقاط {/* #pattern-dots */}
+
+<ComponentPreview name="heatmap-chart/pattern-dots" />
+
+### خطوط {/* #pattern-stripes */}
+
+<ComponentPreview name="heatmap-chart/pattern-stripes" />
+
+### تنقيط متدرج {/* #pattern-dither */}
+
+<ComponentPreview name="heatmap-chart/pattern-dither" />
+
+### نقش لكل درجة {/* #pattern-levels */}
+
+<ComponentPreview name="heatmap-chart/pattern-levels" />
+
+### تنقيط من صنعك {/* #dither */}
+
+أعطِ المستوى لون `url(#id)` وضع `DitherPattern` بذلك المعرّف في المخطط. ولا يرسم `HeatmapLegend` مثله، فاتركه.
+
+<ComponentPreview name="heatmap-chart/dither" />
+
+## تقسيم الأسابيع {/* #splits */}
+
+`separators` يقسّم الأسابيع عند كل شهر أو كل ربع، ويأخذ الربع اسمه. و`separator` يقول ما يظهر عند التقسيم: مسافة أكبر، أو خط متصل، أو متقطع، و`separatorFade` يخفت الخط في طرفيه.
+
+### مسافة {/* #split-space */}
+
+<ComponentPreview name="heatmap-chart/split-space" />
+
+### خط متصل {/* #split-solid */}
+
+<ComponentPreview name="heatmap-chart/split-solid" />
+
+### خط متقطع {/* #split-dashed */}
+
+<ComponentPreview name="heatmap-chart/split-dashed" />
+
+### خط يخفت {/* #split-fade */}
+
+<ComponentPreview name="heatmap-chart/split-fade" />
+
+## الفواصل {/* #separators */}
+
+مع الأجزاء يرسم `HeatmapSeparator` خطًا بين مجموعات الأسابيع وتضبط أنت شكله. تجلس أسماء الأرباع أعلى خطها، فترفع هذه الأمثلة الهامش العلوي وتضبط `startOffset` لتعطيها صفًا فوق الشبكة. خط متصل بلا `gradient`:
+
+<ComponentPreview name="heatmap-chart/separator-solid" />
+
+وتدرج يخفت طرفي كل خط:
+
+<ComponentPreview name="heatmap-chart/separator-gradient" />
+
+`strokeStyle="dashed"` مع `strokeDasharray`، وخفوت على كل خط، وبلا `HeatmapYAxis`:
+
+<ComponentPreview name="heatmap-chart/separator-dashed" />
+
+## فوق الصفر وتحته {/* #diverging */}
+
+`scale="diverging"` يلوّن اليوم فوق الصفر بـ`tone`، أي teal، وتحته بـ`negativeTone`، أي rose، بقدر حجمه من الصفر. استعمله لرقم قد يذهب في الاتجاهين، كالربح والخسارة. ولا مفتاح له إلا إن طلبته بـ`legend`.
+
+<ComponentPreview name="heatmap-chart/diverging" />
+
+## القيم داخل الأيام {/* #values */}
+
+`showValues` يكتب القيمة في يومها: `true` لكل الأيام، أو رقم ليكتب ما بلغه أو زاد عليه فقط. أعطِ الخلايا مساحة بـ`cellSize` لتتسع الأرقام. و`formatCell` يكتبها بغير ما يكتب به الملصق.
+
+<ComponentPreview name="heatmap-chart/values" />
+
+## أول يوم في الأسبوع {/* #week-start */}
+
+يبدأ الأسبوع بيوم اللغة. و`weekStartsOn` يضبطه، وتتبعه الصفوف والأسماء. ومع أعمدة الأسابيع تبقى البيانات تبدأ بالأحد: تُدوَّر الصفوف المرسومة دون إعادة تشكيلها.
+
+<ComponentPreview name="heatmap-chart/week-start" />
+
+## أسبوع يبدأ بالإثنين مع إخفات العطلة {/* #monday-first */}
+
+<ComponentPreview name="heatmap-chart/monday-first" />
+
+## إخفات يوم من الأسبوع {/* #weekend */}
+
+يُعطى `rowOpacity` قاعدةً كل يوم من أيام الأسبوع، و0 للأحد، ويعيد قوة خلاياه. استعمله لإخفات عطلة نهاية الأسبوع.
+
+<ComponentPreview name="heatmap-chart/weekend" />
+
+## شفافية الصفوف {/* #row-opacity */}
+
+ويأخذ `rowOpacity` أيضًا رقمًا واحدًا، أو رقمًا لكل صف كما يُرسم، بعد `weekStartsOn`، و0 في الأعلى. ومع الأجزاء أعطِ `HeatmapCells` و`HeatmapYAxis` القيمة نفسها، أو اضبطها على `HeatmapChart`، ليبقى الصف الخافت واسمه معًا. ومع `weekStartsOn={1}` يكون الصفان 5 و6 السبت والأحد.
+
+```tsx
+const rowOpacity = [1, 1, 1, 1, 1, 0.35, 0.35]; // one entry for each row
+
+const weekendOpacity = buildHeatmapRowOpacity([5, 6], 0.35); // by row number
+const sameThing = buildHeatmapRowOpacity((row) => row >= 5, 0.35); // by rule
+
+buildHeatmapRowOpacity((row) => row % 2 === 0, 0.5); // every other row
+buildHeatmapRowOpacity((row) => row < 2, 0.5); // the first two rows
+
+<HeatmapCells rowOpacity={0.6} />; // every row
+```
+
+<ComponentPreview name="heatmap-chart/row-opacity" />
+
+## التركيز {/* #focus */}
+
+`activeScale` يضبط مقدار تكبّر اليوم تحت المؤشر، و`inactiveOpacity` قوة الأيام الأخرى.
+
+<ComponentPreview name="heatmap-chart/focus" />
+
+## الملصق {/* #tooltip */}
+
+الملصق مفعّل في مخطط بلا أبناء. أعطِ `tooltip` دالة لتكتب ما يقوله، أو `false` لإزالته.
+
+<ComponentPreview name="heatmap-chart/tooltip-content" />
+
+ومع الأجزاء تكتب `formatLabel` على `HeatmapTooltip` السطر تحت التاريخ، و`activeScale` تكبّر اليوم المشار إليه.
+
+<ComponentPreview name="heatmap-chart/tooltip" />
+
+## المفتاح {/* #legend */}
+
+`legend="steps"` صف من الدرجات. أشِر إلى درجة فيبقى واضحًا ما له تلك الدرجة من الأيام فقط. و`legend="gradient"` شريط واحد، و`legend={false}` يزيله.
+
+<ComponentPreview name="heatmap-chart/legend" />
+
+ومع الأجزاء يرسم `HeatmapLegend variant="gradient"` الشريط، معكوسًا في صفحة من اليمين إلى اليسار.
+
+<ComponentPreview name="heatmap-chart/gradient-legend" />
+
+## التمرير {/* #scroll */}
+
+`cellSize` يُبقي كل خلية بحجمها. والتقويم الأعرض من صندوقه يمرَّر أفقيًا: تبقى أسماء الأيام في مكانها، وتذهب أسماء الشهور مع أسابيعها، وتخفت الجوانب حيث يوجد المزيد.
+
+<ComponentPreview name="heatmap-chart/scroll" />
+
+## التحميل {/* #loading */}
+
+`status="loading"` يعرض شبكة تنبض خلاياها، تلمع فوقها `loadingLabel`، ويعلن المخطط مشغولًا لقارئ الشاشة. وحين تصل البيانات يخفت النبض وتنساب الأسابيع.
+
+<ComponentPreview name="heatmap-chart/loading" />
+
+## اختيار يوم {/* #selectable */}
+
+`selectable` يجعل الأيام أزرارًا. يمكن اختيار يوم، وضغطه مرة أخرى يمسح الاختيار. ويُعلَّم اليوم المختار بخط محيط بلون التركيز، فيُقرأ على أي درجة لون. والتقويم نقطة Tab واحدة: الأعلى والأسفل ينقلان يومًا، واليمين واليسار أسبوعًا، وHome وEnd إلى أول يوم وآخره.
+
+<ComponentPreview name="heatmap-chart/selectable" />
+
+## رسم مساهمات بأرباعه {/* #contributions */}
+
+أيام دائرية، وفواصل أرباع تخفت في طرفيها، وأقصر اسم لكل يوم، ومفتاح يخفت مع الشبكة.
+
+<ComponentPreview name="heatmap-chart/contributions" />
+
+## معرض {/* #gallery */}
+
+نقش لكل مستوى، وخلايا دائرية في مجموعات من ثلاثة عشر أسبوعًا.
+
+<ComponentPreview name="heatmap-chart/gallery" />
+
+## في بطاقة {/* #in-card */}
+
+ليس للمخطط خلفية ولا حدّ ولا حشوة خاصة، فيأخذ في البطاقة ما لها.
+
+<ComponentPreview name="heatmap-chart/in-card" />
+
+المجموع ومبدّل السنوات فوق، واليوم المختار مكتوبًا تحت.
+
+<ComponentPreview name="heatmap-chart/context" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+المخطط مجموعة بالاسم الذي تعطيه، ونقطة Tab واحدة. رسمه مخفي عن التقنيات المساعدة، وبدله ما يحتاجه الشخص: جملة تجمل المجموع وعدد الأيام، وكيف تتنقل بالمفاتيح، وإعلان مهذب لكل يوم بتاريخه وقيمته ومستواه، وجدول فيه صف لكل يوم. ويُقال المستوى دائمًا، والنقوش لحين لا يكفي اللون. ومع `selectable` يكون كل يوم زر تفعيل اسمه تاريخه وقيمته، بـ`aria-pressed`. ويضبط `status="loading"` الخاصية `aria-busy`. ومع تقليل الحركة تُرسم الشبكة دفعة واحدة، وتثبت خلايا التحميل، وتقفز الأداة المنبثقة.
+
+| المفتاح                   | الفعل                                                            |
+| ------------------------- | ---------------------------------------------------------------- |
+| `Tab`                     | يدخل المخطط ويقف على أول يوم، أو على المختار.                    |
+| `ArrowUp`, `ArrowDown`    | اليوم السابق أو التالي، في الأسبوع صعودًا ونزولًا.                 |
+| `ArrowRight`, `ArrowLeft` | الأسبوع التالي أو السابق، باتجاه القراءة (معكوس في صفحة يمينية). |
+| `Home`, `End`             | أول يوم وآخره.                                                   |
+| `Escape`                  | يمسح اليوم والأداة المنبثقة.                                     |
+
+## الكتابة من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء تضبطه. في صفحة من اليمين إلى اليسار يكون الأسبوع الأول عند الحافة اليمنى ويجري الزمن نحو اليسار، وتنقلب معه أسماء الشهور والأيام والمفتاح والفواصل وأسماء الأرباع والأداة المنبثقة، وتتحرك الأسهم باتجاه القراءة. اضبط `dir` لفرض اتجاه. وتُكتب الأرقام غربية، والتواريخ بالتقويم الميلادي.
+
 ## مرجع الواجهة {/* #api */}
 
 ### HeatmapChart {/* #api-heatmap-chart */}
@@ -304,222 +536,6 @@ import { HeatmapTooltip } from "@/components/okui/heatmap-chart-tooltip";
 
 شبكة مؤقتة بمفردها، حين لا تملك بعد البيانات التي تعطيها `HeatmapChart`. أعطها أعمدة بالأسابيع القادمة، وأعدادها مهملة. وتأخذ `data` و`label` و`xDomain` و`margin` و`gap` و`cornerRadius` و`className` و`aria-label`.
 
-## من أجزاء {/* #usage-example */}
-
-أسبوعان من أعمدة الأسابيع، وكل جزء مسمّى.
-
-<ComponentPreview name="heatmap-chart/usage" />
-
-## الأشكال {/* #shapes */}
-
-`shape` هو `square` بزوايا حادة، أو `rounded` بنصف القطر الصغير للسمة، أو `circle` دائرية بالكامل. و`gap` يضبط المسافة بين الخلايا.
-
-### مربعة {/* #shape-square */}
-
-<ComponentPreview name="heatmap-chart/shape-square" />
-
-### بزوايا مدورة {/* #shape-rounded */}
-
-<ComponentPreview name="heatmap-chart/shape-rounded" />
-
-### دائرية {/* #shape-circle */}
-
-<ComponentPreview name="heatmap-chart/shape-circle" />
-
-## الألوان والدرجات {/* #tones */}
-
-`tone` درجة من السمة للتظليل و`levels` عدد الدرجات. وبلا `tone` تكون الدرجات مقياس المخططات في السمة، ويتبع لون التمييز، فيتغير المخطط مع السمة ومع الفاتح والداكن. و`accent` يمزج لون التمييز في خلفية الصفحة، و`neutral` رمادي، والباقي ألوان ثابتة.
-
-<ComponentPreview name="heatmap-chart/tones" />
-
-## ألوانك الخاصة {/* #colors */}
-
-`colors` سلّم ألوان من اختيارك، من الفاتح إلى الغامق، فيمكن أن يمرّ بعدة ألوان، ويتبعه مفتاح التدرج. و`legendLabels` يعيد تسمية طرفي المفتاح.
-
-<ComponentPreview name="heatmap-chart/colors" />
-
-## أنماط المستويات {/* #level-styles */}
-
-تأخذ `levelStyles` مدخلًا لكل مستوى، الفارغ أولًا، وتلوّن الخلايا والمفتاح معًا. يكون المستوى صافيًا أو بنقش جاهز (`"diagonal-up"` افتراضيًا). اترك `patternColor` ليأخذه من لون المستوى، أو اضبط `var(--chart-scale-pattern-color)` ليأخذ لون السمة. والنقش يفرّق بين المستويات دون اللون.
-
-<ComponentPreview name="heatmap-chart/level-styles" />
-
-تأخذ `levelStyles` أي ألوان، و`lessLabel` و`moreLabel` يسمّيان طرفي المفتاح.
-
-<ComponentPreview name="heatmap-chart/custom-scale" />
-
-## النقوش {/* #pattern */}
-
-`pattern` يميّز كل درجة بنقاط أو خطوط أو تنقيط متدرج إضافة إلى لونها، فتُعرف الدرجات دون اللون. وتدقّ النقاط والخطوط كلما غمقت الدرجة. والتنقيط المتدرج يرسم الدرجات نقاطًا مسطحة بلون واحد. وقائمة تعطي كل درجة نقشها.
-
-### نقاط {/* #pattern-dots */}
-
-<ComponentPreview name="heatmap-chart/pattern-dots" />
-
-### خطوط {/* #pattern-stripes */}
-
-<ComponentPreview name="heatmap-chart/pattern-stripes" />
-
-### تنقيط متدرج {/* #pattern-dither */}
-
-<ComponentPreview name="heatmap-chart/pattern-dither" />
-
-### نقش لكل درجة {/* #pattern-levels */}
-
-<ComponentPreview name="heatmap-chart/pattern-levels" />
-
-### تنقيط من صنعك {/* #dither */}
-
-أعطِ المستوى لون `url(#id)` وضع `DitherPattern` بذلك المعرّف في المخطط. ولا يرسم `HeatmapLegend` مثله، فاتركه.
-
-<ComponentPreview name="heatmap-chart/dither" />
-
-## تقسيم الأسابيع {/* #splits */}
-
-`separators` يقسّم الأسابيع عند كل شهر أو كل ربع، ويأخذ الربع اسمه. و`separator` يقول ما يظهر عند التقسيم: مسافة أكبر، أو خط متصل، أو متقطع، و`separatorFade` يخفت الخط في طرفيه.
-
-### مسافة {/* #split-space */}
-
-<ComponentPreview name="heatmap-chart/split-space" />
-
-### خط متصل {/* #split-solid */}
-
-<ComponentPreview name="heatmap-chart/split-solid" />
-
-### خط متقطع {/* #split-dashed */}
-
-<ComponentPreview name="heatmap-chart/split-dashed" />
-
-### خط يخفت {/* #split-fade */}
-
-<ComponentPreview name="heatmap-chart/split-fade" />
-
-## الفواصل {/* #separators */}
-
-مع الأجزاء يرسم `HeatmapSeparator` خطًا بين مجموعات الأسابيع وتضبط أنت شكله. تجلس أسماء الأرباع أعلى خطها، فترفع هذه الأمثلة الهامش العلوي وتضبط `startOffset` لتعطيها صفًا فوق الشبكة. خط متصل بلا `gradient`:
-
-<ComponentPreview name="heatmap-chart/separator-solid" />
-
-وتدرج يخفت طرفي كل خط:
-
-<ComponentPreview name="heatmap-chart/separator-gradient" />
-
-`strokeStyle="dashed"` مع `strokeDasharray`، وخفوت على كل خط، وبلا `HeatmapYAxis`:
-
-<ComponentPreview name="heatmap-chart/separator-dashed" />
-
-## فوق الصفر وتحته {/* #diverging */}
-
-`scale="diverging"` يلوّن اليوم فوق الصفر بـ`tone`، أي teal، وتحته بـ`negativeTone`، أي rose، بقدر حجمه من الصفر. استعمله لرقم قد يذهب في الاتجاهين، كالربح والخسارة. ولا مفتاح له إلا إن طلبته بـ`legend`.
-
-<ComponentPreview name="heatmap-chart/diverging" />
-
-## القيم داخل الأيام {/* #values */}
-
-`showValues` يكتب القيمة في يومها: `true` لكل الأيام، أو رقم ليكتب ما بلغه أو زاد عليه فقط. أعطِ الخلايا مساحة بـ`cellSize` لتتسع الأرقام. و`formatCell` يكتبها بغير ما يكتب به الملصق.
-
-<ComponentPreview name="heatmap-chart/values" />
-
-## أول يوم في الأسبوع {/* #week-start */}
-
-يبدأ الأسبوع بيوم اللغة. و`weekStartsOn` يضبطه، وتتبعه الصفوف والأسماء. ومع أعمدة الأسابيع تبقى البيانات تبدأ بالأحد: تُدوَّر الصفوف المرسومة دون إعادة تشكيلها.
-
-<ComponentPreview name="heatmap-chart/week-start" />
-
-## أسبوع يبدأ بالإثنين مع إخفات العطلة {/* #monday-first */}
-
-<ComponentPreview name="heatmap-chart/monday-first" />
-
-## إخفات يوم من الأسبوع {/* #weekend */}
-
-يُعطى `rowOpacity` قاعدةً كل يوم من أيام الأسبوع، و0 للأحد، ويعيد قوة خلاياه. استعمله لإخفات عطلة نهاية الأسبوع.
-
-<ComponentPreview name="heatmap-chart/weekend" />
-
-## شفافية الصفوف {/* #row-opacity */}
-
-ويأخذ `rowOpacity` أيضًا رقمًا واحدًا، أو رقمًا لكل صف كما يُرسم، بعد `weekStartsOn`، و0 في الأعلى. ومع الأجزاء أعطِ `HeatmapCells` و`HeatmapYAxis` القيمة نفسها، أو اضبطها على `HeatmapChart`، ليبقى الصف الخافت واسمه معًا. ومع `weekStartsOn={1}` يكون الصفان 5 و6 السبت والأحد.
-
-```tsx
-const rowOpacity = [1, 1, 1, 1, 1, 0.35, 0.35]; // one entry for each row
-
-const weekendOpacity = buildHeatmapRowOpacity([5, 6], 0.35); // by row number
-const sameThing = buildHeatmapRowOpacity((row) => row >= 5, 0.35); // by rule
-
-buildHeatmapRowOpacity((row) => row % 2 === 0, 0.5); // every other row
-buildHeatmapRowOpacity((row) => row < 2, 0.5); // the first two rows
-
-<HeatmapCells rowOpacity={0.6} />; // every row
-```
-
-<ComponentPreview name="heatmap-chart/row-opacity" />
-
-## التركيز {/* #focus */}
-
-`activeScale` يضبط مقدار تكبّر اليوم تحت المؤشر، و`inactiveOpacity` قوة الأيام الأخرى.
-
-<ComponentPreview name="heatmap-chart/focus" />
-
-## الملصق {/* #tooltip */}
-
-الملصق مفعّل في مخطط بلا أبناء. أعطِ `tooltip` دالة لتكتب ما يقوله، أو `false` لإزالته.
-
-<ComponentPreview name="heatmap-chart/tooltip-content" />
-
-ومع الأجزاء تكتب `formatLabel` على `HeatmapTooltip` السطر تحت التاريخ، و`activeScale` تكبّر اليوم المشار إليه.
-
-<ComponentPreview name="heatmap-chart/tooltip" />
-
-## المفتاح {/* #legend */}
-
-`legend="steps"` صف من الدرجات. أشِر إلى درجة فيبقى واضحًا ما له تلك الدرجة من الأيام فقط. و`legend="gradient"` شريط واحد، و`legend={false}` يزيله.
-
-<ComponentPreview name="heatmap-chart/legend" />
-
-ومع الأجزاء يرسم `HeatmapLegend variant="gradient"` الشريط، معكوسًا في صفحة من اليمين إلى اليسار.
-
-<ComponentPreview name="heatmap-chart/gradient-legend" />
-
-## التمرير {/* #scroll */}
-
-`cellSize` يُبقي كل خلية بحجمها. والتقويم الأعرض من صندوقه يمرَّر أفقيًا: تبقى أسماء الأيام في مكانها، وتذهب أسماء الشهور مع أسابيعها، وتخفت الجوانب حيث يوجد المزيد.
-
-<ComponentPreview name="heatmap-chart/scroll" />
-
-## التحميل {/* #loading */}
-
-`status="loading"` يعرض شبكة تنبض خلاياها، تلمع فوقها `loadingLabel`، ويعلن المخطط مشغولًا لقارئ الشاشة. وحين تصل البيانات يخفت النبض وتنساب الأسابيع.
-
-<ComponentPreview name="heatmap-chart/loading" />
-
-## اختيار يوم {/* #selectable */}
-
-`selectable` يجعل الأيام أزرارًا. يمكن اختيار يوم، وضغطه مرة أخرى يمسح الاختيار. والتقويم نقطة Tab واحدة: الأعلى والأسفل ينقلان يومًا، واليمين واليسار أسبوعًا، وHome وEnd إلى أول يوم وآخره.
-
-<ComponentPreview name="heatmap-chart/selectable" />
-
-## رسم مساهمات بأرباعه {/* #contributions */}
-
-أيام دائرية، وفواصل أرباع تخفت في طرفيها، وأقصر اسم لكل يوم، ومفتاح يخفت مع الشبكة.
-
-<ComponentPreview name="heatmap-chart/contributions" />
-
-## معرض {/* #gallery */}
-
-نقش لكل مستوى، وخلايا دائرية في مجموعات من ثلاثة عشر أسبوعًا.
-
-<ComponentPreview name="heatmap-chart/gallery" />
-
-## في بطاقة {/* #in-card */}
-
-ليس للمخطط خلفية ولا حدّ ولا حشوة خاصة، فيأخذ في البطاقة ما لها.
-
-<ComponentPreview name="heatmap-chart/in-card" />
-
-المجموع ومبدّل السنوات فوق، واليوم المختار مكتوبًا تحت.
-
-<ComponentPreview name="heatmap-chart/context" />
-
 ## صيغة البيانات {/* #data */}
 
 قائمة الأيام كائن بالتاريخ أو قائمة من `{ date, value }`. وأعمدة الأسابيع لشبكة تشكّلها بنفسك:
@@ -542,22 +558,6 @@ interface HeatmapColumn {
 ## التنسيق {/* #theming */}
 
 المستويات الافتراضية هي `--chart-scale-01` إلى `--chart-scale-05`، وتتبع لون التمييز في السمة في الفاتح والداكن. غيّر المتغيرات لتغيّر كل مخطط يقرؤها، أو اضبط `colors` أو `tone` أو `levelStyles` لمخطط واحد. وزوايا `shape="rounded"` تتبع نصف القطر في السمة.
-
-## إمكانية الوصول {/* #accessibility */}
-
-المخطط مجموعة بالاسم الذي تعطيه، ونقطة Tab واحدة. رسمه مخفي عن التقنيات المساعدة، وبدله ما يحتاجه الشخص: جملة تجمل المجموع وعدد الأيام، وكيف تتنقل بالمفاتيح، وإعلان مهذب لكل يوم بتاريخه وقيمته ومستواه، وجدول فيه صف لكل يوم. ويُقال المستوى دائمًا، والنقوش لحين لا يكفي اللون. ومع `selectable` يكون كل يوم زر تفعيل اسمه تاريخه وقيمته، بـ`aria-pressed`. ويضبط `status="loading"` الخاصية `aria-busy`. ومع تقليل الحركة تُرسم الشبكة دفعة واحدة، وتثبت خلايا التحميل، وتقفز الأداة المنبثقة.
-
-| المفتاح                   | الفعل                                                            |
-| ------------------------- | ---------------------------------------------------------------- |
-| `Tab`                     | يدخل المخطط ويقف على أول يوم، أو على المختار.                    |
-| `ArrowUp`, `ArrowDown`    | اليوم السابق أو التالي، في الأسبوع صعودًا ونزولًا.                 |
-| `ArrowRight`, `ArrowLeft` | الأسبوع التالي أو السابق، باتجاه القراءة (معكوس في صفحة يمينية). |
-| `Home`, `End`             | أول يوم وآخره.                                                   |
-| `Escape`                  | يمسح اليوم والأداة المنبثقة.                                     |
-
-## الكتابة من اليمين إلى اليسار {/* #rtl */}
-
-لا شيء تضبطه. في صفحة من اليمين إلى اليسار يكون الأسبوع الأول عند الحافة اليمنى ويجري الزمن نحو اليسار، وتنقلب معه أسماء الشهور والأيام والمفتاح والفواصل وأسماء الأرباع والأداة المنبثقة، وتتحرك الأسهم باتجاه القراءة. اضبط `dir` لفرض اتجاه. وتُكتب الأرقام غربية، والتواريخ بالتقويم الميلادي.
 
 ## الأسئلة الشائعة {/* #faq */}
 

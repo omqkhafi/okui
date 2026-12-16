@@ -56,6 +56,79 @@ The map is geography, so it is never mirrored. In an Arabic page the tooltip ope
 
 Colors come from your data and the theme, not from the chart: return a color for each region with `getFeatureColor`, or fill them all with `fill`.
 
+## Analytics {/* #analytics */}
+
+A step of the scale for each band of visitors.
+
+<ComponentPreview name="choropleth-chart/analytics" />
+
+## Interactive {/* #interactive */}
+
+A wider map with the trend written under it.
+
+<ComponentPreview name="choropleth-chart/interactive" />
+
+## One color {/* #single-color */}
+
+<ComponentPreview name="choropleth-chart/single-color" />
+
+## Graticule {/* #graticule */}
+
+<ComponentPreview name="choropleth-chart/graticule" />
+
+## Patterns {/* #patterns */}
+
+A texture for each part of the world tells them apart without color. The tooltip and the data table name the part too.
+
+<ComponentPreview name="choropleth-chart/patterns" />
+
+## Click to zoom {/* #click-to-zoom */}
+
+<ComponentPreview name="choropleth-chart/click-to-zoom" />
+
+## Dot grid {/* #dot-grid */}
+
+<ComponentPreview name="choropleth-chart/dot-grid" />
+
+## Pointer camera {/* #pointer-camera */}
+
+<ComponentPreview name="choropleth-chart/pointer-camera" />
+
+## Dither {/* #dither */}
+
+The value as the density of an ordered dither, with `DitherPattern` from the `@okui/dither` item.
+
+<ComponentPreview name="choropleth-chart/dither" />
+
+## Your own map {/* #custom-geojson */}
+
+Any GeoJSON works: districts, floors, sales areas.
+
+<ComponentPreview name="choropleth-chart/custom-geojson" />
+
+## In a Card {/* #in-card */}
+
+The chart has no background, border or padding of its own, so in a card it takes the card's. The key under it says what each shade means.
+
+<ComponentPreview name="choropleth-chart/in-card" />
+
+## Accessibility {/* #accessibility */}
+
+The chart is a group with the name you give it, and one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that counts the regions, how to move with the keys, a polite announcement of each place with its value, and a table of every region and marker. The place the keyboard is on is outlined and shown in the tooltip. Reduced motion draws the map at once and jumps the camera.
+
+| Key                                               | Action                                                                |
+| ------------------------------------------------- | --------------------------------------------------------------------- |
+| `Tab`                                             | Moves into the chart, then to the zoom buttons if there are any.      |
+| `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` | The next place on the map in that direction. The map is not mirrored. |
+| `Home`, `End`                                     | The first and the last place by name.                                 |
+| `Enter`, `Space`                                  | With `clickToZoom`, flies to the place, or back.                      |
+| `Escape`                                          | Flies back, then clears the place.                                    |
+| `+`, `-`, `0`                                     | With `zoomEnabled`, zooms in, zooms out and puts the map back.        |
+
+## RTL {/* #rtl */}
+
+Nothing to set. The map keeps west on the left, because it is geography. The tooltip opens toward the start edge, the zoom buttons sit at the end corner, country names are in Arabic when the region has a code, and numbers use Western digits. The arrow keys move where they point on the map. Set `dir` to force a direction.
+
 ## API reference {/* #api */}
 
 ### ChoroplethChart {/* #api-choropleth-chart */}
@@ -263,79 +336,6 @@ Borders and names differ between sources, and some places are disputed. Check th
 ## Theming {/* #theming */}
 
 With no color of your own, the regions cycle through `--chart-scale-01` to `--chart-scale-05`, which follow the accent of the theme in light and dark. For a value, give each band a step of that scale with `getFeatureColor`, and keep `--chart-scale-01` for no data so those regions stay visible.
-
-## Analytics {/* #analytics */}
-
-A step of the scale for each band of visitors.
-
-<ComponentPreview name="choropleth-chart/analytics" />
-
-## Interactive {/* #interactive */}
-
-A wider map with the trend written under it.
-
-<ComponentPreview name="choropleth-chart/interactive" />
-
-## One color {/* #single-color */}
-
-<ComponentPreview name="choropleth-chart/single-color" />
-
-## Graticule {/* #graticule */}
-
-<ComponentPreview name="choropleth-chart/graticule" />
-
-## Patterns {/* #patterns */}
-
-A texture for each part of the world tells them apart without color. The tooltip and the data table name the part too.
-
-<ComponentPreview name="choropleth-chart/patterns" />
-
-## Click to zoom {/* #click-to-zoom */}
-
-<ComponentPreview name="choropleth-chart/click-to-zoom" />
-
-## Dot grid {/* #dot-grid */}
-
-<ComponentPreview name="choropleth-chart/dot-grid" />
-
-## Pointer camera {/* #pointer-camera */}
-
-<ComponentPreview name="choropleth-chart/pointer-camera" />
-
-## Dither {/* #dither */}
-
-The value as the density of an ordered dither, with `DitherPattern` from the `@okui/dither` item.
-
-<ComponentPreview name="choropleth-chart/dither" />
-
-## Your own map {/* #custom-geojson */}
-
-Any GeoJSON works: districts, floors, sales areas.
-
-<ComponentPreview name="choropleth-chart/custom-geojson" />
-
-## In a Card {/* #in-card */}
-
-The chart has no background, border or padding of its own, so in a card it takes the card's. The key under it says what each shade means.
-
-<ComponentPreview name="choropleth-chart/in-card" />
-
-## Accessibility {/* #accessibility */}
-
-The chart is a group with the name you give it, and one tab stop. Its drawing is hidden from assistive technology and replaced by what a person needs: a sentence that counts the regions, how to move with the keys, a polite announcement of each place with its value, and a table of every region and marker. The place the keyboard is on is outlined and shown in the tooltip. Reduced motion draws the map at once and jumps the camera.
-
-| Key                                               | Action                                                                |
-| ------------------------------------------------- | --------------------------------------------------------------------- |
-| `Tab`                                             | Moves into the chart, then to the zoom buttons if there are any.      |
-| `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` | The next place on the map in that direction. The map is not mirrored. |
-| `Home`, `End`                                     | The first and the last place by name.                                 |
-| `Enter`, `Space`                                  | With `clickToZoom`, flies to the place, or back.                      |
-| `Escape`                                          | Flies back, then clears the place.                                    |
-| `+`, `-`, `0`                                     | With `zoomEnabled`, zooms in, zooms out and puts the map back.        |
-
-## RTL {/* #rtl */}
-
-Nothing to set. The map keeps west on the left, because it is geography. The tooltip opens toward the start edge, the zoom buttons sit at the end corner, country names are in Arabic when the region has a code, and numbers use Western digits. The arrow keys move where they point on the map. Set `dir` to force a direction.
 
 ## FAQ {/* #faq */}
 

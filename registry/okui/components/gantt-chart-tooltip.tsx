@@ -13,6 +13,9 @@ import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHART_CHIP,
   CHART_FLOAT,
+  CHART_FLOAT_BODY,
+  CHART_FLOAT_DOT,
+  CHART_FLOAT_MUTED,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
 } from "@/lib/okui/chart-core";
@@ -211,7 +214,7 @@ function DatePill({
     <m.div
       animate={{ opacity: 1 }}
       aria-hidden="true"
-      className="pointer-events-none absolute start-0 top-1/2 z-20 flex w-0 -translate-y-1/2 justify-center"
+      className="pointer-events-none absolute start-0 top-1/2 z-(--ok-z-float) flex w-0 -translate-y-1/2 justify-center"
       data-slot="gantt-chart-date-pill"
       initial={{ opacity: 0 }}
       style={{ x: spring }}
@@ -220,7 +223,7 @@ function DatePill({
       <span
         className={cn(
           CHART_CHIP,
-          "flex h-6 w-max shrink-0 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap shadow-lg",
+          "flex h-(--ok-badge-lg) w-max shrink-0 items-center rounded-(--ok-radius-badge) px-3 text-sm font-medium whitespace-nowrap",
         )}
       >
         {/* A timeline has too many days to roll through: the text swaps at once. */}
@@ -289,7 +292,7 @@ function Panel({
     <m.div
       animate={{ opacity: 1 }}
       aria-hidden="true"
-      className="pointer-events-none absolute start-0 top-0 z-50"
+      className="pointer-events-none absolute start-0 top-0 z-(--ok-z-popup)"
       data-slot="gantt-chart-tooltip"
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
@@ -313,7 +316,12 @@ function Panel({
 /** The heading of a tooltip panel. */
 function GanttTooltipHeader({ children }: { children: React.ReactNode }) {
   return (
-    <div className={cn(CHART_FLOAT_TEXT, "border-b border-border px-3.5 py-2.5 font-medium")}>
+    <div
+      className={cn(
+        CHART_FLOAT_TEXT,
+        "relative px-3 py-2 font-medium after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--ok-fill-2)",
+      )}
+    >
       {children}
     </div>
   );
@@ -323,14 +331,7 @@ function GanttTooltipHeader({ children }: { children: React.ReactNode }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-6">
-      <span
-        className={cn(
-          CHART_FLOAT_TEXT,
-          "ps-4 text-(color:--chart-tooltip-muted,var(--muted-foreground))",
-        )}
-      >
-        {label}
-      </span>
+      <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED, "ps-4")}>{label}</span>
       <RollingText className={cn(CHART_FLOAT_VALUE, "font-medium tabular-nums")} text={value} />
     </div>
   );
@@ -347,22 +348,19 @@ function DefaultContent({ ctx, config }: { ctx: GanttTooltipContext; config: Gan
   const kind =
     look?.label ?? segment?.kind ?? (segment ? messages.ganttActive : messages.chartNoValue);
   return (
-    <div className="min-w-[200px]">
+    <div className="min-w-48">
       <GanttTooltipHeader>{row.name}</GanttTooltipHeader>
-      <div className="space-y-2 px-3.5 py-3">
+      <div className={CHART_FLOAT_BODY}>
         <div className="flex items-center justify-between gap-6">
           <div className="flex min-w-0 items-center gap-2">
             <span
-              className="size-2 shrink-0 rounded-full"
-              style={{ backgroundColor: look ? ganttKindColor(look) : "var(--border)" }}
+              className={CHART_FLOAT_DOT}
+              style={{ backgroundColor: look ? ganttKindColor(look) : "var(--ok-fill-3)" }}
             />
             <span className={cn(CHART_FLOAT_TEXT, "font-medium")}>{kind}</span>
           </div>
           <RollingText
-            className={cn(
-              CHART_FLOAT_VALUE,
-              "text-(color:--chart-tooltip-muted,var(--muted-foreground)) tabular-nums",
-            )}
+            className={cn(CHART_FLOAT_VALUE, CHART_FLOAT_MUTED, "tabular-nums")}
             text={formatters.day(date)}
           />
         </div>

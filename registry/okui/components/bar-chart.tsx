@@ -14,8 +14,6 @@ import {
 import * as m from "motion/react-m";
 import * as React from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type BarOrientation,
@@ -64,6 +62,12 @@ import {
   type ChartPalette,
   type Margin,
   CHART_FLOAT,
+  CHART_FLOAT_BODY,
+  CHART_FLOAT_DOT,
+  CHART_FLOAT_MUTED,
+  CHART_FLOAT_ROW,
+  CHART_FLOAT_RULE,
+  CHART_LEGEND_TOGGLE,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   createFormatters,
@@ -74,6 +78,9 @@ import {
   resolveMargin,
   tickCount,
   yTicks,
+  CHART_SURFACE,
+  CHART_CHIP,
+  CHART_TICK,
 } from "@/lib/okui/chart-core";
 import {
   type DitherOptions,
@@ -363,7 +370,7 @@ type BarChartProps = {
   colors?: string[];
   /** A soft band behind the category under the pointer or focus. */
   highlight?: boolean;
-  /** Gives the chart the look of a Card, in the look of the page's fields (outline, soft or bare): its background, border, corners and padding. Off by default, so the chart is transparent and takes the page or the card it sits on. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** How a value is written in the tooltip, the labels and the table. A number in the language by default. */
   format?: (value: number) => string;
@@ -424,7 +431,8 @@ const FADE_STOPS: [number, number][] = [
 const GRID_STROKE = "var(--chart-grid, var(--border))";
 const LABEL_SIZE = "text-xs leading-none";
 // A bar steps back to this opacity, over this long, when the pointer is on another.
-const FADE_CLASS = "transition-opacity duration-150 ease-in-out motion-reduce:transition-none";
+const FADE_CLASS =
+  "transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-in-out) motion-reduce:transition-none";
 
 // The motion of the reference: one easing for the reveal and for a change of data, a reveal that
 // takes 1100 ms with the bars starting 40% of that apart, and a change of data that takes 500 ms.
@@ -672,8 +680,6 @@ const TICKER_COMPACT = 60;
 // The tokens the parts of a chart read; each falls back to the theme's own.
 const TOKEN = {
   label: "var(--chart-label, var(--muted-foreground))",
-  tipMuted: "var(--chart-tooltip-muted, var(--muted-foreground))",
-  tipText: "var(--chart-tooltip-foreground, var(--popover-foreground))",
   emphasis: "var(--chart-foreground-muted, var(--muted-foreground))",
 } as const;
 
@@ -777,7 +783,7 @@ function TipBox({
     <m.div
       animate={{ opacity: 1 }}
       aria-hidden="true"
-      className="pointer-events-none absolute z-50"
+      className="pointer-events-none absolute z-(--ok-z-popup)"
       data-slot="bar-chart-tooltip"
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
@@ -940,7 +946,7 @@ function CategoryPill({
     offset: MotionValue<number>,
     ref: React.RefObject<HTMLDivElement | null>,
   ) => (
-    <m.div className="relative h-6 overflow-hidden" style={{ width }}>
+    <m.div className="relative h-(--ok-badge-lg) overflow-hidden" style={{ width }}>
       <m.div
         className="absolute top-0 flex flex-col items-center"
         ref={ref}
@@ -948,11 +954,11 @@ function CategoryPill({
       >
         {segments.map((segment) => (
           <div
-            className="flex h-6 shrink-0 items-center justify-center"
+            className="flex h-(--ok-badge-lg) shrink-0 items-center justify-center"
             data-ticker-item
             key={segment.key}
           >
-            <span className="font-medium text-sm whitespace-nowrap">{segment.value}</span>
+            <span className="font-medium whitespace-nowrap">{segment.value}</span>
           </div>
         ))}
       </m.div>
@@ -961,17 +967,17 @@ function CategoryPill({
 
   return (
     <m.div
-      className="pointer-events-none absolute z-50 w-max"
+      className="pointer-events-none absolute z-(--ok-z-popup) w-max"
       data-slot="bar-chart-pill"
       style={{ bottom: 4, left, x: "-50%" }}
     >
-      <div className="overflow-hidden rounded-full bg-foreground px-4 py-1 text-background shadow-lg">
+      <div className={cn(CHART_CHIP, CHART_TICK, "overflow-hidden px-2.5")}>
         {labels.length > TICKER_COMPACT ? (
-          <span className="block h-6 text-center font-medium text-sm leading-6 whitespace-nowrap">
+          <span className="block h-(--ok-badge-lg) text-center font-medium leading-(--ok-badge-lg) whitespace-nowrap">
             {labels[index] ?? ""}
           </span>
         ) : (
-          <div className="relative h-6 overflow-hidden">
+          <div className="relative h-(--ok-badge-lg) overflow-hidden">
             <div className="flex items-center justify-center gap-1">
               {stack(firsts, firstWidth, firstY, firstStack)}
               {stack(seconds, secondWidth, secondY, secondStack)}
@@ -1159,7 +1165,6 @@ function BarChart({
   "aria-labelledby": ariaLabelledby,
 }: BarChartProps) {
   const messages = useMessages();
-  const look = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag), [tag]);
@@ -1934,7 +1939,7 @@ function BarChart({
                   );
                   return (
                     <rect
-                      className="fill-foreground/[0.07]"
+                      className="fill-(--ok-fill-1)"
                       height={cell.height}
                       key={offset}
                       rx={g.slotSize * squareRadius}
@@ -2468,7 +2473,7 @@ function BarChart({
             />
           ) : null}
           <rect
-            className={area.pattern ? undefined : "fill-foreground/[0.05]"}
+            className={area.pattern ? undefined : "fill-(--ok-fill-1)"}
             fill={area.pattern ? `url(#${id}-area-${index})` : undefined}
             height={rect.height}
             width={rect.width}
@@ -2476,7 +2481,7 @@ function BarChart({
             y={rect.y}
           />
           <rect
-            className="stroke-foreground/25"
+            className="stroke-(--ok-fill-4)"
             fill="none"
             height={rect.height}
             strokeDasharray={area.dashed ? "4 4" : undefined}
@@ -2539,7 +2544,7 @@ function BarChart({
       nodes.push(
         <m.line
           animate={{ opacity: active !== null ? 1 : 0, x1: a.x, x2: b.x, y1: a.y, y2: b.y }}
-          className="stroke-foreground/25"
+          className="stroke-(--ok-fill-4)"
           data-slot="bar-chart-crosshair"
           initial={{ opacity: 0, x1: a.x, x2: b.x, y1: a.y, y2: b.y }}
           key="crosshair"
@@ -2642,7 +2647,7 @@ function BarChart({
           return (
             <g key={`r${index}`}>
               <line
-                className="stroke-foreground/25"
+                className="stroke-(--ok-fill-4)"
                 strokeDasharray={reference.dashed === false ? undefined : "4 4"}
                 strokeWidth={1}
                 x1={horizontal ? along : 0}
@@ -2746,7 +2751,7 @@ function BarChart({
                       style={{
                         fill: TOKEN.label,
                         opacity: nameOpacity(p.x),
-                        transition: "opacity 0.4s ease-in-out",
+                        transition: "opacity var(--ok-dur-slow) var(--ok-ease-in-out)",
                       }}
                       textAnchor="middle"
                       x={p.x}
@@ -2808,53 +2813,32 @@ function BarChart({
     const extra = detailsOf(context.row);
     const named = series.length > 1 || context.items.some((item) => item.label !== item.key);
     return (
-      <div style={{ color: TOKEN.tipText }}>
-        <div
-          className={cn(
-            CHART_FLOAT_TEXT,
-            "border-b border-foreground/10 px-3.5 py-2.5 text-start font-medium text-sm",
-          )}
-        >
-          {context.category}
-        </div>
-        {context.items.length > 0 || extra.length > 0 ? (
-          <div className="space-y-2 px-3.5 py-3">
-            {context.items.map((item) => (
-              <div className="flex items-center justify-between gap-6" key={item.key}>
-                <div className="flex min-w-0 items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="size-2 shrink-0 rounded-full"
-                    style={{ background: item.color }}
-                  />
-                  {named ? (
-                    <span
-                      className={cn(CHART_FLOAT_TEXT, "truncate text-sm")}
-                      style={{ color: TOKEN.tipMuted }}
-                    >
-                      {item.label}
-                    </span>
-                  ) : null}
-                </div>
-                <span
-                  className={cn(CHART_FLOAT_VALUE, "text-end font-medium text-sm tabular-nums")}
-                >
-                  {item.text}
-                </span>
-              </div>
-            ))}
-            {extra.map((detail) => (
-              <div className="flex items-center justify-between gap-6" key={detail.label}>
-                <span className={cn(CHART_FLOAT_TEXT, "text-sm")} style={{ color: TOKEN.tipMuted }}>
-                  {detail.label}
-                </span>
-                <span className={cn(CHART_FLOAT_VALUE, "text-end text-sm tabular-nums")}>
-                  {detail.text}
-                </span>
-              </div>
-            ))}
+      <div className={CHART_FLOAT_BODY}>
+        <div className={cn(CHART_FLOAT_TEXT, "font-medium")}>{context.category}</div>
+        {context.items.length > 0 || extra.length > 0 ? <div className={CHART_FLOAT_RULE} /> : null}
+        {context.items.map((item) => (
+          <div className={CHART_FLOAT_ROW} key={item.key}>
+            <span
+              aria-hidden="true"
+              className={CHART_FLOAT_DOT}
+              style={{ background: item.color }}
+            />
+            {named ? (
+              <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED)}>{item.label}</span>
+            ) : null}
+            <span className={cn(CHART_FLOAT_VALUE, "ms-auto ps-3 font-medium tabular-nums")}>
+              {item.text}
+            </span>
           </div>
-        ) : null}
+        ))}
+        {extra.map((detail) => (
+          <div className={CHART_FLOAT_ROW} key={detail.label}>
+            <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED)}>{detail.label}</span>
+            <span className={cn(CHART_FLOAT_VALUE, "ms-auto ps-3 tabular-nums")}>
+              {detail.text}
+            </span>
+          </div>
+        ))}
       </div>
     );
   };
@@ -2914,13 +2898,7 @@ function BarChart({
           dir={dirProp === "auto" ? undefined : dirProp}
           className={cn(
             "ok-text relative flex w-full min-w-0 flex-col gap-3",
-            surface
-              ? cn(
-                  "rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-                  SURFACE_LOOK[look.variant],
-                  look.depth && SURFACE_DEPTH[look.variant],
-                )
-              : "text-foreground",
+            surface ? CHART_SURFACE : "text-foreground",
             className,
           )}
         >
@@ -2973,7 +2951,7 @@ function BarChart({
                             x: bandShown.x,
                             y: bandShown.y,
                           }}
-                          className="fill-foreground/[0.06]"
+                          className="fill-(--ok-fill-1)"
                           data-slot="bar-chart-highlight"
                           initial={{
                             height: bandShown.height,
@@ -2991,7 +2969,7 @@ function BarChart({
                       ) : null}
                       {stemPill ? (
                         <rect
-                          className="fill-foreground/[0.06]"
+                          className="fill-(--ok-fill-1)"
                           height={stemPill.height}
                           rx={dotRadius * 2}
                           width={stemPill.width}
@@ -3045,7 +3023,7 @@ function BarChart({
                 <AnimatePresence>
                   {live && tipContext && anchor ? (
                     <TipBox
-                      className={cn(CHART_FLOAT, "relative min-w-40 overflow-hidden")}
+                      className={cn(CHART_FLOAT, "relative min-w-40")}
                       containerHeight={height}
                       containerWidth={width}
                       key="tip"
@@ -3066,7 +3044,7 @@ function BarChart({
             <div
               role="group"
               aria-label={messages.chartLegendLabel}
-              className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-xs"
+              className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1"
               data-slot="bar-chart-legend"
               onPointerLeave={() => setLegendFocus(null)}
             >
@@ -3090,9 +3068,8 @@ function BarChart({
                     onFocus={() => on && setLegendFocus(entry.key)}
                     onBlur={() => setLegendFocus(null)}
                     className={cn(
-                      "ok-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-(--ok-radius-control) px-2 py-1 text-xs text-foreground outline-transparent",
-                      "transition-opacity duration-(--ok-dur-hover) motion-reduce:transition-none",
-                      !on && "opacity-50",
+                      CHART_LEGEND_TOGGLE,
+                      on ? "bg-(--ok-fill-1)" : "opacity-(--ok-disabled-opacity)",
                     )}
                   >
                     <span

@@ -32,7 +32,36 @@
     /* The chart's own sizes and motion. Each is read by the chart frame and listed in the chart API table. */
     --ok-chart-tooltip-max: min(24rem, calc(100vw - 2rem));
     --ok-chart-note-max: min(14rem, calc(100vw - 2rem));
+    --ok-chart-edge: 1px;
+    --ok-chart-mark-radius: 0px;
+    --ok-chart-glow: 0.75rem;
+    /* The center of a pie, a ring, a radial chart and a gauge: the figure and its label scale with the hole
+       (cqw is a unit of the container the center sets up), between two steps of the type scale. */
+    --ok-chart-center-value: clamp(var(--ok-text-sm), 22cqw, var(--ok-text-3xl));
+    --ok-chart-center-label: clamp(var(--ok-text-2xs), 9cqw, var(--ok-text-xs));
+    --ok-gauge-chart-figure: clamp(var(--ok-text-xs), 18cqw, var(--ok-text-3xl));
+    --ok-gauge-chart-aspect: 21 / 16;
+    --ok-gauge-chart-max: 35rem;
+    --ok-funnel-chart-gutter: 16%;
+    --ok-heatmap-chart-halo: 3px;
     --ok-chart-reveal-dur: 1100ms;
     --ok-chart-reveal-ease: cubic-bezier(0.85, 0, 0.15, 1);
   }
+}
+
+/* The wipe the Gantt rows enter with: a clip that opens from the start edge as `--gantt-wipe` runs
+   from 100% to 0%, and is off for a reader who asks for less motion. */
+@utility ok-gantt-wipe {
+  clip-path: inset(-30% var(--gantt-wipe, 0%) -30% 0%);
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    clip-path: inset(-30% 0% -30% var(--gantt-wipe, 0%));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    clip-path: none !important;
+  }
+}
+
+/* Keeps the room of a scrollbar, so the plot does not move when one appears. */
+@utility ok-gantt-gutter {
+  scrollbar-gutter: stable;
 }

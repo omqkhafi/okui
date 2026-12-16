@@ -90,8 +90,8 @@ describe("Matrix Chart", () => {
     );
     expect(out).toContain("rounded-full");
     expect(out).toContain("border-spacing:6px");
-    expect(out).toContain("--ok-scale:1.3");
-    expect(out).toContain("--ok-inactive:0.5");
+    expect(out).toContain("--ok-matrix-chart-scale:1.3");
+    expect(out).toContain("--ok-matrix-chart-inactive:0.5");
     expect(out).toContain("var(--info)");
   });
 

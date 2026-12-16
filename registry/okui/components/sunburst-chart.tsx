@@ -5,8 +5,6 @@ import { animate, domAnimation, LazyMotion, m, type Transition, useTransform } f
 import * as React from "react";
 
 import { Breadcrumb } from "@/components/okui/breadcrumb";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   type ChartPalette,
@@ -14,6 +12,7 @@ import {
   type DirProp,
   type Direction,
   resolveColor,
+  CHART_SURFACE,
 } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import {
@@ -208,7 +207,7 @@ type SunburstChartProps = {
   palette?: ChartPalette;
   /** The language of the numbers: the page's by default. */
   locale?: string;
-  /** Gives the chart the look of a Card. Off by default, so the chart is transparent. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** The accessible name of the chart. It is made from the root's name by default. */
   "aria-label"?: string;
@@ -239,7 +238,6 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
   children,
 }: SunburstChartProps) {
   const messages = useMessages();
-  const look = useFieldLook({});
   const language = useLocale();
   const formatters = React.useMemo(() => createFormatters(locale ?? language), [locale, language]);
   const id = React.useId();
@@ -801,11 +799,10 @@ const SunburstChartCore = React.memo(function SunburstChartCore({
         {surface ? (
           <div
             className={cn(
-              "ok-text mx-auto max-w-full rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-              SURFACE_LOOK[look.variant],
-              look.depth && SURFACE_DEPTH[look.variant],
+              "ok-text mx-auto max-w-full",
+              CHART_SURFACE,
               // The lines between segments take the color behind the chart.
-              look.variant !== "bare" && "[--chart-background:var(--card)]",
+              "[--chart-background:var(--ok-surface-raised)]",
             )}
             data-slot="sunburst-surface"
             dir={dirProp === "auto" ? undefined : dirProp}

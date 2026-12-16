@@ -464,7 +464,7 @@ function LineBackdrop({
         data-slot="chart-line-backdrop"
         data-series={dataKey}
         opacity={revealed ? opacity : 0}
-        className="transition-opacity delay-(--ok-dur-modal) duration-(--ok-dur-modal) ease-out motion-reduce:transition-none motion-reduce:delay-0"
+        className="transition-opacity delay-(--ok-dur-modal) duration-(--ok-dur-modal) ease-(--ok-ease-out) motion-reduce:transition-none motion-reduce:delay-0"
       >
         <defs>
           <clipPath id={`${id}-clip`}>

@@ -73,8 +73,8 @@ describe("Gauge markup", () => {
   });
 
   test("it is transparent unless it is given a surface", () => {
-    expect(gauge()).not.toContain("bg-card");
-    expect(gauge({ surface: true })).toContain("bg-card");
+    expect(gauge()).not.toContain("bg-(--ok-surface-raised)");
+    expect(gauge({ surface: true })).toContain("bg-(--ok-surface-raised)");
   });
 
   test("right to left mirrors the drawing and leaves to the text its own direction", () => {

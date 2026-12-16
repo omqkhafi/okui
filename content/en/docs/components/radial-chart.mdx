@@ -89,6 +89,107 @@ When a chart tracks "now" (`trackNow`, on for clock charts), the bins where no s
 
 By default every layer scales itself. Pass `maxValue` to share one scale, and to give `RadialAxis` its value rings: a number, `"auto"` for the largest single value of any series or `valueKeys` key, or `"stacked"` for the largest sum of a bin. `minValue` is the value at the base of the band, and `"auto"` is the smallest value, which suits temperatures. An automatic domain is rounded to round ticks unless `niceValues={false}`. An angular chart always shares one scale and defaults to `"stacked"`.
 
+## Pull requests by time of day {/* #pull-requests */}
+
+`RadialDotBar` stacks each series as dots in its 15-minute bin, with yesterday drawn as a ghost behind today and an annotation on the draft spike. `RadialCenter` takes a function for a custom readout, here the merged pull requests and the change against yesterday at the same time. The examples use three scrubbers: `"solid"`, the default, a line that ends in a dot, `"dashed"` for the patterned dots and `"gradient"`, a line that fades in toward the rim with no dot.
+
+<ComponentPreview name="radial-chart/pull-requests" />
+
+## Today vs yesterday {/* #today-vs-yesterday */}
+
+`RadialLine` draws a smooth line round the clock. A key that is not a series, here yesterday's merged pull requests, draws a dashed comparison line for the whole day, and both lines get one `maxValue` so they share a scale. Today's line ends at "now".
+
+<ComponentPreview name="radial-chart/today-vs-yesterday" />
+
+## Time axis {/* #time-axis */}
+
+With `angleType="time"`, `datum[xDataKey]` is a date for each evenly spaced bin and `RadialAxis` draws the time ticks with the names of the months between them. A year of temperatures shares one scale: `valueKeys` pulls the record extremes into the domain, `minValue="auto"` maps the coldest record to the base of the band, and two banded `RadialArea`s draw the record and normal ranges for the whole year. This year's daily mean is the series: it is `null` after today, so `trackNow` rests the scrubber on today and the `RadialLine` ends in a pulsing "now" marker.
+
+<ComponentPreview name="radial-chart/time-axis" />
+
+## Categories {/* #categories */}
+
+With `angleType="band"` every bin is a category and `RadialAxis` labels each one, turned along its spoke. `maxValue="stacked"` gives the chart one scale, so the axis can draw value rings, and drawing `RadialAxis` after `RadialBar` keeps the rings and the labels on top. Series without a color take `chart-1` to `chart-5` by place.
+
+<ComponentPreview name="radial-chart/categories" />
+
+## Angular rings and partial arcs {/* #angular-rings */}
+
+`orientation="angular"` turns each datum into a ring and sweeps its value along the arc. `startAngle={-90}` and `endAngle={90}` make a semicircle, and the stage is cropped to the half disc. `RadialRingBar` stacks each device's kinds of content end to end, and on an angular chart `RadialAxis` puts the value ticks along the arc and a name at the start of each ring. The hole sits at the centre of the arc, so `RadialCenter` is lifted into the half disc with a class.
+
+<ComponentPreview name="radial-chart/angular-rings" />
+
+## Patterned dots {/* #patterned-dots */}
+
+`patterns` fills a series' dots with a pattern preset keyed by `dataKey`, and `"ghost"` is the key of the ghost layer, for a striped forecast. Large dots in `layout="columns"` read best.
+
+<ComponentPreview name="radial-chart/patterned-dots" />
+
+## Months {/* #months */}
+
+Twelve bars round a circle with the two series stacked. The centre shows the total, or the figures of the month under the pointer, and the arrows move between months.
+
+<ComponentPreview name="radial-chart/overview" />
+
+## Surface {/* #surface */}
+
+A chart is transparent and takes the page behind it. `surface` gives it a raised panel, like a Card: its fill, set off by a shadow, its corners and its padding.
+
+<ComponentPreview name="radial-chart/surface" />
+
+## Colors {/* #colors */}
+
+A series takes its color from the first of these that is set: its own `color`, the chart's `colors` by place, then the chart's `palette`, `theme` by default. In every case `--ok-series-1` to `--ok-series-5` in CSS come before the palette, to change one for a page or a chart.
+
+<ComponentPreview name="radial-chart/colors" />
+
+## Controlled {/* #controlled */}
+
+`hoveredIndex` and `onHoverChange` let you drive the active bin yourself, for instance to show its figures beside the chart.
+
+<ComponentPreview name="radial-chart/controlled" />
+
+## Dither {/* #dither */}
+
+Stacked bars dithered from sparse at the hub to solid at the rim. The chart draws around its own middle, so a part of your own reads `innerRadius` and `outerRadius` from `useRadialChart` and hands them to `DitherPattern`. A `url()` color does not paint a legend swatch, so there is no legend.
+
+<ComponentPreview name="radial-chart/dither" />
+
+## Recipes {/* #recipes */}
+
+Dashboard cards built on the chart.
+
+### 24-hour activity card {/* #activity-card */}
+
+A dot clock beside its numbers: point at an hour and the figures follow. The hours still to come are `null`.
+
+<ComponentPreview name="radial-chart/activity-card" />
+
+### Storage usage card {/* #storage-card */}
+
+A half circle for a storage plan: the kinds of content stacked along the arc and the free space left as the track.
+
+<ComponentPreview name="radial-chart/storage-card" />
+
+### Seasonal temperature card {/* #temperature-card */}
+
+A year of temperatures wrapped into a loop, with the normals and records of the hovered day beside it. The data is a stand-in.
+
+<ComponentPreview name="radial-chart/temperature-card" />
+
+## Accessibility {/* #accessibility */}
+
+- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table of every value.
+- The chart is one Tab stop. Left and Right, or Up and Down, move between bins, in the direction the chart runs. Home and End jump to the first and last bin, Page Up and Page Down move by a larger step and Escape leaves. Each bin is announced politely with its place and its values, and the centre follows the focus as it follows the pointer.
+- The legend is for the eye and the pointer. The table has every value.
+- Touch uses pointer events: a tap selects a bin and it stays until the next tap.
+- The entrance, the roll of the digits, the pulse of the "now" marker and the glide of the scrubber do not run for people who ask for less motion.
+- Color is not the only mark: `patterns` fills the dots of a series, and the legend names each series.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the whole disc mirrors: an arc runs counter-clockwise from its start angle, so a clock, a year or a row of categories reads in the direction of the page. The ticks, the bars, the lines, the scrubber, the value labels and the arrow keys follow, and the labels, the hours and the figures in the centre stay upright and keep their own direction. Set `dir` to force a direction. Numbers are written in the language of the page, with Western digits.
+
 ## API reference {/* #api */}
 
 ### RadialChart {/* #api-radial-chart */}
@@ -118,7 +219,7 @@ The root. It measures itself, owns the geometry and the value scale, follows the
 | `layout`        | `RadialLayout` (partial)                                                 | the default layout     | The radii of the rings, as shares of the chart's radius.                                                                                                                                                   |
 | `colors`        | `string[]`                                                               | none                   | Your own series colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`.                                                                                                         |
 | `palette`       | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`              | The colors a series takes when it has no `color`. `theme` is the theme's chart colors.                                                                                                                     |
-| `surface`       | `boolean`                                                                | `false`                | Gives the chart the look of a Card: its background, border, corners and padding. Off by default, so the chart is transparent.                                                                              |
+| `surface`       | `boolean`                                                                | `false`                | Puts the chart on a raised panel, like a Card: its fill, shadow, corners and padding. Off by default, so the chart is transparent.                                                                         |
 | `animate`       | `boolean`                                                                | `true`                 | Plays the entrance. It does not run for people who ask for less motion.                                                                                                                                    |
 | `hoveredIndex`  | `number \| null`                                                         | none                   | The active bin, for a chart you drive yourself. Pair it with `onHoverChange`.                                                                                                                              |
 | `onHoverChange` | `(index: number \| null) => void`                                        | none                   | Called as the pointer or the keyboard moves between bins.                                                                                                                                                  |
@@ -395,107 +496,6 @@ function PeakMarkers({ dataKey }: { dataKey: string }) {
   );
 }
 ```
-
-## Pull requests by time of day {/* #pull-requests */}
-
-`RadialDotBar` stacks each series as dots in its 15-minute bin, with yesterday drawn as a ghost behind today and an annotation on the draft spike. `RadialCenter` takes a function for a custom readout, here the merged pull requests and the change against yesterday at the same time. The examples use three scrubbers: `"solid"`, the default, a line that ends in a dot, `"dashed"` for the patterned dots and `"gradient"`, a line that fades in toward the rim with no dot.
-
-<ComponentPreview name="radial-chart/pull-requests" />
-
-## Today vs yesterday {/* #today-vs-yesterday */}
-
-`RadialLine` draws a smooth line round the clock. A key that is not a series, here yesterday's merged pull requests, draws a dashed comparison line for the whole day, and both lines get one `maxValue` so they share a scale. Today's line ends at "now".
-
-<ComponentPreview name="radial-chart/today-vs-yesterday" />
-
-## Time axis {/* #time-axis */}
-
-With `angleType="time"`, `datum[xDataKey]` is a date for each evenly spaced bin and `RadialAxis` draws the time ticks with the names of the months between them. A year of temperatures shares one scale: `valueKeys` pulls the record extremes into the domain, `minValue="auto"` maps the coldest record to the base of the band, and two banded `RadialArea`s draw the record and normal ranges for the whole year. This year's daily mean is the series: it is `null` after today, so `trackNow` rests the scrubber on today and the `RadialLine` ends in a pulsing "now" marker.
-
-<ComponentPreview name="radial-chart/time-axis" />
-
-## Categories {/* #categories */}
-
-With `angleType="band"` every bin is a category and `RadialAxis` labels each one, turned along its spoke. `maxValue="stacked"` gives the chart one scale, so the axis can draw value rings, and drawing `RadialAxis` after `RadialBar` keeps the rings and the labels on top. Series without a color take `chart-1` to `chart-5` by place.
-
-<ComponentPreview name="radial-chart/categories" />
-
-## Angular rings and partial arcs {/* #angular-rings */}
-
-`orientation="angular"` turns each datum into a ring and sweeps its value along the arc. `startAngle={-90}` and `endAngle={90}` make a semicircle, and the stage is cropped to the half disc. `RadialRingBar` stacks each device's kinds of content end to end, and on an angular chart `RadialAxis` puts the value ticks along the arc and a name at the start of each ring. The hole sits at the centre of the arc, so `RadialCenter` is lifted into the half disc with a class.
-
-<ComponentPreview name="radial-chart/angular-rings" />
-
-## Patterned dots {/* #patterned-dots */}
-
-`patterns` fills a series' dots with a pattern preset keyed by `dataKey`, and `"ghost"` is the key of the ghost layer, for a striped forecast. Large dots in `layout="columns"` read best.
-
-<ComponentPreview name="radial-chart/patterned-dots" />
-
-## Months {/* #months */}
-
-Twelve bars round a circle with the two series stacked. The centre shows the total, or the figures of the month under the pointer, and the arrows move between months.
-
-<ComponentPreview name="radial-chart/overview" />
-
-## Surface {/* #surface */}
-
-A chart is transparent and takes the page behind it. `surface` gives it the look of a Card, in the look of the page's fields: its background, border, corners and padding.
-
-<ComponentPreview name="radial-chart/surface" />
-
-## Colors {/* #colors */}
-
-A series takes its color from the first of these that is set: its own `color`, the chart's `colors` by place, then the chart's `palette`, `theme` by default. In every case `--ok-series-1` to `--ok-series-5` in CSS come before the palette, to change one for a page or a chart.
-
-<ComponentPreview name="radial-chart/colors" />
-
-## Controlled {/* #controlled */}
-
-`hoveredIndex` and `onHoverChange` let you drive the active bin yourself, for instance to show its figures beside the chart.
-
-<ComponentPreview name="radial-chart/controlled" />
-
-## Dither {/* #dither */}
-
-Stacked bars dithered from sparse at the hub to solid at the rim. The chart draws around its own middle, so a part of your own reads `innerRadius` and `outerRadius` from `useRadialChart` and hands them to `DitherPattern`. A `url()` color does not paint a legend swatch, so there is no legend.
-
-<ComponentPreview name="radial-chart/dither" />
-
-## Recipes {/* #recipes */}
-
-Dashboard cards built on the chart.
-
-### 24-hour activity card {/* #activity-card */}
-
-A dot clock beside its numbers: point at an hour and the figures follow. The hours still to come are `null`.
-
-<ComponentPreview name="radial-chart/activity-card" />
-
-### Storage usage card {/* #storage-card */}
-
-A half circle for a storage plan: the kinds of content stacked along the arc and the free space left as the track.
-
-<ComponentPreview name="radial-chart/storage-card" />
-
-### Seasonal temperature card {/* #temperature-card */}
-
-A year of temperatures wrapped into a loop, with the normals and records of the hovered day beside it. The data is a stand-in.
-
-<ComponentPreview name="radial-chart/temperature-card" />
-
-## Accessibility {/* #accessibility */}
-
-- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table of every value.
-- The chart is one Tab stop. Left and Right, or Up and Down, move between bins, in the direction the chart runs. Home and End jump to the first and last bin, Page Up and Page Down move by a larger step and Escape leaves. Each bin is announced politely with its place and its values, and the centre follows the focus as it follows the pointer.
-- The legend is for the eye and the pointer. The table has every value.
-- Touch uses pointer events: a tap selects a bin and it stays until the next tap.
-- The entrance, the roll of the digits, the pulse of the "now" marker and the glide of the scrubber do not run for people who ask for less motion.
-- Color is not the only mark: `patterns` fills the dots of a series, and the legend names each series.
-
-## RTL {/* #rtl */}
-
-Nothing to set. In a right-to-left page the whole disc mirrors: an arc runs counter-clockwise from its start angle, so a clock, a year or a row of categories reads in the direction of the page. The ticks, the bars, the lines, the scrubber, the value labels and the arrow keys follow, and the labels, the hours and the figures in the centre stay upright and keep their own direction. Set `dir` to force a direction. Numbers are written in the language of the page, with Western digits.
 
 ## FAQ {/* #faq */}
 
