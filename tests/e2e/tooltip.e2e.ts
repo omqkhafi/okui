@@ -738,7 +738,9 @@ for (const dir of ["ltr", "rtl"] as const) {
       });
     }
 
-    test("the arrow is the color of the box, and absent unless asked for", async ({ page }) => {
+    test("the arrow takes the surface and the edge of the box, and is absent unless asked for", async ({
+      page,
+    }) => {
       await fixtures(page, { dir });
       await hover(page, "one-line");
       await expect(tid(page, "one-line-content")).toBeVisible();
@@ -753,6 +755,17 @@ for (const dir of ["ltr", "rtl"] as const) {
       expect(await arrow.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
         await box.evaluate((el) => getComputedStyle(el).backgroundColor),
       );
+      // The two sides that show have the box's hairline, the same token.
+      const edges = await Promise.all(
+        [box, arrow].map((node) =>
+          node.evaluate((el) => {
+            const style = getComputedStyle(el);
+            return [style.borderTopColor, style.borderBottomColor, style.borderInlineStartColor];
+          }),
+        ),
+      );
+      expect(edges[1]![1]).toBe(edges[0]![1]);
+      expect(edges[1]![0]).toBe(edges[0]![0]);
     });
   });
 }
@@ -832,24 +845,47 @@ test.describe("tooltip: look", () => {
     });
   }
 
-  test("it is an inverted surface of 12px text, up to 20rem wide", async ({ page }) => {
+  test("it is the float surface of 12px text, up to 20rem wide, under exactly shadow-lg", async ({
+    page,
+  }) => {
     await fixtures(page);
     await hover(page, "long");
     const content = tid(page, "long-content");
     await shown(content);
+    await settle(page);
     await expect(content).toHaveCSS("font-size", "12px");
     await expect(content).toHaveCSS("max-width", "320px");
-    const [fg, bg] = await content.evaluate((el) => {
+    // The padding is two inset tokens (12px at the sides, 8px above and below) and the layer is the
+    // popup one, above a dialog.
+    await expect(content).toHaveCSS("padding-left", "12px");
+    await expect(content).toHaveCSS("padding-right", "12px");
+    await expect(content).toHaveCSS("padding-top", "8px");
+    await expect(content).toHaveCSS("padding-bottom", "8px");
+    await expect(content).toHaveCSS("z-index", "50");
+    const read = await content.evaluate((el) => {
+      const probe = (init: (node: HTMLElement) => void) => {
+        const node = document.createElement("div");
+        init(node);
+        document.body.append(node);
+        const style = getComputedStyle(node);
+        const out = { shadow: style.boxShadow, fill: style.backgroundColor };
+        node.remove();
+        return out;
+      };
       const style = getComputedStyle(el);
-      return [style.color, style.backgroundColor];
+      return {
+        shadow: style.boxShadow,
+        fill: style.backgroundColor,
+        ink: style.color,
+        lg: probe((node) => node.classList.add("shadow-lg")).shadow,
+        float: probe((node) => (node.style.backgroundColor = "var(--ok-surface-float)")).fill,
+        ink_: probe((node) => (node.style.backgroundColor = "var(--popover-foreground)")).fill,
+      };
     });
-    const page_ = await page.evaluate(() => {
-      const style = getComputedStyle(document.body);
-      return [style.color, style.backgroundColor];
-    });
-    // The box wears the page's text color, and its text the page's background color.
-    expect(bg).toBe(page_[0]);
-    expect(fg).toBe(page_[1]);
+    expect(read.fill).toBe(read.float);
+    expect(read.shadow).toBe(read.lg);
+    expect(read.shadow).not.toBe("none");
+    expect(read.ink).toBe(read.ink_);
     expect((await rect(content)).width).toBeLessThanOrEqual(320.5);
   });
 
@@ -879,7 +915,7 @@ test.describe("tooltip: look", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`contrast is AA in ${theme}: text, and the shortcut at 70%`, async ({ page }) => {
+    test(`contrast is AA in ${theme}: text, and the shortcut`, async ({ page }) => {
       await fixtures(page, { theme });
       await tabTo(page, "shortcut");
       const content = tid(page, "shortcut-content");
@@ -898,9 +934,9 @@ test.describe("tooltip: look", () => {
       const keyText = over(await toRgba(page, keys.color), bg);
       expect(contrast(text, bg)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(keyText, bg)).toBeGreaterThanOrEqual(4.5);
-      // The inverted pair: the page's own colors, swapped.
+      // The float surface of the theme: opaque, and not the page's own text color.
       const pageColors = await read("body");
-      expect(await toRgba(page, box.background)).toEqual(await toRgba(page, pageColors.color));
+      expect(await toRgba(page, box.background)).not.toEqual(await toRgba(page, pageColors.color));
     });
   }
 

@@ -99,7 +99,7 @@ type DrawerHandleStyle = "grip" | "button" | false;
 //   --ok-drawer-title-end  the room the title leaves at its end for the close button. Set only while
 //                      the close button is there; the title reads it with 0 as its fallback.
 const SHEET = [
-  "group/drawer ok-text ok-edge-contrast relative flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay)",
+  "group/drawer ok-text ok-edge-contrast relative z-(--ok-z-overlay) flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay)",
   "[--ok-drawer-pad:var(--ok-space-inset-lg)] [--ok-drawer-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-drawer-pad)]",
   "data-[side=bottom]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=top]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full",
   "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg)",

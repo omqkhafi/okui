@@ -99,6 +99,7 @@ describe("Drawer on the server (the real UI SDK)", () => {
       "ok-text",
       "ok-edge-contrast",
       "bg-(--ok-surface-modal)",
+      "z-(--ok-z-overlay)",
       "border-(--ok-edge-overlay)",
       "text-popover-foreground",
       "shadow-xl",

@@ -1,4 +1,3 @@
-import { Avatar } from "@/components/okui/avatar";
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import {
@@ -48,7 +47,6 @@ export default function TooltipContextMembersExample() {
         <ul className="divide-y divide-border">
           {members.map((member) => (
             <li key={member.email} className="flex items-center gap-3 py-3">
-              <Avatar name={member.name} />
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="text-sm font-medium">{member.name}</span>
                 <bdi className="text-sm text-muted-foreground">{member.email}</bdi>
