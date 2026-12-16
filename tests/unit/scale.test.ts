@@ -69,7 +69,6 @@ const ALLOWED = [
     "components/tag-input.tsx": 1,
     "components/terminal.tsx": 1,
     "components/tool.tsx": 1,
-    "components/undo-toast.tsx": 1,
     "components/waterfall.tsx": 2,
   }),
   ...listed(
@@ -139,7 +138,6 @@ const ALLOWED = [
     "components/reveal-button.tsx": 1,
     "components/scroll-area.tsx": 3,
     "components/slide-button.tsx": 2,
-    "components/undo-toast.tsx": 1,
     "components/voice-note.tsx": 1,
   }),
   ...listed("leading", REASON.leading, {

@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: Apache-2.0
+// The words of the toast lab page, English and Arabic, shared by the page and the spec that measures it.
+export const COPY = {
+  en: {
+    heading: "Toast surfaces",
+    intro: "Toasts on the overlay level: an open stack, a closed stack and an undo toast.",
+    title: "Draft saved",
+    error: "Upload failed",
+    errorDescription: "The file is larger than 10 MB.",
+    two: "Profile updated",
+    twoDescription: "Your changes are live.",
+    dismiss: "Dismiss",
+    view: "View",
+    action: "Link copied",
+    undo: "Undo",
+    close: "Close",
+    first: "First toast",
+    firstDescription: "It is the oldest one.",
+    second: "Second toast",
+    secondDescription: "It is behind the newest.",
+    third: "Third toast",
+    thirdDescription: "It is in front.",
+  },
+  ar: {
+    heading: "أسطح الإشعارات",
+    intro: "إشعارات من مستوى الطبقة المنبثقة: كومة مفتوحة وكومة مغلقة وإشعار تراجع.",
+    title: "تم حفظ المسودة",
+    error: "فشل الرفع",
+    errorDescription: "حجم الملف يتجاوز 10 ميغابايت.",
+    two: "تم تحديث الملف الشخصي",
+    twoDescription: "تغييراتك منشورة الآن.",
+    dismiss: "إخفاء",
+    view: "عرض",
+    action: "تم نسخ الرابط",
+    undo: "تراجع",
+    close: "إغلاق",
+    first: "الإشعار الأول",
+    firstDescription: "هو الأقدم بينها.",
+    second: "الإشعار الثاني",
+    secondDescription: "هو خلف الأحدث.",
+    third: "الإشعار الثالث",
+    thirdDescription: "هو في المقدمة.",
+  },
+} as const;
+
+export type Lang = keyof typeof COPY;

@@ -53,82 +53,21 @@ import { Toaster, toast } from "@/components/okui/toast";
 
 Toast is built on the UI SDK Toast. `Toaster` is the region with the library's look filled in; `ToastRegion` is the same region for a layout of your own, with the parts `Toast`, `ToastTitle`, `ToastDescription`, `ToastAction` and `ToastClose`. `toast` and `createToaster` are the SDK's, re-exported, and `useToaster` makes a toaster for one component.
 
-## API reference {/* #api */}
-
-### Toaster and ToastRegion {/* #api-toaster */}
-
-<PropsTable>
-
-| Prop                  | Type                                                 | Default         | Description                                                                                                 |
-| --------------------- | ---------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
-| `toaster`             | `Toaster`                                            | the shared one  | The queue it shows. A second region with its own toasts takes one from `createToaster()` or `useToaster()`. |
-| `position`            | `"top-start" \| "top-center" \| ... \| "bottom-end"` | `"bottom-end"`  | Where it sits: top or bottom, then start, center or end. Start and end follow the page direction.           |
-| `side`                | `"top" \| "bottom"`                                  | from `position` | The edge, on its own. Wins over `position`.                                                                 |
-| `align`               | `"start" \| "center" \| "end"`                       | from `position` | Where along it, on its own. Wins over `position`.                                                           |
-| `variant`             | `"default" \| "tinted"`                              | `"default"`     | `tinted` lays a little of the type's color over the surface.                                                |
-| `maxVisible`          | `number`                                             | `3`             | How many toasts show at once. The others wait, with their timers stopped, until there is room.              |
-| `expanded`            | `boolean`                                            | `false`         | Keeps the stack open. Otherwise it opens while the pointer or keyboard focus is in it.                      |
-| `shortcut`            | `string \| null`                                     | `"F6"`          | The key that moves focus into the region and back, such as `"alt+t"`. `null` turns it off.                  |
-| `pendingAnnouncement` | `string`                                             | page language   | What a screen reader hears once a button has been pending for a second. An empty string says nothing.       |
-| `aria-label`          | `string`                                             | page language   | The name of the landmark, which exists only while there are toasts.                                         |
-| `closeButton`         | `boolean`                                            | `false`         | `Toaster` only. A close button on every toast that can be dismissed.                                        |
-| `icons`               | `{ [type]: ReactNode }`                              | the library's   | `Toaster` only. An icon of your own per type, `default` included.                                           |
-| `children`            | `(toast, item) => ReactNode`                         | the library's   | Renders each toast. Required in a `ToastRegion`, to lay out its parts.                                      |
-| `container`           | `Element \| DocumentFragment \| null`                | in place        | Renders the region into this element instead.                                                               |
-| `className`           | `string`                                             | none            | Merged after the defaults.                                                                                  |
-
-</PropsTable>
-
-The region has `data-side`, `data-align`, `data-variant`, `data-expanded` while the stack is open, and `data-keyboard` while the on-screen keyboard covers part of the page, which lifts a bottom region above it.
-
-### toast() {/* #api-toast */}
-
-`toast(message, options)` and `toast(options)` return the id of the toast. `toast.success`, `.info`, `.warning`, `.error` and `.loading` set its type, `toast.promise(promise, messages)` returns the id too, `toast.update(id, options)` returns whether the toast was still there, and `toast.dismiss(id)` closes one, or every toast without an id.
-
-<PropsTable>
-
-| Option        | Type                                                                    | Default                               | Description                                                                                         |
-| ------------- | ----------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `id`          | `string`                                                                | generated                             | A toast with this id that is still showing is updated instead of added again.                       |
-| `title`       | `ReactNode`                                                             | none                                  | The main message.                                                                                   |
-| `description` | `ReactNode`                                                             | none                                  | More detail, under the title.                                                                       |
-| `type`        | `"default" \| "success" \| "error" \| "info" \| "warning" \| "loading"` | `"default"`                           | What it is about: its icon, its color, and how it is announced.                                     |
-| `duration`    | `number`                                                                | `5000`, `Infinity` for `loading`      | How long it shows, in milliseconds, while nothing pauses it.                                        |
-| `priority`    | `"polite" \| "assertive"`                                               | `"assertive"` for errors, else polite | How a screen reader announces it.                                                                   |
-| `action`      | `{ label, onAction?, href?, dismiss? }`                                 | none                                  | A button that does something. With `href` it is a link. A Promise from `onAction` keeps it pending. |
-| `cancel`      | `{ label, onCancel? }`                                                  | none                                  | A button that only closes the toast.                                                                |
-| `dismissible` | `boolean`                                                               | `true`                                | Whether swiping, Escape and a close button can dismiss it. A timer and `dismiss()` still close it.  |
-| `data`        | `unknown`                                                               | none                                  | Anything else, for your own rendering. `{ destructive: true }` marks a destructive action.          |
-| `onDismiss`   | `({ reason, cancel }) => void`                                          | none                                  | Runs when it closes, and says why. `details.cancel()` keeps it open.                                |
-
-</PropsTable>
-
-`createToaster({ duration })` sets the default duration of a toaster. `reason` is one of `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`.
-
-### The parts {/* #api-parts */}
-
-- **Toast** renders the `li` of one toast, inside a `ToastRegion`. It is inert while it is behind the newest in a closed stack, and while it leaves.
-- **ToastTitle** and **ToastDescription** render the toast's title and description when they have no children.
-- **ToastAction** renders the action as a Button, or as a link when it has an `href`. `variant` and `size` take the Button's. `variant="destructive"` adds `data-agent-confirm`. A function as children receives `{ pending, error }`.
-- **ToastClose** closes the toast. With no children it is a small icon button named from the page's language, and with children it is a quiet text button. `action` runs first, and a Promise from it keeps the toast open.
-- **useToaster** makes a toaster for one component, and closes its toasts when the component goes away.
-
-| Token                 | Default     | What it is                                                                    |
-| --------------------- | ----------- | ----------------------------------------------------------------------------- |
-| `--ok-toast-peek`     | `0.75rem`   | How much of each older toast shows behind the newest, and the gap when open.  |
-| `--ok-dur-modal`      | `300ms`     | How long the stack takes to move, grow and shrink.                            |
-| `--ok-popup-fade`     | `100ms`     | The fade under reduced motion, which has no duration token of its own to use. |
-| `--ok-radius-surface` | the theme's | The radius of the toast.                                                      |
-
 ## Anatomy {/* #anatomy */}
 
 A `Toaster` and a button that calls the toaster. The toast has the title and the description, and the action at the end.
 
 <ComponentPreview name="toast/basic" />
 
+## Surface {/* #surface */}
+
+A toast is the overlay level of the layer rules: `--ok-surface-float` under exactly `shadow-lg`, white in light and a step lighter than a card in dark. It has no edge in light. In dark it has a 1px hairline, `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the toast layer, `--ok-z-toast`, above every other layer, and each toast in a stack is one step under the one in front of it. Nothing inside it draws a shadow of its own. The toast sets `--ok-radius-outer` and `--ok-inset`, so a part you set into it in a layout of your own takes `rounded-inner`. There is no `look` and no `depth` to choose.
+
+Its padding is `--ok-space-inset-sm` and the space between the icon, the words and the buttons is `--ok-space-stack-md`. The text is the `sm` step of the type scale, with the taller Arabic line height. The action and the close button are Buttons on the control ladder at `sm`, so they are 28px high, and the whole row is centered: the icon, the words and the buttons share one middle line.
+
 ## Types {/* #types */}
 
-`toast.success`, `.info`, `.warning`, `.error` and `.loading` set the type. Each has an icon in its theme color: `--success`, `--info`, `--warning` and `--destructive`. The default type has no icon unless you give it one. An error is announced at once and the other types wait for a pause; set `priority` to change that. A loading toast stays until it is updated or closed.
+`toast.success`, `.info`, `.warning`, `.error` and `.loading` set the type. Each has an icon in the ink of its tone, from the one status recipe Badge, Alert and Meter use: `--success`, `--info`, `--warning` and `--danger`. The default type has no icon unless you give it one. An error is announced at once and the other types wait for a pause; set `priority` to change that. A loading toast stays until it is updated or closed.
 
 <ComponentPreview name="toast/types" />
 
@@ -146,7 +85,7 @@ A `Toaster` and a button that calls the toaster. The toast has the title and the
 
 ## Action and cancel {/* #action */}
 
-`action` is the button that does something, such as Undo; `cancel` is the one that only closes. For a removal that should wait until the time is up, with a countdown and one Undo for several removals, use [Undo Toast](/docs/components/undo-toast). Their callbacks can update your app. `onDismiss` says why the toast is closing: `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`. `details.cancel()` keeps it open, and a canceled timeout starts counting again.
+`action` is the button that does something, such as Undo; `cancel` is the one that only closes. The main action is the last of the buttons in reading order, so it is at the end of the row in both directions, and the close button, which is not an action, follows it. For a removal that should wait until the time is up, with a countdown and one Undo for several removals, use [Undo Toast](/docs/components/undo-toast). Their callbacks can update your app. `onDismiss` says why the toast is closing: `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`. `details.cancel()` keeps it open, and a canceled timeout starts counting again.
 
 <ComponentPreview name="toast/action" />
 
@@ -170,7 +109,7 @@ An action that destroys something is marked with `data: { destructive: true }`. 
 
 ## Stacking {/* #stacking */}
 
-Older toasts sit behind the newest as thin edges, each a little smaller. The stack opens while the pointer or keyboard focus is in it, and `expanded` keeps it open. A click on a toast's button does not hold it open. `maxVisible` limits how many show at once, three by default; the rest wait in the queue, and their timers start when they show.
+Older toasts sit behind the newest as thin edges, each a little smaller and one fill step (`--ok-fill-2`) off the surface, never a color of its own. The stack opens while the pointer or keyboard focus is in it, and `expanded` keeps it open. A click on a toast's button does not hold it open. `maxVisible` limits how many show at once, three by default; the rest wait in the queue, and their timers start when they show.
 
 <ComponentPreview name="toast/stacking" />
 
@@ -188,7 +127,7 @@ Keep the id that `toast()` returns, or pass your own `id`, to update or dismiss 
 
 ## Close button {/* #close-button */}
 
-`closeButton` on the `Toaster` adds a close button to every toast that can be dismissed. A toast made with `dismissible: false` has none, ignores swipes and Escape, and is closed only by its timer or by code.
+`closeButton` on the `Toaster` adds a ghost icon Button, `sm` on the control ladder, to every toast that can be dismissed. A toast made with `dismissible: false` has none, ignores swipes and Escape, and is closed only by its timer or by code.
 
 <ComponentPreview name="toast/close-button" />
 
@@ -200,7 +139,7 @@ F6 moves focus to the newest toast and back. `shortcut` takes another key, or `n
 
 ## Tinted {/* #tinted */}
 
-`variant="tinted"` lays a little of the type's color over the surface. The text keeps its own color, so it is as readable as on the plain surface.
+`variant="tinted"` lays the wash step of the status recipe (`--ok-fill-1`, a faint wash of the text color) over the surface, as an Alert does. The text keeps its color, and the type is told by its icon and its words, never by a tint alone.
 
 <ComponentPreview name="toast/tinted" />
 
@@ -262,11 +201,89 @@ Under `prefers-reduced-motion: reduce` nothing slides or scales: the toast fades
 - **Time.** Timers pause while the pointer or keyboard focus is in the stack, so there is time to read and to reach a button. A toast that has to stay uses `duration: Infinity`.
 - **Behind the newest.** In a closed stack the toasts behind the newest are inert, so neither Tab nor a screen reader reaches what is mostly hidden.
 - **Pending.** A button waiting on a Promise has `aria-busy` and `aria-disabled`, and a screen reader hears that it is still working after a second.
-- **Color.** The icon is the type's token on the surface, at least 3:1, and the text is `text-popover-foreground` on `bg-popover`. The type is never told by color alone: the title says it, and the icon has a different shape for each type.
+- **Color.** The icon is the ink of the type's tone on the surface, at least 3:1, and the text is `text-popover-foreground` on `--ok-surface-float`. The type is never told by color alone: the title says it, and the icon has a different shape for each type.
+- **More contrast.** Under `prefers-contrast: more` and in forced colors the toast draws a `border-strong` edge, because a fill and a shadow are not an edge for a person who needs one.
 
 ## RTL {/* #rtl */}
 
-`start` and `end` follow the page direction, so `bottom-end` is the bottom right corner in English and the bottom left in Arabic, with no mapping in OKUI. A toast is swiped toward the edge it sits on and toward the end it is aligned to, which UI SDK resolves from the direction, so the gesture that dismisses it is the same in both. A centered region takes its margin from `auto` on both sides, so it is centered in either direction. The icon is at the start of the toast and the buttons at the end. Arabic text has no letter spacing and a taller line height, as in the other components.
+`start` and `end` follow the page direction, so `bottom-end` is the bottom right corner in English and the bottom left in Arabic, with no mapping in OKUI. A toast is swiped toward the edge it sits on and toward the end it is aligned to, which UI SDK resolves from the direction, so the gesture that dismisses it is the same in both. A centered region takes its margin from `auto` on both sides, so it is centered in either direction. The icon is at the start of the toast and the buttons at the end, with the main action last in reading order: it is the rightmost button in English and the leftmost in Arabic. Arabic text has no letter spacing and a taller line height, as in the other components.
+
+## API reference {/* #api */}
+
+### Toaster and ToastRegion {/* #api-toaster */}
+
+<PropsTable>
+
+| Prop                  | Type                                                 | Default         | Description                                                                                                 |
+| --------------------- | ---------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
+| `toaster`             | `Toaster`                                            | the shared one  | The queue it shows. A second region with its own toasts takes one from `createToaster()` or `useToaster()`. |
+| `position`            | `"top-start" \| "top-center" \| ... \| "bottom-end"` | `"bottom-end"`  | Where it sits: top or bottom, then start, center or end. Start and end follow the page direction.           |
+| `side`                | `"top" \| "bottom"`                                  | from `position` | The edge, on its own. Wins over `position`.                                                                 |
+| `align`               | `"start" \| "center" \| "end"`                       | from `position` | Where along it, on its own. Wins over `position`.                                                           |
+| `variant`             | `"default" \| "tinted"`                              | `"default"`     | `tinted` lays a little of the type's color over the surface.                                                |
+| `maxVisible`          | `number`                                             | `3`             | How many toasts show at once. The others wait, with their timers stopped, until there is room.              |
+| `expanded`            | `boolean`                                            | `false`         | Keeps the stack open. Otherwise it opens while the pointer or keyboard focus is in it.                      |
+| `shortcut`            | `string \| null`                                     | `"F6"`          | The key that moves focus into the region and back, such as `"alt+t"`. `null` turns it off.                  |
+| `pendingAnnouncement` | `string`                                             | page language   | What a screen reader hears once a button has been pending for a second. An empty string says nothing.       |
+| `aria-label`          | `string`                                             | page language   | The name of the landmark, which exists only while there are toasts.                                         |
+| `closeButton`         | `boolean`                                            | `false`         | `Toaster` only. A close button on every toast that can be dismissed.                                        |
+| `icons`               | `{ [type]: ReactNode }`                              | the library's   | `Toaster` only. An icon of your own per type, `default` included.                                           |
+| `children`            | `(toast, item) => ReactNode`                         | the library's   | Renders each toast. Required in a `ToastRegion`, to lay out its parts.                                      |
+| `container`           | `Element \| DocumentFragment \| null`                | in place        | Renders the region into this element instead.                                                               |
+| `className`           | `string`                                             | none            | Merged after the defaults.                                                                                  |
+
+</PropsTable>
+
+The region has `data-side`, `data-align`, `data-variant`, `data-expanded` while the stack is open, and `data-keyboard` while the on-screen keyboard covers part of the page, which lifts a bottom region above it.
+
+### toast() {/* #api-toast */}
+
+`toast(message, options)` and `toast(options)` return the id of the toast. `toast.success`, `.info`, `.warning`, `.error` and `.loading` set its type, `toast.promise(promise, messages)` returns the id too, `toast.update(id, options)` returns whether the toast was still there, and `toast.dismiss(id)` closes one, or every toast without an id.
+
+<PropsTable>
+
+| Option        | Type                                                                    | Default                               | Description                                                                                         |
+| ------------- | ----------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `id`          | `string`                                                                | generated                             | A toast with this id that is still showing is updated instead of added again.                       |
+| `title`       | `ReactNode`                                                             | none                                  | The main message.                                                                                   |
+| `description` | `ReactNode`                                                             | none                                  | More detail, under the title.                                                                       |
+| `type`        | `"default" \| "success" \| "error" \| "info" \| "warning" \| "loading"` | `"default"`                           | What it is about: its icon, its color, and how it is announced.                                     |
+| `duration`    | `number`                                                                | `5000`, `Infinity` for `loading`      | How long it shows, in milliseconds, while nothing pauses it.                                        |
+| `priority`    | `"polite" \| "assertive"`                                               | `"assertive"` for errors, else polite | How a screen reader announces it.                                                                   |
+| `action`      | `{ label, onAction?, href?, dismiss? }`                                 | none                                  | A button that does something. With `href` it is a link. A Promise from `onAction` keeps it pending. |
+| `cancel`      | `{ label, onCancel? }`                                                  | none                                  | A button that only closes the toast.                                                                |
+| `dismissible` | `boolean`                                                               | `true`                                | Whether swiping, Escape and a close button can dismiss it. A timer and `dismiss()` still close it.  |
+| `data`        | `unknown`                                                               | none                                  | Anything else, for your own rendering. `{ destructive: true }` marks a destructive action.          |
+| `onDismiss`   | `({ reason, cancel }) => void`                                          | none                                  | Runs when it closes, and says why. `details.cancel()` keeps it open.                                |
+
+</PropsTable>
+
+`createToaster({ duration })` sets the default duration of a toaster. `reason` is one of `timeout`, `close-press`, `swipe`, `escape-key`, `action` or `imperative`.
+
+### The parts {/* #api-parts */}
+
+- **Toast** renders the `li` of one toast, inside a `ToastRegion`. It is inert while it is behind the newest in a closed stack, and while it leaves.
+- **ToastTitle** and **ToastDescription** render the toast's title and description when they have no children.
+- **ToastAction** renders the action as a Button, or as a link when it has an `href`. `variant` and `size` take the Button's, `sm` by default. `variant="destructive"` adds `data-agent-confirm`. A function as children receives `{ pending, error }`.
+- **ToastClose** closes the toast. With no children it is a ghost icon Button named from the page's language, and with children it is a quiet text Button, both `sm` on the control ladder. `action` runs first, and a Promise from it keeps the toast open.
+- **useToaster** makes a toaster for one component, and closes its toasts when the component goes away.
+
+| Token                 | Default                        | What it is                                                                         |
+| --------------------- | ------------------------------ | ---------------------------------------------------------------------------------- |
+| `--ok-toast-peek`     | `var(--ok-space-stack-md)`     | How much of each older toast shows behind the newest, and the gap when open.       |
+| `--ok-toast-pad`      | `var(--ok-space-inset-sm)`     | The space between a toast's edge and what is in it (`rounded-inner`).              |
+| `--ok-toast-gap`      | `var(--ok-space-stack-md)`     | The space between the icon, the words and the buttons.                             |
+| `--ok-toast-icon`     | `var(--ok-control-2xl-icon)`   | The box of the type's icon.                                                        |
+| `--ok-toast-width`    | `min(24rem, 100vw - 2rem)`     | How wide the region is: one toast, or the page less 2rem where that is less.       |
+| `--ok-toast-slide`    | `100%`                         | How far the newest toast slides in from its edge and out again, of its own height. |
+| `--ok-toast-swipe`    | `120%`                         | How far a swiped toast goes on, of its own size.                                   |
+| `--ok-surface-float`  | the popover color              | The surface. In dark it is a step lighter than a card.                             |
+| `--ok-edge-overlay`   | clear; 12% of the text in dark | The hairline of an overlay.                                                        |
+| `--ok-z-toast`        | `60`                           | The layer. Each toast in a stack is one step under the one in front.               |
+| `--ok-fill-1`, `-2`   | washes of the text color       | The tint of `variant="tinted"` and the step back of a toast behind the newest.     |
+| `--ok-dur-modal`      | `300ms`                        | How long the stack takes to move, grow and shrink.                                 |
+| `--ok-popup-fade`     | `100ms`                        | The fade under reduced motion, which has no duration token of its own to use.      |
+| `--ok-radius-surface` | the theme's                    | The radius of the toast.                                                           |
 
 ## FAQ {/* #faq */}
 
