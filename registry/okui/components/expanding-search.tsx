@@ -712,7 +712,7 @@ function ExpandingSearch({
                         aria-keyshortcuts={hint?.keys}
                         aria-busy={busy || undefined}
                         className={cn(
-                          "ok-text h-full min-w-0 flex-1 appearance-none border-0 bg-transparent ps-1 pe-1 pb-0.5 text-foreground shadow-none outline-none placeholder:text-muted-foreground focus-visible:outline-none not-data-filled:[direction:inherit]",
+                          "ok-text h-full min-w-0 flex-1 appearance-none border-0 bg-transparent ps-1 pe-1 text-foreground shadow-none outline-none placeholder:text-muted-foreground focus-visible:outline-none not-data-filled:[direction:inherit]",
                           "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
                           look.text,
                         )}

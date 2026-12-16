@@ -127,19 +127,6 @@ const ZOOM: Record<Size, string> = {
   "2xl": "",
 };
 
-// The native editor of an input centers its line by the font's own ascent and descent, which sits the
-// words about a pixel off those of a Button of the same height. Where it does, 2px at the bottom
-// brings them level. Measured per size, in Estedad, in Chromium and Firefox, in Latin and in Arabic
-// (tests/e2e/geometry.e2e.ts).
-const TEXT_Y: Record<Size, string> = {
-  xs: "",
-  sm: "pb-0.5",
-  default: "pb-0.5",
-  lg: "pb-0.5",
-  xl: "",
-  "2xl": "",
-};
-
 // Text that is language follows what is typed. An address, a number or a code is not language:
 // it reads left to right and stays at the left, in every page. `alwaysLeft` says so for any
 // field, and `alwaysLeft={false}` lets one of these follow the language instead.
@@ -413,7 +400,6 @@ function fieldClass({
     height,
     text,
     ZOOM[size],
-    TEXT_Y[size],
     // `bare` has no side padding; with the halo, `FIELD_FOCUS` gives it a box to draw on.
     variant === "soft" && px,
     FILE,
@@ -1065,7 +1051,6 @@ function InputGroupInput({
         NO_NATIVE_CLEAR,
         // Under 16px the text is 16px on a narrow screen, and the line is level with an Input's.
         "group-data-[size=xs]/input-group:max-md:text-base group-data-[size=sm]/input-group:max-md:text-base group-data-[size=default]/input-group:max-md:text-base group-data-[size=lg]/input-group:max-md:text-base",
-        "group-data-[size=sm]/input-group:pb-0.5 group-data-[size=default]/input-group:pb-0.5 group-data-[size=lg]/input-group:pb-0.5",
         className,
       )}
       {...props}
@@ -1392,7 +1377,6 @@ function SuggestField({
         "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden",
         controlSize(STEP[size]).text,
         ZOOM[size],
-        TEXT_Y[size],
         !ghost && "invisible",
       )}
     >
@@ -1585,7 +1569,6 @@ function EmailField({
                 controlSize(STEP[size]).height,
                 controlSize(STEP[size]).text,
                 ZOOM[size],
-                TEXT_Y[size],
               )}
             >
               <span className="invisible whitespace-pre">{text}</span>
