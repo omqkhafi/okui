@@ -112,7 +112,11 @@ test.describe("layout", () => {
   }) => {
     await open(page, "/en/docs/components/icon");
     const nav = page.getByRole("navigation", { name: "Documentation" });
-    await expect(nav.getByRole("link", { name: /^Icon/ })).toHaveAttribute("aria-current", "page");
+    // Button has an Icon page and Foundation an Icons page, so the link is found by its address.
+    await expect(nav.locator('a[href="/en/docs/components/icon"]')).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     await expect(nav.getByRole("link", { name: "Installation" })).not.toHaveAttribute(
       "aria-current",
       "page",

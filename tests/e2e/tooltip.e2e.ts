@@ -584,7 +584,9 @@ test.describe("tooltip: motion", () => {
     // On the trigger's edge nearest the tooltip, in the middle of the trigger.
     expect(Math.abs(origin.x - (trigger.left + trigger.width / 2))).toBeLessThan(2);
     expect(Math.abs(origin.y - trigger.top)).toBeLessThanOrEqual(6);
-    expect(box.bottom).toBeLessThanOrEqual(trigger.top);
+    // The box is read while it opens, scaled a little from its origin, so it may reach a fraction of a
+    // pixel past the trigger.
+    expect(box.bottom).toBeLessThanOrEqual(trigger.top + 1);
   });
 
   test("reduced motion: no scale and no slide, and a short fade of its own", async ({ page }) => {
