@@ -25,7 +25,6 @@ import { MorphSelect } from "../../registry/okui/components/morph-select";
 import { ScrubInput } from "../../registry/okui/components/scrub-input";
 import { RichTextEditor } from "../../registry/okui/components/rich-text-editor";
 import { Select, SelectTrigger } from "../../registry/okui/components/select";
-import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { TagInput } from "../../registry/okui/components/tag-input";
 import { TriggerMenu, TriggerMenuInput } from "../../registry/okui/components/trigger-menu";
@@ -88,12 +87,6 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
   FileDropzone: (p) => <FileDropzone aria-label="x" {...p} />,
   ColorPicker: (p) => <ColorPicker label="x" channels {...p} />,
-  Segmented: (p) => (
-    <Segmented aria-label="x" defaultValue="a" {...p}>
-      <SegmentedItem value="a">A</SegmentedItem>
-      <SegmentedItem value="b">B</SegmentedItem>
-    </Segmented>
-  ),
 };
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);

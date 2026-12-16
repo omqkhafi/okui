@@ -126,14 +126,10 @@ export const SHADOW_LEVELS: {
     rung: "xs",
     name: ["Resting", "ساكن"],
     use: [
-      "Something small that sits on the page and is a little above it: the knob of a control.",
-      "شيء صغير يستقر على الصفحة وفوقها قليلًا: مقبض عنصر تحكم.",
+      "Something small that sits on the page and is a little above it: a small round button.",
+      "شيء صغير يستقر على الصفحة وفوقها قليلًا: زر دائري صغير.",
     ],
-    uses: [
-      { component: "slider", part: ["The thumb", "المقبض"], className: "shadow-xs" },
-      { component: "switch", part: ["The thumb", "المقبض"], className: "shadow-xs" },
-      { component: "carousel", part: ["The arrows", "الأسهم"], className: "shadow-xs" },
-    ],
+    uses: [{ component: "carousel", part: ["The arrows", "الأسهم"], className: "shadow-xs" }],
   },
   {
     rung: "sm",
@@ -143,12 +139,6 @@ export const SHADOW_LEVELS: {
       "شيء صغير يطفو، أو شيء ساكن يستجيب لتمرير المؤشر.",
     ],
     uses: [
-      {
-        component: "slider",
-        part: ["The thumb on hover", "المقبض عند التمرير"],
-        className: "hover:shadow-sm",
-      },
-      { component: "slider", part: ["The value label", "تسمية القيمة"], className: "shadow-sm" },
       { component: "tooltip", part: ["The tooltip", "التلميح"], className: "shadow-sm" },
       {
         component: "scroll-area",

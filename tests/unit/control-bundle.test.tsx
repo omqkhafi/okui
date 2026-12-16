@@ -3,16 +3,19 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { Button } from "../../registry/okui/components/button";
+import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
 import { Toggle } from "../../registry/okui/components/toggle";
 import { controlSize, type ControlSize } from "../../registry/okui/lib/control";
 
-// The button family is the first user of the control size bundle (`controlSize`, rule 2 of
+// The button family and Segmented are the users of the control size bundle (`controlSize`, rule 2 of
 // docs/design-system.md): every size takes its height, padding, gap, icon and text from
 // `--ok-control-<size>-*`, so a Button and a Toggle (and an Input, when it moves) at the same size
 // match to the pixel.
 //
 // PROVES: the class list a Button and a Toggle render at each size holds that size's whole bundle,
-// from every variant, and holds no height, side padding or text size of its own. CANNOT PROVE: that
+// from every variant, and holds no height, side padding or text size of its own. A Segmented is the
+// same at the six sizes: the control takes its height and radius from the ladder, and every item the
+// padding, gap, icon and text of the same size. CANNOT PROVE: that
 // the classes are generated, or what they measure; tests/e2e/geometry.e2e.ts reads that in a browser.
 
 /** The classes of the first element of some markup, as written (the markup escapes a few characters). */
@@ -155,6 +158,91 @@ describe("Toggle", () => {
         classes.filter((name) => OWN.test(name)),
         prop,
       ).toEqual([]);
+    }
+  });
+});
+
+describe("Segmented", () => {
+  type SegmentedSize = NonNullable<Parameters<typeof Segmented>[0]["size"]>;
+  const SEGMENTED_SIZES: [prop: SegmentedSize, size: ControlSize][] = [
+    ["xs", "xs"],
+    ["sm", "sm"],
+    ["default", "md"],
+    ["lg", "lg"],
+    ["xl", "xl"],
+    ["2xl", "2xl"],
+  ];
+  const segmented = (size: SegmentedSize, props: Partial<Parameters<typeof Segmented>[0]> = {}) =>
+    renderToStaticMarkup(
+      <Segmented aria-label="View" defaultValue="list" size={size} {...props}>
+        <SegmentedItem value="list">List</SegmentedItem>
+        <SegmentedItem value="grid">Grid</SegmentedItem>
+      </Segmented>,
+    );
+  /** The classes of every element of some markup that has a `data-slot`, one list each. */
+  const slotted = (html: string, slot: string) =>
+    (html.match(/<[a-z]+ [^>]*>/g) ?? [])
+      .filter((tag) => tag.includes(`data-slot="${slot}"`))
+      .map((tag) => classesOf(tag));
+
+  test("the control is as high as its size's control token, with its radius", () => {
+    for (const [prop, size] of SEGMENTED_SIZES) {
+      const radius = size === "md" ? "" : `-${size}`;
+      const [root] = slotted(segmented(prop), "segmented-control");
+      expect(root, prop).toContain(`[--ok-segmented-h:var(--ok-control-${size})]`);
+      expect(root, prop).toContain(`[--ok-segmented-radius:var(--ok-radius-control${radius})]`);
+    }
+  });
+
+  test("every item holds the whole bundle of its size, but the height", () => {
+    for (const [prop, size] of SEGMENTED_SIZES) {
+      const { px, gap, icon, text } = controlSize(size);
+      const items = slotted(segmented(prop), "segmented-control-item");
+      expect(items, prop).toHaveLength(2);
+      for (const classes of items) {
+        for (const name of [px, gap, icon, ...text.split(" ")]) {
+          expect(classes, `${prop}: ${name}`).toContain(name);
+        }
+        // The item is as high as what the control's padding leaves, from the control token.
+        expect(classes, prop).toContain("h-(--ok-segmented-item)");
+      }
+    }
+  });
+
+  test("an item of one size holds nothing of another size's bundle", () => {
+    const sizes = SEGMENTED_SIZES.map(([, size]) => size);
+    for (const [prop, size] of SEGMENTED_SIZES) {
+      const [item] = slotted(segmented(prop), "segmented-control-item");
+      for (const other of sizes.filter((one) => one !== size)) {
+        const { px, gap, icon } = controlSize(other);
+        for (const name of [px, gap, icon]) expect(item, `${prop}: ${name}`).not.toContain(name);
+      }
+    }
+  });
+
+  test("both variants and both orientations hold the same bundle", () => {
+    for (const [prop, size] of SEGMENTED_SIZES) {
+      const { px, gap, icon } = controlSize(size);
+      for (const props of [{ variant: "solid" }, { orientation: "vertical" }] as const) {
+        const [item] = slotted(segmented(prop, props), "segmented-control-item");
+        for (const name of [px, gap, icon]) expect(item, `${prop}: ${name}`).toContain(name);
+      }
+    }
+  });
+
+  test("an item beside the control writes no height, side padding or font size of its own", () => {
+    for (const [prop] of SEGMENTED_SIZES) {
+      const html = segmented(prop);
+      for (const classes of [
+        ...slotted(html, "segmented-control"),
+        ...slotted(html, "segmented-control-item"),
+      ]) {
+        // A system color under forced colors is `text-[HighlightText]`, not a size.
+        expect(
+          classes.filter((name) => OWN.test(name) && !name.includes("forced-colors:")),
+          prop,
+        ).toEqual([]);
+      }
     }
   });
 });

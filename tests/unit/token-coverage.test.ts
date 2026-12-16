@@ -105,6 +105,11 @@ const PUBLIC: { match: string; reason: string }[] = [
     reason: "The one opacity of a disabled part (rule 8). Components take it as they are reviewed.",
   },
   {
+    match: "--ok-dark",
+    reason:
+      "1 in a dark mode and 0 in a light one, so a calc() can pick a value by mode. Nothing shipped reads it since Segmented moved to the fill steps; a project's own CSS can.",
+  },
+  {
     match: "--ok-font-heading",
     reason: "The font a project gives its headings; it follows the sans font until it is set.",
   },

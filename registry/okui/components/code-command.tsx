@@ -136,10 +136,9 @@ function CodeCommand({
       header={
         <Segmented<CodeCommandTab>
           aria-label={messages.codePackageManager}
-          variant="soft"
           size="sm"
-          // On the card there is no track: only the checked item is a pill, of the page's fill.
-          className="bg-transparent [--ok-lit:0_0_transparent] [--ok-seg-fill:var(--background)] [--ok-seg-lift:0_0_transparent]"
+          // On the card there is no track: only the checked item has a fill.
+          className="bg-transparent"
           value={active}
           onValueChange={(next) => next && choose(next)}
         >

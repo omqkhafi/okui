@@ -274,13 +274,12 @@ function LookMotion({ children }: { children: React.ReactNode }) {
 
 // The focus ring sits on the whole control, from the native input inside it.
 const RING =
-  "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:outline-offset-(--ok-ring-offset)";
+  "has-focus-visible:outline-(length:--ok-ring-width) has-focus-visible:outline-solid has-focus-visible:outline-(--ok-ring-color) has-focus-visible:outline-offset-(--ok-ring-offset)";
 
 const BAR_THUMB = [
-  "flex items-center justify-center border-0 bg-transparent shadow-none [--ok-lit-bordered:0_0_transparent]",
-  "has-focus-visible:[outline:none] in-data-invalid:border-0",
-  "not-data-disabled:not-data-readonly:hover:shadow-none",
-  "not-data-disabled:not-data-readonly:data-dragging:scale-100 not-data-disabled:not-data-readonly:data-dragging:shadow-none",
+  "flex items-center justify-center border-0 bg-transparent",
+  "has-focus-visible:outline-none in-data-invalid:border-0",
+  "not-data-disabled:not-data-readonly:data-dragging:scale-100",
   // Narrow along the track, so the bar stands at the very ends of it.
   "data-[orientation=horizontal]:h-(--ok-slider-bar) data-[orientation=vertical]:w-(--ok-slider-bar)",
 ].join(" ");
@@ -290,7 +289,7 @@ const BAR_THUMB = [
 // run and paints past it: to the far edge of each bar, and back to the start of the track.
 const STEP_FILL = cn(
   "bg-transparent in-data-invalid:bg-transparent",
-  "before:absolute before:rounded-(--ok-radius-control) before:bg-primary/15 before:content-[''] in-data-invalid:before:bg-destructive/15",
+  "before:absolute before:rounded-(--ok-radius-control) before:bg-primary/15 in-data-invalid:before:bg-destructive/15",
   "data-[orientation=horizontal]:before:inset-y-0 data-[orientation=vertical]:before:inset-x-0",
   "data-[orientation=horizontal]:before:-end-0.5 data-[orientation=vertical]:before:-top-0.5",
 );
@@ -343,8 +342,7 @@ const LOOK = {
     control: "data-[orientation=horizontal]:mt-11 data-[orientation=vertical]:me-16",
     track: "",
     indicator: "",
-    thumb:
-      "overflow-visible not-data-disabled:not-data-readonly:data-dragging:scale-125 not-data-disabled:not-data-readonly:hover:shadow-sm",
+    thumb: "overflow-visible not-data-disabled:not-data-readonly:data-dragging:scale-125",
   },
   fluid: {
     root: {
@@ -495,7 +493,7 @@ function StepBar() {
       aria-hidden="true"
       className={cn(
         "block rounded-(--ok-radius-control) bg-primary in-data-invalid:bg-destructive",
-        "transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+        "transition-transform duration-(--ok-dur-slow) ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
         "group-data-[orientation=horizontal]/thumb:h-full group-data-[orientation=horizontal]/thumb:w-1",
         "group-data-[orientation=vertical]/thumb:h-1 group-data-[orientation=vertical]/thumb:w-full",
         "group-data-dragging/thumb:group-data-[orientation=horizontal]/thumb:scale-y-[1.35]",
@@ -539,7 +537,7 @@ function BubbleTip({ state, text, vertical, always, rtl, reduced }: TipProps) {
       aria-hidden="true"
       data-slot="slider-bubble"
       className={cn(
-        "pointer-events-none absolute z-10",
+        "pointer-events-none absolute z-(--ok-z-sticky)",
         vertical
           ? "start-[calc(100%+0.75rem)] top-1/2 -translate-y-1/2"
           : "bottom-[calc(100%+0.75rem)] start-1/2 -translate-x-1/2 rtl:translate-x-1/2",
@@ -795,7 +793,7 @@ function InlineHandle({
   return (
     <m.span
       aria-hidden="true"
-      className="pointer-events-none absolute start-0 top-1/2 -mt-3 h-6 w-1 text-foreground"
+      className="pointer-events-none absolute start-0 top-1/2 -mt-3 h-(--ok-control-xs) w-1 text-foreground"
       animate={reduced ? undefined : { scaleY: held ? 1.35 : 1 }}
       transition={{ type: "spring", stiffness: 500, damping: 14, mass: 0.7 }}
       style={{ x: physical }}
@@ -1149,7 +1147,7 @@ function Inline({
 // Ruler: a fixed needle over a scale that scrolls. A drag carries momentum and the scale settles on
 // the nearest tick; the value is the tick under the needle. One thumb: a scale has one needle.
 
-const MAJOR_LABEL = "text-[11px] tabular-nums text-muted-foreground";
+const MAJOR_LABEL = "text-(length:--ok-text-2xs) tabular-nums text-muted-foreground";
 
 function Ruler({
   value,
@@ -1267,7 +1265,7 @@ function Ruler({
         {unit ? <span className="text-sm text-muted-foreground">{unit}</span> : null}
       </span>
       <div
-        className="relative h-12 cursor-grab touch-none active:cursor-grabbing [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+        className="relative h-(--ok-control-2xl) cursor-grab touch-none active:cursor-grabbing [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
         onPointerDown={(event) => {
           if (disabled || readOnly || event.button !== 0) return;
           event.stopPropagation();
@@ -1335,7 +1333,7 @@ function Ruler({
               <span
                 className={cn(
                   "w-px rounded-(--ok-radius-control)",
-                  tick.major ? "h-7 bg-foreground/70" : "h-3.5 bg-foreground/45",
+                  tick.major ? "h-(--ok-control-sm) bg-foreground/70" : "h-3.5 bg-foreground/45",
                 )}
               />
               {tick.major ? (
@@ -1348,7 +1346,7 @@ function Ruler({
           aria-hidden="true"
           className="pointer-events-none absolute bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2"
         >
-          <span className="block h-9 w-[3px] rounded-(--ok-radius-control) bg-primary" />
+          <span className="block h-(--ok-control-lg) w-[3px] rounded-(--ok-radius-control) bg-primary" />
         </span>
       </div>
       <Anchors

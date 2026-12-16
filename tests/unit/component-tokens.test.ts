@@ -42,7 +42,7 @@ const COMPONENTS = `
   .split(/\s+/);
 
 const SHORT =
-  "A short or part name for the component's own token (ab for announcement-bar, tl for timeline, seg for segmented). It becomes --ok-<component>-* when the component is reviewed (rule 13).";
+  "A short or part name for the component's own token (ab for announcement-bar, tl for timeline). It becomes --ok-<component>-* when the component is reviewed (rule 13).";
 const SHARED =
   "A name several components set (edge, mark-share, popup-duration, draw-length, start-guess, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
 
@@ -135,11 +135,6 @@ const ALLOWED: Allowed[] = [
   ...listed("scroller", SHORT, {
     "components/message-scroller.tsx": 1,
   }),
-  ...listed("seg", SHORT, {
-    "components/code-command.tsx": 2,
-    "components/gantt-chart-labels.tsx": 2,
-    "components/segmented.tsx": 9,
-  }),
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
   }),
@@ -187,7 +182,6 @@ const ALLOWED: Allowed[] = [
     "components/resizable.tsx": 1,
     "components/rich-text-editor.tsx": 1,
     "components/scroll-area.tsx": 1,
-    "components/segmented.tsx": 1,
     "components/select.tsx": 1,
     "components/slot-picker.tsx": 1,
     "components/switch.tsx": 1,

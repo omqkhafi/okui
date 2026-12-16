@@ -1,10 +1,8 @@
-import { Label } from "@/components/okui/label";
-import { Segmented, SegmentedItem } from "@/components/okui/segmented";
-import { Switch } from "@/components/okui/switch";
+import { Calendar } from "@/components/okui/calendar";
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
-// The same two controls, flat and with depth. Depth lifts the chosen item of the Segmented and the
-// thumb of the Switch. The columns name it, so the page's own choice does not change them.
+// The same calendar, flat and with depth. Depth adds the light along the top edge of the surface.
+// The columns name it, so the page's own choice does not change them.
 const COLUMNS = [
   { title: "Without depth", depth: false },
   { title: "With depth", depth: true },
@@ -17,15 +15,7 @@ export default function ShadowsDepthExample() {
         <FieldLookProvider key={column.title} depth={column.depth}>
           <div className="flex flex-col items-center gap-4">
             <span className="text-sm text-muted-foreground">{column.title}</span>
-            <Segmented aria-label="View" defaultValue="week">
-              <SegmentedItem value="day">Day</SegmentedItem>
-              <SegmentedItem value="week">Week</SegmentedItem>
-              <SegmentedItem value="month">Month</SegmentedItem>
-            </Segmented>
-            <Label>
-              <Switch defaultChecked />
-              Notifications
-            </Label>
+            <Calendar defaultMonth="2026-11" defaultValue="2026-11-12" />
           </div>
         </FieldLookProvider>
       ))}

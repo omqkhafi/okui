@@ -46,6 +46,7 @@ const CONTROLS = [
   "split-button",
   "input",
   "select",
+  "segmented",
   "date-input",
   "date-picker",
   "tag-input",

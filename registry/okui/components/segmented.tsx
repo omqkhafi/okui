@@ -13,81 +13,63 @@ import * as React from "react";
 import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { controlSize, type ControlSize } from "@/lib/okui/control";
 import { CONTROL_FOCUS_INSET } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
-// A segmented takes the look of the fields around it: `variant` and `focusRing` come from
-// `useFieldLook`, so a page that sets them once (`FieldLookProvider`) gets a control that matches
-// its inputs and selects. `solid` is a fourth look of its own, never inherited.
+// Component tokens (rule 13), set on the root by its size and variant, read by the parts:
 //
-// Every look sets the same tokens on the root and the parts read them: the fill of the
-// indicator, the line around it, its lit edges, the color of the checked text and its shadow.
-// Class names are written out in full, since Tailwind finds classes by reading the source.
-// The line is an inset ring and not a border, so the lit edges sit on the edge of the surface
-// and not one pixel inside it. Ring, lit edges and lift are one list of shadows, so a look with
-// none of one says `0 0 transparent`: `none` would void the list. The surface wears
-// `inset-shadow-lit`; a look that wants the quieter edges or none says so in `--ok-lit`.
+//   --ok-segmented-h       the height of the control: the `--ok-control-<size>` of its size
+//   --ok-segmented-radius  the corner of the track: the control radius of its size
+//   --ok-segmented-pad     the room between the track and an item, and between two items
+//   --ok-segmented-item    the height of an item: what the padding leaves of the control
+//   --ok-segmented-fill    what is drawn under the checked item
+//   --ok-segmented-on      the ink of the checked item
+//
+// The style is flat: a track of the muted fill and, under the checked item, a wash of the text color
+// one step above it, so the choice is told by a fill and by full ink on it, and by nothing else. No
+// edge, no shadow, no depth. Under more contrast the choice gets a ring back, and in forced colors
+// it takes the highlight. `solid` puts the primary color under the choice, for a state that must
+// not be missed. Class names are written out in full, since Tailwind finds classes by reading the
+// source.
 const VARIANT = {
-  // A tinted track with a raised surface under the choice, and no edge anywhere: the surface and
-  // its lift carry the state. The tint is of the text color, so it shows on a page, a card or a
-  // popup alike. The surface is the page color in light, where the page is the lightest thing
-  // there is. In dark the page is the darkest, and a surface of it would be a hole in the track,
-  // so there it is lit: the color of the track with a tenth of the text color in it, wherever the
-  // mode is dark (`--ok-dark`), one step above the track in any theme. It has no border, so it
-  // wears the full lit edges.
-  soft: [
-    "bg-muted [--ok-seg-line:transparent]",
-    "[--ok-seg-fill:color-mix(in_oklab,color-mix(in_oklab,var(--background),var(--muted)_calc(100%*var(--ok-dark))),var(--foreground)_calc(10%*var(--ok-dark)))]",
-    "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:var(--ok-shadow-sm)]",
-  ].join(" "),
-  // The edge belongs to the track, and the choice under it is the accent with no edge of its own:
-  // an edge on both would be two boxes, one inside the other. The accent and the checked text
-  // carry the state. It is what a field is without a variant.
-  outline: [
-    "ring-1 ring-inset ring-(--ok-edge) [--ok-seg-fill:var(--accent)] [--ok-seg-line:transparent]",
-    "[--ok-seg-on:var(--accent-foreground)] [--ok-seg-lift:0_0_transparent]",
-    "[--ok-lit:var(--ok-lit-bordered)]",
-  ].join(" "),
-  // No box anywhere: the choice is marked by a bar along the item and the text color of a checked
-  // item, not by a second box. The bar is `--ok-seg-mark`, drawn by the surface of the item.
-  bare: [
-    "[--ok-seg-fill:transparent] [--ok-seg-line:transparent] [--ok-seg-mark:var(--foreground)]",
-    "[--ok-seg-on:var(--foreground)] [--ok-seg-lift:0_0_transparent] [--ok-lit:0_0_transparent]",
-  ].join(" "),
-  // A tinted track and the primary color under the choice, for a state that must not be missed.
-  solid: [
-    "bg-muted [--ok-seg-fill:var(--primary)] [--ok-seg-line:var(--primary)]",
-    "[--ok-seg-on:var(--primary-foreground)] [--ok-seg-lift:var(--ok-shadow-xs)]",
-  ].join(" "),
+  default: "bg-muted [--ok-segmented-fill:var(--ok-fill-3)] [--ok-segmented-on:var(--foreground)]",
+  solid:
+    "bg-muted [--ok-segmented-fill:var(--primary)] [--ok-segmented-on:var(--primary-foreground)]",
 } as const;
 
-// The size is the height of the whole control, one of the control tokens, and the radius that goes
-// with it. The items are as tall as what the padding leaves, and round by that much less.
+// The size is the height of the whole control and the radius that goes with it, from the control
+// ladder. What an item is made of (its side padding, gap, icon and text) is the bundle of the same
+// size (`controlSize`), put on each item. Items are as tall as what the padding leaves, and round by
+// that much less (`rounded-inner`).
 const SIZE = {
-  sm: "[--ok-seg-h:var(--ok-control-sm)] [--ok-seg-radius:var(--ok-radius-control-sm)] text-[0.8rem]",
-  default: "[--ok-seg-h:var(--ok-control-md)] [--ok-seg-radius:var(--ok-radius-control)] text-sm",
-  lg: "[--ok-seg-h:var(--ok-control-lg)] [--ok-seg-radius:var(--ok-radius-control-lg)] text-sm",
+  xs: "[--ok-segmented-h:var(--ok-control-xs)] [--ok-segmented-radius:var(--ok-radius-control-xs)]",
+  sm: "[--ok-segmented-h:var(--ok-control-sm)] [--ok-segmented-radius:var(--ok-radius-control-sm)]",
+  default:
+    "[--ok-segmented-h:var(--ok-control-md)] [--ok-segmented-radius:var(--ok-radius-control)]",
+  lg: "[--ok-segmented-h:var(--ok-control-lg)] [--ok-segmented-radius:var(--ok-radius-control-lg)]",
+  xl: "[--ok-segmented-h:var(--ok-control-xl)] [--ok-segmented-radius:var(--ok-radius-control-xl)]",
+  "2xl":
+    "[--ok-segmented-h:var(--ok-control-2xl)] [--ok-segmented-radius:var(--ok-radius-control-2xl)]",
 } as const;
 
 type Variant = keyof typeof VARIANT;
+type Size = keyof typeof SIZE;
 
-// The keyboard focus of the control: by default the ring of any button, drawn on the item. With
-// `focusRing` it is the soft halo of a field, drawn around the whole control, and the item keeps
-// none of its own.
-const RING = {
-  quiet: "",
-  ring: "has-[[data-slot=segmented-control-item]:focus-visible]:ring-(--ok-ring-color) has-[[data-slot=segmented-control-item]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]",
-} as const;
-// The track scrolls when its items are wider than the room it has, so the quiet mark is drawn
-// inside the item: an outline outside it would be cut by the edge of the track. It is the mark of
-// the control's look, the same weight and color as a field's.
-const ITEM_FOCUS_RING = "focus-visible:outline-none";
+/** The control size each `size` prop is: `default` is the middle of the ladder. */
+const LADDER: Record<Size, ControlSize> = {
+  xs: "xs",
+  sm: "sm",
+  default: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+};
 
-// What the items draw for the keyboard focus, chosen by the control from its own look.
-const FocusContext = React.createContext<string>(CONTROL_FOCUS_INSET.outline);
+// The size the items read: the bundle of the control around them.
+const SizeContext = React.createContext<ControlSize>("md");
 
 // Motion loads on demand, as in Radio: the glide needs its layout features, which arrive
 // after the first paint. Until then the surface is simply under the checked item.
@@ -102,39 +84,27 @@ type PillContext = {
   /** Names the shared layout of this control, so two controls on a page never trade surfaces. */
   id: string;
   reduced: boolean;
-  /** The look marks the choice with a bar (`bare`), not with a box. */
-  marked: boolean;
 };
-
-// Without depth the choice is flat: no lit edge and no shadow under it. With it, the looks that
-// rest the choice on the accent take the lightest shadow too.
-const FLAT = "[--ok-lit:0_0_transparent] [--ok-seg-lift:0_0_transparent]";
-const RAISED_EDGE = "[--ok-seg-lift:var(--ok-shadow-xs)]";
 
 // Set when the surface is drawn by the items (the default); null when it is the SDK's indicator,
 // which is what `followHover` and `indicator={false}` use.
 const PillContext = React.createContext<PillContext | null>(null);
-type Size = keyof typeof SIZE;
 
 // The items run along the flow: a row of equal columns, or a stack. A row follows the direction of
-// the page, so the first item is at the start of the line and the arrow keys swap in RTL.
+// the page, so the first item is at the start of the line and the arrow keys swap in RTL. The
+// invalid state tints the track toward the destructive color.
 const ROOT = [
-  "group/segmented relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-0.5",
-  "p-(--ok-seg-pad) [--ok-seg-pad:0.125rem] [--ok-edge:var(--border-strong,var(--border))]",
-  "[--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))]",
-  "rounded-(--ok-seg-radius) font-medium",
+  "group/segmented ok-text relative isolate inline-grid w-fit max-w-full grid-flow-col auto-cols-[minmax(max-content,1fr)] gap-(--ok-segmented-pad)",
+  "p-(--ok-segmented-pad) [--ok-segmented-pad:0.125rem]",
+  "[--ok-segmented-item:calc(var(--ok-segmented-h)-2*var(--ok-segmented-pad))]",
+  "[--ok-radius-outer:var(--ok-segmented-radius)] [--ok-inset:var(--ok-segmented-pad)]",
+  "rounded-(--ok-segmented-radius) font-medium",
   "data-[orientation=vertical]:grid-flow-row data-[orientation=vertical]:auto-cols-auto",
   // In a narrow place a row scrolls along its own axis instead of spilling out, without a bar.
   "data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
   "data-disabled:opacity-50",
-  "aria-invalid:shadow-[0_0_0_1px_var(--destructive)] in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]",
-].join(" ");
-
-// The bar of the `bare` look, along the end of the item that faces the page: under it in a row,
-// at the start of it in a stack. It is transparent in every other look.
-const MARK = [
-  "after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-(--ok-seg-radius) after:bg-(--ok-seg-mark,transparent) after:content-['']",
-  "group-data-[orientation=vertical]/segmented:after:inset-x-auto group-data-[orientation=vertical]/segmented:after:inset-y-2 group-data-[orientation=vertical]/segmented:after:start-0 group-data-[orientation=vertical]/segmented:after:bottom-auto group-data-[orientation=vertical]/segmented:after:h-auto group-data-[orientation=vertical]/segmented:after:w-0.5",
+  "aria-invalid:bg-destructive/10 in-data-invalid:bg-destructive/10",
+  "forced-colors:border",
 ].join(" ");
 
 // The indicator is a box the SDK places: it writes where the checked item is into six variables,
@@ -143,11 +113,10 @@ const MARK = [
 // ease, never on the first placement (the SDK says `none` then), and not at all under reduced
 // motion. Until it has a position it is not drawn: on a page rendered by the server it has none.
 const INDICATOR = [
-  "pointer-events-none absolute -z-10",
+  "pointer-events-none absolute -z-(--ok-z-raised) rounded-inner",
   "top-(--segmented-control-indicator-top) ltr:start-(--segmented-control-indicator-left) rtl:start-(--segmented-control-indicator-right)",
   "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
-  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift) inset-shadow-lit",
-  "inset-ring inset-ring-(--ok-seg-line)",
+  "bg-(--ok-segmented-fill) contrast-more:ring-2 contrast-more:ring-inset contrast-more:ring-foreground",
   "transition-[top,inset-inline-start,width,height,background-color] duration-(--ok-dur-menu) ease-(--ok-ease-out)",
   // The SDK says `none` until the first choice, so a surface that follows the pointer glides
   // as soon as the pointer is on the control.
@@ -157,27 +126,26 @@ const INDICATOR = [
 ].join(" ");
 
 // The wash under the pointer is one surface that glides from item to item, and under the checked
-// one, whose own surface covers it. The UI SDK places it. It shows only while the pointer is on
+// one, whose own surface lies over it. The UI SDK places it. It shows only while the pointer is on
 // the control, so a choice made with the keys leaves nothing behind. Touch draws none.
 const HOVER = [
-  "pointer-events-none absolute -z-10",
+  "pointer-events-none absolute -z-(--ok-z-raised) rounded-inner",
   "top-(--segmented-control-indicator-top) ltr:start-(--segmented-control-indicator-left) rtl:start-(--segmented-control-indicator-right)",
   "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
-  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-foreground/5",
+  "bg-(--ok-hover-overlay)",
   "opacity-0 group-hover/segmented:data-visible:opacity-100",
   "transition-[top,inset-inline-start,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
   "group-data-disabled/segmented:hidden group-data-readonly/segmented:hidden forced-colors:hidden",
 ].join(" ");
 
-// The surface of the default look is a shared element of the control: the checked item renders
+// The surface of the default style is a shared element of the control: the checked item renders
 // it, so checking another item unmounts it there and mounts it there, and the shared `layoutId`
 // glides it between the two real boxes on a spring, along either axis and in either direction of
 // the page. It sits behind the text in the item's own stacking context, and it is there from the
 // first render, so a control that starts with a value has nothing to animate in.
 const PILL = [
-  "pointer-events-none absolute inset-0 -z-10",
-  "rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] bg-(--ok-seg-fill) shadow-(--ok-seg-lift) inset-shadow-lit",
-  "inset-ring inset-ring-(--ok-seg-line)",
+  "pointer-events-none absolute inset-0 -z-(--ok-z-raised) rounded-inner bg-(--ok-segmented-fill)",
+  "contrast-more:ring-2 contrast-more:ring-inset contrast-more:ring-foreground",
   "forced-colors:border forced-colors:border-[Highlight] forced-colors:bg-[Highlight]",
 ].join(" ");
 
@@ -208,23 +176,24 @@ function Checked() {
       ref={mark}
       aria-hidden="true"
       layoutId={`${pill.id}-pill`}
-      className={cn(PILL, pill.marked && MARK)}
+      className={PILL}
       transition={pill.reduced ? { duration: 0 } : SPRING_GLIDE}
     />
   );
 }
 
-// An item is a button on the track. The checked one takes the color the look names, and the others
+// An item is a button on the track. The checked one takes the ink the variant names, and the others
 // the muted text color until they are pointed at. The wash behind a pointed item is the control's
-// gliding one; an item draws its own only where there is none (`ITEM_WASH`). A blocked item (disabled or read-only) does not
-// answer to the pointer, and a press on it plays the nudge.
+// gliding one; an item draws its own only where there is none (`ITEM_WASH`). A blocked item (disabled
+// or read-only) does not answer to the pointer, and a press on it plays the nudge. Its side padding,
+// gap, icon and text are the control bundle of the size, added by the item.
 const ITEM = [
-  "ok-press ok-nudge relative isolate inline-flex h-(--ok-seg-item) min-w-(--ok-seg-item) select-none items-center justify-center gap-1.5",
-  "whitespace-nowrap rounded-[calc(var(--ok-seg-radius)-var(--ok-seg-pad))] px-3 text-muted-foreground outline-transparent",
+  "ok-press ok-nudge relative isolate inline-flex h-(--ok-segmented-item) min-w-(--ok-segmented-item) select-none items-center justify-center",
+  "whitespace-nowrap rounded-inner text-muted-foreground outline-transparent",
   "[--ok-press-scale:var(--ok-press-scale-surface)]",
   "transition-[color,background-color,transform] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  "data-checked:text-(--ok-seg-on) forced-colors:data-checked:text-[HighlightText]",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "data-checked:text-(--ok-segmented-on) forced-colors:data-checked:text-[HighlightText]",
   "not-data-checked:not-data-disabled:not-data-readonly:hover:text-foreground",
   "data-readonly:active:transform-none! data-readonly:cursor-default",
   "data-disabled:pointer-events-none",
@@ -239,9 +208,14 @@ const ITEM = [
   "group-data-dragging/segmented:active:transform-none!",
 ].join(" ");
 
-const ITEM_WASH = "not-data-checked:not-data-disabled:not-data-readonly:hover:bg-foreground/5";
+const ITEM_WASH =
+  "not-data-checked:not-data-disabled:not-data-readonly:hover:bg-(--ok-hover-overlay)";
 
 const ITEM_SLOT = "[data-slot=segmented-control-item]";
+
+// The keyboard focus of an item: the mark of a control, drawn inside it, since the track scrolls
+// when its items are wider than the room it has and an outline outside would be cut by its edge.
+const FOCUS = CONTROL_FOCUS_INSET.soft;
 
 // Dragging the surface. A press on the checked item takes hold of it, and from then until the
 // release the item under the pointer is the checked one: each item the pointer crosses is pressed
@@ -375,7 +349,7 @@ type SegmentedItemProps = Omit<
 function SegmentedItem({ className, icon, children, ref, ...props }: SegmentedItemProps) {
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked, warnWhenItemUnnamed);
-  const focus = React.useContext(FocusContext);
+  const { px, gap, icon: iconSize, text } = controlSize(React.useContext(SizeContext));
   // Where the items draw the surface, the control also draws the gliding wash.
   const washed = React.useContext(PillContext) !== null;
   const iconOnly = Boolean(icon) && (children === undefined || children === null);
@@ -383,13 +357,13 @@ function SegmentedItem({ className, icon, children, ref, ...props }: SegmentedIt
     <SegmentedControlItemPrimitive
       ref={composed}
       data-icon-only={iconOnly ? "" : undefined}
-      className={cn(ITEM, !washed && ITEM_WASH, focus, className)}
+      className={cn(ITEM, px, gap, iconSize, text, !washed && ITEM_WASH, FOCUS, className)}
       {...props}
     >
       {(state) => (
         <>
           {state.checked ? <Checked /> : null}
-          {icon ? <SourceIcon source={icon} size={16} /> : null}
+          {icon ? <SourceIcon source={icon} /> : null}
           {children}
         </>
       )}
@@ -414,14 +388,9 @@ type SegmentedProps<T extends string = string> = Omit<
 > & {
   className?: string;
   children?: React.ReactNode;
-  /**
-   * `outline` (an edge, the accent), `soft` (a tinted track, a raised surface), `bare` (no box) or
-   * `solid` (the primary color). Left out, it follows the fields around it, like an Input.
-   */
+  /** `default` is a fill under the checked item; `solid` is the primary color, for a state that must not be missed. */
   variant?: Variant;
-  /** Draws the soft halo of a field around the control while an item has the keyboard focus. Off by default. */
-  focusRing?: boolean;
-  /** The height of the control: `sm`, `default` or `lg`. */
+  /** The height of the control, from the control ladder: `xs`, `sm`, `default`, `lg`, `xl` or `2xl`. */
   size?: Size;
   /** Fills the width of its container, and its items share it equally. */
   fullWidth?: boolean;
@@ -443,8 +412,7 @@ type SegmentedProps<T extends string = string> = Omit<
  */
 function Segmented<T extends string = string>({
   className,
-  variant: ownVariant,
-  focusRing: ownRing,
+  variant = "default",
   size = "default",
   fullWidth = false,
   indicator = true,
@@ -461,22 +429,12 @@ function Segmented<T extends string = string>({
   const sending = React.useRef(false);
   const dragged = useDragToCheck(drag, sending);
   const composed = useComposedRefs(ref, warnWhenUnnamed, dragged);
-  const { variant, focusRing, depth } = useFieldLook({
-    variant: ownVariant === "solid" ? undefined : ownVariant,
-    focusRing: ownRing,
-  });
-  const look: Variant = ownVariant === "solid" ? "solid" : variant;
-  const ring = focusRing ? "ring" : "quiet";
   const id = React.useId();
   const reduced = useReducedMotion() ?? false;
   // The items draw the surface, unless it follows the pointer (which the SDK's indicator does) or
   // the page places the indicator itself.
   const drawn = indicator && !followHover;
-  const marked = look === "bare";
-  const pill = React.useMemo(
-    () => (drawn ? { id, reduced, marked } : null),
-    [drawn, id, reduced, marked],
-  );
+  const pill = React.useMemo(() => (drawn ? { id, reduced } : null), [drawn, id, reduced]);
 
   const handleChange: NonNullable<SegmentedProps<T>["onValueChange"]> = (value, details) => {
     onValueChange?.(value, details);
@@ -490,11 +448,7 @@ function Segmented<T extends string = string>({
   };
 
   return (
-    <FocusContext.Provider
-      value={
-        ring === "ring" ? ITEM_FOCUS_RING : CONTROL_FOCUS_INSET[look === "solid" ? "outline" : look]
-      }
-    >
+    <SizeContext.Provider value={LADDER[size]}>
       <PillContext.Provider value={pill}>
         <LazyMotion features={loadFeatures}>
           <MotionConfig reducedMotion="user">
@@ -506,20 +460,11 @@ function Segmented<T extends string = string>({
                 <m.div {...(rootProps as React.ComponentProps<typeof m.div>)} layoutScroll />
               )}
               orientation={orientation}
-              data-variant={look}
+              data-variant={variant}
               data-size={size}
               data-full-width={fullWidth ? "" : undefined}
               data-drag={drag ? "" : undefined}
-              className={cn(
-                ROOT,
-                VARIANT[look],
-                !depth && FLAT,
-                depth && look === "outline" && RAISED_EDGE,
-                RING[ring],
-                SIZE[size],
-                fullWidth && "w-full",
-                className,
-              )}
+              className={cn(ROOT, VARIANT[variant], SIZE[size], fullWidth && "w-full", className)}
               onValueChange={handleChange}
               {...props}
             >
@@ -531,9 +476,7 @@ function Segmented<T extends string = string>({
                   render={(wash) => <span {...wash} data-slot="segmented-control-hover" />}
                 />
               ) : null}
-              {indicator && followHover ? (
-                <SegmentedIndicator followHover className={marked ? MARK : undefined} />
-              ) : null}
+              {indicator && followHover ? <SegmentedIndicator followHover /> : null}
               {options
                 ? options.map((option) => (
                     <SegmentedItem
@@ -552,7 +495,7 @@ function Segmented<T extends string = string>({
           </MotionConfig>
         </LazyMotion>
       </PillContext.Provider>
-    </FocusContext.Provider>
+    </SizeContext.Provider>
   );
 }
 

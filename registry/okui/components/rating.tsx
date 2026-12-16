@@ -85,7 +85,7 @@ const ITEM = [
   "not-data-readonly:not-data-disabled:cursor-pointer data-readonly:cursor-default",
   "transition-[scale] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "not-data-readonly:not-data-disabled:hover:scale-110 motion-reduce:hover:scale-100",
-  "has-focus-visible:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] has-focus-visible:[outline-offset:var(--ok-ring-offset)]",
+  "has-focus-visible:outline-(length:--ok-ring-width) has-focus-visible:outline-solid has-focus-visible:outline-(--ok-ring-color) has-focus-visible:outline-offset-(--ok-ring-offset)",
   "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%]",
   "[&_[data-slot=rating-radio]]:outline-none [&_[data-slot=rating-radio]]:cursor-[inherit]",
 ].join(" ");
