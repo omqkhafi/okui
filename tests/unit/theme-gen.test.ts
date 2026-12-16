@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 
 import { parseOklchString, contrastRatio, toHex, parseHex } from "../../app/_lib/color";
 import { ACCENT_NAMES, BASE_NAMES, TAILWIND_STEPS, paletteScale } from "../../app/_lib/palettes";
@@ -23,8 +25,8 @@ import {
   type ThemeChoice,
   type Tokens,
 } from "../../app/_lib/theme-gen";
-import { readStyle } from "./helpers/files";
-import { declarations, findRule } from "../../scripts/css";
+import { readStyle, root, shippedRoot } from "./helpers/files";
+import { declarations, findRule, parseCss } from "../../scripts/css";
 
 const ratio = (tokens: Tokens, fg: string, bg: string) =>
   contrastRatio(parseOklchString(tokens[fg]!)!, parseOklchString(tokens[bg]!)!);
@@ -58,6 +60,16 @@ describe("theme generator: the neutral theme", () => {
       Object.fromEntries(Object.entries(vars).map(([k, v]) => [k.replace(/^--/, ""), v]));
     expect(theme.light).toEqual(strip(declarations(findRule(nodes, ":root"))));
     expect(theme.dark).toEqual(strip(declarations(findRule(nodes, ".dark"))));
+  });
+});
+
+describe("theme generator: the dark ground", () => {
+  test("the neutral dark is the docs site's ground, and a card is a step above it", () => {
+    const dark = generateTheme(DEFAULT_CHOICE).dark;
+    const l = (name: string) => parseOklchString(dark[name]!)!.l;
+    expect([l("background"), l("card"), l("popover"), l("muted"), l("sidebar")]).toEqual([
+      0.196, 0.226, 0.226, 0.285, 0.196,
+    ]);
   });
 });
 
@@ -350,5 +362,34 @@ describe("tailwind palettes", () => {
 
   test("hex round trips", () => {
     for (const hex of ["#2563eb", "#e11d48", "#10b981"]) expect(toHex(parseHex(hex)!)).toBe(hex);
+  });
+});
+
+// The docs site draws on the shipped theme as a consumer does: it may add tokens of its own, named
+// --site-*, but never redefine a token the registry ships (the roles, the --ok-* foundation).
+describe("theme generator: the site does not redefine the theme", () => {
+  const names = (css: string) =>
+    new Set([...css.matchAll(/(?:^|[\s;{])(--[\w-]+)\s*:/g)].map((m) => m[1]!));
+
+  // A component scope may set a shipped token for its own subtree; the page-wide scopes, where a
+  // theme lives, may not.
+  test("the site's :root and .dark declare no shipped token", async () => {
+    const shipped = new Set<string>(THEME_TOKENS.map((name) => `--${name}`));
+    for (const file of readdirSync(join(shippedRoot, "styles")).filter((f) => f.endsWith(".css"))) {
+      for (const name of names(await Bun.file(join(shippedRoot, "styles", file)).text())) {
+        shipped.add(name);
+      }
+    }
+    const nodes = parseCss(await Bun.file(join(root, "app", "globals.css")).text());
+    for (const scope of [":root", ".dark"]) {
+      const declared = Object.keys(declarations(findRule(nodes, scope)));
+      expect(declared.filter((name) => shipped.has(name))).toEqual([]);
+    }
+  });
+
+  test("the site's code tokens are site-only and named --site-*", async () => {
+    const css = await Bun.file(join(root, "app", "globals.css")).text();
+    expect(css).not.toMatch(/--code-(foreground|background)/);
+    expect(css).toContain("--site-code-foreground");
   });
 });

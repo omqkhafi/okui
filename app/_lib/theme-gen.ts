@@ -58,17 +58,17 @@ type Role = readonly [number, Source, number, Source];
 // The lightness of each role is the neutral theme's. The step says which step of the base lends its
 // chroma and hue, so a tinted base looks tinted where the neutral one is gray.
 const ROLES: Record<string, Role> = {
-  background: [0.98, 50, 0.145, 950],
+  background: [0.98, 50, 0.196, 950],
   foreground: [0.145, 950, 0.985, 50],
-  card: [1, "white", 0.205, 900],
+  card: [1, "white", 0.226, 900],
   "card-foreground": [0.145, 950, 0.985, 50],
-  popover: [1, "white", 0.205, 900],
+  popover: [1, "white", 0.226, 900],
   "popover-foreground": [0.145, 950, 0.985, 50],
   primary: [0.205, 900, 0.922, 200],
   "primary-foreground": [0.985, 50, 0.205, 900],
   secondary: [0.95, 200, 0.269, 800],
   "secondary-foreground": [0.205, 900, 0.985, 50],
-  muted: [0.935, 200, 0.269, 800],
+  muted: [0.935, 200, 0.285, 800],
   "muted-foreground": [0.47, 500, 0.708, 400],
   accent: [0.935, 200, 0.269, 800],
   "accent-foreground": [0.205, 900, 0.985, 50],
@@ -81,7 +81,7 @@ const ROLES: Record<string, Role> = {
   "chart-3": [0.439, 600, 0.439, 600],
   "chart-4": [0.371, 700, 0.371, 700],
   "chart-5": [0.269, 800, 0.269, 800],
-  sidebar: [0.96, 100, 0.205, 900],
+  sidebar: [0.96, 100, 0.196, 950],
   "sidebar-foreground": [0.145, 950, 0.985, 50],
   "sidebar-primary": [0.205, 900, 0.922, 200],
   "sidebar-primary-foreground": [0.985, 50, 0.205, 900],
@@ -108,14 +108,14 @@ const STATUS: Record<"light" | "dark", Tokens> = {
     "danger-foreground": "oklch(0.985 0 0)",
   },
   dark: {
-    destructive: "oklch(0.72 0.16 25)",
+    destructive: "oklch(0.74 0.16 25)",
     success: "oklch(0.75 0.14 150)",
     "success-foreground": "oklch(0.145 0 0)",
     warning: "oklch(0.8 0.13 80)",
     "warning-foreground": "oklch(0.145 0 0)",
     info: "oklch(0.75 0.11 245)",
     "info-foreground": "oklch(0.145 0 0)",
-    danger: "oklch(0.72 0.16 25)",
+    danger: "oklch(0.74 0.16 25)",
     "danger-foreground": "oklch(0.145 0 0)",
   },
 };
@@ -226,13 +226,13 @@ const WHITE_TEXT_DARKENING = 8;
 // The surfaces and the near-black and near-white the accent is fitted against. They are the
 // neutral theme's, not the base's, so an accent is the same whichever base it is installed on.
 const LIGHT_SURFACE: Oklch = { l: 1, c: 0, h: 0 };
-const DARK_SURFACE: Oklch = { l: 0.145, c: 0, h: 0 };
+const DARK_SURFACE: Oklch = { l: 0.196, c: 0, h: 0 };
 const NEAR_WHITE: Oklch = { l: 0.985, c: 0, h: 0 };
 const NEAR_BLACK: Oklch = { l: 0.145, c: 0, h: 0 };
 // The darkest surface a light control stands on: the muted fill, which is below the page and the card.
 const LIGHT_MUTED: Oklch = { l: 0.935, c: 0, h: 0 };
-const DARK_MUTED: Oklch = { l: 0.269, c: 0, h: 0 };
-const DARK_CARD: Oklch = { l: 0.205, c: 0, h: 0 };
+const DARK_MUTED: Oklch = { l: 0.285, c: 0, h: 0 };
+const DARK_CARD: Oklch = { l: 0.226, c: 0, h: 0 };
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const parse = (value: string): Oklch => {
