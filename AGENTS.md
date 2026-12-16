@@ -66,7 +66,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 - The rules are `RULES` in `scripts/ci/plan.ts`; the first match wins, and a PR's plan is the union over its files:
   - `verify` only: `docs/`, root `*.md`, `LICENSE`, `NOTICE`, `skills/`, `.agents/`, `.claude/`, `skills-lock.json`, issue and PR templates, `tests/unit/`. No e2e spec, host or build reads them.
   - All hosts and all e2e: `registry.json`, `scripts/` (except `scripts/ci/`), `package.json`, `bun.lock`, and the shared registry files `registry/okui/{lib,hooks,styles}/`.
-  - All hosts, narrowed e2e: `registry/okui/components/<name>.tsx` runs the specs that show the component (`COMPONENT_SPECS`), plus the groups holding `a11y` and `site`.
+  - All hosts, narrowed e2e: `registry/okui/components/<name>.tsx` runs the specs of that component only (`COMPONENT_SPECS`): the spec with its name, or the specs that exist to test it. A component with no spec of its own keeps `a11y`. No `a11y` or `site` is added. A break in a component that uses it is caught by the full run on `push` to main and the nightly run, not by the PR.
   - All hosts, no e2e: `tests/hosts/`.
   - All e2e, no hosts: `app/` (except a lab page), `content/`, `proxy.ts`, `next.config.ts`, `playwright.config.ts`, tsconfig and postcss files, `public/` (except `public/r`), `tests/e2e/helpers.ts` and other non-spec files in `tests/e2e/`.
   - Narrowed e2e, no hosts: `app/lab/<page>/` runs the specs that open the page (`LAB_SPECS`), plus `a11y` and `site`; a changed `tests/e2e/<name>.e2e.ts` runs its own group only.
@@ -77,10 +77,10 @@ The groups are data in `scripts/ci/groups.ts`: labels, spec files, hosts and the
 
 - A new `tests/e2e/*.e2e.ts`: add it to one group in `E2E_GROUPS`. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it.
 - A new host in `tests/hosts/lib/hosts.ts`: add it to one group in `HOSTS_GROUPS`.
-- A new component file in `registry/okui/components/`: add it to `COMPONENT_SPECS` with the specs that open a page showing it (directly or through another component), or `"all"` for one that nearly every page shows. A new lab page in `app/lab/<page>/`: add it to `LAB_SPECS` with the specs that open it (an unmapped page runs all e2e).
+- A new component file in `registry/okui/components/`: add it to `COMPONENT_SPECS` with its own specs (the spec with its name, or the specs that exist to test it) or `a11y` when it has none; there is no `"all"`. A new lab page in `app/lab/<page>/`: add it to `LAB_SPECS` with the specs that open it (an unmapped page runs all e2e).
 - A new path that should skip checks: add a rule to `RULES` and a fixture to `tests/unit/ci-plan.test.ts`. Confirm first that no spec, host or build reads it.
 
-`tests/unit/ci-groups.test.ts` and `tests/unit/ci-plan.test.ts` (part of `verify`) fail when a spec or host is in no group or in two, when `dev` does not match the specs that use port 3100, when a component or lab page is unmapped, when a map misses a spec that opens a page showing the component (derived from the lab page sources), and on the planner fixtures.
+`tests/unit/ci-groups.test.ts` and `tests/unit/ci-plan.test.ts` (part of `verify`) fail when a spec or host is in no group or in two, when `dev` does not match the specs that use port 3100, when a component or lab page is unmapped, when a mapped spec does not exist, when a component with a spec of its own name is not mapped to it, when a lab page map misses a spec that opens the page (derived from the spec sources), and on the planner fixtures.
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 

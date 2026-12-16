@@ -44,30 +44,23 @@ describe("the plan for changed files", () => {
     }
   });
 
-  // The specs whose pages show a tooltip: its own page, Button, Sunburst, the chart utilities, Create, Colors, Looks.
-  const tooltipShownIn = [
-    "tooltip",
-    "button",
-    "sunburst-chart",
-    "chart-utilities",
-    "create",
-    "looks",
-  ];
-  const tooltipGroups = [
-    "a11y-field",
-    "sunburst-chart",
-    "looks",
-    "chart-utilities",
-    "tooltip-avatar",
-    "button-badge-animated",
-    "switch-toggle-input",
-  ];
-
-  test("a tooltip component change: the groups of the specs that show it, all hosts", () => {
+  test("a tooltip component change: the group of its own spec, all hosts", () => {
     const files = ["registry/okui/components/tooltip.tsx"];
-    expect(idsOf(files).sort()).toEqual(groupIdsOf(...tooltipShownIn, ...ALWAYS_SPECS).sort());
-    expect(idsOf(files)).toEqual(tooltipGroups);
+    expect(idsOf(files)).toEqual(groupIdsOf("tooltip"));
+    expect(idsOf(files)).toEqual(["tooltip-avatar"]);
     expect(hostsOf(files)).toEqual(ALL_HOSTS);
+  });
+
+  test("a button-only diff plans the button group only", () => {
+    const files = ["registry/okui/components/button.tsx"];
+    expect(idsOf(files)).toEqual(["button-badge-animated"]);
+    expect(hostsOf(files)).toEqual(ALL_HOSTS);
+  });
+
+  test("a component with no spec of its own keeps a11y, and nothing is added to a component plan", () => {
+    expect(idsOf(["registry/okui/components/accordion.tsx"])).toEqual(["a11y-field"]);
+    expect(idsOf(["registry/okui/components/switch.tsx"])).toEqual(["switch-toggle-input"]);
+    expect(idsOf(["registry/okui/components/icon.tsx"])).toEqual(groupIdsOf("icons"));
   });
 
   test("ci.yml, the planner and its data: everything", () => {
@@ -102,7 +95,7 @@ describe("the plan for changed files", () => {
   test("a mixed list is the union", () => {
     expect(
       idsOf(["AGENTS.md", "registry/okui/components/tooltip.tsx", "tests/e2e/avatar.e2e.ts"]),
-    ).toEqual(tooltipGroups);
+    ).toEqual(["tooltip-avatar"]);
     expect(idsOf(["AGENTS.md", "app/page.tsx", "registry/okui/components/tooltip.tsx"])).toEqual(
       ALL_E2E,
     );
@@ -194,9 +187,7 @@ describe("the plan for changed files", () => {
     expect(hostsOf(["app/lab/tooltip/page.tsx"])).toEqual([]);
   });
 
-  test("a component with no mapped spec, or mapped to all, runs every e2e group", () => {
-    expect(idsOf(["registry/okui/components/button.tsx"])).toEqual(ALL_E2E);
-    expect(idsOf(["registry/okui/components/icon.tsx"])).toEqual(ALL_E2E);
+  test("a component with no entry in the map runs every e2e group", () => {
     expect(idsOf(["registry/okui/components/brand-new.tsx"])).toEqual(ALL_E2E);
     expect(hostsOf(["registry/okui/components/brand-new.tsx"])).toEqual(ALL_HOSTS);
   });
@@ -244,7 +235,7 @@ describe("the maps in scripts/ci/groups.ts match the repository", () => {
   test("every spec a map names exists, and a map names no component or page that is gone", () => {
     const named = [
       ...ALWAYS_SPECS,
-      ...Object.values(COMPONENT_SPECS).flatMap((value) => (value === "all" ? [] : value)),
+      ...Object.values(COMPONENT_SPECS).flat(),
       ...Object.values(LAB_SPECS).flat(),
     ];
     expect(named.filter((spec) => !specs.includes(spec))).toEqual([]);
@@ -252,10 +243,24 @@ describe("the maps in scripts/ci/groups.ts match the repository", () => {
     expect(Object.keys(LAB_SPECS).filter((name) => !pages.includes(name))).toEqual([]);
   });
 
-  test("every component file is mapped to specs or explicitly to all", () => {
+  test("every component file is mapped to at least one spec", () => {
     expect(components.filter((name) => COMPONENT_SPECS[name] === undefined)).toEqual([]);
     for (const [name, value] of Object.entries(COMPONENT_SPECS)) {
-      expect(value === "all" || value.length > 0, name).toBe(true);
+      expect(value.length > 0, name).toBe(true);
+    }
+  });
+
+  test("a component with a spec of its own name is mapped to that spec only", () => {
+    for (const name of components.filter((component) => specs.includes(component))) {
+      expect(COMPONENT_SPECS[name], name).toEqual([name]);
+    }
+  });
+
+  test("a component plan holds the groups of its mapped specs and no more", () => {
+    for (const name of components) {
+      expect(idsOf([`registry/okui/components/${name}.tsx`]), name).toEqual(
+        groupIdsOf(...COMPONENT_SPECS[name]!),
+      );
     }
   });
 
@@ -286,10 +291,9 @@ describe("the maps in scripts/ci/groups.ts match the repository", () => {
     }
   });
 
-  // The maps are written by hand from what a spec opens, so this derives the same from the sources: a spec
-  // opens a lab page by URL, a lab page shows the components it imports (and what they import), and a spec
-  // that opens a component's docs page tests it too. A new import in a lab page that the map does not know
-  // fails here, instead of a skipped group hiding a regression.
+  // The lab page map is written by hand from what a spec opens, so this derives it from the sources: a spec
+  // opens a lab page by URL, and a page may fetch from another. A spec the map does not know fails here,
+  // instead of a skipped group hiding a regression.
   const read = (file: string) => readFileSync(file, "utf8");
   const source = (path: string) => walk(join(root, path)).filter((file) => /\.tsx?$/.test(file));
   const specSources = Object.fromEntries(
@@ -300,31 +304,6 @@ describe("the maps in scripts/ci/groups.ts match the repository", () => {
       specSources[spec]!,
     );
 
-  // The components a component file shows: static and lazy imports of its siblings.
-  const siblings = (name: string) =>
-    [
-      ...read(join(root, `registry/okui/components/${name}.tsx`)).matchAll(
-        /(?:from\s+|import\()\s*["'](?:@\/components\/okui\/|\.\/)([a-z0-9-]+)["']/g,
-      ),
-    ].map((match) => match[1]!);
-  const shown = (seed: string[]) => {
-    const seen = new Set<string>();
-    const queue = [...seed];
-    for (let name = queue.pop(); name !== undefined; name = queue.pop()) {
-      if (seen.has(name) || !components.includes(name)) continue;
-      seen.add(name);
-      queue.push(...siblings(name));
-    }
-    return seen;
-  };
-  const pageComponents = (page: string) =>
-    shown(
-      source(`app/lab/${page}`).flatMap((file) =>
-        [...read(file).matchAll(/from\s+["']@\/components\/okui\/([a-z0-9-]+)["']/g)].map(
-          (m) => m[1]!,
-        ),
-      ),
-    );
   // Pages a lab page fetches from another, like the avatar picture route.
   const fetched = (page: string) =>
     new Set(
@@ -344,25 +323,6 @@ describe("the maps in scripts/ci/groups.ts match the repository", () => {
       // A route that is only reached through a fixture is keyed by hand; its pages' specs must be in it.
       for (const spec of expected) {
         if (!LAB_SPECS[page]?.includes(spec)) problems.push(`${page} is opened by ${spec}`);
-      }
-    }
-    expect(problems).toEqual([]);
-  });
-
-  test("a component change plans the group of every spec that shows the component", () => {
-    const problems: string[] = [];
-    for (const name of components) {
-      const wanted = new Set<string>();
-      for (const spec of specs) {
-        const pagesOpened = pages.filter((page) => opens(spec, `/lab/${page}`));
-        if (pagesOpened.some((page) => pageComponents(page).has(name))) wanted.add(spec);
-        if (opens(spec, `/components/${name}`)) wanted.add(spec);
-      }
-      // A page that fetches from another shows what the other shows.
-      const planned = new Set(idsOf([`registry/okui/components/${name}.tsx`]));
-      for (const id of groupIdsOf(...wanted)) {
-        if (!planned.has(id))
-          problems.push(`${name} shows in a spec of group ${id}, which is not planned`);
       }
     }
     expect(problems).toEqual([]);

@@ -79,11 +79,8 @@ export const RULES: readonly Rule[] = [
     test: /^registry\/okui\/components\/([a-z0-9-]+)\.tsx$/,
     effect: ([, name]) => {
       const specs = COMPONENT_SPECS[name!];
-      // A component with no mapped spec runs all e2e.
-      return {
-        e2e: specs === undefined || specs === "all" ? "all" : [...specs, ...ALWAYS_SPECS],
-        hosts: true,
-      };
+      // A component's own specs only; one with no mapped spec runs all e2e.
+      return { e2e: specs === undefined ? "all" : specs, hosts: true };
     },
   },
 
