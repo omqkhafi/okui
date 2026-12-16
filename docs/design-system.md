@@ -1,0 +1,196 @@
+# OKUI design system
+
+The reference for how a shipped component gets its sizes, colors, motion and layers. It describes `registry/okui/styles/foundation.css` as it is today, then states the rules every file in `registry/okui/**` follows and says which of them a test holds.
+
+`AGENTS.md` still holds the repository rules (toolchain, licensing, registry, CI). This file holds the design rules. Where the two touch (logical CSS, strings, icons), the rule is written once here as rule 14 and `AGENTS.md` points here.
+
+## Status
+
+The system is being adopted one component at a time. Foundation already declares every token below, and a component moves onto them when it is reviewed. Until then the code has drift, and the drift is counted, not hidden: four ratchet tests in `tests/unit/` list today's uses file by file and fail when one grows, or when an entry is left standing after its uses are gone (see "How the rules are held"). Nothing here changes how a component looks.
+
+## Token tiers
+
+A token has one of three tiers. Read from the top: a component reads semantic tokens, a semantic token reads a primitive, a primitive is a value.
+
+| Tier      | Names                                                                                                                                                                                     | What it is                                                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Primitive | `--ok-text-*`, `--ok-dur-instant` to `--ok-dur-slower`, `--ok-ease-*`, `--ok-shadow-*`, `--ok-space-*`, `--ok-radius`, the rem and ms values themselves                                   | A measured value with no meaning of its own. Tailwind's own scale (sizes, spacing, colors) counts here.                              |
+| Semantic  | `--ok-control-*`, `--ok-row-*`, `--ok-badge-*`, `--ok-fill-*`, `--ok-surface-*`, `--ok-z-*`, `--ok-disabled-opacity`, `--ok-radius-control`, `--ok-radius-surface`, `--ok-dur-hover`, ... | A role: what a control is made of, what lies under a layer, how long a hover takes. This is what components read.                    |
+| Component | `--ok-<component>-*`, such as `--ok-slider-thumb`, `--ok-timeline-marker`                                                                                                                 | A value only one component has. Declared once at the top of that component's file and listed in the component's API table (rule 13). |
+
+The shadcn color names stay exactly as shadcn spells them: `--background`, `--foreground`, `--card`, `--popover`, `--muted`, `--primary`, `--destructive`, `--border`, `--input`, `--ring`, `--chart-*`. They are the semantic color tier. The themes (`theme-<name>`, `theme-accent-<name>`) generate them; a component never hard-codes a color.
+
+Every token OKUI ships is `--ok-*` or one of those shadcn names. The docs site's own tokens are `--site-*` (rule 15).
+
+## The control ladder
+
+Every control has one of six sizes. A size is a bundle of seven tokens: its height and six more. Default is `md`.
+
+| Size  | Height (`--ok-control-<size>`) | `-px` | `-gap` | `-icon` | `-text` | `-leading` |
+| ----- | ------------------------------ | ----- | ------ | ------- | ------- | ---------- |
+| `xs`  | 24px (1.5rem)                  | 8px   | 4px    | 12px    | `xs`    | `xs`       |
+| `sm`  | 28px (1.75rem)                 | 10px  | 4px    | 14px    | 0.8rem  | `sm`       |
+| `md`  | 32px (2rem), the default       | 10px  | 6px    | 16px    | `sm`    | `sm`       |
+| `lg`  | 36px (2.25rem)                 | 10px  | 6px    | 16px    | `sm`    | `sm`       |
+| `xl`  | 40px (2.5rem)                  | 12px  | 8px    | 18px    | `base`  | `base`     |
+| `2xl` | 48px (3rem)                    | 16px  | 8px    | 20px    | `lg`    | `lg`       |
+
+`-text` and `-leading` name a step of the type scale (`--ok-text-<step>`, `--ok-leading-<step>`). The one value off the scale is `sm`'s 0.8rem, kept so that nothing changes on screen.
+
+`registry/okui/lib/control.ts` turns a size into the classes (`controlSize("md")` returns `h-(--ok-control-md)`, `px-(--ok-control-md-px)`, and so on, written in full so Tailwind finds each one). A control takes all five from it. Every size has the same radius, `--ok-radius-control`. A touch target is at least `--ok-hit-min` (44px).
+
+## Rows, badges and spacing
+
+- **Rows** of a list, menu, tree or table: `--ok-row-sm`, `--ok-row-md`, `--ok-row-lg`, 28px, 32px, 36px.
+- **Badges**: `--ok-badge-sm`, `-md`, `-lg`, `-xl`, 16px, 20px, 24px, 28px.
+- **Space** inside a surface is `--ok-space-inset-xs` to `-xl` (8, 12, 16, 24, 32px); space between the things stacked in it is `--ok-space-stack-xs` to `-xl` (4, 8, 12, 16, 24px).
+- **Sizes of single parts** that are not controls keep their own semantic tokens: `--ok-avatar-*`, `--ok-choice-size-*`, `--ok-switch-*`, `--ok-loader-*`.
+
+## Type scale
+
+Tailwind's sizes, plus `2xs` below them. Each step has a size, a line height and an Arabic line height.
+
+| Step   | Size | Line height | Arabic line height |
+| ------ | ---- | ----------- | ------------------ |
+| `2xs`  | 11px | 16px        | 1.75               |
+| `xs`   | 12px | 16px        | 1.75               |
+| `sm`   | 14px | 20px        | 1.75               |
+| `base` | 16px | 24px        | 1.75               |
+| `lg`   | 18px | 28px        | 1.75               |
+| `xl`   | 20px | 28px        | 1.75               |
+| `2xl`  | 24px | 32px        | 1.75               |
+| `3xl`  | 30px | 1.2         | 1.75               |
+
+The Arabic line height of each step is its own token (`--ok-leading-<step>-ar`), all 1.75 for now, so one step can be tuned alone. `ok-text` reads the one of the step an element is in; `ok-step-<step>` sets the size, the line height and that Arabic value together. Under `:lang(ar)` `ok-text` also zeroes letter spacing and drops text transform. A component that sets a size sets it through a step, and puts `ok-text` where its text can be Arabic.
+
+## Fills
+
+A fill is a wash of the text color, so it follows the theme and the mode. Steps are one notch apart and every step reads against every surface.
+
+| Token              | Wash of `--foreground`                                             |
+| ------------------ | ------------------------------------------------------------------ |
+| `--ok-fill-1`      | 5%                                                                 |
+| `--ok-fill-2`      | 10%                                                                |
+| `--ok-fill-3`      | 15%                                                                |
+| `--ok-fill-4`      | 25%                                                                |
+| `--ok-fill-strong` | 45%, holds 3:1 against its surface (the box of a check or a radio) |
+
+Variants of a component are told apart by fill and ink (rule 5).
+
+## Surfaces
+
+From the lowest layer to the highest:
+
+| Token                 | Reads                               | Used for                        |
+| --------------------- | ----------------------------------- | ------------------------------- |
+| `--ok-surface-sunken` | `--muted`                           | A well, a track, an inset field |
+| `--ok-surface-page`   | `--background`                      | The page                        |
+| `--ok-surface-raised` | `--card`                            | A card, a panel, a calendar     |
+| `--ok-surface-float`  | `--popover`; in dark, a step off it | A menu, a list, a toast         |
+
+What floats is the lightest layer: white in light, a step off the card's fill in dark. Depth is in the fill, not in an edge.
+
+## Shadows
+
+The shadow scale has seven rungs (`2xs` to `2xl`), and a component uses three of them:
+
+| Class       | Means    | Used for                          |
+| ----------- | -------- | --------------------------------- |
+| `shadow-md` | Raised   | A card, a calendar, a chart panel |
+| `shadow-lg` | Floating | A menu, a popover, a toast        |
+| `shadow-xl` | Modal    | A dialog, a drawer, a sheet       |
+
+Every rung is a contact layer, a body layer and a far layer, cast in `--shadow-ink`, which the theme takes from its own base. The other rungs, `--ok-shadow-inset` and `--ok-shadow-pressed` are part of the scale and not for a component's own use. `inset-shadow-lit` is the lit top edge of a raised surface.
+
+## States
+
+- **Hover and press** are overlays. `ok-hover` lays `--ok-hover-overlay` (8% of the current color) on a part and, while pressed, `--ok-press-overlay` (16%), so a press is deeper than a hover. On a pale fill the quiet pair, `--ok-hover-quiet` and `--ok-press-quiet`, replaces them (on a dark page the press steps back from the hover). The fill color itself never changes on hover. `ok-press` scales a part to `--ok-press-scale` (0.97; `-surface` 0.985, `-choice` 0.92) while it is pressed.
+- **Disabled** is `--ok-disabled-opacity` (0.5), and nothing else: no 40, no 60.
+- **Focus.** `ok-focus-ring` draws a `--ok-ring-width` (3px) outline in `--ok-ring-color`, offset `--ok-ring-offset` (2px). A field and a control draw their own always-on mark from `FIELD_FOCUS`, `CONTROL_FOCUS`, `CONTROL_FOCUS_EDGED` and `CONTROL_FOCUS_INSET` in `lib/look-maps.ts`: at least 3:1 against what it sits on, 2px and close to the text color under more contrast, and shown for focus moved by keyboard, not for a click. These maps belong to the three-look system, which is being retired; the mark itself stays.
+
+## Motion
+
+Durations and easings are tokens, and a class reads them: `duration-(--ok-dur-hover) ease-(--ok-ease-out)`.
+
+| Group  | Tokens                                                                                                                                                                                                                                                               |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base   | `--ok-dur-instant` 80ms, `-fast` 150ms, `-base` 200ms, `-slow` 300ms, `-slower` 500ms                                                                                                                                                                                |
+| By use | `--ok-dur-press` 120, `-hover` 150, `-popover` 180, `-menu` 200, `-modal` 300, `-ripple` 800, `-swap-in` 180, `-swap-out` 120, `-shake` 450, `-draw` 350, `-nudge` 200, `-switch` 200, `-check` 200, `-flash` 300, `-morph` 280, `-morph-out` 100, `-morph-delay` 30 |
+| Easing | `--ok-ease-out` `cubic-bezier(0.16, 1, 0.3, 1)`, `--ok-ease-in-out` `cubic-bezier(0.77, 0, 0.175, 1)`, `--ok-ease-drawer` `cubic-bezier(0.32, 0.72, 0, 1)`                                                                                                           |
+
+`lib/motion.ts` mirrors the durations for JavaScript motion, and `tests/unit/tokens.test.ts` holds the two equal. Under reduced motion the durations collapse and only a fade is left.
+
+## Layers
+
+`--ok-z-raised` 1, `--ok-z-sticky` 10, `--ok-z-float` 20, `--ok-z-overlay` 40, `--ok-z-popup` 50, `--ok-z-toast` 60. A class reads them: `z-(--ok-z-popup)`.
+
+## Radius
+
+One number sets how round a project is: `--ok-radius`. Controls take `--ok-radius-control` (the same for every size), surfaces `--ok-radius-surface` (stops short of fully round) and `--ok-radius-surface-lg`, badges and avatars their own. A thing set into a surface rounds by what is left of the surface's radius: `rounded-inner` is `max(calc(var(--ok-radius-outer) - var(--ok-inset)), 0px)`, and `--ok-inset` is the space between them.
+
+## The rules
+
+These are the rules of the system. A reviewer cites them by number.
+
+1. Every visual value in `registry/okui/**` is a token or a Tailwind utility on the scale. No `[...]` values except a `calc()` of tokens, a system color under `forced-colors`, a `transition-[...]` property list, `env(safe-area-*)`, and allow-list items.
+2. Every control takes height, padding, gap, icon and text from the control bundle for its size. No `h-8` or `px-3` on a control.
+3. Every list row takes `--ok-row-*`.
+4. Color: semantic roles and fill steps only. No `foreground/10` or `color-mix()` in a component; use `--ok-fill-*` or a state layer.
+5. Variants differ by fill and ink, never by a border. No outline variant.
+6. Raised = `shadow-md`, floating = `shadow-lg`, modal = `shadow-xl`. No other shadow on a component.
+7. Hover and press are overlays (`ok-hover`), press deeper than hover. Never change the fill color itself on hover.
+8. Disabled = `--ok-disabled-opacity`. Never 40 or 60.
+9. Motion through `--ok-dur-*` and `--ok-ease-*`. No `duration-200` or `ease-out`.
+10. z-index through `--ok-z-*`.
+11. Nested radius through `rounded-inner`. No hand-written `calc(radius - pad)`.
+12. Text through the type scale; Arabic leading comes with `ok-text`. No `text-[13px]` or `leading-[1.4]`.
+13. Component tokens are `--ok-<component>-*`, declared once at the top of the file, listed in the component's API table.
+14. Logical CSS only, strings from `messages.ts`, icons from the OKUI set.
+15. The docs site may not redefine a shipped token; site-only tokens use `--site-*`.
+
+### What counts as "on the scale" in rule 1
+
+The reader in `tests/unit/helpers/design-rules.ts` allows these bracket forms and no others:
+
+- a `calc()` whose operands are all tokens: `var(--ok-*)`, unitless numbers, and `calc`, `min`, `max`, `clamp`. `min-h-[calc(var(--ok-textarea-min)*1.5)]` passes; `max-w-[calc(100vw-1rem)]` does not (it has a length of its own);
+- a system color on a `forced-colors:` variant (`forced-colors:bg-[Highlight]`);
+- a `transition-[...]` property list (`transition-[opacity,scale]`);
+- `env(safe-area-*)`, with or without a `max()` around it;
+- a custom property given a token (`[--ok-edge:var(--border-strong)]`). This is the only way a class scopes a token to a state or a size, and the value is a token, so it is not a value of its own.
+
+Arbitrary variants (`data-[state=open]:`, `[&_svg]:`) are selectors, not values, and are not read. The form for a token in a utility is the parenthesized one, `h-(--ok-control-md)`, not `h-[var(--ok-control-md)]`.
+
+## How the rules are held
+
+Four ratchet tests read every shipped TypeScript file (`registry/okui/**/*.ts{,x}`, the generated icon modules excepted) and compare what they find with an `ALLOWED` list that matches today's code: file, rule, count and reason. They follow the pattern of `tests/unit/agent-contract.test.ts`:
+
+- a use that is not in the list fails, and so does a count that grew;
+- an entry whose file now has fewer than it lists fails until the count is lowered, so the list can only shrink;
+- an entry names an existing file, once, with a reason.
+
+| Test                                  | Rules held                                                                                                                                                                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/unit/arbitrary-values.test.ts` | 1. Bracket values in class strings, by kind: `component-var`, `css-property`, `size`, `shape`, `color`, `type`, `content`.                                                                                                       |
+| `tests/unit/scale.test.ts`            | 2 (raw `h-6` to `h-12`), 6 (a shadow other than `md`, `lg`, `xl`), 8 (`opacity-40`, `-60`), 9 (`duration-*`, `ease-out`, `ease-in-out`), 10 (raw `z-*`), 11 (`rounded`, `-sm`, `-md`, `-lg`), 12 (`text-[...]`, `leading-[...]`) |
+| `tests/unit/token-coverage.test.ts`   | 13 in part: every `var(--ok-*)` read is declared in a style file or by the same file, and every foundation token is read or listed as public API or unused.                                                                      |
+| `tests/unit/component-tokens.test.ts` | 13 in part: a var a component sets starts with a registered component name (the table `COMPONENTS` in the test).                                                                                                                 |
+
+Rule 14 is held in part: `tests/unit/shipped.test.ts` holds logical CSS, `messages.test.tsx` holds that `ar` and `en` have the same keys, and `icon-modules.test.ts` holds that the icon modules are generated. The agent-operability rules of `AGENTS.md` are held by `tests/unit/agent-contract.test.ts`.
+
+Not yet held by a test: rules 3, 4, 5, 7, 15, the strings half of rule 14, the "declared once at the top" and "listed in the API table" halves of rule 13, and the padding, gap, icon and text halves of rule 2. They are rules a reviewer applies today. Add a ratchet for each in the PR that adopts it.
+
+### Adding a component or changing one
+
+- A new class string follows the rules above. A new `text-[13px]`, `duration-200`, `z-50` or `shadow-sm` fails `scale.test.ts` with the file, the line and the token to use.
+- A new component file needs its name in `COMPONENTS` in `tests/unit/component-tokens.test.ts`. That registers `--ok-<name>-*`.
+- A token that nothing reads yet is listed in `PUBLIC` in `tests/unit/token-coverage.test.ts`, with why; it is removed from there when a component reads it.
+- When a component is reviewed and moves onto tokens, lower or delete its entries in the same PR. The tests fail until you do.
+- Never add to an `ALLOWED` list to get a new use through. Fix the use.
+
+### What the readers cannot see
+
+They read strings, not the DOM. They do not know which element a class lands on, so `h-8` counts wherever it is written (a control or a layout part), and a class built at run time (`w-${n}`) is not seen. Each test's header says what it proves and what it cannot.
+
+## Retiring: the three looks
+
+The three looks (`outline`, `soft`, `bare`), the look maps (`FIELD_FOCUS`, `CONTROL_FOCUS`, `SURFACE_LOOK`, `POPUP_LOOK`), `FieldLookProvider`, `useFieldLook` and the `variant`, `focusRing` and `depth` props are being replaced by one flat style, one component at a time. They are removed in the final cleanup PR. Until then `AGENTS.md` keeps their rules, marked as retiring, and the design rules above are the ones every new change follows.

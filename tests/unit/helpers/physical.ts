@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
+import { classTokens } from "./classes";
+
 // An exemption is a line carrying this marker followed by a reason. The shipped tree must have none.
 export const EXEMPTION_MARKER = "ok-allow-physical:";
 
@@ -23,13 +25,6 @@ const CSS_PATTERNS = [
 
 export type Finding = { line: number; text: string };
 
-function classTokens(line: string): string[] {
-  return line
-    .split(/[\s"'`{}(),;<>=]+/)
-    .map((token) => token.replace(/^.*:/, "").replace(/^!|!$/g, ""))
-    .filter(Boolean);
-}
-
 export function findPhysical(source: string, filename: string): Finding[] {
   const isCss = filename.endsWith(".css");
   const findings: Finding[] = [];
@@ -37,7 +32,9 @@ export function findPhysical(source: string, filename: string): Finding[] {
     if (text.includes(EXEMPTION_MARKER)) return;
     const hit = isCss
       ? CSS_PATTERNS.some((pattern) => pattern.test(text))
-      : classTokens(text).some((token) => CLASS_PATTERNS.some((pattern) => pattern.test(token)));
+      : classTokens(text)
+          .map((token) => token.replace(/^.*:/, "").replace(/^!|!$/g, ""))
+          .some((token) => CLASS_PATTERNS.some((pattern) => pattern.test(token)));
     if (hit) findings.push({ line: index + 1, text: text.trim() });
   });
   return findings;
