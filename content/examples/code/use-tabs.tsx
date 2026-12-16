@@ -32,7 +32,6 @@ export default function CodeUseTabsExample() {
           header={
             <Segmented
               aria-label="File"
-              variant="soft"
               size="sm"
               value={file}
               onValueChange={(value) => value && setFile(value as keyof typeof FILES)}

@@ -36,69 +36,6 @@ import { Rating } from "@/components/okui/rating";
 
 Name it with a Field label, an `aria-label` or `aria-labelledby`: a rating nobody can name is not read, and one with no name warns once in development. `name` submits the score with a form; nothing is submitted without a name or a score.
 
-## API reference {/* #api */}
-
-### Rating {/* #api-rating */}
-
-The props of Rating. It also takes the options of the UI SDK rating.
-
-<PropsTable>
-
-| Prop            | Type                                                   | Default        | Description                                                                                                                              |
-| --------------- | ------------------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`         | `number \| null`                                       | none           | The score. Pass it to control the rating. `null` means no score yet.                                                                     |
-| `defaultValue`  | `number \| null`                                       | none           | The score at first, when uncontrolled. A form reset returns to it.                                                                       |
-| `onValueChange` | `(value, details) => void`                             | none           | Runs when a person or a form reset wants to change the score. `details.reason` says why, and `details.cancel()` keeps the current score. |
-| `max`           | `number`                                               | `5`            | How many stars there are.                                                                                                                |
-| `step`          | `number`                                               | `1`            | The smallest change, as a fraction of a star. `0.5` makes half stars, each half its own radio.                                           |
-| `deselectable`  | `boolean`                                              | `false`        | Lets a press on the checked star, Space on it, or `0`, Delete or Backspace clear the score.                                              |
-| `disabled`      | `boolean`                                              | `false`        | Disables every star. A disabled rating submits nothing.                                                                                  |
-| `readOnly`      | `boolean`                                              | `false`        | Shows the score as one image, named by `getValueLabel`, that can't be changed. Any score shows, such as 4.2.                             |
-| `required`      | `boolean`                                              | `false`        | Blocks form submission until there is a score, with the browser's own message.                                                           |
-| `invalid`       | `boolean`                                              | `false`        | Marks the rating invalid: the empty stars take the destructive color and `aria-invalid` is set. A Field's `invalid` does the same.       |
-| `name`          | `string`                                               | none           | The name the score submits under.                                                                                                        |
-| `form`          | `string`                                               | none           | The id of a form to belong to, when the rating is not inside it.                                                                         |
-| `loop`          | `boolean`                                              | `false`        | Whether the arrow keys wrap from the last star to the first.                                                                             |
-| `size`          | `"sm" \| "default" \| "lg"`                            | `"default"`    | How big a star is: 16, 24 or 32 px. A press area of at least 24 px stays around it, and 44 px on a touch screen.                         |
-| `tone`          | `"default" \| "warning" \| "success" \| "destructive"` | `"default"`    | The color of a filled star.                                                                                                              |
-| `icon`          | `IconSource     \| (index, max) => IconSource    `     | star           | The icon of every star, or a function of a star's place (from 1) that returns one.                                                       |
-| `solid`         | `boolean`                                              | `true`         | Fills the shape of the icon when it is covered. Turn it off for an icon made of lines, such as a face.                                   |
-| `showValue`     | `boolean \| "max"`                                     | `false`        | Writes the score beside the stars: `true` for "4.5", `"max"` for "4.5 of 5". It is for the eyes, and hidden from a screen reader.        |
-| `count`         | `number`                                               | none           | The number of ratings the score comes from, written beside the stars as "1,284 ratings", with the plural of the page's language.         |
-| `text`          | `ReactNode`                                            | none           | Text after the stars, in place of the count.                                                                                             |
-| `format`        | `Intl.NumberFormatOptions`                             | one decimal    | How the written score reads.                                                                                                             |
-| `locale`        | `string`                                               | the page's     | The locale of the digits. Numbers are written with Western digits in both languages unless you set it.                                   |
-| `getValueLabel` | `(value, max) => string`                               | "4 of 5 stars" | Names each star's radio, and a read-only rating. Use it for another unit, such as "4 of 5 hearts".                                       |
-| `onHoverChange` | `(value: number \| null) => void`                      | none           | Runs when a pointer previews a score over the stars, and with `null` when it leaves.                                                     |
-| `controller`    | `RatingController`                                     | none           | Sets the score from anywhere. Create one with `createRatingController()`, one for each rating that is mounted.                           |
-| `className`     | `string`                                               | none           | Added to the row of stars. It sets `--ok-rating-size`, `--ok-rating-fill` and `--ok-rating-empty`.                                       |
-| `children`      | `ReactNode \| (state) => ReactNode`                    | a star         | A `RatingItem`, or a function that draws each star from its state.                                                                       |
-
-</PropsTable>
-
-### RatingItem {/* #api-item */}
-
-One star. `Rating` renders it once for every star by itself.
-
-<PropsTable>
-
-| Prop        | Type                                               | Default      | Description                                                                                                                   |
-| ----------- | -------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `icon`      | `IconSource     \| (index, max) => IconSource    ` | the rating's | The icon of this rating's stars.                                                                                              |
-| `solid`     | `boolean`                                          | the rating's | Fills the shape of the icon when it is covered.                                                                               |
-| `children`  | `ReactNode \| (state) => ReactNode`                | the icon     | Draws the star yourself. The state is `index` (from 1), `fill` (0 to 1), `checked`, `highlighted`, `disabled` and `readOnly`. |
-| `className` | `string`                                           | none         | Added to the star's press area.                                                                                               |
-
-</PropsTable>
-
-### Controller {/* #api-controller */}
-
-`createRatingController()` returns `getValue()`, `setValue(value, details?)` and `focus()`. `setValue` sets the score as a person would, runs `onValueChange`, ignores a disabled or read-only rating, and returns `false` for a score no star has or one that was canceled. `focus()` moves focus to the checked star, or the first one.
-
-### Styling {/* #api-styling */}
-
-The row sets `--ok-rating-size`, the size of a star, `--ok-rating-fill`, the color of a filled star, and `--ok-rating-empty`, the color of an empty one; set any with a class on the root, `className="[--ok-rating-fill:var(--warning)]"`. Each star carries the UI SDK's `data-filled`, `data-partial`, `data-checked` and `data-highlighted`, and `--rating-fill` for how full it is, from 0 to 1. The empty star is the strong border color, which keeps 3:1 against the page, and the stars take the radius of a control for their focus ring, so the shape setting of the theme reaches them.
-
 ## Overview {/* #overview */}
 
 Five stars, one score. Choose a star, then use the arrow keys to change it.
@@ -251,6 +188,69 @@ An average to read and a score to give: the first is read-only, with a fractiona
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the first star is at the start of the line, a star that is partly filled is covered from that same edge, so 3.7 fills the first seven tenths of the fourth star from it, and the arrow keys follow the direction of the page: the arrow that points toward the end of the line raises the score. The spoken names, the score and the count are written in the language of the page, with Western digits unless you set `locale`.
+
+## API reference {/* #api */}
+
+### Rating {/* #api-rating */}
+
+The props of Rating. It also takes the options of the UI SDK rating.
+
+<PropsTable>
+
+| Prop            | Type                                                   | Default        | Description                                                                                                                              |
+| --------------- | ------------------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`         | `number \| null`                                       | none           | The score. Pass it to control the rating. `null` means no score yet.                                                                     |
+| `defaultValue`  | `number \| null`                                       | none           | The score at first, when uncontrolled. A form reset returns to it.                                                                       |
+| `onValueChange` | `(value, details) => void`                             | none           | Runs when a person or a form reset wants to change the score. `details.reason` says why, and `details.cancel()` keeps the current score. |
+| `max`           | `number`                                               | `5`            | How many stars there are.                                                                                                                |
+| `step`          | `number`                                               | `1`            | The smallest change, as a fraction of a star. `0.5` makes half stars, each half its own radio.                                           |
+| `deselectable`  | `boolean`                                              | `false`        | Lets a press on the checked star, Space on it, or `0`, Delete or Backspace clear the score.                                              |
+| `disabled`      | `boolean`                                              | `false`        | Disables every star. A disabled rating submits nothing.                                                                                  |
+| `readOnly`      | `boolean`                                              | `false`        | Shows the score as one image, named by `getValueLabel`, that can't be changed. Any score shows, such as 4.2.                             |
+| `required`      | `boolean`                                              | `false`        | Blocks form submission until there is a score, with the browser's own message.                                                           |
+| `invalid`       | `boolean`                                              | `false`        | Marks the rating invalid: the empty stars take the destructive color and `aria-invalid` is set. A Field's `invalid` does the same.       |
+| `name`          | `string`                                               | none           | The name the score submits under.                                                                                                        |
+| `form`          | `string`                                               | none           | The id of a form to belong to, when the rating is not inside it.                                                                         |
+| `loop`          | `boolean`                                              | `false`        | Whether the arrow keys wrap from the last star to the first.                                                                             |
+| `size`          | `"sm" \| "default" \| "lg"`                            | `"default"`    | How big a star is: 16, 24 or 32 px. A press area of at least 24 px stays around it, and 44 px on a touch screen.                         |
+| `tone`          | `"default" \| "warning" \| "success" \| "destructive"` | `"default"`    | The color of a filled star.                                                                                                              |
+| `icon`          | `IconSource     \| (index, max) => IconSource    `     | star           | The icon of every star, or a function of a star's place (from 1) that returns one.                                                       |
+| `solid`         | `boolean`                                              | `true`         | Fills the shape of the icon when it is covered. Turn it off for an icon made of lines, such as a face.                                   |
+| `showValue`     | `boolean \| "max"`                                     | `false`        | Writes the score beside the stars: `true` for "4.5", `"max"` for "4.5 of 5". It is for the eyes, and hidden from a screen reader.        |
+| `count`         | `number`                                               | none           | The number of ratings the score comes from, written beside the stars as "1,284 ratings", with the plural of the page's language.         |
+| `text`          | `ReactNode`                                            | none           | Text after the stars, in place of the count.                                                                                             |
+| `format`        | `Intl.NumberFormatOptions`                             | one decimal    | How the written score reads.                                                                                                             |
+| `locale`        | `string`                                               | the page's     | The locale of the digits. Numbers are written with Western digits in both languages unless you set it.                                   |
+| `getValueLabel` | `(value, max) => string`                               | "4 of 5 stars" | Names each star's radio, and a read-only rating. Use it for another unit, such as "4 of 5 hearts".                                       |
+| `onHoverChange` | `(value: number \| null) => void`                      | none           | Runs when a pointer previews a score over the stars, and with `null` when it leaves.                                                     |
+| `controller`    | `RatingController`                                     | none           | Sets the score from anywhere. Create one with `createRatingController()`, one for each rating that is mounted.                           |
+| `className`     | `string`                                               | none           | Added to the row of stars. It sets `--ok-rating-size`, `--ok-rating-fill` and `--ok-rating-empty`.                                       |
+| `children`      | `ReactNode \| (state) => ReactNode`                    | a star         | A `RatingItem`, or a function that draws each star from its state.                                                                       |
+
+</PropsTable>
+
+### RatingItem {/* #api-item */}
+
+One star. `Rating` renders it once for every star by itself.
+
+<PropsTable>
+
+| Prop        | Type                                               | Default      | Description                                                                                                                   |
+| ----------- | -------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `icon`      | `IconSource     \| (index, max) => IconSource    ` | the rating's | The icon of this rating's stars.                                                                                              |
+| `solid`     | `boolean`                                          | the rating's | Fills the shape of the icon when it is covered.                                                                               |
+| `children`  | `ReactNode \| (state) => ReactNode`                | the icon     | Draws the star yourself. The state is `index` (from 1), `fill` (0 to 1), `checked`, `highlighted`, `disabled` and `readOnly`. |
+| `className` | `string`                                           | none         | Added to the star's press area.                                                                                               |
+
+</PropsTable>
+
+### Controller {/* #api-controller */}
+
+`createRatingController()` returns `getValue()`, `setValue(value, details?)` and `focus()`. `setValue` sets the score as a person would, runs `onValueChange`, ignores a disabled or read-only rating, and returns `false` for a score no star has or one that was canceled. `focus()` moves focus to the checked star, or the first one.
+
+### Styling {/* #api-styling */}
+
+The row sets `--ok-rating-size`, the size of a star, `--ok-rating-fill`, the color of a filled star, and `--ok-rating-empty`, the color of an empty one; set any with a class on the root, `className="[--ok-rating-fill:var(--warning)]"`. Each star carries the UI SDK's `data-filled`, `data-partial`, `data-checked` and `data-highlighted`, and `--rating-fill` for how full it is, from 0 to 1. The empty star is the strong border color, which keeps 3:1 against the page, and the stars take the radius of a control for their focus ring, so the shape setting of the theme reaches them.
 
 ## FAQ {/* #faq */}
 

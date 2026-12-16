@@ -12,7 +12,6 @@ import {
   SegmentedIndicator,
   SegmentedItem,
 } from "../../registry/okui/components/segmented";
-import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { ar, en } from "../../registry/okui/lib/messages";
 
 const source = readFileSync("registry/okui/components/segmented.tsx", "utf8");
@@ -54,7 +53,9 @@ describe("Segmented", () => {
 
   test("the checked item draws the surface, once, and indicator={false} leaves it to you", () => {
     const pills = (out: string) =>
-      out.match(/<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10/g);
+      out.match(
+        /<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-\(--ok-z-raised\)/g,
+      );
     expect(pills(html())).toHaveLength(1);
     expect(pills(html({ defaultValue: undefined }))).toBeNull();
     expect(pills(html({ indicator: false }))).toBeNull();
@@ -83,7 +84,7 @@ describe("Segmented", () => {
 
   test("a wash glides under the pointer, also under the checked item, which covers it", () => {
     const wash = /data-slot="segmented-control-hover"/g;
-    const itemWash = "hover:bg-foreground/5";
+    const itemWash = "hover:bg-(--ok-hover-overlay)";
     expect(html().match(wash)).toHaveLength(1);
     // The control's wash is the only one: the items draw none of their own.
     expect(html()).not.toContain(itemWash);
@@ -167,7 +168,7 @@ describe("Segmented", () => {
     expect(out).not.toContain("hover:bg-foreground/5");
     expect(out).toContain("group-data-readonly/segmented:hidden");
     expect(html({ readOnly: true, followHover: true })).toContain(
-      "not-data-readonly:hover:bg-foreground/5",
+      "not-data-readonly:hover:bg-(--ok-hover-overlay)",
     );
     expect(out).toContain("data-readonly:active:transform-none!");
     // A blocked press plays the nudge, as in Switch and Toggle.
@@ -184,27 +185,44 @@ describe("Segmented", () => {
   });
 
   test("the size is the height of the control, one of the control sizes, with its radius", () => {
-    expect(html({ size: "sm" })).toContain("[--ok-seg-h:var(--ok-control-sm)]");
-    expect(html({ size: "sm" })).toContain("[--ok-seg-radius:var(--ok-radius-control-sm)]");
-    expect(html()).toContain("[--ok-seg-h:var(--ok-control-md)]");
-    expect(html()).toContain("[--ok-seg-radius:var(--ok-radius-control)]");
-    expect(html({ size: "lg" })).toContain("[--ok-seg-h:var(--ok-control-lg)]");
-    expect(html({ size: "lg" })).toContain("[--ok-seg-radius:var(--ok-radius-control-lg)]");
-    expect(html({ size: "lg" })).toContain('data-size="lg"');
+    const sizes = [
+      ["xs", "xs", "-xs"],
+      ["sm", "sm", "-sm"],
+      ["default", "md", ""],
+      ["lg", "lg", "-lg"],
+      ["xl", "xl", "-xl"],
+      ["2xl", "2xl", "-2xl"],
+    ] as const;
+    for (const [size, token, radius] of sizes) {
+      const out = html({ size });
+      expect(out, size).toContain(`[--ok-segmented-h:var(--ok-control-${token})]`);
+      expect(out, size).toContain(`[--ok-segmented-radius:var(--ok-radius-control${radius})]`);
+      expect(out, size).toContain(`data-size="${size}"`);
+    }
+    expect(html()).toContain('data-size="default"');
   });
 
-  test("four looks that differ, and soft is a solid muted track", () => {
-    const [outline, soft, bare, solid] = (["outline", "soft", "bare", "solid"] as const).map(
-      (variant) => html({ variant }),
-    );
-    expect(new Set([outline, soft, bare, solid]).size).toBe(4);
-    expect(soft).toContain("bg-muted");
-    expect(soft).not.toContain("bg-foreground/8");
-    expect(outline).toContain("ring-(--ok-edge)");
-    expect(bare).not.toContain("ring-(--ok-edge)");
-    expect(bare).not.toContain("bg-muted");
-    expect(solid).toContain("[--ok-seg-fill:var(--primary)]");
-    expect(solid).toContain("[--ok-seg-on:var(--primary-foreground)]");
+  test("two variants that differ, and the default is a muted track with a wash under the choice", () => {
+    const plain = html({ variant: "default" });
+    const solid = html({ variant: "solid" });
+    expect(plain).not.toBe(solid);
+    expect(plain).toContain("bg-muted");
+    expect(plain).toContain("[--ok-segmented-fill:var(--ok-fill-3)]");
+    expect(solid).toContain("[--ok-segmented-fill:var(--primary)]");
+    expect(solid).toContain("[--ok-segmented-on:var(--primary-foreground)]");
+    expect(html()).toBe(plain);
+  });
+
+  test("the style is flat: no edge, no shadow, no lit edge, a ring only under more contrast", () => {
+    const out = html();
+    for (const name of out.split(/\s+/)) {
+      if (/^(?:[a-z-]+:)*(?:shadow|inset-shadow|inset-ring)\b/.test(name)) {
+        throw new Error(`a flat control draws no ${name}`);
+      }
+    }
+    expect(out).not.toContain("--ok-lit");
+    expect(out).not.toContain("ring-(--ok-edge)");
+    expect(out).toContain("contrast-more:ring-2");
   });
 
   test("fullWidth fills the container; otherwise it is as wide as its items", () => {
@@ -246,15 +264,17 @@ describe("Segmented", () => {
     expect(out).toMatch(/data-icon-only=""[^>]*>/);
     expect(out).toContain('aria-label="List"');
     expect(out).toContain("data-[icon-only]:px-0");
-    expect(out).toContain("min-w-(--ok-seg-item)");
+    expect(out).toContain("min-w-(--ok-segmented-item)");
   });
 
   test("an item is a button with a hit area, the press scale and a focus ring", () => {
     const out = html();
     expect(out).toContain("focus-visible:outline-(--ok-mark)");
     expect(out).toContain("ok-press");
-    expect(out).toContain("h-(--ok-seg-item)");
-    expect(out).toContain("[--ok-seg-item:calc(var(--ok-seg-h)-2*var(--ok-seg-pad))]");
+    expect(out).toContain("h-(--ok-segmented-item)");
+    expect(out).toContain(
+      "[--ok-segmented-item:calc(var(--ok-segmented-h)-2*var(--ok-segmented-pad))]",
+    );
   });
 
   test("items are centered, and only the control's own orientation moves them to the start", () => {
@@ -266,16 +286,16 @@ describe("Segmented", () => {
     expect(out).not.toContain("in-data-[orientation");
   });
 
-  test("the checked item reads a color of the look, not a fixed one", () => {
-    expect(html()).toContain("data-checked:text-(--ok-seg-on)");
+  test("the checked item reads an ink of the variant, not a fixed one", () => {
+    expect(html()).toContain("data-checked:text-(--ok-segmented-on)");
     expect(html()).toContain("forced-colors:data-checked:text-[HighlightText]");
     expect(html()).toContain("forced-colors:bg-[Highlight]");
   });
 
-  test("an invalid control, or one in an invalid Field, draws the destructive edge", () => {
+  test("an invalid control, or one in an invalid Field, tints its track toward the destructive color", () => {
     const out = html();
-    expect(out).toContain("aria-invalid:shadow-[0_0_0_1px_var(--destructive)]");
-    expect(out).toContain("in-data-invalid:shadow-[0_0_0_1px_var(--destructive)]");
+    expect(out).toContain("aria-invalid:bg-destructive/10");
+    expect(out).toContain("in-data-invalid:bg-destructive/10");
   });
 
   test("works inside a Field and keeps the label as its name", () => {
@@ -305,32 +325,18 @@ describe("Segmented", () => {
   });
 });
 
-describe("Segmented is a field look consumer", () => {
-  // `field-look.test.tsx` lists it with the fields: variant and focusRing, the same names and the
-  // same defaults, from `FieldLookProvider`. `solid` is its own and never inherited.
-  test("takes the look of the page unless it names one, and solid is never inherited", () => {
-    const wrapped = (variant: "soft" | "bare" | "outline", own = {}) =>
-      renderToStaticMarkup(
-        <FieldLookProvider variant={variant}>
-          <Segmented aria-label="x" defaultValue="a" {...own}>
-            <SegmentedItem value="a">A</SegmentedItem>
-          </Segmented>
-        </FieldLookProvider>,
-      );
-    expect(wrapped("soft")).toContain('data-variant="soft"');
-    expect(wrapped("bare")).toContain('data-variant="bare"');
-    expect(wrapped("soft", { variant: "outline" })).toContain('data-variant="outline"');
-    expect(wrapped("soft", { variant: "solid" })).toContain('data-variant="solid"');
-    expect(html()).toContain('data-variant="soft"');
+describe("Segmented has no look", () => {
+  // It used to take `variant` and `focusRing` from the fields around it, and `depth` from the page.
+  // It is one flat style now: its own props are the variant and the size, and nothing is inherited.
+  test("takes nothing from a FieldLookProvider: it is the same inside one", () => {
+    expect(html()).not.toContain('data-variant="soft"');
+    expect(html()).toContain('data-variant="default"');
+    expect(html({ variant: "solid" })).toContain('data-variant="solid"');
   });
 
-  test("focusRing moves the keyboard focus from the item to a halo around the control", () => {
+  test("the keyboard focus is the mark of a control, drawn inside the item", () => {
     expect(html()).toContain("focus-visible:outline-(--ok-mark)");
-    expect(html()).not.toContain("outline:var(--ok-ring-width)");
-    const ring = html({ focusRing: true });
-    expect(ring).toContain("outline:var(--ok-ring-width)");
-    expect(ring).toContain("focus-visible:outline-none");
-    expect(ring).not.toContain("focus-visible:outline-(--ok-mark)");
+    expect(code).not.toMatch(/useFieldLook|FieldLookProvider|focusRing|depth/);
   });
 });
 
@@ -346,12 +352,12 @@ describe("the source of Segmented", () => {
     const radii = [...code.matchAll(/(?<![\w-])rounded-[^\s"`]+/g)].map((m) => m[0]);
     expect(radii.length).toBeGreaterThan(0);
     for (const radius of radii) {
-      expect(radius).toMatch(
-        /^rounded-(\(--ok-seg-radius\)|\[calc\(var\(--ok-seg-radius\)-var\(--ok-seg-pad\)\)\])$/,
-      );
+      expect(radius).toMatch(/^rounded-(\(--ok-segmented-radius\)|inner)$/);
     }
-    // The radius of the control is a token, and the three sizes name three of them.
-    expect([...code.matchAll(/--ok-seg-radius:var\((--ok-radius-[a-z-]+)\)/g)]).toHaveLength(3);
+    // The radius of the control is a token, and the six sizes name six of them.
+    expect([
+      ...code.matchAll(/--ok-segmented-radius:var\((--ok-radius-[a-z0-9-]+)\)/g),
+    ]).toHaveLength(6);
     expect(code).not.toMatch(/rounded-(none|sm|md|lg|xl|full)\b/);
     expect(code).not.toMatch(/rounded-\[\d/);
   });

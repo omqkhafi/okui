@@ -169,11 +169,10 @@ export const IconDetails = memo(function IconDetails({
       {/* Flat: the drawings stand on the panel with no track and no surface behind the chosen one. */}
       <Segmented
         fullWidth
-        variant="bare"
         aria-label={m.exportSize}
         value={String(size)}
         onValueChange={(next) => next && setSize(Number(next))}
-        className="icons-size-picker [--ok-lit:0_0_transparent] [--ok-seg-fill:transparent] [--ok-seg-lift:0_0_transparent] [--ok-seg-line:transparent]"
+        className="icons-size-picker bg-transparent [--ok-segmented-fill:transparent]"
       >
         {COMMON_SIZES.map((pixels) => (
           <SegmentedItem
@@ -199,7 +198,6 @@ export const IconDetails = memo(function IconDetails({
         header={
           <Segmented
             size="sm"
-            variant="soft"
             aria-label={m.code}
             value={kind}
             onValueChange={(next) => next && setKind(next as SourceKind)}
@@ -213,7 +211,6 @@ export const IconDetails = memo(function IconDetails({
           kind === "install" ? (
             <Segmented
               size="sm"
-              variant="soft"
               fullWidth
               aria-label={m.packageManager}
               value={manager}

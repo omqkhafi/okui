@@ -11,6 +11,7 @@ import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { ScrubInput } from "@/components/okui/scrub-input";
+import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { SplitButton } from "@/components/okui/split-button";
 import { TagInput } from "@/components/okui/tag-input";
@@ -73,7 +74,7 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
   const name = (what: string) => `${what} ${size.name}`;
   return (
     <>
-      {/* One row, aligned on the centers: what a toolbar of the three does. */}
+      {/* One row, aligned on the centers: what a toolbar of the four does. */}
       <div className="flex flex-nowrap items-center gap-3" data-geo-row={`${size.name}-${lang}`}>
         <Sample component="button" size={size.name} lang={lang} token={token} baseline>
           <Button size={size.button}>
@@ -100,6 +101,17 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
               ))}
             </SelectContent>
           </Select>
+        </Sample>
+        <Sample component="segmented" size={size.name} lang={lang} token={token} baseline>
+          <Segmented
+            size={size.field}
+            aria-label={name("View")}
+            defaultValue="two"
+            options={[
+              { value: "one", label: words.tag },
+              { value: "two", label: words.label },
+            ]}
+          />
         </Sample>
       </div>
 

@@ -13,8 +13,8 @@ const NEIGHBOURS = new Set(["field", "action"]);
 const FOLLOWS = new Set(["field", "surface", "popup", "action"]);
 
 const NEEDLES: Record<string, RegExp> = {
-  height: /h-\(--ok-control|size-\(--ok-control|--ok-seg-h|min-h-/,
-  radius: /rounded-\(--ok-radius|rounded-\[var\(--ok-radius|--ok-seg-radius|--ok-radius-self/,
+  height: /h-\(--ok-control|size-\(--ok-control|--ok-segmented-h|min-h-/,
+  radius: /rounded-\(--ok-radius|rounded-\[var\(--ok-radius|--ok-segmented-radius|--ok-radius-self/,
   edge: /border-border|border-\(--ok-edge\)|--ok-edge|\bborder\b/,
   fill: /\bbg-(muted|input|card|secondary|popover)/,
   shadow: /shadow/,

@@ -144,10 +144,7 @@ function GanttScaleToggle({
   return (
     <Segmented<GanttScaleName>
       aria-label={ariaLabel ?? messages.ganttScaleLabel}
-      className={cn(
-        "bg-foreground/[0.06] text-[12px] [--ok-seg-h:1.75rem] [--ok-seg-radius:9999px]",
-        className,
-      )}
+      className={cn("[--ok-segmented-radius:var(--ok-radius-full)]", className)}
       onValueChange={(next) => {
         if (next === null || next === value) return;
         onValueChange?.(next);
@@ -159,7 +156,6 @@ function GanttScaleToggle({
       }))}
       size="sm"
       value={value}
-      variant="soft"
     />
   );
 }

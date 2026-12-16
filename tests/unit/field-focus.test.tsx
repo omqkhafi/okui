@@ -251,24 +251,35 @@ describe("every text field wears the mark in each look, with focusRing off and o
 
 // ---- The controls -----------------------------------------------------------------------------
 
-const hasMark = (markup: string, look: (typeof LOOKS)[number], edged: boolean) =>
-  markup.includes((edged ? CONTROL_FOCUS_EDGED : CONTROL_FOCUS)[look]);
-
 describe("every control that takes the keyboard focus wears the mark of its look", () => {
-  const CONTROLS: Record<string, (look: (typeof LOOKS)[number]) => React.ReactElement> = {
-    Switch: () => <Switch aria-label="x" />,
-  };
-  for (const [name, render] of Object.entries(CONTROLS)) {
+  test("Switch, Checkbox and Radio draw one edged mark, whatever the page look is", () => {
     for (const look of LOOKS) {
-      test(`${name} / ${look}`, () => {
-        const markup = html(<FieldLookProvider variant={look}>{render(look)}</FieldLookProvider>);
-        // Switch, Checkbox, Radio and the outline variants have an edge; the rest have none.
-        const edged = name === "Switch";
-        expect(hasMark(markup, look, edged), markup).toBe(true);
-        expect(markup).not.toContain("ok-focus-ring");
-      });
+      const markup = html(
+        <FieldLookProvider variant={look}>
+          <Switch aria-label="s" />
+          <Checkbox aria-label="c" />
+          <Radio aria-label="r">
+            <RadioItem value="a" aria-label="a" />
+          </Radio>
+        </FieldLookProvider>,
+      );
+      expect(markup.split(CONTROL_FOCUS_EDGED.soft).length - 1).toBe(3);
+      expect(markup).not.toContain("ok-focus-ring");
     }
-  }
+  });
+  test("Segmented draws one mark inside the track, whatever the page look is", () => {
+    for (const look of LOOKS) {
+      const markup = html(
+        <FieldLookProvider variant={look}>
+          <Segmented aria-label="x" defaultValue="a">
+            <SegmentedItem value="a">A</SegmentedItem>
+          </Segmented>
+        </FieldLookProvider>,
+      );
+      expect(markup).toContain(CONTROL_FOCUS_INSET.soft);
+      expect(markup).not.toContain("ok-focus-ring");
+    }
+  });
   test("Toggle draws one mark, whatever the page look is", () => {
     for (const look of LOOKS) {
       const markup = html(
@@ -294,29 +305,6 @@ describe("every control that takes the keyboard focus wears the mark of its look
     }
   });
   for (const look of LOOKS) {
-    test(`Checkbox, Radio / ${look}`, () => {
-      const markup = html(
-        <FieldLookProvider variant={look}>
-          <Checkbox aria-label="x" />
-          <Radio aria-label="r">
-            <RadioItem value="a" aria-label="a" />
-          </Radio>
-        </FieldLookProvider>,
-      );
-      expect(markup.split(CONTROL_FOCUS_EDGED[look]).length - 1).toBe(2);
-      expect(markup).not.toContain("ok-focus-ring");
-    });
-    test(`Segmented / ${look}: the item draws it inside the track`, () => {
-      const markup = html(
-        <FieldLookProvider variant={look}>
-          <Segmented aria-label="x" defaultValue="a">
-            <SegmentedItem value="a">A</SegmentedItem>
-          </Segmented>
-        </FieldLookProvider>,
-      );
-      expect(markup).toContain(CONTROL_FOCUS_INSET[look]);
-      expect(markup).not.toContain("ok-focus-ring");
-    });
     test(`Calendar / ${look}: the days draw it inside the cell`, () => {
       const markup = html(
         <FieldLookProvider variant={look}>

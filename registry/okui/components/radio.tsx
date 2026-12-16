@@ -36,7 +36,6 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { CHOICE_SIZE, CHOICE_SURFACE } from "@/lib/okui/choice";
 import { CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
@@ -141,7 +140,6 @@ function Dot({ className, ref, ...props }: React.ComponentProps<"span">) {
 }
 
 function RadioItem({ className, size, ref, ...props }: RadioItemProps) {
-  const { variant: look } = useFieldLook({});
   const blocked = useBlockedPress();
   const composed = useComposedRefs(ref, blocked);
   return (
@@ -150,7 +148,7 @@ function RadioItem({ className, size, ref, ...props }: RadioItemProps) {
       data-size={size}
       className={cn(
         CHOICE_SURFACE,
-        CONTROL_FOCUS_EDGED[look],
+        CONTROL_FOCUS_EDGED.soft,
         "rounded-(--ok-radius-full)",
         size && CHOICE_SIZE[size],
         className,
