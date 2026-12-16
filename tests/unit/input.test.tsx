@@ -288,13 +288,22 @@ describe("Textarea looks", () => {
     expect(area).toContain("max-h-(--ok-textarea-max)");
   });
 
+  test("soft is a step of the text color's wash, never the opaque sunken surface (layer rules 3 and 4)", () => {
+    const soft = html({ variant: "soft" });
+    expect(soft).toContain("bg-(--ok-fill-2)");
+    expect(soft).toContain("hover:bg-(--ok-fill-3)");
+    expect(soft).not.toContain("--ok-surface-sunken");
+    const area = html({ variant: "soft" });
+    expect(area).not.toContain("--ok-surface-sunken");
+  });
+
   test("soft has a fill and no edge, and bare has no box at all", () => {
     const soft = html({ variant: "soft" });
-    expect(soft).toContain("bg-(--ok-surface-sunken)");
+    expect(soft).toContain("bg-(--ok-fill-2)");
     expect(soft).not.toMatch(/(^|[ "])border(-|[ "])/);
     const bare = html({ variant: "bare" });
     expect(bare).toContain("bg-transparent");
-    expect(bare).not.toContain("bg-(--ok-surface-sunken)");
+    expect(bare).not.toContain("bg-(--ok-fill-2)");
     expect(bare).not.toMatch(/(^|[ "])(border|rounded|px)-/);
     expect(bare).toContain('data-variant="bare"');
   });

@@ -45,6 +45,7 @@ export default function QuestionDecideExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           instant
           title="Merge the migration into main?"
           description="12 files change and the users table gets a new column."

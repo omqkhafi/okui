@@ -23,18 +23,20 @@ export default function QuestionStatesExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <Question
+          variant="bare"
           title="أي إطار أستعمل؟"
           options={OPTIONS}
           state="answered"
           answer={{ values: ["vite"] }}
         />
         <Question
+          variant="bare"
           title="أي فحوصات أشغّل؟"
           options={CHECKS}
           state="answered"
           answer={{ values: ["types", "test"], text: "وبناء التوثيق" }}
         />
-        <Question title="أي إطار أستعمل؟" options={OPTIONS} state="skipped" />
+        <Question variant="bare" title="أي إطار أستعمل؟" options={OPTIONS} state="skipped" />
       </CardContent>
     </Card>
   );

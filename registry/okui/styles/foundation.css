@@ -139,11 +139,18 @@
     --ok-fill-3: color-mix(in oklab, var(--foreground) 15%, transparent);
     --ok-fill-4: color-mix(in oklab, var(--foreground) 25%, transparent);
     --ok-fill-strong: color-mix(in oklab, var(--foreground) 45%, transparent);
-    /* Surfaces from the lowest layer to the highest: a well, the page, a card, what floats. */
+    /* Surfaces, one per level of the layer rules (docs/design-system.md, "Layers"), lowest first:
+       sunken (a well, a track, a code block), page, raised (a card), float (the overlay level: a
+       menu, a popover, a tooltip, a toast) and modal (a dialog, a drawer). Each level has one
+       shadow: raised shadow-md, float shadow-lg, modal shadow-xl; sunken and page have none. */
     --ok-surface-sunken: var(--muted);
     --ok-surface-page: var(--background);
     --ok-surface-raised: var(--card);
     --ok-surface-float: var(--popover);
+    --ok-surface-modal: var(--popover);
+    /* The hairline of an overlay or a modal. A shadow barely shows in the dark, so there the edge is
+       a faint line of the text color; in light the shadow is enough and the edge is clear. */
+    --ok-edge-overlay: transparent;
 
     --ok-disabled-opacity: 0.5;
     --ok-z-raised: 1;
@@ -257,6 +264,7 @@
     /* A thing set into a surface rounds by what is left of the surface's radius (rounded-inner). */
     --ok-radius-outer: var(--ok-radius-surface);
     --ok-inset: var(--ok-space-inset-xs);
+    --ok-radius-inner: max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)));
 
     --ok-font-sans:
       "Estedad", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
@@ -278,8 +286,11 @@
     --ok-press-quiet: color-mix(in oklab, currentColor 4%, transparent);
     --ok-lift-a: 7%;
     --ok-dark: 1;
-    /* In the dark a shadow barely shows, so what floats is a step off the cards it may cover. */
+    /* In the dark a shadow barely shows, so a higher level is a lighter surface: a modal is a step off
+       the cards it may cover, and what floats (a menu inside a dialog) a step more. */
+    --ok-surface-modal: color-mix(in oklab, var(--popover), var(--popover-foreground) 3%);
     --ok-surface-float: color-mix(in oklab, var(--popover), var(--popover-foreground) 6%);
+    --ok-edge-overlay: color-mix(in oklab, var(--foreground) 12%, transparent);
   }
 
   [dir="ltr"] {
@@ -313,6 +324,8 @@
     --ok-lift-a: 60%;
     --ok-dark: 0;
     --ok-surface-float: var(--popover);
+    --ok-surface-modal: var(--popover);
+    --ok-edge-overlay: transparent;
   }
 
   /* Declared again wherever the colors can change, so a scope that wears its own theme (data-ok-scope)
@@ -1672,9 +1685,12 @@
   --ok-step-leading-ar: var(--ok-leading-3xl-ar);
 }
 
-/* What is set into a surface: the surface's radius less the space between them. */
+/* What is set into a surface: the surface's radius less the space between them. The formula is
+   written out here and not read from --ok-radius-inner: that token is worked out where it is declared,
+   once at the root, and a part that sets --ok-radius-outer or --ok-inset on itself would never reach
+   it. (The radius family is only set inside @layer ok, so a project's own token wins.) */
 @utility rounded-inner {
-  border-radius: max(calc(var(--ok-radius-outer) - var(--ok-inset)), 0px);
+  border-radius: max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)));
 }
 
 /* The edge a fill-only thing gets back for a person who asks for more contrast, or in forced colors. */

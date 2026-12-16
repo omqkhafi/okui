@@ -18,6 +18,7 @@ export default function QuestionFreeExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           title="ماذا أسمّي ملف الترحيل؟"
           state={answer ? "answered" : "asking"}
           answer={answer}

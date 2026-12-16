@@ -26,18 +26,25 @@ export default function QuestionStatesExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <Question
+          variant="bare"
           title="Which framework should I use?"
           options={OPTIONS}
           state="answered"
           answer={{ values: ["vite"] }}
         />
         <Question
+          variant="bare"
           title="Which checks should I run?"
           options={CHECKS}
           state="answered"
           answer={{ values: ["types", "test"], text: "and the docs build" }}
         />
-        <Question title="Which framework should I use?" options={OPTIONS} state="skipped" />
+        <Question
+          variant="bare"
+          title="Which framework should I use?"
+          options={OPTIONS}
+          state="skipped"
+        />
       </CardContent>
     </Card>
   );

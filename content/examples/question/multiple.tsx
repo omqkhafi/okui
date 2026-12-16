@@ -26,6 +26,7 @@ export default function QuestionMultipleExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           title="Which checks should I run before I commit?"
           options={OPTIONS}
           multiple

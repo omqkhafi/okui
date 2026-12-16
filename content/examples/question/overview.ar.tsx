@@ -33,6 +33,7 @@ export default function QuestionOverviewExample() {
       </CardHeader>
       <CardContent>
         <Question
+          variant="bare"
           key={round}
           title="أي إطار أستعمل لموقع التوثيق؟"
           description="يحدّد هذا ترتيب المجلدات وأداة البناء."

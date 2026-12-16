@@ -125,7 +125,7 @@ describe("every field has the same variant and focusRing options", () => {
     // shows through the fill. A flat field reads it as the sunken surface, which is `muted`.
     test(`${name}: soft is a solid fill, not a see-through tint`, () => {
       const soft = html(render({ variant: "soft" }));
-      if (FLAT.has(name)) expect(soft).toContain("bg-(--ok-surface-sunken)");
+      if (FLAT.has(name)) expect(soft).toContain("bg-(--ok-fill-2)");
       else expect(soft).toContain(name === "Command" ? "bg-secondary" : "bg-muted");
       expect(soft).not.toContain("bg-foreground/8");
     });

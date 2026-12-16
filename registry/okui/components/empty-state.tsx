@@ -99,8 +99,9 @@ const emptyStateVariants = cva(
   {
     variants: {
       variant: {
-        // Only the content, on whatever is behind it.
-        bare: "[--ok-empty-state-media-bg:var(--ok-surface-sunken)]",
+        // Only the content, on whatever is behind it: the page or a card. The media is a step of the fill,
+        // which reads on either (the sunken surface is for the page level only, layer rule 3).
+        bare: "[--ok-empty-state-media-bg:var(--ok-fill-2)]",
         // An edge on the page, in the strong border color so it is seen at 3:1.
         outline:
           "border border-(--ok-empty-state-edge) [--ok-empty-state-edge:var(--border-strong,var(--border))] [--ok-empty-state-media-bg:var(--ok-surface-sunken)]",

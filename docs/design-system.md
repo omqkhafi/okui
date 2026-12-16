@@ -81,24 +81,27 @@ Variants of a component are told apart by fill and ink (rule 5).
 
 From the lowest layer to the highest:
 
-| Token                 | Reads                               | Used for                        |
-| --------------------- | ----------------------------------- | ------------------------------- |
-| `--ok-surface-sunken` | `--muted`                           | A well, a track, an inset field |
-| `--ok-surface-page`   | `--background`                      | The page                        |
-| `--ok-surface-raised` | `--card`                            | A card, a panel, a calendar     |
-| `--ok-surface-float`  | `--popover`; in dark, a step off it | A menu, a list, a toast         |
+| Token                 | Reads                           | Used for                                      |
+| --------------------- | ------------------------------- | --------------------------------------------- |
+| `--ok-surface-sunken` | `--muted`                       | A well, a track, a code block (the page)      |
+| `--ok-surface-page`   | `--background`                  | The page                                      |
+| `--ok-surface-raised` | `--card`                        | A card, a panel, a calendar                   |
+| `--ok-surface-float`  | `--popover`; in dark, 6% off it | The overlay level: a menu, a popover, a toast |
+| `--ok-surface-modal`  | `--popover`; in dark, 3% off it | A dialog, a drawer                            |
 
-What floats is the lightest layer: white in light, a step off the card's fill in dark. Depth is in the fill, not in an edge.
+A higher level is a lighter surface: white in light, a step off the card's fill in dark, and an overlay one step more than a modal so a menu opened inside a dialog reads on it. `--ok-edge-overlay` is the hairline of an overlay and a modal: clear in light, 12% of the text color in dark. "Layers" below states the rules.
 
 ## Shadows
 
 The shadow scale has seven rungs (`2xs` to `2xl`), and a component uses three of them:
 
-| Class       | Means    | Used for                          |
-| ----------- | -------- | --------------------------------- |
-| `shadow-md` | Raised   | A card, a calendar, a chart panel |
-| `shadow-lg` | Floating | A menu, a popover, a toast        |
-| `shadow-xl` | Modal    | A dialog, a drawer, a sheet       |
+| Class       | Means   | Used for                          |
+| ----------- | ------- | --------------------------------- |
+| `shadow-md` | Raised  | A card, a calendar, a chart panel |
+| `shadow-lg` | Overlay | A menu, a popover, a toast        |
+| `shadow-xl` | Modal   | A dialog, a drawer, a sheet       |
+
+The sunken and page levels have no shadow.
 
 Every rung is a contact layer, a body layer and a far layer, cast in `--shadow-ink`, which the theme takes from its own base. The other rungs, `--ok-shadow-inset` and `--ok-shadow-pressed` are part of the scale and not for a component's own use. `inset-shadow-lit` is the lit top edge of a raised surface.
 
@@ -131,13 +134,130 @@ Durations and easings are tokens, and a class reads them: `duration-(--ok-dur-ho
 
 `lib/motion.ts` mirrors the durations for JavaScript motion, and `tests/unit/tokens.test.ts` holds the two equal. Under reduced motion the durations collapse and only a fade is left.
 
-## Layers
+## Stacking order (z-index)
 
 `--ok-z-raised` 1, `--ok-z-sticky` 10, `--ok-z-float` 20, `--ok-z-overlay` 40, `--ok-z-popup` 50, `--ok-z-toast` 60. A class reads them: `z-(--ok-z-popup)`.
 
 ## Radius
 
-One number sets how round a project is: `--ok-radius`. Controls take `--ok-radius-control` (the same for every size), surfaces `--ok-radius-surface` (stops short of fully round) and `--ok-radius-surface-lg`, badges and avatars their own. A thing set into a surface rounds by what is left of the surface's radius: `rounded-inner` is `max(calc(var(--ok-radius-outer) - var(--ok-inset)), 0px)`, and `--ok-inset` is the space between them.
+One number sets how round a project is: `--ok-radius`. Controls take `--ok-radius-control` (the same for every size), surfaces `--ok-radius-surface` (stops short of fully round) and `--ok-radius-surface-lg`, badges and avatars their own. A thing set into a surface rounds by what is left of the surface's radius: `--ok-radius-inner` is `max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)))`, and `rounded-inner` is the same formula written out in place, so a part that sets `--ok-radius-outer` or `--ok-inset` on itself is read (a token declared at the root cannot see them). `--ok-radius-outer` is the surface's radius (`--ok-radius-surface` unless a part says otherwise) and `--ok-inset` the space between the two edges (`--ok-space-inset-xs` unless a part says otherwise). Layer rule 8 has an example.
+
+## Layers
+
+Where a thing sits decides how deep it looks, not a `depth` prop. These are the rules of the flat style for depth and nesting. They follow Atlassian's elevation levels, Material 3's tonal surfaces and WCAG 1.4.11 (non-text contrast). Cite them as "layer rule N"; the numbered rules further down are the system's own and stay "rule N".
+
+### 1. Five levels, one surface and one shadow each
+
+| Level   | Surface               | Shadow                    | What sits on it                       |
+| ------- | --------------------- | ------------------------- | ------------------------------------- |
+| Sunken  | `--ok-surface-sunken` | none                      | A well, a track, a code block         |
+| Page    | `--ok-surface-page`   | none                      | The page                              |
+| Raised  | `--ok-surface-raised` | `shadow-md`               | A card, a calendar, a chart panel     |
+| Overlay | `--ok-surface-float`  | `shadow-lg`               | A menu, a popover, a tooltip, a toast |
+| Modal   | `--ok-surface-modal`  | `shadow-xl`, plus a scrim | A dialog, a drawer                    |
+
+Nothing else in a component draws a shadow.
+
+```tsx
+// Do: the surface's own level.
+<div className="rounded-(--ok-radius-surface) bg-(--ok-surface-raised) shadow-md">…</div>
+// Don't: a level's shadow on another level's fill, or a shadow of the component's own.
+<div className="bg-(--ok-surface-page) shadow-sm">…</div>
+```
+
+### 2. One shadow per stack
+
+Anything inside a raised, overlay or modal surface draws no shadow of its own. An overlay may open from an overlay or a modal (a menu in a dialog): it keeps `shadow-lg` and sits on the z layers.
+
+```tsx
+// Do: the field is a fill, the card has the shadow.
+<Card><Input variant="soft" /></Card>
+// Don't: a shadowed tile in a shadowed card.
+<Card><div className="shadow-md">…</div></Card>
+```
+
+### 3. Sunken is for the page level only
+
+Never inside a raised, overlay or modal surface: an opaque well turns into a gray patch there that matches no surface.
+
+```tsx
+// Do: a track on the page.
+<div className="bg-(--ok-surface-sunken)">…</div>
+// Don't: the same well inside a card or a popup; use a fill step (rule 4).
+<Card><div className="bg-(--ok-surface-sunken)">…</div></Card>
+```
+
+### 4. Inside a surface, depth is a fill step
+
+`--ok-fill-1` to `-4` are washes of the text color over the parent, so one step reads the same on the page, a card and a popup. At most two steps deep inside one surface; past that use spacing or a divider, never another box.
+
+```tsx
+// Do: a field at one step, its hover one more.
+<input className="bg-(--ok-fill-2) hover:bg-(--ok-fill-3)" />
+// Don't: an opaque color that is right on one surface and wrong on the others.
+<input className="bg-muted" />
+```
+
+### 5. No box in a box in a box
+
+A component placed inside a surface takes `variant="bare"` explicitly; there is no hidden automatic switch. A list of selectable rows never sits inside a wrapper panel inside a card.
+
+```tsx
+// Do: the card is the surface, the rows sit on it.
+<Card><CardContent><Question variant="bare" … /></CardContent></Card>
+// Don't: a panel in a card, rows in the panel.
+<Card><CardContent><Question … /></CardContent></Card>
+```
+
+### 6. Selection is a mark first
+
+A filled radio dot or a check, at 3:1 or more against what is next to it. The row may also step one fill deeper and set its label at weight 500. A selected row never turns into an inverted (white) block, and color alone never carries the state.
+
+```tsx
+// Do: the mark says it, the fill and the weight agree.
+<Field className="bg-(--ok-fill-1) has-data-checked:bg-(--ok-fill-2) has-data-checked:font-medium" />
+// Don't: an inverted block.
+<Field className="has-data-checked:bg-foreground has-data-checked:text-background" />
+```
+
+### 7. Dark mode: higher is lighter, and an overlay has an edge
+
+A higher level is a lighter surface (`--ok-surface-modal`, then `--ok-surface-float`). Shadows stay but are weak in the dark, so an overlay and a modal also get a 1px hairline of `--ok-edge-overlay`, clear in light. The old lit edge (`--ok-lit*`, `inset-shadow-lit*`) is not part of these rules; it goes component by component and in the cleanup of the looks.
+
+```tsx
+// Do: the one token.
+<div className="border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg">…</div>
+// Don't: a hand-mixed hairline.
+<div className="border border-foreground/10 …">…</div>
+```
+
+### 8. Nested radius
+
+An inner corner is the outer corner minus the padding between them. Set the two numbers where the nesting is, and the child takes `rounded-inner` (the formula of `--ok-radius-inner`, worked out where the child is).
+
+```tsx
+// Do: the child is 8px (p-2, --ok-space-inset-xs) in from the surface, so it rounds by what is left.
+<div className="rounded-(--ok-radius-surface) p-2 [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-space-inset-xs)]">
+  <div className="rounded-inner bg-(--ok-fill-1)">…</div>
+</div>
+// Don't: a hand-written radius that stops matching when the project changes its radius.
+<div className="rounded-[calc(var(--ok-radius)-8px)]">…</div>
+```
+
+### 9. More contrast and forced colors give the edge back
+
+Under `prefers-contrast: more` and in forced colors, every raised, overlay and modal surface draws a 1px `border-strong` edge, through the one utility `ok-edge-contrast`. A fill and a shadow are not an edge at 3:1 for a person who needs one (WCAG 1.4.11).
+
+```tsx
+// Do
+<div className="bg-(--ok-surface-raised) shadow-md ok-edge-contrast">…</div>
+// Don't: a border that is always on, which breaks rule 5.
+<div className="border border-border bg-(--ok-surface-raised)">…</div>
+```
+
+### How the layer rules are held
+
+`/lab/geometry/layers/<locale>/<item>` draws every docs example of an item in a frame, and the "layers" case of `tests/e2e/geometry.e2e.ts` walks the DOM of each. It fails an element that has its own background or shadow inside two ancestors that have their own (layer rules 4 and 5), and an element with a shadow inside a raised, overlay or modal surface (layer rule 2). The examples that fail today are listed in `KNOWN_LAYER_FAILURES` in that spec, which only shrinks. Layer rules 1, 3, 6 to 9 are applied in review, and layer rule 6 is held for Question by `tests/unit/question.test.tsx`.
 
 ## The rules
 
