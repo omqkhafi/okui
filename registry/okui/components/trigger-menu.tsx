@@ -29,7 +29,7 @@ import * as React from "react";
 import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { searchFilter } from "@/lib/okui/search";
@@ -160,7 +160,7 @@ function TriggerMenuInput({
   const field = multiline ? (
     <Textarea
       size={size}
-      variant={variant}
+      variant={flatVariant(variant)}
       focusRing={focusRing}
       fullWidth={fullWidth}
       alwaysLeft={alwaysLeft}
@@ -169,7 +169,7 @@ function TriggerMenuInput({
   ) : (
     <Input
       size={size}
-      variant={variant}
+      variant={flatVariant(variant)}
       focusRing={focusRing}
       fullWidth={fullWidth}
       className={className}

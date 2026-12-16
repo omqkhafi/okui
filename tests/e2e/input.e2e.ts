@@ -250,9 +250,8 @@ for (const { dir, theme } of COMBOS) {
     }) => {
       await fixtures(page, dir, theme);
       const rest = control(page, "Full name");
-      const none = "rgba(0, 0, 0, 0)";
       for (const target of [rest, page.getByTestId("invalid"), page.getByTestId("valid")]) {
-        expect(await style(target, "border-top-color")).toBe(none);
+        expect(await style(target, "border-top-width")).toBe("0px");
       }
       expect(await style(page.getByTestId("invalid"), "background-color")).toBe(
         await tint(page, "--destructive", 12),
@@ -263,12 +262,16 @@ for (const { dir, theme } of COMBOS) {
       expect(await style(rest, "border-top-left-radius")).not.toBe("0px");
 
       // Hover steps the fill; an invalid field stays tinted and edgeless under the pointer.
-      const restFill = await style(rest, "background-color");
+      // The step is a wash of the text color laid over the fill, so it shows in the image of the
+      // background, and the color under it stays the field's own.
+      const fill = async () =>
+        `${await style(rest, "background-color")} ${await style(rest, "background-image")}`;
+      const restFill = await fill();
       await rest.hover();
-      await expect.poll(() => style(rest, "background-color")).not.toBe(restFill);
+      await expect.poll(fill).not.toBe(restFill);
       await page.getByTestId("invalid").hover();
       await page.waitForTimeout(250);
-      expect(await style(page.getByTestId("invalid"), "border-top-color")).toBe(none);
+      expect(await style(page.getByTestId("invalid"), "border-top-width")).toBe("0px");
 
       // Focus-visible draws the mark.
       await page.mouse.move(0, 0);
@@ -387,7 +390,7 @@ for (const { dir, theme } of COMBOS) {
       await expect(control(page, "Copy link")).not.toBeFocused();
     });
 
-    test("the group draws the ring and the invalid edge; the control inside draws none", async ({
+    test("the group draws the mark and the invalid tint; the control inside draws none", async ({
       page,
     }) => {
       await fixtures(page, dir, theme);
@@ -408,8 +411,10 @@ for (const { dir, theme } of COMBOS) {
       expect(await style(group, "outline-style")).toBe("none");
       expect(await style(page.getByTestId("g-copy"), "outline-style")).toBe("solid");
 
-      expect(await style(page.getByTestId("g-invalid"), "border-top-color")).toBe(
-        await token(page, "--destructive"),
+      // An invalid group is tinted, like an invalid field, and draws no edge.
+      expect(await style(page.getByTestId("g-invalid"), "border-top-width")).toBe("0px");
+      expect(await style(page.getByTestId("g-invalid"), "background-color")).toBe(
+        await tint(page, "--destructive", 12),
       );
     });
 

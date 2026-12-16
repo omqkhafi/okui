@@ -3,7 +3,9 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { Button } from "../../registry/okui/components/button";
+import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
 import { Segmented, SegmentedItem } from "../../registry/okui/components/segmented";
+import { Textarea } from "../../registry/okui/components/textarea";
 import { Toggle } from "../../registry/okui/components/toggle";
 import { controlSize, type ControlSize } from "../../registry/okui/lib/control";
 
@@ -242,6 +244,105 @@ describe("Segmented", () => {
           classes.filter((name) => OWN.test(name) && !name.includes("forced-colors:")),
           prop,
         ).toEqual([]);
+      }
+    }
+  });
+});
+
+describe("Input", () => {
+  type InputSize = NonNullable<Parameters<typeof Input>[0]["size"]>;
+  const INPUT_SIZES: [prop: InputSize, size: ControlSize][] = [
+    ["xs", "xs"],
+    ["sm", "sm"],
+    ["default", "md"],
+    ["lg", "lg"],
+    ["xl", "xl"],
+    ["2xl", "2xl"],
+  ];
+
+  test("a soft field holds the whole bundle of its control size, so it lines up with a Button", () => {
+    for (const [prop, size] of INPUT_SIZES) {
+      const { height, px, text } = controlSize(size);
+      const classes = classesOf(renderToStaticMarkup(<Input size={prop} aria-label="Name" />));
+      for (const name of [height, px, ...text.split(" ")]) {
+        expect(classes, `${prop}: ${name}`).toContain(name);
+      }
+    }
+  });
+
+  test("a bare field has the bundle's height and text but no side padding", () => {
+    for (const [prop, size] of INPUT_SIZES) {
+      const { height, text } = controlSize(size);
+      const classes = classesOf(
+        renderToStaticMarkup(<Input size={prop} variant="bare" aria-label="Name" />),
+      );
+      for (const name of [height, ...text.split(" ")]) {
+        expect(classes, `${prop}: ${name}`).toContain(name);
+      }
+      expect(
+        classes.filter((name) => /^px-/.test(name)),
+        prop,
+      ).toEqual([]);
+    }
+  });
+
+  test("the handles a field reads point at the same size's padding, gap and icon", () => {
+    for (const [prop, size] of INPUT_SIZES) {
+      const html = renderToStaticMarkup(<Input size={prop} prefix="@" aria-label="Name" />);
+      for (const name of ["px", "gap", "icon"]) {
+        expect(html, `${prop}: ${name}`).toContain(
+          `[--ok-input-${name}:var(--ok-control-${size}-${name})]`,
+        );
+      }
+    }
+  });
+
+  test("no size writes a height, a side padding or a font size of its own", () => {
+    for (const [prop] of INPUT_SIZES) {
+      for (const variant of ["soft", "bare"] as const) {
+        const classes = classesOf(
+          renderToStaticMarkup(<Input size={prop} variant={variant} aria-label="Name" />),
+        );
+        expect(
+          classes.filter((name) => OWN.test(name)),
+          `${variant} ${prop}`,
+        ).toEqual([]);
+      }
+    }
+  });
+
+  test("an input group at a size has the bundle's height and text, and its input fills it", () => {
+    for (const [prop, size] of INPUT_SIZES) {
+      const { height, text } = controlSize(size);
+      const html = renderToStaticMarkup(
+        <InputGroup size={prop}>
+          <InputGroupInput aria-label="Name" />
+        </InputGroup>,
+      );
+      const classes = classesOf(html);
+      for (const name of [height, ...text.split(" ")]) {
+        expect(classes, `${prop}: ${name}`).toContain(name);
+      }
+      expect(html, prop).toContain(`[--ok-input-px:var(--ok-control-${size}-px)]`);
+    }
+  });
+});
+
+describe("Textarea", () => {
+  test("a soft field takes the padding and text of its control size", () => {
+    const SIZES = [
+      ["xs", "xs"],
+      ["sm", "sm"],
+      ["default", "md"],
+      ["lg", "lg"],
+      ["xl", "xl"],
+      ["2xl", "2xl"],
+    ] as const;
+    for (const [prop, size] of SIZES) {
+      const { px, text } = controlSize(size);
+      const classes = classesOf(renderToStaticMarkup(<Textarea size={prop} aria-label="Note" />));
+      for (const name of [px, ...text.split(" ")]) {
+        expect(classes, `${prop}: ${name}`).toContain(name);
       }
     }
   });

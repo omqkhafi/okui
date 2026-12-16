@@ -19,7 +19,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Input, type InputProps } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -148,7 +148,7 @@ const DIVIDER = (
 
 // The list follows the look of the field as the popup of a Select does: `outline` has an edge and a
 // shadow, `soft` has no edge and a filled surface, and `bare` has neither edge nor shadow.
-const LIST_LOOK: Record<NonNullable<InputProps["variant"]>, string> = {
+const LIST_LOOK: Record<FieldVariant, string> = {
   outline: "border-(--ok-edge) bg-popover shadow-md",
   soft: POPUP_LOOK.soft,
   bare: "border-transparent bg-popover shadow-none",
@@ -175,7 +175,7 @@ function CountryPicker({
   fixed: boolean;
   size?: InputProps["size"];
   /** The look of the field, which the list takes as the popup of a Select does. */
-  variant: NonNullable<InputProps["variant"]>;
+  variant: FieldVariant;
 }) {
   const { depth } = useFieldLook({ variant });
   const messages = useMessages();

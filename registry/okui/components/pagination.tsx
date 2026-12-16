@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   type ListData,
 } from "@/components/okui/select";
-import { FieldLookProvider, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { FieldLookProvider, flatVariant, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { controlSize, type ControlSize } from "@/lib/okui/control";
 import { toWesternDigits } from "@/lib/okui/digits";
@@ -792,7 +792,7 @@ function PaginationGoto({ className, variant, focusRing }: FieldPartProps) {
         autoComplete="off"
         disabled={c.disabled}
         size={c.size}
-        variant={variant}
+        variant={flatVariant(variant)}
         focusRing={focusRing}
         placeholder={c.format(c.page)}
         className={cn(INPUT_WIDTH[c.size], "text-center tabular-nums")}

@@ -13,8 +13,8 @@ describe("search field", () => {
     const out = html({ type: "search" });
     expect(out).toMatch(/^<div [^>]*relative inline-flex/);
     expect(out).toContain("data-ok-icon");
-    expect(out).toContain("start-2.5");
-    expect(out).toContain("--ok-ps:calc(var(--spacing) * 9)");
+    expect(out).toContain("start-(--ok-input-px)");
+    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
     expect(out).toContain('enterKeyHint="search"');
   });
 
@@ -49,20 +49,28 @@ describe("icon", () => {
   test("any field can have one, with room for it, as decoration", () => {
     const out = html({ type: "url", icon: <svg data-test="mine" /> });
     expect(out).toContain('data-test="mine"');
-    expect(out).toContain("--ok-ps:calc(var(--spacing) * 9)");
+    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
     expect(out).toContain('aria-hidden="true"');
     expect(out).not.toContain("<button");
   });
 
-  test("the room follows the size", () => {
-    expect(html({ icon: <i />, size: "xs" })).toContain("--ok-ps:calc(var(--spacing) * 7)");
-    expect(html({ icon: <i />, size: "2xl" })).toContain("--ok-ps:calc(var(--spacing) * 12)");
+  test("the room is a padding either side of the icon, and the icon is the size's", () => {
+    for (const [size, step] of [
+      ["xs", "xs"],
+      ["default", "md"],
+      ["2xl", "2xl"],
+    ] as const) {
+      const out = html({ icon: <i />, size });
+      expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+      expect(out).toContain(`[--ok-input-icon:var(--ok-control-${step}-icon)]`);
+      expect(out).toContain(`[--ok-input-px:var(--ok-control-${step}-px)]`);
+    }
   });
 
   test("it is not for an email field, which has its own layout", () => {
     const out = html({ type: "email", icon: <svg data-test="mine" /> });
     expect(out).not.toContain('data-test="mine"');
-    expect(out).not.toContain("--ok-ps:calc(var(--spacing) * 9)");
+    expect(out).not.toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
   });
 });
 
@@ -78,13 +86,13 @@ describe("loading", () => {
   test("loading={false} on a field with an icon keeps the room, and shows the icon", () => {
     const idle = html({ type: "search", loading: false });
     expect(idle).not.toContain("aria-busy");
-    expect(idle).toContain("--ok-ps:calc(var(--spacing) * 9)");
+    expect(idle).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
     expect(idle).toContain("data-ok-icon");
   });
 
   test("with no icon, a field that is not loading is as plain as one without the option", () => {
     const idle = html({ type: "text", loading: false });
-    expect(idle).toContain("--ok-ps:calc(var(--spacing) * 2.5)");
+    expect(idle).toContain("--ok-input-ps:var(--ok-input-px)");
     expect(idle).toContain("max-w-0");
     expect(idle).not.toContain("aria-busy");
   });
@@ -92,7 +100,7 @@ describe("loading", () => {
   test("a field with no icon still shows the spinner while it loads", () => {
     const out = html({ type: "text", loading: true });
     expect(out).toContain('data-slot="loader"');
-    expect(out).toContain("--ok-ps:calc(var(--spacing) * 9)");
+    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
   });
 
   test("it is not for an email field", () => {
@@ -110,14 +118,14 @@ describe("shortcut", () => {
   });
 
   test("a combination makes room for its wider key cap", () => {
-    expect(html({ shortcut: "mod+k" })).toContain("--ok-pe:calc(var(--spacing) * 16)");
-    expect(html({ shortcut: "/" })).not.toContain("--ok-pe:calc(var(--spacing) * 16)");
+    expect(html({ shortcut: "mod+k" })).toContain("--ok-input-pe:calc(var(--spacing) * 16)");
+    expect(html({ shortcut: "/" })).not.toContain("--ok-input-pe:calc(var(--spacing) * 16)");
   });
 
   test("with clearable they share the end edge, and the room is kept for both", () => {
     const out = html({ type: "search", shortcut: "/", clearable: true });
     expect(out).toContain("<kbd");
-    expect(out).toContain("--ok-pe:calc(var(--spacing) * 8)");
+    expect(out).toContain("--ok-input-pe:calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))");
     // The clear button itself is drawn only once the field has text.
   });
 
@@ -166,8 +174,8 @@ describe("options that meet", () => {
     expect(out.match(/<kbd/g)).toHaveLength(1);
     expect(out.match(/data-slot="loader"/g)).toHaveLength(1);
     expect(out).toContain("max-w-full w-full");
-    expect(out).toContain("--ok-ps:calc(var(--spacing) * 9)");
-    expect(out).toContain("--ok-pe:calc(var(--spacing) * 16)");
+    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(out).toContain("--ok-input-pe:calc(var(--spacing) * 16)");
   });
 
   test("the control of a group takes none of them", () => {
@@ -200,7 +208,9 @@ describe("prefix and suffix", () => {
     const out = html({ type: "tel", prefix: "+966" });
     expect(out).toContain('data-slot="input-prefix"');
     expect(out).toContain(">+966<");
-    expect(out).toContain("--ok-ps:calc(var(--ok-start) + calc(var(--spacing) * 4.5))");
+    expect(out).toContain(
+      "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-start) + var(--ok-input-affix-gap))",
+    );
     expect(out).not.toContain('prefix="');
     expect(out).not.toContain("value=");
   });
@@ -209,7 +219,7 @@ describe("prefix and suffix", () => {
     const out = html({ type: "number", suffix: "SAR" });
     expect(out).toContain('data-slot="input-suffix"');
     expect(out).toContain(">SAR<");
-    expect(out).toContain("--ok-pe:calc(var(--ok-suffix) + calc(var(--spacing) * 3))");
+    expect(out).toContain("--ok-input-pe:calc(var(--ok-input-suffix) + var(--ok-input-px))");
   });
 
   test("any content works, not only text", () => {
@@ -224,7 +234,9 @@ describe("prefix and suffix", () => {
     expect(out).toContain(">in:<");
     expect(out.indexOf("data-ok-icon")).toBeLessThan(out.indexOf(">in:<"));
     expect(out).toContain(">SAR<");
-    expect(out).toContain("--ok-pe:calc(var(--ok-suffix) + calc(var(--spacing) * 8))");
+    expect(out).toContain(
+      "--ok-input-pe:calc(var(--ok-input-suffix) + calc(var(--ok-input-gap) * 2 + var(--ok-input-clear)))",
+    );
   });
 
   test("shift keeps the key cap beside the suffix", () => {
@@ -263,7 +275,9 @@ describe("prefix and suffix", () => {
     });
     expect(out).toContain('data-slot="loader"');
     expect(out).toContain('data-slot="input-end"');
-    expect(out).toContain("--ok-pe:calc(var(--ok-suffix) + calc(var(--spacing) * 8))");
+    expect(out).toContain(
+      "--ok-input-pe:calc(var(--ok-input-suffix) + calc(var(--ok-input-gap) * 2 + var(--ok-input-clear)))",
+    );
   });
 
   test("the prefix never reaches the DOM as an attribute, and an email field ignores it", () => {

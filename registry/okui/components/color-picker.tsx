@@ -31,7 +31,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { FIELD_FOCUS, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BARE_CONTROL } from "@/lib/okui/control";
@@ -492,7 +492,7 @@ function ColorPickerInput({
   ...props
 }: InputProps) {
   const messages = useMessages();
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerInputPrimitive
       aria-label={messages.colorInput}
@@ -501,7 +501,7 @@ function ColorPickerInput({
       autoComplete="off"
       data-variant={variant}
       className={cn(
-        fieldClass({ size: "sm", variant, focusRing, fullWidth: true, depth }),
+        fieldClass({ size: "sm", variant: flatVariant(variant), focusRing, fullWidth: true }),
         className,
       )}
       {...props}
@@ -524,7 +524,7 @@ function ColorPickerChannelInput({
   ...props
 }: ChannelInputProps) {
   const messages = useMessages();
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerChannelInputPrimitive
       channel={channel}
@@ -532,7 +532,7 @@ function ColorPickerChannelInput({
       dir="ltr"
       data-variant={variant}
       className={cn(
-        fieldClass({ size: "sm", variant, focusRing, fullWidth: true, depth }),
+        fieldClass({ size: "sm", variant: flatVariant(variant), focusRing, fullWidth: true }),
         "px-1.5 text-center",
         className,
       )}
@@ -959,7 +959,7 @@ function ColorPicker({
             data-variant={variant}
             className={cn(
               inputGroupVariants({ size: "default", fullWidth: true }),
-              GROUP_VARIANT[variant],
+              GROUP_VARIANT[flatVariant(variant)],
               FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
               "flex-nowrap overflow-hidden",
             )}

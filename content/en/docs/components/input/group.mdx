@@ -1,7 +1,7 @@
 ---
 title: Input Group
 nav: Group
-description: "An Input Group draws one edge around an input and its addons: icons, prefixes, suffixes, a clear button, a Button, or a Textarea with a header or footer."
+description: "An Input Group draws one box around an input and its addons: icons, prefixes, suffixes, a clear button, a Button, or a Textarea with a header or footer."
 kind: component
 group: components
 category: forms
@@ -16,9 +16,9 @@ related:
 
 ## Usage {/* #usage */}
 
-An Input Group puts an input and its addons inside one edge. It is installed with Input, and its parts come from the same file.
+An Input Group puts an input and its addons inside one box. It is installed with Input, and its parts come from the same file.
 
-An Input Group draws one edge around an input and its addons, so an icon, a prefix, a suffix, a clear button or a Button looks like part of the field. The ring and the invalid edge are on the group, and the input inside has none.
+An Input Group draws one box around an input and its addons, so an icon, a prefix, a suffix, a clear button or a Button looks like part of the field. The fill, the focus mark and the invalid tint are on the group, and the input inside has none.
 
 Put the control first in the markup and the addons after it. `align` places each addon, and the order of focus and of reading stays the same in both directions.
 
@@ -33,63 +33,6 @@ import {
 ```
 
 A press on an addon's text or icon focuses the input. A press on a button inside it does not.
-
-## API reference {/* #api */}
-
-### InputGroup {/* #api-input-group */}
-
-<PropsTable>
-
-| Prop        | Type                                                 | Default     | Description                                                                                                                                                           |
-| ----------- | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height of the group, level with Button.                                                                                                                               |
-| `variant`   | `"outline" \| "soft" \| "bare"`                      | `"soft"`    | The look: an edge and a light fill, a fill with no edge, or no box at all. The same three on every field.                                                             |
-| `focusRing` | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
-| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                     |
-
-</PropsTable>
-
-A `div`. A group with a block addon or a Textarea grows with it. Name the input inside, not the group. `inputGroupVariants` is exported.
-
-### InputGroupInput {/* #api-input-group-input */}
-
-The input inside a group. It takes the props of Input except `size` and `variant`, and has no edge of its own.
-
-### InputGroupAddon {/* #api-input-group-addon */}
-
-<PropsTable>
-
-| Prop    | Type                                                             | Default          | Description                              |
-| ------- | ---------------------------------------------------------------- | ---------------- | ---------------------------------------- |
-| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits. Sets `data-align`. |
-
-</PropsTable>
-
-`inputGroupAddonVariants` is exported.
-
-### InputGroupText {/* #api-input-group-text */}
-
-<PropsTable>
-
-| Prop     | Type                                             | Default | Description                                |
-| -------- | ------------------------------------------------ | ------- | ------------------------------------------ |
-| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `span`. |
-
-</PropsTable>
-
-Static text, muted, for a prefix, a suffix or a counter.
-
-### InputClear {/* #api-input-clear */}
-
-<PropsTable>
-
-| Prop         | Type     | Default          | Description                              |
-| ------------ | -------- | ---------------- | ---------------------------------------- |
-| `aria-label` | `string` | `messages.clear` | The name. Defaults to the page language. |
-
-</PropsTable>
-
-A native `button`. Its children replace the default icon.
 
 ## Examples {/* #examples */}
 
@@ -150,7 +93,7 @@ A counter is a line of text in the group, not a feature of the Textarea.
 ## Accessibility {/* #accessibility */}
 
 - The input inside a group still needs a visible Label or an `aria-label`.
-- The ring appears on the group for keyboard focus only, and an invalid input marks the edge of the group.
+- The mark appears on the group for keyboard focus only, and an invalid input tints and marks the group.
 - A press on an addon's text or icon focuses the input; a press on a button inside it does not. `InputClear` is a real button with a name.
 
 ## RTL {/* #rtl */}
@@ -158,12 +101,69 @@ A counter is a line of text in the group, not a feature of the Textarea.
 - `align` takes `inline-start` and `inline-end`, so an addon is at the right or the left of the input as the page direction says.
 - The order of focus and of reading follows the markup, which is the control first and the addons after it, in both directions.
 
+## API reference {/* #api */}
+
+### InputGroup {/* #api-input-group */}
+
+<PropsTable>
+
+| Prop        | Type                                                 | Default     | Description                                                                                                                                                           |
+| ----------- | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | Height, text and side padding of the group, from the same `--ok-control-*` tokens as a Button of the size.                                                            |
+| `variant`   | `"soft" \| "bare"`                                   | `"soft"`    | The look: a fill with no edge, or no box at all. The same two on every field.                                                                                         |
+| `focusRing` | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree. |
+| `fullWidth` | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                     |
+
+</PropsTable>
+
+A `div`. A group with a block addon or a Textarea grows with it. Name the input inside, not the group. `inputGroupVariants` is exported.
+
+### InputGroupInput {/* #api-input-group-input */}
+
+The input inside a group. It takes the props of Input except `size` and `variant`, and has no fill or edge of its own.
+
+### InputGroupAddon {/* #api-input-group-addon */}
+
+<PropsTable>
+
+| Prop    | Type                                                             | Default          | Description                              |
+| ------- | ---------------------------------------------------------------- | ---------------- | ---------------------------------------- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits. Sets `data-align`. |
+
+</PropsTable>
+
+`inputGroupAddonVariants` is exported.
+
+### InputGroupText {/* #api-input-group-text */}
+
+<PropsTable>
+
+| Prop     | Type                                             | Default | Description                                |
+| -------- | ------------------------------------------------ | ------- | ------------------------------------------ |
+| `render` | `ReactElement \| (props, state) => ReactElement` | none    | Renders another element, such as a `span`. |
+
+</PropsTable>
+
+Static text, muted, for a prefix, a suffix or a counter.
+
+### InputClear {/* #api-input-clear */}
+
+<PropsTable>
+
+| Prop         | Type     | Default          | Description                              |
+| ------------ | -------- | ---------------- | ---------------------------------------- |
+| `aria-label` | `string` | `messages.clear` | The name. Defaults to the page language. |
+
+</PropsTable>
+
+A native `button`. Its children replace the default icon.
+
 ## FAQ {/* #faq */}
 
 ### How do I put a button inside an input? {/* #faq-1 */}
 
-Put an `InputGroupInput` first and a `InputGroupAddon` with a Button after it. `align` places the addon at the start or the end, and the group draws one edge around both.
+Put an `InputGroupInput` first and a `InputGroupAddon` with a Button after it. `align` places the addon at the start or the end, and the group draws one box around both.
 
-### Where do the focus ring and the invalid edge appear? {/* #faq-2 */}
+### Where do the focus mark and the invalid tint appear? {/* #faq-2 */}
 
-On the group, not on the input inside it. The ring shows for keyboard focus only.
+On the group, not on the input inside it. The mark shows for keyboard focus only.

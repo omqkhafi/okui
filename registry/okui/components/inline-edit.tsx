@@ -24,7 +24,7 @@ import { Input, type InputProps } from "@/components/okui/input";
 import { Loader } from "@/components/okui/loader";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Textarea, type TextareaProps } from "@/components/okui/textarea";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { flatVariant, useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -745,7 +745,7 @@ function InlineEdit({
       "aria-busy": busy ? (true as const) : undefined,
       "aria-required": required ? (true as const) : undefined,
       size,
-      variant,
+      variant: flatVariant(variant),
       focusRing,
       fullWidth: true,
       placeholder,

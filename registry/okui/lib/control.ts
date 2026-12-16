@@ -8,6 +8,13 @@
 // token at rest, which keeps it above 3:1 against the page; under the pointer it moves halfway
 // to the text color.
 
+// What an invalid value does to the focus mark, on the control itself and on a group around it: the
+// ring turns red and the mark is at full strength. Written once, and every surface below uses it.
+const INVALID_SELF =
+  "[&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%]";
+const INVALID_GROUP =
+  "has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]";
+
 /** The look every text control shares: edge, fill, text, motion and the states of a field. */
 export const CONTROL_SURFACE = [
   "ok-text ok-shake text-foreground outline-transparent [--ok-edge:var(--border-strong,var(--border))]",
@@ -17,7 +24,8 @@ export const CONTROL_SURFACE = [
   "data-filled:bg-input/50",
   "data-readonly:bg-transparent",
   "data-valid:border-[color:var(--success,var(--ok-edge))]",
-  "[&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%]",
+  "[&:is([aria-invalid=true],[data-invalid])]:border-destructive [&:is([aria-invalid=true],[data-invalid])]:hover:border-destructive",
+  INVALID_SELF,
   "data-disabled:opacity-50 disabled:pointer-events-none",
 ].join(" ");
 
@@ -30,9 +38,60 @@ export const GROUP_SURFACE = [
   "has-[[data-filled]]:bg-input/50",
   "has-[[data-readonly]]:bg-transparent",
   "has-[[data-valid]]:border-[color:var(--success,var(--ok-edge))]",
-  "has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%]",
+  "has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:hover:border-destructive",
+  INVALID_GROUP,
   "has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none",
 ].join(" ");
+
+// ---- The flat text field ------------------------------------------------------------------------
+//
+// Input, Textarea and Input group are drawn in one style with two variants. `soft` is a fill and no
+// edge: the page's sunken surface at rest, a step of the text color's wash under the pointer, and
+// the focus mark of `FIELD_FOCUS` (which also deepens the fill) on the keyboard. A valid or invalid
+// value tints the fill. `bare` has no box: the text alone. High contrast mode drops fills, so it
+// gets a border back. Written out in full so that Tailwind finds each class.
+
+/** The box of a flat text field when the control itself is the box (an Input, a Textarea). */
+export const FIELD_BOX: Record<"soft" | "bare", string> = {
+  soft: [
+    "ok-text ok-shake text-foreground outline-transparent",
+    "rounded-(--ok-radius-control) bg-(--ok-surface-sunken) forced-colors:border",
+    "transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+    "hover:bg-linear-to-b hover:from-(--ok-fill-1) hover:to-(--ok-fill-1)",
+    "data-valid:bg-success/10",
+    "[&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12",
+    INVALID_SELF,
+    "data-readonly:bg-transparent data-readonly:hover:bg-none data-readonly:focus-visible:bg-transparent",
+    "data-disabled:opacity-50 disabled:pointer-events-none",
+  ].join(" "),
+  bare: [
+    "ok-text ok-shake text-foreground outline-transparent bg-transparent",
+    "[&:is([aria-invalid=true],[data-invalid])]:text-destructive",
+    INVALID_SELF,
+    "data-disabled:opacity-50 disabled:pointer-events-none",
+  ].join(" "),
+};
+
+/** The same states on a group, read from the control inside it. */
+export const GROUP_BOX: Record<"soft" | "bare", string> = {
+  soft: [
+    "ok-text ok-shake text-foreground outline-transparent",
+    "rounded-(--ok-radius-control) bg-(--ok-surface-sunken) forced-colors:border",
+    "transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+    "hover:bg-linear-to-b hover:from-(--ok-fill-1) hover:to-(--ok-fill-1)",
+    "has-[[data-valid]]:bg-success/10",
+    "has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12",
+    INVALID_GROUP,
+    "has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-none",
+    "has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none",
+  ].join(" "),
+  bare: [
+    "ok-text ok-shake text-foreground outline-transparent bg-transparent",
+    "has-[[aria-invalid=true],[data-invalid]]:text-destructive",
+    INVALID_GROUP,
+    "has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none",
+  ].join(" "),
+};
 
 /** A control inside a group: the group draws the edge, the fill and the ring. */
 export const BARE_CONTROL =

@@ -50,87 +50,6 @@ The parts are `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldCon
 
 There is no Form component. A form is a native `form`: its `onSubmit` or `action` is yours, and the browser submits the `name` of each field.
 
-## API reference {/* #api */}
-
-### Field {/* #api-field */}
-
-<PropsTable>
-
-| Prop          | Type                                         | Default      | Description                                                                                                                                             |
-| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`        | `string`                                     | none         | The name the control submits. Without one, no value is submitted.                                                                                       |
-| `disabled`    | `boolean`                                    | `false`      | Disables the control and dims the label and description.                                                                                                |
-| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` shows errors now, `false` hides them, and `undefined` leaves it to native validation. It is the main way to say what your own code knows.        |
-| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | `horizontal` puts the control at the start, so write it first. `responsive` is a column that becomes a row in a wide `FieldGroup`, and needs the group. |
-
-</PropsTable>
-
-A `div`. Other props of the UI SDK Field pass through, and `className` is merged last. `fieldVariants` is exported.
-
-### FieldLabel {/* #api-field-label */}
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                                   |
-| ---------- | --------- | ------- | ----------------------------------------------------------------------------- |
-| `optional` | `boolean` | `false` | Adds "(optional)" after the text, in the page language. From `fieldOptional`. |
-
-</PropsTable>
-
-A `label` with the look of Label. The asterisk of a required field comes from `data-required` and needs no prop. The label turns destructive while the field is invalid.
-
-### FieldDescription {/* #api-field-description */}
-
-Help text linked to the control with `aria-describedby`. A link inside it is underlined.
-
-### FieldError {/* #api-field-error */}
-
-<PropsTable>
-
-| Prop       | Type                                                  | Default | Description                                                                                                                              |
-| ---------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `match`    | `boolean \| ValidityKey`                              | none    | When it shows. A native validity key, such as `"valueMissing"`, shows OKUI's text for it. `true` shows it always, `false` never.         |
-| `errors`   | `readonly (string \| { message?: string } \| null)[]` | none    | Messages from a form library or a schema. Repeats are dropped. One shows as text, several as a list. Shows while the array is not empty. |
-| `children` | `ReactNode`                                           | none    | Your own content, such as a server error. It replaces the text and `errors`.                                                             |
-
-</PropsTable>
-
-Without `match`, `errors` or `children`, it shows the text of whatever problem the control has. `ValidityKey` is the name of a native validity problem: `valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch` or `badInput`. It adds no `role="alert"`.
-
-### FieldValidIndicator {/* #api-field-valid-indicator */}
-
-A `span` with an animated check, rendered only while the field is valid. It is hidden from the accessibility tree: the state is in the control. Place it in an Input Group addon.
-
-### FieldContent {/* #api-field-content */}
-
-A `div` that stacks a label and a description beside a control.
-
-### FieldTitle {/* #api-field-title */}
-
-A `div` with the look of a label and `data-slot="field-title"`. It is not a label and does not name a control.
-
-### FieldGroup {/* #api-field-group */}
-
-A `div` that stacks fields. It is also the container of the responsive orientation, with the container name `field-group`.
-
-### FieldSet {/* #api-field-set */}
-
-A native `fieldset`. `disabled` on it disables every control inside and leaves them out of the submission.
-
-### FieldLegend {/* #api-field-legend */}
-
-<PropsTable>
-
-| Prop      | Type                  | Default    | Description                                                        |
-| --------- | --------------------- | ---------- | ------------------------------------------------------------------ |
-| `variant` | `"legend" \| "label"` | `"legend"` | `legend` is a section title. `label` is the size of a field label. |
-
-</PropsTable>
-
-### FieldSeparator {/* #api-field-separator */}
-
-A `div` with `role="separator"`. Children, such as the word "or", are centered on the line.
-
 ## Basic {/* #basic */}
 
 A label, a control and a description. `name` is what the form submits.
@@ -187,7 +106,7 @@ Optional fields are not marked by default. Add `optional` to a label to write "(
 
 ## Errors {/* #errors */}
 
-Errors appear after a submit attempt, then update live as the value changes, and clear when it is fixed. That is the rule of UI SDK, and a Field follows it. `FieldError` is linked to the control with `aria-describedby`, and the control takes the invalid edge and shakes once.
+Errors appear after a submit attempt, then update live as the value changes, and clear when it is fixed. That is the rule of UI SDK, and a Field follows it. `FieldError` is linked to the control with `aria-describedby`, and the control takes the invalid tint and shakes once.
 
 An error that appears or leaves eases in height, opacity and a light blur on a spring, so the form moves smoothly and no blank line is kept for it. Under reduced motion only the opacity changes.
 
@@ -812,6 +731,99 @@ Two sets with a legend each, a disabled field that says why, and a responsive fi
 - A list of several errors is indented from the start edge.
 - The texts of the errors and the optional marker are written in Arabic as well, and follow the page language.
 - Numbers in the error texts, such as a character count, are Western digits in both languages.
+
+## API reference {/* #api */}
+
+### Field {/* #api-field */}
+
+<PropsTable>
+
+| Prop          | Type                                         | Default      | Description                                                                                                                                             |
+| ------------- | -------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | `string`                                     | none         | The name the control submits. Without one, no value is submitted.                                                                                       |
+| `disabled`    | `boolean`                                    | `false`      | Disables the control and dims the label and description.                                                                                                |
+| `invalid`     | `boolean \| undefined`                       | `undefined`  | `true` shows errors now, `false` hides them, and `undefined` leaves it to native validation. It is the main way to say what your own code knows.        |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | `horizontal` puts the control at the start, so write it first. `responsive` is a column that becomes a row in a wide `FieldGroup`, and needs the group. |
+
+</PropsTable>
+
+A `div`. Other props of the UI SDK Field pass through, and `className` is merged last. `fieldVariants` is exported.
+
+### FieldLabel {/* #api-field-label */}
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                                   |
+| ---------- | --------- | ------- | ----------------------------------------------------------------------------- |
+| `optional` | `boolean` | `false` | Adds "(optional)" after the text, in the page language. From `fieldOptional`. |
+
+</PropsTable>
+
+A `label` with the look of Label. The asterisk of a required field comes from `data-required` and needs no prop. The label turns destructive while the field is invalid.
+
+### FieldDescription {/* #api-field-description */}
+
+Help text linked to the control with `aria-describedby`. A link inside it is underlined.
+
+### FieldError {/* #api-field-error */}
+
+<PropsTable>
+
+| Prop       | Type                                                  | Default | Description                                                                                                                              |
+| ---------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `match`    | `boolean \| ValidityKey`                              | none    | When it shows. A native validity key, such as `"valueMissing"`, shows OKUI's text for it. `true` shows it always, `false` never.         |
+| `errors`   | `readonly (string \| { message?: string } \| null)[]` | none    | Messages from a form library or a schema. Repeats are dropped. One shows as text, several as a list. Shows while the array is not empty. |
+| `children` | `ReactNode`                                           | none    | Your own content, such as a server error. It replaces the text and `errors`.                                                             |
+
+</PropsTable>
+
+Without `match`, `errors` or `children`, it shows the text of whatever problem the control has. `ValidityKey` is the name of a native validity problem: `valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`, `tooLong`, `rangeUnderflow`, `rangeOverflow`, `stepMismatch` or `badInput`. It adds no `role="alert"`.
+
+### FieldValidIndicator {/* #api-field-valid-indicator */}
+
+A `span` with an animated check, rendered only while the field is valid. It is hidden from the accessibility tree: the state is in the control. Place it in an Input Group addon.
+
+### FieldContent {/* #api-field-content */}
+
+A `div` that stacks a label and a description beside a control.
+
+### FieldTitle {/* #api-field-title */}
+
+A `div` with the look of a label and `data-slot="field-title"`. It is not a label and does not name a control.
+
+### FieldGroup {/* #api-field-group */}
+
+A `div` that stacks fields. It is also the container of the responsive orientation, with the container name `field-group`.
+
+### FieldSet {/* #api-field-set */}
+
+A native `fieldset`. `disabled` on it disables every control inside and leaves them out of the submission.
+
+### FieldLegend {/* #api-field-legend */}
+
+<PropsTable>
+
+| Prop      | Type                  | Default    | Description                                                        |
+| --------- | --------------------- | ---------- | ------------------------------------------------------------------ |
+| `variant` | `"legend" \| "label"` | `"legend"` | `legend` is a section title. `label` is the size of a field label. |
+
+</PropsTable>
+
+### FieldSeparator {/* #api-field-separator */}
+
+A `div` with `role="separator"`. Children, such as the word "or", are centered on the line.
+
+### CSS variables {/* #api-tokens */}
+
+A Field sets one variable on its root, and a control beside a label reads it to center on the first line.
+
+<PropsTable>
+
+| Variable          | Type     | Default                                          | Description                                                                                                                                  |
+| ----------------- | -------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ok-field-line` | `length` | `calc(var(--ok-text-sm) * var(--ok-leading-sm))` | The height of one line of the label. In Arabic it follows the taller Arabic line. A checkbox, radio or switch beside text is centered on it. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

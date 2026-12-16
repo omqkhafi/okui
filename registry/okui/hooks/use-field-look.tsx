@@ -6,8 +6,27 @@ import { createContext, useContext, useEffect, useMemo, type ReactNode } from "r
 import { DEFAULT_LOOK } from "@/lib/okui/look";
 import { hasOwnDepth } from "@/lib/okui/look-maps";
 
-/** The three looks every field has: the edge and a light fill, a fill with no edge, or no box. */
+/** The three looks of the fields that have not moved to the flat style yet. */
 export type FieldVariant = "outline" | "soft" | "bare";
+
+/** The two looks of a flat text field: a fill with no edge, or no box. */
+export type FlatVariant = "soft" | "bare";
+
+/** What a flat text field takes: its variant, and whether it draws the soft halo around its focus mark. */
+export type FlatLook = {
+  variant?: FlatVariant;
+  focusRing?: boolean;
+};
+
+/**
+ * A look read as one of the two flat ones: `bare` stays, every other reads as `soft`. A stored or
+ * coded `outline` is the way it is read.
+ */
+export function flatVariant(variant: FieldVariant): FlatVariant;
+export function flatVariant(variant: FieldVariant | undefined): FlatVariant | undefined;
+export function flatVariant(variant: FieldVariant | undefined): FlatVariant | undefined {
+  return variant === undefined ? undefined : variant === "bare" ? "bare" : "soft";
+}
 
 export type FieldLook = {
   variant?: FieldVariant;
@@ -76,7 +95,21 @@ export function FieldLookProvider({
 }
 
 /**
- * The variant, the focus ring and the depth a component uses: its own props first, then the nearest
+ * The look of a flat text field (Input, Textarea, Input group): its own props first, then the nearest
+ * `FieldLookProvider`, then `DEFAULT_LOOK`. There are two variants, `soft` and `bare`, and no
+ * depth; a provider that says `outline` is read as `soft`.
+ */
+export function useFlatFieldLook(own: FlatLook): Required<FlatLook> {
+  const inherited = useContext(FieldLookContext);
+  useEffect(trackPointerFocus, []);
+  return {
+    variant: own.variant ?? flatVariant(inherited.variant ?? DEFAULT_LOOK.variant),
+    focusRing: own.focusRing ?? inherited.focusRing ?? DEFAULT_LOOK.focusRing,
+  };
+}
+
+/**
+ * The variant, the focus ring and the depth a component that has not moved to the flat style uses: its own props first, then the nearest
  * `FieldLookProvider`, then `DEFAULT_LOOK`. Every field takes its look from here, so the
  * defaults are the same on all of them. Depth that nothing names follows the variant: `soft` only.
  */

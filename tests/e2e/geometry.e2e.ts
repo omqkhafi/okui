@@ -25,9 +25,7 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   // A control is as high as `--ok-control-<size>`, a badge as `--ok-badge-<size>`.
   height: {},
   // The text of an Input and of a Select sits on the baseline of the Button's at the same size.
-  // The Estedad metrics change (#55) moved the baseline: `md`, `lg` and the Select's `sm` now agree with the
-  // Button's, `xl` was added, and an Input's `xs`, `xl` and `2xl` stay 1px off.
-  baseline: { input: ["xs", "xl", "2xl"] },
+  baseline: {},
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
   // No text is cut off by the box that holds it.

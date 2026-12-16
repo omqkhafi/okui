@@ -45,16 +45,16 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import {
-  fieldLook,
-  FIELD_FOCUS,
-  LIT_EDGE,
-  POPUP_LOOK,
-  TEXT_FIELD_LOOK,
-} from "@/lib/okui/look-maps";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { FIELD_FOCUS, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { BARE_CONTROL, CONTROL_SURFACE, GROUP_SURFACE } from "@/lib/okui/control";
+import {
+  BARE_CONTROL,
+  controlSize,
+  FIELD_BOX,
+  GROUP_BOX,
+  type ControlSize,
+} from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
 import { useFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -75,24 +75,68 @@ import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
-type Variant = "outline" | "soft" | "bare";
+type Variant = FlatVariant;
 
-// `outline` is the edge and the light fill every field has. `soft` has no edge, only a fill, and
-// the edge comes back when the field is invalid. `bare` is the text field alone, with no edge,
-// fill, radius or inline padding, for a container that draws its own. Every look shows a mark on
-// keyboard focus: a stronger edge, a thin edge on the fill, a line under the text. `focusRing` does
-// not turn it on or off; it adds the soft halo around it, and is off by default for all three.
-//
-// The classes of the three looks are the ones every text field shares (lib/okui/look-maps.ts).
+// An Input is flat, in the two looks of every text field (lib/okui/control.ts). `soft` is a fill with
+// no edge, one step deeper under the pointer. `bare` is the text alone, with no edge, fill, radius or
+// inline padding, for a container that draws its own. Both show a mark on keyboard focus: a thin ring
+// set off the fill, or a line under the text. `focusRing` does not turn it on or off; it adds the soft
+// halo around it, and is off by default.
 
-// The heights are the control tokens, so an Input, a Button and a group sit level at every size.
-const HEIGHT: Record<Size, string> = {
-  xs: "h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2 md:text-xs",
-  sm: "h-(--ok-control-sm) rounded-(--ok-radius-control-sm)",
-  default: "h-(--ok-control-md)",
-  lg: "h-(--ok-control-lg) rounded-(--ok-radius-control-lg)",
-  xl: "h-(--ok-control-xl) rounded-(--ok-radius-control-xl) px-3 md:text-base",
-  "2xl": "h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg",
+// The size of a field is the control bundle's, so an Input, a Button and a group sit level at every
+// size: the height, the side padding and the text come from `--ok-control-<size>-*`.
+const STEP: Record<Size, ControlSize> = {
+  xs: "xs",
+  sm: "sm",
+  default: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+};
+
+// Component tokens (rule 13). Each size points the Input's handles at the bundle of its control size,
+// so the parts built inside the field (the icon slot, the clear button, the room kept for them) read
+// one name and follow the size. They are set on the root a field draws, or on its wrapper.
+//   --ok-input-px          the side padding of the size
+//   --ok-input-gap         the gap between the parts of the field
+//   --ok-input-icon        the box of an icon
+//   --ok-input-clear       the box of the clear and open buttons, an icon and a gap and a half
+//   --ok-input-affix-gap   the air between a prefix and the text
+//   --ok-input-start       the measured width of the start edge: the icon and the prefix
+//   --ok-input-suffix      the measured width of the suffix, and the air before it
+//   --ok-input-ps, -pe     the padding the text keeps at its start and its end
+const TOKENS: Record<Size, string> = {
+  xs: "[--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
+  sm: "[--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
+  default:
+    "[--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
+  lg: "[--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
+  xl: "[--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
+  "2xl":
+    "[--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
+};
+
+// Where the text is below 16px it is 16px on a narrow screen, so a phone does not zoom in on focus.
+const ZOOM: Record<Size, string> = {
+  xs: "max-md:text-base",
+  sm: "max-md:text-base",
+  default: "max-md:text-base",
+  lg: "max-md:text-base",
+  xl: "",
+  "2xl": "",
+};
+
+// The native editor of an input centers its line by the font's own ascent and descent, which sits the
+// words about a pixel off those of a Button of the same height. Where it does, 2px at the bottom
+// brings them level. Measured per size, in Estedad, in Chromium and Firefox, in Latin and in Arabic
+// (tests/e2e/geometry.e2e.ts).
+const TEXT_Y: Record<Size, string> = {
+  xs: "",
+  sm: "pb-0.5",
+  default: "pb-0.5",
+  lg: "pb-0.5",
+  xl: "",
+  "2xl": "",
 };
 
 // Text that is language follows what is typed. An address, a number or a code is not language:
@@ -126,9 +170,10 @@ type InputProps = Omit<
   "className" | "size" | "prefix"
 > & {
   className?: string;
-  /** Height from the control tokens: 28, 32 or 36 px. */
+  /** The size of a control: height, padding and text from the control bundle, so it lines up with a
+   * Button of the same size. `xs` 24px, `sm` 28, `default` 32, `lg` 36, `xl` 40, `2xl` 48. */
   size?: Size;
-  /** How the field looks: `outline`, `soft` (default) with no edge, or `bare` with no box at all. */
+  /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box at all. */
   variant?: Variant;
   /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default for
    * every variant, on every field; a `FieldLookProvider` can turn it on for a whole tree. */
@@ -298,72 +343,18 @@ function InputControl({
   );
 }
 
-// The native editor of an input centers text by the font's own ascent and descent, which sat the
-// words about a pixel below those of a button of the same height. 2 px at the bottom brings them
-// level (measured in Estedad, in Chromium and Firefox, in Latin and in Arabic).
-const TEXT = "pb-0.5 text-base placeholder:text-muted-foreground md:text-sm";
 const FILE = "file:me-2 file:border-0 file:bg-transparent file:text-sm file:font-medium";
-
-// The clear button of a clearable field sits inside its end edge, so the text stops short of it.
-// A search field has its own native button in some browsers, which would double it. `room` is the
-// padding the text keeps clear of it, in spacing units.
-const CLEAR: Record<Size, { box: string; end: string; room: number; unit: number }> = {
-  xs: { box: "size-5", end: "end-0.5", room: 6, unit: 5 },
-  sm: { box: "size-6", end: "end-1", room: 8, unit: 6 },
-  default: { box: "size-6", end: "end-1", room: 8, unit: 6 },
-  lg: { box: "size-6", end: "end-1.5", room: 9, unit: 6 },
-  xl: { box: "size-7", end: "end-1.5", room: 10, unit: 7 },
-  "2xl": { box: "size-8", end: "end-2", room: 12, unit: 8 },
-};
-
-// The icon sits inside the start edge, and the text keeps clear of it (`room`, `gap`: spacing
-// units, the room for the icon alone and the extra for a prefix after it).
-const ADORN: Record<
-  Size,
-  { icon: string; start: string; text: string; room: number; gap: number; base: number }
-> = {
-  xs: {
-    icon: "size-3.5",
-    start: "start-2",
-    text: "text-base md:text-xs",
-    room: 7,
-    gap: 4,
-    base: 2,
-  },
-  sm: {
-    icon: "size-4",
-    start: "start-2.5",
-    text: "text-base md:text-sm",
-    room: 8,
-    gap: 4.5,
-    base: 2.5,
-  },
-  default: {
-    icon: "size-4",
-    start: "start-2.5",
-    text: "text-base md:text-sm",
-    room: 9,
-    gap: 4.5,
-    base: 2.5,
-  },
-  lg: {
-    icon: "size-4",
-    start: "start-2.5",
-    text: "text-base md:text-sm",
-    room: 9,
-    gap: 4.5,
-    base: 2.5,
-  },
-  xl: { icon: "size-5", start: "start-3", text: "text-base", room: 11, gap: 5, base: 3 },
-  "2xl": { icon: "size-5", start: "start-3.5", text: "text-lg", room: 12, gap: 5.5, base: 3.5 },
-};
 
 // A prefix or a suffix is as wide as its content, so the room for it is measured and kept in
 // `--ok-start` and `--ok-suffix`. The padding of the text is two variables on the wrapper,
 // `--ok-ps` and `--ok-pe`.
-const space = (units: number) => `calc(var(--spacing) * ${units})`;
+// A sum of lengths, written as one `calc()`, or as the length itself when there is only one.
+const sum = (...parts: (string | undefined)[]) => {
+  const terms = parts.filter((part): part is string => part !== undefined);
+  return terms.length === 1 ? terms[0]! : `calc(${terms.join(" + ")})`;
+};
 // A key cap that is a combination is wider than a single key.
-const KBD_WIDE_ROOM = 16;
+const KBD_WIDE_ROOM = "calc(var(--spacing) * 16)";
 // A shortcut with a modifier shows a longer key cap, like ⌘K or Ctrl+K.
 const HAS_MODIFIER = /(^|\s)(mod|cmd|command|meta|ctrl|control|alt|option)\+/i;
 // What a field puts in each affix before it is measured, so the first paint is close.
@@ -372,32 +363,27 @@ const HAS_MODIFIER = /(^|\s)(mod|cmd|command|meta|ctrl|control|alt|option)\+/i;
 const GUESS_START = "var(--ok-start-guess, 2.5rem)";
 const GUESS_SUFFIX = "2rem";
 
-type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth"> & {
-  depth?: boolean;
-};
+type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth">;
 
-// The list follows the look of its field, as the list of a Select does: `soft` has no edge and a
-// filled surface, `bare` has no edge and no shadow, and the rows take the height and text of the size.
-const SUGGEST_POPUP =
-  "group/popup ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover p-1 text-popover-foreground shadow-md [--ok-edge:var(--border-strong,var(--border))]";
-const SUGGEST_ROW: Record<NonNullable<FieldLook["size"]>, string> = {
-  xs: "min-h-7 text-xs",
-  sm: "min-h-8 text-sm",
-  default: "min-h-8 text-sm",
-  lg: "min-h-9 text-sm",
-  xl: "min-h-10 text-base",
-  "2xl": "min-h-12 text-lg",
+// The list is the lightest layer, as every floating list is: no edge, the float surface and the
+// larger shadow, which `POPUP_LOOK` holds for every popup. Its rows are the row tokens, and the text
+// of a row is the size's.
+const SUGGEST_POPUP = `ok-popup ok-text m-0 max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-(--ok-radius-surface) p-1 text-popover-foreground forced-colors:border ${POPUP_LOOK.soft}`;
+const SUGGEST_ROW: Record<Size, string> = {
+  xs: "min-h-(--ok-row-sm)",
+  sm: "min-h-(--ok-row-md)",
+  default: "min-h-(--ok-row-md)",
+  lg: "min-h-(--ok-row-lg)",
+  xl: "min-h-(--ok-row-lg)",
+  "2xl": "min-h-(--ok-row-lg)",
 };
-
-function suggestPopup(look: FieldLook) {
-  const variant = look.variant ?? "outline";
-  return cn(SUGGEST_POPUP, POPUP_LOOK[variant], look.depth && LIT_EDGE[variant]);
-}
 
 function suggestItem(look: FieldLook) {
+  const size = look.size ?? "default";
   return cn(
-    "flex cursor-default items-center rounded-(--ok-radius-control-sm) px-2.5 py-1.5 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/popup:data-highlighted:bg-foreground/10 group-data-[variant=soft]/popup:data-highlighted:text-foreground",
-    SUGGEST_ROW[look.size ?? "default"],
+    "flex cursor-default items-center rounded-(--ok-radius-control) px-2.5 py-1.5 select-none data-highlighted:bg-(--ok-fill-2) data-highlighted:text-foreground",
+    SUGGEST_ROW[size],
+    controlSize(STEP[size]).text,
   );
 }
 
@@ -405,22 +391,26 @@ function suggestItem(look: FieldLook) {
 // `clearable` or `InputClear`, and then there is one, ours.
 const NO_NATIVE_CLEAR = "[&::-webkit-search-cancel-button]:appearance-none";
 
-// The classes of a field with its own edge: the surface, the size, the variant, the focus and the
+// The classes of a field that is its own box: the surface, the size, the variant, the focus and the
 // width. An Input and the email field share them, so the two look the same.
 function fieldClass({
   size = "default",
-  variant = "outline",
+  variant = "soft",
   focusRing = false,
   fullWidth = false,
 }: FieldLook) {
+  const { height, px, text } = controlSize(STEP[size]);
   return cn(
-    CONTROL_SURFACE,
-    "min-w-0 px-2.5",
+    FIELD_BOX[variant],
+    "min-w-0 placeholder:text-muted-foreground",
     fullWidth ? "w-full" : "w-80",
-    TEXT,
+    height,
+    text,
+    ZOOM[size],
+    TEXT_Y[size],
+    // `bare` has no side padding; with the halo, `FIELD_FOCUS` gives it a box to draw on.
+    variant === "soft" && px,
     FILE,
-    HEIGHT[size],
-    TEXT_FIELD_LOOK[variant],
     FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
     NO_NATIVE_CLEAR,
   );
@@ -498,7 +488,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>, active: boolean): nu
 // them are always on the same side as the text.
 function AdornedField({
   size = "default",
-  variant = "outline",
+  variant = "soft",
   focusRing = false,
   clearable = false,
   fullWidth = false,
@@ -616,10 +606,8 @@ function AdornedField({
   const startWidth = useWidth(startBox, hasPrefix);
   const suffixWidth = useWidth(suffixBox, hasSuffix);
 
-  const slot = cn(
-    "flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-full",
-    ADORN[size].icon,
-  );
+  const slot =
+    "flex size-(--ok-input-icon) shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-full";
   let lead: React.ReactNode = null;
   if (bare) {
     lead = (
@@ -628,15 +616,27 @@ function AdornedField({
         className={cn(
           slot,
           "overflow-hidden transition-[max-width,opacity,margin] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-          loading ? "max-w-5 opacity-100" : "-me-1.5 max-w-0 opacity-0",
+          loading
+            ? "max-w-(--ok-input-icon) opacity-100"
+            : "me-[calc(var(--ok-input-gap)*-1)] max-w-0 opacity-0",
         )}
       >
-        <Loader aria-hidden size="sm" className="size-full [--ok-loader-size:1rem]" />
+        <Loader
+          aria-hidden
+          size="sm"
+          className="size-full [--ok-loader-size:var(--ok-input-icon)]"
+        />
       </span>
     );
   } else if (loading) {
     // The field announces that it is busy, so the spinner stays quiet.
-    lead = <Loader aria-hidden size="sm" className={cn(slot, "[--ok-loader-size:1rem]")} />;
+    lead = (
+      <Loader
+        aria-hidden
+        size="sm"
+        className={cn(slot, "[--ok-loader-size:var(--ok-input-icon)]")}
+      />
+    );
   } else if (shown !== null && isSearch && onSearch) {
     lead = (
       <button
@@ -644,7 +644,10 @@ function AdornedField({
         // Enter already searches, so the icon does not need a stop of its own in the tab order.
         tabIndex={-1}
         aria-label={messages.search}
-        className={cn(slot, "ok-press ok-focus-ring ok-hover rounded-sm hover:text-foreground")}
+        className={cn(
+          slot,
+          "ok-press ok-focus-ring ok-hover rounded-(--ok-radius-control) hover:text-foreground",
+        )}
         onClick={(event) => {
           emit("press", { source: event.detail === 0 ? "keyboard" : "pointer" });
           search.run();
@@ -666,27 +669,33 @@ function AdornedField({
   // the key cap's place; the clear button stays.
   const keyCap = shortcut !== undefined && !(replace && hasSuffix);
   const wide = keyCap && shortcut !== undefined && HAS_MODIFIER.test(shortcut);
-  const room = wide ? KBD_WIDE_ROOM : keyCap || clearable ? CLEAR[size].room : 3;
   const affixText = cn(
-    "ok-text pointer-events-none whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
-    ADORN[size].text,
+    "ok-text pointer-events-none whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-(--ok-input-icon)",
+    controlSize(STEP[size]).text,
   );
 
+  // The text keeps clear of what sits beside it. At an edge with nothing there it is the size's side
+  // padding (none for a bare field with no halo); with an icon, a padding either side of it; with a
+  // prefix, what the start edge measures and the air before the text. At the end, the clear button or
+  // the key cap sit one gap in, and the open button makes room for itself once there is a link.
+  const edge = variant === "bare" && !focusRing ? "0px" : "var(--ok-input-px)";
   const padStart = hasPrefix
-    ? `calc(var(--ok-start) + ${space(ADORN[size].gap)})`
-    : space(holds ? ADORN[size].room : ADORN[size].base);
-  // The open button makes room for itself once there is a link to open.
-  const open = openHref !== undefined ? CLEAR[size].unit + 1.5 : 0;
+    ? sum("var(--ok-input-px)", "var(--ok-input-start)", "var(--ok-input-affix-gap)")
+    : holds
+      ? "calc(var(--ok-input-px) * 2 + var(--ok-input-icon))"
+      : edge;
+  const endControl = keyCap || clearable;
+  const endRoom = wide ? KBD_WIDE_ROOM : "calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))";
+  const open =
+    openHref !== undefined ? "calc(var(--ok-input-clear) + var(--ok-input-gap))" : undefined;
   const padEnd = hasSuffix
-    ? `calc(var(--ok-suffix) + ${space(room + open)})`
-    : space(
-        (keyCap || clearable ? (wide ? KBD_WIDE_ROOM : CLEAR[size].room) : ADORN[size].base) + open,
-      );
+    ? sum("var(--ok-input-suffix)", endControl ? endRoom : "var(--ok-input-px)", open)
+    : sum(endControl ? endRoom : edge, open);
   const measured = {
-    "--ok-start": startWidth > 0 ? `${startWidth}px` : GUESS_START,
-    "--ok-suffix": suffixWidth > 0 ? `${suffixWidth + 6}px` : GUESS_SUFFIX,
-    "--ok-ps": padStart,
-    "--ok-pe": padEnd,
+    "--ok-input-start": startWidth > 0 ? `${startWidth}px` : GUESS_START,
+    "--ok-input-suffix": suffixWidth > 0 ? `${suffixWidth + 6}px` : GUESS_SUFFIX,
+    "--ok-input-ps": padStart,
+    "--ok-input-pe": padEnd,
   } as React.CSSProperties;
 
   return (
@@ -694,7 +703,7 @@ function AdornedField({
       ref={wrapper}
       onInput={follow}
       style={measured}
-      className={cn("relative inline-flex max-w-full", fullWidth && "w-full")}
+      className={cn("relative inline-flex max-w-full", fullWidth && "w-full", TOKENS[size])}
     >
       <InputControl
         ref={composed}
@@ -704,10 +713,10 @@ function AdornedField({
         className={cn(
           fieldClass({ size, variant, focusRing, fullWidth }),
           // The key cap is under `peer` rules below: it is hidden once the field has text or focus.
-          "peer ps-(--ok-ps) pe-(--ok-pe)",
+          "peer ps-(--ok-input-ps) pe-(--ok-input-pe)",
           settled
-            ? "transition-[border-color,background-color,outline-color,padding-inline]"
-            : "transition-[border-color,background-color,outline-color]",
+            ? "transition-[background-color,outline-color,padding-inline]"
+            : "transition-[background-color,outline-color]",
           // The spin buttons of a number field would sit under a suffix.
           props.type === "number" &&
             hasSuffix &&
@@ -749,8 +758,7 @@ function AdornedField({
           ref={startBox}
           data-slot="input-start"
           className={cn(
-            "absolute inset-y-0 flex items-center gap-1.5",
-            ADORN[size].start,
+            "absolute inset-y-0 start-(--ok-input-px) flex items-center gap-(--ok-input-gap)",
             // The icon is a button when it searches; the rest is for the eye.
             !(isSearch && onSearch) && "pointer-events-none",
           )}
@@ -766,14 +774,14 @@ function AdornedField({
       {hasSuffix || keyCap || clearable || openable ? (
         <div
           data-slot="input-end"
-          className={cn("absolute inset-y-0 flex items-center gap-1.5", CLEAR[size].end)}
+          className="absolute inset-y-0 end-(--ok-input-gap) flex items-center gap-(--ok-input-gap)"
         >
           {hasSuffix ? (
             <span
               ref={suffixBox}
               dir="auto"
               data-slot="input-suffix"
-              className={cn(affixText, !(keyCap || clearable) && "me-1.5")}
+              className={cn(affixText, !(keyCap || clearable) && "me-(--ok-input-gap)")}
             >
               {suffix}
             </span>
@@ -785,29 +793,28 @@ function AdornedField({
               rel="noopener noreferrer"
               aria-label={messages.openLink}
               className={cn(
-                "ok-press ok-focus-ring ok-hover inline-flex shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground",
-                CLEAR[size].box,
+                "ok-press ok-focus-ring ok-hover inline-flex size-(--ok-input-clear) shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground",
               )}
               onClick={() => emit("press", { source: "pointer" })}
             >
-              <Icon icon={ExternalLinkIcon} className="size-4" />
+              <Icon icon={ExternalLinkIcon} className="size-(--ok-input-icon)" />
             </a>
           ) : null}
           {keyCap || clearable ? (
             // The key cap and the clear button take turns in one place, which is as wide as the
             // wider of them, so a suffix beside them stays where it is.
             <span className="grid items-center justify-items-center *:col-start-1 *:row-start-1">
-              {clearable ? <span aria-hidden className={CLEAR[size].box} /> : null}
+              {clearable ? <span aria-hidden className="size-(--ok-input-clear)" /> : null}
               {keyCap ? (
                 <kbd
                   aria-hidden
                   dir="ltr"
-                  className="pointer-events-none me-1 inline-flex h-5 items-center gap-0.5 rounded-sm border border-border bg-muted/50 px-1.5 font-sans text-[11px] leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
+                  className="ok-step-2xs pointer-events-none me-1 inline-flex h-(--ok-badge-md) items-center gap-0.5 rounded-(--ok-radius-control) bg-(--ok-fill-1) px-1.5 font-sans leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
                 >
                   {hint.text}
                 </kbd>
               ) : null}
-              {clearable ? <InputClear className={cn("me-0", CLEAR[size].box)} /> : null}
+              {clearable ? <InputClear className="me-0 size-(--ok-input-clear)" /> : null}
             </span>
           ) : null}
         </div>
@@ -847,7 +854,7 @@ function Input({
   predict = false,
   ...props
 }: InputProps) {
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const domains = resolveEmailDomains(base, addDomains, excludeDomains);
   // An email address is finished for the person: the common providers are offered after the @.
   // `domains={[]}` turns that off and leaves a plain field.
@@ -863,7 +870,7 @@ function Input({
         {...(address as EmailFieldProps)}
         domains={domains}
         suffix={typeof suffix === "string" ? suffix : undefined}
-        look={{ size, variant, focusRing, fullWidth, depth }}
+        look={{ size, variant, focusRing, fullWidth }}
         data-variant={variant}
         className={className}
       />
@@ -891,7 +898,7 @@ function Input({
         limit={maxSuggestions}
         predict={predict}
         icon={icon}
-        look={{ size, variant, focusRing, fullWidth, depth }}
+        look={{ size, variant, focusRing, fullWidth }}
         data-variant={variant}
         className={className}
       />
@@ -945,15 +952,23 @@ function Input({
   );
 }
 
+// A group is sized as a control is: its height, text and icons are the bundle's, and the parts inside
+// read the handles of `TOKENS`. A block addon or a textarea makes it as tall as its content.
+function groupSize(size: Size) {
+  const { height, text, icon } = controlSize(STEP[size]);
+  return [height, text, icon, TOKENS[size]].join(" ");
+}
+
 const inputGroupVariants = cva(
   [
-    GROUP_SURFACE,
     "group/input-group relative flex w-full min-w-0 flex-wrap items-center",
-    // A block addon or a textarea makes the group as tall as its content.
+    // The dividers inside a group (the format switch of a Color picker, the unit of a Scrub input)
+    // read this color.
+    "[--ok-edge:var(--border-strong,var(--border))]",
     "has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto",
     // The control gives up its own start padding to an addon that sits before it.
-    "has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-1.5",
-    "has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-1.5",
+    "has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap)",
+    "has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap)",
     // A textarea in the group is styled by its slot, as a button is in a button group.
     "[&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none",
   ],
@@ -962,24 +977,20 @@ const inputGroupVariants = cva(
       /** Fills the width of its container. Left out, the group is as wide as its content. */
       fullWidth: { true: "", false: "inline-flex w-80" },
       size: {
-        xs: HEIGHT.xs,
-        sm: HEIGHT.sm,
-        default: HEIGHT.default,
-        lg: HEIGHT.lg,
-        xl: HEIGHT.xl,
-        "2xl": HEIGHT["2xl"],
+        xs: groupSize("xs"),
+        sm: groupSize("sm"),
+        default: groupSize("default"),
+        lg: groupSize("lg"),
+        xl: groupSize("xl"),
+        "2xl": groupSize("2xl"),
       },
     },
     defaultVariants: { size: "default", fullWidth: false },
   },
 );
 
-// The three looks of a field on the group that draws the edge. The invalid and success edges still
-// win over `soft`: their classes are more specific.
-const GROUP_VARIANT: Record<Variant, string> = fieldLook({
-  soft: "has-[[data-filled]]:bg-muted",
-  bare: "has-[[aria-invalid=true],[data-invalid]]:text-destructive",
-});
+// The two looks of a field on the group that draws the fill.
+const GROUP_VARIANT: Record<Variant, string> = GROUP_BOX;
 
 function InputGroup({
   className,
@@ -991,12 +1002,12 @@ function InputGroup({
 }: Omit<React.ComponentProps<typeof InputGroupPrimitive>, "className"> &
   VariantProps<typeof inputGroupVariants> & {
     className?: string;
-    /** How the group looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
+    /** How the group looks: `soft` (default), a fill with no edge, or `bare` with no box. */
     variant?: Variant;
     /** Shows the soft focus halo while a control inside has the focus. Off by default, as on an `Input`. */
     focusRing?: boolean;
   }) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <InputGroupPrimitive
       data-size={size}
@@ -1012,7 +1023,8 @@ function InputGroup({
   );
 }
 
-// The control of a group. The group draws the edge, the fill and the ring.
+// The control of a group. The group draws the fill and the ring, and sets the size: the text is the
+// group's, which the input inherits, and the padding is the size's.
 function InputGroupInput({
   className,
   ...props
@@ -1033,11 +1045,11 @@ function InputGroupInput({
     <InputControl
       className={cn(
         BARE_CONTROL,
-        "h-full px-2.5",
-        TEXT,
+        "h-full px-(--ok-input-px) placeholder:text-muted-foreground",
         NO_NATIVE_CLEAR,
-        // The group carries the size, and the text inside follows it.
-        "group-data-[size=xs]/input-group:md:text-xs group-data-[size=xl]/input-group:md:text-base group-data-[size=2xl]/input-group:text-lg group-data-[size=2xl]/input-group:md:text-lg",
+        // Under 16px the text is 16px on a narrow screen, and the line is level with an Input's.
+        "group-data-[size=xs]/input-group:max-md:text-base group-data-[size=sm]/input-group:max-md:text-base group-data-[size=default]/input-group:max-md:text-base group-data-[size=lg]/input-group:max-md:text-base",
+        "group-data-[size=sm]/input-group:pb-0.5 group-data-[size=default]/input-group:pb-0.5 group-data-[size=lg]/input-group:pb-0.5",
         className,
       )}
       {...props}
@@ -1048,14 +1060,14 @@ function InputGroupInput({
 // Where an addon sits is its `order`, not its place in the markup. Write it after the control so
 // Tab reaches the control first in both directions, and the addon still draws where `align` says.
 const inputGroupAddonVariants = cva(
-  "ok-text flex shrink-0 cursor-text items-center justify-center gap-2 text-sm font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-4",
+  "ok-text flex shrink-0 cursor-text items-center justify-center gap-(--ok-input-gap) font-medium text-muted-foreground select-none",
   {
     variants: {
       align: {
-        "inline-start": "order-[-1] ps-2.5",
-        "inline-end": "order-1 pe-2.5",
-        "block-start": "order-[-2] w-full basis-full justify-start px-2.5 pt-2",
-        "block-end": "order-2 w-full basis-full justify-start px-2.5 pb-2",
+        "inline-start": "-order-1 ps-(--ok-input-px)",
+        "inline-end": "order-1 pe-(--ok-input-px)",
+        "block-start": "-order-2 w-full basis-full justify-start px-(--ok-input-px) pt-2",
+        "block-end": "order-2 w-full basis-full justify-start px-(--ok-input-px) pb-2",
       },
     },
     defaultVariants: { align: "inline-start" },
@@ -1088,7 +1100,7 @@ function InputGroupText({
       { "data-slot": "input-group-text" },
       {
         className: cn(
-          "ok-text flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "ok-text flex items-center gap-(--ok-input-gap) text-muted-foreground [&_svg]:pointer-events-none",
           className,
         ),
       },
@@ -1295,7 +1307,9 @@ function SuggestField({
     setOwn(word);
     onValueChange?.(word);
   };
-  const base = look.variant === "bare" && !look.focusRing ? 0 : ADORN[size].base;
+  const edge = look.variant === "bare" && !look.focusRing ? "0px" : "var(--ok-input-px)";
+  // The room for the icon is on the wrapper, which the typed text mirrored for the prediction reads too.
+  const lead = shown !== null ? "calc(var(--ok-input-px) * 2 + var(--ok-input-icon))" : edge;
   const field = (
     <AutocompleteInput
       ref={composed}
@@ -1309,12 +1323,9 @@ function SuggestField({
         fieldClass(look),
         type === "search" && "appearance-none",
         direction === "auto" && "not-data-filled:[direction:inherit]",
-        shown !== null && cn("ps-(--ok-ps)"),
+        shown !== null && "ps-(--ok-input-ps)",
         className,
       )}
-      style={
-        shown !== null ? ({ "--ok-ps": space(ADORN[size].room) } as React.CSSProperties) : undefined
-      }
       {...props}
       onFocus={(event) => {
         onFocus?.(event);
@@ -1360,9 +1371,12 @@ function SuggestField({
     // The typed text again, hidden, so the rest of the word sits right after it.
     <div
       aria-hidden="true"
-      style={{ paddingInlineStart: shown !== null ? "var(--ok-ps)" : space(base) }}
+      style={{ paddingInlineStart: lead }}
       className={cn(
-        "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden border border-transparent pb-0.5 text-base md:text-sm",
+        "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden",
+        controlSize(STEP[size]).text,
+        ZOOM[size],
+        TEXT_Y[size],
         !ghost && "invisible",
       )}
     >
@@ -1388,18 +1402,22 @@ function SuggestField({
       required={required}
     >
       {shown !== null || predict ? (
-        <div className={cn("relative inline-flex max-w-full", look.fullWidth && "w-full")}>
+        <div
+          style={{ "--ok-input-ps": lead } as React.CSSProperties}
+          className={cn(
+            "relative inline-flex max-w-full",
+            TOKENS[size],
+            look.fullWidth && "w-full",
+          )}
+        >
           {field}
           {mirrored}
           {shown !== null ? (
             <span
               aria-hidden
-              className={cn(
-                "pointer-events-none absolute inset-y-0 flex items-center text-muted-foreground [&_svg]:size-full",
-                ADORN[size].start,
-              )}
+              className="pointer-events-none absolute inset-y-0 start-(--ok-input-px) flex items-center text-muted-foreground [&_svg]:size-full"
             >
-              <span className={cn("flex items-center justify-center", ADORN[size].icon)}>
+              <span className="flex size-(--ok-input-icon) items-center justify-center">
                 {shown}
               </span>
             </span>
@@ -1409,11 +1427,7 @@ function SuggestField({
         field
       )}
       {items.length > 0 && (
-        <AutocompleteContent
-          sideOffset={4}
-          className={suggestPopup(look)}
-          data-variant={look.variant ?? "outline"}
-        >
+        <AutocompleteContent sideOffset={4} className={SUGGEST_POPUP}>
           <AutocompleteList aria-label={messages.inputSuggestions}>
             {items.map((item) => (
               <AutocompleteItem key={item} value={item} dir="auto" className={suggestItem(look)}>
@@ -1497,7 +1511,8 @@ function EmailField({
   const composed = useComposedRefs(ref, warnWhenUnnamed);
   const hint = React.useId();
   const showSuffix = Boolean(suffix) && text !== "" && !text.includes("@");
-  const base = look.variant === "bare" && !look.focusRing ? 0 : ADORN[look.size ?? "default"].base;
+  const size = look.size ?? "default";
+  const edge = look.variant === "bare" && !look.focusRing ? "0px" : "var(--ok-input-px)";
   const field = (
     <AutocompleteInput
       ref={composed}
@@ -1535,17 +1550,26 @@ function EmailField({
       required={required}
     >
       {suffix ? (
-        <div className={cn("relative inline-flex max-w-full", look.fullWidth && "w-full")}>
+        <div
+          className={cn(
+            "relative inline-flex max-w-full",
+            TOKENS[size],
+            look.fullWidth && "w-full",
+          )}
+        >
           {field}
           {showSuffix && (
             // The typed text again, hidden, so the ending sits right after it.
             <div
               aria-hidden="true"
               dir="ltr"
-              style={{ paddingInline: space(base) }}
+              style={{ paddingInline: edge }}
               className={cn(
-                "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden border border-transparent text-base md:text-sm",
-                HEIGHT[look.size ?? "default"],
+                "ok-text pointer-events-none absolute inset-0 flex items-center overflow-hidden",
+                controlSize(STEP[size]).height,
+                controlSize(STEP[size]).text,
+                ZOOM[size],
+                TEXT_Y[size],
               )}
             >
               <span className="invisible whitespace-pre">{text}</span>
@@ -1561,11 +1585,7 @@ function EmailField({
         field
       )}
       {items.length > 0 && (
-        <AutocompleteContent
-          sideOffset={4}
-          className={suggestPopup(look)}
-          data-variant={look.variant ?? "outline"}
-        >
+        <AutocompleteContent sideOffset={4} className={SUGGEST_POPUP}>
           <AutocompleteList aria-label={messages.emailSuggestions}>
             {items.map((item) => (
               <AutocompleteItem
