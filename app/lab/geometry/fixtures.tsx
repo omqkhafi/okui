@@ -1,0 +1,238 @@
+// SPDX-License-Identifier: Apache-2.0
+"use client";
+
+import type { ReactNode } from "react";
+
+import { Badge } from "@/components/okui/badge";
+import { Button } from "@/components/okui/button";
+import { ConfirmButton } from "@/components/okui/confirm-button";
+import { DateInput } from "@/components/okui/date-input";
+import { DatePicker } from "@/components/okui/date-picker";
+import { Icon } from "@/components/okui/icon";
+import { Input } from "@/components/okui/input";
+import { ScrubInput } from "@/components/okui/scrub-input";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { SplitButton } from "@/components/okui/split-button";
+import { TagInput } from "@/components/okui/tag-input";
+import { DownloadIcon } from "@/lib/okui/icons/download";
+import { SearchIcon } from "@/lib/okui/icons/search";
+
+import { BADGE_SIZES, LANGS, SIZES, type Lang, type Size } from "./sizes";
+
+// What each language says. The same words in both, so a box that fits one and clips the other shows.
+const WORDS: Record<Lang, Record<"label" | "value" | "tag" | "option", string>> = {
+  en: { label: "Save", value: "Quarterly report", tag: "Design", option: "Weekly summary" },
+  ar: { label: "حفظ", value: "التقرير الفصلي", tag: "تصميم", option: "الملخص الأسبوعي" },
+};
+const OPTIONS: Record<Lang, string[]> = {
+  en: ["Weekly summary", "Monthly report", "Yearly review"],
+  ar: ["الملخص الأسبوعي", "التقرير الشهري", "المراجعة السنوية"],
+};
+
+type SampleProps = {
+  /** The component, and the key of its known failures in the spec. */
+  component: string;
+  size: Size | string;
+  lang: Lang;
+  /** The token the box is as high as, without the `var()`: `--ok-control-md`. */
+  token: string;
+  /** Where the box is, from the sample. Left out: its first child. */
+  box?: string;
+  /** Measured for the baseline check: it is compared with the others of the same row. */
+  baseline?: boolean;
+  children: ReactNode;
+};
+
+// The measuring script reads these attributes, so what a sample expects is written once, here.
+function Sample({ component, size, lang, token, box, baseline, children }: SampleProps) {
+  return (
+    <div
+      lang={lang}
+      title={component}
+      data-geo={component}
+      data-size={size}
+      data-lang={lang}
+      data-token={token}
+      data-box={box}
+      data-baseline={baseline ? "" : undefined}
+      className="flex"
+    >
+      {children}
+    </div>
+  );
+}
+
+// A date field comes in a frame that also holds its error: the box is the field in it.
+const FRAMED = ":scope > * > :first-child";
+
+const control = (size: Size) => `--ok-control-${size.token}`;
+
+function Controls({ lang, size }: { lang: Lang; size: Size }) {
+  const words = WORDS[lang];
+  const token = control(size);
+  const name = (what: string) => `${what} ${size.name}`;
+  return (
+    <>
+      {/* One row, aligned on the centers: what a toolbar of the three does. */}
+      <div className="flex flex-nowrap items-center gap-3" data-geo-row={`${size.name}-${lang}`}>
+        <Sample component="button" size={size.name} lang={lang} token={token} baseline>
+          <Button size={size.button}>
+            <Icon icon={DownloadIcon} data-icon="inline-start" />
+            {words.label}
+          </Button>
+        </Sample>
+        <Sample component="input" size={size.name} lang={lang} token={token} baseline>
+          <Input
+            size={size.field}
+            aria-label={name("Input")}
+            defaultValue={words.value}
+            icon={<Icon icon={SearchIcon} />}
+          />
+        </Sample>
+        <Sample component="select" size={size.name} lang={lang} token={token} baseline>
+          <Select size={size.field} defaultValue={words.option}>
+            <SelectTrigger aria-label={name("Select")} />
+            <SelectContent>
+              {OPTIONS[lang].map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Sample>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Sample component="button-icon" size={size.name} lang={lang} token={token}>
+          <Button size={size.icon} aria-label={name("Download")}>
+            <Icon icon={DownloadIcon} />
+          </Button>
+        </Sample>
+        <Sample component="button-text" size={size.name} lang={lang} token={token}>
+          <Button size={size.button} variant="secondary">
+            {words.label}
+          </Button>
+        </Sample>
+        <Sample component="confirm-button" size={size.name} lang={lang} token={token}>
+          <ConfirmButton size={size.field} label={words.label} onConfirm={() => {}} />
+        </Sample>
+        <Sample component="split-button" size={size.name} lang={lang} token={token}>
+          <SplitButton
+            size={size.field}
+            items={[{ value: "one", label: words.option }]}
+            menuLabel={name("More")}
+          >
+            {words.label}
+          </SplitButton>
+        </Sample>
+        <Sample component="date-input" size={size.name} lang={lang} token={token} box={FRAMED}>
+          <DateInput size={size.field} aria-label={name("Date")} />
+        </Sample>
+        <Sample component="date-picker" size={size.name} lang={lang} token={token} box={FRAMED}>
+          <DatePicker size={size.field} aria-label={name("Date picker")} />
+        </Sample>
+        <Sample component="tag-input" size={size.name} lang={lang} token={token}>
+          <TagInput
+            size={size.field}
+            aria-label={name("Tags")}
+            defaultValue={[words.tag]}
+            onValueChange={() => {}}
+          />
+        </Sample>
+        <Sample component="scrub-input" size={size.name} lang={lang} token={token}>
+          <ScrubInput
+            size={size.field}
+            aria-label={name("Amount")}
+            label={words.label}
+            defaultValue={40}
+          />
+        </Sample>
+      </div>
+    </>
+  );
+}
+
+function Badges({ lang }: { lang: Lang }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {BADGE_SIZES.map((size) => (
+        <Sample
+          key={size.name}
+          component="badge"
+          size={size.name}
+          lang={lang}
+          token={`--ok-badge-${size.token}`}
+        >
+          <Badge size={size.badge}>
+            <Icon icon={SearchIcon} data-icon="inline-start" />
+            {WORDS[lang].tag}
+          </Badge>
+        </Sample>
+      ))}
+    </div>
+  );
+}
+
+// The rows of a list: a Select's options, which show when it is open. The spec opens each and
+// measures the rows against `--ok-row-*`.
+function Rows({ lang }: { lang: Lang }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {SIZES.map((size) => (
+        <div key={size.name} lang={lang} data-rows={size.name} data-lang={lang} className="flex">
+          <Select size={size.field} defaultValue={OPTIONS[lang][0]}>
+            <SelectTrigger aria-label={`Rows ${size.name}`} />
+            <SelectContent>
+              {OPTIONS[lang].map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Every size of every control that takes one, side by side, in English and in Arabic. This is a lab
+// page: the geometry spec reads it in light and dark, left to right and right to left, and the
+// measured numbers are the review. Change the color mode and the direction in Preview settings.
+export function Fixtures() {
+  return (
+    <main className="mx-auto flex max-w-7xl flex-col gap-10 p-6">
+      <header className="flex flex-col gap-2">
+        <h1 className="text-2xl font-semibold">Geometry</h1>
+        <p className="text-sm text-muted-foreground">
+          The size ladders, measured: control heights, text baselines, icon boxes, clipped text and
+          list rows, per size, in English and Arabic.
+        </p>
+      </header>
+      {LANGS.map((lang) => (
+        <section
+          key={lang}
+          aria-label={lang === "en" ? "English" : "Arabic"}
+          className="flex flex-col gap-6"
+        >
+          <h2 className="text-lg font-semibold">{lang === "en" ? "English" : "Arabic"}</h2>
+          {SIZES.map((size) => (
+            <div key={size.name} className="flex flex-col gap-3">
+              <h3 className="text-sm text-muted-foreground">{size.name}</h3>
+              <Controls lang={lang} size={size} />
+            </div>
+          ))}
+          <div className="flex flex-col gap-3">
+            <h3 className="text-sm text-muted-foreground">Badges</h3>
+            <Badges lang={lang} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-sm text-muted-foreground">List rows</h3>
+            <Rows lang={lang} />
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
