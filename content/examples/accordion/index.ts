@@ -16,9 +16,8 @@ import ExampleOverview from "./overview";
 import ExampleRichTrigger from "./rich-trigger";
 import ExampleSettings from "./settings";
 import ExampleSizes from "./sizes";
+import ExampleVariantBare from "./variant-bare";
 import ExampleVariantCards from "./variant-cards";
-import ExampleVariantDefault from "./variant-default";
-import ExampleVariantOutline from "./variant-outline";
 
 export const examples = {
   "always-open": ExampleAlwaysOpen,
@@ -37,7 +36,6 @@ export const examples = {
   "rich-trigger": ExampleRichTrigger,
   settings: ExampleSettings,
   sizes: ExampleSizes,
+  "variant-bare": ExampleVariantBare,
   "variant-cards": ExampleVariantCards,
-  "variant-default": ExampleVariantDefault,
-  "variant-outline": ExampleVariantOutline,
 } as const;

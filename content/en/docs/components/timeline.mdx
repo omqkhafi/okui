@@ -48,61 +48,6 @@ import {
 
 Name the timeline with `aria-label`: a list nobody can name is not read well, and a timeline without a name warns once in development. Every part inside an item is optional. Pass `dateTime` to `TimelineTime`, so the date is readable by machines while the text stays friendly.
 
-## API reference {/* #api */}
-
-### Timeline {/* #api-timeline */}
-
-The props of Timeline. It also takes the options of the UI SDK timeline.
-
-<PropsTable>
-
-| Prop          | Type                              | Default      | Description                                                                                                                              |
-| ------------- | --------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `orientation` | `"vertical" \| "horizontal"`      | `"vertical"` | Which way the events run, and so which arrow keys move between them: Up and Down, or Left and Right (they swap in a right-to-left page). |
-| `align`       | `"start" \| "end" \| "alternate"` | `"start"`    | Which side of the line the events sit on. In a horizontal timeline, `end` is above the line and `alternate` is below it, then above.     |
-| `size`        | `"sm" \| "default" \| "lg"`       | `"default"`  | The size of the markers: 16, 24 or 32 px.                                                                                                |
-| `loop`        | `boolean`                         | `true`       | Whether the arrow keys wrap from the last event to the first.                                                                            |
-| `feed`        | `boolean`                         | `false`      | Makes the list a feed of articles that loads more as people scroll, with Page Down and Page Up between them.                             |
-| `busy`        | `boolean`                         | `false`      | Whether a feed is loading or changing events. It sets `aria-busy`, so screen readers wait.                                               |
-| `animate`     | `boolean`                         | `false`      | Brings the events in one after another when the timeline scrolls into view. Off under reduced motion.                                    |
-| `controller`  | `{ focus(value?) }`               | none         | Focuses an event from anywhere. Create one with `createTimelineController()`.                                                            |
-| `className`   | `string`                          | none         | Added to the root. The root sets `--ok-tl-marker`, `--ok-tl-icon` and `--ok-tl-gap`.                                                     |
-
-</PropsTable>
-
-### TimelineItem {/* #api-item */}
-
-<PropsTable>
-
-| Prop          | Type                                    | Default | Description                                                                                                                                      |
-| ------------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `status`      | `"complete" \| "current" \| "upcoming"` | none    | Where the event stands in a process. The current one gets `aria-current="step"` and takes the tab stop first.                                    |
-| `statusLabel` | `string \| false`                       | spoken  | What a screen reader hears after the title for an event with a status. It is written for you in the language of the page; `false` leaves it out. |
-| `value`       | `string`                                | made    | Names the event for the controller's `focus()`.                                                                                                  |
-| `className`   | `string`                                | none    | Added to the item.                                                                                                                               |
-
-</PropsTable>
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part                  | Takes       | What it is                                                                                                   |
-| --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
-| `TimelineMarker`      | `className` | The dot on the line. Put an icon inside it and the icon replaces the dot. It is hidden from a screen reader. |
-| `TimelineConnector`   | `className` | The line to the next event. The last event has none. It is hidden from a screen reader.                      |
-| `TimelineTitle`       | `className` | The name of the event. For an event with a status, a screen reader also hears the status after it.           |
-| `TimelineTime`        | `className` | When it happened. Pass `dateTime` for the machine-readable date.                                             |
-| `TimelineDescription` | `className` | What happened, in a line or two.                                                                             |
-
-</PropsTable>
-
-Every part also takes the props of the UI SDK part it is built on, such as `render` to change its element. Anything else you put inside an item, such as a Collapsible or a row of actions, goes to the content side on its own.
-
-### Styling {/* #api-styling */}
-
-The root sets `--ok-tl-marker`, the size of the marker, and `--ok-tl-icon`, the size of an icon in it; set either with a class on the root, `className="[--ok-tl-marker:2.5rem]"`, and `--ok-tl-gap` is the space between events. The markers are as round as an avatar, so the shape setting of the theme reaches them. The UI SDK writes `--timeline-count` on the root and `--timeline-index` on each item, and `data-complete`, `data-current` and `data-upcoming` on every part of an event.
-
 ## Overview {/* #overview */}
 
 Events in order, newest first. Tab into the list, then use Up and Down to move between the events and Home and End to jump to the first and last.
@@ -185,6 +130,61 @@ Put a Collapsible inside an item for details that can open. Its trigger is a but
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the line and the markers sit on the right, the content follows them, `end` and `alternate` swap sides, a row runs from the right and its arrow keys swap, and the connector grows the other way. Times and dates are text you write, so write them in the language of the page.
+
+## API reference {/* #api */}
+
+### Timeline {/* #api-timeline */}
+
+The props of Timeline. It also takes the options of the UI SDK timeline.
+
+<PropsTable>
+
+| Prop          | Type                              | Default      | Description                                                                                                                              |
+| ------------- | --------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `orientation` | `"vertical" \| "horizontal"`      | `"vertical"` | Which way the events run, and so which arrow keys move between them: Up and Down, or Left and Right (they swap in a right-to-left page). |
+| `align`       | `"start" \| "end" \| "alternate"` | `"start"`    | Which side of the line the events sit on. In a horizontal timeline, `end` is above the line and `alternate` is below it, then above.     |
+| `size`        | `"sm" \| "default" \| "lg"`       | `"default"`  | The size of the markers: 16, 24 or 32 px.                                                                                                |
+| `loop`        | `boolean`                         | `true`       | Whether the arrow keys wrap from the last event to the first.                                                                            |
+| `feed`        | `boolean`                         | `false`      | Makes the list a feed of articles that loads more as people scroll, with Page Down and Page Up between them.                             |
+| `busy`        | `boolean`                         | `false`      | Whether a feed is loading or changing events. It sets `aria-busy`, so screen readers wait.                                               |
+| `animate`     | `boolean`                         | `false`      | Brings the events in one after another when the timeline scrolls into view. Off under reduced motion.                                    |
+| `controller`  | `{ focus(value?) }`               | none         | Focuses an event from anywhere. Create one with `createTimelineController()`.                                                            |
+| `className`   | `string`                          | none         | Added to the root. The root sets `--ok-timeline-marker`, `--ok-timeline-icon` and `--ok-timeline-gap`.                                   |
+
+</PropsTable>
+
+### TimelineItem {/* #api-item */}
+
+<PropsTable>
+
+| Prop          | Type                                    | Default | Description                                                                                                                                      |
+| ------------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `status`      | `"complete" \| "current" \| "upcoming"` | none    | Where the event stands in a process. The current one gets `aria-current="step"` and takes the tab stop first.                                    |
+| `statusLabel` | `string \| false`                       | spoken  | What a screen reader hears after the title for an event with a status. It is written for you in the language of the page; `false` leaves it out. |
+| `value`       | `string`                                | made    | Names the event for the controller's `focus()`.                                                                                                  |
+| `className`   | `string`                                | none    | Added to the item.                                                                                                                               |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                  | Takes       | What it is                                                                                                   |
+| --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `TimelineMarker`      | `className` | The dot on the line. Put an icon inside it and the icon replaces the dot. It is hidden from a screen reader. |
+| `TimelineConnector`   | `className` | The line to the next event. The last event has none. It is hidden from a screen reader.                      |
+| `TimelineTitle`       | `className` | The name of the event. For an event with a status, a screen reader also hears the status after it.           |
+| `TimelineTime`        | `className` | When it happened. Pass `dateTime` for the machine-readable date.                                             |
+| `TimelineDescription` | `className` | What happened, in a line or two.                                                                             |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, such as `render` to change its element. Anything else you put inside an item, such as a Collapsible or a row of actions, goes to the content side on its own.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-timeline-marker`, the size of the marker, and `--ok-timeline-icon`, the size of an icon in it; set either with a class on the root, `className="[--ok-timeline-marker:2.5rem]"`, and `--ok-timeline-gap` is the space between events. The markers are as round as an avatar, so the shape setting of the theme reaches them. The UI SDK writes `--timeline-count` on the root and `--timeline-index` on each item, and `data-complete`, `data-current` and `data-upcoming` on every part of an event.
 
 ## FAQ {/* #faq */}
 

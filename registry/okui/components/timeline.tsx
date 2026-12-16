@@ -22,12 +22,23 @@ import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
-// The size is two tokens on the root: the box of the marker, and the icon inside it. Class names
-// are written out in full, since Tailwind finds classes by reading the source.
+// Component tokens (rule 13), set on the root and on each item, read by the parts:
+//
+//   --ok-timeline-marker       the box of a marker: a size of the badge or avatar ladder
+//   --ok-timeline-icon         the icon inside it, five eighths of the box
+//   --ok-timeline-gap          the space between two events along the line
+//   --ok-timeline-marker-col   the column of the marker, and --ok-timeline-marker-row its row
+//   --ok-timeline-content-col  the column of the title, the time and the description
+//   --ok-timeline-side         the first of the three rows of an event's content: above the line or below
+//   --ok-timeline-line         where the line runs, from the start of the item
+//
+// The markers are discs told apart by their fill (a step of `--ok-fill-*`, or the primary color
+// once the event is done), and the line is the border token. Class names are written out in full,
+// since Tailwind finds classes by reading the source.
 const SIZE = {
-  sm: "[--ok-tl-marker:1rem] [--ok-tl-icon:0.625rem]",
-  default: "[--ok-tl-marker:1.5rem] [--ok-tl-icon:0.875rem]",
-  lg: "[--ok-tl-marker:2rem] [--ok-tl-icon:1.125rem]",
+  sm: "[--ok-timeline-marker:var(--ok-badge-sm)]",
+  default: "[--ok-timeline-marker:var(--ok-badge-lg)]",
+  lg: "[--ok-timeline-marker:var(--ok-avatar-md)]",
 } as const;
 
 type Size = keyof typeof SIZE;
@@ -49,10 +60,11 @@ const AnimatedContext = React.createContext(false);
 // rows: three above the line, the line, three below. An item takes the rows on its side (the
 // title, the time and the description), so the markers of every item sit on one line.
 const ROOT = {
-  vertical: "group/timeline flex min-w-0 flex-col text-sm [--ok-tl-gap:1.5rem]",
+  vertical:
+    "group/timeline ok-text ok-step-sm flex min-w-0 flex-col [--ok-timeline-icon:calc(var(--ok-timeline-marker)*0.625)] [--ok-timeline-gap:var(--ok-space-stack-xl)]",
   horizontal: [
-    "group/timeline -m-1 grid min-w-0 grid-flow-col auto-cols-[minmax(10rem,1fr)] p-1 text-sm",
-    "grid-rows-[auto_auto_auto_auto_auto_auto_auto] overflow-x-auto [--ok-tl-gap:1.5rem]",
+    "group/timeline ok-text ok-step-sm -m-1 grid min-w-0 grid-flow-col auto-cols-[minmax(10rem,1fr)] p-1",
+    "grid-rows-[auto_auto_auto_auto_auto_auto_auto] overflow-x-auto [--ok-timeline-icon:calc(var(--ok-timeline-marker)*0.625)] [--ok-timeline-gap:var(--ok-space-stack-xl)]",
   ].join(" "),
 } as const;
 
@@ -61,54 +73,55 @@ const ROOT = {
 const ITEM = {
   vertical: {
     start: [
-      "grid-cols-[var(--ok-tl-marker)_minmax(0,1fr)]",
-      "[--ok-tl-marker-col:1] [--ok-tl-content-col:2] [--ok-tl-line:calc(var(--ok-tl-marker)/2)]",
+      "grid-cols-[var(--ok-timeline-marker)_minmax(0,1fr)]",
+      "[--ok-timeline-marker-col:1] [--ok-timeline-content-col:2] [--ok-timeline-line:calc(var(--ok-timeline-marker)/2)]",
     ].join(" "),
     end: [
-      "grid-cols-[minmax(0,1fr)_var(--ok-tl-marker)] text-end",
-      "[--ok-tl-marker-col:2] [--ok-tl-content-col:1]",
-      "[--ok-tl-line:calc(100%_-_var(--ok-tl-marker)/2)]",
+      "grid-cols-[minmax(0,1fr)_var(--ok-timeline-marker)] text-end",
+      "[--ok-timeline-marker-col:2] [--ok-timeline-content-col:1]",
+      "[--ok-timeline-line:calc(100%_-_var(--ok-timeline-marker)/2)]",
     ].join(" "),
     alternate: [
-      "grid-cols-[minmax(0,1fr)_var(--ok-tl-marker)_minmax(0,1fr)]",
-      "[--ok-tl-marker-col:2] [--ok-tl-content-col:3] [--ok-tl-line:50%]",
-      "even:text-end even:[--ok-tl-content-col:1]",
+      "grid-cols-[minmax(0,1fr)_var(--ok-timeline-marker)_minmax(0,1fr)]",
+      "[--ok-timeline-marker-col:2] [--ok-timeline-content-col:3] [--ok-timeline-line:50%]",
+      "even:text-end even:[--ok-timeline-content-col:1]",
     ].join(" "),
   },
   horizontal: {
-    start: "[--ok-tl-side:5]",
-    end: "[--ok-tl-side:1]",
-    alternate: "odd:[--ok-tl-side:5] even:[--ok-tl-side:1]",
+    start: "[--ok-timeline-side:5]",
+    end: "[--ok-timeline-side:1]",
+    alternate: "odd:[--ok-timeline-side:5] even:[--ok-timeline-side:1]",
   },
 } as const;
 
 const ITEM_BASE = {
-  vertical: "grid gap-x-3 pb-(--ok-tl-gap) last:pb-0 [--ok-tl-side:1] [--ok-tl-marker-row:1]",
+  vertical:
+    "grid gap-x-3 pb-(--ok-timeline-gap) last:pb-0 [--ok-timeline-side:1] [--ok-timeline-marker-row:1]",
   horizontal:
-    "row-span-7 grid grid-cols-[minmax(0,1fr)] grid-rows-subgrid pe-(--ok-tl-gap) last:pe-0 [--ok-tl-marker-col:1] [--ok-tl-content-col:1] [--ok-tl-marker-row:4]",
+    "row-span-7 grid grid-cols-1 grid-rows-subgrid pe-(--ok-timeline-gap) last:pe-0 [--ok-timeline-marker-col:1] [--ok-timeline-content-col:1] [--ok-timeline-marker-row:4]",
 } as const;
 
 // An item is one tab stop. Its rows and columns are set by the layout above, and anything inside
 // it that is not a part of the timeline (a Collapsible, a row of actions) goes to the content side.
 const ITEM_COMMON = [
-  "group/item ok-text ok-focus-ring relative min-w-0 rounded-(--ok-radius-control) text-sm leading-6 outline-none",
-  "[&>:not([data-slot^='timeline-'])]:col-(--ok-tl-content-col) [&>:not([data-slot^='timeline-'])]:mt-2",
+  "group/item ok-focus-ring relative min-w-0 rounded-(--ok-radius-control) outline-none",
+  "[&>:not([data-slot^='timeline-'])]:col-(--ok-timeline-content-col) [&>:not([data-slot^='timeline-'])]:mt-2",
 ].join(" ");
 
 // The marker is a flat disc, told apart by its fill. With nothing inside it draws a dot; an icon replaces
 // the dot. A vertical marker is centered on the first line of the title.
 const MARKER = [
-  "relative z-1 col-(--ok-tl-marker-col) row-(--ok-tl-marker-row) grid size-(--ok-tl-marker) shrink-0 place-items-center",
-  "rounded-(--ok-radius-avatar) border-2 border-transparent bg-muted text-foreground",
-  "[&_svg]:size-(--ok-tl-icon) empty:after:size-[calc(var(--ok-tl-marker)/3)] empty:after:rounded-(--ok-radius-avatar) empty:after:bg-current",
+  "relative z-(--ok-z-raised) col-(--ok-timeline-marker-col) row-(--ok-timeline-marker-row) grid size-(--ok-timeline-marker) shrink-0 place-items-center",
+  "rounded-(--ok-radius-avatar) bg-(--ok-fill-2) text-foreground",
+  "[&_svg]:size-(--ok-timeline-icon) empty:after:size-[calc(var(--ok-timeline-marker)/3)] empty:after:rounded-(--ok-radius-avatar) empty:after:bg-current",
   "data-complete:bg-primary data-complete:text-primary-foreground",
-  "data-current:bg-foreground/25 data-current:text-foreground",
+  "data-current:bg-(--ok-fill-4) data-current:text-foreground",
   "data-upcoming:text-muted-foreground",
-  "forced-colors:border-[CanvasText] forced-colors:data-complete:bg-[Highlight] forced-colors:data-current:border-[Highlight]",
+  "forced-colors:border-2 forced-colors:border-[CanvasText] forced-colors:data-complete:bg-[Highlight] forced-colors:data-current:border-[Highlight]",
 ].join(" ");
 
 const MARKER_ORIENTATION = {
-  vertical: "self-start mt-[calc((1lh_-_var(--ok-tl-marker))/2)]",
+  vertical: "self-start mt-[calc((1lh_-_var(--ok-timeline-marker))/2)]",
   horizontal: "self-center my-3",
 } as const;
 
@@ -118,22 +131,22 @@ const CONNECTOR =
 
 const CONNECTOR_ORIENTATION = {
   vertical: [
-    "absolute -ms-px w-0.5 start-(--ok-tl-line)",
-    "top-[calc((1lh_-_var(--ok-tl-marker))/2_+_var(--ok-tl-marker)_+_0.25rem)]",
-    "bottom-[calc(0.25rem_-_(1lh_-_var(--ok-tl-marker))/2)]",
+    "absolute -ms-px w-0.5 start-(--ok-timeline-line)",
+    "top-[calc((1lh_-_var(--ok-timeline-marker))/2_+_var(--ok-timeline-marker)_+_0.25rem)]",
+    "bottom-[calc(0.25rem_-_(1lh_-_var(--ok-timeline-marker))/2)]",
   ].join(" "),
   horizontal: [
-    "col-(--ok-tl-marker-col) row-(--ok-tl-marker-row) h-0.5 self-center",
-    "ms-[calc(var(--ok-tl-marker)_+_0.25rem)] -me-[calc(var(--ok-tl-gap)_-_0.25rem)]",
+    "col-(--ok-timeline-marker-col) row-(--ok-timeline-marker-row) h-0.5 self-center",
+    "ms-[calc(var(--ok-timeline-marker)_+_0.25rem)] -me-[calc(var(--ok-timeline-gap)_-_0.25rem)]",
   ].join(" "),
 } as const;
 
 const TITLE =
-  "col-(--ok-tl-content-col) row-(--ok-tl-side) min-w-0 font-medium text-foreground data-upcoming:text-muted-foreground";
+  "col-(--ok-timeline-content-col) row-(--ok-timeline-side) min-w-0 font-medium text-foreground data-upcoming:text-muted-foreground";
 const TIME =
-  "col-(--ok-tl-content-col) row-[calc(var(--ok-tl-side)+1)] min-w-0 text-xs leading-5 tabular-nums text-muted-foreground";
+  "ok-step-xs col-(--ok-timeline-content-col) row-[calc(var(--ok-timeline-side)+1)] min-w-0 tabular-nums text-muted-foreground";
 const DESCRIPTION =
-  "col-(--ok-tl-content-col) row-[calc(var(--ok-tl-side)+2)] mt-1 min-w-0 text-muted-foreground";
+  "col-(--ok-timeline-content-col) row-[calc(var(--ok-timeline-side)+2)] mt-1 min-w-0 text-muted-foreground";
 
 // The entrance: each event rises into place, one after the other, when the timeline scrolls into
 // view. The parts below read these variants from the root.

@@ -17,7 +17,6 @@ import ExampleSizes from "./sizes.ar";
 import ExampleState from "./state.ar";
 import ExampleUseCollapsible from "./use-collapsible.ar";
 import ExampleVariantDefault from "./variant-default.ar";
-import ExampleVariantOutline from "./variant-outline.ar";
 import ExampleVariantSoft from "./variant-soft.ar";
 
 export const examples = {
@@ -38,6 +37,5 @@ export const examples = {
   state: ExampleState,
   "use-collapsible": ExampleUseCollapsible,
   "variant-default": ExampleVariantDefault,
-  "variant-outline": ExampleVariantOutline,
   "variant-soft": ExampleVariantSoft,
 } as const;

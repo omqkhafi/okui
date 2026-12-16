@@ -16,23 +16,31 @@ import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { cn } from "@/lib/utils";
 
-// The padding is two tokens set on the root, so the trigger and the panel agree on it: a size sets
-// the base, and the variant decides how much of it reaches the sides. Class names are written out
-// in full, since Tailwind finds classes by reading the source.
+// Component tokens (rule 13), set on the root by its size, variant and motion, read by the parts:
+//
+//   --ok-collapsible-row   the height of the trigger of one line: a step of the row ladder
+//   --ok-collapsible-pad   the room above and below the text of the trigger
+//   --ok-collapsible-x     the room at each side of the trigger and of the panel: `soft` sets it, where
+//                          the text sits off the edge of the fill; unset (`default`) it is none
+//   --ok-collapsible-ease  the curve the height of the panel travels on
+//   --ok-collapsible-dur   how long it takes
+//
+// The trigger sits on the row ladder (`--ok-row-sm`, `-md`, `-lg`), the same steps as an accordion,
+// a list and a table. The style is flat: `default` has no surface and `soft` a step of fill
+// (`--ok-fill-1`), with no edge and no shadow. Class names are written out in full, since Tailwind
+// finds classes by reading the source.
 const SIZE = {
-  sm: "text-xs [--ok-co-pad:0.5rem]",
-  default: "text-sm [--ok-co-pad:0.75rem]",
-  lg: "text-base [--ok-co-pad:1rem]",
+  sm: "ok-step-xs [--ok-collapsible-row:var(--ok-row-sm)] [--ok-collapsible-pad:var(--ok-space-stack-xs)]",
+  default:
+    "ok-step-sm [--ok-collapsible-row:var(--ok-row-md)] [--ok-collapsible-pad:var(--ok-space-stack-xs)]",
+  lg: "ok-step-base [--ok-collapsible-row:var(--ok-row-lg)] [--ok-collapsible-pad:var(--ok-space-stack-xs)]",
 } as const;
 
 const VARIANT = {
   // No surface: a trigger and a panel in the flow of the page, flush with the text around them.
-  default: "[--ok-co-x:0px] [--ok-co-y:calc(var(--ok-co-pad)*0.75)]",
-  // A 1 px edge around both, like a Card without its fill.
-  outline:
-    "rounded-(--ok-radius-surface) border border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] [--ok-co-x:calc(var(--ok-co-pad)*1.25)] [--ok-co-y:var(--ok-co-pad)]",
-  // A filled surface with no edge, for a panel that sits on a page of its own color.
-  soft: "rounded-(--ok-radius-surface) bg-muted [--ok-co-x:calc(var(--ok-co-pad)*1.25)] [--ok-co-y:var(--ok-co-pad)]",
+  default: "",
+  // A step of fill with no edge, for a panel that sits on a page of its own color.
+  soft: "rounded-(--ok-radius-surface) bg-(--ok-fill-1) [--ok-collapsible-x:var(--ok-space-inset-sm)]",
 } as const;
 
 // How the height travels. `spring` is a soft spring written as a CSS `linear()` curve, with a small
@@ -45,9 +53,10 @@ const VARIANT = {
 // curve joined from a constant would never reach the style sheet.
 const MOTION = {
   spring:
-    "[--ok-co-ease:linear(0,0.059,0.195,0.362,0.528,0.675,0.796,0.889,0.954,0.997,1.023,1.035,1.038,1.036,1.031,1.025,1.018,1.013,1.008,1.004,1.002,1,0.999,0.999,0.999,0.999,0.999,0.999,1)] [--ok-co-dur:600ms]",
-  ease: "[--ok-co-ease:var(--ok-ease-out)] [--ok-co-dur:var(--ok-dur-menu)]",
-  none: "[--ok-co-ease:linear] [--ok-co-dur:0ms]",
+    "[--ok-collapsible-ease:linear(0,0.059,0.195,0.362,0.528,0.675,0.796,0.889,0.954,0.997,1.023,1.035,1.038,1.036,1.031,1.025,1.018,1.013,1.008,1.004,1.002,1,0.999,0.999,0.999,0.999,0.999,0.999,1)] [--ok-collapsible-dur:600ms]",
+  ease: "[--ok-collapsible-ease:var(--ok-ease-out)] [--ok-collapsible-dur:var(--ok-dur-menu)]",
+  // No travel: the panel's transition is switched off where it is drawn (`PANEL`).
+  none: "",
 } as const;
 
 type Variant = keyof typeof VARIANT;
@@ -79,7 +88,7 @@ type CollapsibleProps = Omit<
   "className" | "render"
 > & {
   className?: string;
-  /** `default` has no surface, `outline` an edge, `soft` a fill. */
+  /** `default` has no surface, `soft` a step of fill. */
   variant?: Variant;
   /** Text size and padding of the trigger and the panel. */
   size?: Size;
@@ -174,12 +183,12 @@ type CollapsibleTriggerProps = Omit<
 };
 
 const TRIGGER = [
-  "group/collapsible-trigger ok-text ok-focus-ring flex w-full min-w-0 items-center gap-3 border-0 bg-transparent",
-  "px-(--ok-co-x) py-(--ok-co-y) text-start font-medium text-foreground outline-transparent",
-  "rounded-[inherit] transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "group/collapsible-trigger ok-text ok-focus-ring flex w-full min-w-0 items-center gap-(--ok-space-stack-md) border-0 bg-transparent",
+  "min-h-(--ok-collapsible-row) py-(--ok-collapsible-pad) px-(--ok-collapsible-x,0px)",
+  "text-start font-medium text-foreground outline-transparent rounded-(--ok-radius-surface)",
+  "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "not-data-disabled:cursor-pointer not-data-disabled:hover:text-foreground/80",
-  "group-data-open/collapsible:rounded-b-none",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-(--ok-disabled-opacity)",
 ].join(" ");
 
 /**
@@ -271,7 +280,7 @@ function CollapsibleDescription({ className, ...props }: React.ComponentProps<"s
   return (
     <span
       data-slot="collapsible-description"
-      className={cn("text-xs font-normal text-muted-foreground", className)}
+      className={cn("ok-step-xs font-normal text-muted-foreground", className)}
       {...props}
     />
   );
@@ -289,7 +298,7 @@ type CollapsiblePanelProps = Omit<
 // The panel animates its height from the measured --collapsible-panel-height, so it cannot carry
 // padding of its own: that sits on the content inside. It stays mounted until the close finishes.
 const PANEL =
-  "ok-text h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-(--ok-co-dur) ease-(--ok-co-ease) data-ending-style:h-0 data-ending-style:duration-(--ok-dur-menu) data-ending-style:ease-(--ok-ease-out) data-starting-style:h-0 motion-reduce:transition-none";
+  "ok-text h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-(--ok-collapsible-dur) ease-(--ok-collapsible-ease) data-ending-style:h-0 data-ending-style:duration-(--ok-dur-menu) data-ending-style:ease-(--ok-ease-out) data-starting-style:h-0 group-data-[motion=none]/collapsible:transition-none motion-reduce:transition-none";
 
 /**
  * What the trigger shows and hides. Closed, it leaves the page (and the tab order) after its
@@ -301,7 +310,10 @@ function CollapsiblePanel({ className, children, ...props }: CollapsiblePanelPro
     <CollapsiblePanelPrimitive className={PANEL} {...props}>
       <div
         data-slot="collapsible-content"
-        className={cn("px-(--ok-co-x) pb-(--ok-co-y) text-muted-foreground", className)}
+        className={cn(
+          "pb-(--ok-space-inset-sm) text-muted-foreground px-(--ok-collapsible-x,0px)",
+          className,
+        )}
       >
         {children}
       </div>

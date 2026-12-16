@@ -286,7 +286,7 @@ function TableLayout<T>(props: DataTableViewProps<T> & { density: TableDensity }
           ) : null}
         </TableRow>
         {open ? (
-          <TableRow data-slot="table-detail" className="[--table-row:var(--table-stripe)]!">
+          <TableRow data-slot="table-detail" className="[--ok-table-row:var(--ok-fill-1)]!">
             <TableCell colSpan={span}>{renderDetail!(node.row)}</TableCell>
           </TableRow>
         ) : null}
@@ -302,7 +302,7 @@ function TableLayout<T>(props: DataTableViewProps<T> & { density: TableDensity }
     const firstTotal = columns.findIndex((each) => each.column.aggregate);
     const head = firstTotal === -1 ? columns.length : Math.max(1, firstTotal);
     return (
-      <TableRow key={node.id} data-slot="table-group" className="[--table-row:var(--table-stripe)]">
+      <TableRow key={node.id} data-slot="table-group" className="[--ok-table-row:var(--ok-fill-1)]">
         <TableHead
           scope="rowgroup"
           colSpan={head + Number(selects) + Number(details)}
@@ -353,12 +353,12 @@ function TableLayout<T>(props: DataTableViewProps<T> & { density: TableDensity }
       striped={striped}
       hover={!loading && !vacant && !failed}
       stickyHeader={stickyHeader}
-      containerClassName={maxHeight !== undefined ? "max-h-(--table-max)" : undefined}
+      containerClassName={maxHeight !== undefined ? "max-h-(--ok-table-max)" : undefined}
       style={
         maxHeight === undefined
           ? undefined
           : ({
-              "--table-max": typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
+              "--ok-table-max": typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
             } as React.CSSProperties)
       }
     >
@@ -407,7 +407,7 @@ function TableLayout<T>(props: DataTableViewProps<T> & { density: TableDensity }
       <TableBody
         className={cn(
           "transition-opacity duration-(--ok-dur-hover)",
-          refreshing && !loading && "opacity-60",
+          refreshing && !loading && "opacity-(--ok-disabled-opacity)",
         )}
       >
         {loading ? (
@@ -523,7 +523,7 @@ function CardsLayout<T>(props: DataTableViewProps<T>) {
       <ul
         aria-label={props["aria-label"]}
         aria-busy={refreshing || undefined}
-        className={cn("flex flex-col gap-2", refreshing && "opacity-60")}
+        className={cn("flex flex-col gap-2", refreshing && "opacity-(--ok-disabled-opacity)")}
       >
         {table.nodes.map((node, index) => {
           if (node.kind === "group") {
@@ -554,7 +554,7 @@ function CardsLayout<T>(props: DataTableViewProps<T>) {
               data-row-id={node.id}
               data-state={selects && table.isSelected(node.id) ? "selected" : undefined}
               style={{ marginInlineStart: `${node.depth * 1}rem` }}
-              className="ok-text flex flex-col gap-2 rounded-(--ok-radius-surface) bg-muted/60 p-3 text-sm data-[state=selected]:bg-muted"
+              className="ok-text ok-step-sm flex flex-col gap-2 rounded-(--ok-radius-surface) bg-(--ok-fill-1) p-3 data-[state=selected]:bg-(--ok-fill-3)"
             >
               <div className="flex items-center gap-2">
                 {selects ? <TableRowCheckbox table={table} id={node.id} name={label} /> : null}
@@ -592,16 +592,21 @@ function CardsLayout<T>(props: DataTableViewProps<T>) {
                   />
                 ) : null}
               </div>
-              <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-1">
+              <dl className="flex flex-col gap-1">
                 {table.arranged
                   .filter(({ column }) => column.id !== naming?.id && !column.control)
                   .map(({ column }) => (
-                    <React.Fragment key={column.id}>
+                    <div key={column.id} className="flex items-baseline justify-between gap-4">
                       <dt className="text-muted-foreground">{columnLabel(column)}</dt>
-                      <dd className={cn("text-end", column.type === "number" && "tabular-nums")}>
+                      <dd
+                        className={cn(
+                          "min-w-0 text-end",
+                          column.type === "number" && "tabular-nums",
+                        )}
+                      >
                         {tableCellContent(table, column, node.row, node.id)}
                       </dd>
-                    </React.Fragment>
+                    </div>
                   ))}
               </dl>
               {table.arranged

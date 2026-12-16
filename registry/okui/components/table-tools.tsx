@@ -163,7 +163,7 @@ function FilterBody<T>({ table, column }: ToolProps<T> & { column: TableColumn<T
         {choices.map((choice) => (
           <Label
             key={choice.value}
-            className="flex min-h-8 items-center gap-2 rounded-(--ok-radius-control) px-1.5 font-normal hover:bg-muted"
+            className="flex min-h-(--ok-row-md) items-center gap-2 rounded-(--ok-radius-control) px-1.5 font-normal hover:bg-(--ok-fill-1)"
           >
             <Checkbox value={choice.value} />
             <span className="min-w-0 flex-1 truncate">{choice.label}</span>
@@ -358,7 +358,7 @@ function TableBulkBar<T>({
     <div
       data-slot="table-bulk-bar"
       className={cn(
-        "flex min-h-10 flex-wrap items-center gap-2 rounded-(--ok-radius-control) bg-muted px-3 py-1.5 text-sm",
+        "ok-text ok-step-sm flex min-h-(--ok-control-lg) flex-wrap items-center gap-2 rounded-(--ok-radius-control) bg-(--ok-fill-2) px-3 py-1",
         className,
       )}
     >
@@ -510,7 +510,7 @@ function TableColumnHeader<T>({
       ) : (
         <Button
           variant="ghost"
-          size="sm"
+          size="xs"
           tabIndex={tab}
           className={cn(
             "-mx-2 min-w-0 px-2 font-medium",
@@ -532,7 +532,7 @@ function TableColumnHeader<T>({
             className={sorted === "none" ? "opacity-50" : undefined}
           />
           {order !== -1 && table.sorting.length > 1 ? (
-            <span className="text-xs tabular-nums" aria-hidden="true">
+            <span className="ok-step-xs tabular-nums" aria-hidden="true">
               {order + 1}
             </span>
           ) : null}
@@ -724,7 +724,7 @@ const TableDisclosure = ({
     <Icon
       icon={ChevronDownIcon}
       className={cn(
-        "transition-transform duration-(--ok-dur-hover) motion-reduce:transition-none",
+        "transition-transform duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
         !expanded && "-rotate-90 rtl:rotate-90",
       )}
     />

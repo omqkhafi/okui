@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: "An Accordion shows sections of content from their headings, one at a time or several, in three looks and three sizes, with icons, descriptions, an items shorthand, kept-mounted and find-in-page panels, a controller, and a soft or bouncy spring."
+description: "An Accordion shows sections of content from their headings, one at a time or several, in two looks and three sizes, with icons, descriptions, an items shorthand, kept-mounted and find-in-page panels, a controller, and a soft or bouncy spring."
 kind: component
 group: components
 order: 29
@@ -35,7 +35,7 @@ import {
   AccordionTrigger,
 } from "@/components/okui/accordion";
 
-<Accordion variant="outline" defaultValue={["shipping"]}>
+<Accordion defaultValue={["shipping"]}>
   <AccordionItem value="shipping">
     <AccordionHeader>
       <AccordionTrigger>Shipping</AccordionTrigger>
@@ -57,6 +57,137 @@ Accordion
     └── …
 ```
 
+## Variants {/* #variants */}
+
+Two looks for the same parts: plain rows, or a card for each item. `variant` sets it on the Accordion.
+
+### Bare {/* #variant-bare */}
+
+Plain rows with no line and no surface. The list sits in the flow of the page, flush with the text around it. Use it inside a Card or a page that already has a surface.
+
+<ComponentPreview name="accordion/variant-bare" />
+
+### Cards {/* #variant-cards */}
+
+A card for each item with a gap between them, and the open one takes a fill. It is the look that suits a spring best, since the cards move apart as one opens.
+
+<ComponentPreview name="accordion/variant-cards" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the text and the padding of every trigger and panel together: `sm`, `default` and `lg`.
+
+<ComponentPreview name="accordion/sizes" />
+
+## One at a time {/* #single */}
+
+The default. Opening an item closes the open one, and pressing the open one closes it, so every item can be closed. The value is always an array, even when only one can be open.
+
+<ComponentPreview name="accordion/overview" />
+
+## Several at once {/* #multiple */}
+
+`multiple` lets several items stay open: opening one leaves the others as they are, and each closes on its own.
+
+<ComponentPreview name="accordion/multiple" />
+
+## Always one open {/* #always-open */}
+
+`collapsible={false}` keeps one item open until another replaces it. The open trigger reports `aria-disabled="true"`, because pressing it leaves its panel open. Pair it with `defaultValue` so a panel starts open.
+
+<ComponentPreview name="accordion/always-open" />
+
+## Disabled {/* #disabled */}
+
+`disabled` on an item stops it from opening or closing, and on the accordion stops every item. A disabled trigger stays in the tab order and says `aria-disabled`, so a person can still find it. A disabled `fieldset` around the accordion disables it too.
+
+<ComponentPreview name="accordion/disabled" />
+
+## Icons and descriptions {/* #rich-trigger */}
+
+A trigger can carry an icon before its text, and a title with a line under it. The icon is decoration: the title is the name. `indicatorPosition` moves the chevron to the start.
+
+<ComponentPreview name="accordion/rich-trigger" />
+
+## Items as data {/* #items */}
+
+`items` writes the parts from an array, which is the shortest way to a list of questions. It takes the same props as the parts, as `value`, `title`, `description`, `icon`, `content` and `disabled`.
+
+<ComponentPreview name="accordion/items" />
+
+## Heading level {/* #heading-level */}
+
+Every trigger is in a heading, `h3` by default. `as` on `AccordionHeader` sets the level so the accordion fits the outline of the page: under an `h2` use `h3`, under an `h3` use `h4`.
+
+<ComponentPreview name="accordion/heading-level" />
+
+## Controlled {/* #controlled */}
+
+Pass `value` and update it in `onValueChange`. `details.reason` is `trigger-press` for a press, `find-in-page` for the browser's find, and `imperative` for a controller. Call `details.cancel()` to stop a change: here the security item asks before it closes. An item's `onOpenChange` runs first, including for the item that would close when another opens, and canceling any one cancels the whole change.
+
+<ComponentPreview name="accordion/controlled" />
+
+## From anywhere {/* #controller */}
+
+A controller opens, closes and toggles items from a button elsewhere: one item, all of them, or none, and it can move focus to a trigger. A change from a controller is not a press, so it makes no feedback sound.
+
+<ComponentPreview name="accordion/controller" />
+
+## Keep mounted {/* #keep-mounted */}
+
+A panel leaves the page when it closes, so Tab skips its contents. `keepMounted` keeps it in the page, hidden, so a field keeps what was typed in it. Write a message, open Formatting, then come back. `keepMounted` on the accordion applies to every panel, and on one panel to that panel.
+
+<ComponentPreview name="accordion/keep-mounted" />
+
+## Find in page {/* #find-in-page */}
+
+`hiddenUntilFound` keeps closed panels in the page, so the browser's Find, and a link to text inside one, open it. A match opens without an animation so it is visible at once. Leave the sections closed and search this page for "pineapple".
+
+<ComponentPreview name="accordion/find-in-page" />
+
+## Motion {/* #motion */}
+
+`motion` sets how the height of a panel travels, and with it every item below it. `spring` (the default) is a soft spring that overshoots by about 4% and settles in half a second. `bouncy` is a heavier one that overshoots by about 12% and rocks back once. `ease` is the standard ease-out over the menu duration, and `none` shows and hides at once. A closing panel always uses the quick ease-out, since a spring has nothing to overshoot on the way to zero. Under reduced motion there is no travel at all.
+
+<ComponentPreview name="accordion/motion" />
+
+## Bouncy list {/* #bouncy */}
+
+A weighted, bouncy list: one section open at a time, a card for each, the open one filled, and a heavy spring that rocks the sections below it. It is `variant="cards"` with `motion="bouncy"` and icons. The springs are CSS `linear()` curves, so they are plain transitions: a panel is removed when its transition ends, and nothing waits on script.
+
+<ComponentPreview name="accordion/bouncy" />
+
+## In context {/* #context */}
+
+### In a card {/* #settings */}
+
+The default look inside a Card, where the rows are all the accordion adds. `multiple` lets a person open several groups at once.
+
+<ComponentPreview name="accordion/settings" />
+
+### Nested {/* #nested */}
+
+An accordion inside the panel of another. Each has its own value, so opening one never closes the other. Set the heading level of the inner one a step deeper.
+
+<ComponentPreview name="accordion/nested" />
+
+## Accessibility {/* #accessibility */}
+
+- It follows the WAI-ARIA accordion pattern. Every trigger is a `button` in a heading, with `aria-expanded`, and its panel is a `region` named by that trigger. These are tested in UI SDK, in React, Vue and web components.
+- Tab moves through every trigger in order, disabled ones included. Enter and Space open and close the focused one, and focus stays on it. Tab moves from an open trigger into its panel. Arrow keys, Home and End do nothing: the pattern no longer asks for them, and a screen reader's heading navigation already reaches each trigger.
+- Pick the heading level to fit the page: `as` on `AccordionHeader`. A trigger outside the page's outline confuses heading navigation.
+- A disabled item keeps its trigger in the tab order with `aria-disabled="true"`. With `collapsible={false}` the open trigger reports it too, because pressing it does nothing.
+- The text of the trigger is its name. The icon and the default chevron are `aria-hidden`.
+- A closed panel is out of the page, so a screen reader does not read it. `keepMounted` keeps it in the page but hidden, and `hiddenUntilFound` keeps it findable.
+- Opening and closing make sounds through the feedback seam, `open` and `close`, only for a person's press. A controller, a restored state or a canceled change makes none.
+- Reduced motion opens and closes every panel at once, whatever `motion` is, and the chevron turns at once.
+
+## RTL {/* #rtl */}
+
+- The trigger text is `text-start`, and the chevron sits on the end side. `indicatorPosition="start"` puts it at the start, which is the right side in right-to-left, and an icon comes before the text on the start side.
+- The chevron points down and turns half a turn, so it has no direction to mirror.
+- The padding is the same on both sides, and the panel content follows the page direction.
+
 ## API reference {/* #api */}
 
 ### Accordion {/* #api-accordion */}
@@ -65,7 +196,7 @@ Accordion
 
 | Prop               | Type                                       | Default     | Description                                                                                                                            |
 | ------------------ | ------------------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`          | `"bare" \| "outline" \| "cards"`           | `"bare"`    | Plain rows, one edge around the set, or a card for each item.                                                                          |
+| `variant`          | `"bare" \| "cards"`                        | `"bare"`    | Plain rows, or a card for each item.                                                                                                   |
 | `size`             | `"sm" \| "default" \| "lg"`                | `"default"` | The text size and the padding of every trigger and panel.                                                                              |
 | `motion`           | `"spring" \| "bouncy" \| "ease" \| "none"` | `"spring"`  | How the height of a panel travels, and with it the items below. A closing panel always uses the quick ease-out.                        |
 | `items`            | `AccordionItemData[]`                      | none        | The items as data, rendered in place of `children`.                                                                                    |
@@ -196,142 +327,21 @@ const [controller] = useState(createAccordionController);
 </Accordion>;
 ```
 
-## Variants {/* #variants */}
+### Tokens {/* #api-tokens */}
 
-Three looks for the same parts: plain rows, one edge around the set, or a card for each item. `variant` sets it on the Accordion.
+The root sets these by `size`, `variant` and `motion`; the parts read them. Set one with a class on the root, `className="[--ok-accordion-row:3rem]"`.
 
-### Bare {/* #variant-default */}
+<PropsTable>
 
-Plain rows with no line and no surface. The list sits in the flow of the page, flush with the text around it. Use it inside a Card or a page that already has a surface.
+| Token                 | Set by    | Description                                                                 |
+| --------------------- | --------- | --------------------------------------------------------------------------- |
+| `--ok-accordion-row`  | `size`    | The height of a one-line trigger: a step of the row ladder.                 |
+| `--ok-accordion-pad`  | `size`    | The room above and below the text of the trigger.                           |
+| `--ok-accordion-x`    | `variant` | The room at each side of a trigger and a panel in `cards`; `bare` has none. |
+| `--ok-accordion-ease` | `motion`  | The curve the height of the panel travels on.                               |
+| `--ok-accordion-dur`  | `motion`  | How long it takes.                                                          |
 
-<ComponentPreview name="accordion/variant-default" />
-
-### Outline {/* #variant-outline */}
-
-One edge around the whole set, with a line between items and the radius of a surface.
-
-<ComponentPreview name="accordion/variant-outline" />
-
-### Cards {/* #variant-cards */}
-
-A card for each item with a gap between them, and the open one takes a fill. It is the look that suits a spring best, since the cards move apart as one opens.
-
-<ComponentPreview name="accordion/variant-cards" />
-
-## Sizes {/* #sizes */}
-
-`size` sets the text and the padding of every trigger and panel together: `sm`, `default` and `lg`.
-
-<ComponentPreview name="accordion/sizes" />
-
-## One at a time {/* #single */}
-
-The default. Opening an item closes the open one, and pressing the open one closes it, so every item can be closed. The value is always an array, even when only one can be open.
-
-<ComponentPreview name="accordion/overview" />
-
-## Several at once {/* #multiple */}
-
-`multiple` lets several items stay open: opening one leaves the others as they are, and each closes on its own.
-
-<ComponentPreview name="accordion/multiple" />
-
-## Always one open {/* #always-open */}
-
-`collapsible={false}` keeps one item open until another replaces it. The open trigger reports `aria-disabled="true"`, because pressing it leaves its panel open. Pair it with `defaultValue` so a panel starts open.
-
-<ComponentPreview name="accordion/always-open" />
-
-## Disabled {/* #disabled */}
-
-`disabled` on an item stops it from opening or closing, and on the accordion stops every item. A disabled trigger stays in the tab order and says `aria-disabled`, so a person can still find it. A disabled `fieldset` around the accordion disables it too.
-
-<ComponentPreview name="accordion/disabled" />
-
-## Icons and descriptions {/* #rich-trigger */}
-
-A trigger can carry an icon before its text, and a title with a line under it. The icon is decoration: the title is the name. `indicatorPosition` moves the chevron to the start.
-
-<ComponentPreview name="accordion/rich-trigger" />
-
-## Items as data {/* #items */}
-
-`items` writes the parts from an array, which is the shortest way to a list of questions. It takes the same props as the parts, as `value`, `title`, `description`, `icon`, `content` and `disabled`.
-
-<ComponentPreview name="accordion/items" />
-
-## Heading level {/* #heading-level */}
-
-Every trigger is in a heading, `h3` by default. `as` on `AccordionHeader` sets the level so the accordion fits the outline of the page: under an `h2` use `h3`, under an `h3` use `h4`.
-
-<ComponentPreview name="accordion/heading-level" />
-
-## Controlled {/* #controlled */}
-
-Pass `value` and update it in `onValueChange`. `details.reason` is `trigger-press` for a press, `find-in-page` for the browser's find, and `imperative` for a controller. Call `details.cancel()` to stop a change: here the security item asks before it closes. An item's `onOpenChange` runs first, including for the item that would close when another opens, and canceling any one cancels the whole change.
-
-<ComponentPreview name="accordion/controlled" />
-
-## From anywhere {/* #controller */}
-
-A controller opens, closes and toggles items from a button elsewhere: one item, all of them, or none, and it can move focus to a trigger. A change from a controller is not a press, so it makes no feedback sound.
-
-<ComponentPreview name="accordion/controller" />
-
-## Keep mounted {/* #keep-mounted */}
-
-A panel leaves the page when it closes, so Tab skips its contents. `keepMounted` keeps it in the page, hidden, so a field keeps what was typed in it. Write a message, open Formatting, then come back. `keepMounted` on the accordion applies to every panel, and on one panel to that panel.
-
-<ComponentPreview name="accordion/keep-mounted" />
-
-## Find in page {/* #find-in-page */}
-
-`hiddenUntilFound` keeps closed panels in the page, so the browser's Find, and a link to text inside one, open it. A match opens without an animation so it is visible at once. Leave the sections closed and search this page for "pineapple".
-
-<ComponentPreview name="accordion/find-in-page" />
-
-## Motion {/* #motion */}
-
-`motion` sets how the height of a panel travels, and with it every item below it. `spring` (the default) is a soft spring that overshoots by about 4% and settles in half a second. `bouncy` is a heavier one that overshoots by about 12% and rocks back once. `ease` is the standard ease-out over the menu duration, and `none` shows and hides at once. A closing panel always uses the quick ease-out, since a spring has nothing to overshoot on the way to zero. Under reduced motion there is no travel at all.
-
-<ComponentPreview name="accordion/motion" />
-
-## Bouncy list {/* #bouncy */}
-
-A weighted, bouncy list: one section open at a time, a card for each, the open one filled, and a heavy spring that rocks the sections below it. It is `variant="cards"` with `motion="bouncy"` and icons. The springs are CSS `linear()` curves, so they are plain transitions: a panel is removed when its transition ends, and nothing waits on script.
-
-<ComponentPreview name="accordion/bouncy" />
-
-## In context {/* #context */}
-
-### In a card {/* #settings */}
-
-The default look inside a Card, where the rows are all the accordion adds. `multiple` lets a person open several groups at once.
-
-<ComponentPreview name="accordion/settings" />
-
-### Nested {/* #nested */}
-
-An accordion inside the panel of another. Each has its own value, so opening one never closes the other. Set the heading level of the inner one a step deeper.
-
-<ComponentPreview name="accordion/nested" />
-
-## Accessibility {/* #accessibility */}
-
-- It follows the WAI-ARIA accordion pattern. Every trigger is a `button` in a heading, with `aria-expanded`, and its panel is a `region` named by that trigger. These are tested in UI SDK, in React, Vue and web components.
-- Tab moves through every trigger in order, disabled ones included. Enter and Space open and close the focused one, and focus stays on it. Tab moves from an open trigger into its panel. Arrow keys, Home and End do nothing: the pattern no longer asks for them, and a screen reader's heading navigation already reaches each trigger.
-- Pick the heading level to fit the page: `as` on `AccordionHeader`. A trigger outside the page's outline confuses heading navigation.
-- A disabled item keeps its trigger in the tab order with `aria-disabled="true"`. With `collapsible={false}` the open trigger reports it too, because pressing it does nothing.
-- The text of the trigger is its name. The icon and the default chevron are `aria-hidden`.
-- A closed panel is out of the page, so a screen reader does not read it. `keepMounted` keeps it in the page but hidden, and `hiddenUntilFound` keeps it findable.
-- Opening and closing make sounds through the feedback seam, `open` and `close`, only for a person's press. A controller, a restored state or a canceled change makes none.
-- Reduced motion opens and closes every panel at once, whatever `motion` is, and the chevron turns at once.
-
-## RTL {/* #rtl */}
-
-- The trigger text is `text-start`, and the chevron sits on the end side. `indicatorPosition="start"` puts it at the start, which is the right side in right-to-left, and an icon comes before the text on the start side.
-- The chevron points down and turns half a turn, so it has no direction to mirror.
-- The padding is the same on both sides, and the panel content follows the page direction.
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

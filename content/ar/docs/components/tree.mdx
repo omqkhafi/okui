@@ -70,96 +70,6 @@ import {
 </Tree>;
 ```
 
-## مرجع الواجهة {/* #api */}
-
-### Tree {/* #api-tree */}
-
-خصائص Tree. ويأخذ أيضًا خيارات الشجرة في UI SDK المذكورة هنا، وخصائص `div`.
-
-<PropsTable>
-
-| Prop                    | Type                                              | Default                   | Description                                                                                                                  |
-| ----------------------- | ------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `items`                 | `TreeNode[]`                                      | بلا                       | العناصر بيانات: لكل منها `value` و`label` و`children` إن كان فرعًا. ترسم الصفوف إن لم يكن هناك أبناء، وتعطي الشجرة شكلها كله. |
-| `paths`                 | `string[]`                                        | بلا                       | عناصر من مسارات ملفات: يصير كل مجلد فرعًا وتأتي المجلدات أولًا. والمسار المنتهي بـ `/` مجلد فارغ.                              |
-| `mode`                  | `"single" \| "multiple" \| "none"`                | `"single"`                | كم صفًّا يمكن تحديده.                                                                                                          |
-| `value`, `defaultValue` | `string \| null`, or `string[]` with `multiple`   | بلا                       | القيمة المحددة، متحكَّمًا بها أو عند البداية.                                                                                   |
-| `onValueChange`         | `(value, details) => void`                        | بلا                       | تعمل حين يريد التحديد أن يتغير. و`details.reason` تقول لماذا، و`details.cancel()` توقفه.                                     |
-| `activation`            | `"manual" \| "automatic"`                         | `"manual"`                | مع صف واحد قابل للتحديد: هل يحدّده انتقال التركيز. اليدوي ينتظر Enter أو Space أو ضغطة.                                       |
-| `expanded`              | `string[]`                                        | بلا                       | الفروع المفتوحة، متحكَّمًا بها. و`defaultExpanded` تضبطها عند البداية، وتُضاف إليها أسلاف `current`.                             |
-| `onExpandedChange`      | `(expanded, details) => void`                     | بلا                       | تعمل حين تريد الفروع أن تُفتح أو تُغلق.                                                                                        |
-| `expandOnPress`         | `boolean`                                         | `true`                    | هل يفتح الضغط على صف الفرع أو يغلقه. وسهمه يفعل ذلك دائمًا.                                                                   |
-| `checkable`             | `boolean`                                         | `false`                   | يعطي كل صف مربع اختيار منفصلًا عن التحديد.                                                                                    |
-| `checked`               | `string[]`                                        | بلا                       | القيم المؤشَّر عليها كما يذكرها `checkStrategy`. و`defaultChecked` تضبطها عند البداية، ويقوم الفرع مقام كل ما فيه.             |
-| `onCheckedChange`       | `(checked, details) => void`                      | بلا                       | تعمل حين تريد مربعات الاختيار أن تتغير.                                                                                      |
-| `checkStrategy`         | `"leaf" \| "trunk" \| "branch" \| "independent"`  | `"leaf"`                  | أي الصفوف تسمّيها قائمة المؤشَّر عليها. و`independent` بلا تتابع.                                                               |
-| `onAction`              | `(value, details) => unknown`                     | بلا                       | تعمل حين يُضغط الصف أو يُضغط Enter عليه، بمعزل عن تحديده. أعد Promise ليُعلَّم الصف معلّقًا حتى تنتهي.                              |
-| `pendingAnnouncement`   | `string`                                          | «جارٍ التحميل» بلغة الصفحة | ما يسمعه قارئ الشاشة حين يبقى إجراء معلّقًا ثانية.                                                                             |
-| `loadChildren`          | `(value, { signal }) => void \| Promise<unknown>` | بلا                       | تحمّل أبناء الفرع أول مرة يُفتح وهو بلا أبناء.                                                                                 |
-| `current`               | `string \| null`                                  | بلا                       | صف الصفحة الحالية: `aria-current="page"` وأول محطة تبويب وتُفتح أسلافه.                                                       |
-| `onHighlight`           | `(value, { index }) => void`                      | بلا                       | تعمل حين تنقل لوحة المفاتيح التركيز إلى صف، مع موضعه بين الصفوف الظاهرة. وهنا تمرّر القائمة الافتراضية الصف إلى المجال.       |
-| `disabled`              | `boolean`                                         | `false`                   | يعطّل كل الصفوف. وتبقى قابلة للتركيز ما لم تكن `focusableWhenDisabled` تساوي `false`.                                         |
-| `focusableWhenDisabled` | `boolean`                                         | `true`                    | هل تأخذ الصفوف المعطّلة التركيز، فيجدها قارئ الشاشة.                                                                          |
-| `keepMounted`           | `boolean`                                         | `false`                   | يُبقي مجموعات الفروع المغلقة في الصفحة، مخفية.                                                                                |
-| `hiddenUntilFound`      | `boolean`                                         | `false`                   | يُبقيها `hidden="until-found"` فيطابق بحث المتصفح في الصفحة نصها ويفتحها.                                                     |
-| `announcement`          | `(change) => string \| null`                      | بلغة الصفحة               | ما يسمعه قارئ الشاشة حين يُفتح فرع أو يُغلق أو يبدأ التحميل أو يفشل.                                                           |
-| `controller`            | `TreeController`                                  | بلا                       | يقود الشجرة من أي مكان. أنشئ واحدًا بـ `createTreeController()`.                                                              |
-| `size`                  | `"sm" \| "default" \| "lg"`                       | `"default"`               | ارتفاع الصف وأيقوناته ومسافة المستوى البادئة.                                                                                |
-| `guides`                | `boolean`                                         | `false`                   | يرسم خطًا على طول كل فرع مفتوح، عند سهم أبيه.                                                                                 |
-| `icons`                 | `boolean`                                         | `false`                   | مع `items` أو `paths`: مجلد للفرع وملف للورقة، ما لم يأتِ العنصر بـ `icon` خاصة به.                                           |
-| `className`             | `string`                                          | بلا                       | يُضاف إلى الجذر.                                                                                                              |
-| `children`              | `ReactNode`                                       | صفوف `items`              | تخطيطك الخاص، من الأجزاء أدناه.                                                                                              |
-
-</PropsTable>
-
-### العناصر {/* #api-items */}
-
-كل كائن في `items` هو `TreeNode`: بيانات شجرة UI SDK، وما يرسمه OKUI بها.
-
-<PropsTable>
-
-| Field      | Type         | Description                                                               |
-| ---------- | ------------ | ------------------------------------------------------------------------- |
-| `value`    | `string`     | يعرّف الصف. فريدة في الشجرة، وهي ما تسرده `value` و`expanded` و`checked`.  |
-| `label`    | `string`     | نص الصف، وما يطابقه البحث بالكتابة.                                       |
-| `children` | `TreeNode[]` | تجعله فرعًا. والمصفوفة الفارغة فرع تُحمَّل أبناؤه عند فتحه أول مرة.           |
-| `disabled` | `boolean`    | لا يمكن تحديد الصف ولا الاختيار فيه ولا فتحه ولا تشغيله. ويحتفظ بالتركيز. |
-| `href`     | `string`     | يجعل الصف رابطًا إلى هذا العنوان.                                          |
-| `icon`     | `ReactNode`  | أيقونة قبل النص. وهي زينة: النص هو الاسم.                                 |
-| `openIcon` | `ReactNode`  | أيقونة الفرع وهو مفتوح.                                                   |
-| `end`      | `ReactNode`  | شيء في نهاية الصف، كعدّاد.                                                 |
-
-</PropsTable>
-
-### الأجزاء {/* #api-parts */}
-
-<PropsTable>
-
-| Part                | Takes                                          | What it is                                                                                                               |
-| ------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `TreeItem`          | `value`, `branch`, `disabled`, `label`         | صف وكل ما تحته. و`branch` تصنع فرعًا تُحمَّل أبناؤه لاحقًا. و`label` النص الذي يطابقه البحث بالكتابة حين لا تكون التسمية نصًّا. |
-| `TreeItemLabel`     | `leafSpace`, `render`, `className`             | الصف: يسمّي العنصر. يحفظ مكان السهم في صف ليس فرعًا، ويُظهر مؤشر دوران في نهايته ما دام إجراء معلّقًا.                        |
-| `TreeItemIndicator` | `className`, `children`                        | السهم. وفي أثناء تحميل الفرع يصير مؤشر دوران، وبعد تحميل فاشل سهم إعادة محاولة. ودالة من حالة العنصر تستبدله.            |
-| `TreeItemCheckbox`  | `className`                                    | شكل مربع الاختيار مع `checkable`: مؤشَّر أو غير مؤشَّر أو وسطي.                                                              |
-| `TreeItemIcon`      | `icon`, `openIcon`                             | أيقونة في صف. ومع `openIcon` تتبدل حين يُفتح الفرع.                                                                       |
-| `TreeItemText`      | `className`                                    | نص الصف، يُقطع بثلاث نقاط إن طال.                                                                                         |
-| `TreeGroup`         | `keepMounted`, `hiddenUntilFound`, `className` | أبناء الفرع. وهي في الصفحة ما دام الفرع مفتوحًا وما دامت تتحرك مغلقة.                                                     |
-| `TreeItems`         | `items`                                        | يرسم عناصر البيانات صفوفًا. تستعمله الشجرة لـ `items` و`paths`؛ وهو متاح لتخطيط يُبقي صفوف OKUI.                           |
-
-</PropsTable>
-
-ويأخذ كل جزء أيضًا خصائص جزء UI SDK الذي بُني عليه، ويأخذ `TreeItemLabel` و`TreeItemIndicator` أبناءً هم دالة من حالة العنصر: `expanded` و`selected` و`checked` و`disabled` و`branch` و`level` و`current` و`loading` و`failed` و`pending`.
-
-### المتحكِّم والمساعدات {/* #api-controller */}
-
-ينشئ `createTreeController()` متحكِّمًا تمرّره بوصفه `controller`. يفتح الفروع ويغلقها (`expand` و`collapse` و`toggle` و`expandAll` و`collapseAll` و`setExpanded`)، ويغيّر التحديد والتأشير (`setValue` و`setChecked`)، ويقرؤهما (`getValue` و`getChecked` و`getExpanded` و`isExpanded` و`checkedState`)، وينقل التركيز (`focus`، و`reveal` التي تفتح أسلاف الصف وتمرّره إلى المجال وتركّز عليه). والاستدعاء الذي تلغيه دالة التغيير يعيد `false`.
-
-وتصدّر الوحدة أيضًا `treeFromPaths(paths)`، وهي البيانات التي ترسمها `paths`، و`visibleTreeRows(items, expanded)`، وهي الفروع المفتوحة مسطّحة صفوفًا لقائمة افتراضية، و`treeCheckedStates` و`toggleTreeChecked` اللتين تحسبان حالات التأشير الثلاث للشجرة: مؤشَّر وغير مؤشَّر ووسطي.
-
-### التنسيق {/* #api-styling */}
-
-يضبط الجذر `--ok-tree-row`، ارتفاع الصف، و`--ok-tree-icon`، حجم الأيقونة، و`--ok-tree-indent`، مسافة المستوى؛ والحجم يضبطها، ويمكن لصنف على الجذر أن يغيّر واحدة، `className="[--ok-tree-indent:2rem]"`. ويضبط UI SDK المتغير `--tree-level` على كل صف، وهو ما يقرؤه حشو الصف، و`--tree-group-height` على المجموعة وهي تتحرك. ونسّق الحالة من سمات البيانات في التسمية: `data-selected` و`data-current` و`data-expanded` و`data-disabled` و`data-loading` و`data-failed` و`data-pending`. ولكل جزء `data-slot`، مثل `tree-label`. ويأخذ الصف انحناء عنصر تحكم، فيصله إعداد الشكل في السمة.
-
 ## نظرة عامة {/* #overview */}
 
 مرّر `items` فترسم الشجرة الصفوف. والضغط على فرع يفتحه أو يغلقه، والضغط على ورقة يحدّدها، و`defaultExpanded` و`defaultValue` تضبطان نقطة البداية.
@@ -299,6 +209,96 @@ Ctrl أو Cmd مع نقرة يضيف صفًّا واحدًا، وShift يمدّ�
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 لا شيء تضبطه. في صفحة من اليمين إلى اليسار تنمو المسافة البادئة من اليمين، ويدور السهم إلى الجهة الأخرى، وتقع الخطوط الإرشادية عند اليمين، وتتبادل المفاتيح: السهم الأيمن يغلق الفرع والأيسر يفتحه.
+
+## مرجع الواجهة {/* #api */}
+
+### Tree {/* #api-tree */}
+
+خصائص Tree. ويأخذ أيضًا خيارات الشجرة في UI SDK المذكورة هنا، وخصائص `div`.
+
+<PropsTable>
+
+| Prop                    | Type                                              | Default                   | Description                                                                                                                  |
+| ----------------------- | ------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `items`                 | `TreeNode[]`                                      | بلا                       | العناصر بيانات: لكل منها `value` و`label` و`children` إن كان فرعًا. ترسم الصفوف إن لم يكن هناك أبناء، وتعطي الشجرة شكلها كله. |
+| `paths`                 | `string[]`                                        | بلا                       | عناصر من مسارات ملفات: يصير كل مجلد فرعًا وتأتي المجلدات أولًا. والمسار المنتهي بـ `/` مجلد فارغ.                              |
+| `mode`                  | `"single" \| "multiple" \| "none"`                | `"single"`                | كم صفًّا يمكن تحديده.                                                                                                          |
+| `value`, `defaultValue` | `string \| null`, or `string[]` with `multiple`   | بلا                       | القيمة المحددة، متحكَّمًا بها أو عند البداية.                                                                                   |
+| `onValueChange`         | `(value, details) => void`                        | بلا                       | تعمل حين يريد التحديد أن يتغير. و`details.reason` تقول لماذا، و`details.cancel()` توقفه.                                     |
+| `activation`            | `"manual" \| "automatic"`                         | `"manual"`                | مع صف واحد قابل للتحديد: هل يحدّده انتقال التركيز. اليدوي ينتظر Enter أو Space أو ضغطة.                                       |
+| `expanded`              | `string[]`                                        | بلا                       | الفروع المفتوحة، متحكَّمًا بها. و`defaultExpanded` تضبطها عند البداية، وتُضاف إليها أسلاف `current`.                             |
+| `onExpandedChange`      | `(expanded, details) => void`                     | بلا                       | تعمل حين تريد الفروع أن تُفتح أو تُغلق.                                                                                        |
+| `expandOnPress`         | `boolean`                                         | `true`                    | هل يفتح الضغط على صف الفرع أو يغلقه. وسهمه يفعل ذلك دائمًا.                                                                   |
+| `checkable`             | `boolean`                                         | `false`                   | يعطي كل صف مربع اختيار منفصلًا عن التحديد.                                                                                    |
+| `checked`               | `string[]`                                        | بلا                       | القيم المؤشَّر عليها كما يذكرها `checkStrategy`. و`defaultChecked` تضبطها عند البداية، ويقوم الفرع مقام كل ما فيه.             |
+| `onCheckedChange`       | `(checked, details) => void`                      | بلا                       | تعمل حين تريد مربعات الاختيار أن تتغير.                                                                                      |
+| `checkStrategy`         | `"leaf" \| "trunk" \| "branch" \| "independent"`  | `"leaf"`                  | أي الصفوف تسمّيها قائمة المؤشَّر عليها. و`independent` بلا تتابع.                                                               |
+| `onAction`              | `(value, details) => unknown`                     | بلا                       | تعمل حين يُضغط الصف أو يُضغط Enter عليه، بمعزل عن تحديده. أعد Promise ليُعلَّم الصف معلّقًا حتى تنتهي.                              |
+| `pendingAnnouncement`   | `string`                                          | «جارٍ التحميل» بلغة الصفحة | ما يسمعه قارئ الشاشة حين يبقى إجراء معلّقًا ثانية.                                                                             |
+| `loadChildren`          | `(value, { signal }) => void \| Promise<unknown>` | بلا                       | تحمّل أبناء الفرع أول مرة يُفتح وهو بلا أبناء.                                                                                 |
+| `current`               | `string \| null`                                  | بلا                       | صف الصفحة الحالية: `aria-current="page"` وأول محطة تبويب وتُفتح أسلافه.                                                       |
+| `onHighlight`           | `(value, { index }) => void`                      | بلا                       | تعمل حين تنقل لوحة المفاتيح التركيز إلى صف، مع موضعه بين الصفوف الظاهرة. وهنا تمرّر القائمة الافتراضية الصف إلى المجال.       |
+| `disabled`              | `boolean`                                         | `false`                   | يعطّل كل الصفوف. وتبقى قابلة للتركيز ما لم تكن `focusableWhenDisabled` تساوي `false`.                                         |
+| `focusableWhenDisabled` | `boolean`                                         | `true`                    | هل تأخذ الصفوف المعطّلة التركيز، فيجدها قارئ الشاشة.                                                                          |
+| `keepMounted`           | `boolean`                                         | `false`                   | يُبقي مجموعات الفروع المغلقة في الصفحة، مخفية.                                                                                |
+| `hiddenUntilFound`      | `boolean`                                         | `false`                   | يُبقيها `hidden="until-found"` فيطابق بحث المتصفح في الصفحة نصها ويفتحها.                                                     |
+| `announcement`          | `(change) => string \| null`                      | بلغة الصفحة               | ما يسمعه قارئ الشاشة حين يُفتح فرع أو يُغلق أو يبدأ التحميل أو يفشل.                                                           |
+| `controller`            | `TreeController`                                  | بلا                       | يقود الشجرة من أي مكان. أنشئ واحدًا بـ `createTreeController()`.                                                              |
+| `size`                  | `"sm" \| "default" \| "lg"`                       | `"default"`               | ارتفاع الصف وأيقوناته ومسافة المستوى البادئة.                                                                                |
+| `guides`                | `boolean`                                         | `false`                   | يرسم خطًا على طول كل فرع مفتوح، عند سهم أبيه.                                                                                 |
+| `icons`                 | `boolean`                                         | `false`                   | مع `items` أو `paths`: مجلد للفرع وملف للورقة، ما لم يأتِ العنصر بـ `icon` خاصة به.                                           |
+| `className`             | `string`                                          | بلا                       | يُضاف إلى الجذر.                                                                                                              |
+| `children`              | `ReactNode`                                       | صفوف `items`              | تخطيطك الخاص، من الأجزاء أدناه.                                                                                              |
+
+</PropsTable>
+
+### العناصر {/* #api-items */}
+
+كل كائن في `items` هو `TreeNode`: بيانات شجرة UI SDK، وما يرسمه OKUI بها.
+
+<PropsTable>
+
+| Field      | Type         | Description                                                               |
+| ---------- | ------------ | ------------------------------------------------------------------------- |
+| `value`    | `string`     | يعرّف الصف. فريدة في الشجرة، وهي ما تسرده `value` و`expanded` و`checked`.  |
+| `label`    | `string`     | نص الصف، وما يطابقه البحث بالكتابة.                                       |
+| `children` | `TreeNode[]` | تجعله فرعًا. والمصفوفة الفارغة فرع تُحمَّل أبناؤه عند فتحه أول مرة.           |
+| `disabled` | `boolean`    | لا يمكن تحديد الصف ولا الاختيار فيه ولا فتحه ولا تشغيله. ويحتفظ بالتركيز. |
+| `href`     | `string`     | يجعل الصف رابطًا إلى هذا العنوان.                                          |
+| `icon`     | `ReactNode`  | أيقونة قبل النص. وهي زينة: النص هو الاسم.                                 |
+| `openIcon` | `ReactNode`  | أيقونة الفرع وهو مفتوح.                                                   |
+| `end`      | `ReactNode`  | شيء في نهاية الصف، كعدّاد.                                                 |
+
+</PropsTable>
+
+### الأجزاء {/* #api-parts */}
+
+<PropsTable>
+
+| Part                | Takes                                          | What it is                                                                                                               |
+| ------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `TreeItem`          | `value`, `branch`, `disabled`, `label`         | صف وكل ما تحته. و`branch` تصنع فرعًا تُحمَّل أبناؤه لاحقًا. و`label` النص الذي يطابقه البحث بالكتابة حين لا تكون التسمية نصًّا. |
+| `TreeItemLabel`     | `leafSpace`, `render`, `className`             | الصف: يسمّي العنصر. يحفظ مكان السهم في صف ليس فرعًا، ويُظهر مؤشر دوران في نهايته ما دام إجراء معلّقًا.                        |
+| `TreeItemIndicator` | `className`, `children`                        | السهم. وفي أثناء تحميل الفرع يصير مؤشر دوران، وبعد تحميل فاشل سهم إعادة محاولة. ودالة من حالة العنصر تستبدله.            |
+| `TreeItemCheckbox`  | `className`                                    | شكل مربع الاختيار مع `checkable`: مؤشَّر أو غير مؤشَّر أو وسطي.                                                              |
+| `TreeItemIcon`      | `icon`, `openIcon`                             | أيقونة في صف. ومع `openIcon` تتبدل حين يُفتح الفرع.                                                                       |
+| `TreeItemText`      | `className`                                    | نص الصف، يُقطع بثلاث نقاط إن طال.                                                                                         |
+| `TreeGroup`         | `keepMounted`, `hiddenUntilFound`, `className` | أبناء الفرع. وهي في الصفحة ما دام الفرع مفتوحًا وما دامت تتحرك مغلقة.                                                     |
+| `TreeItems`         | `items`                                        | يرسم عناصر البيانات صفوفًا. تستعمله الشجرة لـ `items` و`paths`؛ وهو متاح لتخطيط يُبقي صفوف OKUI.                           |
+
+</PropsTable>
+
+ويأخذ كل جزء أيضًا خصائص جزء UI SDK الذي بُني عليه، ويأخذ `TreeItemLabel` و`TreeItemIndicator` أبناءً هم دالة من حالة العنصر: `expanded` و`selected` و`checked` و`disabled` و`branch` و`level` و`current` و`loading` و`failed` و`pending`.
+
+### المتحكِّم والمساعدات {/* #api-controller */}
+
+ينشئ `createTreeController()` متحكِّمًا تمرّره بوصفه `controller`. يفتح الفروع ويغلقها (`expand` و`collapse` و`toggle` و`expandAll` و`collapseAll` و`setExpanded`)، ويغيّر التحديد والتأشير (`setValue` و`setChecked`)، ويقرؤهما (`getValue` و`getChecked` و`getExpanded` و`isExpanded` و`checkedState`)، وينقل التركيز (`focus`، و`reveal` التي تفتح أسلاف الصف وتمرّره إلى المجال وتركّز عليه). والاستدعاء الذي تلغيه دالة التغيير يعيد `false`.
+
+وتصدّر الوحدة أيضًا `treeFromPaths(paths)`، وهي البيانات التي ترسمها `paths`، و`visibleTreeRows(items, expanded)`، وهي الفروع المفتوحة مسطّحة صفوفًا لقائمة افتراضية، و`treeCheckedStates` و`toggleTreeChecked` اللتين تحسبان حالات التأشير الثلاث للشجرة: مؤشَّر وغير مؤشَّر ووسطي.
+
+### التنسيق {/* #api-styling */}
+
+يضبط الجذر `--ok-tree-row`، ارتفاع الصف، و`--ok-tree-icon`، حجم الأيقونة، و`--ok-tree-indent`، مسافة المستوى، و`--ok-tree-pad`، المسافة عند بداية الصف؛ والحجم يضبطها، ويمكن لصنف على الجذر أن يغيّر واحدة، `className="[--ok-tree-indent:2rem]"`. ويضبط UI SDK المتغير `--tree-level` على كل صف، وهو ما يقرؤه حشو الصف، و`--tree-group-height` على المجموعة وهي تتحرك. ونسّق الحالة من سمات البيانات في التسمية: `data-selected` و`data-current` و`data-expanded` و`data-disabled` و`data-loading` و`data-failed` و`data-pending`. ولكل جزء `data-slot`، مثل `tree-label`. ويأخذ الصف انحناء عنصر تحكم، فيصله إعداد الشكل في السمة.
 
 ## الأسئلة الشائعة {/* #faq */}
 

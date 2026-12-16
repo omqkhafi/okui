@@ -111,23 +111,25 @@ describe("Timeline", () => {
   });
 
   test("align puts the events on one side of the line, or one side and then the other", () => {
-    expect(html()).toContain("[--ok-tl-content-col:2]");
+    expect(html()).toContain("[--ok-timeline-content-col:2]");
     const end = html({ align: "end" });
-    expect(end).toContain("[--ok-tl-content-col:1]");
+    expect(end).toContain("[--ok-timeline-content-col:1]");
     expect(end).toContain("text-end");
     const alternate = html({ align: "alternate" });
-    expect(alternate).toContain("even:[--ok-tl-content-col:1]");
+    expect(alternate).toContain("even:[--ok-timeline-content-col:1]");
     expect(alternate).toContain("even:text-end");
-    expect(html({ orientation: "horizontal", align: "end" })).toContain("[--ok-tl-side:1]");
+    expect(html({ orientation: "horizontal", align: "end" })).toContain("[--ok-timeline-side:1]");
     expect(html({ orientation: "horizontal", align: "alternate" })).toContain(
-      "even:[--ok-tl-side:1]",
+      "even:[--ok-timeline-side:1]",
     );
   });
 
   test("the size sets the marker and its icon", () => {
-    expect(html({ size: "sm" })).toContain("[--ok-tl-marker:1rem]");
-    expect(html()).toContain("[--ok-tl-marker:1.5rem]");
-    expect(html({ size: "lg" })).toContain("[--ok-tl-marker:2rem] [--ok-tl-icon:1.125rem]");
+    // A marker is a step of the badge or avatar ladder, and its icon five eighths of its box.
+    expect(html({ size: "sm" })).toContain("[--ok-timeline-marker:var(--ok-badge-sm)]");
+    expect(html()).toContain("[--ok-timeline-marker:var(--ok-badge-lg)]");
+    expect(html({ size: "lg" })).toContain("[--ok-timeline-marker:var(--ok-avatar-md)]");
+    expect(html()).toContain("[--ok-timeline-icon:calc(var(--ok-timeline-marker)*0.625)]");
   });
 
   test("a marker with children holds them, and an empty one draws a dot", () => {
@@ -188,8 +190,8 @@ describe("Timeline", () => {
     expect(source).not.toMatch(/\b(ml|mr|pl|pr)-|text-(left|right)|rounded-[lr]\b|border-[lr]\b/);
     expect(source).not.toMatch(/-translate-x|translate-x-|\b(left|right)-/);
     expect(source).not.toMatch(/rounded(-(none|sm|md|lg|xl|2xl|3xl|full))?(\s|")/);
-    expect(source).toContain("start-(--ok-tl-line)");
-    expect(source).toContain("ms-[calc(var(--ok-tl-marker)");
+    expect(source).toContain("start-(--ok-timeline-line)");
+    expect(source).toContain("ms-[calc(var(--ok-timeline-marker)");
   });
 
   test("the entrance is off under reduced motion and has no inline English", () => {

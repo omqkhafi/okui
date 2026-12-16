@@ -34,26 +34,36 @@ type TableDensity = "compact" | "default" | "comfortable";
 type TableCellAlign = "start" | "center" | "end";
 type TableCellPin = "start" | "end";
 
-// The table draws no lines. The header and the footer are a band a step off the surface, and a
-// row answers the pointer and a selection with a step of its own. Every fill is a solid color
-// mixed from the surface, so a cell that stays in place while the rest scrolls covers what goes
-// under it. `--table-surface` is what the table sits on: the page, or the card or popup around it.
+// Component tokens (rule 13), set on the table, read by its parts and by the grids built on it:
+//
+//   --ok-table-surface  what the table sits on: the page, or the card, popup or dialog around it.
+//                       The base under a cell that stays in place, so nothing scrolls through it.
+//   --ok-table-row      the wash under the row being drawn: none, the header band, a stripe, the
+//                       pointer or the selection. A cell reads it, and a cell may set its own.
+//   --ok-table-hover    the wash under the pointer: one step of fill, two on a striped table.
+//   --ok-table-h        the height of a row, the header's included: a step of the row ladder.
+//   --ok-table-px       the room at each side of a cell.
+//
+// The table has no box of its own, on the page or in a card (layer rule 5). The header and the footer
+// are a band of `--ok-fill-1`, a row answers the pointer with `--ok-fill-1` and a selection with
+// `--ok-fill-3` (a step deeper than the pointer, beside its checkbox, which is the mark), and the
+// only lines are the hairlines of `divided`, in the border token. Each wash is a layer drawn under
+// the cell's content, so a cell that stays in place (a pinned column, a sticky header) can sit on
+// an opaque `--ok-table-surface` and still show the wash on top of it.
 const SURFACE = [
-  "[--table-surface:var(--background)]",
-  "in-data-[slot=card]:[--table-surface:var(--card)]",
-  "in-data-[slot=dialog-content]:[--table-surface:var(--popover)]",
-  "in-data-[slot=drawer-content]:[--table-surface:var(--popover)]",
-  "in-data-[slot=popover-content]:[--table-surface:var(--popover)]",
-  "[--table-band:color-mix(in_oklab,var(--table-surface),var(--foreground)_5%)]",
-  "[--table-stripe:color-mix(in_oklab,var(--table-surface),var(--foreground)_2.5%)]",
-  "[--table-hover:color-mix(in_oklab,var(--table-surface),var(--foreground)_4%)]",
-  "[--table-selected:color-mix(in_oklab,var(--table-surface),var(--foreground)_8%)]",
+  "[--ok-table-surface:var(--ok-surface-page)]",
+  "in-data-[slot=card]:[--ok-table-surface:var(--ok-surface-raised)]",
+  "in-data-[slot=dialog-content]:[--ok-table-surface:var(--ok-surface-modal)]",
+  "in-data-[slot=drawer-content]:[--ok-table-surface:var(--ok-surface-modal)]",
+  "in-data-[slot=popover-content]:[--ok-table-surface:var(--ok-surface-float)]",
+  "[--ok-table-hover:var(--ok-fill-1)] data-striped:[--ok-table-hover:var(--ok-fill-2)]",
 ].join(" ");
 
+// A row is a step of the row ladder: compact 28px, default 32px, comfortable 36px.
 const DENSITY: Record<TableDensity, string> = {
-  compact: "text-[0.8125rem] [--table-px:0.5rem] [--table-py:0.3125rem] [--table-head:2rem]",
-  default: "text-sm [--table-px:0.75rem] [--table-py:0.625rem] [--table-head:2.25rem]",
-  comfortable: "text-sm [--table-px:1rem] [--table-py:0.875rem] [--table-head:2.75rem]",
+  compact: "[--ok-table-h:var(--ok-row-sm)] [--ok-table-px:var(--ok-space-inset-xs)]",
+  default: "[--ok-table-h:var(--ok-row-md)] [--ok-table-px:var(--ok-space-inset-sm)]",
+  comfortable: "[--ok-table-h:var(--ok-row-lg)] [--ok-table-px:var(--ok-space-inset-md)]",
 };
 
 const ALIGN: Record<TableCellAlign, string> = {
@@ -110,6 +120,8 @@ type TableProps = React.ComponentProps<"table"> & {
   density?: TableDensity;
   /** A step of fill on every other row. */
   striped?: boolean;
+  /** A hairline under each row of the body, in the border token. */
+  divided?: boolean;
   /** A step of fill on the row under the pointer. On by default. */
   hover?: boolean;
   /** The header stays at the top while the rows scroll. Give the container a height. */
@@ -129,6 +141,7 @@ function Table({
   containerClassName,
   density = "default",
   striped = false,
+  divided = false,
   hover = true,
   stickyHeader = false,
   bare = false,
@@ -139,10 +152,11 @@ function Table({
       data-slot="table"
       data-density={density}
       data-striped={striped ? "" : undefined}
+      data-divided={divided ? "" : undefined}
       data-hover={hover ? "" : undefined}
       data-sticky-header={stickyHeader ? "" : undefined}
       className={cn(
-        "group/table ok-text w-full caption-bottom border-separate border-spacing-0",
+        "group/table ok-text ok-step-sm w-full caption-bottom border-separate border-spacing-0",
         SURFACE,
         DENSITY[density],
         className,
@@ -158,13 +172,21 @@ function Table({
   );
 }
 
+// A header or a footer that stays while the rows scroll sits one layer above the cells that stay at a
+// side, and on the surface of the table, so a row going under it is not seen.
+const STICKY_BAND = [
+  "group-data-sticky-header/table:sticky group-data-sticky-header/table:z-[calc(var(--ok-z-sticky)+1)]",
+  "group-data-sticky-header/table:[&>tr>*]:bg-(--ok-table-surface)",
+].join(" ");
+
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
       className={cn(
-        "[--table-row:var(--table-band)]",
-        "group-data-sticky-header/table:sticky group-data-sticky-header/table:top-0 group-data-sticky-header/table:z-20",
+        "[--ok-table-row:var(--ok-fill-1)]",
+        STICKY_BAND,
+        "group-data-sticky-header/table:top-0",
         className,
       )}
       {...props}
@@ -181,8 +203,9 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "font-medium [--table-row:var(--table-band)]",
-        "group-data-sticky-header/table:sticky group-data-sticky-header/table:bottom-0 group-data-sticky-header/table:z-20",
+        "font-medium [--ok-table-row:var(--ok-fill-1)]",
+        STICKY_BAND,
+        "group-data-sticky-header/table:bottom-0",
         className,
       )}
       {...props}
@@ -201,10 +224,11 @@ function TableRow({ className, selected, ...props }: TableRowProps) {
       data-slot="table-row"
       data-state={selected ? "selected" : undefined}
       className={cn(
-        "[tbody>&]:even:group-data-striped/table:[--table-row:var(--table-stripe)]",
-        "[tbody>&]:group-data-hover/table:hover:[--table-row:var(--table-hover)]",
-        "data-[state=selected]:[--table-row:var(--table-selected)]!",
-        "has-data-[state=selected]:[--table-row:var(--table-selected)]",
+        "[tbody>&]:even:group-data-striped/table:[--ok-table-row:var(--ok-fill-1)]",
+        "[tbody>&]:group-data-hover/table:hover:[--ok-table-row:var(--ok-table-hover)]",
+        "data-[state=selected]:[--ok-table-row:var(--ok-fill-3)]!",
+        "has-data-[state=selected]:[--ok-table-row:var(--ok-fill-3)]",
+        "[tbody>&]:group-data-divided/table:[&>*]:border-b [tbody>&]:group-data-divided/table:[&>*]:border-border [tbody>&]:group-data-divided/table:[&:last-child>*]:border-b-0",
         className,
       )}
       {...props}
@@ -222,15 +246,20 @@ type CellExtras = {
   pinOffset?: number;
 };
 
+// A cell is as high as the row, one line of text with no padding above or below, so a row is exactly
+// a step of the ladder; a cell that wraps takes `py-*` of its own. The wash is the `before` layer.
 const CELL = [
-  "bg-(--table-row,transparent) px-(--table-px) align-middle",
-  // The ends of a row are rounded, so a filled row reads as one shape.
-  "first:rounded-s-(--ok-radius-control) last:rounded-e-(--ok-radius-control)",
-  "transition-[background-color] duration-(--ok-dur-hover) motion-reduce:transition-none",
+  "relative isolate h-(--ok-table-h) px-(--ok-table-px) py-0 align-middle",
+  "before:pointer-events-none before:absolute before:inset-0 before:-z-(--ok-z-raised) before:bg-(--ok-table-row,transparent)",
+  "before:transition-[background-color] before:duration-(--ok-dur-hover) motion-reduce:before:transition-none",
+  // The ends of a row are rounded, so a filled row reads as one shape. A divided table is square.
+  "first:rounded-s-(--ok-radius-control) last:rounded-e-(--ok-radius-control) first:before:rounded-s-(--ok-radius-control) last:before:rounded-e-(--ok-radius-control)",
+  "group-data-divided/table:rounded-none! group-data-divided/table:before:rounded-none!",
 ].join(" ");
 
-// A pinned cell is opaque, so what scrolls under it does not show through.
-const PINNED = "sticky z-10 rounded-none! bg-(--table-row,var(--table-surface))";
+// A pinned cell sits on the surface of the table, so what scrolls under it does not show through.
+const PINNED =
+  "sticky z-(--ok-z-sticky) rounded-none! bg-(--ok-table-surface) before:rounded-none!";
 
 const pinStyle = (
   pin: TableCellPin | undefined,
@@ -264,10 +293,8 @@ function TableHead({
       style={pinStyle(pin, pinOffset, style)}
       className={cn(
         CELL,
-        "h-(--table-head) font-medium",
-        scope === "row"
-          ? "py-(--table-py) text-foreground"
-          : "py-1 whitespace-nowrap text-muted-foreground",
+        "font-medium",
+        scope === "row" ? "text-foreground" : "ok-step-xs whitespace-nowrap text-muted-foreground",
         ALIGN[align ?? (numeric ? "end" : "start")],
         numeric && "tabular-nums",
         pin && PINNED,
@@ -296,7 +323,6 @@ function TableCell({
       style={pinStyle(pin, pinOffset, style)}
       className={cn(
         CELL,
-        "py-(--table-py)",
         ALIGN[align ?? (numeric ? "end" : "start")],
         numeric && "tabular-nums",
         pin && PINNED,
@@ -312,7 +338,7 @@ function TableCaption({ className, ...props }: React.ComponentProps<"caption">) 
   return (
     <caption
       data-slot="table-caption"
-      className={cn("pt-3 text-start text-sm text-muted-foreground", className)}
+      className={cn("ok-text pt-3 text-start text-sm text-muted-foreground", className)}
       {...props}
     />
   );

@@ -47,9 +47,6 @@ const SHARED =
   "A name several components set (edge, mark-share, popup-duration, draw-length, start-guess, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
 
 const ALLOWED: Allowed[] = [
-  ...listed("ac", SHORT, {
-    "components/accordion.tsx": 5,
-  }),
   ...listed("bar", SHORT, {
     "components/toolbar.tsx": 3,
   }),
@@ -58,10 +55,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("chip", SHORT, {
     "components/mention-input.tsx": 2,
-  }),
-  ...listed("co", SHORT, {
-    "components/collapsible.tsx": 5,
-    "components/trace.tsx": 2,
   }),
   ...listed("cp", SHORT, {
     "components/color-picker.tsx": 2,
@@ -112,9 +105,6 @@ const ALLOWED: Allowed[] = [
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
   }),
-  ...listed("tl", SHORT, {
-    "components/timeline.tsx": 8,
-  }),
   ...listed("tm", SHORT, {
     "components/trigger-menu.tsx": 2,
   }),
@@ -132,9 +122,7 @@ const ALLOWED: Allowed[] = [
     "components/toolbar.tsx": 1,
   }),
   ...listed("edge", SHARED, {
-    "components/accordion.tsx": 1,
     "components/code-input.tsx": 1,
-    "components/collapsible.tsx": 1,
     "components/color-picker.tsx": 1,
     "components/command.tsx": 1,
     "components/countdown.tsx": 1,

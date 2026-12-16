@@ -61,7 +61,10 @@ import { cn } from "@/lib/utils";
 
 const { Cell, Editor } = createParts(dataGrid, { root: "table", cell: "td", editor: "input" });
 
-const ROW_HEIGHT: Record<TableDensity, number> = { compact: 32, default: 40, comfortable: 48 };
+// The rows of the row ladder (`--ok-row-sm`, `-md`, `-lg`) in pixels. A grid draws only the rows in view
+// and has to know where each one is, so it fixes the height of a row (`--ok-table-h`) in pixels at
+// these values instead of leaving it to the root font size.
+const ROW_HEIGHT: Record<TableDensity, number> = { compact: 28, default: 32, comfortable: 36 };
 const TYPE_WIDTH = { text: 200, number: 128, date: 144, boolean: 104, enum: 152 } as const;
 const NUMBERS_WIDTH = 56;
 const SELECT_WIDTH = 44;
@@ -333,6 +336,7 @@ function ChoiceEditor({
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
+      variant="bare"
       size="sm"
       fullWidth
     >
@@ -1086,7 +1090,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
       <span
         aria-hidden="true"
         data-grid-resize=""
-        className="absolute inset-y-0 end-0 z-10 w-2 cursor-col-resize touch-none rounded-full select-none hover:bg-ring/40 active:bg-ring/60"
+        className="absolute inset-y-0 end-0 z-(--ok-z-raised) w-2 cursor-col-resize touch-none rounded-full select-none hover:bg-(--ok-fill-3) active:bg-(--ok-fill-4)"
         onPointerDown={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -1127,9 +1131,8 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
   });
 
   const cellClass = cn(
-    "group/gridcell h-(--grid-row) overflow-hidden py-0 text-ellipsis whitespace-nowrap",
-    "first:rounded-s-(--ok-radius-control) last:rounded-e-(--ok-radius-control)",
-    "focus:bg-(--table-selected) data-selected:bg-(--table-selected)",
+    "group/gridcell overflow-hidden text-ellipsis whitespace-nowrap",
+    "focus:[--ok-table-row:var(--ok-fill-3)] data-selected:[--ok-table-row:var(--ok-fill-3)]",
     CONTROL_FOCUS_INSET.soft,
   );
 
@@ -1169,14 +1172,14 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
                 {...pinProps(each)}
                 align={column ? columnAlign(column) : undefined}
                 className={cn(
-                  "group/gridcell h-(--grid-row) select-none",
+                  "group/gridcell select-none",
                   !each.pin && "relative",
                   CONTROL_FOCUS_INSET.soft,
                   drag &&
                     drag.over === column?.id &&
                     drag.id !== drag.over &&
-                    "bg-(--table-selected)",
-                  drag && drag.id === column?.id && "opacity-60",
+                    "[--ok-table-row:var(--ok-fill-3)]",
+                  drag && drag.id === column?.id && "opacity-(--ok-disabled-opacity)",
                 )}
               />
             }
@@ -1245,6 +1248,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
         <Editor
           render={
             <Input
+              variant="bare"
               size="sm"
               fullWidth
               type={column.type === "date" ? "date" : "text"}
@@ -1262,7 +1266,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
         {wrong ? (
           <span
             id={problemId}
-            className="absolute start-1 top-full z-30 rounded-(--ok-radius-control) bg-popover px-2 py-1 text-xs text-destructive-text shadow-md"
+            className="ok-step-xs absolute start-1 top-full z-(--ok-z-float) rounded-(--ok-radius-control) border border-(--ok-edge-overlay) bg-(--ok-surface-float) px-2 py-1 text-destructive-text shadow-lg ok-edge-contrast"
           >
             {wrong}
           </span>
@@ -1299,7 +1303,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
         aria-posinset={branch ? branch.posInSet : undefined}
         aria-setsize={branch ? branch.setSize : undefined}
         aria-expanded={group || (branch && open) ? Boolean(node.expanded) : undefined}
-        className={striped && index % 2 === 1 ? "[--table-row:var(--table-stripe)]" : undefined}
+        className={striped && index % 2 === 1 ? "[--ok-table-row:var(--ok-fill-1)]" : undefined}
       >
         {slots.map((slot) => {
           if (slot === "fill" || "gap" in slot) return spacer(slot);
@@ -1426,7 +1430,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
                       cellClass,
                       !each.pin && "relative",
                       isEditing && "overflow-visible px-1",
-                      filling && "bg-(--table-hover)!",
+                      filling && "[--ok-table-row:var(--ok-fill-2)]",
                     )}
                   />
                 )
@@ -1437,7 +1441,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
                 <span
                   aria-hidden="true"
                   title={messages.table.fillHandle}
-                  className="absolute end-0 bottom-0 z-10 size-2.5 cursor-crosshair touch-none rounded-ss-sm bg-foreground"
+                  className="absolute end-0 bottom-0 z-(--ok-z-raised) size-2.5 cursor-crosshair touch-none rounded-ss-(--ok-radius-check) bg-foreground"
                   {...fillPointer}
                 />
               ) : null}
@@ -1456,7 +1460,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
             slot === "fill" || "gap" in slot ? (
               spacer(slot)
             ) : (
-              <TableCell key={slot.at} className="h-(--grid-row) py-0">
+              <TableCell key={slot.at}>
                 <Skeleton className={cn("h-4", (row + slot.at) % 3 === 0 ? "w-3/5" : "w-4/5")} />
               </TableCell>
             ),
@@ -1509,7 +1513,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
       },
       onPaste: paste,
       render: <Table bare density={density} stickyHeader className="table-fixed" />,
-      style: { minWidth: total, "--grid-row": `${rowHeight}px` } as React.CSSProperties,
+      style: { minWidth: total, "--ok-table-h": `${rowHeight}px` } as React.CSSProperties,
       children: (
         <>
           <colgroup>
@@ -1527,7 +1531,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
           <TableBody
             className={cn(
               "select-none transition-opacity duration-(--ok-dur-hover)",
-              refreshing && !loading && "opacity-60",
+              refreshing && !loading && "opacity-(--ok-disabled-opacity)",
             )}
           >
             {body}
@@ -1602,7 +1606,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
       {statusBar ? (
         <div
           data-slot="data-grid-status"
-          className="flex min-h-5 flex-wrap items-center justify-end gap-x-4 gap-y-1 text-xs text-muted-foreground tabular-nums"
+          className="ok-text ok-step-xs flex min-h-5 flex-wrap items-center justify-end gap-x-4 gap-y-1 text-muted-foreground tabular-nums"
         >
           {chosen > 1 ? (
             <span>

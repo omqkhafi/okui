@@ -36,7 +36,7 @@ function AsyncTable<T>(props: AsyncTableProps<T>) {
         onRetry={query.retry}
       />
       {query.error !== null && query.data.length > 0 ? (
-        <p role="alert" className="flex items-center justify-center gap-2 text-sm">
+        <p role="alert" className="ok-text ok-step-sm flex items-center justify-center gap-2">
           <span className="text-destructive-text">{messages.table.loadFailed}</span>
           <Button variant="link" size="sm" onClick={query.retry}>
             {messages.table.retry}
@@ -44,7 +44,7 @@ function AsyncTable<T>(props: AsyncTableProps<T>) {
         </p>
       ) : null}
       {more && query.data.length > 0 ? (
-        <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+        <div className="ok-text ok-step-sm flex flex-wrap items-center justify-center gap-3">
           <span className="text-muted-foreground">
             {messages.table.loaded(query.data.length, query.rowCount)}
           </span>

@@ -140,33 +140,39 @@ describe("Accordion on the server (the real UI SDK)", () => {
 });
 
 describe("Accordion looks", () => {
-  test("the default is plain rows with no line, and no sides to the padding", () => {
+  test("the default is plain rows with no surface, and no sides to the padding", () => {
     const html = server(basic());
     expect(html).toContain('data-variant="bare"');
     expect(html).toContain('data-size="default"');
-    expect(html).toContain("[--ok-ac-x:0px]");
-    expect(html).not.toContain("group-data-[variant=default]/accordion:border-b");
+    // `bare` sets no side padding at all, and `cards` is the one that does.
+    expect(html).not.toContain("[--ok-accordion-x:");
+    // The root draws no fill of its own; what `cards` adds is gated by the variant on the item.
+    expect(html).toMatch(/data-variant="bare"[^>]*class="[^"]*"/);
+    expect(html.match(/class="[^"]*"/)?.[0]).not.toMatch(/(^|[ "])bg-/);
   });
 
-  test("the old name of the bare look, default, is still accepted", () => {
-    expect(server(basic({ variant: "default" }))).toContain('data-variant="bare"');
-  });
-
-  test("outline puts one edge around the set, cards a card for each", () => {
-    const outline = server(basic({ variant: "outline" }));
-    expect(outline).toContain('data-variant="outline"');
-    expect(outline).toContain("border-(--ok-edge)");
-    expect(outline).toContain("rounded-(--ok-radius-surface)");
+  test("there is no outline: the variants are bare and cards", () => {
+    expect(server(basic({ variant: "outline" as never }))).not.toContain("border-(--ok-edge)");
+    expect(source).not.toContain("border-(--ok-edge)");
     const cards = server(basic({ variant: "cards" }));
     expect(cards).toContain('data-variant="cards"');
-    expect(cards).toContain("gap-2");
-    expect(cards).toContain("group-data-[variant=cards]/accordion:data-open:bg-muted");
+    expect(cards).toContain("gap-(--ok-space-stack-xs)");
+    expect(cards).toContain("[--ok-accordion-x:var(--ok-space-inset-sm)]");
+    // A step of fill for each card, one step deeper while it is open, and no edge.
+    expect(cards).toContain("group-data-[variant=cards]/accordion:bg-(--ok-fill-1)");
+    expect(cards).toContain("group-data-[variant=cards]/accordion:data-open:bg-(--ok-fill-2)");
+    expect(cards).not.toContain("border-(--ok-edge)");
   });
 
-  test("size sets the text and the padding token", () => {
-    expect(server(basic({ size: "sm" }))).toContain("[--ok-ac-pad:0.5rem]");
-    expect(server(basic({ size: "lg" }))).toContain("text-base");
-    expect(server(basic())).toContain("[--ok-ac-pad:0.75rem]");
+  test("size puts the trigger on a step of the row ladder", () => {
+    expect(server(basic({ size: "sm" }))).toContain("[--ok-accordion-row:var(--ok-row-sm)]");
+    expect(server(basic({ size: "sm" }))).toContain("ok-step-xs");
+    expect(server(basic({ size: "lg" }))).toContain("[--ok-accordion-row:var(--ok-row-lg)]");
+    expect(server(basic({ size: "lg" }))).toContain("ok-step-base");
+    expect(server(basic())).toContain("[--ok-accordion-row:var(--ok-row-md)]");
+    // The trigger is at least a row high, with the pad above and below its text.
+    expect(server(basic())).toContain("min-h-(--ok-accordion-row)");
+    expect(server(basic())).toContain("py-(--ok-accordion-pad)");
   });
 
   test("className reaches the root, and the panel className its content", () => {
@@ -293,16 +299,20 @@ describe("Accordion motion", () => {
   test("a spring is the default, and bouncy overshoots more", () => {
     const html = open();
     expect(html).toContain('data-motion="spring"');
-    expect(html).toContain("[--ok-ac-ease:linear(0,0.059,");
-    expect(html).toContain("[--ok-ac-dur:600ms]");
+    expect(html).toContain("[--ok-accordion-ease:linear(0,0.059,");
+    expect(html).toContain("[--ok-accordion-dur:600ms]");
     const bouncy = open("bouncy");
     expect(bouncy).toContain('data-motion="bouncy"');
-    expect(bouncy).toContain("[--ok-ac-dur:900ms]");
+    expect(bouncy).toContain("[--ok-accordion-dur:900ms]");
   });
 
   test("ease uses the menu duration, none has no travel", () => {
-    expect(open("ease")).toContain("[--ok-ac-ease:var(--ok-ease-out)]");
-    expect(open("none")).toContain("[--ok-ac-dur:0ms]");
+    expect(open("ease")).toContain("[--ok-accordion-ease:var(--ok-ease-out)]");
+    expect(open("ease")).toContain("[--ok-accordion-dur:var(--ok-dur-menu)]");
+    // `none` sets no curve: the panel's transition is off where it is drawn.
+    expect(open("none")).toContain('data-motion="none"');
+    expect(open("none")).not.toContain("[--ok-accordion-dur:");
+    expect(open("none")).toContain("group-data-[motion=none]/accordion:transition-none");
   });
 
   test("a closing panel always takes the quick ease-out", () => {
@@ -311,8 +321,8 @@ describe("Accordion motion", () => {
   });
 
   test("the curves are whole classes in the source, where Tailwind can read them", () => {
-    expect(source).toContain('"[--ok-ac-ease:linear(0,0.059,');
-    expect(source).toContain('"[--ok-ac-ease:linear(0,0.048,');
+    expect(source).toContain('"[--ok-accordion-ease:linear(0,0.059,');
+    expect(source).toContain('"[--ok-accordion-ease:linear(0,0.048,');
     expect(source).not.toContain("${");
   });
 

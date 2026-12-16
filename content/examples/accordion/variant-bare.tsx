@@ -7,13 +7,12 @@ import {
 } from "@/components/okui/accordion";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-// outline puts one edge around the whole set, with a line between items.
-export default function AccordionVariantOutlineExample() {
+// `bare` is the default: no surface and no lines, so it sits in the flow of the page.
+export default function AccordionVariantBareExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <Accordion
       onValueChange={outcome} // @outcome
-      variant="outline"
       defaultValue={["shipping"]}
       className="w-full max-w-md"
     >
