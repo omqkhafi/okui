@@ -92,21 +92,47 @@ describe("Dialog on the server (the real UI SDK)", () => {
     expect(content(kept)).toContain('hidden=""');
   });
 
-  test("the panel is a card-like surface: no visible edge, the popover colors, the surface-lg radius, a shadow", () => {
+  test("the panel is the modal level: the modal surface, exactly shadow-xl, the overlay hairline and the contrast edge", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "ok-text",
       "border",
-      "border-transparent",
-      "bg-popover",
+      "border-(--ok-edge-overlay)",
+      "ok-edge-contrast",
+      "bg-(--ok-surface-modal)",
       "text-popover-foreground",
       "shadow-xl",
       "rounded-(--ok-radius-surface-lg)",
       "p-(--ok-dialog-pad)",
-      "gap-4",
+      "gap-(--ok-dialog-gap)",
     ]) {
       expect(classes).toContain(name);
     }
+    // One flat surface: no look, no depth, no other shadow, no edge of its own and no lit edge.
+    expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-xl"]);
+    expect(classes.some((name) => /lit|bg-popover$|--ok-edge\)/.test(name))).toBe(false);
+  });
+
+  test("it sits on the overlay layer by token, never by a number", () => {
+    const html = server(basic);
+    expect(classesOf(content(html))).toContain("z-(--ok-z-overlay)");
+    for (const tagHtml of html.match(/<[^>]*class="[^"]*"[^>]*>/g) ?? []) {
+      expect(classesOf(tagHtml).some((name) => /^z-\d/.test(name))).toBe(false);
+    }
+  });
+
+  test("it sets the two numbers a part set into it rounds by", () => {
+    const classes = classesOf(content(server(basic)));
+    expect(classes).toContain("[--ok-radius-outer:var(--ok-radius-surface-lg)]");
+    expect(classes).toContain("[--ok-inset:var(--ok-dialog-pad)]");
+  });
+
+  test("every component var is declared once, on the panel, and takes a token", () => {
+    const declared = [...source.matchAll(/\[(--ok-dialog-[a-z-]+):/g)].map((match) => match[1]);
+    expect(new Set(declared)).toEqual(
+      new Set(["--ok-dialog-pad", "--ok-dialog-gap", "--ok-dialog-title-end"]),
+    );
+    expect(declared.length).toBe(3);
   });
 
   test("it is shown as a flex column only while shown: a display of its own would defeat `hidden`", () => {
@@ -117,22 +143,25 @@ describe("Dialog on the server (the real UI SDK)", () => {
 
   test("a centered dialog has an explicit auto margin and is never taller than the screen", () => {
     const classes = classesOf(content(server(basic)));
-    expect(classes).toContain("not-data-[presentation=sheet]:inset-0");
+    // The margin is an inset token, and the width is what is left between the edges, centered by the
+    // auto margins once it reaches its size's limit.
+    expect(classes).toContain("not-data-[presentation=sheet]:inset-(--ok-space-inset-md)");
     expect(classes).toContain("not-data-[presentation=sheet]:m-auto");
     expect(classes).toContain("not-data-[presentation=sheet]:h-fit");
-    expect(classes).toContain("not-data-[presentation=sheet]:max-h-[calc(100dvh-2rem)]");
-    expect(classes).toContain("w-[calc(100vw-2rem)]");
+    expect(classes).toContain("not-data-[presentation=sheet]:w-auto");
+    expect(classes).toContain(
+      "not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)]",
+    );
   });
 
-  test("a sheet fills the width, loses its lower corners and its shadow, and shows a handle", () => {
+  test("a sheet fills the width, loses its lower corners, and shows a handle", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "data-[presentation=sheet]:w-full",
       "data-[presentation=sheet]:max-w-none",
       "data-[presentation=sheet]:rounded-b-none",
-      "data-[presentation=sheet]:shadow-none",
       "data-[presentation=sheet]:max-h-(--available-height)",
-      "data-[presentation=sheet]:before:bg-(--ok-edge)",
+      "data-[presentation=sheet]:before:bg-(--ok-fill-4)",
     ]) {
       expect(classes).toContain(name);
     }
@@ -158,7 +187,7 @@ describe("Dialog on the server (the real UI SDK)", () => {
         ),
       ),
     );
-    expect(full).toContain("not-data-[presentation=sheet]:h-[calc(100dvh-2rem)]");
+    expect(full).toContain("not-data-[presentation=sheet]:h-auto");
   });
 
   test("a className after the defaults replaces a conflicting default", () => {
@@ -169,7 +198,7 @@ describe("Dialog on the server (the real UI SDK)", () => {
     );
     const classes = classesOf(content(html));
     expect(classes).toContain("gap-2");
-    expect(classes).not.toContain("gap-4");
+    expect(classes).not.toContain("gap-(--ok-dialog-gap)");
     expect(classes).toContain("p-2");
     expect(classes).not.toContain("p-(--ok-dialog-pad)");
   });
@@ -228,7 +257,7 @@ describe("Dialog on the server (the real UI SDK)", () => {
     );
     const html = server(element);
     expect(html).toContain(`aria-label="${en.dialogClose}"`);
-    expect(classesOf(content(html))).toContain("[--ok-dialog-title-end:2rem]");
+    expect(classesOf(content(html))).toContain("[--ok-dialog-title-end:var(--ok-control-md)]");
     const arabic = server(<MessagesProvider lang="ar">{element}</MessagesProvider>);
     expect(arabic).toContain(`aria-label="${ar.dialogClose}"`);
     expect(arabic).not.toContain(`aria-label="${en.dialogClose}"`);
@@ -242,18 +271,24 @@ describe("Dialog on the server (the real UI SDK)", () => {
       </Dialog>,
     );
     const button = /<button[^>]*aria-label="Close"[^>]*>/.exec(html)![0];
-    expect(classesOf(button)).toEqual(expect.arrayContaining(["end-3", "top-3", "absolute"]));
+    expect(classesOf(button)).toEqual(
+      expect.arrayContaining([
+        "end-(--ok-space-inset-sm)",
+        "top-(--ok-space-inset-sm)",
+        "absolute",
+      ]),
+    );
   });
 
   test("the title leaves room for the close button on the end side only", () => {
     const title = classesOf(tag(server(basic), "h2", "dialog-title")!);
-    expect(title).toContain("pe-(--ok-dialog-title-end,0)");
+    expect(title).toContain("pe-(--ok-dialog-title-end,0px)");
   });
 
   test("header, body and footer: a column, a scroller that runs to the edges, a row at the end", () => {
     const html = server(basic);
     expect(classesOf(tag(html, "div", "dialog-header")!)).toEqual(
-      expect.arrayContaining(["flex", "flex-col", "gap-1.5", "text-start"]),
+      expect.arrayContaining(["flex", "flex-col", "gap-(--ok-space-stack-xs)", "text-start"]),
     );
     const body = classesOf(tag(html, "div", "dialog-body")!);
     expect(body).toEqual(
@@ -266,7 +301,12 @@ describe("Dialog on the server (the real UI SDK)", () => {
       ]),
     );
     expect(classesOf(tag(html, "div", "dialog-footer")!)).toEqual(
-      expect.arrayContaining(["flex", "justify-end", "gap-2", "max-sm:flex-col-reverse"]),
+      expect.arrayContaining([
+        "flex",
+        "justify-end",
+        "gap-(--ok-space-stack-sm)",
+        "max-sm:flex-col-reverse",
+      ]),
     );
   });
 
@@ -362,6 +402,18 @@ describe("Dialog alert on the server (the real UI SDK)", () => {
         "data-agent-confirm",
       ),
     ).toBe(ar.confirmByPerson);
+  });
+
+  test("the action row is Buttons of the control ladder, the one that goes on last in reading order", () => {
+    const html = server(alert(<DialogAction destructive>Delete</DialogAction>));
+    const buttons = [...html.matchAll(/<button[^>]*data-slot="button"[^>]*>/g)].map(
+      (match) => match[0],
+    );
+    // The Close parts are Buttons, and the first backs out, the last goes on: the footer ends the row
+    // at the end of the line, which is the left in a right-to-left page.
+    const row = buttons.filter((button) => /data-variant="(secondary|destructive)"/.test(button));
+    expect(row.map((button) => attr(button, "data-variant"))).toEqual(["secondary", "destructive"]);
+    for (const button of row) expect(classesOf(button)).toContain("h-(--ok-control-md)");
   });
 
   test("an action that is not destructive carries no confirmation request", () => {

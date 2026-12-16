@@ -57,11 +57,6 @@ const READS = [
 
 const PUBLIC: { match: string; reason: string }[] = [
   {
-    match: "--ok-surface-modal",
-    reason:
-      "The modal level of the layer rules (a dialog, a drawer): `--popover`, and in dark a step lighter than a card and one less than an overlay. Dialog and Drawer take it when they move to the flat style.",
-  },
-  {
     match: "--ok-radius-inner",
     reason:
       "The radius of a thing set into a surface (layer rule 8) at the default outer radius and inset, for a project's own CSS. `rounded-inner` writes the same formula in place, so a part's own --ok-radius-outer and --ok-inset are read.",

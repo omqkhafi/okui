@@ -22,6 +22,7 @@
 // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
 "use client";
 
 import {
@@ -36,6 +37,33 @@ import * as React from "react";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
+
+// Class names are written out in full: Tailwind finds classes by reading the source.
+//
+// A tooltip is the overlay level of the layer rules: the float surface (`--ok-surface-float`) under
+// exactly `shadow-lg`, with the hairline of an overlay (`--ok-edge-overlay`, clear in light, a faint
+// line of the text color in dark) and the edge `ok-edge-contrast` gives back under more contrast and
+// in forced colors. It sits on the popup layer, above a dialog.
+// Its padding is two inset tokens: `--ok-space-inset-sm` at the sides and `--ok-space-inset-xs`
+// above and below, around text at the `xs` step.
+const BODY = [
+  "ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) m-0 w-fit max-w-xs overflow-visible",
+  "rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-xs text-balance text-popover-foreground shadow-lg",
+  "px-(--ok-space-inset-sm) py-(--ok-space-inset-xs)",
+].join(" ");
+
+// The arrow is a square turned 45 degrees with the body's surface and edge on the two sides that
+// show, so only its tip does. UI SDK puts --arrow-offset on the content: how far along the edge the
+// trigger's center is. The arrow's own direction is pinned to ltr, so its logical offsets are the edge
+// offsets whatever the page direction is. The measured offset is the middle of the arrow, so the
+// square starts half its size before it, and the body's 1px edge is taken off the start as well.
+const ARROW = [
+  "pointer-events-none absolute size-2 rotate-45 rounded-[1px] border-(--ok-edge-overlay) bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.25rem-1px)] [direction:ltr]",
+  "data-[side=top]:-bottom-1.25 data-[side=top]:start-(--arrow-from) data-[side=top]:border-e data-[side=top]:border-b",
+  "data-[side=bottom]:-top-1.25 data-[side=bottom]:start-(--arrow-from) data-[side=bottom]:border-s data-[side=bottom]:border-t",
+  "data-[side=left]:-end-1.25 data-[side=left]:top-(--arrow-from) data-[side=left]:border-e data-[side=left]:border-t",
+  "data-[side=right]:-start-1.25 data-[side=right]:top-(--arrow-from) data-[side=right]:border-s data-[side=right]:border-b",
+].join(" ");
 
 // D51: the pointer rests 200 ms before a tooltip opens (UI SDK's own default is 600), keyboard focus
 // opens it at once, and it closes as soon as the pointer and focus have left.
@@ -105,7 +133,7 @@ type TooltipContentProps = Omit<
 };
 
 /**
- * The tooltip itself: an inverted surface, plain text only. `side` is `top` by default and takes
+ * The tooltip itself: the float surface of the overlay level, plain text only. `side` is `top` by default and takes
  * `inline-start` and `inline-end`, which follow the page direction; `align` `start` and `end` do
  * too. It flips to the other side when there is no room.
  */
@@ -129,10 +157,7 @@ function TooltipContent({
       side={side}
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
-      className={cn(
-        "ok-popup ok-text m-0 w-fit max-w-xs overflow-visible rounded-(--ok-radius-surface) border-0 bg-foreground px-3 py-1.5 text-xs text-balance text-background shadow-sm",
-        className,
-      )}
+      className={cn(BODY, className)}
     >
       {children}
       {arrow ? <TooltipArrow /> : null}
@@ -140,25 +165,8 @@ function TooltipContent({
   );
 }
 
-// The arrow is a square turned 45 degrees and the same color as the box, so only its tip shows.
-// UI SDK puts --arrow-offset on the content: how far along the edge the trigger's center is. The
-// arrow's own direction is pinned to ltr, so its logical offsets are the edge offsets whatever the
-// page direction is, and the offset it is given is the one UI SDK measured.
 function TooltipArrow({ className, ...props }: React.ComponentProps<typeof TooltipArrowPrimitive>) {
-  return (
-    <TooltipArrowPrimitive
-      {...props}
-      className={cn(
-        // The measured offset is the middle of the arrow, so the square starts half its size before.
-        "pointer-events-none absolute size-2 rotate-45 rounded-[1px] bg-foreground [--arrow-from:calc(var(--arrow-offset)-0.25rem)] [direction:ltr]",
-        "data-[side=top]:-bottom-1 data-[side=top]:start-(--arrow-from)",
-        "data-[side=bottom]:-top-1 data-[side=bottom]:start-(--arrow-from)",
-        "data-[side=left]:-end-1 data-[side=left]:top-(--arrow-from)",
-        "data-[side=right]:-start-1 data-[side=right]:top-(--arrow-from)",
-        className,
-      )}
-    />
-  );
+  return <TooltipArrowPrimitive {...props} className={cn(ARROW, className)} />;
 }
 
 /**
@@ -175,7 +183,7 @@ function TooltipShortcut({
       dir="ltr"
       {...props}
       className={cn(
-        "ms-2 inline-block whitespace-nowrap text-background/70 tabular-nums [unicode-bidi:isolate]",
+        "ms-2 inline-block whitespace-nowrap text-muted-foreground tabular-nums [unicode-bidi:isolate]",
         className,
       )}
     />

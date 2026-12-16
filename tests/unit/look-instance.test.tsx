@@ -90,36 +90,30 @@ describe("what an instance opens follows its own look", () => {
     expect(classes(inSoft(select()))).toEqual(classes(html(select({ variant: "soft" }))));
   });
 
-  test("a Popover with look=bare keeps its panel off the page's soft look", () => {
-    const popover = (props: Record<string, unknown> = {}) => (
-      <Popover defaultOpen {...props}>
+  test("a Popover and a Dialog are flat: the look around them changes nothing", () => {
+    const popover = (
+      <Popover defaultOpen>
         <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent>Hi</PopoverContent>
       </Popover>
     );
-    expect(classes(inSoft(popover({ look: "bare" })))).toEqual(
-      classes(html(popover({ look: "bare" }))),
-    );
-    expect(classes(inSoft(popover({ look: "bare" })))).not.toEqual(
-      classes(html(popover({ look: "outline" }))),
-    );
-    expect(classes(inSoft(popover()))).toEqual(classes(html(popover({ look: "soft" }))));
-  });
-
-  test("a Dialog with look=bare keeps its panel off the page's soft look", () => {
-    const dialog = (props: Record<string, unknown> = {}) => (
-      <Dialog defaultOpen {...props}>
+    const dialog = (
+      <Dialog defaultOpen>
         <DialogContent>
           <DialogTitle>T</DialogTitle>
         </DialogContent>
       </Dialog>
     );
-    expect(classes(inSoft(dialog({ look: "bare" })))).toEqual(
-      classes(html(dialog({ look: "bare" }))),
-    );
-    expect(classes(inSoft(dialog({ look: "bare" })))).not.toEqual(
-      classes(html(dialog({ look: "outline" }))),
-    );
+    for (const element of [popover, dialog]) {
+      const bare = html(<FieldLookProvider variant="bare">{element}</FieldLookProvider>);
+      const outline = html(
+        <FieldLookProvider variant="outline" depth>
+          {element}
+        </FieldLookProvider>,
+      );
+      expect(classes(bare)).toEqual(classes(html(element)));
+      expect(classes(outline)).toEqual(classes(html(element)));
+    }
   });
 });
 

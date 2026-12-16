@@ -90,13 +90,23 @@ describe("Drawer on the server (the real UI SDK)", () => {
     expect(without).not.toContain('data-slot="drawer-backdrop"');
   });
 
-  test("the sheet is the popover surface: edge, radius of the theme, shadow", () => {
+  test("the sheet is the modal level: the modal surface, exactly shadow-xl, the overlay hairline and the contrast edge", () => {
     const classes = classesOf(content(server(basic)));
+    // One flat surface: no variant, no depth, no other shadow and no lit edge.
+    expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-xl"]);
+    expect(classes.some((name) => /lit/.test(name))).toBe(false);
     for (const name of [
       "ok-text",
-      "bg-popover",
+      "ok-edge-contrast",
+      "bg-(--ok-surface-modal)",
+      "z-(--ok-z-overlay)",
+      "border-(--ok-edge-overlay)",
       "text-popover-foreground",
       "shadow-xl",
+      "gap-(--ok-drawer-gap)",
+      "py-(--ok-drawer-pad)",
+      "[--ok-radius-outer:var(--ok-radius-surface-lg)]",
+      "[--ok-inset:var(--ok-drawer-pad)]",
       "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg)",
       "data-[side=top]:rounded-b-(--ok-radius-surface-lg)",
       "data-[side=bottom]:border-t",
@@ -117,21 +127,18 @@ describe("Drawer on the server (the real UI SDK)", () => {
     }
   });
 
-  test("size and variant are data on the content and classes on it", () => {
+  test("size is data on the content and classes on it, and there is no variant", () => {
     const html = server(
       <Drawer defaultOpen side="end">
         <DrawerTrigger>Open</DrawerTrigger>
-        <DrawerContent size="lg" variant="soft">
-          Hi
-        </DrawerContent>
+        <DrawerContent size="lg">Hi</DrawerContent>
       </Drawer>,
     );
     const tag = content(html);
     expect(attr(tag, "data-size")).toBe("lg");
-    expect(attr(tag, "data-variant")).toBe("soft");
+    expect(tag).not.toContain("data-variant");
     const classes = classesOf(tag);
     expect(classes).toContain("data-[side=left]:w-96");
-    expect(classes).toContain("border-transparent");
   });
 
   test("a className after the defaults replaces a conflicting default", () => {
@@ -143,7 +150,7 @@ describe("Drawer on the server (the real UI SDK)", () => {
     );
     const classes = classesOf(content(html));
     expect(classes).toContain("bg-card");
-    expect(classes).not.toContain("bg-popover");
+    expect(classes).not.toContain("bg-(--ok-surface-modal)");
     expect(classes).toContain("h-96");
   });
 
@@ -196,8 +203,10 @@ describe("Drawer on the server (the real UI SDK)", () => {
     );
     const html = server(element);
     expect(html).toContain(`aria-label="${en.drawerClose}"`);
-    expect(classesOf(content(html))).toContain("[--ok-drawer-title-end:2rem]");
-    expect(classesOf(/<button[^>]*aria-label="Close"[^>]*>/.exec(html)![0])).toContain("end-3");
+    expect(classesOf(content(html))).toContain("[--ok-drawer-title-end:var(--ok-control-md)]");
+    expect(classesOf(/<button[^>]*aria-label="Close"[^>]*>/.exec(html)![0])).toContain(
+      "end-(--ok-space-inset-sm)",
+    );
     const arabic = server(<MessagesProvider lang="ar">{element}</MessagesProvider>);
     expect(arabic).toContain(`aria-label="${ar.drawerClose}"`);
     expect(server(basic)).not.toContain(`aria-label="${en.drawerClose}"`);
@@ -345,7 +354,7 @@ describe("shipped source", () => {
     const radii = source.match(/rounded-[a-z-]*(?:\([^)]*\)|\[[^\]]*\])|rounded-[a-z-]+/g) ?? [];
     expect(radii.length).toBeGreaterThan(0);
     for (const radius of radii) {
-      expect(radius).toMatch(/--ok-radius-|rounded-(?:t|b|s|e)-/);
+      expect(radius).toMatch(/--ok-radius-|rounded-(?:t|b|s|e)-|rounded-inner/);
       expect(radius).not.toMatch(/rounded-(?:sm|md|lg|xl|2xl|3xl)\b/);
     }
   });

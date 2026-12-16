@@ -139,7 +139,6 @@ export const SHADOW_LEVELS: {
       "شيء صغير يطفو، أو شيء ساكن يستجيب لتمرير المؤشر.",
     ],
     uses: [
-      { component: "tooltip", part: ["The tooltip", "التلميح"], className: "shadow-sm" },
       {
         component: "scroll-area",
         part: ["The back-to-top button", "زر العودة للأعلى"],
@@ -156,11 +155,10 @@ export const SHADOW_LEVELS: {
     rung: "md",
     name: ["Popup", "منبثق"],
     use: [
-      "A surface that opens over the page and leaves when it is done: a menu, a list, a popover.",
-      "سطح ينفتح فوق الصفحة ويغادر حين ينتهي: قائمة أو لائحة أو نافذة منبثقة.",
+      "A surface that opens over the page and leaves when it is done: a menu, a list.",
+      "سطح ينفتح فوق الصفحة ويغادر حين ينتهي: قائمة أو لائحة.",
     ],
     uses: [
-      { component: "popover", part: ["The panel", "اللوحة"], className: "shadow-md" },
       { component: "menu", part: ["The menu", "القائمة"], className: "shadow-md" },
       { component: "select", part: ["The list", "اللائحة"], className: "shadow-md" },
       { component: "input", part: ["The suggestions", "الاقتراحات"], className: "shadow-md" },
@@ -175,10 +173,12 @@ export const SHADOW_LEVELS: {
     rung: "lg",
     name: ["Notice", "إشعار"],
     use: [
-      "A surface with no edge that has to stand out on its own, or one that lands on the page by itself.",
-      "سطح بلا حافة يجب أن يبرز بنفسه، أو سطح يصل إلى الصفحة من تلقاء نفسه.",
+      "A surface with no edge that has to stand out on its own, or one that lands on the page by itself: a popover, a tooltip, a toast.",
+      "سطح بلا حافة يجب أن يبرز بنفسه، أو سطح يصل إلى الصفحة من تلقاء نفسه: نافذة منبثقة أو تلميح أو توست.",
     ],
     uses: [
+      { component: "popover", part: ["The panel", "اللوحة"], className: "shadow-lg" },
+      { component: "tooltip", part: ["The tooltip", "التلميح"], className: "shadow-lg" },
       { component: "toast", part: ["The toast", "التوست"], className: "shadow-lg" },
       {
         component: "file-dropzone",

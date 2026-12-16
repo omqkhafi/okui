@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import {
   GEOMETRY_PATH,
@@ -650,8 +650,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "swap-button/overview.ar",
     "toolbar/vertical",
     "toolbar/vertical.ar",
-    "tooltip/context-members",
-    "tooltip/context-members.ar",
     "voice/overview",
     "voice/overview.ar",
     "wave/playground",
@@ -783,4 +781,189 @@ test.describe("layers", () => {
     expect(nesting.every((f) => !f.path.includes("radio"))).toBe(true);
     expect(nesting).toHaveLength(2);
   });
+});
+
+// The popup surfaces, on `/lab/geometry/popups`. The overlay level (a popover and a tooltip) is the
+// float surface under exactly `shadow-lg`, with the overlay edge in dark and `--ok-z-popup` as its layer.
+// The modal level (a dialog and a drawer) is the modal surface under exactly `shadow-xl` on
+// `--ok-z-overlay`. Nothing inside any of them casts a shadow, the main action of a footer is last in
+// reading order, and a popover or a tooltip opened from the dialog sits above it.
+const POPUPS_PATH = "/lab/geometry/popups";
+
+type PopupMeasure = {
+  shadow: string;
+  fill: string;
+  zIndex: string;
+  height: number;
+  width: number;
+  padding: string;
+  inner: string[];
+};
+
+// What a probe says `shadow-lg`, `shadow-xl` and the surfaces are, then one surface read against them.
+async function readPopups(page: Page) {
+  return page.evaluate(() => {
+    const probe = (init: (node: HTMLElement) => void) => {
+      const node = document.createElement("div");
+      init(node);
+      document.body.append(node);
+      const read = getComputedStyle(node);
+      const out = { shadow: read.boxShadow, fill: read.backgroundColor, z: read.zIndex };
+      node.remove();
+      return out;
+    };
+    return {
+      lg: probe((node) => node.classList.add("shadow-lg")).shadow,
+      xl: probe((node) => node.classList.add("shadow-xl")).shadow,
+      float: probe((node) => (node.style.backgroundColor = "var(--ok-surface-float)")).fill,
+      modal: probe((node) => (node.style.backgroundColor = "var(--ok-surface-modal)")).fill,
+      z: Object.fromEntries(
+        ["popup", "overlay", "float"].map((name) => [
+          name,
+          probe((node) => (node.style.zIndex = `var(--ok-z-${name})`)).z,
+        ]),
+      ),
+    };
+  });
+}
+
+const surface = (locator: Locator): Promise<PopupMeasure> =>
+  locator.evaluate((node): PopupMeasure => {
+    const style = getComputedStyle(node);
+    const rect = node.getBoundingClientRect();
+    return {
+      shadow: style.boxShadow,
+      fill: style.backgroundColor,
+      zIndex: style.zIndex,
+      height: rect.height,
+      width: rect.width,
+      padding: `${style.paddingTop}/${style.paddingLeft}`,
+      inner: [...node.querySelectorAll("*")]
+        .filter((child) => child.checkVisibility() && getComputedStyle(child).boxShadow !== "none")
+        .map((child) => `${child.tagName.toLowerCase()}[${child.getAttribute("data-slot") ?? ""}]`),
+    };
+  });
+
+test.describe("the popup surfaces", () => {
+  for (const { theme, dir } of MODES) {
+    test(`${theme}, ${dir}`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await openPage(page, POPUPS_PATH, theme, dir);
+      const scale = await readPopups(page);
+
+      // Overlay level: a popover and a tooltip.
+      const popover = page.locator("[popover]:has([data-slot=popover-title])").first();
+      await expect(popover).toBeVisible();
+      const tooltip = page.getByRole("tooltip");
+      await expect(tooltip).toBeVisible();
+      await page.waitForTimeout(300);
+      const pop = await surface(popover);
+      const tip = await surface(tooltip);
+      for (const [name, one] of [
+        ["popover", pop],
+        ["tooltip", tip],
+      ] as const) {
+        expect(one.shadow, `${name} shadow`).toBe(scale.lg);
+        expect(one.fill, `${name} fill`).toBe(scale.float);
+        expect(one.zIndex, `${name} layer`).toBe(scale.z.popup);
+        expect(one.inner, `${name} inner shadows`).toEqual([]);
+      }
+      expect(scale.lg).not.toBe("none");
+      const tipText = await tooltip.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { size: style.fontSize, padding: `${style.paddingTop}/${style.paddingLeft}` };
+      });
+      expect(tipText.size).toBe("12px");
+      expect(tipText.padding).toBe("8px/12px");
+      console.log(
+        `popups ${theme}/${dir} popover ${pop.width}x${pop.height} pad ${pop.padding}; tooltip ${tip.width}x${tip.height} pad ${tipText.padding}`,
+      );
+
+      // Modal level: the dialog, with a popover and a tooltip opened inside it.
+      await page.getByTestId("open-dialog").click();
+      const dialog = page.getByRole("dialog", { name: "Edit profile" });
+      await expect(dialog).toBeVisible();
+      await page.waitForTimeout(400);
+      const dlg = await surface(dialog);
+      expect(dlg.shadow, "dialog shadow").toBe(scale.xl);
+      expect(scale.xl).not.toBe(scale.lg);
+      expect(dlg.fill, "dialog fill").toBe(scale.modal);
+      expect(dlg.zIndex, "dialog layer").toBe(scale.z.overlay);
+      expect(dlg.inner, "dialog inner shadows").toEqual([]);
+      console.log(`popups ${theme}/${dir} dialog ${dlg.width}x${dlg.height} pad ${dlg.padding}`);
+
+      const footer = await dialog.locator("[data-slot=dialog-footer] button").evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const rect = node.getBoundingClientRect();
+          return { text: node.textContent?.trim(), height: rect.height, left: rect.left };
+        }),
+      );
+      expect(footer).toHaveLength(2);
+      expect(new Set(footer.map((b) => b.height))).toEqual(new Set([32]));
+      // Reading order: the main action is last, so it is at the end of the row (right in LTR).
+      const ordered = [...footer].sort((a, b) =>
+        dir === "rtl" ? b.left - a.left : a.left - b.left,
+      );
+      expect(ordered.at(-1)!.text, "main action is last").toBe("Save changes");
+
+      // A popover opened from the dialog is above it, and so is a tooltip.
+      await page.getByTestId("open-nested-popover").click();
+      const nested = page.locator("[popover]:has([data-slot=popover-title])").last();
+      await expect(nested).toBeVisible();
+      await page.waitForTimeout(300);
+      const above = await nested.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+        );
+        return node.contains(hit);
+      });
+      expect(above, "a popover from a dialog sits above it").toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(nested).toBeHidden();
+
+      await page.getByTestId("open-nested-tooltip").hover();
+      const nestedTip = page.getByRole("tooltip").filter({ hasText: "Shown above the dialog" });
+      await expect(nestedTip).toBeVisible();
+      await page.waitForTimeout(300);
+      const tipAbove = await nestedTip.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+        );
+        return node.contains(hit);
+      });
+      expect(tipAbove, "a tooltip from a dialog sits above it").toBe(true);
+      await page.keyboard.press("Escape");
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+
+      // The drawer.
+      await page.getByTestId("open-drawer").click();
+      const drawer = page.getByRole("dialog", { name: "Filters" });
+      await expect(drawer).toBeVisible();
+      await page.waitForTimeout(500);
+      const dr = await surface(drawer);
+      expect(dr.shadow, "drawer shadow").toBe(scale.xl);
+      expect(dr.fill, "drawer fill").toBe(scale.modal);
+      expect(dr.inner, "drawer inner shadows").toEqual([]);
+      console.log(`popups ${theme}/${dir} drawer ${dr.width}x${dr.height} pad ${dr.padding}`);
+      const drFooter = await drawer
+        .locator("[data-slot=drawer-footer] button")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => ({
+            text: node.textContent?.trim(),
+            height: node.getBoundingClientRect().height,
+            left: node.getBoundingClientRect().left,
+          })),
+        );
+      expect(new Set(drFooter.map((b) => b.height))).toEqual(new Set([32]));
+      const drOrdered = [...drFooter].sort((a, b) =>
+        dir === "rtl" ? b.left - a.left : a.left - b.left,
+      );
+      expect(drOrdered.at(-1)!.text, "drawer main action is last").toBe("Apply");
+    });
+  }
 });
