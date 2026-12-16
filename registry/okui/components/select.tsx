@@ -62,9 +62,9 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, FIELD_FOCUS, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_SURFACE } from "@/lib/okui/control";
+import { fieldFocus, GROUP_SURFACE } from "@/lib/okui/control";
 import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
 import { useOpenFeedback, useSelectFeedback } from "@/lib/okui/feedback";
 import { AddIcon } from "@/lib/okui/icons/add";
@@ -149,13 +149,16 @@ const FILLED_BARE = [
 ].join(" ");
 const VARIANT: Record<SelectVariant, string> = {
   ...fieldLook({ soft: FILLED_SOFT }),
-  bare: `${COMBOBOX_BARE} ${FILLED_BARE} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
+  // `COMBOBOX_BARE` keeps a clear edge; a bare field has none at all, so its width is 0.
+  bare: `${COMBOBOX_BARE} border-0 ${FILLED_BARE} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
 };
 
 type SelectState = {
   variant: SelectVariant;
   /** Whether the field draws the soft focus halo. */
   focusRing: boolean;
+  /** Whether a bare field draws a line under its text on focus. */
+  focusLine: boolean;
   /** Whether it is a combobox: a field you type in, with the same parts. */
   combobox: boolean;
   multiple: boolean;
@@ -255,6 +258,9 @@ type SelectProps<T = string, Multiple extends boolean | undefined = false> = Sel
   variant?: SelectVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   /**
    * A field you type in, which filters the list. The choice is still the value, not the text: closing
    * without choosing puts the chosen label back. With `multiple` the choices are chips.
@@ -286,6 +292,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   clearable = false,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   combobox = false,
   collapseChips = false,
   placeholder,
@@ -318,6 +325,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
     () => ({
       variant,
       focusRing,
+      focusLine,
       combobox,
       multiple,
       collapseChips,
@@ -337,6 +345,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
     [
       variant,
       focusRing,
+      focusLine,
       combobox,
       multiple,
       collapseChips,
@@ -396,6 +405,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   const {
     variant,
     focusRing,
+    focusLine,
     combobox,
     multiple,
     collapseChips,
@@ -458,7 +468,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
           SURFACE,
           FIELD_SIZE[size],
           VARIANT[variant],
-          FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("within", variant, { focusRing, focusLine }),
           fullWidth ? "w-full" : "w-60",
           className,
         )}
@@ -508,7 +518,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         chips && "h-auto min-h-(--ok-control-md) items-start py-[3px]",
         chips && variant === "outline" && "has-[[data-slot=combobox-chip]]:bg-input/50",
         VARIANT[variant],
-        FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+        fieldFocus("within", variant, { focusRing, focusLine }),
         fullWidth ? "w-full" : "w-60",
         className,
       )}

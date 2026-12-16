@@ -140,7 +140,8 @@ export const FIELD_BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 //   outline  the edge made stronger. The same 1px border, a step darker: nothing is doubled.
 //   soft     no edge to strengthen, so the mark is depth: a thin ring set 2px off the surface (an
 //            outline outside the box, not a border) and the fill lifting a step toward the light.
-//   bare     the lightest line that passes 3:1: 1px under the text.
+//   bare     no mark: the caret alone. A line under the text comes only from `focusLine`
+//            (`FOCUS_LINE`, lib/okui/control.ts), the box and halo only from `focusRing`.
 //
 // The color is `--ok-mark`. `outline` takes the ring color pulled toward the text color, so a border
 // of it is clearly stronger than the strong edge it replaces; `soft` and `bare` take the ring color
@@ -166,8 +167,7 @@ const SELF_MARK_SOFT =
   "focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2";
 const SELF_HALO_SOFT =
   "focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const SELF_MARK_BARE =
-  "focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:focus-visible:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
+const SELF_MARK_BARE = "";
 const SELF_HALO_BARE =
   "focus-visible:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] focus-visible:outline-offset-0";
 const WITHIN_MARK_OUTLINE =
@@ -178,8 +178,7 @@ const WITHIN_MARK_SOFT =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2";
 const WITHIN_HALO_SOFT =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const WITHIN_MARK_BARE =
-  "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
+const WITHIN_MARK_BARE = "";
 const WITHIN_HALO_BARE =
   "[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:border-(--ok-ring-color) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-0";
 const PART_MARK_OUTLINE = "has-[[data-type]:focus-visible]:border-(--ok-mark)!";
@@ -189,8 +188,7 @@ const PART_MARK_SOFT =
   "has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2";
 const PART_HALO_SOFT =
   "has-[[data-type]:focus-visible]:ring-2 has-[[data-type]:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const PART_MARK_BARE =
-  "has-[[data-type]:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:has-[[data-type]:focus-visible]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
+const PART_MARK_BARE = "";
 const PART_HALO_BARE =
   "has-[[data-type]:focus-visible]:border-(--ok-ring-color) has-[[data-type]:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[[data-type]:focus-visible]:outline-offset-0";
 
@@ -201,8 +199,7 @@ const EDITOR_MARK_SOFT =
   "has-[.ProseMirror:focus-visible]:outline-solid has-[.ProseMirror:focus-visible]:outline-1 has-[.ProseMirror:focus-visible]:outline-offset-2 has-[.ProseMirror:focus-visible]:outline-(--ok-mark) has-[.ProseMirror:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[.ProseMirror:focus-visible]:outline-2";
 const EDITOR_HALO_SOFT =
   "has-[.ProseMirror:focus-visible]:ring-2 has-[.ProseMirror:focus-visible]:ring-[color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)]";
-const EDITOR_MARK_BARE =
-  "has-[.ProseMirror:focus-visible]:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:has-[.ProseMirror:focus-visible]:shadow-[inset_0_-2px_0_0_var(--ok-mark)]";
+const EDITOR_MARK_BARE = "";
 const EDITOR_HALO_BARE =
   "has-[.ProseMirror:focus-visible]:border-(--ok-ring-color) has-[.ProseMirror:focus-visible]:[outline:var(--ok-ring-width)_solid_color-mix(in_oklab,var(--ok-ring-color)_25%,transparent)] has-[.ProseMirror:focus-visible]:outline-offset-0";
 

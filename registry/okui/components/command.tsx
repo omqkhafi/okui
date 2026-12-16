@@ -32,7 +32,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Icon, SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { FIELD_FOCUS, LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
+import { fieldFocus } from "@/lib/okui/control";
+import { LIT_EDGE, POPUP_LOOK, SECONDARY_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { useActionFeedback } from "@/lib/okui/feedback";
 import { ChevronLeftIcon } from "@/lib/okui/icons/chevron-left";
@@ -115,6 +116,8 @@ type CommandProps = Omit<
   variant?: FieldVariant;
   /** Shows the soft focus halo while the search has the keyboard focus. Off by default. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while the search has the keyboard focus. */
+  focusLine?: boolean;
 };
 
 /**
@@ -128,6 +131,7 @@ function Command({
   className,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   filter = commandFilter,
   items,
   emptyItems,
@@ -208,7 +212,12 @@ function Command({
           SURFACE,
           embedded
             ? EMBEDDED
-            : [SECONDARY_LOOK[variant], FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"]],
+            : [
+                SECONDARY_LOOK[variant],
+                // A bare command has no box: its edge is not just clear, it is not there.
+                variant === "bare" && "rounded-none border-0",
+                fieldFocus("within", variant, { focusRing, focusLine }),
+              ],
           className,
         )}
       >

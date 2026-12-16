@@ -58,11 +58,13 @@ An input with text keeps its fill and shows the text in full ink.
 
 A field has two looks. `soft` is a fill with no edge: the page's sunken surface at rest, a step lighter under the pointer, and a tint of green or red when the value is valid or invalid. `bare` is the closest to unstyled: the text field alone, with no fill, radius or inline padding, for a container of your own. High contrast mode drops fills, so a soft field gets its border back there.
 
-Both show a mark when the field has the keyboard focus, and the mark is always there. A soft field draws a thin ring in the ring color, set slightly off the surface, and its fill deepens a step. A bare field draws a 1px line under the text, or a 1px line offset from the control. The mark is at least 3:1 away from what it sits on, in light and dark, left to right and right to left, and it stays red on an invalid field. A click shows the fill alone. `focusRing` never turns the mark off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off by default. A bare field with the halo gets a rounded box and its usual inline padding, so the text does not touch it. The second choice beside the tabs below shows each one with and without the halo.
+A soft field always shows a mark when it has the keyboard focus: a thin ring in the ring color, set slightly off the surface, while its fill deepens a step. The mark is at least 3:1 away from what it sits on, in light and dark, left to right and right to left, and it stays red on an invalid field. A click shows the fill alone. `focusRing` never turns it off: it is the soft halo of a text field, and it only adds that halo around the mark. It is off by default. The second choice beside the tabs below shows a soft field with and without the halo.
+
+A bare field has no box in any state: no edge, no fill, no radius and no side padding, at rest, under the pointer, while you type and once it holds a value. While it has the focus it shows the caret and nothing else. That is right only where the place itself shows that the text can be edited, such as the title of a block editor. Anywhere else the caret is a thin bar that is easy to lose, so give the field `focusLine`, a 1px line under the text (2px under more contrast), or `focusRing`, a rounded box with its inline padding and the soft halo; or use `soft`. High contrast mode gives a bare field a plain border, so it can still be found. An invalid one keeps its red text and a disabled one its dimmed ink.
 
 Only text fields have the halo option. The other controls, such as Button, Toggle, Switch, Checkbox and Radio, always show their own keyboard mark, whatever `focusRing` says.
 
-All the fields share these two options with the same names and the same defaults: Input and its types, Textarea and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus halo choices apply to every example.
+All the fields share these options with the same names and the same defaults: Input and its types, Textarea and Input group. To set them for a whole tree at once, wrap it in `FieldLookProvider` from `@/hooks/okui/use-field-look`: `FieldLookProvider` with `variant="soft"` and `focusRing`. A field's own `variant` and `focusRing` win over the provider's. The settings panel of this site uses it, so its Variant and Focus halo choices apply to every example.
 
 ### Soft {/* #variant-soft */}
 
@@ -71,8 +73,17 @@ All the fields share these two options with the same names and the same defaults
 
 ### Bare {/* #variant-bare */}
 
-<ComponentPreview name="input/variant-bare-plain" group="Focus ring" option="Natural" />
-<ComponentPreview name="input/variant-bare-ring" group="Focus ring" option="With ring" />
+Caret only: nothing but the caret marks the focus.
+
+<ComponentPreview name="input/variant-bare-plain" />
+
+With `focusLine`: a thin line under the text while it has the focus.
+
+<ComponentPreview name="input/variant-bare-line" />
+
+With `focusRing`: a rounded box with its padding and the halo.
+
+<ComponentPreview name="input/variant-bare-ring" />
 
 ## Sizes {/* #sizes */}
 
@@ -221,16 +232,17 @@ An email, a password with a show button, and a server that refuses the wrong one
 
 <PropsTable>
 
-| Prop            | Type                                                 | Default                                            | Description                                                                                                                                                               |
-| --------------- | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `alwaysLeft`    | `boolean`                                            | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language. |
-| `focusRing`     | `boolean`                                            | `false`                                            | Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default.                                                                                 |
-| `fullWidth`     | `boolean`                                            | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                         |
-| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                        | Height, side padding and text from the `--ok-control-*` tokens of the same Button size: 24, 28, 32, 36, 40 or 48px.                                                       |
-| `variant`       | `"soft" \| "bare"`                                   | `"soft"`                                           | The look: a fill with no edge, or no box at all.                                                                                                                          |
-| `type`          | `string`                                             | `"text"`                                           | A native input type. It also sets the direction.                                                                                                                          |
-| `dir`           | `"ltr" \| "rtl" \| "auto"`                           | by type                                            | `auto` for text and search, `ltr` for identity types. Set it to override.                                                                                                 |
-| `onValueChange` | `(value: string) => void`                            | none                                               | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                          |
+| Prop            | Type                                                 | Default                                            | Description                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `alwaysLeft`    | `boolean`                                            | on for email, url, tel, number, password and codes | Keeps the field reading left to right and at the left, whatever the language of the page or of what is typed. `false` lets one of the automatic ones follow the language.          |
+| `focusRing`     | `boolean`                                            | `false`                                            | Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default.                                                                                          |
+| `focusLine`     | `boolean`                                            | `false`                                            | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`. |
+| `fullWidth`     | `boolean`                                            | `false`                                            | Fills the width of its container. Left out, the width is `20rem`.                                                                                                                  |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`                                        | Height, side padding and text from the `--ok-control-*` tokens of the same Button size: 24, 28, 32, 36, 40 or 48px.                                                                |
+| `variant`       | `"soft" \| "bare"`                                   | `"soft"`                                           | The look: a fill with no edge, or no box at all.                                                                                                                                   |
+| `type`          | `string`                                             | `"text"`                                           | A native input type. It also sets the direction.                                                                                                                                   |
+| `dir`           | `"ltr" \| "rtl" \| "auto"`                           | by type                                            | `auto` for text and search, `ltr` for identity types. Set it to override.                                                                                                          |
+| `onValueChange` | `(value: string) => void`                            | none                                               | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                                   |
 
 </PropsTable>
 

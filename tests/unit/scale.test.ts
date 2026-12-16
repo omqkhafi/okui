@@ -113,7 +113,8 @@ const ALLOWED = [
     "components/scrub-input.tsx": 1,
     "components/slide-button.tsx": 1,
     "components/tooltip.tsx": 1,
-    "lib/look-maps.ts": 11,
+    "lib/control.ts": 8,
+    "lib/look-maps.ts": 3,
   }),
   ...listed("z-index", REASON.zIndex, {
     "components/bar-chart.tsx": 2,

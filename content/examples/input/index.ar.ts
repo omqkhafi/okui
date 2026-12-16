@@ -29,6 +29,7 @@ import ExampleContextPayment from "./context-payment.ar";
 import ExampleContextProfile from "./context-profile.ar";
 import ExampleContextSignIn from "./context-sign-in.ar";
 import ExampleControlled from "./controlled.ar";
+import ExampleDateBareFocus from "./date-bare-focus.ar";
 import ExampleDateClearable from "./date-clearable.ar";
 import ExampleDateDisabled from "./date-disabled.ar";
 import ExampleDateField from "./date-field.ar";
@@ -74,6 +75,9 @@ import ExampleEmailDomainsExclude from "./email-domains-exclude.ar";
 import ExampleEmailSuffix from "./email-suffix.ar";
 import ExampleFilled from "./filled.ar";
 import ExampleForm from "./form.ar";
+import ExampleGroupBareLine from "./group-bare-line.ar";
+import ExampleGroupBarePlain from "./group-bare-plain.ar";
+import ExampleGroupBareRing from "./group-bare-ring.ar";
 import ExampleGroupButton from "./group-button.ar";
 import ExampleGroupClear from "./group-clear.ar";
 import ExampleGroupDisabled from "./group-disabled.ar";
@@ -169,6 +173,7 @@ import ExampleTextShortcut from "./text-shortcut.ar";
 import ExampleTextSymbols from "./text-symbols.ar";
 import ExampleTextSymbolsSet from "./text-symbols-set.ar";
 import ExampleTime24 from "./time-24.ar";
+import ExampleTimeBareFocus from "./time-bare-focus.ar";
 import ExampleTimeField from "./time-field.ar";
 import ExampleTimeLimits from "./time-limits.ar";
 import ExampleTimeSeconds from "./time-seconds.ar";
@@ -195,6 +200,7 @@ import ExampleUrlProtocolOff from "./url-protocol-off.ar";
 import ExampleUrlProtocols from "./url-protocols.ar";
 import ExampleUrlRedis from "./url-redis.ar";
 import ExampleValid from "./valid.ar";
+import ExampleVariantBareLine from "./variant-bare-line.ar";
 import ExampleVariantBarePlain from "./variant-bare-plain.ar";
 import ExampleVariantBareRing from "./variant-bare-ring.ar";
 import ExampleVariantSoftPlain from "./variant-soft-plain.ar";
@@ -230,6 +236,7 @@ export const examples = {
   "context-profile": ExampleContextProfile,
   "context-sign-in": ExampleContextSignIn,
   controlled: ExampleControlled,
+  "date-bare-focus": ExampleDateBareFocus,
   "date-clearable": ExampleDateClearable,
   "date-disabled": ExampleDateDisabled,
   "date-field": ExampleDateField,
@@ -275,6 +282,9 @@ export const examples = {
   "email-suffix": ExampleEmailSuffix,
   filled: ExampleFilled,
   form: ExampleForm,
+  "group-bare-line": ExampleGroupBareLine,
+  "group-bare-plain": ExampleGroupBarePlain,
+  "group-bare-ring": ExampleGroupBareRing,
   "group-button": ExampleGroupButton,
   "group-clear": ExampleGroupClear,
   "group-disabled": ExampleGroupDisabled,
@@ -370,6 +380,7 @@ export const examples = {
   "text-symbols": ExampleTextSymbols,
   "text-symbols-set": ExampleTextSymbolsSet,
   "time-24": ExampleTime24,
+  "time-bare-focus": ExampleTimeBareFocus,
   "time-field": ExampleTimeField,
   "time-limits": ExampleTimeLimits,
   "time-seconds": ExampleTimeSeconds,
@@ -396,6 +407,7 @@ export const examples = {
   "url-protocols": ExampleUrlProtocols,
   "url-redis": ExampleUrlRedis,
   valid: ExampleValid,
+  "variant-bare-line": ExampleVariantBareLine,
   "variant-bare-plain": ExampleVariantBarePlain,
   "variant-bare-ring": ExampleVariantBareRing,
   "variant-soft-plain": ExampleVariantSoftPlain,

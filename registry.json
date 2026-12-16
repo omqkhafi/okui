@@ -835,6 +835,11 @@
             "transform": "scale(var(--ok-press-scale))"
           }
         },
+        "@utility ok-bare-autofill": {
+          "&:-webkit-autofill": {
+            "transition": "background-color 99999s 0s"
+          }
+        },
         "@utility ok-focus-ring": {
           "&:focus-visible": {
             "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",

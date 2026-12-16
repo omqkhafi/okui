@@ -32,9 +32,9 @@ import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
 import { flatVariant, useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { FIELD_FOCUS, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
+import { LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { BARE_CONTROL } from "@/lib/okui/control";
+import { BARE_CONTROL, fieldFocus } from "@/lib/okui/control";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseIcon } from "@/lib/okui/icons/close";
@@ -479,6 +479,8 @@ type FieldLookProps = {
   variant?: FieldVariant;
   /** Whether the field draws a soft halo around its edge while it has the keyboard focus. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus. */
+  focusLine?: boolean;
 };
 
 type InputProps = Omit<React.ComponentProps<typeof ColorPickerInputPrimitive>, "className"> &
@@ -489,6 +491,7 @@ function ColorPickerInput({
   className,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   ...props
 }: InputProps) {
   const messages = useMessages();
@@ -501,7 +504,13 @@ function ColorPickerInput({
       autoComplete="off"
       data-variant={variant}
       className={cn(
-        fieldClass({ size: "sm", variant: flatVariant(variant), focusRing, fullWidth: true }),
+        fieldClass({
+          size: "sm",
+          variant: flatVariant(variant),
+          focusRing,
+          focusLine,
+          fullWidth: true,
+        }),
         className,
       )}
       {...props}
@@ -521,6 +530,7 @@ function ColorPickerChannelInput({
   channel,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   ...props
 }: ChannelInputProps) {
   const messages = useMessages();
@@ -532,7 +542,13 @@ function ColorPickerChannelInput({
       dir="ltr"
       data-variant={variant}
       className={cn(
-        fieldClass({ size: "sm", variant: flatVariant(variant), focusRing, fullWidth: true }),
+        fieldClass({
+          size: "sm",
+          variant: flatVariant(variant),
+          focusRing,
+          focusLine,
+          fullWidth: true,
+        }),
         "px-1.5 text-center",
         className,
       )}
@@ -821,6 +837,7 @@ function ColorPicker({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   controller,
   disabled,
   readOnly,
@@ -960,7 +977,7 @@ function ColorPicker({
             className={cn(
               inputGroupVariants({ size: "default", fullWidth: true }),
               GROUP_VARIANT[flatVariant(variant)],
-              FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+              fieldFocus("within", variant, { focusRing, focusLine }),
               "flex-nowrap overflow-hidden",
             )}
           >
@@ -1010,6 +1027,7 @@ function ColorPicker({
                   channel={channel}
                   variant={variant}
                   focusRing={focusRing}
+                  focusLine={focusLine}
                 />
                 <span aria-hidden="true" className="text-xs text-muted-foreground">
                   {messages.colorChannel[channel]}

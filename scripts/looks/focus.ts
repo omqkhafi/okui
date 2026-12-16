@@ -31,6 +31,27 @@ export const FOCUS_TARGETS: Record<string, string> = {
   switch: "[role=switch]",
 };
 
+/**
+ * The text fields whose `bare` look draws no mark: while a bare field has the keyboard focus it shows
+ * the caret and nothing else, and `focusLine` or `focusRing` bring a mark back (`docs/design-system.md`,
+ * "Bare text fields"). The page draws them with neither, so no mark is measured in that column. The
+ * Code input draws a box of its own, and the controls beside the fields keep a mark in every look.
+ */
+export const BARE_HAS_NO_MARK: ReadonlySet<string> = new Set([
+  "input",
+  "textarea",
+  "input-group",
+  "select",
+  "phone-input",
+  "tag-input",
+  "mention-input",
+  "expanding-search",
+  // Their active segment is filled a step, like selected text: a highlight of the part, not a mark.
+  "date-input",
+  "time-input",
+  "date-picker",
+]);
+
 /** WCAG 1.4.11: a user interface component's state must differ by this much. */
 export const MARK_CONTRAST = 3;
 

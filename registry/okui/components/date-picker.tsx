@@ -18,7 +18,7 @@ import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { GROUP_SURFACE } from "@/lib/okui/control";
+import { GROUP_SURFACE, fieldFocus } from "@/lib/okui/control";
 import {
   DATE_VARIANT,
   FIELD_BUTTON,
@@ -26,7 +26,6 @@ import {
   type DateFieldVariant,
   type FieldSize,
 } from "@/lib/okui/date-field";
-import { FIELD_FOCUS } from "@/lib/okui/look-maps";
 import {
   dateProblem,
   defaultPresets,
@@ -170,6 +169,9 @@ type DatePickerProps = {
   variant?: DateFieldVariant;
   /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   fullWidth?: boolean;
   /** Marks the date wrong: the edge turns red and the field shakes once. */
   invalid?: boolean;
@@ -278,6 +280,7 @@ function DatePicker({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   fullWidth,
   invalid,
   success,
@@ -391,7 +394,7 @@ function DatePicker({
                 SURFACE,
                 FIELD_SIZE[size],
                 DATE_VARIANT[variant],
-                FIELD_FOCUS.part[variant][focusRing ? "ring" : "quiet"],
+                fieldFocus("part", variant, { focusRing, focusLine }),
                 fullWidth ? "w-full" : range ? "w-88" : "w-60",
               )}
             >

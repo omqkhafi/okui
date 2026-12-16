@@ -46,12 +46,13 @@ import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
-import { FIELD_FOCUS, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   BARE_CONTROL,
   controlSize,
   FIELD_BOX,
+  fieldFocus,
   GROUP_BOX,
   type ControlSize,
 } from "@/lib/okui/control";
@@ -178,6 +179,10 @@ type InputProps = Omit<
   /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default for
    * every variant, on every field; a `FieldLookProvider` can turn it on for a whole tree. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. A bare field shows nothing but the caret without it, so use it unless the place itself
+   * shows that the text is editable. It means nothing on `soft`, which always draws its mark. */
+  focusLine?: boolean;
   /** Keeps the field reading left to right and at the left, whatever the language of the page or of
    * what is typed. It is on without being asked for `email`, `url`, `tel`, `number` and
    * `password`, and for a code (`inputMode="numeric"` or `autoComplete="one-time-code"`), which are
@@ -310,7 +315,7 @@ function InputControl({
   ref,
   className,
   ...props
-}: Omit<InputProps, "size" | "variant" | "focusRing" | "fullWidth" | AdornProps>) {
+}: Omit<InputProps, "size" | "variant" | "focusRing" | "focusLine" | "fullWidth" | AdornProps>) {
   const rules = useTextRules(
     { characters, symbols, script, numerals: numerals || undefined },
     RULED_TYPES.has(type),
@@ -363,7 +368,7 @@ const HAS_MODIFIER = /(^|\s)(mod|cmd|command|meta|ctrl|control|alt|option)\+/i;
 const GUESS_START = "var(--ok-start-guess, 2.5rem)";
 const GUESS_SUFFIX = "2rem";
 
-type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "fullWidth">;
+type FieldLook = Pick<InputProps, "size" | "variant" | "focusRing" | "focusLine" | "fullWidth">;
 
 // The list is the lightest layer, as every floating list is: no edge, the float surface and the
 // larger shadow, which `POPUP_LOOK` holds for every popup. Its rows are the row tokens, and the text
@@ -397,6 +402,7 @@ function fieldClass({
   size = "default",
   variant = "soft",
   focusRing = false,
+  focusLine = false,
   fullWidth = false,
 }: FieldLook) {
   const { height, px, text } = controlSize(STEP[size]);
@@ -411,7 +417,7 @@ function fieldClass({
     // `bare` has no side padding; with the halo, `FIELD_FOCUS` gives it a box to draw on.
     variant === "soft" && px,
     FILE,
-    FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
+    fieldFocus("self", variant, { focusRing, focusLine }),
     NO_NATIVE_CLEAR,
   );
 }
@@ -490,6 +496,7 @@ function AdornedField({
   size = "default",
   variant = "soft",
   focusRing = false,
+  focusLine = false,
   clearable = false,
   fullWidth = false,
   icon,
@@ -711,7 +718,7 @@ function AdornedField({
         aria-busy={loading || undefined}
         aria-keyshortcuts={shortcut ? hint.ariaKeyshortcuts : undefined}
         className={cn(
-          fieldClass({ size, variant, focusRing, fullWidth }),
+          fieldClass({ size, variant, focusRing, focusLine, fullWidth }),
           // The key cap is under `peer` rules below: it is hidden once the field has text or focus.
           "peer ps-(--ok-input-ps) pe-(--ok-input-pe)",
           settled
@@ -830,6 +837,7 @@ function Input({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   clearable = false,
   fullWidth = false,
   domains: base = EMAIL_DOMAINS,
@@ -870,7 +878,7 @@ function Input({
         {...(address as EmailFieldProps)}
         domains={domains}
         suffix={typeof suffix === "string" ? suffix : undefined}
-        look={{ size, variant, focusRing, fullWidth }}
+        look={{ size, variant, focusRing, focusLine, fullWidth }}
         data-variant={variant}
         className={className}
       />
@@ -898,7 +906,7 @@ function Input({
         limit={maxSuggestions}
         predict={predict}
         icon={icon}
-        look={{ size, variant, focusRing, fullWidth }}
+        look={{ size, variant, focusRing, focusLine, fullWidth }}
         data-variant={variant}
         className={className}
       />
@@ -921,7 +929,7 @@ function Input({
     return (
       <InputControl
         data-variant={variant}
-        className={cn(fieldClass({ size, variant, focusRing, fullWidth }), className)}
+        className={cn(fieldClass({ size, variant, focusRing, focusLine, fullWidth }), className)}
         {...props}
       />
     );
@@ -931,6 +939,7 @@ function Input({
       size={size}
       variant={variant}
       focusRing={focusRing}
+      focusLine={focusLine}
       clearable={clearable}
       fullWidth={fullWidth}
       icon={icon}
@@ -998,6 +1007,7 @@ function InputGroup({
   fullWidth = false,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   ...props
 }: Omit<React.ComponentProps<typeof InputGroupPrimitive>, "className"> &
   VariantProps<typeof inputGroupVariants> & {
@@ -1006,6 +1016,8 @@ function InputGroup({
     variant?: Variant;
     /** Shows the soft focus halo while a control inside has the focus. Off by default, as on an `Input`. */
     focusRing?: boolean;
+    /** A `bare` group only: a thin line under it while a control inside has the keyboard focus. */
+    focusLine?: boolean;
   }) {
   const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
@@ -1015,7 +1027,7 @@ function InputGroup({
       className={cn(
         inputGroupVariants({ size, fullWidth }),
         GROUP_VARIANT[variant],
-        FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+        fieldFocus("within", variant, { focusRing, focusLine }),
         className,
       )}
       {...props}
@@ -1033,6 +1045,7 @@ function InputGroupInput({
   | "size"
   | "variant"
   | "focusRing"
+  | "focusLine"
   | "clearable"
   | "domains"
   | "suffix"
@@ -1046,6 +1059,9 @@ function InputGroupInput({
       className={cn(
         BARE_CONTROL,
         "h-full px-(--ok-input-px) placeholder:text-muted-foreground",
+        // A bare group has no side padding. The edge an addon sits against keeps its gap: that rule
+        // names the addon too, so it is the more specific one.
+        "group-data-[variant=bare]/input-group:px-0",
         NO_NATIVE_CLEAR,
         // Under 16px the text is 16px on a narrow screen, and the line is level with an Input's.
         "group-data-[size=xs]/input-group:max-md:text-base group-data-[size=sm]/input-group:max-md:text-base group-data-[size=default]/input-group:max-md:text-base group-data-[size=lg]/input-group:max-md:text-base",

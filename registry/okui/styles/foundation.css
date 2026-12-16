@@ -1056,6 +1056,14 @@
   }
 }
 
+/* A bare field keeps its own transparent fill when the browser autofills it: the autofill color is
+   held off by a transition too long to end. */
+@utility ok-bare-autofill {
+  &:-webkit-autofill {
+    transition: background-color 99999s 0s;
+  }
+}
+
 @utility ok-focus-ring {
   &:focus-visible {
     outline: var(--ok-ring-width) solid var(--ok-ring-color);

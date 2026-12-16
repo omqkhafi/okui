@@ -48,6 +48,7 @@ const READS = [
     "components/input.tsx": 1,
     "components/morph-select.tsx": 1,
     "components/toolbar.tsx": 1,
+    "lib/control.ts": 1,
     "lib/look-maps.ts": 1,
     "lib/micro.ts": 1,
     "styles/foundation.css": 11,

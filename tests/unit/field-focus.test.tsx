@@ -36,6 +36,7 @@ import { TagInput } from "../../registry/okui/components/tag-input";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { Toggle } from "../../registry/okui/components/toggle";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
+import { FOCUS_LINE } from "../../registry/okui/lib/control";
 import {
   CARD_FOCUS,
   CONTROL_FOCUS,
@@ -50,7 +51,8 @@ const LOOKS = ["outline", "soft", "bare"] as const;
 
 // What each look draws, whatever the structure. `outline` strengthens the edge it has and draws
 // nothing else; `soft` has no edge, so it draws a thin ring set off the surface and lifts the fill;
-// `bare` draws a 1px line under the text. Each reads the one `--ok-mark` color.
+// `bare` draws nothing, the caret is its mark, and a 1px line under the text only with `focusLine`
+// (`FOCUS_LINE`, below). Each reads the one `--ok-mark` color.
 const DRAWS = {
   outline: ["border-(--ok-mark)!"],
   soft: [
@@ -60,14 +62,14 @@ const DRAWS = {
     "outline-(--ok-mark)",
     "var(--foreground)_9%",
   ],
-  bare: ["shadow-[inset_0_-1px_0_0_var(--ok-mark)]"],
+  bare: [],
 } as const;
 
 // What a look must never draw: a doubled edge, a dark edge on a look that has none, a 2px line.
 const NEVER = {
   outline: ["inset-ring", "outline-offset-2"],
   soft: ["border-(--ok-mark)", "inset-ring", "shadow-[inset"],
-  bare: ["inset-ring", "-2px", "outline-solid"],
+  bare: ["inset-ring", "-2px", "outline-solid", "shadow-"],
 } as const;
 
 // The halo `focusRing` adds: an outline around the edge, a 2px ring that fills the gap under the
@@ -129,7 +131,8 @@ describe("the class maps carry a focus mark, with focusRing on or off", () => {
     const thin = [
       ...(["self", "within", "part", "editor"] as const).flatMap((structure) => [
         FIELD_FOCUS[structure].soft.quiet,
-        FIELD_FOCUS[structure].bare.quiet,
+        // The line of a bare field, with the mark color it reads.
+        `${FIELD_FOCUS[structure].bare.quiet} ${FOCUS_LINE[structure]}`,
       ]),
       ...[CONTROL_FOCUS, CONTROL_FOCUS_INSET, CARD_FOCUS, FIELD_MARK_SLOT].flatMap((map) => [
         map.soft,
@@ -256,6 +259,14 @@ describe("every text field wears the mark in each look, with focusRing off and o
               ? [look === "soft" ? "outline-(--ok-mark)" : "border-(--ok-mark)"]
               : DRAWS[look];
           for (const cls of draws) expect(markup).toContain(cls);
+          // A bare field has no line of its own; it takes `focusLine` to draw one (the Code input's
+          // box is its own mark, and every other look always draws).
+          if (look === "bare" && name !== "CodeInput") {
+            expect(markup).not.toContain("shadow-[inset_0_-1px_0_0_var(--ok-mark)]");
+            expect(html(render({ variant: look, focusRing, focusLine: true }))).toContain(
+              "shadow-[inset_0_-1px_0_0_var(--ok-mark)]",
+            );
+          }
         });
       }
     }

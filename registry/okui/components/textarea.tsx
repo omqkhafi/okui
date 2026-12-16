@@ -30,8 +30,7 @@ import * as React from "react";
 
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
-import { controlSize, FIELD_BOX, type ControlSize } from "@/lib/okui/control";
-import { FIELD_FOCUS } from "@/lib/okui/look-maps";
+import { controlSize, FIELD_BOX, fieldFocus, type ControlSize } from "@/lib/okui/control";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
@@ -75,6 +74,9 @@ type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "class
   variant?: FlatVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   /** Keeps the text reading left to right and at the left, whatever the language of the page or of
    * what is typed. For code, JSON or a list of links. Off by default: the direction follows what is
    * typed. An explicit `dir` wins. */
@@ -91,6 +93,7 @@ function Textarea({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   alwaysLeft = false,
   dir = alwaysLeft ? "ltr" : "auto",
   ref,
@@ -113,7 +116,7 @@ function Textarea({
         SIZE[size],
         // `bare` has no box and no side padding; with the halo, `FIELD_FOCUS` gives it a box to draw on.
         variant === "soft" && px,
-        FIELD_FOCUS.self[variant][focusRing ? "ring" : "quiet"],
+        fieldFocus("self", variant, { focusRing, focusLine }),
         autoResize ? "max-h-(--ok-textarea-max) resize-none" : "resize-y",
         // Empty, a field that follows what is typed has nothing to follow, and the browser reads
         // that as left to right. It follows the page until there is text.

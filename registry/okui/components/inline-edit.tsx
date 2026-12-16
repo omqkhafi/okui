@@ -76,6 +76,7 @@ type InlineEditEditorContext = {
   size: Size;
   variant: Variant;
   focusRing: boolean;
+  focusLine: boolean;
 };
 
 type InlineEditProps = Omit<
@@ -112,6 +113,8 @@ type InlineEditProps = Omit<
   variant?: Variant;
   /** Shows the soft focus halo on the field. Off by default, as on every text field. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while the editor has the keyboard focus. */
+  focusLine?: boolean;
   /** Fills the width of its container. Omitted, it is as wide as its text. */
   fullWidth?: boolean;
   /** A Textarea in place of the Input: Enter saves and Shift+Enter adds a line. */
@@ -230,7 +233,7 @@ const TEXT_FIT = "py-0 pb-0.5";
 const VIEW_VARIANT: Record<Variant, string> = {
   outline: "hover:border-(--ok-edge) hover:bg-foreground/4 focus-visible:border-transparent",
   soft: "hover:bg-muted",
-  bare: "border-0 px-0 hover:bg-foreground/6",
+  bare: "rounded-none border-0 px-0 hover:bg-transparent",
 };
 
 const FIELD_ROOM = "pe-(--ok-ie-room)";
@@ -249,6 +252,7 @@ function InlineEdit({
   size = "default",
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   fullWidth = false,
   multiline = false,
   options,
@@ -667,7 +671,7 @@ function InlineEdit({
             look.box,
             multiline ? cn("items-start", look.area) : "items-center pb-0.5",
             room && FIELD_ROOM,
-            variant === "bare" && "border-0 px-0",
+            variant === "bare" && "rounded-none border-0 px-0",
             disabled && "opacity-50",
           )}
         >
@@ -747,6 +751,7 @@ function InlineEdit({
       size,
       variant: flatVariant(variant),
       focusRing,
+      focusLine,
       fullWidth: true,
       placeholder,
       readOnly: busy,
@@ -774,6 +779,7 @@ function InlineEdit({
             size,
             variant,
             focusRing,
+            focusLine,
           }}
         />
       ) : null;
@@ -787,6 +793,7 @@ function InlineEdit({
           size={size}
           variant={variant}
           focusRing={focusRing}
+          focusLine={focusLine}
           fullWidth
           invalid={invalid}
           disabled={busy}

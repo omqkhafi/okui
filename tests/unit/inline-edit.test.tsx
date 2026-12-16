@@ -421,7 +421,7 @@ describe("InlineEdit source", () => {
   test("every radius is a token of the theme", () => {
     const radii = source.match(/rounded[\w-]*(\([^)\s]*\)|\[[^\]\s]*\])?/g) ?? [];
     expect(radii.length).toBeGreaterThan(0);
-    for (const radius of radii) expect(radius).toMatch(/^rounded-\(--ok-radius-[\w-]+\)$/);
+    for (const radius of radii) expect(radius).toMatch(/^rounded-(\(--ok-radius-[\w-]+\)|none)$/);
   });
 
   test("colors come from the theme, never a fixed one", () => {
@@ -523,7 +523,6 @@ describe("InlineEdit contrast, in light and dark", () => {
   test("the tints the button takes are the shares the test mixes", () => {
     expect(source).toContain("hover:bg-foreground/4");
     expect(source).toContain("hover:bg-muted");
-    expect(source).toContain("hover:bg-foreground/6");
     expect(source).toContain("[--ok-edge:var(--border-strong,var(--border))]");
   });
 

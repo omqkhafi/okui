@@ -24,16 +24,10 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
-import {
-  COMBOBOX_BARE,
-  fieldLook,
-  FIELD_FOCUS,
-  LIT_EDGE,
-  POPUP_LOOK_FLAT,
-} from "@/lib/okui/look-maps";
+import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK_FLAT } from "@/lib/okui/look-maps";
 import { nudge } from "@/hooks/okui/use-blocked-press";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { GROUP_SURFACE } from "@/lib/okui/control";
+import { GROUP_SURFACE, fieldFocus } from "@/lib/okui/control";
 import { FIELD_BUTTON, type FieldSize } from "@/lib/okui/date-field";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { AddIcon } from "@/lib/okui/icons/add";
@@ -113,7 +107,8 @@ const FILLED_BARE = [
 const VARIANT: Record<TagInputVariant, string> = {
   ...fieldLook({ soft: FILLED_SOFT }),
   outline: "has-[[data-slot=combobox-chip]]:bg-input/50",
-  bare: `${COMBOBOX_BARE} ${FILLED_BARE}`,
+  // `COMBOBOX_BARE` keeps a clear edge; a bare field has none at all, so its width is 0.
+  bare: `${COMBOBOX_BARE} border-0 ${FILLED_BARE}`,
 };
 
 // The box. Chips wrap onto more rows, so the height is a minimum, and the same 3px of space is
@@ -289,6 +284,9 @@ export type TagInputProps<T extends TagValue = string> = Omit<
   variant?: TagInputVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
+  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+  focusLine?: boolean;
   /** Marks the field wrong: the edge turns red. A Field sets it for you, and an invalid tag does. */
   invalid?: boolean;
   /** A spinner at the end, while something is being checked. Suggestions on their way show it too. */
@@ -373,6 +371,7 @@ function TagInput<T extends TagValue = string>({
   fullWidth = false,
   variant: ownVariant,
   focusRing: ownRing,
+  focusLine = false,
   invalid = false,
   loading = false,
   clearable = false,
@@ -835,7 +834,7 @@ function TagInput<T extends TagValue = string>({
           SHELL,
           SHELL_SIZE[size],
           VARIANT[variant],
-          FIELD_FOCUS.within[variant][focusRing ? "ring" : "quiet"],
+          fieldFocus("within", variant, { focusRing, focusLine }),
           fullWidth ? "w-full" : "w-80",
           className,
         )}

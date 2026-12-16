@@ -48,7 +48,7 @@ A Textarea with a name, here an `aria-label`. It starts at the minimum height an
 
 ## Variants {/* #variants */}
 
-`soft` has no edge, only a fill: the page's sunken surface at rest, a step lighter under the pointer, and a tint of green or red when the value is valid or invalid. `bare` is the text alone, with no fill, radius or inline padding, for a container of your own. Both show a mark on keyboard focus, as on an Input: `soft` draws a thin ring set off its fill and deepens the fill, `bare` draws a line under the text. `focusRing` only adds the soft halo around that mark; it never turns the mark off, and it is off by default.
+`soft` has no edge, only a fill: the page's sunken surface at rest, a step lighter under the pointer, and a tint of green or red when the value is valid or invalid. `bare` is the text alone, with no fill, radius or inline padding, for a container of your own. `soft` shows a mark on keyboard focus, as on an Input: a thin ring set off its fill, with the fill deepening. `focusRing` only adds the soft halo around that mark; it is off by default. `bare` has no box in any state, and while it has the focus it shows the caret and nothing else, which is right only where the place shows that the text can be edited. Anywhere else give it `focusLine`, a thin line under the text while it has the focus, or `focusRing`, a rounded box with its halo.
 
 ### Soft {/* #variant-soft */}
 
@@ -56,7 +56,17 @@ A Textarea with a name, here an `aria-label`. It starts at the minimum height an
 
 ### Bare {/* #variant-bare */}
 
+Caret only:
+
 <ComponentPreview name="textarea/variant-bare" />
+
+With `focusLine`:
+
+<ComponentPreview name="textarea/variant-bare-line" />
+
+With `focusRing`:
+
+<ComponentPreview name="textarea/variant-bare-ring" />
 
 ## Sizes {/* #sizes */}
 
@@ -207,6 +217,7 @@ The bare variant has no box, so a Card around it is the box and draws the focus.
 | `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The minimum height, scaled from `--ok-textarea-min`: 3, 3.5, 4, 5, 6 or 7rem. The side padding, the radius and the text follow the size as on an Input, from the same `--ok-control-*` tokens. |
 | `variant`        | `"soft" \| "bare"`                                   | `"soft"`    | The look: a fill with no edge, or no box at all.                                                                                                                                               |
 | `focusRing`      | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree.                          |
+| `focusLine`      | `boolean`                                            | `false`     | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`.             |
 | `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | Follows the first strong letter typed. Set it to override.                                                                                                                                     |
 | `alwaysLeft`     | `boolean`                                            | `false`     | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins.                                                                                           |
 | `onValueChange`  | `(value: string) => void`                            | none        | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                                               |
