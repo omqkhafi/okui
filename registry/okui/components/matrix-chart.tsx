@@ -6,6 +6,7 @@ import * as React from "react";
 
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
+import { CHART_CHOSEN, CHART_FLOAT } from "@/lib/okui/chart-core";
 import { heatColor, heatLevel, type HeatTone } from "@/lib/okui/heat";
 import { cn } from "@/lib/utils";
 
@@ -71,19 +72,20 @@ type MatrixChartProps = {
 };
 
 const MATRIX_CELL = [
-  "ok-focus-ring relative flex h-8 w-full items-center justify-center outline-transparent",
+  "ok-focus-ring ok-hover relative flex h-(--ok-row-md) w-full items-center justify-center outline-transparent",
   "text-xs font-medium text-foreground tabular-nums",
-  "transition-[opacity,background-color,scale,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "data-dim:opacity-(--ok-inactive) data-active:z-10 data-active:scale-(--ok-scale) data-active:ring-2 data-active:ring-(--ok-ring)",
+  "transition-[opacity,background-color,scale] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "data-dim:opacity-(--ok-matrix-chart-inactive) data-active:z-(--ok-z-sticky) data-active:scale-(--ok-matrix-chart-scale)",
   "motion-reduce:transition-none",
 ].join(" ");
-const MATRIX_EMPTY = "bg-foreground/5";
-const MATRIX_CHOSEN = "data-pressed:z-10 data-pressed:ring-2 data-pressed:ring-foreground";
+const MATRIX_EMPTY = "bg-(--ok-fill-1)";
+const MATRIX_CHOSEN = `data-pressed:z-(--ok-z-sticky) ${CHART_CHOSEN}`;
 
 const MATRIX_SHAPE = {
   square: "rounded-none",
-  rounded: "rounded-[calc(var(--ok-radius-check)*2)]",
-  circle: "rounded-full",
+  rounded:
+    "rounded-[calc(var(--ok-radius-check)*2)] [--ok-chart-mark-radius:calc(var(--ok-radius-check)*2)]",
+  circle: "rounded-full [--ok-chart-mark-radius:var(--ok-radius-full)]",
 } as const;
 
 const matrixHeat = (
@@ -95,7 +97,7 @@ const matrixHeat = (
 ) => {
   const level = heatLevel(value, max);
   const hue = scale === "diverging" && value < 0 ? negativeTone : tone;
-  return { background: heatColor(level, hue), ring: heatColor(level, hue, 1.35) };
+  return { background: heatColor(level, hue) };
 };
 
 /**
@@ -288,7 +290,12 @@ function MatrixChart({
       data-slot="matrix-chart"
       aria-busy={loading || undefined}
       className={cn("ok-text relative w-full text-foreground", className)}
-      style={{ "--ok-scale": activeScale, "--ok-inactive": inactiveOpacity } as React.CSSProperties}
+      style={
+        {
+          "--ok-matrix-chart-scale": activeScale,
+          "--ok-matrix-chart-inactive": inactiveOpacity,
+        } as React.CSSProperties
+      }
       onPointerLeave={leave}
     >
       <table
@@ -375,10 +382,7 @@ function MatrixChart({
                   );
                 }
                 const colors = matrixHeat(value, max, scale, tone, negativeTone);
-                const style = {
-                  backgroundColor: colors.background,
-                  "--ok-ring": colors.ring,
-                } as React.CSSProperties;
+                const style = { backgroundColor: colors.background };
                 const text = Math.abs(value) >= showFrom ? cellText(value) : null;
                 const shown =
                   text === null ? null : (
@@ -433,11 +437,11 @@ function MatrixChart({
                     data-dim={focus && focus.row !== row.id ? "" : undefined}
                     style={row.total == null ? undefined : { color: ink(row.total) }}
                     className={cn(
-                      "flex h-8 items-center justify-center text-xs font-medium tabular-nums",
+                      "flex h-(--ok-row-md) items-center justify-center text-xs font-medium tabular-nums",
                       "transition-[opacity,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
-                      "data-dim:opacity-(--ok-inactive)",
+                      "data-dim:opacity-(--ok-matrix-chart-inactive)",
                       shapeClass,
-                      focus?.row === row.id ? "bg-foreground/10" : "bg-foreground/5",
+                      focus?.row === row.id ? "bg-(--ok-fill-2)" : "bg-(--ok-fill-1)",
                       row.total == null ? "text-muted-foreground" : "text-foreground",
                     )}
                   >
@@ -452,7 +456,7 @@ function MatrixChart({
       {loading && loadingLabel !== false ? (
         <div
           role="status"
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-sm text-muted-foreground"
+          className="pointer-events-none absolute inset-0 z-(--ok-z-sticky) flex items-center justify-center text-sm text-muted-foreground"
         >
           {loadingLabel ?? messages.heatmapLoading}
         </div>
@@ -462,9 +466,14 @@ function MatrixChart({
           aria-hidden="true"
           data-slot="matrix-chart-tooltip"
           style={{ insetInlineStart: tip.x, top: tip.y - 8 }}
-          className="pointer-events-none absolute z-20 flex w-0 -translate-y-full justify-center"
+          className="pointer-events-none absolute z-(--ok-z-float) flex w-0 -translate-y-full justify-center"
         >
-          <div className="ok-text flex w-max items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-popover px-2.5 py-1 text-xs text-popover-foreground shadow-md">
+          <div
+            className={cn(
+              CHART_FLOAT,
+              "flex w-max items-center gap-2 px-2.5 py-1 text-xs whitespace-nowrap",
+            )}
+          >
             <span className="text-muted-foreground">{tipTitle}</span>
             {tipValue === null || tipValue === undefined ? (
               <span className="text-muted-foreground">{messages.heatmapNoData}</span>

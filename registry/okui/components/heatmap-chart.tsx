@@ -120,7 +120,7 @@ import { cn } from "@/lib/utils";
 // week is at the right.
 
 /** The fill of a day with nothing in it, on a scale that is not the theme's chart scale. */
-const EMPTY_DAY = "color-mix(in oklab, var(--foreground) 7%, transparent)";
+const EMPTY_DAY = "var(--ok-fill-2)";
 /** The size of a swatch in the key the chart draws itself. */
 const LEGEND_SWATCH = 12;
 
@@ -1159,7 +1159,7 @@ function useHeatmapLifecycle({
 }
 
 /** The line a `separators` split draws, and the same line faded out at its ends. */
-const SPLIT_LINE = "color-mix(in oklab, var(--border-strong) 70%, transparent)";
+const SPLIT_LINE = "var(--ok-fill-3)";
 const SPLIT_FADE: HeatmapSeparatorGradient = {
   from: SPLIT_LINE,
   via: SPLIT_LINE,
@@ -1992,11 +1992,15 @@ const HeatmapMotionCell = React.memo(function HeatmapMotionCell({
       {text !== null && chartStatus === "ready" ? (
         <text
           // Outlined in the background, so it reads on the palest shade and on the darkest.
-          className="fill-foreground stroke-background text-[0.6875rem] font-medium tabular-nums transition-opacity duration-(--ok-dur-hover) [paint-order:stroke] [stroke-width:3px] motion-reduce:transition-none"
+          className="fill-foreground stroke-background text-2xs font-medium tabular-nums transition-opacity duration-(--ok-dur-hover) motion-reduce:transition-none"
           data-slot="heatmap-chart-value"
           dominantBaseline="central"
           pointerEvents="none"
-          style={{ opacity: hoverStyle.opacity * rowStrength }}
+          style={{
+            opacity: hoverStyle.opacity * rowStrength,
+            paintOrder: "stroke",
+            strokeWidth: "var(--ok-heatmap-chart-halo)",
+          }}
           textAnchor="middle"
           x={left + cell.width / 2}
           y={cell.y + cell.height / 2}
@@ -2182,7 +2186,7 @@ const HeatmapCells = React.memo(function HeatmapCells({
               ? undefined
               : ({ rx: cornerRadius } as React.CSSProperties)
           }
-          stroke="var(--ring)"
+          stroke="var(--ok-ring-color)"
           strokeWidth={2}
           width={focused.width + 2}
           x={leftOf(focused) - 1}

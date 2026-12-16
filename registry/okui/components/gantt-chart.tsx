@@ -401,7 +401,7 @@ function GanttBody({
     <div
       className={cn(
         "grid",
-        scrolls && "overflow-y-auto overscroll-contain [scrollbar-gutter:stable]",
+        scrolls && "overflow-y-auto overscroll-contain ok-gantt-gutter",
         scrolls && scrollbar && "ok-scrollbar",
       )}
       data-gantt-body={scrolls ? "" : undefined}
@@ -434,7 +434,7 @@ function GanttBody({
       >
         {children}
         {/* Above every part (bars included): interactive handles portal here. */}
-        <div className="pointer-events-none absolute inset-0 z-20" ref={plotTopRef} />
+        <div className="pointer-events-none absolute inset-0 z-(--ok-z-float)" ref={plotTopRef} />
       </div>
     </div>
   );
@@ -1205,7 +1205,7 @@ function GanttChart<T extends Record<string, unknown>>({
   const gutter =
     bodyHeight === undefined
       ? undefined
-      : cn("overflow-hidden [scrollbar-gutter:stable]", scrollbar && "ok-scrollbar");
+      : cn("overflow-hidden ok-gantt-gutter", scrollbar && "ok-scrollbar");
   const bodyRow = hasHeader ? 2 : 1;
   const footerRow = bodyRow + 1;
 
@@ -1260,7 +1260,7 @@ function GanttChart<T extends Record<string, unknown>>({
                 <div className="grid" style={{ gridTemplateColumns: columns }}>
                   {hasHeader && labelsEl ? (
                     <div
-                      className="flex items-end border-e border-b border-border px-5 pb-2.5 text-[13px] text-muted-foreground"
+                      className="flex items-end border-e border-b border-border px-5 pb-2.5 text-xs text-muted-foreground"
                       style={{ gridRow: 1, gridColumn: 1 }}
                     >
                       {labelsEl.props.title}

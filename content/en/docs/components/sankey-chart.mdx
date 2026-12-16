@@ -54,112 +54,6 @@ Hover a node or a flow and the flows and nodes it joins stay lit while the rest 
 
 The chart fills its box. Its height follows `aspectRatio`, and the labels sit in the side margins, 180 pixels at each end by default, held to 30% of the width so a narrow chart keeps room to draw in.
 
-## API reference {/* #api */}
-
-### SankeyChart {/* #api-sankey-chart */}
-
-The root. It computes the layout and provides it to the parts.
-
-<PropsTable>
-
-| Prop                | Type                                                                     | Default                                         | Description                                                                                                                                                                           |
-| ------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data`              | `SankeyData`                                                             | none                                            | The `nodes` and the `links` between them. A link names its `source` and `target` by index in `nodes`, and has a `value`. A node has a `name` and may have a `category` and a `color`. |
-| `aria-label`        | `string`                                                                 | none                                            | The name of the chart. This or `aria-labelledby` is required.                                                                                                                         |
-| `margin`            | `Partial<{ top, end, bottom, start }>`                                   | `{ top: 40, end: 180, bottom: 40, start: 180 }` | The space round the plot, in logical sides. The labels sit in the side margins, each held to 30% of the width.                                                                        |
-| `animationDuration` | `number`                                                                 | `1100`                                          | The base of the reveal's stagger, in milliseconds: nodes start within the first 60% of it and flows from 20% on. A change plays the reveal again.                                     |
-| `enterTransition`   | `Transition`                                                             | a 1100 ms tween                                 | The transition of the reveal, a spring or a tween. The default is a tween on `cubic-bezier(0.85, 0, 0.15, 1)`.                                                                        |
-| `revealSignature`   | `string`                                                                 | `""`                                            | Plays the reveal again when it changes.                                                                                                                                               |
-| `aspectRatio`       | `string`                                                                 | `"2 / 1"`                                       | Width over height, as in CSS.                                                                                                                                                         |
-| `nodeWidth`         | `number`                                                                 | `16`                                            | The width of a node, in pixels.                                                                                                                                                       |
-| `nodePadding`       | `number`                                                                 | `24`                                            | The space between the nodes of a column, in pixels.                                                                                                                                   |
-| `palette`           | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`                                       | The colors a node takes when it has no `color`. `theme` is the theme's chart colors, so a base or an accent you chose colors the chart.                                               |
-| `colors`            | `string[]`                                                               | none                                            | Your own node colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`, and a node's own `color` wins over them.                                             |
-| `surface`           | `boolean`                                                                | `false`                                         | Gives the chart the look of a Card, in the look of the page's fields. Off by default, so the chart is transparent.                                                                    |
-| `animate`           | `boolean`                                                                | `true`                                          | Plays the reveal. It does not run for people who ask for less motion.                                                                                                                 |
-| `dir`               | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                                        | Follows the page.                                                                                                                                                                     |
-| `locale`            | `string`                                                                 | the page                                        | The language of the numbers.                                                                                                                                                          |
-| `hoveredNodeIndex`  | `number \| null`                                                         | none                                            | The lit node, for a chart you drive yourself. Pair it with `onNodeHoverChange`.                                                                                                       |
-| `onNodeHoverChange` | `(index: number \| null) => void`                                        | none                                            | Called as the pointer or the keyboard moves between nodes, when `hoveredNodeIndex` is set.                                                                                            |
-| `className`         | `string`                                                                 | none                                            | A class for the box the chart is in.                                                                                                                                                  |
-
-</PropsTable>
-
-### SankeyNode {/* #api-sankey-node */}
-
-Draws the bars and their labels. A node stays lit when it is hovered or joined to what is, and steps back otherwise.
-
-<PropsTable>
-
-| Prop               | Type                         | Default          | Description                                                                                                       |
-| ------------------ | ---------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `fill`             | `string`                     | none             | One fill for every node. By default each takes its own `color`, then `colors`, then its place in the `palette`.   |
-| `lineCap`          | `number`                     | `4`              | The corner radius of a node.                                                                                      |
-| `fadedOpacity`     | `number`                     | `0.4`            | The opacity of a node that is not lit while another is hovered.                                                   |
-| `showLabels`       | `boolean`                    | `true`           | Writes the name of each node beside it.                                                                           |
-| `showValueLabels`  | `boolean`                    | `true`           | Writes the figure of each node under its name.                                                                    |
-| `labelOrientation` | `"horizontal" \| "vertical"` | `"horizontal"`   | `vertical` turns the labels a quarter round, to read along the edge of the node. Give the side margins more room. |
-| `getNodeColor`     | `(node, index) => string`    | none             | A color for each node.                                                                                            |
-| `formatValue`      | `(value: number) => string`  | "8,500 sessions" | How the figure under a name is written, in the language of the page by default.                                   |
-
-</PropsTable>
-
-### SankeyLink {/* #api-sankey-link */}
-
-Draws the flows. A flow grows from its source to its target, and is a gradient between their colors.
-
-<PropsTable>
-
-| Prop             | Type                              | Default | Description                                                                               |
-| ---------------- | --------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
-| `stroke`         | `string`                          | none    | One color for every flow. It wins over the gradient.                                      |
-| `strokeOpacity`  | `number`                          | `0.5`   | The opacity of a flow. A lit flow is 30% stronger.                                        |
-| `fadedOpacity`   | `number`                          | `0.1`   | The opacity of a flow that is not lit while a node or a flow is hovered.                  |
-| `useGradient`    | `boolean`                         | `true`  | A gradient from the color of the source to the color of the target.                       |
-| `getNodeColor`   | `(node, index) => string`         | none    | The color of a node, for the gradient.                                                    |
-| `getLinkColor`   | `(link, index) => string`         | none    | The color of a flow. It wins over the gradient.                                           |
-| `patterns`       | `ReactNode`                       | none    | Pattern definitions to put in the chart, such as `PatternPreset`.                         |
-| `getLinkPattern` | `(link, index) => string \| null` | none    | The id of the pattern a flow is stroked with, or `null` to use the gradient or the color. |
-
-</PropsTable>
-
-### SankeyTooltip {/* #api-sankey-tooltip */}
-
-The panel beside what the pointer or the keyboard is on. It follows the pointer on a spring, flips to the other side before it leaves the chart, and fades out when hover ends.
-
-<PropsTable>
-
-| Prop          | Type                             | Default  | Description                                                           |
-| ------------- | -------------------------------- | -------- | --------------------------------------------------------------------- |
-| `nodeContent` | `({ node, index }) => ReactNode` | none     | Writes what a node's panel says.                                      |
-| `linkContent` | `({ link, index }) => ReactNode` | none     | Writes what a flow's panel says.                                      |
-| `formatValue` | `(value: number) => string`      | a number | How a value is written, in the language of the page by default.       |
-| `exit`        | `boolean`                        | `true`   | Fades the panel out when hover ends. `false` hides it at once.        |
-| `className`   | `string`                         | none     | A class for the box the panel sits in.                                |
-| `panelStyle`  | `CSSProperties`                  | none     | Inline styles for the panel, such as a background or a backdrop blur. |
-
-</PropsTable>
-
-### Data {/* #api-data */}
-
-The shape of `data`, which is the format of d3-sankey.
-
-```tsx
-type SankeyData = {
-  nodes: Array<{
-    name: string;
-    category?: "source" | "landing" | "outcome";
-    color?: string;
-    [key: string]: unknown;
-  }>;
-  links: Array<{
-    source: number; // index into nodes
-    target: number; // index into nodes
-    value: number;
-  }>;
-};
-```
-
 ## Overview {/* #overview */}
 
 The preview of the docs: six sources, five landing pages and three outcomes, with the labels turned to read along the nodes. Hover a node or a flow to see the rest step back.
@@ -248,7 +142,7 @@ The chart has no background, border or padding of its own, so in a card it takes
 
 ## Surface {/* #surface */}
 
-`surface` gives the chart the look of a Card, in the look of the page's fields.
+`surface` gives the chart a raised panel, like a Card: the raised fill set off by a shadow, with no border.
 
 <ComponentPreview name="sankey-chart/surface" />
 
@@ -279,6 +173,112 @@ The chart is a group with the name you give it, and one tab stop. Its drawing is
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the first column is at the right edge and the flows run to the left, the labels, the tooltip and the margins mirror (`start` is the right margin), and the arrow that points along the flow is the left one. Set `dir` to force a direction. Numbers are written in the language of the page, with Western digits.
+
+## API reference {/* #api */}
+
+### SankeyChart {/* #api-sankey-chart */}
+
+The root. It computes the layout and provides it to the parts.
+
+<PropsTable>
+
+| Prop                | Type                                                                     | Default                                         | Description                                                                                                                                                                           |
+| ------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`              | `SankeyData`                                                             | none                                            | The `nodes` and the `links` between them. A link names its `source` and `target` by index in `nodes`, and has a `value`. A node has a `name` and may have a `category` and a `color`. |
+| `aria-label`        | `string`                                                                 | none                                            | The name of the chart. This or `aria-labelledby` is required.                                                                                                                         |
+| `margin`            | `Partial<{ top, end, bottom, start }>`                                   | `{ top: 40, end: 180, bottom: 40, start: 180 }` | The space round the plot, in logical sides. The labels sit in the side margins, each held to 30% of the width.                                                                        |
+| `animationDuration` | `number`                                                                 | `1100`                                          | The base of the reveal's stagger, in milliseconds: nodes start within the first 60% of it and flows from 20% on. A change plays the reveal again.                                     |
+| `enterTransition`   | `Transition`                                                             | a 1100 ms tween                                 | The transition of the reveal, a spring or a tween. The default is a tween on `cubic-bezier(0.85, 0, 0.15, 1)`.                                                                        |
+| `revealSignature`   | `string`                                                                 | `""`                                            | Plays the reveal again when it changes.                                                                                                                                               |
+| `aspectRatio`       | `string`                                                                 | `"2 / 1"`                                       | Width over height, as in CSS.                                                                                                                                                         |
+| `nodeWidth`         | `number`                                                                 | `16`                                            | The width of a node, in pixels.                                                                                                                                                       |
+| `nodePadding`       | `number`                                                                 | `24`                                            | The space between the nodes of a column, in pixels.                                                                                                                                   |
+| `palette`           | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`                                       | The colors a node takes when it has no `color`. `theme` is the theme's chart colors, so a base or an accent you chose colors the chart.                                               |
+| `colors`            | `string[]`                                                               | none                                            | Your own node colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`, and a node's own `color` wins over them.                                             |
+| `surface`           | `boolean`                                                                | `false`                                         | Gives the chart a raised panel, like a Card: the raised fill set off by a shadow, with no border. Off by default, so the chart is transparent.                                        |
+| `animate`           | `boolean`                                                                | `true`                                          | Plays the reveal. It does not run for people who ask for less motion.                                                                                                                 |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                                        | Follows the page.                                                                                                                                                                     |
+| `locale`            | `string`                                                                 | the page                                        | The language of the numbers.                                                                                                                                                          |
+| `hoveredNodeIndex`  | `number \| null`                                                         | none                                            | The lit node, for a chart you drive yourself. Pair it with `onNodeHoverChange`.                                                                                                       |
+| `onNodeHoverChange` | `(index: number \| null) => void`                                        | none                                            | Called as the pointer or the keyboard moves between nodes, when `hoveredNodeIndex` is set.                                                                                            |
+| `className`         | `string`                                                                 | none                                            | A class for the box the chart is in.                                                                                                                                                  |
+
+</PropsTable>
+
+### SankeyNode {/* #api-sankey-node */}
+
+Draws the bars and their labels. A node stays lit when it is hovered or joined to what is, and steps back otherwise.
+
+<PropsTable>
+
+| Prop               | Type                         | Default          | Description                                                                                                       |
+| ------------------ | ---------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `fill`             | `string`                     | none             | One fill for every node. By default each takes its own `color`, then `colors`, then its place in the `palette`.   |
+| `lineCap`          | `number`                     | `4`              | The corner radius of a node.                                                                                      |
+| `fadedOpacity`     | `number`                     | `0.4`            | The opacity of a node that is not lit while another is hovered.                                                   |
+| `showLabels`       | `boolean`                    | `true`           | Writes the name of each node beside it.                                                                           |
+| `showValueLabels`  | `boolean`                    | `true`           | Writes the figure of each node under its name.                                                                    |
+| `labelOrientation` | `"horizontal" \| "vertical"` | `"horizontal"`   | `vertical` turns the labels a quarter round, to read along the edge of the node. Give the side margins more room. |
+| `getNodeColor`     | `(node, index) => string`    | none             | A color for each node.                                                                                            |
+| `formatValue`      | `(value: number) => string`  | "8,500 sessions" | How the figure under a name is written, in the language of the page by default.                                   |
+
+</PropsTable>
+
+### SankeyLink {/* #api-sankey-link */}
+
+Draws the flows. A flow grows from its source to its target, and is a gradient between their colors.
+
+<PropsTable>
+
+| Prop             | Type                              | Default | Description                                                                               |
+| ---------------- | --------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| `stroke`         | `string`                          | none    | One color for every flow. It wins over the gradient.                                      |
+| `strokeOpacity`  | `number`                          | `0.5`   | The opacity of a flow. A lit flow is 30% stronger.                                        |
+| `fadedOpacity`   | `number`                          | `0.1`   | The opacity of a flow that is not lit while a node or a flow is hovered.                  |
+| `useGradient`    | `boolean`                         | `true`  | A gradient from the color of the source to the color of the target.                       |
+| `getNodeColor`   | `(node, index) => string`         | none    | The color of a node, for the gradient.                                                    |
+| `getLinkColor`   | `(link, index) => string`         | none    | The color of a flow. It wins over the gradient.                                           |
+| `patterns`       | `ReactNode`                       | none    | Pattern definitions to put in the chart, such as `PatternPreset`.                         |
+| `getLinkPattern` | `(link, index) => string \| null` | none    | The id of the pattern a flow is stroked with, or `null` to use the gradient or the color. |
+
+</PropsTable>
+
+### SankeyTooltip {/* #api-sankey-tooltip */}
+
+The panel beside what the pointer or the keyboard is on. It follows the pointer on a spring, flips to the other side before it leaves the chart, and fades out when hover ends.
+
+<PropsTable>
+
+| Prop          | Type                             | Default  | Description                                                           |
+| ------------- | -------------------------------- | -------- | --------------------------------------------------------------------- |
+| `nodeContent` | `({ node, index }) => ReactNode` | none     | Writes what a node's panel says.                                      |
+| `linkContent` | `({ link, index }) => ReactNode` | none     | Writes what a flow's panel says.                                      |
+| `formatValue` | `(value: number) => string`      | a number | How a value is written, in the language of the page by default.       |
+| `exit`        | `boolean`                        | `true`   | Fades the panel out when hover ends. `false` hides it at once.        |
+| `className`   | `string`                         | none     | A class for the box the panel sits in.                                |
+| `panelStyle`  | `CSSProperties`                  | none     | Inline styles for the panel, such as a background or a backdrop blur. |
+
+</PropsTable>
+
+### Data {/* #api-data */}
+
+The shape of `data`, which is the format of d3-sankey.
+
+```tsx
+type SankeyData = {
+  nodes: Array<{
+    name: string;
+    category?: "source" | "landing" | "outcome";
+    color?: string;
+    [key: string]: unknown;
+  }>;
+  links: Array<{
+    source: number; // index into nodes
+    target: number; // index into nodes
+    value: number;
+  }>;
+};
+```
 
 ## FAQ {/* #faq */}
 

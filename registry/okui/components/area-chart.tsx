@@ -496,7 +496,7 @@ function AreaLayers({
     <ChartPortal slot="series">
       <g data-slot="chart-area" data-series={dataKey}>
         <g
-          className="transition-opacity duration-400 ease-in-out motion-reduce:transition-none"
+          className="transition-opacity duration-(--ok-dur-slow) ease-(--ok-ease-in-out) motion-reduce:transition-none"
           opacity={dimmed ? 0.6 : 1}
         >
           <defs>
@@ -1064,7 +1064,7 @@ function ValueLabels() {
             dominantBaseline="central"
             mask={label.fade?.any ? `url(#${maskId})` : undefined}
             fill={label.color}
-            className="text-[0.625rem] font-medium tabular-nums"
+            className="text-2xs font-medium tabular-nums"
             style={{ paintOrder: "stroke", stroke: "var(--background)", strokeWidth: 3 }}
           >
             {label.text}

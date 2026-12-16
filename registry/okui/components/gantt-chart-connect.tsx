@@ -20,6 +20,8 @@ import {
   ganttWidth,
   ganttX,
 } from "@/lib/okui/gantt-chart-core";
+import { CHART_FLOAT } from "@/lib/okui/chart-core";
+import { cn } from "@/lib/utils";
 
 // Drawing a dependency by dragging: hover near a bar's start to show a small handle, and drag it onto
 // another bar to make that bar its predecessor. Plot coordinates run from the start edge, so the
@@ -38,9 +40,8 @@ interface GanttConnection {
 const HANDLE_OFFSET = 10;
 /** The slack, px, around a target bar that still counts as dropping on it. */
 const DROP_SLACK = 12;
-/** Neutral handle and preview colors (not the selection color). */
-const HANDLE_BORDER = "color-mix(in oklab, var(--foreground) 45%, transparent)";
-const PREVIEW_STROKE = "color-mix(in oklab, var(--foreground) 70%, transparent)";
+/** The preview of a link being drawn: the muted ink of the chart, not the selection color. */
+const PREVIEW_STROKE = "var(--chart-foreground-muted, var(--muted-foreground))";
 
 interface DragState {
   row: GanttRowLayout;
@@ -204,13 +205,12 @@ function GanttConnectHandles({
       {/* The drop target: a dashed ring around the bar under the pointer. */}
       {drag?.target?.start == null ? null : (
         <div
-          className="pointer-events-none absolute rounded-[8px] border-[1.5px] border-dashed"
+          className="pointer-events-none absolute rounded-(--ok-radius-control) outline-2 outline-dashed outline-(--ok-fill-strong)"
           style={{
             insetInlineStart: `calc(${ganttX(drag.target.start)} + ${gap / 2 - 3}px)`,
             width: ganttWidth(endOf(drag.target) - drag.target.start, 6 - gap),
             top: rowY(drag.target.index) - barHeight / 2 - 3,
             height: barHeight + 6,
-            borderColor: HANDLE_BORDER,
           }}
         />
       )}
@@ -264,17 +264,18 @@ function ConnectHandle({
     >
       <m.span
         animate={{ opacity: 1, scale: 1 }}
-        className="block size-3 rounded-full border-[1.5px] border-(--ok-gantt-handle) bg-card transition-[scale,border-color] duration-150 ease-out group-hover:scale-125 group-hover:border-foreground"
+        className="block size-3 rounded-full bg-(--ok-fill-strong) transition-[scale,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) group-hover:scale-125 group-hover:bg-foreground data-dragging:bg-foreground"
+        data-dragging={dragging ? "" : undefined}
         initial={{ opacity: 0, scale: 0.6 }}
-        style={
-          {
-            "--ok-gantt-handle": dragging ? "var(--foreground)" : HANDLE_BORDER,
-          } as React.CSSProperties
-        }
         transition={{ duration: 0.15, ease: "easeOut" }}
       />
       {dragging ? null : (
-        <span className="pointer-events-none absolute bottom-full mb-1.5 rounded-md border border-border bg-popover px-2 py-1 text-[11px] font-medium whitespace-nowrap text-popover-foreground opacity-0 shadow-sm transition-opacity delay-0 duration-150 group-hover:opacity-100 group-hover:delay-300">
+        <span
+          className={cn(
+            CHART_FLOAT,
+            "pointer-events-none absolute bottom-full mb-1.5 w-max px-2 py-1 text-xs font-medium whitespace-nowrap opacity-0 transition-opacity delay-0 duration-(--ok-dur-hover) group-hover:opacity-100 group-hover:delay-300",
+          )}
+        >
           {messages.ganttDragDependency}
         </span>
       )}

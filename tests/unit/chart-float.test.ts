@@ -36,11 +36,12 @@ describe("chart floating surfaces", () => {
     expect(CHART_FLOAT).toContain("--chart-tooltip-background,var(--ok-surface-float)");
   });
 
-  test("the card is flat: shadow-lg and no edge of its own, one back under more contrast", () => {
+  test("the card is an overlay: shadow-lg and the hairline of an overlay, one back under more contrast", () => {
     expect(CHART_FLOAT).toMatch(/(?:^|\s)shadow-lg(?:\s|$)/);
-    expect(CHART_FLOAT).not.toMatch(
-      /(?:^|\s)(?:border|border-\S+|shadow-(?:none|xs|sm|md|xl))(?:\s|$)/,
-    );
+    expect(CHART_FLOAT).not.toMatch(/(?:^|\s)shadow-(?:none|xs|sm|md|xl)(?:\s|$)/);
+    // The edge is `--ok-edge-overlay`: clear in light, a faint line of the text in dark.
+    expect(CHART_FLOAT).toMatch(/(?:^|\s)border(?:\s|$)/);
+    expect(CHART_FLOAT).toContain("border-(--ok-edge-overlay)");
     expect(CHART_FLOAT).toContain("ok-edge-contrast");
   });
 
@@ -78,7 +79,7 @@ describe("chart floating surfaces", () => {
     }
     expect(chart).toContain("note.description");
     expect(chart).toMatch(
-      /CHART_FLOAT_TEXT,\s*"text-\(color:--chart-tooltip-muted,var\(--muted-foreground\)\)",?\s*\)\}\s*>\s*\{note\.description\}/,
+      /CHART_FLOAT_TEXT,\s*CHART_FLOAT_MUTED\s*\)\}\s*>\s*\{note\.description\}/,
     );
   });
 

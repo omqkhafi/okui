@@ -102,8 +102,8 @@ describe("RadialChart markup", () => {
   });
 
   test("it is transparent unless it is given a surface", () => {
-    expect(radial()).not.toContain("bg-card");
-    expect(radial({ surface: true })).toContain("bg-card");
+    expect(radial()).not.toContain("bg-(--ok-surface-raised)");
+    expect(radial({ surface: true })).toContain("bg-(--ok-surface-raised)");
   });
 
   test("an Arabic page gets Arabic strings, and dir sets the direction", () => {

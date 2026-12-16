@@ -257,23 +257,9 @@ const DEFAULT_STAT_FORMAT: PieStatFormat = {
   maximumFractionDigits: 0,
 };
 
-/**
- * Fluid typography for pie, ring and gauge center labels. CSS container query units (`cqw`) make the
- * values scale with the center hole, not the viewport, which keeps the text readable on small charts.
- */
-const CENTER_CONTAINER_CLASS = "@container/chart-center size-full min-w-0";
-/** Primary stat: about 22% of the center width, clamped between text-sm and text-3xl. */
-const CENTER_VALUE_CLASS =
-  "font-bold tabular-nums leading-none text-[clamp(0.75rem,22cqw,1.875rem)]";
-/** Supporting label: about 9% of the center width, clamped between 10px and text-xs. */
-const CENTER_LABEL_CLASS = "max-w-full truncate leading-tight text-[clamp(0.625rem,9cqw,0.75rem)]";
-
 export {
   allocateTicks,
   arcPath,
-  CENTER_CONTAINER_CLASS,
-  CENTER_LABEL_CLASS,
-  CENTER_VALUE_CLASS,
   computeArcs,
   DEFAULT_HOVER_OFFSET,
   DEFAULT_STAT_FORMAT,

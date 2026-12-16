@@ -24,6 +24,8 @@ import {
   type CurveFactory,
 } from "d3-shape";
 
+import { controlSize } from "@/lib/okui/control";
+
 // The pure logic of the charts: scales, ticks, formatters, stacking, paths and direction. Nothing
 // here touches React or the DOM, so every function is plain input to plain output and is tested as such.
 
@@ -885,7 +887,8 @@ function seriesDash(index: number): string | undefined {
 // Everything a chart floats above its plot (the tooltip card, a callout, a marker's note) wears one
 // flat surface, the one of the library's Popover and Menu: the overlay fill (`--ok-surface-float`,
 // the lightest layer, white in light and a step off the card's fill in dark), `shadow-lg` and the
-// corner of the theme's surfaces. It has no edge; `ok-edge-contrast` gives it one back under more
+// corner of the theme's surfaces. Its edge is `--ok-edge-overlay` (clear in light, a hairline of the
+// text color in dark, where a shadow is weak), and `ok-edge-contrast` makes it a strong one under more
 // contrast and in forced colors. Colors are tokens only, so mode, accent and Preview settings reach it.
 // Written out in full here, once: Tailwind reads the source.
 // The card takes the width of its text up to `--ok-chart-tooltip-max` (24rem, and never past the
@@ -894,9 +897,43 @@ function seriesDash(index: number): string | undefined {
 // narrowest. A part that must not break (a value) is `CHART_FLOAT_VALUE`; a part that may (a label, a
 // title, a description) is `CHART_FLOAT_TEXT`.
 const CHART_FLOAT =
-  "ok-text ok-edge-contrast max-w-(--ok-chart-tooltip-max) shrink-0 rounded-(--ok-radius-surface) bg-(color:--chart-tooltip-background,var(--ok-surface-float)) text-(color:--chart-tooltip-foreground,var(--popover-foreground)) shadow-lg break-words whitespace-normal";
+  "ok-text ok-edge-contrast max-w-(--ok-chart-tooltip-max) shrink-0 rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(color:--chart-tooltip-background,var(--ok-surface-float)) text-(color:--chart-tooltip-foreground,var(--popover-foreground)) shadow-lg break-words whitespace-normal";
 const CHART_FLOAT_TEXT = "min-w-0 text-pretty wrap-anywhere";
 const CHART_FLOAT_VALUE = "shrink-0 whitespace-nowrap";
+// The parts of the card every chart's default tooltip is made of: the body (its padding, the gap between
+// its lines and its type, `xs`), a rule between the title and the rows, the muted ink of a label, a row
+// and the dot that names its series.
+const CHART_FLOAT_BODY = "flex flex-col gap-2 px-3 py-2 text-xs";
+const CHART_FLOAT_RULE = "-mx-3 h-px bg-(--ok-fill-2)";
+const CHART_FLOAT_MUTED = "text-(color:--chart-tooltip-muted,var(--muted-foreground))";
+const CHART_FLOAT_ROW = "flex items-center gap-2";
+const CHART_FLOAT_DOT = "size-2 shrink-0 rounded-(--ok-radius-badge)";
+// The panel a chart sits on when it has a `surface`: a raised surface like the Card's, the raised fill
+// set off by `shadow-md` and no edge (`ok-edge-contrast` gives one back under more contrast and in
+// forced colors), with the space of a `sm` card. It is the one shadow of the stack: nothing inside the
+// chart draws its own.
+const CHART_SURFACE =
+  "ok-edge-contrast rounded-(--ok-radius-surface-lg) bg-(--ok-surface-raised) p-(--ok-space-inset-md) text-card-foreground shadow-md";
+// A legend toggle (one series, pressed while it is shown): a control of the `xs` size of the ladder (its
+// height, padding and gap) in the 2xs type step. Its fill is a step of the fill scale, washed by hover and
+// press; a series that is hidden dims to the disabled opacity and its name is struck through. The caller
+// adds `bg-(--ok-fill-1)` while it is shown and `opacity-(--ok-disabled-opacity)` while it is not.
+const LEGEND_SIZE = controlSize("xs");
+const CHART_LEGEND_TOGGLE = `ok-focus-ring ok-hover ok-press inline-flex cursor-pointer items-center rounded-(--ok-radius-control) text-foreground outline-transparent ${LEGEND_SIZE.height} ${LEGEND_SIZE.px} ${LEGEND_SIZE.gap} ok-text ok-step-2xs transition-[opacity,background-color] duration-(--ok-dur-hover) motion-reduce:transition-none`;
+// The mark of a chosen cell (layer rule 6: a mark first): an outline in the focus color drawn inside the
+// part by its `::after`, so that it sits with the keyboard focus ring (the part's own outline) and casts
+// no shadow. The part gives its corner as `--ok-chart-mark-radius`; a square one gives none.
+const CHART_CHOSEN =
+  "data-pressed:after:pointer-events-none data-pressed:after:absolute data-pressed:after:inset-0 data-pressed:after:rounded-(--ok-chart-mark-radius) data-pressed:after:outline-2 data-pressed:after:-outline-offset-2 data-pressed:after:outline-(--ok-ring-color)";
+// The center of a pie, a ring, a radial chart and a gauge: fluid type, which follows the width of the
+// center's own container (its `cqw`), not the viewport, so the figure stays readable on a small chart.
+// The figure is about 22% of the width between the `sm` and `3xl` steps, its label about 9% between `2xs`
+// and `xs` (`--ok-chart-center-value` and `--ok-chart-center-label`).
+const CHART_CENTER_CONTAINER_CLASS = "@container/chart-center size-full min-w-0";
+const CHART_CENTER_VALUE_CLASS =
+  "font-bold tabular-nums leading-none text-(length:--ok-chart-center-value)";
+const CHART_CENTER_LABEL_CLASS =
+  "max-w-full truncate leading-tight text-(length:--ok-chart-center-label)";
 // The chip a chart sets on an axis (the date under the crosshair): the inverse pair of the theme, as
 // the Tooltip wears it, in the corner of the theme's surfaces.
 const CHART_CHIP =
@@ -912,11 +949,22 @@ export {
   blendColumns,
   blendDomains,
   CHART_CHIP,
+  CHART_CENTER_CONTAINER_CLASS,
+  CHART_CENTER_LABEL_CLASS,
+  CHART_CENTER_VALUE_CLASS,
   CHART_CHIP_BOX,
+  CHART_CHOSEN,
   CHART_FLOAT,
+  CHART_FLOAT_BODY,
+  CHART_FLOAT_DOT,
+  CHART_FLOAT_MUTED,
+  CHART_FLOAT_ROW,
+  CHART_FLOAT_RULE,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
+  CHART_LEGEND_TOGGLE,
   CHART_PALETTES,
+  CHART_SURFACE,
   CHART_TICK,
   CHART_PALETTE_NAMES,
   DAY_MS,

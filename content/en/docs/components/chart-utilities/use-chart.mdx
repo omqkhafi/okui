@@ -152,16 +152,26 @@ The context also holds what the built-in parts use to tell the chart about thems
 
 ### Tokens {/* #api-tokens */}
 
-The frame reads the chart's own sizes and motion from `--ok-chart-*`, declared once in `chart-tokens.css`. The colors are the `--chart-*` names, which follow the theme.
+The frame reads the chart's own sizes and motion from `--ok-chart-*`, and a few charts their own proportions from `--ok-<chart>-*`, all declared once in `chart-tokens.css`. The colors are the `--chart-*` names, which follow the theme.
 
 <PropsTable>
 
-| Token                    | Default                          | What it sets                                                             |
-| ------------------------ | -------------------------------- | ------------------------------------------------------------------------ |
-| `--ok-chart-tooltip-max` | `min(24rem, calc(100vw - 2rem))` | The widest the tooltip panel gets before its text goes to the next line. |
-| `--ok-chart-note-max`    | `min(14rem, calc(100vw - 2rem))` | The same for the note a marker shows under it.                           |
-| `--ok-chart-reveal-dur`  | `1100ms`                         | How long the series take to draw in.                                     |
-| `--ok-chart-reveal-ease` | `cubic-bezier(0.85, 0, 0.15, 1)` | The easing of that entrance, and of the fade of the loading line.        |
+| Token                      | Default                                               | What it sets                                                                                            |
+| -------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `--ok-chart-tooltip-max`   | `min(24rem, calc(100vw - 2rem))`                      | The widest the tooltip panel gets before its text goes to the next line.                                |
+| `--ok-chart-note-max`      | `min(14rem, calc(100vw - 2rem))`                      | The same for the note a marker shows under it.                                                          |
+| `--ok-chart-reveal-dur`    | `1100ms`                                              | How long the series take to draw in.                                                                    |
+| `--ok-chart-reveal-ease`   | `cubic-bezier(0.85, 0, 0.15, 1)`                      | The easing of that entrance, and of the fade of the loading line.                                       |
+| `--ok-chart-edge`          | `1px`                                                 | The width of the hairline of an overlay in the frame: the tooltip's clip and the edge of a note.        |
+| `--ok-chart-glow`          | `0.75rem`                                             | The blur of the glow `showGlow` gives a series, drawn in the series' own color.                         |
+| `--ok-chart-mark-radius`   | `0px`                                                 | The corner of the mark that shows a chosen part (a bar, a cell, a region). A part with a shape sets it. |
+| `--ok-chart-center-value`  | `clamp(var(--ok-text-sm), 22cqw, var(--ok-text-3xl))` | The type size of the figure in the center of a pie, a radial chart or a ring chart.                     |
+| `--ok-chart-center-label`  | `clamp(var(--ok-text-2xs), 9cqw, var(--ok-text-xs))`  | The type size of the label under that figure.                                                           |
+| `--ok-gauge-chart-figure`  | `clamp(var(--ok-text-xs), 18cqw, var(--ok-text-3xl))` | The type size of the figure of a Gauge Chart.                                                           |
+| `--ok-gauge-chart-aspect`  | `21 / 16`                                             | The aspect ratio of a dial.                                                                             |
+| `--ok-gauge-chart-max`     | `35rem`                                               | The widest a dial gets.                                                                                 |
+| `--ok-funnel-chart-gutter` | `16%`                                                 | The room a Funnel Chart leaves for its labels on the side.                                              |
+| `--ok-heatmap-chart-halo`  | `3px`                                                 | The width of the outline in the page's background that keeps the value in a day readable on any shade.  |
 
 </PropsTable>
 

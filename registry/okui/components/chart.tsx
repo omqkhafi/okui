@@ -24,6 +24,13 @@ import {
   CHART_CHIP,
   CHART_CHIP_BOX,
   CHART_FLOAT,
+  CHART_FLOAT_BODY,
+  CHART_FLOAT_DOT,
+  CHART_FLOAT_MUTED,
+  CHART_FLOAT_ROW,
+  CHART_FLOAT_RULE,
+  CHART_LEGEND_TOGGLE,
+  CHART_SURFACE,
   CHART_FLOAT_TEXT,
   CHART_FLOAT_VALUE,
   CHART_TICK,
@@ -67,7 +74,6 @@ import {
   type XValue,
   type YDomain,
 } from "@/lib/okui/chart-core";
-import { controlSize } from "@/lib/okui/control";
 import { DURATION_MS, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
@@ -1510,14 +1516,6 @@ function inner<T>(ticks: readonly T[], hide: boolean): T[] {
   return hide && ticks.length > 2 ? ticks.slice(1, -1) : [...ticks];
 }
 
-/**
- * The panel a chart sits on is a raised surface, like the Card's: the raised fill set off by `shadow-md`
- * and no edge (`ok-edge-contrast` gives one back under more contrast and in forced colors), with the
- * space of a `sm` card. It is the only shadow of the stack: nothing inside the chart draws its own.
- */
-const CHART_SURFACE =
-  "ok-edge-contrast rounded-(--ok-radius-surface-lg) bg-(--ok-surface-raised) p-(--ok-space-inset-md) text-card-foreground shadow-md";
-
 // A stroke that is clear at both ends and the line color, at full strength between. A line has no height, so the
 // gradient is in the plot's own units, not the line's box.
 function FadeGradient({
@@ -2725,11 +2723,7 @@ function TooltipBody({
           ) : (
             <span
               ref={cardRef}
-              className={cn(
-                CHART_FLOAT,
-                "flex w-max min-w-40 flex-col gap-2 px-3 py-2 text-xs",
-                className,
-              )}
+              className={cn(CHART_FLOAT, CHART_FLOAT_BODY, "w-max min-w-40", className)}
               style={{
                 maxWidth: `min(24rem, calc(100vw - 2rem), ${width}px)`,
                 backgroundColor,
@@ -2737,28 +2731,18 @@ function TooltipBody({
               }}
             >
               <ChartTooltipHeader>{headline}</ChartTooltipHeader>
-              {rows.length > 0 ? <span className="-mx-3 h-px bg-(--ok-fill-2)" /> : null}
+              {rows.length > 0 ? <span className={CHART_FLOAT_RULE} /> : null}
               {rows.map((row) => (
-                <span key={row.key ?? row.label} className="flex items-center gap-2">
-                  <span
-                    className="size-2 shrink-0 rounded-(--ok-radius-badge)"
-                    style={{ backgroundColor: row.color }}
-                  />
-                  <span
-                    className={cn(
-                      CHART_FLOAT_TEXT,
-                      "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
-                    )}
-                  >
-                    {row.label}
-                  </span>
+                <span key={row.key ?? row.label} className={CHART_FLOAT_ROW}>
+                  <span className={CHART_FLOAT_DOT} style={{ backgroundColor: row.color }} />
+                  <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED)}>{row.label}</span>
                   <RollingText
                     text={typeof row.value === "number" ? formatValue(row.value) : row.value}
                     className={cn(CHART_FLOAT_VALUE, "ms-auto ps-3 font-medium tabular-nums")}
                   />
                 </span>
               ))}
-              {point.notes.length > 0 ? <span className="-mx-3 h-px bg-(--ok-fill-2)" /> : null}
+              {point.notes.length > 0 ? <span className={CHART_FLOAT_RULE} /> : null}
               {point.notes.slice(0, TOOLTIP_NOTES).map((note, index) => (
                 <span key={index} className="flex items-start gap-2">
                   {note.icon ? <span className="mt-px shrink-0">{note.icon}</span> : null}
@@ -2777,12 +2761,7 @@ function TooltipBody({
                         </span>
                       </span>
                       {note.description ? (
-                        <span
-                          className={cn(
-                            CHART_FLOAT_TEXT,
-                            "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
-                          )}
-                        >
+                        <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED)}>
                           {note.description}
                         </span>
                       ) : null}
@@ -2791,12 +2770,7 @@ function TooltipBody({
                 </span>
               ))}
               {point.notes.length > TOOLTIP_NOTES ? (
-                <span
-                  className={cn(
-                    CHART_FLOAT_TEXT,
-                    "text-(color:--chart-tooltip-muted,var(--muted-foreground))",
-                  )}
-                >
+                <span className={cn(CHART_FLOAT_TEXT, CHART_FLOAT_MUTED)}>
                   {messages.chartMoreNotes(point.notes.length - TOOLTIP_NOTES)}
                 </span>
               ) : null}
@@ -2854,8 +2828,6 @@ type LegendProps = {
   className?: string;
 };
 
-const XS = controlSize("xs");
-
 /** One toggle for each series: pressed while the series is shown. Pointing at one brings its series forward. */
 function Legend({ position = "bottom", className }: LegendProps) {
   const { allSeries, hiddenKeys, toggleSeries, store } = useChart();
@@ -2881,14 +2853,7 @@ function Legend({ position = "bottom", className }: LegendProps) {
               onFocus={() => store.set({ focusKey: entry.dataKey })}
               onBlur={() => store.set({ focusKey: null })}
               className={cn(
-                // A control of the `xs` size of the ladder (its height, padding and gap), in the 2xs type
-                // step; the fill is a step of the fill scale, washed by hover and press.
-                "ok-focus-ring ok-hover ok-press inline-flex cursor-pointer items-center rounded-(--ok-radius-control) text-foreground outline-transparent",
-                XS.height,
-                XS.px,
-                XS.gap,
-                CHART_TICK,
-                "transition-[opacity,background-color] duration-(--ok-dur-hover) motion-reduce:transition-none",
+                CHART_LEGEND_TOGGLE,
                 shown ? "bg-(--ok-fill-1)" : "opacity-(--ok-disabled-opacity)",
               )}
             >

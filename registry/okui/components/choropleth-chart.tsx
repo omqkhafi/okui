@@ -205,7 +205,10 @@ function ViewportFadeMask({
       key={stop.offset}
       offset={stop.offset}
       stopColor="white"
-      style={{ stopOpacity: stop.opacity, transition: "stop-opacity 0.4s ease-out" }}
+      style={{
+        stopOpacity: stop.opacity,
+        transition: "stop-opacity var(--ok-dur-slow) var(--ok-ease-out)",
+      }}
     />
   ));
   return (
@@ -309,7 +312,11 @@ const ChoroplethSvg = React.memo(function ChoroplethSvg({
       <g mask={edgeFade > 0 ? `url(#${fadeId})` : undefined}>
         <g ref={cameraRef}>
           <g
-            style={{ transition: zoom?.isDragging ? "none" : "transform 0.18s ease-out" }}
+            style={{
+              transition: zoom?.isDragging
+                ? "none"
+                : "transform var(--ok-dur-popover) var(--ok-ease-out)",
+            }}
             transform={zoom ? zoom.toString() : undefined}
           >
             {layers}

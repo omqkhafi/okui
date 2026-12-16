@@ -82,7 +82,7 @@ function HeatmapMarkPattern({
     );
   }
   const step = Math.max(2.5, 8 - level * 1.25);
-  const ink = "color-mix(in oklab, var(--foreground) 45%, transparent)";
+  const ink = "var(--ok-fill-strong)";
   return (
     <pattern
       height={step}

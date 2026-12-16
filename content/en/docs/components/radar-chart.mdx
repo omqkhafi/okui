@@ -62,6 +62,102 @@ export default function PerformanceRadar() {
 
 `RadarChart` owns the size, the scale and the hover, and hands them to its children. Leave a part out to leave it off the chart. A series without a `color` takes its place in the chart's `palette`. The chart has no background, border or padding: put it in a Card or on the page.
 
+## Overview {/* #overview */}
+
+Four campaigns across five metrics, with a legend whose rows bring a campaign forward. Point at a polygon or a row: the polygon grows, its fill deepens and the others fade. The page holds the hover state with `hoveredIndex` and `onHoverChange`, so the chart and the legend move together. Up and Down, or Left and Right, move between campaigns from the keyboard.
+
+<ComponentPreview name="radar-chart/overview" />
+
+## Usage example {/* #usage-example */}
+
+The example of the usage section above: three metrics, two players and a fixed size.
+
+<ComponentPreview name="radar-chart/usage" />
+
+## Static {/* #static */}
+
+`animate={false}` draws the chart in place, with no enter. The hover still moves.
+
+<ComponentPreview name="radar-chart/static" />
+
+## Glow and interactive labels {/* #glow */}
+
+`showGlow` on a `RadarArea` lights the polygon while it is highlighted. `interactive` on `RadarLabels` makes the names answer the pointer, and `offset` and `fontSize` place and size them.
+
+<ComponentPreview name="radar-chart/glow" />
+
+## Levels and level labels {/* #levels */}
+
+`levels` sets the number of rings and `margin` the room for the labels. `format` on `RadarGrid` writes the levels, here as percentages.
+
+<ComponentPreview name="radar-chart/levels" />
+
+## Points and outlines {/* #areas */}
+
+`showPoints={false}` and `showStroke={false}` leave only the fill of each polygon.
+
+<ComponentPreview name="radar-chart/areas" />
+
+## Palette {/* #palette */}
+
+A series with no `color` takes its place in the `palette`. Pass `colors` to give your own by place.
+
+<ComponentPreview name="radar-chart/palette" />
+
+## Responsive {/* #responsive */}
+
+With no `size` the chart fills its box and stays square, so it follows its column, a card or a resize.
+
+<ComponentPreview name="radar-chart/responsive" />
+
+## In a Card {/* #in-card */}
+
+The chart has no background, border or padding of its own, so in a card it takes the card's.
+
+<ComponentPreview name="radar-chart/in-card" />
+
+## Your own part {/* #hook */}
+
+`useRadar` lets a part of your own read the chart: here a figure in the middle that shows the average of the highlighted series.
+
+<ComponentPreview name="radar-chart/hook" />
+
+## Hexagon {/* #hexagon */}
+
+Six metrics as fills only, with `showStroke`, `showPoints` and `showGlow` off and no numbers on the grid.
+
+<ComponentPreview name="radar-chart/hexagon" />
+
+## Single series {/* #single-series */}
+
+One lopsided profile without the dots at its corners.
+
+<ComponentPreview name="radar-chart/single-series" />
+
+## Minimal {/* #minimal */}
+
+Three rings, no spokes, no numbers and no dots.
+
+<ComponentPreview name="radar-chart/minimal" />
+
+## Grid only {/* #grid-only */}
+
+Leave `RadarAxis` out for a softer look.
+
+<ComponentPreview name="radar-chart/grid-only" />
+
+## Accessibility {/* #accessibility */}
+
+- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table with a row for each series and a column for each metric.
+- The chart is one Tab stop. Down and Right move to the next series and Up and Left to the one before, in the direction of the page, so Right and Left swap in an Arabic page. Home and End jump to the first and the last series and Escape leaves. Each series is announced politely with its place and its values, and the polygon is highlighted as it is by the pointer.
+- A focused chart shows the ring of the library's focus style, and a keyboard highlight stays while the pointer leaves a polygon.
+- The enter and the glide of the hover do not run for people who ask for less motion.
+- Color is not the only mark: a series has a name in the table and in what is announced, and you can put a legend of your own beside the chart, as the overview does.
+
+## RTL {/* #rtl */}
+
+Nothing to set. The whole circle mirrors, as a clock face would: the first metric stays at the top, and the metrics that follow run counterclockwise, so the second one is on the left, the side an Arabic reader moves toward. The labels, the spokes and the polygons follow, and the level numbers move to the other side of the first spoke. What does not change is the scale: the center is 0 and the outer ring is 100 in either direction, the rings are round, and the highlight, the glow and the springs behave as they do in English. The keys follow the page, so the arrow that points toward the end edge moves to the next series, and numbers are written with Western digits in the language of the page. Set `dir` to force a direction.
+
 ## API reference {/* #api */}
 
 ### RadarChart {/* #api-radar-chart */}
@@ -202,102 +298,6 @@ The chart draws in over about a second, in phases:
 - The areas: the polygons expand from the center to their values, one series after another.
 
 All of it uses spring physics, except the polygons, which follow `enterTransition`. The hover has no delay: a polygon steps forward at once on a spring and the others fade back. `animate={false}`, and a request for less motion, draw everything in place.
-
-## Overview {/* #overview */}
-
-Four campaigns across five metrics, with a legend whose rows bring a campaign forward. Point at a polygon or a row: the polygon grows, its fill deepens and the others fade. The page holds the hover state with `hoveredIndex` and `onHoverChange`, so the chart and the legend move together. Up and Down, or Left and Right, move between campaigns from the keyboard.
-
-<ComponentPreview name="radar-chart/overview" />
-
-## Usage example {/* #usage-example */}
-
-The example of the usage section above: three metrics, two players and a fixed size.
-
-<ComponentPreview name="radar-chart/usage" />
-
-## Static {/* #static */}
-
-`animate={false}` draws the chart in place, with no enter. The hover still moves.
-
-<ComponentPreview name="radar-chart/static" />
-
-## Glow and interactive labels {/* #glow */}
-
-`showGlow` on a `RadarArea` lights the polygon while it is highlighted. `interactive` on `RadarLabels` makes the names answer the pointer, and `offset` and `fontSize` place and size them.
-
-<ComponentPreview name="radar-chart/glow" />
-
-## Levels and level labels {/* #levels */}
-
-`levels` sets the number of rings and `margin` the room for the labels. `format` on `RadarGrid` writes the levels, here as percentages.
-
-<ComponentPreview name="radar-chart/levels" />
-
-## Points and outlines {/* #areas */}
-
-`showPoints={false}` and `showStroke={false}` leave only the fill of each polygon.
-
-<ComponentPreview name="radar-chart/areas" />
-
-## Palette {/* #palette */}
-
-A series with no `color` takes its place in the `palette`. Pass `colors` to give your own by place.
-
-<ComponentPreview name="radar-chart/palette" />
-
-## Responsive {/* #responsive */}
-
-With no `size` the chart fills its box and stays square, so it follows its column, a card or a resize.
-
-<ComponentPreview name="radar-chart/responsive" />
-
-## In a Card {/* #in-card */}
-
-The chart has no background, border or padding of its own, so in a card it takes the card's.
-
-<ComponentPreview name="radar-chart/in-card" />
-
-## Your own part {/* #hook */}
-
-`useRadar` lets a part of your own read the chart: here a figure in the middle that shows the average of the highlighted series.
-
-<ComponentPreview name="radar-chart/hook" />
-
-## Hexagon {/* #hexagon */}
-
-Six metrics as fills only, with `showStroke`, `showPoints` and `showGlow` off and no numbers on the grid.
-
-<ComponentPreview name="radar-chart/hexagon" />
-
-## Single series {/* #single-series */}
-
-One lopsided profile without the dots at its corners.
-
-<ComponentPreview name="radar-chart/single-series" />
-
-## Minimal {/* #minimal */}
-
-Three rings, no spokes, no numbers and no dots.
-
-<ComponentPreview name="radar-chart/minimal" />
-
-## Grid only {/* #grid-only */}
-
-Leave `RadarAxis` out for a softer look.
-
-<ComponentPreview name="radar-chart/grid-only" />
-
-## Accessibility {/* #accessibility */}
-
-- A chart needs a name: `aria-label` or `aria-labelledby` is required, and a warning is logged in development without one. The drawing is hidden from a screen reader, which instead gets one line that sums the chart up and a table with a row for each series and a column for each metric.
-- The chart is one Tab stop. Down and Right move to the next series and Up and Left to the one before, in the direction of the page, so Right and Left swap in an Arabic page. Home and End jump to the first and the last series and Escape leaves. Each series is announced politely with its place and its values, and the polygon is highlighted as it is by the pointer.
-- A focused chart shows the ring of the library's focus style, and a keyboard highlight stays while the pointer leaves a polygon.
-- The enter and the glide of the hover do not run for people who ask for less motion.
-- Color is not the only mark: a series has a name in the table and in what is announced, and you can put a legend of your own beside the chart, as the overview does.
-
-## RTL {/* #rtl */}
-
-Nothing to set. The whole circle mirrors, as a clock face would: the first metric stays at the top, and the metrics that follow run counterclockwise, so the second one is on the left, the side an Arabic reader moves toward. The labels, the spokes and the polygons follow, and the level numbers move to the other side of the first spoke. What does not change is the scale: the center is 0 and the outer ring is 100 in either direction, the rings are round, and the highlight, the glow and the springs behave as they do in English. The keys follow the page, so the arrow that points toward the end edge moves to the next series, and numbers are written with Western digits in the language of the page. Set `dir` to force a direction.
 
 ## FAQ {/* #faq */}
 

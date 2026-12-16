@@ -141,6 +141,8 @@ type ChartStatFlowProps = {
   prefix?: string;
   suffix?: string;
   valueClassName?: string;
+  /** The direction of the figure itself, when it is not the page's (a currency written in Arabic). */
+  valueDir?: "ltr" | "rtl";
   labelClassName?: string;
   icon?: React.ReactNode;
   /** The language the number is written in. The language of the page by default. */
@@ -158,6 +160,7 @@ function ChartStatFlow({
   prefix,
   suffix,
   valueClassName = "text-2xl font-bold",
+  valueDir,
   labelClassName = "text-xs",
   icon,
   locale,
@@ -172,19 +175,20 @@ function ChartStatFlow({
   return (
     <>
       {icon ? (
-        <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-muted/50">
+        <div className="mb-2 flex size-(--ok-control-2xl) items-center justify-center rounded-full bg-(--ok-fill-1)">
           {icon}
         </div>
       ) : null}
       <span
         data-slot="chart-stat-value"
         className={cn("text-foreground tabular-nums", valueClassName)}
+        dir={valueDir}
       >
         <RollingText text={text} />
       </span>
       <span
         data-slot="chart-stat-label"
-        className={cn("mt-0.5 text-(--chart-label,var(--muted-foreground))", labelClassName)}
+        className={cn("mt-0.5 text-(color:--chart-label,var(--muted-foreground))", labelClassName)}
       >
         {label}
       </span>

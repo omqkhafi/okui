@@ -38,6 +38,61 @@ Give `rows`, each with a label and one value per column. The columns are the twe
 
 Cells are shaded from the background of the page toward a mid tone of the color, so the colors follow the theme and read in light and dark. With the `diverging` scale, the default, a value above zero takes the tone, teal by default, and one below it takes `negativeTone`, rose by default: a quieter pair than green and red, which sit better in a calm theme.
 
+## Months and years {/* #overview */}
+
+Teal above zero and rose below it, as strong as the value is large. The last column is the year. Point at a cell and it grows, a label above it gives its month, year and value, its row and column stay clear while the rest dim, and their headers turn to the text color.
+
+<ComponentPreview name="matrix-chart/overview" />
+
+## Values in the cells {/* #values */}
+
+`showValues` writes the value in its cell: `true` for every cell, or a number to write only those at or above it, which keeps the grid quiet and lets the large values speak. `formatCell` writes it differently from the totals.
+
+<ComponentPreview name="matrix-chart/values" />
+
+## Shading by size {/* #sequential */}
+
+With nothing to tell apart above and below zero, `scale="sequential"` shades every cell by size alone, in the accent of your theme. `columns` names the columns when they are not months.
+
+<ComponentPreview name="matrix-chart/sequential" />
+
+## Empty cells {/* #empty */}
+
+A missing value is an empty cell. It takes no color, and a screen reader says there is no data.
+
+<ComponentPreview name="matrix-chart/empty" />
+
+## Choosing a cell {/* #selectable */}
+
+`selectable` makes the cells buttons. One can be chosen, and pressing it again clears the choice. The chosen cell is marked by an outline in the focus color, so it reads on any shade and does not rely on its fill; a hovered cell steps its fill. The grid is one Tab stop, and the arrow keys move between the cells that have a value, Home and End to the ends of the row.
+
+<ComponentPreview name="matrix-chart/selectable" />
+
+## Controlled {/* #controlled */}
+
+Hold the chosen cell in your own state with `value` and `onValueChange`. The cell is `{ row, column }`, the id of the row and the index of the column.
+
+<ComponentPreview name="matrix-chart/controlled" />
+
+## In context {/* #context */}
+
+In a card, with a title that says what the colors mean.
+
+<ComponentPreview name="matrix-chart/fund" />
+
+## Accessibility {/* #accessibility */}
+
+- Matrix Chart is a real table: the columns are headers with `scope="col"`, each row has a row header, and a screen reader moves through it cell by cell.
+- Each cell is named by its row, its column and its value, "2021, January: +1.1%", or "No data" when it has none. Color is never the only mark.
+- When `selectable`, each cell is a toggle button with `aria-pressed`. The grid has one Tab stop, which is the chosen cell or the first with a value, and the arrow keys move between cells.
+- The dimming under the pointer is only a visual aid: nothing depends on it. It follows the keyboard focus too, and it does not animate for people who ask for less motion.
+- Name the grid with `aria-label` or `aria-labelledby`, so a screen reader knows what it shows.
+- `loading` sets `aria-busy` on the grid.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the first column is on the right, the row headers sit at the right edge, and the arrow keys follow the order on the screen: Right Arrow moves to the cell on the right, which is the one before. The names of the months and the digits are the language's.
+
 ## API reference {/* #api */}
 
 ### Matrix Chart {/* #api-matrix */}
@@ -88,61 +143,6 @@ The props of Matrix Chart.
 | `total`  | `number \| null`     | none    | The figure for the whole row, shown in the last column in the color of its sign. |
 
 </PropsTable>
-
-## Months and years {/* #overview */}
-
-Teal above zero and rose below it, as strong as the value is large. The last column is the year. Point at a cell and it grows, a label above it gives its month, year and value, its row and column stay clear while the rest dim, and their headers turn to the text color.
-
-<ComponentPreview name="matrix-chart/overview" />
-
-## Values in the cells {/* #values */}
-
-`showValues` writes the value in its cell: `true` for every cell, or a number to write only those at or above it, which keeps the grid quiet and lets the large values speak. `formatCell` writes it differently from the totals.
-
-<ComponentPreview name="matrix-chart/values" />
-
-## Shading by size {/* #sequential */}
-
-With nothing to tell apart above and below zero, `scale="sequential"` shades every cell by size alone, in the accent of your theme. `columns` names the columns when they are not months.
-
-<ComponentPreview name="matrix-chart/sequential" />
-
-## Empty cells {/* #empty */}
-
-A missing value is an empty cell. It takes no color, and a screen reader says there is no data.
-
-<ComponentPreview name="matrix-chart/empty" />
-
-## Choosing a cell {/* #selectable */}
-
-`selectable` makes the cells buttons. One can be chosen, and pressing it again clears the choice. The grid is one Tab stop, and the arrow keys move between the cells that have a value, Home and End to the ends of the row.
-
-<ComponentPreview name="matrix-chart/selectable" />
-
-## Controlled {/* #controlled */}
-
-Hold the chosen cell in your own state with `value` and `onValueChange`. The cell is `{ row, column }`, the id of the row and the index of the column.
-
-<ComponentPreview name="matrix-chart/controlled" />
-
-## In context {/* #context */}
-
-In a card, with a title that says what the colors mean.
-
-<ComponentPreview name="matrix-chart/fund" />
-
-## Accessibility {/* #accessibility */}
-
-- Matrix Chart is a real table: the columns are headers with `scope="col"`, each row has a row header, and a screen reader moves through it cell by cell.
-- Each cell is named by its row, its column and its value, "2021, January: +1.1%", or "No data" when it has none. Color is never the only mark.
-- When `selectable`, each cell is a toggle button with `aria-pressed`. The grid has one Tab stop, which is the chosen cell or the first with a value, and the arrow keys move between cells.
-- The dimming under the pointer is only a visual aid: nothing depends on it. It follows the keyboard focus too, and it does not animate for people who ask for less motion.
-- Name the grid with `aria-label` or `aria-labelledby`, so a screen reader knows what it shows.
-- `loading` sets `aria-busy` on the grid.
-
-## RTL {/* #rtl */}
-
-Nothing to set. In a right-to-left page the first column is on the right, the row headers sit at the right edge, and the arrow keys follow the order on the screen: Right Arrow moves to the cell on the right, which is the one before. The names of the months and the digits are the language's.
 
 ## FAQ {/* #faq */}
 

@@ -26,6 +26,9 @@ import {
   keyMove,
   moveIndex,
   resolveColor,
+  CHART_CENTER_CONTAINER_CLASS,
+  CHART_CENTER_LABEL_CLASS,
+  CHART_CENTER_VALUE_CLASS,
 } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import { DURATION_MS, EASE_OUT } from "@/lib/okui/motion";
@@ -34,9 +37,6 @@ import {
   type PieData,
   type PieStatFormat,
   type SliceTicks,
-  CENTER_CONTAINER_CLASS,
-  CENTER_LABEL_CLASS,
-  CENTER_VALUE_CLASS,
   DEFAULT_HOVER_OFFSET,
   DEFAULT_STAT_FORMAT,
   SWEEP_RAMP_TICKS,
@@ -1229,7 +1229,8 @@ function AnimatedSliceTranslate({
         initial={false}
         pointerEvents="none"
         style={{
-          filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${glowColor})` : "none",
+          filter:
+            showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${glowColor})` : "none",
         }}
         transition={transition}
       />
@@ -1249,7 +1250,8 @@ function AnimatedSliceTranslate({
       key={`slice-${animationKey}-${index}`}
       pointerEvents="none"
       style={{
-        filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${glowColor})` : "none",
+        filter:
+          showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${glowColor})` : "none",
       }}
       transition={transition}
     />
@@ -1331,7 +1333,8 @@ function AnimatedSliceGrow({
         initial={false}
         pointerEvents="none"
         style={{
-          filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${glowColor})` : "none",
+          filter:
+            showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${glowColor})` : "none",
         }}
         transition={reduced ? NO_MOTION : { opacity: { duration: 0.15 }, d: SLICE_SPRING }}
       />
@@ -1349,7 +1352,8 @@ function AnimatedSliceGrow({
       key={`slice-${animationKey}-${index}`}
       pointerEvents="none"
       style={{
-        filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${glowColor})` : "none",
+        filter:
+          showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${glowColor})` : "none",
       }}
       transition={reduced ? NO_MOTION : { opacity: { duration: 0.15 } }}
     />
@@ -1474,7 +1478,8 @@ const PieSlice = React.memo(function PieSlice({
           initial={false}
           pointerEvents="none"
           style={{
-            filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
+            filter:
+              showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${color})` : "none",
           }}
           transition={reduced ? NO_MOTION : { opacity: { duration: 0.15 }, d: SLICE_SPRING }}
         />
@@ -1498,7 +1503,7 @@ const PieSlice = React.memo(function PieSlice({
         initial={false}
         pointerEvents="none"
         style={{
-          filter: showGlow && isHovered ? `drop-shadow(0 0 12px ${color})` : "none",
+          filter: showGlow && isHovered ? `drop-shadow(0 0 var(--ok-chart-glow) ${color})` : "none",
         }}
         transition={
           reduced ? NO_MOTION : { opacity: { duration: 0.15 }, x: SLICE_SPRING, y: SLICE_SPRING }
@@ -1566,23 +1571,20 @@ function ChartStatFlow({
   return (
     <>
       {icon ? (
-        <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-muted/50">
+        <div className="mb-2 flex size-(--ok-control-2xl) items-center justify-center rounded-full bg-(--ok-fill-1)">
           {icon}
         </div>
       ) : null}
       <span
         className={cn(
-          "text-[color:var(--chart-foreground,var(--foreground))] tabular-nums",
+          "text-(color:--chart-foreground,var(--foreground)) tabular-nums",
           valueClassName,
         )}
       >
         <RollingText text={text} />
       </span>
       <span
-        className={cn(
-          "mt-0.5 text-[color:var(--chart-label,var(--muted-foreground))]",
-          labelClassName,
-        )}
+        className={cn("mt-0.5 text-(color:--chart-label,var(--muted-foreground))", labelClassName)}
       >
         {label}
       </span>
@@ -1636,8 +1638,8 @@ function PieCenter({
   formatOptions = DEFAULT_STAT_FORMAT,
   children,
   className = "",
-  valueClassName = CENTER_VALUE_CLASS,
-  labelClassName = CENTER_LABEL_CLASS,
+  valueClassName = CHART_CENTER_VALUE_CLASS,
+  labelClassName = CHART_CENTER_LABEL_CLASS,
   prefix,
   suffix: suffixProp,
   valueDisplay = "value",
@@ -1668,7 +1670,7 @@ function PieCenter({
   if (children) {
     return (
       <div
-        className={cn(CENTER_CONTAINER_CLASS, "flex items-center justify-center", className)}
+        className={cn(CHART_CENTER_CONTAINER_CLASS, "flex items-center justify-center", className)}
         style={{ width: centerSize, height: centerSize }}
       >
         {children({
@@ -1685,7 +1687,7 @@ function PieCenter({
   return (
     <div
       className={cn(
-        CENTER_CONTAINER_CLASS,
+        CHART_CENTER_CONTAINER_CLASS,
         "flex flex-col items-center justify-center text-center",
         className,
       )}
@@ -2044,7 +2046,7 @@ const PieTickSlice = React.memo(function PieTickSlice({
       style={{
         cursor: "pointer",
         opacity,
-        transition: reduced ? "none" : "opacity 150ms ease-out",
+        transition: reduced ? "none" : "opacity var(--ok-dur-hover) var(--ok-ease-out)",
       }}
     >
       <path d={hitPath} fill="transparent" />

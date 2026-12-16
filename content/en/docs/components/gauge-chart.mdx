@@ -217,9 +217,22 @@ A gauge takes the first series color: the chart's `colors` by place, then its `p
 
 ## Surface {/* #surface */}
 
-A gauge is transparent and takes the page behind it. `surface` gives it the look of a Card, in the look of the page's fields.
+A gauge is transparent and takes the page behind it. `surface` gives it a raised panel, like a Card: the raised fill set off by a shadow, with no border.
 
 <ComponentPreview name="gauge-chart/surface" />
+
+## Accessibility {/* #accessibility */}
+
+- The gauge is a meter: a screen reader hears its name, its value from 0 to 100, the figure with its words and, with zones, the zone the value is in. The drawing is hidden from it.
+- The name is `aria-label` or `aria-labelledby`, else the label under the figure. A gauge with none of these is called "Gauge" and warns in development.
+- When the value changes, it is announced politely.
+- A gauge has nothing to press or move, so it takes no Tab stop.
+- The sweep, the track's fade and the roll of the digits do not run for people who ask for less motion.
+- Zone colors are not the only mark: the ranges are written out for a screen reader. For sighted readers, label the ruler or add your own key.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the drawing is mirrored: the dial starts at the lower right and sweeps counter-clockwise, its needle turns with it, the ruler labels count from the right, a linear track fills from the right and `start` and `end` of its label swap sides. Text stays upright, and numbers are written in the language of the page, with Western digits. Set `dir` to force a direction.
 
 ## API reference {/* #api */}
 
@@ -267,7 +280,7 @@ A gauge is transparent and takes the page behind it. `surface` gives it the look
 | `palette`                                  | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`                   | The colors of a gauge without `colors` or `activeFill`.                     |
 | `dir`                                      | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`                    | Follows the page. A right-to-left gauge is the mirror image.                |
 | `locale`                                   | `string`                                                                 | the page                    | The language of the numbers.                                                |
-| `surface`                                  | `boolean`                                                                | `false`                     | The look of a Card round the gauge.                                         |
+| `surface`                                  | `boolean`                                                                | `false`                     | A raised panel, like a Card, round the gauge.                               |
 | `aria-label`                               | `string`                                                                 | the label                   | The name of the meter. This, `aria-labelledby` or a `centerValue` names it. |
 | `width`, `height`                          | `number`                                                                 | the box                     | A fixed size in px.                                                         |
 | `minWidth`                                 | `number`                                                                 | dial `300`, linear `200`    | The least width of a gauge that fills its box.                              |
@@ -351,19 +364,6 @@ type GaugeCenterDiscOptions = {
 ## Theming {/* #theming */}
 
 The track that is not lit takes the grid color of the chart, `--chart-grid`, which is `--border` by default. The fill, sectors, rings and dots take the first series color, `--ok-series-1`, which is mixed from the theme's `--chart-1` by default, so a base or an accent you chose colors the gauge. The ruler, the needle and the disc ring take `--chart-foreground` and the disc fill `--chart-background`, so a dial follows light and dark.
-
-## Accessibility {/* #accessibility */}
-
-- The gauge is a meter: a screen reader hears its name, its value from 0 to 100, the figure with its words and, with zones, the zone the value is in. The drawing is hidden from it.
-- The name is `aria-label` or `aria-labelledby`, else the label under the figure. A gauge with none of these is called "Gauge" and warns in development.
-- When the value changes, it is announced politely.
-- A gauge has nothing to press or move, so it takes no Tab stop.
-- The sweep, the track's fade and the roll of the digits do not run for people who ask for less motion.
-- Zone colors are not the only mark: the ranges are written out for a screen reader. For sighted readers, label the ruler or add your own key.
-
-## RTL {/* #rtl */}
-
-Nothing to set. In a right-to-left page the drawing is mirrored: the dial starts at the lower right and sweeps counter-clockwise, its needle turns with it, the ruler labels count from the right, a linear track fills from the right and `start` and `end` of its label swap sides. Text stays upright, and numbers are written in the language of the page, with Western digits. Set `dir` to force a direction.
 
 ## FAQ {/* #faq */}
 

@@ -43,7 +43,7 @@ function GanttLabels<T = Record<string, unknown>>({ children, className }: Gantt
         <m.li
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           className={cn(
-            "flex flex-col justify-center px-5 transition-opacity duration-200 motion-reduce:filter-none!",
+            "flex flex-col justify-center px-5 transition-opacity duration-(--ok-dur-base) motion-reduce:filter-none!",
             hover && hover.row !== index && "opacity-45",
           )}
           initial={enter ? { opacity: 0, y: 6, filter: "blur(4px)" } : false}
@@ -68,9 +68,7 @@ GanttLabels.ganttSlot = "labels" as const;
 /** The first line of a label. */
 function GanttLabel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn("truncate text-[13px] leading-tight font-medium", className)}>
-      {children}
-    </span>
+    <span className={cn("truncate text-sm leading-tight font-medium", className)}>{children}</span>
   );
 }
 
@@ -83,7 +81,7 @@ function GanttLabelDescription({
   className?: string;
 }) {
   return (
-    <span className={cn("truncate text-[12px] leading-tight text-muted-foreground", className)}>
+    <span className={cn("truncate text-xs leading-tight text-muted-foreground", className)}>
       {children}
     </span>
   );

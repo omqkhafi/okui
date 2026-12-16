@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { Button } from "@ui-sdk/react/button";
 import * as m from "motion/react-m";
 import * as React from "react";
 import { createPortal } from "react-dom";
 
+import { Button } from "@/components/okui/button";
 import { GANTT_HEADER_HEIGHT } from "@/components/okui/gantt-chart";
 import { useGantt, useGanttHover } from "@/components/okui/gantt-chart-context";
+import { Icon } from "@/components/okui/icon";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   GANTT_SCALES,
@@ -21,6 +22,7 @@ import {
   ganttWeekStart,
   ganttX,
 } from "@/lib/okui/gantt-chart-core";
+import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { cn } from "@/lib/utils";
 
 // The time axis, the gridlines and the Today chip of a Gantt chart.
@@ -167,7 +169,7 @@ function GanttAxis({
               transition={reduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.3 + i * 0.08 }}
             >
               <TickLabel
-                className={cn("ps-2 text-[13px] text-muted-foreground", labelClassName)}
+                className={cn("ps-2 text-xs text-muted-foreground", labelClassName)}
                 density={density(t.tier)}
                 label={t.label}
                 reaction={react(t)}
@@ -239,7 +241,8 @@ function TickLabel({
         style={{
           opacity: reaction.fade,
           color: reaction.color,
-          transition: "opacity 0.4s ease-in-out, color 0.2s ease-out",
+          transition:
+            "opacity var(--ok-dur-slow) var(--ok-ease-in-out), color var(--ok-dur-base) var(--ok-ease-out)",
         }}
       >
         {label}
@@ -297,9 +300,9 @@ const ALL_TIERS: GanttTier[] = ["month", "week", "day"];
 /** The px per unit at which week and day gridlines are fully in. */
 const LINE_MIN_PX: Record<GanttTier, number> = { month: 0, week: 32, day: 28 };
 const LINE_COLOR: Record<GanttTier, string> = {
-  month: "color-mix(in oklab, var(--border) 70%, transparent)",
-  week: "color-mix(in oklab, var(--border) 40%, transparent)",
-  day: "color-mix(in oklab, var(--border) 25%, transparent)",
+  month: "var(--ok-fill-3)",
+  week: "var(--ok-fill-2)",
+  day: "var(--ok-fill-1)",
 };
 
 /** Vertical gridlines. Month lines grow down on the intro, and week and day lines fade in as you zoom. */
@@ -455,7 +458,7 @@ function GanttToday({ label: labelProp, showDate = true, className }: GanttToday
       {regions.overlay
         ? createPortal(
             <div
-              className="absolute bottom-0 w-px bg-foreground/70"
+              className="absolute bottom-0 w-px bg-(--ok-fill-strong)"
               data-slot="gantt-chart-today-line"
               style={{
                 insetInlineStart: ganttX(0),
@@ -468,7 +471,7 @@ function GanttToday({ label: labelProp, showDate = true, className }: GanttToday
         : null}
       <m.div
         animate={{ opacity: 1, y: 0 }}
-        className="absolute bottom-2 z-10 flex"
+        className="absolute bottom-2 z-(--ok-z-sticky) flex"
         data-slot="gantt-chart-today"
         initial={enter ? { opacity: 0, y: 4 } : false}
         style={{
@@ -486,41 +489,18 @@ function GanttToday({ label: labelProp, showDate = true, className }: GanttToday
       >
         <Button
           aria-label={name}
-          className={cn(
-            "ok-focus-ring group relative flex h-6 cursor-pointer touch-manipulation items-center rounded-full border ps-1.5 pe-2.5 text-[12px] font-medium whitespace-nowrap tabular-nums outline-transparent transition-[scale] duration-150 ease-out before:absolute before:-inset-2 active:scale-[0.96] motion-reduce:active:scale-100",
-            className,
-          )}
+          className={cn("group/button", className)}
           onClick={() => (panned ? resetPan() : setRevealed(!revealed))}
-          style={{
-            borderColor:
-              "color-mix(in oklab, var(--border) calc((1 - var(--gantt-p)) * 100%), transparent)",
-            backgroundColor:
-              "color-mix(in oklab, var(--foreground) calc(var(--gantt-p) * 100%), var(--card))",
-            color:
-              "color-mix(in oklab, var(--background) calc(var(--gantt-p) * 100%), var(--foreground))",
-            boxShadow: "0 1px 2px color-mix(in srgb, black 12%, transparent)",
-          }}
+          size="xs"
+          variant={revealed && !panned ? "default" : "secondary"}
         >
           <span className="flex rtl:-scale-x-100">
             {/* Panned away, the chevron points back toward today. */}
             <span
-              className="flex w-4 items-center justify-center transition-[transform,rotate] duration-200 ease-out group-hover:-translate-x-0.5 motion-reduce:transition-none"
+              className="flex items-center justify-center transition-[transform,rotate] duration-(--ok-dur-base) ease-(--ok-ease-out) group-hover/button:-translate-x-0.5 motion-reduce:transition-none"
               style={{ rotate: chevronRotate(panDirection) }}
             >
-              <svg
-                aria-hidden="true"
-                className="size-3.5 opacity-70"
-                fill="none"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M6.5 4.5 10 8l-3.5 3.5"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.5"
-                />
-              </svg>
+              <Icon icon={ChevronRightIcon} />
             </span>
           </span>
           <span>{label}</span>

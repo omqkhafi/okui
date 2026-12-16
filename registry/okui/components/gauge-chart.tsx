@@ -13,8 +13,6 @@ import {
 } from "motion/react";
 import * as React from "react";
 
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "@/lib/okui/look-maps";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import {
   chartLocale,
@@ -23,6 +21,10 @@ import {
   type ChartPalette,
   type DirProp,
   type Direction,
+  CHART_SURFACE,
+  CHART_CENTER_CONTAINER_CLASS,
+  CHART_CENTER_LABEL_CLASS,
+  CHART_CENTER_VALUE_CLASS,
 } from "@/lib/okui/chart-core";
 import { usePrefersReducedMotion } from "@/lib/okui/chart-motion";
 import {
@@ -66,13 +68,7 @@ import {
   type GaugeZone,
   type GaugeZoneDisplay,
 } from "@/lib/okui/gauge-chart-core";
-import {
-  CHART_CENTER_CONTAINER_CLASS,
-  CHART_CENTER_LABEL_CLASS,
-  CHART_CENTER_VALUE_CLASS,
-  ParentSize,
-  useIsomorphicLayoutEffect,
-} from "@/lib/okui/polar-core";
+import { ParentSize, useIsomorphicLayoutEffect } from "@/lib/okui/polar-core";
 import { warnOnce } from "@/lib/okui/warn";
 import {
   ChartStatFlow,
@@ -867,15 +863,13 @@ function formatFigure({ value, formatOptions, prefix, suffix, locale }: GaugeFig
  * stays inside the track of a narrow dial.
  */
 const LONG_FIGURE = 9;
-const LONG_FIGURE_CLASS = "text-[clamp(0.75rem,18cqw,1.875rem)]";
+const LONG_FIGURE_CLASS = "text-(length:--ok-gauge-chart-figure)";
 
 /**
  * Whether a written figure reads right to left, as a currency in Arabic does. Its parts are boxes
  * in a row, so their order follows this and not the page.
  */
 const figureDir = (text: string): Direction => (RTL_CHARACTER.test(text) ? "rtl" : "ltr");
-
-const FIGURE_DIR_CLASS = { ltr: "[direction:ltr]", rtl: "[direction:rtl]" } as const;
 
 /** The figure in the middle of a dial. It counts up from zero when it first comes in. */
 function GaugeCenter({
@@ -922,8 +916,8 @@ function GaugeCenter({
         valueClassName={cn(
           CHART_CENTER_VALUE_CLASS,
           text.replace(BIDI_AND_SPACE, "").length > LONG_FIGURE && LONG_FIGURE_CLASS,
-          FIGURE_DIR_CLASS[figureDir(text)],
         )}
+        valueDir={figureDir(text)}
       />
     </div>
   );
@@ -977,10 +971,8 @@ function GaugeLabelLayout({
         prefix={figure.prefix}
         suffix={figure.suffix}
         value={figure.value}
-        valueClassName={cn(
-          "text-3xl font-bold leading-none tabular-nums",
-          FIGURE_DIR_CLASS[figureDir(formatFigure(figure))],
-        )}
+        valueClassName="text-3xl font-bold leading-none tabular-nums"
+        valueDir={figureDir(formatFigure(figure))}
       />
     </div>
   );
@@ -1802,7 +1794,7 @@ type GaugeProps = {
   palette?: ChartPalette;
   /** The language numbers are written in. The language of the page by default. */
   locale?: string;
-  /** Draw the gauge on a card: a border, a fill and room around it. Transparent by default. */
+  /** Puts the chart on a raised panel: the raised fill set off by `shadow-md`, the surface radius and 16px of padding, with no edge. Off by default, so the chart is transparent and takes the page or the card it sits on. */
   surface?: boolean;
   /** The accessible name. The label under the figure names a gauge that has none. */
   "aria-label"?: string;
@@ -1875,7 +1867,6 @@ function Gauge({
   "aria-labelledby": ariaLabelledby,
 }: GaugeProps) {
   const messages = useMessages();
-  const look = useFieldLook({});
   const language = useLocale();
   const tag = locale ?? language;
   const formatters = React.useMemo(() => createFormatters(tag), [tag]);
@@ -2037,7 +2028,7 @@ function Gauge({
     drawing = arc(widthProp, heightProp);
   } else {
     drawing = (
-      <div className="mx-auto aspect-[21/16] w-full max-w-[560px]">
+      <div className="mx-auto aspect-(--ok-gauge-chart-aspect) w-full max-w-(--ok-gauge-chart-max)">
         <ParentSize debounceTime={10}>
           {({ width, height }) => (width > 0 && height > 0 ? arc(width, height) : null)}
         </ParentSize>
@@ -2052,12 +2043,7 @@ function Gauge({
           "relative max-w-full",
           fixedArc ? "inline-flex" : "w-full",
           isLinear && "min-w-0",
-          surface &&
-            cn(
-              "ok-text rounded-(--ok-radius-surface-lg) border p-4 text-card-foreground",
-              SURFACE_LOOK[look.variant],
-              look.depth && SURFACE_DEPTH[look.variant],
-            ),
+          surface && cn("ok-text", CHART_SURFACE),
           className,
         )}
         data-orientation={orientation}

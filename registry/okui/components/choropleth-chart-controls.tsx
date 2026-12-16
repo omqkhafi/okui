@@ -27,7 +27,7 @@ function ChoroplethZoomControls({ showReset = false, className }: ChoroplethZoom
   const { zoom, stepZoom, resetZoom } = useChoroplethZoom();
   const messages = useMessages();
   if (!zoom) return null;
-  const button = "pointer-events-auto shadow-md";
+  const button = "pointer-events-auto";
   return (
     <div
       aria-label={messages.choroplethChartZoomControls}

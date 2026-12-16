@@ -56,6 +56,79 @@ const countries = feature(topology, topology.objects.countries);
 
 الألوان من بياناتك ومن السمة لا من المخطط: أعد لونًا لكل منطقة عبر `getFeatureColor`، أو لوّنها كلها بـ `fill`.
 
+## التحليلات {/* #analytics */}
+
+درجة من السلم لكل فئة من الزوار.
+
+<ComponentPreview name="choropleth-chart/analytics" />
+
+## التفاعلي {/* #interactive */}
+
+خريطة أعرض وتحتها الاتجاه مكتوبًا.
+
+<ComponentPreview name="choropleth-chart/interactive" />
+
+## لون واحد {/* #single-color */}
+
+<ComponentPreview name="choropleth-chart/single-color" />
+
+## خطوط الطول والعرض {/* #graticule */}
+
+<ComponentPreview name="choropleth-chart/graticule" />
+
+## الأنماط {/* #patterns */}
+
+نقش لكل جزء من العالم يميّزها دون لون. ويسمي التلميح وجدول البيانات الجزء أيضًا.
+
+<ComponentPreview name="choropleth-chart/patterns" />
+
+## انقر للتقريب {/* #click-to-zoom */}
+
+<ComponentPreview name="choropleth-chart/click-to-zoom" />
+
+## شبكة النقاط {/* #dot-grid */}
+
+<ComponentPreview name="choropleth-chart/dot-grid" />
+
+## كاميرا المؤشر {/* #pointer-camera */}
+
+<ComponentPreview name="choropleth-chart/pointer-camera" />
+
+## التنقيط {/* #dither */}
+
+القيمة بكثافة تنقيط منتظم، عبر `DitherPattern` من العنصر `@okui/dither`.
+
+<ComponentPreview name="choropleth-chart/dither" />
+
+## خريطتك أنت {/* #custom-geojson */}
+
+أي GeoJSON يصلح: أحياء أو طوابق أو مناطق بيع.
+
+<ComponentPreview name="choropleth-chart/custom-geojson" />
+
+## داخل بطاقة {/* #in-card */}
+
+ليس للمخطط خلفية ولا إطار ولا حشو خاص، فيأخذ ما للبطاقة. والمفتاح تحته يقول معنى كل درجة.
+
+<ComponentPreview name="choropleth-chart/in-card" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+المخطط مجموعة بالاسم الذي تعطيه، ونقطة تنقل واحدة. يُخفى رسمه عن التقنيات المساعدة ويُستبدل بما يحتاجه الشخص: جملة تعدّ المناطق، وشرح الحركة بالمفاتيح، وإعلان هادئ لكل مكان مع قيمته، وجدول بكل منطقة وعلامة. والمكان الذي عليه لوحة المفاتيح محدَّد بإطار ويظهر في التلميح. ومع تقليل الحركة تُرسم الخريطة فورًا وتقفز الكاميرا.
+
+| المفتاح                                           | الفعل                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------- |
+| `Tab`                                             | يدخل المخطط، ثم أزرار التكبير إن وُجدت.                     |
+| `ArrowUp` و`ArrowDown` و`ArrowLeft` و`ArrowRight` | المكان التالي على الخريطة في ذلك الاتجاه. الخريطة لا تُعكس. |
+| `Home` و`End`                                     | أول مكان وآخره بحسب الاسم.                                 |
+| `Enter` و`Space`                                  | مع `clickToZoom` ينتقل إلى المكان أو يعود.                 |
+| `Escape`                                          | يعود، ثم يلغي تحديد المكان.                                |
+| `+` و`-` و`0`                                     | مع `zoomEnabled` يكبّر ويصغّر ويعيد الخريطة.                 |
+
+## من اليمين إلى اليسار {/* #rtl */}
+
+لا شيء يُضبط. تبقي الخريطة الغرب على اليسار لأنها جغرافيا. يُفتح التلميح نحو طرف البداية، وتجلس أزرار التكبير في زاوية النهاية، وتُكتب أسماء الدول بالعربية متى كان للمنطقة رمز، والأعداد بالأرقام الغربية. تتحرك الأسهم إلى حيث تشير على الخريطة. استخدم `dir` لفرض اتجاه.
+
 ## مرجع الواجهة {/* #api */}
 
 ### ChoroplethChart {/* #api-choropleth-chart */}
@@ -263,79 +336,6 @@ interface FeatureCollection {
 ## السمة {/* #theming */}
 
 بلا ألوان منك تتناوب المناطق على `--chart-scale-01` حتى `--chart-scale-05`، وهي تتبع لون التمييز في السمة الفاتحة والداكنة. وللقيم أعطِ كل فئة درجة من السلم عبر `getFeatureColor`، وأبقِ `--chart-scale-01` لغياب البيانات كي تبقى تلك المناطق ظاهرة.
-
-## التحليلات {/* #analytics */}
-
-درجة من السلم لكل فئة من الزوار.
-
-<ComponentPreview name="choropleth-chart/analytics" />
-
-## التفاعلي {/* #interactive */}
-
-خريطة أعرض وتحتها الاتجاه مكتوبًا.
-
-<ComponentPreview name="choropleth-chart/interactive" />
-
-## لون واحد {/* #single-color */}
-
-<ComponentPreview name="choropleth-chart/single-color" />
-
-## خطوط الطول والعرض {/* #graticule */}
-
-<ComponentPreview name="choropleth-chart/graticule" />
-
-## الأنماط {/* #patterns */}
-
-نقش لكل جزء من العالم يميّزها دون لون. ويسمي التلميح وجدول البيانات الجزء أيضًا.
-
-<ComponentPreview name="choropleth-chart/patterns" />
-
-## انقر للتقريب {/* #click-to-zoom */}
-
-<ComponentPreview name="choropleth-chart/click-to-zoom" />
-
-## شبكة النقاط {/* #dot-grid */}
-
-<ComponentPreview name="choropleth-chart/dot-grid" />
-
-## كاميرا المؤشر {/* #pointer-camera */}
-
-<ComponentPreview name="choropleth-chart/pointer-camera" />
-
-## التنقيط {/* #dither */}
-
-القيمة بكثافة تنقيط منتظم، عبر `DitherPattern` من العنصر `@okui/dither`.
-
-<ComponentPreview name="choropleth-chart/dither" />
-
-## خريطتك أنت {/* #custom-geojson */}
-
-أي GeoJSON يصلح: أحياء أو طوابق أو مناطق بيع.
-
-<ComponentPreview name="choropleth-chart/custom-geojson" />
-
-## داخل بطاقة {/* #in-card */}
-
-ليس للمخطط خلفية ولا إطار ولا حشو خاص، فيأخذ ما للبطاقة. والمفتاح تحته يقول معنى كل درجة.
-
-<ComponentPreview name="choropleth-chart/in-card" />
-
-## إمكانية الوصول {/* #accessibility */}
-
-المخطط مجموعة بالاسم الذي تعطيه، ونقطة تنقل واحدة. يُخفى رسمه عن التقنيات المساعدة ويُستبدل بما يحتاجه الشخص: جملة تعدّ المناطق، وشرح الحركة بالمفاتيح، وإعلان هادئ لكل مكان مع قيمته، وجدول بكل منطقة وعلامة. والمكان الذي عليه لوحة المفاتيح محدَّد بإطار ويظهر في التلميح. ومع تقليل الحركة تُرسم الخريطة فورًا وتقفز الكاميرا.
-
-| المفتاح                                           | الفعل                                                      |
-| ------------------------------------------------- | ---------------------------------------------------------- |
-| `Tab`                                             | يدخل المخطط، ثم أزرار التكبير إن وُجدت.                     |
-| `ArrowUp` و`ArrowDown` و`ArrowLeft` و`ArrowRight` | المكان التالي على الخريطة في ذلك الاتجاه. الخريطة لا تُعكس. |
-| `Home` و`End`                                     | أول مكان وآخره بحسب الاسم.                                 |
-| `Enter` و`Space`                                  | مع `clickToZoom` ينتقل إلى المكان أو يعود.                 |
-| `Escape`                                          | يعود، ثم يلغي تحديد المكان.                                |
-| `+` و`-` و`0`                                     | مع `zoomEnabled` يكبّر ويصغّر ويعيد الخريطة.                 |
-
-## من اليمين إلى اليسار {/* #rtl */}
-
-لا شيء يُضبط. تبقي الخريطة الغرب على اليسار لأنها جغرافيا. يُفتح التلميح نحو طرف البداية، وتجلس أزرار التكبير في زاوية النهاية، وتُكتب أسماء الدول بالعربية متى كان للمنطقة رمز، والأعداد بالأرقام الغربية. تتحرك الأسهم إلى حيث تشير على الخريطة. استخدم `dir` لفرض اتجاه.
 
 ## الأسئلة الشائعة {/* #faq */}
 

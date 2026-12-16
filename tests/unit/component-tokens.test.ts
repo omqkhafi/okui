@@ -75,9 +75,7 @@ const ALLOWED: Allowed[] = [
   ...listed("fill", SHORT, {
     "components/confirm-button.tsx": 1,
   }),
-  ...listed("gantt", SHORT, {
-    "components/gantt-chart-connect.tsx": 1,
-  }),
+  ...listed("gantt", SHORT, {}),
   ...listed("gutter", SHORT, {
     "components/code.tsx": 1,
   }),
@@ -87,9 +85,7 @@ const ALLOWED: Allowed[] = [
   ...listed("ie", SHORT, {
     "components/inline-edit.tsx": 2,
   }),
-  ...listed("inactive", SHORT, {
-    "components/matrix-chart.tsx": 1,
-  }),
+  ...listed("inactive", SHORT, {}),
   ...listed("ink", SHORT, {
     "components/signature-pad.tsx": 4,
   }),
@@ -102,15 +98,11 @@ const ALLOWED: Allowed[] = [
   ...listed("panel", SHORT, {
     "components/menu.tsx": 1,
   }),
-  ...listed("ring", SHORT, {
-    "components/matrix-chart.tsx": 1,
-  }),
+  ...listed("ring", SHORT, {}),
   ...listed("row", SHORT, {
     "components/menu.tsx": 1,
   }),
-  ...listed("scale", SHORT, {
-    "components/matrix-chart.tsx": 1,
-  }),
+  ...listed("scale", SHORT, {}),
   ...listed("scrollbar", SHORT, {
     "components/scroll-area.tsx": 1,
   }),

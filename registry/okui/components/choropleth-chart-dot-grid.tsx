@@ -201,12 +201,15 @@ const ChoroplethDotGrid = React.memo(function ChoroplethDotGrid({
               style={{
                 opacity: oceanHidden ? 0 : oceanOpacity,
                 strokeWidth: oceanStrokeWidth,
-                transition: "opacity 0.3s ease-out",
+                transition: "opacity var(--ok-dur-slow) var(--ok-ease-out)",
               }}
             />
           ) : null}
           <g fill="none" strokeLinecap="round" style={{ strokeWidth: landStrokeWidth }}>
-            <g opacity={dimmed ? fadedOpacity : 1} style={{ transition: "opacity 0.18s ease-out" }}>
+            <g
+              opacity={dimmed ? fadedOpacity : 1}
+              style={{ transition: "opacity var(--ok-dur-popover) var(--ok-ease-out)" }}
+            >
               {layers.regions.map((region) => (
                 <path d={region.d} key={region.index} stroke={region.fill} />
               ))}

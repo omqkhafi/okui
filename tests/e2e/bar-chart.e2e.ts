@@ -116,7 +116,8 @@ for (const locale of ["en", "ar"] as const) {
       expect(Math.min(...opacities)).toBeLessThan(1);
       // The label has a title with a rule under it and a row for each series with its figure, and the
       // column under the pointer has a dot on the end of each bar and a pill under the axis.
-      await expect(tip.locator(".border-b").first()).not.toBeEmpty();
+      await expect(tip.locator(".h-px")).toHaveCount(1);
+      await expect(tip.locator(".font-medium").first()).not.toBeEmpty();
       await expect(tip.locator(".tabular-nums")).toHaveCount(2);
       await expect(chartOf(page, t.name).locator("[data-slot=bar-chart-pill]")).toBeVisible();
       await page.mouse.move(box.x - 40, box.y - 40);

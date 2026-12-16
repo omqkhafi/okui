@@ -41,6 +41,18 @@ const NAMES = [
   "ok-chart-note-max",
   "ok-chart-reveal-dur",
   "ok-chart-reveal-ease",
+  // The edge of a float, the glow of a series and the type of a center label (the parts of the frame).
+  "ok-chart-edge",
+  "ok-chart-mark-radius",
+  "ok-chart-glow",
+  "ok-chart-center-value",
+  "ok-chart-center-label",
+  // What single charts read for their own proportions.
+  "ok-gauge-chart-figure",
+  "ok-gauge-chart-aspect",
+  "ok-gauge-chart-max",
+  "ok-funnel-chart-gutter",
+  "ok-heatmap-chart-halo",
 ];
 
 async function tokens() {

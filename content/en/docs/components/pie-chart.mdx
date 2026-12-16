@@ -52,161 +52,6 @@ A slice without a `color` takes its place in the chart's `palette`, `theme` by d
 
 The chart needs a name: `aria-label` or `aria-labelledby`.
 
-## Components {/* #api */}
-
-### PieChart {/* #api-pie-chart */}
-
-The root component. It gives its context to all its children.
-
-<PropsTable>
-
-| Prop                | Type                                                                     | Default      | Description                                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `data`              | `PieData[]`                                                              | none         | The data, one item for each slice.                                                                                          |
-| `aria-label`        | `string`                                                                 | none         | The name of the chart. This or `aria-labelledby` is required.                                                               |
-| `size`              | `number`                                                                 | the parent   | A fixed size in pixels. Without it the chart takes the width of its parent and stays square.                                |
-| `innerRadius`       | `number`                                                                 | `0`          | The inner radius in pixels, for a donut. 0 is a solid pie.                                                                  |
-| `padAngle`          | `number`                                                                 | `0`          | The padding angle between slices, in radians.                                                                               |
-| `cornerRadius`      | `number`                                                                 | `0`          | The corner radius of the slices, in pixels.                                                                                 |
-| `startAngle`        | `number`                                                                 | `-PI/2`      | The start angle in radians, 0 at the top. -PI/2, the start edge, by default. In a right-to-left page the sweep is mirrored. |
-| `endAngle`          | `number`                                                                 | `3*PI/2`     | The end angle in radians. A full circle by default.                                                                         |
-| `hoveredIndex`      | `number \| null`                                                         | none         | Controlled hover state: the index of the active slice.                                                                      |
-| `onHoverChange`     | `(index: number \| null) => void`                                        | none         | Called when the hovered slice changes, with the controlled `hoveredIndex`.                                                  |
-| `hoverOffset`       | `number`                                                                 | `10`         | The hover offset in pixels. It also sets the room around the chart, so a hovered slice is not clipped.                      |
-| `enterTransition`   | `Transition`                                                             | a tween      | The motion transition of the slices' enter animation.                                                                       |
-| `enterStaggerScale` | `number`                                                                 | `1`          | Scales the wait between one slice and the next on enter.                                                                    |
-| `palette`           | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`    | The colors a slice takes when it has no `color`.                                                                            |
-| `colors`            | `string[]`                                                               | none         | Your own slice colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`.                           |
-| `format`            | `(value: number) => string`                                              | a number     | How a value is written in the table and in what is announced.                                                               |
-| `name`              | `string`                                                                 | pie or donut | What the chart is called in the one-line summary a screen reader is given.                                                  |
-| `dir`               | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`     | Follows the page.                                                                                                           |
-| `locale`            | `string`                                                                 | the page     | The language of the numbers.                                                                                                |
-| `className`         | `string`                                                                 | `""`         | An additional class for the container.                                                                                      |
-
-</PropsTable>
-
-### PieSlice {/* #api-pie-slice */}
-
-One slice, with its animated arc and hover effect.
-
-<PropsTable>
-
-| Prop          | Type                              | Default              | Description                                                                                             |
-| ------------- | --------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------- |
-| `index`       | `number`                          | none                 | The index of the slice in the data array.                                                               |
-| `color`       | `string`                          | from data or palette | A color for the slice. Any CSS color or `chart-1` to `chart-5`.                                         |
-| `fill`        | `string`                          | none                 | A fill for patterns and gradients, such as `url(#patternId)`, including a dither.                       |
-| `animate`     | `boolean`                         | `true`               | Plays the enter animation on mount.                                                                     |
-| `showGlow`    | `boolean`                         | `false`              | A glow of the slice's color while it is hovered.                                                        |
-| `hoverEffect` | `"translate" \| "grow" \| "none"` | `"translate"`        | How a hovered slice answers: it moves out along its axis, its radius grows, or it only dims the others. |
-| `hoverOffset` | `number`                          | `10`                 | The distance in pixels of the hover effect. The chart's `hoverOffset` by default.                       |
-
-</PropsTable>
-
-### PieCenter {/* #api-pie-center */}
-
-Shows content in the center of a donut. It draws only when `innerRadius` is above 0, and it is HTML over the chart, not part of the drawing.
-
-<PropsTable>
-
-| Prop                               | Type                   | Default   | Description                                                                                                                                                                   |
-| ---------------------------------- | ---------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `defaultLabel`                     | `string`               | `"Total"` | The label shown when no slice is hovered. In the language of the page by default.                                                                                             |
-| `formatOptions`                    | `PieStatFormat`        | standard  | The `Intl.NumberFormat` options of the figure.                                                                                                                                |
-| `prefix`                           | `string`               | none      | A prefix before the value, such as `$`.                                                                                                                                       |
-| `suffix`                           | `string`               | none      | A suffix after the value, such as `%`. `%` when `valueDisplay` is `percent`.                                                                                                  |
-| `valueDisplay`                     | `"value" \| "percent"` | `"value"` | `percent` shows the share of the hovered slice, and 100 at rest: a gauge-style readout.                                                                                       |
-| `children`                         | `(state) => ReactNode` | none      | A function that writes the center yourself, given `{ value, label, isHovered, data }`. It is called at rest, with the total and `defaultLabel`, and while a slice is hovered. |
-| `className`                        | `string`               | `""`      | An additional class for the container.                                                                                                                                        |
-| `valueClassName`, `labelClassName` | `string`               | scales    | Classes for the value and the label. They scale with the size of the center, through container queries.                                                                       |
-
-</PropsTable>
-
-The figure rolls to a new value, digit by digit, and holds still for people who ask for less motion.
-
-### PieTicks {/* #api-pie-ticks */}
-
-Draws the whole chart as a ring of radial ticks instead of solid slices: use it in place of `PieSlice`. Each slice gets a share of the ticks in proportion to its value, with an empty slot between slices. On mount the ticks light up one after another around the ring, like a gauge filling.
-
-There are two hover styles:
-
-- `"slice"`, the default: the ticks of the hovered slice all extend outward and the other slices dim.
-- `"tick"`: the tick under the pointer shoots out and thickens, lifting its neighbours a little, then settles slowly, so moving across the ring leaves a trail. The slice it belongs to still drives `PieCenter` and dims the rest.
-
-<ComponentPreview name="pie-chart/ticks" />
-
-```tsx
-<PieChart data={data} innerRadius={78}>
-  <PieTicks />
-  <PieCenter defaultLabel="Traffic" valueDisplay="percent" />
-</PieChart>
-
-<PieChart data={data} innerRadius={78}>
-  <PieTicks hoverEffect="tick" />
-  <PieCenter defaultLabel="Traffic" valueDisplay="percent" />
-</PieChart>
-```
-
-<PropsTable>
-
-| Prop              | Type                | Default               | Description                                                                   |
-| ----------------- | ------------------- | --------------------- | ----------------------------------------------------------------------------- |
-| `count`           | `number`            | `96`                  | The ticks around the full sweep, shared across slices.                        |
-| `strokeWidth`     | `number`            | `2.5`                 | The tick stroke width in pixels.                                              |
-| `lineCap`         | `"round" \| "butt"` | `"round"`             | The tick end caps.                                                            |
-| `sliceGap`        | `number`            | `1`                   | The empty tick slots between slices.                                          |
-| `hoverEffect`     | `"slice" \| "tick"` | `"slice"`             | Grow the whole hovered slice, or only the tick under the pointer.             |
-| `hoverOffset`     | `number`            | the chart's           | How far a hovered slice's ticks extend, in pixels.                            |
-| `tickHoverOffset` | `number`            | 2.2 × `hoverOffset`   | With `tick`, how far the hovered tick shoots out, in pixels.                  |
-| `fadedOpacity`    | `number`            | `0.3`                 | The opacity of the other slices while one is hovered.                         |
-| `enterTransition` | `Transition`        | the chart's, or 1.4 s | The ring sweep on mount.                                                      |
-| `animate`         | `boolean`           | `true`                | Plays the sweep on mount. It does not run for people who ask for less motion. |
-| `className`       | `string`            | none                  | A class on the group of ticks.                                                |
-
-</PropsTable>
-
-### PieCenterShell {/* #api-pie-center-shell */}
-
-The center of a donut with no slices, for a figure and a label on their own. It takes `centerValue`, `contextSize` (the size of the chart it stands for) and `innerRadiusPx`, and the props of `PieCenter`. With `animateEntrance`, on by default, it counts up from 0 on mount.
-
-### Legend {/* #api-legend */}
-
-A legend for a pie, or any chart, is a separate item, Chart Legend. Compose one `ChartLegendItem` from a marker, a label, a value and a progress bar, and it is drawn for every item. See the [Legend](#legend) examples below.
-
-<PropsTable>
-
-| Prop            | Type                              | Default | Description                                      |
-| --------------- | --------------------------------- | ------- | ------------------------------------------------ |
-| `items`         | `ChartLegendItemData[]`           | none    | The items: `{ label, value, maxValue?, color }`. |
-| `hoveredIndex`  | `number \| null`                  | none    | Controlled hover state.                          |
-| `onHoverChange` | `(index: number \| null) => void` | none    | Called when the hovered item changes.            |
-| `title`         | `string`                          | none    | A title above the legend.                        |
-| `className`     | `string`                          | `""`    | A class for the container.                       |
-
-</PropsTable>
-
-`ChartLegendMarker`, `ChartLegendLabel`, `ChartLegendValue` and `ChartLegendProgress` take a `className`, which replaces their default one. `ChartLegendValue` also takes `showPercentage`, `formatValue` and `formatPercentage`. `useChartLegend` and `useChartLegendItem` read the legend and the current item from any child.
-
-## Data shape {/* #data-shape */}
-
-```tsx
-interface PieData {
-  label: string; // The label of the slice
-  value: number; // The value, which sets the size of the slice
-  color?: string; // A color, otherwise the palette
-  fill?: string; // A fill for patterns and gradients
-}
-
-interface ChartLegendItemData {
-  label: string;
-  value: number;
-  maxValue?: number;
-  color: string;
-}
-```
-
-`pieLegendItems(data, palette?, colors?)` from `lib/okui/pie-chart-core` turns the data of a pie into legend items in the colors the chart gives its slices.
-
 ## Overview {/* #overview */}
 
 A pie with a legend. `hoveredIndex` and `onHoverChange` keep the two in step: point at a slice and its row lights, point at a row and its slice pops out while the others fade.
@@ -225,34 +70,6 @@ Point slice fills at a `DitherPattern kind="radial"` to break each slice into pi
 
 <ComponentPreview name="pie-chart/dither" />
 
-## Theming {/* #theming */}
-
-Slice colors default to the theme's chart colors, `--chart-1` to `--chart-5`, which the generator derives from the base and the accent you choose, in light and dark. A project overrides a slice color in plain CSS with `--ok-series-1` to `--ok-series-5`, and `palette` picks the fallbacks:
-
-```css
-:root {
-  --ok-series-1: oklch(0.646 0.222 41.116);
-  --ok-series-2: oklch(0.6 0.118 184.704);
-}
-```
-
-The center reads `--chart-foreground` for the value and `--chart-label` for the label, and each falls back to the theme's own `--foreground` and `--muted-foreground`. The chart has no background, border or padding: put it in a Card to take the card's.
-
-## Animation {/* #animation */}
-
-The pie animates on mount and on hover:
-
-- Slice appearance: slices sweep in from the start angle one after another, with a stagger.
-- Hover effects: a hovered slice moves out along its axis, or its radius grows, and can glow.
-- Fade: the slices that are not hovered fade to 40% while another is.
-- Center content: the figure rolls to the value of the slice under the pointer.
-
-Hover uses a spring with a stiffness of 400 and a damping of 25. Nothing moves for people who ask for less motion: the slices are drawn at once and a hover changes them without a transition.
-
-## Dependencies {/* #dependencies */}
-
-Pie Chart asks for `d3-shape` and `motion`, which the item adds. The center's figure is written by the library's own rolling digits, so it needs no number-animation package.
-
 ## Dither: a donut {/* #dither-donut */}
 
 On a donut the ramp starts at the inner radius. Flip `from` and `to` to make the inner edge solid.
@@ -264,6 +81,12 @@ On a donut the ramp starts at the inner radius. Flip `from` and `to` to make the
 `kind="flat"` paints one density everywhere. Use several, with different `from` values, for a one-color palette.
 
 <ComponentPreview name="pie-chart/dither-flat" />
+
+## Ticks {/* #ticks */}
+
+`PieTicks` draws the chart as a ring of radial ticks instead of solid slices. The ticks of the hovered slice reach outward, and `PieCenter` reads its share.
+
+<ComponentPreview name="pie-chart/ticks" />
 
 ## Donut {/* #donut */}
 
@@ -382,6 +205,187 @@ Every slice dithers from a solid rim to scattered squares at the hole.
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the drawing is mirrored: the slices start at the right and sweep counterclockwise, a hovered slice pops out in its own direction, the ticks sweep the same way, and the arrow that points toward the end edge moves to the next slice. The center reads in the language of the page, and a number is written with Western digits. Set `dir` to force a direction.
+
+## Components {/* #api */}
+
+### PieChart {/* #api-pie-chart */}
+
+The root component. It gives its context to all its children.
+
+<PropsTable>
+
+| Prop                | Type                                                                     | Default      | Description                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `data`              | `PieData[]`                                                              | none         | The data, one item for each slice.                                                                                          |
+| `aria-label`        | `string`                                                                 | none         | The name of the chart. This or `aria-labelledby` is required.                                                               |
+| `size`              | `number`                                                                 | the parent   | A fixed size in pixels. Without it the chart takes the width of its parent and stays square.                                |
+| `innerRadius`       | `number`                                                                 | `0`          | The inner radius in pixels, for a donut. 0 is a solid pie.                                                                  |
+| `padAngle`          | `number`                                                                 | `0`          | The padding angle between slices, in radians.                                                                               |
+| `cornerRadius`      | `number`                                                                 | `0`          | The corner radius of the slices, in pixels.                                                                                 |
+| `startAngle`        | `number`                                                                 | `-PI/2`      | The start angle in radians, 0 at the top. -PI/2, the start edge, by default. In a right-to-left page the sweep is mirrored. |
+| `endAngle`          | `number`                                                                 | `3*PI/2`     | The end angle in radians. A full circle by default.                                                                         |
+| `hoveredIndex`      | `number \| null`                                                         | none         | Controlled hover state: the index of the active slice.                                                                      |
+| `onHoverChange`     | `(index: number \| null) => void`                                        | none         | Called when the hovered slice changes, with the controlled `hoveredIndex`.                                                  |
+| `hoverOffset`       | `number`                                                                 | `10`         | The hover offset in pixels. It also sets the room around the chart, so a hovered slice is not clipped.                      |
+| `enterTransition`   | `Transition`                                                             | a tween      | The motion transition of the slices' enter animation.                                                                       |
+| `enterStaggerScale` | `number`                                                                 | `1`          | Scales the wait between one slice and the next on enter.                                                                    |
+| `palette`           | `"theme" \| "default" \| "ocean" \| "sunset" \| "grove" \| "monochrome"` | `"theme"`    | The colors a slice takes when it has no `color`.                                                                            |
+| `colors`            | `string[]`                                                               | none         | Your own slice colors by place, any CSS color or `chart-1` to `chart-5`. They win over `palette`.                           |
+| `format`            | `(value: number) => string`                                              | a number     | How a value is written in the table and in what is announced.                                                               |
+| `name`              | `string`                                                                 | pie or donut | What the chart is called in the one-line summary a screen reader is given.                                                  |
+| `dir`               | `"auto" \| "ltr" \| "rtl"`                                               | `"auto"`     | Follows the page.                                                                                                           |
+| `locale`            | `string`                                                                 | the page     | The language of the numbers.                                                                                                |
+| `className`         | `string`                                                                 | `""`         | An additional class for the container.                                                                                      |
+
+</PropsTable>
+
+### PieSlice {/* #api-pie-slice */}
+
+One slice, with its animated arc and hover effect.
+
+<PropsTable>
+
+| Prop          | Type                              | Default              | Description                                                                                             |
+| ------------- | --------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------- |
+| `index`       | `number`                          | none                 | The index of the slice in the data array.                                                               |
+| `color`       | `string`                          | from data or palette | A color for the slice. Any CSS color or `chart-1` to `chart-5`.                                         |
+| `fill`        | `string`                          | none                 | A fill for patterns and gradients, such as `url(#patternId)`, including a dither.                       |
+| `animate`     | `boolean`                         | `true`               | Plays the enter animation on mount.                                                                     |
+| `showGlow`    | `boolean`                         | `false`              | A glow of the slice's color while it is hovered.                                                        |
+| `hoverEffect` | `"translate" \| "grow" \| "none"` | `"translate"`        | How a hovered slice answers: it moves out along its axis, its radius grows, or it only dims the others. |
+| `hoverOffset` | `number`                          | `10`                 | The distance in pixels of the hover effect. The chart's `hoverOffset` by default.                       |
+
+</PropsTable>
+
+### PieCenter {/* #api-pie-center */}
+
+Shows content in the center of a donut. It draws only when `innerRadius` is above 0, and it is HTML over the chart, not part of the drawing.
+
+<PropsTable>
+
+| Prop                               | Type                   | Default   | Description                                                                                                                                                                   |
+| ---------------------------------- | ---------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultLabel`                     | `string`               | `"Total"` | The label shown when no slice is hovered. In the language of the page by default.                                                                                             |
+| `formatOptions`                    | `PieStatFormat`        | standard  | The `Intl.NumberFormat` options of the figure.                                                                                                                                |
+| `prefix`                           | `string`               | none      | A prefix before the value, such as `$`.                                                                                                                                       |
+| `suffix`                           | `string`               | none      | A suffix after the value, such as `%`. `%` when `valueDisplay` is `percent`.                                                                                                  |
+| `valueDisplay`                     | `"value" \| "percent"` | `"value"` | `percent` shows the share of the hovered slice, and 100 at rest: a gauge-style readout.                                                                                       |
+| `children`                         | `(state) => ReactNode` | none      | A function that writes the center yourself, given `{ value, label, isHovered, data }`. It is called at rest, with the total and `defaultLabel`, and while a slice is hovered. |
+| `className`                        | `string`               | `""`      | An additional class for the container.                                                                                                                                        |
+| `valueClassName`, `labelClassName` | `string`               | scales    | Classes for the value and the label. They scale with the size of the center, through container queries.                                                                       |
+
+</PropsTable>
+
+The figure rolls to a new value, digit by digit, and holds still for people who ask for less motion.
+
+### PieTicks {/* #api-pie-ticks */}
+
+Draws the whole chart as a ring of radial ticks instead of solid slices: use it in place of `PieSlice`. Each slice gets a share of the ticks in proportion to its value, with an empty slot between slices. On mount the ticks light up one after another around the ring, like a gauge filling.
+
+There are two hover styles:
+
+- `"slice"`, the default: the ticks of the hovered slice all extend outward and the other slices dim.
+- `"tick"`: the tick under the pointer shoots out and thickens, lifting its neighbours a little, then settles slowly, so moving across the ring leaves a trail. The slice it belongs to still drives `PieCenter` and dims the rest.
+
+```tsx
+<PieChart data={data} innerRadius={78}>
+  <PieTicks />
+  <PieCenter defaultLabel="Traffic" valueDisplay="percent" />
+</PieChart>
+
+<PieChart data={data} innerRadius={78}>
+  <PieTicks hoverEffect="tick" />
+  <PieCenter defaultLabel="Traffic" valueDisplay="percent" />
+</PieChart>
+```
+
+<PropsTable>
+
+| Prop              | Type                | Default               | Description                                                                   |
+| ----------------- | ------------------- | --------------------- | ----------------------------------------------------------------------------- |
+| `count`           | `number`            | `96`                  | The ticks around the full sweep, shared across slices.                        |
+| `strokeWidth`     | `number`            | `2.5`                 | The tick stroke width in pixels.                                              |
+| `lineCap`         | `"round" \| "butt"` | `"round"`             | The tick end caps.                                                            |
+| `sliceGap`        | `number`            | `1`                   | The empty tick slots between slices.                                          |
+| `hoverEffect`     | `"slice" \| "tick"` | `"slice"`             | Grow the whole hovered slice, or only the tick under the pointer.             |
+| `hoverOffset`     | `number`            | the chart's           | How far a hovered slice's ticks extend, in pixels.                            |
+| `tickHoverOffset` | `number`            | 2.2 × `hoverOffset`   | With `tick`, how far the hovered tick shoots out, in pixels.                  |
+| `fadedOpacity`    | `number`            | `0.3`                 | The opacity of the other slices while one is hovered.                         |
+| `enterTransition` | `Transition`        | the chart's, or 1.4 s | The ring sweep on mount.                                                      |
+| `animate`         | `boolean`           | `true`                | Plays the sweep on mount. It does not run for people who ask for less motion. |
+| `className`       | `string`            | none                  | A class on the group of ticks.                                                |
+
+</PropsTable>
+
+### PieCenterShell {/* #api-pie-center-shell */}
+
+The center of a donut with no slices, for a figure and a label on their own. It takes `centerValue`, `contextSize` (the size of the chart it stands for) and `innerRadiusPx`, and the props of `PieCenter`. With `animateEntrance`, on by default, it counts up from 0 on mount.
+
+### Legend {/* #api-legend */}
+
+A legend for a pie, or any chart, is a separate item, Chart Legend. Compose one `ChartLegendItem` from a marker, a label, a value and a progress bar, and it is drawn for every item. See the [Legend](#legend) examples below.
+
+<PropsTable>
+
+| Prop            | Type                              | Default | Description                                      |
+| --------------- | --------------------------------- | ------- | ------------------------------------------------ |
+| `items`         | `ChartLegendItemData[]`           | none    | The items: `{ label, value, maxValue?, color }`. |
+| `hoveredIndex`  | `number \| null`                  | none    | Controlled hover state.                          |
+| `onHoverChange` | `(index: number \| null) => void` | none    | Called when the hovered item changes.            |
+| `title`         | `string`                          | none    | A title above the legend.                        |
+| `className`     | `string`                          | `""`    | A class for the container.                       |
+
+</PropsTable>
+
+`ChartLegendMarker`, `ChartLegendLabel`, `ChartLegendValue` and `ChartLegendProgress` take a `className`, which replaces their default one. `ChartLegendValue` also takes `showPercentage`, `formatValue` and `formatPercentage`. `useChartLegend` and `useChartLegendItem` read the legend and the current item from any child.
+
+## Data shape {/* #data-shape */}
+
+```tsx
+interface PieData {
+  label: string; // The label of the slice
+  value: number; // The value, which sets the size of the slice
+  color?: string; // A color, otherwise the palette
+  fill?: string; // A fill for patterns and gradients
+}
+
+interface ChartLegendItemData {
+  label: string;
+  value: number;
+  maxValue?: number;
+  color: string;
+}
+```
+
+`pieLegendItems(data, palette?, colors?)` from `lib/okui/pie-chart-core` turns the data of a pie into legend items in the colors the chart gives its slices.
+
+## Theming {/* #theming */}
+
+Slice colors default to the theme's chart colors, `--chart-1` to `--chart-5`, which the generator derives from the base and the accent you choose, in light and dark. A project overrides a slice color in plain CSS with `--ok-series-1` to `--ok-series-5`, and `palette` picks the fallbacks:
+
+```css
+:root {
+  --ok-series-1: oklch(0.646 0.222 41.116);
+  --ok-series-2: oklch(0.6 0.118 184.704);
+}
+```
+
+The center reads `--chart-foreground` for the value and `--chart-label` for the label, and each falls back to the theme's own `--foreground` and `--muted-foreground`. The chart has no background, border or padding: put it in a Card to take the card's.
+
+## Animation {/* #animation */}
+
+The pie animates on mount and on hover:
+
+- Slice appearance: slices sweep in from the start angle one after another, with a stagger.
+- Hover effects: a hovered slice moves out along its axis, or its radius grows, and can glow.
+- Fade: the slices that are not hovered fade to 40% while another is.
+- Center content: the figure rolls to the value of the slice under the pointer.
+
+Hover uses a spring with a stiffness of 400 and a damping of 25. Nothing moves for people who ask for less motion: the slices are drawn at once and a hover changes them without a transition.
+
+## Dependencies {/* #dependencies */}
+
+Pie Chart asks for `d3-shape` and `motion`, which the item adds. The center's figure is written by the library's own rolling digits, so it needs no number-animation package.
 
 ## FAQ {/* #faq */}
 

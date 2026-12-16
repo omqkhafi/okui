@@ -8,8 +8,12 @@ import {
   BarChartLoading,
   type BarChartProps,
 } from "../../registry/okui/components/bar-chart";
-import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
+import {
+  CHART_FLOAT_BODY,
+  CHART_FLOAT_DOT,
+  CHART_FLOAT_RULE,
+} from "../../registry/okui/lib/chart-core";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { findPhysical } from "./helpers/physical";
 
@@ -237,56 +241,28 @@ describe("BarChart look", () => {
       html.match(/^<div data-slot="bar-chart"[^>]*class="([^"]*)"/)?.[1]?.split(" ") ?? [];
     const bare = root(render());
     for (const token of [
-      "bg-card",
-      "border",
-      "p-4",
-      "shadow-xs",
+      "bg-(--ok-surface-raised)",
+      "p-(--ok-space-inset-md)",
+      "shadow-md",
       "rounded-(--ok-radius-surface-lg)",
     ]) {
       expect(bare).not.toContain(token);
     }
     expect(bare).toContain("text-foreground");
     const raised = root(render({ surface: true }));
-    for (const token of ["bg-card", "border", "border-transparent", "shadow-md", "p-4"]) {
+    for (const token of ["bg-(--ok-surface-raised)", "shadow-md", "p-(--ok-space-inset-md)"]) {
       expect(raised).toContain(token);
     }
+    // Flat: the raised fill is set off by its shadow, with no border of its own.
+    expect(raised).not.toContain("border");
     expect(raised).toContain("rounded-(--ok-radius-surface-lg)");
     expect(raised).not.toContain("text-foreground");
-  });
-
-  test("the surface wears the look of the page: soft or bare", () => {
-    const rootClass = (variant?: "outline" | "soft" | "bare") => {
-      const chart = render({ surface: true });
-      const html = variant
-        ? renderToStaticMarkup(
-            <FieldLookProvider variant={variant}>
-              <BarChart
-                data={data}
-                x="month"
-                series={[{ key: "a" }]}
-                aria-label="Sales"
-                width={400}
-                height={240}
-                animate={false}
-                surface
-              />
-            </FieldLookProvider>,
-          )
-        : chart;
-      return html.match(/^<div data-slot="bar-chart"[^>]*class="([^"]*)"/)?.[1]?.split(" ") ?? [];
-    };
-    expect(rootClass()).not.toContain("shadow-xs");
-    expect(rootClass()).toContain("shadow-md");
-    expect(rootClass("soft")).toContain("shadow-md");
-    expect(rootClass("soft")).toContain("border-transparent");
-    expect(rootClass("bare")).toContain("bg-transparent");
-    expect(rootClass("bare")).not.toContain("bg-card");
   });
 
   test("the grid is softer than a reference line", () => {
     const html = render({ references: [{ value: 3 }] });
     expect(html).toContain("var(--chart-grid, var(--border))");
-    expect(html).toContain("stroke-foreground/25");
+    expect(html).toContain("stroke-(--ok-fill-4)");
   });
 
   test("the margins follow the axes that are shown", () => {
@@ -322,9 +298,9 @@ describe("BarChart legend and label", () => {
     expect(html).toContain('data-slot="bar-chart-tooltip"');
     expect(html).toContain("Feb");
     // The anatomy of the reference: a header with a rule, then a row for each series.
-    expect(html).toContain("border-b border-foreground/10 px-3.5 py-2.5");
-    expect(html).toContain("space-y-2 px-3.5 py-3");
-    expect(html).toContain("size-2 shrink-0 rounded-full");
+    expect(html).toContain(CHART_FLOAT_BODY);
+    expect(html).toContain(CHART_FLOAT_RULE);
+    expect(html).toContain(CHART_FLOAT_DOT);
     expect(html).toContain(">A<");
     expect(html).toContain(">B<");
     expect(html).toContain(">Low<");
@@ -510,7 +486,8 @@ describe("BarChart source", () => {
 
   test("the corners, the shadow and the edge of every part come from the theme", () => {
     const source = readFileSync(files[0]!, "utf8");
-    expect(source).toContain("rounded-(--ok-radius-surface-lg)");
+    expect(source).toContain("CHART_SURFACE");
+    expect(source).not.toMatch(/useFieldLook|SURFACE_LOOK|SURFACE_DEPTH/);
     // The tooltip card is the shared floating surface of chart-core (see chart-float.test.ts).
     expect(source).toContain("CHART_FLOAT,");
     expect(source).not.toContain("CHART_FLOAT_LOOK");
