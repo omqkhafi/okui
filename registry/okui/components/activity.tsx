@@ -180,7 +180,7 @@ function Activity({
                   data-kind={kind}
                   className="gap-1.5"
                 >
-                  <Icon icon={ICONS[kind]} aria-hidden className="size-3.5" />
+                  <Icon icon={ICONS[kind]} aria-hidden />
                   {copy.kinds[kind]}
                   <bdi dir="ltr" className="tabular-nums text-muted-foreground">
                     {count.format(entries.filter((entry) => entry.kind === kind).length)}
@@ -233,7 +233,7 @@ function Activity({
                   )}
                   <TraceTitle className={cn(status === "undone" && "line-through")}>
                     {copy.verbs[entry.kind]}{" "}
-                    <bdi dir="ltr" className="font-mono text-[0.9em]">
+                    <bdi dir="ltr" className="font-mono text-xs">
                       {entry.target}
                     </bdi>
                   </TraceTitle>
@@ -247,10 +247,10 @@ function Activity({
                     variant="ghost"
                     size="sm"
                     agentConfirm={false}
-                    className="h-7 shrink-0"
+                    className="shrink-0"
                     onClick={() => onUndo(entry)}
                   >
-                    <Icon icon={UndoIcon} aria-hidden className="size-3.5" />
+                    <Icon icon={UndoIcon} aria-hidden />
                     {copy.undo}
                     <span className="sr-only">{` ${entry.target}`}</span>
                   </Button>

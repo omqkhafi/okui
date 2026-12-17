@@ -13,7 +13,7 @@ export function SceneSkeleton() {
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-4 w-64 max-w-full" />
         </div>
-        <Skeleton className="h-(--ok-control-md) w-32" />
+        <Skeleton size="md" className="w-32" />
       </div>
       <div className="create-loading-figures">
         {[0, 1, 2].map((figure) => (
@@ -40,8 +40,8 @@ export function FrameSkeleton() {
   return (
     <div aria-hidden="true" className="create-skeleton">
       <div className="create-frame-bar">
-        <Skeleton className="h-(--ok-control-sm) w-80 max-w-full" />
-        <Skeleton className="h-(--ok-control-sm) w-44" />
+        <Skeleton size="sm" className="w-80 max-w-full" />
+        <Skeleton size="sm" className="w-44" />
       </div>
       <SceneSkeleton />
     </div>

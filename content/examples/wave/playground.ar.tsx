@@ -7,7 +7,6 @@ import { Button } from "@/components/okui/button";
 import { Card, CardContent } from "@/components/okui/card";
 import { Field, FieldLabel } from "@/components/okui/field";
 import { Label } from "@/components/okui/label";
-import { Segmented, SegmentedItem } from "@/components/okui/segmented";
 import { Slider } from "@/components/okui/slider";
 import { Switch } from "@/components/okui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/okui/toggle";
@@ -41,7 +40,7 @@ export default function WavePlaygroundArExample() {
   return (
     <Card className="w-full max-w-md">
       <CardContent className="flex flex-col gap-4">
-        <div className="rounded-(--ok-radius-surface) bg-muted/50">
+        <div className="rounded-(--ok-radius-surface)">
           <Wave
             screen={second ? "second" : "first"}
             type={type}
@@ -61,16 +60,18 @@ export default function WavePlaygroundArExample() {
             </div>
           </Wave>
         </div>
-        <Field>
-          <FieldLabel>النوع</FieldLabel>
-          <Segmented value={type} onValueChange={(next) => next && setType(next as WaveType)}>
-            {TYPES.map(([value, name]) => (
-              <SegmentedItem key={value} value={value}>
-                {name}
-              </SegmentedItem>
-            ))}
-          </Segmented>
-        </Field>
+        <ToggleGroup
+          aria-label="النوع"
+          className="flex-wrap"
+          value={[type]}
+          onValueChange={(next) => next[0] && setType(next[0] as WaveType)}
+        >
+          {TYPES.map(([value, name]) => (
+            <ToggleGroupItem key={value} value={value}>
+              {name}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
         <ToggleGroup
           aria-label="اللون"
           className="flex-wrap"

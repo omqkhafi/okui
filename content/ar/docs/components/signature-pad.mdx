@@ -33,83 +33,6 @@ import { SignaturePad } from "@/components/okui/signature-pad";
 
 ترسم اللوحة بـSVG في فضاء عرضه 600 وحدة، فتتكيّف مع أي حاوية دون تشوّه وتأخذ ألوانها من السمة دون canvas يُعاد رسمه. ولا يُرسم PNG إلا عندما تطلبه.
 
-## مرجع الواجهة {/* #api */}
-
-### SignaturePad {/* #api-pad */}
-
-خصائص SignaturePad. وأي خاصية أخرى تذهب إلى العنصر الجذر.
-
-<PropsTable>
-
-| الخاصية           | النوع                                            | الافتراضي       | الوصف                                                                                                                    |
-| ----------------- | ------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `value`           | `SignatureValue`                                 | لا شيء          | التوقيع. مرّرها لتتحكم في اللوحة.                                                                                         |
-| `defaultValue`    | `SignatureValue`                                 | فارغ            | التوقيع في البداية عند عدم التحكم. وإعادة ضبط النموذج تعود إليه.                                                         |
-| `onValueChange`   | `(value, details) => void`                       | لا شيء          | تعمل بعد كل تغيير. و`details.reason` هو `stroke` أو `undo` أو `redo` أو `clear` أو `typed` أو `set` أو `reset`.          |
-| `onStrokeStart`   | `() => void`                                     | لا شيء          | تعمل عند بدء خط.                                                                                                         |
-| `onStrokeEnd`     | `(stroke) => void`                               | لا شيء          | تعمل عند انتهاء خط، ومعها ذلك الخط.                                                                                      |
-| `penColor`        | `"ink" \| "blue" \| "violet" \| "red" \| string` | `"ink"`         | لون القلم: حبر مسمّى يتبع السمة، أو أي لون CSS. ومعها `defaultPenColor` و`onPenColorChange`.                              |
-| `penWidth`        | `"fine" \| "medium" \| "bold"`                   | `"medium"`      | السنّ. ومعها `defaultPenWidth` و`onPenWidthChange`.                                                                       |
-| `minWidth`        | `number`                                         | من السنّ         | أرقّ ما يصله الخط، بوحدات اللوحة (عرضها 600). تتقدم على السنّ.                                                             |
-| `maxWidth`        | `number`                                         | من السنّ         | أثخن ما يصله الخط. تتقدم على السنّ.                                                                                       |
-| `fixedWidth`      | `boolean`                                        | `false`         | يرسم عرضًا واحدًا (`maxWidth`) مهما كانت السرعة أو الضغط.                                                                  |
-| `smoothing`       | `number`                                         | `0.5`           | مقدار تمليس المسار، من 0 (اليد كما هي) إلى 1.                                                                            |
-| `aspectRatio`     | `number`                                         | `2.4`           | العرض على الارتفاع لمنطقة الكتابة.                                                                                       |
-| `size`            | `"sm" \| "default" \| "lg" \| "full"`            | `"default"`     | أقصى عرض للوحة: 20 أو 32 أو 44 rem، أو الحاوية كلها.                                                                     |
-| `disabled`        | `boolean`                                        | `false`         | يعتّم اللوحة ويخرجها من ترتيب Tab ويوقف الرسم.                                                                            |
-| `readOnly`        | `boolean`                                        | `false`         | يعرض التوقيع ويبقيه. والأزرار والمفاتيح لا تفعل شيئًا.                                                                    |
-| `required`        | `boolean`                                        | `false`         | يمنع إرسال النموذج حتى يوجد توقيع، برسالة المتصفح نفسها.                                                                 |
-| `invalid`         | `boolean`                                        | `false`         | يعلّم اللوحة غير صالحة: تأخذ الحافة وحلقة التركيز اللون المدمّر ويُضبط `aria-invalid`. و`invalid` في Field تفعل الشيء نفسه. |
-| `name`            | `string`                                         | لا شيء          | الاسم الذي يُرسل التوقيع تحته.                                                                                            |
-| `form`            | `string`                                         | لا شيء          | معرّف نموذج تنتمي إليه اللوحة حين لا تكون داخله.                                                                          |
-| `valueFormat`     | `"png" \| "svg" \| "json"`                       | `"png"`         | ما يستلمه النموذج: رابط بيانات PNG أو نص SVG أو JSON للخطوط. ولا يُرسل شيء ما دامت اللوحة فارغة.                          |
-| `placeholder`     | `ReactNode`                                      | "وقّع هنا"       | التلميح على خط الأساس، ويختفي حين يوجد توقيع.                                                                            |
-| `signer`          | `ReactNode`                                      | لا شيء          | اسم يُطبع تحت خط الأساس.                                                                                                  |
-| `baseline`        | `boolean`                                        | `true`          | يرسم خط الأساس وعلامة × عند بداية السطر.                                                                                 |
-| `controls`        | `boolean`                                        | `true`          | يعرض تراجع وإعادة ومسح.                                                                                                  |
-| `penControls`     | `boolean`                                        | `false`         | يعرض ألوان الحبر وعروض السنّ.                                                                                             |
-| `colors`          | `string[]`                                       | الأحبار الأربعة | الأحبار التي يعرضها اختيار اللون، مسمّاة أو ألوان CSS.                                                                    |
-| `typedFallback`   | `boolean`                                        | `false`         | يعرض كتابة اسم بدل الرسم لمن لا يستطيع الرسم.                                                                            |
-| `downloadFormats` | `("png" \| "svg")[]`                             | لا شيء          | يضيف أزرارًا تحفظ التوقيع ملفًا.                                                                                           |
-| `fileName`        | `string`                                         | `"signature"`   | اسم الملف المحفوظ دون امتداده.                                                                                           |
-| `exportOptions`   | `SignatureExportOptions`                         | لا شيء          | خيارات الملفات المحفوظة وقيمة النموذج وتصدير المتحكّم.                                                                    |
-| `controller`      | `SignaturePadController`                         | لا شيء          | يقرأ اللوحة ويضبطها من أي مكان. أنشئه بـ`createSignaturePadController()`، واحدًا لكل لوحة مركّبة.                          |
-| `aria-label`      | `string`                                         | "التوقيع"       | يسمّي اللوحة. وتُضاف إليه الحالة ("لا يوجد توقيع" أو "تم التوقيع").                                                        |
-| `className`       | `string`                                         | لا شيء          | تُضاف إلى الجذر. وتضبط `--ok-signature-width`، أقصى عرض للوحة.                                                            |
-
-</PropsTable>
-
-### القيمة {/* #api-value */}
-
-`SignatureValue` هي `{ strokes, image?, typed?, height? }`. و`strokes` قائمة من `{ color, min, max, fixed?, points }`، حيث `points` نقاط `[x, y, t, pressure]` في فضاء اللوحة (عرضه 600) و`t` بالمللي ثانية منذ بداية الخط. و`image` صورة محفوظة برابط بيانات تظهر تحت الحبر ويمسحها المسح. و`typed` اسم مكتوب. و`height` ارتفاع اللوحة التي صُنع عليها التوقيع. والقيمة التي لا خطوط فيها ولا صورة ولا اسم فارغة.
-
-### المتحكّم {/* #api-controller */}
-
-يعيد `createSignaturePadController()` الدوال `getValue()` و`setValue(value)` و`clear()` و`undo()` و`redo()` و`isEmpty()` و`focus()` و`toJSON()` و`toSVG(options?)` و`toDataURL(options?)`. والمجموعة الأولى تعمل كما يعمل تغيير الشخص، فتشغّل `onValueChange` ويمكن التراجع عنها. و`toDataURL` تعيد وعدًا برابط بيانات، ونصًا فارغًا حين لا يوجد توقيع.
-
-### التصدير {/* #api-export */}
-
-`SignatureExportOptions` مشتركة بين المتحكّم و`exportOptions` والدوال أدناه.
-
-<PropsTable>
-
-| الخيار       | النوع                       | الافتراضي | الوصف                                                                                |
-| ------------ | --------------------------- | --------- | ------------------------------------------------------------------------------------ |
-| `trim`       | `boolean`                   | `true`    | يقصّ الهامش الفارغ حول الحبر.                                                         |
-| `padding`    | `number`                    | `8`       | الهامش المتروك حول الحبر المقصوص، بوحدات اللوحة.                                     |
-| `background` | `string`                    | لا شيء    | لون خلفية. بدونه يكون PNG أو SVG شفافًا (وJPEG أبيض).                                 |
-| `color`      | `string`                    | لا شيء    | يرسم كل الخطوط بهذا اللون. وبدونه تُصدَّر الأحبار المسمّاة بألوان الطباعة وغيرها كما هي. |
-| `scale`      | `number`                    | `2`       | بكسلات PNG لكل وحدة من اللوحة. وفي SVG يحدد حجم الملف وافتراضيه `1`.                 |
-| `type`       | `"png" \| "jpeg" \| "webp"` | `"png"`   | صيغة الصورة في `toDataURL`.                                                          |
-
-</PropsTable>
-
-الدوال `signatureToSvg(value, options)` و`signatureToDataURL(value, options)` و`signatureToJSON(value)` و`parseSignature(input)` مُصدَّرة للاستعمال دون لوحة مركّبة، مثل عرض توقيع محفوظ على الخادم. وتقبل `parseSignature` نص JSON أو كائنًا وتعيد `null` لأي شيء ليس توقيعًا، وتحصر الإحداثيات داخل اللوحة.
-
-### التنسيق {/* #api-styling */}
-
-يضبط الجذر `--ok-signature-width` (عبر `size`) والأحبار المسمّاة `--ok-ink-ink` و`--ok-ink-blue` و`--ok-ink-violet` و`--ok-ink-red`؛ اضبط أيًّا منها بصنف على الجذر، `className="[--ok-ink-blue:oklch(0.5_0.2_250)]"`. وتحمل منطقة الكتابة `data-empty`، ويحمل الجذر `data-disabled` و`data-readonly` و`data-invalid`. وتأتي الزوايا من انحناء السطح في السمة، والحافة بلون الحد القوي الذي يحافظ على 3:1 أمام الصفحة.
-
 ## نظرة عامة {/* #overview */}
 
 ارسم بالفأرة أو بإصبعك أو بالقلم. ركّز على اللوحة واضغط Control أو Command مع Z للتراجع، وأضف Shift للإعادة، واضغط Delete للمسح.
@@ -205,6 +128,83 @@ import { SignaturePad } from "@/components/okui/signature-pad";
 ## RTL {/* #rtl */}
 
 لا شيء تضبطه. علامة × عند بداية خط الأساس، وهي الجهة التي تبدأ منها القراءة في الاتجاهين، وتدور سهما التراجع والإعادة مع الاتجاه. والخطوط واحدة في الاتجاهين لأن التوقيع رسم لا يُعكس. والأسماء والتلميح والإعلانات تُكتب بلغة الصفحة.
+
+## مرجع الواجهة {/* #api */}
+
+### SignaturePad {/* #api-pad */}
+
+خصائص SignaturePad. وأي خاصية أخرى تذهب إلى العنصر الجذر.
+
+<PropsTable>
+
+| الخاصية           | النوع                                            | الافتراضي       | الوصف                                                                                                                    |
+| ----------------- | ------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `value`           | `SignatureValue`                                 | لا شيء          | التوقيع. مرّرها لتتحكم في اللوحة.                                                                                         |
+| `defaultValue`    | `SignatureValue`                                 | فارغ            | التوقيع في البداية عند عدم التحكم. وإعادة ضبط النموذج تعود إليه.                                                         |
+| `onValueChange`   | `(value, details) => void`                       | لا شيء          | تعمل بعد كل تغيير. و`details.reason` هو `stroke` أو `undo` أو `redo` أو `clear` أو `typed` أو `set` أو `reset`.          |
+| `onStrokeStart`   | `() => void`                                     | لا شيء          | تعمل عند بدء خط.                                                                                                         |
+| `onStrokeEnd`     | `(stroke) => void`                               | لا شيء          | تعمل عند انتهاء خط، ومعها ذلك الخط.                                                                                      |
+| `penColor`        | `"ink" \| "blue" \| "violet" \| "red" \| string` | `"ink"`         | لون القلم: حبر مسمّى يتبع السمة، أو أي لون CSS. ومعها `defaultPenColor` و`onPenColorChange`.                              |
+| `penWidth`        | `"fine" \| "medium" \| "bold"`                   | `"medium"`      | السنّ. ومعها `defaultPenWidth` و`onPenWidthChange`.                                                                       |
+| `minWidth`        | `number`                                         | من السنّ         | أرقّ ما يصله الخط، بوحدات اللوحة (عرضها 600). تتقدم على السنّ.                                                             |
+| `maxWidth`        | `number`                                         | من السنّ         | أثخن ما يصله الخط. تتقدم على السنّ.                                                                                       |
+| `fixedWidth`      | `boolean`                                        | `false`         | يرسم عرضًا واحدًا (`maxWidth`) مهما كانت السرعة أو الضغط.                                                                  |
+| `smoothing`       | `number`                                         | `0.5`           | مقدار تمليس المسار، من 0 (اليد كما هي) إلى 1.                                                                            |
+| `aspectRatio`     | `number`                                         | `2.4`           | العرض على الارتفاع لمنطقة الكتابة.                                                                                       |
+| `size`            | `"sm" \| "default" \| "lg" \| "full"`            | `"default"`     | أقصى عرض للوحة: 20 أو 32 أو 44 rem، أو الحاوية كلها.                                                                     |
+| `disabled`        | `boolean`                                        | `false`         | يعتّم اللوحة ويخرجها من ترتيب Tab ويوقف الرسم.                                                                            |
+| `readOnly`        | `boolean`                                        | `false`         | يعرض التوقيع ويبقيه. والأزرار والمفاتيح لا تفعل شيئًا.                                                                    |
+| `required`        | `boolean`                                        | `false`         | يمنع إرسال النموذج حتى يوجد توقيع، برسالة المتصفح نفسها.                                                                 |
+| `invalid`         | `boolean`                                        | `false`         | يعلّم اللوحة غير صالحة: تأخذ الحافة وحلقة التركيز اللون المدمّر ويُضبط `aria-invalid`. و`invalid` في Field تفعل الشيء نفسه. |
+| `name`            | `string`                                         | لا شيء          | الاسم الذي يُرسل التوقيع تحته.                                                                                            |
+| `form`            | `string`                                         | لا شيء          | معرّف نموذج تنتمي إليه اللوحة حين لا تكون داخله.                                                                          |
+| `valueFormat`     | `"png" \| "svg" \| "json"`                       | `"png"`         | ما يستلمه النموذج: رابط بيانات PNG أو نص SVG أو JSON للخطوط. ولا يُرسل شيء ما دامت اللوحة فارغة.                          |
+| `placeholder`     | `ReactNode`                                      | "وقّع هنا"       | التلميح على خط الأساس، ويختفي حين يوجد توقيع.                                                                            |
+| `signer`          | `ReactNode`                                      | لا شيء          | اسم يُطبع تحت خط الأساس.                                                                                                  |
+| `baseline`        | `boolean`                                        | `true`          | يرسم خط الأساس وعلامة × عند بداية السطر.                                                                                 |
+| `controls`        | `boolean`                                        | `true`          | يعرض تراجع وإعادة ومسح.                                                                                                  |
+| `penControls`     | `boolean`                                        | `false`         | يعرض ألوان الحبر وعروض السنّ.                                                                                             |
+| `colors`          | `string[]`                                       | الأحبار الأربعة | الأحبار التي يعرضها اختيار اللون، مسمّاة أو ألوان CSS.                                                                    |
+| `typedFallback`   | `boolean`                                        | `false`         | يعرض كتابة اسم بدل الرسم لمن لا يستطيع الرسم.                                                                            |
+| `downloadFormats` | `("png" \| "svg")[]`                             | لا شيء          | يضيف أزرارًا تحفظ التوقيع ملفًا.                                                                                           |
+| `fileName`        | `string`                                         | `"signature"`   | اسم الملف المحفوظ دون امتداده.                                                                                           |
+| `exportOptions`   | `SignatureExportOptions`                         | لا شيء          | خيارات الملفات المحفوظة وقيمة النموذج وتصدير المتحكّم.                                                                    |
+| `controller`      | `SignaturePadController`                         | لا شيء          | يقرأ اللوحة ويضبطها من أي مكان. أنشئه بـ`createSignaturePadController()`، واحدًا لكل لوحة مركّبة.                          |
+| `aria-label`      | `string`                                         | "التوقيع"       | يسمّي اللوحة. وتُضاف إليه الحالة ("لا يوجد توقيع" أو "تم التوقيع").                                                        |
+| `className`       | `string`                                         | لا شيء          | تُضاف إلى الجذر. وتضبط `--ok-signature-pad-width`، أقصى عرض للوحة.                                                        |
+
+</PropsTable>
+
+### القيمة {/* #api-value */}
+
+`SignatureValue` هي `{ strokes, image?, typed?, height? }`. و`strokes` قائمة من `{ color, min, max, fixed?, points }`، حيث `points` نقاط `[x, y, t, pressure]` في فضاء اللوحة (عرضه 600) و`t` بالمللي ثانية منذ بداية الخط. و`image` صورة محفوظة برابط بيانات تظهر تحت الحبر ويمسحها المسح. و`typed` اسم مكتوب. و`height` ارتفاع اللوحة التي صُنع عليها التوقيع. والقيمة التي لا خطوط فيها ولا صورة ولا اسم فارغة.
+
+### المتحكّم {/* #api-controller */}
+
+يعيد `createSignaturePadController()` الدوال `getValue()` و`setValue(value)` و`clear()` و`undo()` و`redo()` و`isEmpty()` و`focus()` و`toJSON()` و`toSVG(options?)` و`toDataURL(options?)`. والمجموعة الأولى تعمل كما يعمل تغيير الشخص، فتشغّل `onValueChange` ويمكن التراجع عنها. و`toDataURL` تعيد وعدًا برابط بيانات، ونصًا فارغًا حين لا يوجد توقيع.
+
+### التصدير {/* #api-export */}
+
+`SignatureExportOptions` مشتركة بين المتحكّم و`exportOptions` والدوال أدناه.
+
+<PropsTable>
+
+| الخيار       | النوع                       | الافتراضي | الوصف                                                                                |
+| ------------ | --------------------------- | --------- | ------------------------------------------------------------------------------------ |
+| `trim`       | `boolean`                   | `true`    | يقصّ الهامش الفارغ حول الحبر.                                                         |
+| `padding`    | `number`                    | `8`       | الهامش المتروك حول الحبر المقصوص، بوحدات اللوحة.                                     |
+| `background` | `string`                    | لا شيء    | لون خلفية. بدونه يكون PNG أو SVG شفافًا (وJPEG أبيض).                                 |
+| `color`      | `string`                    | لا شيء    | يرسم كل الخطوط بهذا اللون. وبدونه تُصدَّر الأحبار المسمّاة بألوان الطباعة وغيرها كما هي. |
+| `scale`      | `number`                    | `2`       | بكسلات PNG لكل وحدة من اللوحة. وفي SVG يحدد حجم الملف وافتراضيه `1`.                 |
+| `type`       | `"png" \| "jpeg" \| "webp"` | `"png"`   | صيغة الصورة في `toDataURL`.                                                          |
+
+</PropsTable>
+
+الدوال `signatureToSvg(value, options)` و`signatureToDataURL(value, options)` و`signatureToJSON(value)` و`parseSignature(input)` مُصدَّرة للاستعمال دون لوحة مركّبة، مثل عرض توقيع محفوظ على الخادم. وتقبل `parseSignature` نص JSON أو كائنًا وتعيد `null` لأي شيء ليس توقيعًا، وتحصر الإحداثيات داخل اللوحة.
+
+### التنسيق {/* #api-styling */}
+
+يضبط الجذر `--ok-signature-pad-width` (عبر `size`) والأحبار المسمّاة `--ok-signature-pad-ink-ink` و`--ok-signature-pad-ink-blue` و`--ok-signature-pad-ink-violet` و`--ok-signature-pad-ink-red`؛ اضبط أيًّا منها بصنف على الجذر، `className="[--ok-signature-pad-ink-blue:oklch(0.5_0.2_250)]"`. وتحمل منطقة الكتابة `data-empty`، ويحمل الجذر `data-disabled` و`data-readonly` و`data-invalid`. وتأتي الزوايا من انحناء السطح في السمة، واللوحة درجة من التعبئة (`--ok-fill-2`) بلا حدّ: تُصبَغ اللوحة غير الصالحة بلون الإتلاف وتحمرّ علامتها، وعند طلب تباين أعلى أو الألوان القسرية تعود الحافة بـ`--ok-signature-pad-edge` (لون الحد القوي، 3:1 أمام الصفحة). وتضبط `ok-signature-pad` في Foundation الأحبار المسماة بلا أي خصوصية؛ و`--ok-signature-pad-baseline` موضع خط القاعدة.
 
 ## الأسئلة الشائعة {/* #faq */}
 

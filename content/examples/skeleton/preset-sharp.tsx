@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/okui/skeleton";
 export default function SkeletonPresetSharpExample() {
   return (
     <div data-ok-shape="sharp" className="flex items-center gap-4">
-      <Skeleton className="h-(--ok-control-md) w-40" />
+      <Skeleton size="md" className="w-40" />
       <Skeleton className="size-(--ok-control-md)" />
     </div>
   );

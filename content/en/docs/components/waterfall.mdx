@@ -67,6 +67,112 @@ import {
 </Waterfall>;
 ```
 
+## Overview {/* #overview */}
+
+Pass `items` and the waterfall draws the rows. A column adds a cell to each row, and a mark draws a moment across the bars. Use the arrow keys to move between requests and press Right to move into a row's cells, where each bar reads out when its request starts and how long it takes.
+
+<ComponentPreview name="waterfall/overview" />
+
+## Tones {/* #tones */}
+
+`tone` colors a bar with a color of the theme. Color is never the only signal: a column that says the same in words, as the status here does, keeps the chart readable in forced colors and for people who cannot tell the colors apart.
+
+<ComponentPreview name="waterfall/tones" />
+
+## Nested spans {/* #nested */}
+
+Spans with `children` open and close. Press the arrow of a span, or press Right and Left on its row; they swap in a right-to-left page. Pressing a row, or Enter or Space on it, selects it, and `onValueChange` hands you the span. Without `expanded` the waterfall renders every row and hides the ones inside a closed span, so the open spans can stay uncontrolled.
+
+<ComponentPreview name="waterfall/nested" />
+
+## Zoom {/* #zoom */}
+
+`range` sets the stretch of time the axis shows, as `[start, end]`. Change it to zoom or pan: the bars and ticks follow with a transition that reduced motion removes, and a bar outside the range shrinks to its edge. `zoomWaterfallRange` and `panWaterfallRange` return a new range that stays inside the whole trace, and `waterfallExtent` is that whole trace.
+
+<ComponentPreview name="waterfall/zoom" />
+
+## Sizes {/* #sizes */}
+
+`size` sets the height of a row, its text and its bar: `sm`, `default` or `lg`, which are 28, 36 and 48 px, the `sm`, `lg` and `2xl` rungs of the control ladder (`--ok-control-*`). The header is the `xl` rung, 40 px. On a touch screen a row is never shorter than 44 px.
+
+<ComponentPreview name="waterfall/sizes" />
+
+## Icons {/* #icons */}
+
+A span may bring an `icon`, drawn between its arrow and its label. The icon is decoration: the label is the name of the row.
+
+<ComponentPreview name="waterfall/icons" />
+
+## Loading and empty {/* #states */}
+
+`loading` shows placeholders where the rows will be and tells a screen reader that the waterfall is loading; `loadingRows` sets how many. A waterfall with no `items` shows `empty`, or a sentence in the language of the page. Neither renders a grid with no rows.
+
+<ComponentPreview name="waterfall/states" />
+
+## Controlled {/* #controlled */}
+
+The selection and the open spans are two values. Pass `value` or `expanded` with its change callback to control it, or `defaultValue` and `defaultExpanded` to start from one. Calling `details.cancel()` in a callback refuses the change.
+
+<ComponentPreview name="waterfall/controlled" />
+
+## Controller {/* #controller */}
+
+A controller opens or closes spans, changes the selection and moves focus from outside the waterfall. `reveal` opens a span's ancestors and focuses its row. Pass `items`, as this example does, so the controller knows the spans inside closed ones.
+
+<ComponentPreview name="waterfall/controller" />
+
+## Your own layout {/* #compose */}
+
+Put the parts together yourself. The root's `--ok-waterfall-cols` is the grid of every row: one track for each cell, so set it in a class when you add or remove a cell. A bar takes children, drawn over it, and `getBarLabel` says in your words what a screen reader hears.
+
+<ComponentPreview name="waterfall/compose" />
+
+## Virtualized {/* #virtualized */}
+
+For thousands of spans set `virtualized`. The waterfall renders only the rows near its scroller, which is `height` tall, and places each one by offset, keeps the open spans for you, and still tells a screen reader every row's level, its place among its siblings and the number of rows. The keyboard reaches rows that are not rendered yet: press End to focus the last one. Set `range` so the axis does not re-fit as spans open.
+
+<ComponentPreview name="waterfall/virtualized" />
+
+For a list of your own, turn `frame` off, flatten the open spans with `visibleWaterfallRows(items, expanded)`, give the waterfall `aria-rowcount` and each row `aria-rowindex` and a `style` with its `top`, and scroll the row `onHighlight` reports into view.
+
+## In context {/* #context */}
+
+### A pipeline run {/* #context-pipeline */}
+
+A pipeline as a trace: each step is a bar, steps that run in parallel overlap, and the color says how a step ended. The selected row opens its details below, and `format` writes the times in seconds.
+
+<ComponentPreview name="waterfall/context" />
+
+## Keyboard {/* #keyboard */}
+
+The waterfall is one tab stop. Tab enters at the selected row, or the first row, and returns to the row or cell focused last.
+
+| Key                                                | What it does                                                                       |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| <kbd>↓</kbd> / <kbd>↑</kbd>                        | Focuses the next or previous row. In a cell, keeps the column.                     |
+| <kbd>→</kbd> (<kbd>←</kbd> in RTL)                 | On a row, opens it or moves into its first cell. In a cell, moves along.           |
+| <kbd>←</kbd> (<kbd>→</kbd> in RTL)                 | In a cell, moves back, then to the row. On a row, closes it or goes to its parent. |
+| <kbd>Home</kbd> / <kbd>End</kbd>                   | Focuses the first or last row. In a cell, the row's first or last cell.            |
+| <kbd>Ctrl</kbd> + <kbd>Home</kbd> / <kbd>End</kbd> | Focuses the first or last row, keeping the column.                                 |
+| <kbd>Page Up</kbd> / <kbd>Page Down</kbd>          | Moves a page of rows.                                                              |
+| <kbd>Enter</kbd> / <kbd>Space</kbd>                | Selects the row.                                                                   |
+| Typing                                             | Focuses the next row whose label starts with the text.                             |
+
+## Accessibility {/* #accessibility */}
+
+- It follows the WAI-ARIA treegrid pattern: `role="treegrid"` with `row` rows that carry `aria-level`, `aria-posinset` and `aria-setsize`, `aria-expanded` on spans with children and `aria-selected` on the selected row. The name of a span is a `rowheader`, so a screen reader repeats it as focus moves down a column.
+- Every bar is a `gridcell` labeled with when its span starts and how long it lasts, formatted in the language of the page. `getBarLabel` changes the words.
+- The axis is hidden from screen readers, who hear each bar's own times instead. A mark's label is read in the header.
+- Name the waterfall with `aria-label` or `aria-labelledby`. A waterfall with neither warns once in development.
+- The visual order is the reading order: rows follow the order of the spans, and a span's children come right after it. A virtualized list tells a screen reader every row's index and the number of rows, so the part that is rendered is not mistaken for the whole.
+- Do not rely on color alone. A bar's color is a `tone`; say the same in a column or in the label.
+- Focus is drawn inside the row or cell in the ring color of the theme, and a selected row takes the highlight colors in forced colors. A row is at least 44 px tall for a touch pointer, except in a virtualized list, whose rows have a fixed height.
+- Bars grow in once, the arrow turns and a change of range moves the bars with a transition. All of them stand still under reduced motion.
+
+## RTL {/* #rtl */}
+
+Nothing to set. In a right-to-left page the time axis starts at the right, so a span that starts earlier sits closer to the right edge, the names indent from the right, the arrow turns the other way, ticks and marks sit at the right of their times, and the keys swap: the right arrow closes a span and the left arrow opens it. The grid is not forced to a direction, so it follows the page.
+
 ## API reference {/* #api */}
 
 ### Waterfall {/* #api-waterfall */}
@@ -173,113 +279,7 @@ The module also exports `visibleWaterfallRows(items, expanded)`, the open spans 
 
 ### Styling {/* #api-styling */}
 
-The root sets `--ok-waterfall-row`, the height of a row, and the size sets it. `--ok-waterfall-cols` is the grid of every row, one track for each cell, and `--ok-waterfall-min` is the narrowest the grid gets before its frame scrolls sideways. `--ok-waterfall-indent` is the indent of a level and `--ok-waterfall-pad` the padding at the start of a name. A class on the root can change one: `className="[--ok-waterfall-indent:1.5rem]"`. UI SDK sets `--waterfall-level`, `--waterfall-start` and `--waterfall-size` on every row, and `--waterfall-tick` and `--waterfall-mark` on a tick and a mark. Style a state from `data-selected`, `data-expanded`, `data-branch` and `data-level`. Every part has a `data-slot`, such as `waterfall-row`. A bar takes the radius of a control, so the shape setting of the theme reaches it.
-
-## Overview {/* #overview */}
-
-Pass `items` and the waterfall draws the rows. A column adds a cell to each row, and a mark draws a moment across the bars. Use the arrow keys to move between requests and press Right to move into a row's cells, where each bar reads out when its request starts and how long it takes.
-
-<ComponentPreview name="waterfall/overview" />
-
-## Tones {/* #tones */}
-
-`tone` colors a bar with a color of the theme. Color is never the only signal: a column that says the same in words, as the status here does, keeps the chart readable in forced colors and for people who cannot tell the colors apart.
-
-<ComponentPreview name="waterfall/tones" />
-
-## Nested spans {/* #nested */}
-
-Spans with `children` open and close. Press the arrow of a span, or press Right and Left on its row; they swap in a right-to-left page. Pressing a row, or Enter or Space on it, selects it, and `onValueChange` hands you the span. Without `expanded` the waterfall renders every row and hides the ones inside a closed span, so the open spans can stay uncontrolled.
-
-<ComponentPreview name="waterfall/nested" />
-
-## Zoom {/* #zoom */}
-
-`range` sets the stretch of time the axis shows, as `[start, end]`. Change it to zoom or pan: the bars and ticks follow with a transition that reduced motion removes, and a bar outside the range shrinks to its edge. `zoomWaterfallRange` and `panWaterfallRange` return a new range that stays inside the whole trace, and `waterfallExtent` is that whole trace.
-
-<ComponentPreview name="waterfall/zoom" />
-
-## Sizes {/* #sizes */}
-
-`size` sets the height of a row, its text and its bar: `sm`, `default` or `lg`. On a touch screen a row is never shorter than 44 px.
-
-<ComponentPreview name="waterfall/sizes" />
-
-## Icons {/* #icons */}
-
-A span may bring an `icon`, drawn between its arrow and its label. The icon is decoration: the label is the name of the row.
-
-<ComponentPreview name="waterfall/icons" />
-
-## Loading and empty {/* #states */}
-
-`loading` shows placeholders where the rows will be and tells a screen reader that the waterfall is loading; `loadingRows` sets how many. A waterfall with no `items` shows `empty`, or a sentence in the language of the page. Neither renders a grid with no rows.
-
-<ComponentPreview name="waterfall/states" />
-
-## Controlled {/* #controlled */}
-
-The selection and the open spans are two values. Pass `value` or `expanded` with its change callback to control it, or `defaultValue` and `defaultExpanded` to start from one. Calling `details.cancel()` in a callback refuses the change.
-
-<ComponentPreview name="waterfall/controlled" />
-
-## Controller {/* #controller */}
-
-A controller opens or closes spans, changes the selection and moves focus from outside the waterfall. `reveal` opens a span's ancestors and focuses its row. Pass `items`, as this example does, so the controller knows the spans inside closed ones.
-
-<ComponentPreview name="waterfall/controller" />
-
-## Your own layout {/* #compose */}
-
-Put the parts together yourself. The root's `--ok-waterfall-cols` is the grid of every row: one track for each cell, so set it in a class when you add or remove a cell. A bar takes children, drawn over it, and `getBarLabel` says in your words what a screen reader hears.
-
-<ComponentPreview name="waterfall/compose" />
-
-## Virtualized {/* #virtualized */}
-
-For thousands of spans set `virtualized`. The waterfall renders only the rows near its scroller, which is `height` tall, and places each one by offset, keeps the open spans for you, and still tells a screen reader every row's level, its place among its siblings and the number of rows. The keyboard reaches rows that are not rendered yet: press End to focus the last one. Set `range` so the axis does not re-fit as spans open.
-
-<ComponentPreview name="waterfall/virtualized" />
-
-For a list of your own, turn `frame` off, flatten the open spans with `visibleWaterfallRows(items, expanded)`, give the waterfall `aria-rowcount` and each row `aria-rowindex` and a `style` with its `top`, and scroll the row `onHighlight` reports into view.
-
-## In context {/* #context */}
-
-### A pipeline run {/* #context-pipeline */}
-
-A pipeline as a trace: each step is a bar, steps that run in parallel overlap, and the color says how a step ended. The selected row opens its details below, and `format` writes the times in seconds.
-
-<ComponentPreview name="waterfall/context" />
-
-## Keyboard {/* #keyboard */}
-
-The waterfall is one tab stop. Tab enters at the selected row, or the first row, and returns to the row or cell focused last.
-
-| Key                                                | What it does                                                                       |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| <kbd>↓</kbd> / <kbd>↑</kbd>                        | Focuses the next or previous row. In a cell, keeps the column.                     |
-| <kbd>→</kbd> (<kbd>←</kbd> in RTL)                 | On a row, opens it or moves into its first cell. In a cell, moves along.           |
-| <kbd>←</kbd> (<kbd>→</kbd> in RTL)                 | In a cell, moves back, then to the row. On a row, closes it or goes to its parent. |
-| <kbd>Home</kbd> / <kbd>End</kbd>                   | Focuses the first or last row. In a cell, the row's first or last cell.            |
-| <kbd>Ctrl</kbd> + <kbd>Home</kbd> / <kbd>End</kbd> | Focuses the first or last row, keeping the column.                                 |
-| <kbd>Page Up</kbd> / <kbd>Page Down</kbd>          | Moves a page of rows.                                                              |
-| <kbd>Enter</kbd> / <kbd>Space</kbd>                | Selects the row.                                                                   |
-| Typing                                             | Focuses the next row whose label starts with the text.                             |
-
-## Accessibility {/* #accessibility */}
-
-- It follows the WAI-ARIA treegrid pattern: `role="treegrid"` with `row` rows that carry `aria-level`, `aria-posinset` and `aria-setsize`, `aria-expanded` on spans with children and `aria-selected` on the selected row. The name of a span is a `rowheader`, so a screen reader repeats it as focus moves down a column.
-- Every bar is a `gridcell` labeled with when its span starts and how long it lasts, formatted in the language of the page. `getBarLabel` changes the words.
-- The axis is hidden from screen readers, who hear each bar's own times instead. A mark's label is read in the header.
-- Name the waterfall with `aria-label` or `aria-labelledby`. A waterfall with neither warns once in development.
-- The visual order is the reading order: rows follow the order of the spans, and a span's children come right after it. A virtualized list tells a screen reader every row's index and the number of rows, so the part that is rendered is not mistaken for the whole.
-- Do not rely on color alone. A bar's color is a `tone`; say the same in a column or in the label.
-- Focus is drawn inside the row or cell in the ring color of the theme, and a selected row takes the highlight colors in forced colors. A row is at least 44 px tall for a touch pointer, except in a virtualized list, whose rows have a fixed height.
-- Bars grow in once, the arrow turns and a change of range moves the bars with a transition. All of them stand still under reduced motion.
-
-## RTL {/* #rtl */}
-
-Nothing to set. In a right-to-left page the time axis starts at the right, so a span that starts earlier sits closer to the right edge, the names indent from the right, the arrow turns the other way, ticks and marks sit at the right of their times, and the keys swap: the right arrow closes a span and the left arrow opens it. The grid is not forced to a direction, so it follows the page.
+The root sets `--ok-waterfall-row`, the height of a row, and the size sets it (a rung of the control ladder). Its other tokens have defaults from the `ok-waterfall` utility of Foundation, set at no specificity, so a class on the root wins: `--ok-waterfall-head` (the header, 40 px), `--ok-waterfall-icon` (the indicator, 16 px) and `--ok-waterfall-reach` (how far a mark's line runs down from the header). `--ok-waterfall-cols` is the grid of every row, one track for each cell, and `--ok-waterfall-min` is the narrowest the grid gets before its frame scrolls sideways. `--ok-waterfall-indent` is the indent of a level (`--ok-space-inset-md`) and `--ok-waterfall-pad` the padding at the start of a name (`--ok-space-inset-xs`). A class on the root can change one: `className="[--ok-waterfall-indent:var(--ok-space-inset-lg)]"`. The frame is a raised surface with a soft shadow and no border; the row lines are hairlines of the border token. A selected row has a mark at its start, a deeper fill and a heavier label. UI SDK sets `--waterfall-level`, `--waterfall-start` and `--waterfall-size` on every row, and `--waterfall-tick` and `--waterfall-mark` on a tick and a mark. Style a state from `data-selected`, `data-expanded`, `data-branch` and `data-level`. Every part has a `data-slot`, such as `waterfall-row`. A bar takes the radius of a control, so the shape setting of the theme reaches it.
 
 ## FAQ {/* #faq */}
 

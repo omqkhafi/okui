@@ -196,7 +196,7 @@ describe("reduced motion is laid out by CSS, so the server's markup is already c
     expect(contents[1]).toContain("motion-reduce:hidden");
     expect(contents[0]).not.toContain("motion-reduce:hidden");
     expect(html).toContain("motion-reduce:overflow-auto");
-    expect(html).toContain("motion-reduce:[mask-image:none]");
+    expect(html).toContain("ok-marquee-fade");
     expect(/<div[^>]*data-slot="marquee-controls"[^>]*>/.exec(html)![0]).toContain(
       "motion-reduce:hidden",
     );
@@ -274,8 +274,16 @@ describe("the source", () => {
   });
 
   test("the edges fade with a mask of the current color, never a color of its own", () => {
-    expect(source).toContain("mask-image:linear-gradient(90deg");
-    expect(source).toContain("currentcolor");
+    const css = readFileSync(join(root, "registry/okui/styles/foundation.css"), "utf8");
+    const fade = css.slice(
+      css.indexOf("@utility ok-marquee-fade"),
+      css.indexOf("@utility ok-image-cropper-scrim"),
+    );
+    expect(source).toContain("ok-marquee-fade");
+    expect(fade).toContain("linear-gradient(\n      90deg");
+    expect(fade).toContain("currentcolor");
+    expect(fade).toContain("mask-image: none");
+    expect(fade).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(source).not.toMatch(/\b(rgb|hsl|oklch)\(/);
   });

@@ -55,11 +55,9 @@ const REASON = {
 
 const ALLOWED = [
   ...listed("text-size", REASON.textSize, {
-    "components/activity.tsx": 1,
     "components/attachment.tsx": 1,
     "components/inline-edit.tsx": 2,
     "components/rich-text-editor.tsx": 3,
-    "components/waterfall.tsx": 2,
   }),
   // Inline code is `0.9em` of the text around it, wherever it stands: a tool's name, a command, a path
   // in a review, a span in a reply. One size for all of them, and it has to be relative to the line.
@@ -82,36 +80,22 @@ const ALLOWED = [
     },
   ),
   ...listed("shadow", REASON.shadow, {
-    "components/carousel.tsx": 2,
     "components/color-picker.tsx": 1,
-    "components/image-cropper.tsx": 4,
-    "components/scroll-area.tsx": 1,
     "components/slide-button.tsx": 1,
     "lib/control.ts": 8,
     "lib/look-maps.ts": 3,
   }),
   ...listed("z-index", REASON.zIndex, {
     "components/button.tsx": 2,
-    "components/carousel.tsx": 1,
     "components/date-picker.tsx": 2,
     "components/float-button.tsx": 3,
-    "components/float.tsx": 3,
-    "components/image-cropper.tsx": 2,
     "components/morph-select.tsx": 3,
-    "components/resizable.tsx": 2,
-    "components/scroll-area.tsx": 4,
     "components/select.tsx": 1,
     "components/tag-input.tsx": 1,
     "components/toggle.tsx": 1,
     "components/toolbar.tsx": 1,
-    "components/waterfall.tsx": 2,
   }),
-  ...listed("control-height", REASON.controlHeight, {
-    "components/activity.tsx": 1,
-    "components/carousel.tsx": 1,
-    "components/resizable.tsx": 1,
-    "components/waterfall.tsx": 1,
-  }),
+  ...listed("control-height", REASON.controlHeight, {}),
   ...listed("ease", REASON.ease, {
     "components/confirm-button.tsx": 1,
     "components/slider-styles.tsx": 1,
@@ -120,10 +104,8 @@ const ALLOWED = [
     "components/confirm-button.tsx": 1,
     "components/doubt-button.tsx": 1,
     "components/float-button.tsx": 2,
-    "components/float.tsx": 2,
     "components/hold-button.tsx": 1,
     "components/reveal-button.tsx": 1,
-    "components/scroll-area.tsx": 3,
     "components/slide-button.tsx": 2,
   }),
   ...listed("leading", REASON.leading, {

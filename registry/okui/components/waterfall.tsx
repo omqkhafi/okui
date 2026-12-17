@@ -30,13 +30,23 @@ import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
-// A size sets the height of a row. The pixel value is the same height, for a list that places its
-// rows by offset (`virtualized`). Class names are written out in full, since Tailwind finds classes
-// by reading the source.
+// A size sets the height of a row, a rung of the control ladder. The pixel value is the same height,
+// for a list that places its rows by offset (`virtualized`). Class names are written out in full,
+// since Tailwind finds classes by reading the source.
+//
+// Component tokens (the defaults are `ok-waterfall` in foundation.css, and any can be set in a class):
+//   --ok-waterfall-row     the height of a row, set by the size
+//   --ok-waterfall-head    the height of the header row, the control ladder's xl
+//   --ok-waterfall-cols    the grid tracks of every row, one for each cell
+//   --ok-waterfall-min     the narrowest the grid gets before the frame scrolls
+//   --ok-waterfall-pad     the space before the first cell of a row
+//   --ok-waterfall-indent  how far each level of children moves in
+//   --ok-waterfall-icon    the side of the indicator and the icon
+//   --ok-waterfall-reach   how far a mark's line runs down from the header
 const SIZE = {
-  sm: { px: 28, className: "text-xs [--ok-waterfall-row:1.75rem]" },
-  default: { px: 36, className: "text-sm [--ok-waterfall-row:2.25rem]" },
-  lg: { px: 44, className: "text-base [--ok-waterfall-row:2.75rem]" },
+  sm: { px: 28, className: "text-xs [--ok-waterfall-row:var(--ok-control-sm)]" },
+  default: { px: 36, className: "text-sm [--ok-waterfall-row:var(--ok-control-lg)]" },
+  lg: { px: 48, className: "text-base [--ok-waterfall-row:var(--ok-control-2xl)]" },
 } as const;
 
 /** The height of the header row, in pixels, for a virtualized list that places rows below it. */
@@ -53,7 +63,7 @@ const TONE: Record<WaterfallTone, string> = {
   warning: "bg-warning",
   danger: "bg-destructive",
   info: "bg-info",
-  muted: "bg-muted-foreground/50",
+  muted: "bg-(--ok-fill-strong)",
 };
 
 /** One span of the `items` shorthand: the data of the UI SDK waterfall, and what OKUI draws with it. */
@@ -103,14 +113,12 @@ const WaterfallContext = React.createContext<WaterfallContextValue>({
   columns: [],
 });
 
-const ROOT = [
-  "group/waterfall ok-text relative block w-full min-w-(--ok-waterfall-min) overflow-clip outline-transparent",
-  "[--ok-waterfall-pad:0.5rem] [--ok-waterfall-indent:1rem] [--ok-waterfall-icon:1rem]",
-  "[--ok-waterfall-min:34rem] [--ok-waterfall-cols:minmax(8rem,12rem)_minmax(14rem,1fr)]",
-].join(" ");
+const ROOT =
+  "group/waterfall ok-waterfall ok-text relative block w-full min-w-(--ok-waterfall-min) overflow-clip outline-transparent";
 
+// A raised surface: the card's fill and its soft shadow, no border (high contrast gets one back).
 const FRAME =
-  "relative w-full min-w-0 overflow-auto rounded-(--ok-radius-surface) border border-border bg-card text-card-foreground";
+  "relative w-full min-w-0 overflow-auto rounded-(--ok-radius-surface) bg-card text-card-foreground shadow-md forced-colors:border";
 
 type WaterfallProps = Omit<
   React.ComponentProps<typeof WaterfallPrimitive>,
@@ -408,10 +416,8 @@ type PartProps<T extends React.ElementType> = Omit<React.ComponentProps<T>, "cla
 
 // The header is as tall as two lines of small text: the ticks sit at its foot and a mark's label
 // at its head. It stays at the top of the frame while the rows scroll under it.
-const HEADER_ROW = [
-  "sticky top-0 z-10 grid h-(--ok-waterfall-head,2.5rem) grid-cols-(--ok-waterfall-cols) border-b border-border bg-card",
-  "[--ok-waterfall-head:2.5rem]",
-].join(" ");
+const HEADER_ROW =
+  "sticky top-0 z-(--ok-z-sticky) grid h-(--ok-waterfall-head) grid-cols-(--ok-waterfall-cols) border-b border-border bg-card";
 
 /** The row of column headers, above the rows. It stays at the top while the rows scroll. */
 function WaterfallHeaderRow({
@@ -457,7 +463,7 @@ function WaterfallAxis({ className, children, ...props }: WaterfallAxisProps) {
 // fifths of the axis the time sits before the line instead, so the last tick never leaves the
 // column. Both sides are logical, so they swap in an RTL page.
 const TICK_BASE =
-  "pointer-events-none absolute inset-y-0 flex items-end pb-1 text-[0.6875rem] leading-none whitespace-nowrap text-muted-foreground tabular-nums";
+  "pointer-events-none absolute inset-y-0 flex items-end pb-1 text-xs leading-none whitespace-nowrap text-muted-foreground tabular-nums";
 const TICK_AFTER = "start-(--waterfall-tick) border-s border-border ps-1";
 const TICK_BEFORE = "end-[calc(100%-var(--waterfall-tick))] border-e border-border pe-1";
 const FLIP_AT = 80;
@@ -477,10 +483,10 @@ function WaterfallTick({ className, ...props }: PartProps<typeof WaterfallTickPr
 }
 
 const MARK_BASE =
-  "pointer-events-none absolute inset-y-0 z-10 flex items-start pt-0.5 text-[0.625rem] leading-3 font-medium whitespace-nowrap text-info data-outside:hidden forced-colors:text-[CanvasText]";
+  "pointer-events-none absolute inset-y-0 z-(--ok-z-raised) flex items-start pt-0.5 text-xs leading-3 font-medium whitespace-nowrap text-info data-outside:hidden forced-colors:text-[CanvasText]";
 // The line goes down from the header across every row; the grid clips it where the rows end.
 const MARK_LINE =
-  "before:pointer-events-none before:absolute before:top-0 before:h-[200vh] before:w-px before:bg-info/60 before:content-[''] forced-colors:before:bg-[CanvasText]";
+  "before:pointer-events-none before:absolute before:top-0 before:h-(--ok-waterfall-reach) before:w-px before:bg-info/60 forced-colors:before:bg-[CanvasText]";
 const MARK_AFTER = "start-(--waterfall-mark) ps-1 before:start-0";
 const MARK_BEFORE = "end-[calc(100%-var(--waterfall-mark))] pe-1 before:end-0";
 
@@ -505,12 +511,14 @@ function WaterfallMark({ className, ...props }: PartProps<typeof WaterfallMarkPr
 }
 
 const ROW = [
-  "group/waterfall-row grid h-(--ok-waterfall-row) grid-cols-(--ok-waterfall-cols) cursor-pointer border-b border-border/60 outline-transparent select-none",
+  "group/waterfall-row relative grid h-(--ok-waterfall-row) grid-cols-(--ok-waterfall-cols) cursor-pointer border-b border-border/60 outline-transparent select-none",
   "pointer-coarse:min-h-(--ok-hit-min)",
   "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
-  "hover:bg-accent/50 data-selected:bg-accent data-selected:text-accent-foreground",
+  // Selection is a mark first: a bar at the start of the row, with a deeper fill and a heavier label.
+  "hover:bg-(--ok-fill-1) data-selected:bg-(--ok-fill-2) data-selected:font-medium",
+  "data-selected:before:pointer-events-none data-selected:before:absolute data-selected:before:inset-y-0 data-selected:before:start-0 data-selected:before:w-0.5 data-selected:before:bg-primary",
   "focus-visible:outline-solid focus-visible:outline-(length:--ok-ring-width) focus-visible:outline-(--ok-ring-color) focus-visible:-outline-offset-2",
-  "forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText]",
+  "forced-colors:data-selected:bg-[Highlight] forced-colors:data-selected:text-[HighlightText] forced-colors:data-selected:before:bg-[HighlightText]",
 ].join(" ");
 
 // A list that places its rows by offset has a fixed row, so the touch minimum would overlap them.
@@ -560,7 +568,7 @@ type WaterfallIndicatorProps = Omit<
 // glyph serves both directions. The quarter turn is a transition that reduced motion removes.
 const INDICATOR = [
   "group/waterfall-indicator relative flex size-(--ok-waterfall-icon) shrink-0 items-center justify-center text-muted-foreground",
-  "pointer-coarse:before:absolute pointer-coarse:before:-inset-3 pointer-coarse:before:content-['']",
+  "pointer-coarse:before:absolute pointer-coarse:before:-inset-3",
 ].join(" ");
 
 const CHEVRON =
@@ -630,7 +638,7 @@ const BAR = ["relative min-w-0", CELL_FOCUS].join(" ");
 // still seen, and takes the radius of a control at its smallest size.
 const FILL = [
   "absolute inset-y-2 start-(--waterfall-start) w-(--waterfall-size) min-w-0.5 rounded-(--ok-radius-control-xs)",
-  "origin-[0%_50%] rtl:origin-[100%_50%]",
+  "origin-left rtl:origin-right",
   "transition-[inset-inline-start,width] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
   "group-data-branch/waterfall-row:opacity-70 group-data-selected/waterfall-row:opacity-100 forced-colors:bg-[CanvasText]",
 ].join(" ");
@@ -767,17 +775,14 @@ function WaterfallPlaceholder({
       role="status"
       aria-busy="true"
       data-slot="waterfall-loading"
-      className={cn(
-        "block min-w-(--ok-waterfall-min) [--ok-waterfall-min:34rem]",
-        SIZE[size].className,
-      )}
+      className={cn("ok-waterfall block min-w-(--ok-waterfall-min)", SIZE[size].className)}
       style={{ ["--ok-waterfall-cols" as string]: template }}
     >
       <span className="sr-only">{text.loading}</span>
       {header ? (
         <div
           aria-hidden="true"
-          className="grid h-10 grid-cols-(--ok-waterfall-cols) items-center border-b border-border px-2"
+          className="grid h-(--ok-waterfall-head) grid-cols-(--ok-waterfall-cols) items-center border-b border-border px-2"
         >
           <Skeleton className="h-3 w-16" />
         </div>
@@ -790,7 +795,7 @@ function WaterfallPlaceholder({
             aria-hidden="true"
             className="grid h-(--ok-waterfall-row) grid-cols-(--ok-waterfall-cols) items-center border-b border-border/60 last:border-b-0"
           >
-            <div className="px-2 ps-(--ok-waterfall-pad,0.5rem)">
+            <div className="px-2 ps-(--ok-waterfall-pad)">
               <Skeleton className={cn("h-3 max-w-full", shape.name)} />
             </div>
             {columns.map((column) => (

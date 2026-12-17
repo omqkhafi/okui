@@ -159,9 +159,9 @@ describe("Waterfall on the server (the real UI SDK)", () => {
   });
 
   test("the size sets the row and the text", () => {
-    expect(html()).toContain("[--ok-waterfall-row:2.25rem]");
-    expect(html({ size: "sm" })).toContain("[--ok-waterfall-row:1.75rem]");
-    expect(html({ size: "lg" })).toContain("[--ok-waterfall-row:2.75rem]");
+    expect(html()).toContain("[--ok-waterfall-row:var(--ok-control-lg)]");
+    expect(html({ size: "sm" })).toContain("[--ok-waterfall-row:var(--ok-control-sm)]");
+    expect(html({ size: "lg" })).toContain("[--ok-waterfall-row:var(--ok-control-2xl)]");
     expect(html({ size: "lg" })).toContain('data-size="lg"');
   });
 
@@ -341,7 +341,7 @@ describe("Waterfall source", () => {
     expect(source).toContain('reducedMotion="user"');
     expect(source).toContain("animate: animate && !reduced && !virtualized");
     expect(source).toContain("rtl:rotate-90");
-    expect(source).toContain("rtl:origin-[100%_50%]");
+    expect(source).toContain("rtl:origin-right");
   });
 
   test("icons are OKUI icons, through Icon", () => {

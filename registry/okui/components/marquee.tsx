@@ -215,12 +215,6 @@ type MarqueeProps = Omit<React.ComponentProps<"div">, "children"> & {
   playLabel?: string;
 };
 
-const FADE_SIZE = {
-  sm: "data-[fade=sm]:[--ok-marquee-fade:1.5rem]",
-  default: "data-[fade=default]:[--ok-marquee-fade:3rem]",
-  lg: "data-[fade=lg]:[--ok-marquee-fade:5rem]",
-} as const;
-
 function fadeName(fade: boolean | MarqueeFade): MarqueeFade | undefined {
   if (fade === false) return undefined;
   return fade === true ? "default" : fade;
@@ -661,15 +655,11 @@ function Marquee({
           "relative min-h-0 min-w-0 flex-1 overflow-clip ok-focus-ring",
           // Its width never depends on the content, so a row inside a flex or grid parent cannot widen it.
           "data-[orientation=horizontal]:contain-inline-size",
-          "[--ok-marquee-edge:min(var(--ok-marquee-fade),40%)]",
-          FADE_SIZE.sm,
-          FADE_SIZE.default,
-          FADE_SIZE.lg,
-          "data-[fade]:[mask-image:linear-gradient(90deg,transparent,currentcolor_var(--ok-marquee-edge),currentcolor_calc(100%_-_var(--ok-marquee-edge)),transparent)]",
-          "data-[fade]:data-[orientation=vertical]:[mask-image:linear-gradient(180deg,transparent,currentcolor_var(--ok-marquee-edge),currentcolor_calc(100%_-_var(--ok-marquee-edge)),transparent)]",
+          // The fade is a mask: `ok-marquee-fade` in foundation.css reads `data-fade` and the orientation.
+          "ok-marquee-fade",
           "data-draggable:cursor-grab data-draggable:select-none data-dragging:cursor-grabbing",
           "data-draggable:data-[orientation=horizontal]:touch-pan-y data-draggable:data-[orientation=vertical]:touch-pan-x",
-          "motion-reduce:overflow-auto motion-reduce:[mask-image:none] motion-reduce:cursor-auto",
+          "motion-reduce:overflow-auto motion-reduce:cursor-auto",
           "motion-reduce:group-data-[reduced=wrap]/marquee:overflow-visible",
         )}
       >

@@ -33,7 +33,7 @@ describe("Activity", () => {
 
   test("a target is shown as written, left to right", () => {
     const out = html(<Activity entries={ENTRIES} />);
-    expect(out).toContain('<bdi dir="ltr" class="font-mono text-[0.9em]">rm -rf dist</bdi>');
+    expect(out).toContain('<bdi dir="ltr" class="font-mono text-xs">rm -rf dist</bdi>');
   });
 
   test("counts are of the whole run, with the failed and the undone", () => {

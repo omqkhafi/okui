@@ -169,15 +169,15 @@ describe("ImageCropper", () => {
   });
 
   test("the size sets how wide the cropper is and how tall the picture gets", () => {
-    expect(html({ size: "sm" })).toContain("[--ok-cropper-width:20rem]");
-    expect(html()).toContain("[--ok-cropper-width:32rem]");
-    expect(html({ size: "lg" })).toContain("[--ok-cropper-height:30rem]");
+    expect(html({ size: "sm" })).toContain("[--ok-image-cropper-width:calc(var(--spacing)*80)]");
+    expect(html()).toContain("[--ok-image-cropper-width:calc(var(--spacing)*128)]");
+    expect(html({ size: "lg" })).toContain("[--ok-image-cropper-height:calc(var(--spacing)*120)]");
   });
 
   test("the grid is shown on a drag, always, or never", () => {
     expect(html()).toContain("data-dragging:opacity-100");
     expect(html({ grid: "always" })).toContain("opacity-100");
-    expect(html({ grid: false })).toContain('class="[--ok-cropper-line');
+    expect(html({ grid: false })).toContain('class="ok-image-cropper-grid');
     expect(html({ grid: false })).toContain("hidden");
   });
 

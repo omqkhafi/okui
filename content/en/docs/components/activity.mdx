@@ -45,6 +45,30 @@ import { Activity } from "@/components/okui/activity";
 />;
 ```
 
+## Overview {/* #overview */}
+
+A finished run: filter to the writes, to what failed, and undo a change. The counts stay the same while the filters hide lines.
+
+<ComponentPreview name="activity/overview" />
+
+## A live run {/* #live */}
+
+Lines are added to the end while someone reads. The running one shimmers and the list is a log, so a screen reader hears each new line.
+
+<ComponentPreview name="activity/live" />
+
+## Accessibility {/* #accessibility */}
+
+- The list is a log (`role="log"`, polite, additions only), named "Activity" unless you pass an `aria-label`. A line added while it is read is announced.
+- Every line says its verb and target in words. A status that is not done is also in words ("Failed", "Denied", "Undone"), so no state rests on color or on a strike-through.
+- The filters are toggle buttons that say whether they are pressed, and the counts are text.
+- A line that opens is a button, and Undo is a separate button whose name includes what it undoes, so it is not announced as just "Undo".
+- Time and duration keep Western digits and read left to right.
+
+## RTL {/* #rtl */}
+
+The list follows the page's direction, and each target keeps its own, left to right. Verbs, counts and filters are in the language of the page.
+
 ## API reference {/* #api */}
 
 It takes the props of `div`, and these.
@@ -76,30 +100,6 @@ An `ActivityEntry` takes these.
 | `reversible` | `boolean`                                                            | `false`  | Shows Undo on a `done` line when `onUndo` is given. |
 
 </PropsTable>
-
-## Overview {/* #overview */}
-
-A finished run: filter to the writes, to what failed, and undo a change. The counts stay the same while the filters hide lines.
-
-<ComponentPreview name="activity/overview" />
-
-## A live run {/* #live */}
-
-Lines are added to the end while someone reads. The running one shimmers and the list is a log, so a screen reader hears each new line.
-
-<ComponentPreview name="activity/live" />
-
-## Accessibility {/* #accessibility */}
-
-- The list is a log (`role="log"`, polite, additions only), named "Activity" unless you pass an `aria-label`. A line added while it is read is announced.
-- Every line says its verb and target in words. A status that is not done is also in words ("Failed", "Denied", "Undone"), so no state rests on color or on a strike-through.
-- The filters are toggle buttons that say whether they are pressed, and the counts are text.
-- A line that opens is a button, and Undo is a separate button whose name includes what it undoes, so it is not announced as just "Undo".
-- Time and duration keep Western digits and read left to right.
-
-## RTL {/* #rtl */}
-
-The list follows the page's direction, and each target keeps its own, left to right. Verbs, counts and filters are in the language of the page.
 
 ## FAQ {/* #faq */}
 

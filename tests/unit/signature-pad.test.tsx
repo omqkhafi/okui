@@ -408,7 +408,7 @@ describe("SignaturePad on the server", () => {
   test("the aspect ratio and the size are set on the pad", () => {
     const html = server(<SignaturePad aspectRatio={3} size="sm" />);
     expect(html).toContain("aspect-ratio:3");
-    expect(html).toContain("--ok-signature-width:20rem");
+    expect(html).toContain("--ok-signature-pad-width:calc(var(--spacing)*80)");
     expect(html).toContain('viewBox="0 0 600 200"');
   });
 

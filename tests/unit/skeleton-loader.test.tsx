@@ -76,22 +76,39 @@ describe("Skeleton", () => {
     );
   });
 
-  test("size is a square of an avatar token, and a class after it replaces it", () => {
+  test("an avatar or a circle with a size is a square of an avatar token, and a class replaces it", () => {
     for (const [size, token] of [
       ["sm", "24"],
       ["md", "32"],
       ["lg", "40"],
       ["xl", "56"],
     ] as const) {
-      expect(attr(server(<Skeleton size={size} />), "class")).toContain(
-        `size-(--ok-avatar-${size}) shrink-0`,
-      );
+      for (const shape of ["avatar", "circle"] as const) {
+        expect(attr(server(<Skeleton shape={shape} size={size} />), "class")).toContain(
+          `size-(--ok-avatar-${size}) shrink-0`,
+        );
+      }
       expect(css).toContain(`--ok-avatar-${size}: ${token}px`);
     }
-    expect(attr(server(<Skeleton size="lg" className="size-20" />), "class")).toContain("size-20");
-    expect(attr(server(<Skeleton size="lg" className="size-20" />), "class")).not.toContain(
-      "--ok-avatar-lg",
-    );
+    const own = server(<Skeleton shape="avatar" size="lg" className="size-20" />);
+    expect(attr(own, "class")).toContain("size-20");
+    expect(attr(own, "class")).not.toContain("--ok-avatar-lg");
+  });
+
+  test("a control with a size is as high as its rung of the control ladder", () => {
+    for (const size of ["xs", "sm", "md", "lg", "xl", "2xl"] as const) {
+      const html = server(<Skeleton size={size} />);
+      expect(attr(html, "class")).toContain(`h-(--ok-control-${size})`);
+      expect(attr(html, "class")).not.toContain("size-(--ok-avatar");
+    }
+    // The width is the class's, and a control with no size takes its height from the class too.
+    expect(attr(server(<Skeleton className="h-9" />), "class")).not.toContain("--ok-control");
+  });
+
+  test("its fill is a fill step, never the muted color", () => {
+    expect(css).toMatch(/--ok-skeleton:\s*var\(--ok-fill-3\)/);
+    const source = read("registry/okui/components/skeleton.tsx");
+    expect(source).not.toMatch(/bg-muted|bg-foreground|color-mix/);
   });
 
   test("speed is seconds per cycle for both motions, only when positive, and style passes", () => {
@@ -107,15 +124,20 @@ describe("Skeleton", () => {
 describe("SkeletonText", () => {
   const lines = (html: string) => html.match(/data-slot="skeleton"/g)?.length ?? 0;
 
-  test("it is a hidden group of three lines of 16 px, the last one 60% wide", () => {
+  test("it is a hidden group of three lines of text of the `sm` step, the last one 60% wide", () => {
     const html = server(<SkeletonText />);
     expect(attr(html, "data-slot")).toBe("skeleton-text");
     expect(attr(html, "aria-hidden")).toBe("true");
     expect(html).not.toContain("role=");
     expect(lines(html)).toBe(3);
-    expect(html).toContain("h-4 w-full");
+    // A line is as high as a line of text of its step (`h-lh`), with the bar the step's font size.
+    expect(html).toContain("ok-step-sm");
+    expect(html.match(/flex h-lh items-center/g)).toHaveLength(3);
+    expect(html).toContain("h-(--ok-text-sm) w-full");
     expect(html.match(/inline-size:60%/g)).toHaveLength(1);
-    expect(html.lastIndexOf("inline-size:60%")).toBeGreaterThan(html.indexOf("--ok-i:1"));
+    expect(html.lastIndexOf("inline-size:60%")).toBeGreaterThan(
+      html.indexOf("--ok-skeleton-index:1"),
+    );
   });
 
   test("lines are clamped to 1..10, and one line is the full width", () => {
@@ -126,14 +148,20 @@ describe("SkeletonText", () => {
     expect(server(<SkeletonText lines={1} />)).not.toContain("inline-size");
   });
 
-  test("lastLineWidth, size and stagger are applied; each line has its place in --ok-i", () => {
+  test("lastLineWidth, size and stagger are applied; each line has its place in --ok-skeleton-index", () => {
     const html = server(<SkeletonText lines={3} lastLineWidth="25%" size="lg" stagger={80} />);
     expect(html).toContain("inline-size:25%");
-    expect(html).toContain("h-5 w-full");
-    expect(html).toContain("gap-2.5");
+    expect(html).toContain("ok-step-base");
+    expect(html).toContain("h-(--ok-text-base) w-full");
     expect(html).toContain("--ok-skeleton-stagger:80ms");
-    expect([...html.matchAll(/--ok-i:(\d)/g)].map((m) => m[1])).toEqual(["0", "1", "2"]);
-    expect(server(<SkeletonText size="sm" />)).toContain("h-3 w-full");
+    expect([...html.matchAll(/--ok-skeleton-index:(\d)/g)].map((m) => m[1])).toEqual([
+      "0",
+      "1",
+      "2",
+    ]);
+    const small = server(<SkeletonText size="sm" />);
+    expect(small).toContain("ok-step-xs");
+    expect(small).toContain("h-(--ok-text-xs) w-full");
   });
 
   test("animation and speed reach every line", () => {
@@ -274,21 +302,23 @@ describe("SkeletonRegion motion, in the stylesheet", () => {
     expect(reduced["--ok-skeleton-swap"]).toBeUndefined();
   });
 
-  test("lines start after the one above through --ok-i, and the stagger is 0 unless set", () => {
+  test("lines start after the one above through --ok-skeleton-index, and the stagger is 0 unless set", () => {
     const base = /@utility ok-skeleton \{([\s\S]*?)\n\}\n/.exec(css)![1]!;
     expect(base).toMatch(
-      /animation-delay:\s*calc\(var\(--ok-i, 0\) \* var\(--ok-skeleton-stagger, 0ms\)\)/,
+      /animation-delay:\s*calc\(var\(--ok-skeleton-index, 0\) \* var\(--ok-skeleton-stagger, 0ms\)\)/,
     );
     expect(motion).toMatch(
-      /::after\s*\{[^}]*animation-delay:\s*calc\(var\(--ok-i, 0\) \* var\(--ok-skeleton-stagger, 0ms\)\)/,
+      /::after\s*\{[^}]*animation-delay:\s*calc\(var\(--ok-skeleton-index, 0\) \* var\(--ok-skeleton-stagger, 0ms\)\)/,
     );
   });
 });
 
 describe("Skeleton contrast, computed from the tokens", () => {
   // The token is read from the foundation, and the colors it sits on from the neutral theme.
+  // The placeholder is the fill step `--ok-fill-3`, a wash of the text color.
+  expect(/--ok-skeleton:\s*var\(--ok-fill-3\)/.test(css)).toBe(true);
   const share =
-    /--ok-skeleton:\s*color-mix\(in srgb, var\(--foreground\) (\d+)%, transparent\)/.exec(css);
+    /--ok-fill-3:\s*color-mix\(in oklab, var\(--foreground\) (\d+)%, transparent\)/.exec(css);
   const alpha = Number(share?.[1]) / 100;
   const modes = readTheme();
 

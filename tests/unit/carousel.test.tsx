@@ -46,7 +46,7 @@ describe("Carousel", () => {
     expect(hover).toContain("group-focus-within/stage:opacity-100");
     expect(hover).toContain("pointer-coarse:opacity-100");
     // They settle in over the swap-in time and leave over the shorter swap-out time.
-    expect(hover).toContain("scale-[1.06]");
+    expect(hover).toContain("scale-106");
     expect(hover).toContain("group-hover/stage:duration-(--ok-dur-swap-in)");
     expect(hover).toContain("duration-(--ok-dur-swap-out)");
     expect(hover).toContain('aria-label="Next slide"');
@@ -72,17 +72,17 @@ describe("Carousel", () => {
 
   test("perView, the gap and the effect are set on the root and the slides", () => {
     const out = html({ perView: 2.5, gap: "lg", effect: "scale" });
-    expect(out).toContain("--ok-car-per-view:2.5");
-    expect(out).toContain("[--ok-car-gap:1.5rem]");
-    expect(out).toContain("scale-[calc(1-var(--ok-car-away)*0.1)]");
-    expect(html({ effect: "fade" })).toContain("opacity-[calc(1-var(--ok-car-away)*0.65)]");
-    expect(html()).not.toContain("--ok-car-away");
+    expect(out).toContain("--ok-carousel-per-view:2.5");
+    expect(out).toContain("[--ok-carousel-gap:var(--ok-space-stack-xl)]");
+    expect(out).toContain("scale-[calc(1-var(--ok-carousel-away)*0.1)]");
+    expect(html({ effect: "fade" })).toContain("opacity-[calc(1-var(--ok-carousel-away)*0.65)]");
+    expect(html()).not.toContain("--ok-carousel-away");
   });
 
   test("a vertical carousel says so, and its controls use the vertical arrows", () => {
     const out = html({ orientation: "vertical" });
     expect(out).toContain('data-orientation="vertical"');
-    expect(out).toContain("inset-x-0 top-2");
+    expect(out).toContain("inset-x-0 top-(--ok-space-inset-xs)");
   });
 
   test("the parts compose, and a slide keeps an aria-label of its own", () => {

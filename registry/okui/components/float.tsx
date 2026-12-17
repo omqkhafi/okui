@@ -25,6 +25,12 @@ type FloatLayer = "base" | "raised" | "overlay";
 type FloatDirection = "up" | "down" | "start" | "end";
 type FloatOffset = number | string | { x?: number | string; y?: number | string };
 
+// Component tokens (rule 13), written once here. `--ok-float-offset` is the distance from the edge and
+// `--ok-float-x` and `--ok-float-y` are the two axes of it, each the offset until `offset` says
+// otherwise (`floatVars`). Written in full so that Tailwind finds each class.
+const TOKENS =
+  "[--ok-float-offset:var(--ok-space-inset-md)] [--ok-float-x:var(--ok-float-offset)] [--ok-float-y:var(--ok-float-offset)]";
+
 // Logical offsets only: `start` and `end` follow the page direction. A center is the middle of the
 // line or of the height, and the box moves back by half its own size; across the line that takes
 // the opposite sign when the page is RTL. The `translate` property is separate from the
@@ -40,7 +46,11 @@ const HORIZONTAL = {
   center: "start-1/2 -translate-x-1/2 rtl:translate-x-1/2",
   end: "end-(--ok-float-x)",
 } as const;
-const LAYER: Record<FloatLayer, string> = { base: "z-10", raised: "z-30", overlay: "z-50" };
+const LAYER: Record<FloatLayer, string> = {
+  base: "z-(--ok-z-sticky)",
+  raised: "z-(--ok-z-float)",
+  overlay: "z-(--ok-z-popup)",
+};
 const DIRECTION: Record<FloatDirection, string> = {
   up: "flex-col-reverse",
   down: "flex-col",
@@ -51,8 +61,8 @@ const DIRECTION: Record<FloatDirection, string> = {
 // the tab order and of the accessibility tree. Reduced motion shows and hides at once.
 const MOTION: Record<FloatMotion, string> = {
   scale:
-    "transition-[opacity,scale,visibility] duration-200 motion-reduce:duration-0 data-[hidden=true]:invisible data-[hidden=true]:scale-90 data-[hidden=true]:opacity-0",
-  fade: "transition-[opacity,visibility] duration-200 motion-reduce:duration-0 data-[hidden=true]:invisible data-[hidden=true]:opacity-0",
+    "transition-[opacity,scale,visibility] duration-(--ok-dur-base) motion-reduce:duration-0 data-[hidden=true]:invisible data-[hidden=true]:scale-90 data-[hidden=true]:opacity-0",
+  fade: "transition-[opacity,visibility] duration-(--ok-dur-base) motion-reduce:duration-0 data-[hidden=true]:invisible data-[hidden=true]:opacity-0",
   none: "data-[hidden=true]:invisible",
 };
 
@@ -75,7 +85,7 @@ function floatClasses({
   return cn(
     anchor === "viewport" ? "fixed" : "absolute",
     LAYER[layer],
-    "[--ok-float-offset:1rem] [--ok-float-x:var(--ok-float-offset)] [--ok-float-y:var(--ok-float-offset)]",
+    TOKENS,
     row === "bottom" ? (safeArea ? SAFE_BOTTOM : PLAIN_BOTTOM) : VERTICAL[row],
     HORIZONTAL[horizontal(position)],
     MOTION[motion],

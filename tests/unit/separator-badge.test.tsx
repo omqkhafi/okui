@@ -66,7 +66,8 @@ describe("Separator on the server", () => {
 
   test("is one 1 px line from the border color, and a className replaces its parts", () => {
     const html = server(<Separator />);
-    expect(html).toContain("bg-border");
+    expect(html).toContain("[--ok-separator-line:var(--border)]");
+    expect(html).toContain("bg-(--ok-separator-line)");
     expect(html).toContain("h-px");
     expect(html).toContain("w-full");
     const vertical = server(<Separator orientation="vertical" />);
@@ -75,7 +76,7 @@ describe("Separator on the server", () => {
     const heavier = server(<Separator className="h-0.5 bg-foreground" />);
     expect(heavier).toContain("h-0.5");
     expect(heavier).not.toContain("h-px");
-    expect(heavier).not.toContain("bg-border");
+    expect(heavier).not.toContain("bg-(--ok-separator-line)");
   });
 
   test("renders the same markup twice, which is what hydration needs", () => {
@@ -112,7 +113,10 @@ describe("Separator additions", () => {
 
   test("strong takes the strong border color with the border color as the fallback", () => {
     const html = server(<Separator strong />);
-    expect(html).toContain("var(--border-strong,var(--border))");
+    expect(html).toContain("[--ok-separator-line:var(--border-strong,var(--border))]");
+    // The strong token replaces the border one: the line is still drawn in the one variable.
+    expect(html).not.toContain("[--ok-separator-line:var(--border)]");
+    expect(html).toContain("bg-(--ok-separator-line)");
   });
 
   test("a label makes a row of two lines around the words, which are text", () => {

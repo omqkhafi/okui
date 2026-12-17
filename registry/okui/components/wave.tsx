@@ -242,7 +242,7 @@ function Wave({
     sheet.style.transformOrigin = `${at.x}px ${at.y}px`;
 
     const tones = [1, 2, 3, 4].map((index) => {
-      colors.style.color = `var(--ok-beam-${index})`;
+      colors.style.color = `var(--ok-wave-${index})`;
       return getComputedStyle(colors).color;
     });
     const corner = Number.parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0;
@@ -286,7 +286,7 @@ function Wave({
         });
       } else {
         // No WebGL: the same colors as plain rings.
-        colors.style.background = `radial-gradient(${place}, transparent ${radius - BAND}px, var(--ok-beam-1) ${radius - BAND * 0.6}px, var(--ok-beam-2) ${radius - BAND * 0.25}px, var(--ok-beam-3) ${radius + BAND * 0.1}px, var(--ok-beam-4) ${radius + BAND * 0.4}px, transparent ${radius + BAND * 0.8}px)`;
+        colors.style.background = `radial-gradient(${place}, transparent ${radius - BAND}px, var(--ok-wave-1) ${radius - BAND * 0.6}px, var(--ok-wave-2) ${radius - BAND * 0.25}px, var(--ok-wave-3) ${radius + BAND * 0.1}px, var(--ok-wave-4) ${radius + BAND * 0.4}px, transparent ${radius + BAND * 0.8}px)`;
         colors.style.opacity = `${0.5 * swell}`;
       }
 

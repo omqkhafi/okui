@@ -50,17 +50,11 @@ const ALLOWED: Allowed[] = [
   ...listed("bar", SHORT, {
     "components/toolbar.tsx": 3,
   }),
-  ...listed("car", SHORT, {
-    "components/carousel.tsx": 5,
-  }),
+  ...listed("car", SHORT, {}),
   ...listed("chip", SHORT, {}),
   ...listed("cp", SHORT, {}),
-  ...listed("cropper", SHORT, {
-    "components/image-cropper.tsx": 6,
-  }),
-  ...listed("fade", SHORT, {
-    "components/scroll-area.tsx": 3,
-  }),
+  ...listed("cropper", SHORT, {}),
+  ...listed("fade", SHORT, {}),
   ...listed("fill", SHORT, {
     "components/confirm-button.tsx": 1,
   }),
@@ -69,23 +63,15 @@ const ALLOWED: Allowed[] = [
     "components/hold-button.tsx": 1,
   }),
   ...listed("inactive", SHORT, {}),
-  ...listed("ink", SHORT, {
-    "components/signature-pad.tsx": 4,
-  }),
+  ...listed("ink", SHORT, {}),
   ...listed("panel", SHORT, {}),
   ...listed("ring", SHORT, {}),
   ...listed("row", SHORT, {}),
   ...listed("scale", SHORT, {}),
-  ...listed("scrollbar", SHORT, {
-    "components/scroll-area.tsx": 1,
-  }),
-  ...listed("signature", SHORT, {
-    "components/signature-pad.tsx": 3,
-  }),
+  ...listed("scrollbar", SHORT, {}),
+  ...listed("signature", SHORT, {}),
   ...listed("tm", SHORT, {}),
-  ...listed("zoom", SHORT, {
-    "components/image-cropper.tsx": 1,
-  }),
+  ...listed("zoom", SHORT, {}),
   ...listed("draw", SHARED, {
     "components/button.tsx": 1,
     "components/field.tsx": 1,
@@ -98,15 +84,12 @@ const ALLOWED: Allowed[] = [
     "components/countdown.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/input.tsx": 1,
-    "components/resizable.tsx": 1,
-    "components/scroll-area.tsx": 1,
     "components/slot-picker.tsx": 1,
     "components/switch.tsx": 1,
     "components/tree.tsx": 1,
   }),
   ...listed("i", SHARED, {
     "components/loader.tsx": 1,
-    "components/skeleton.tsx": 1,
     "components/slot-picker.tsx": 1,
   }),
   ...listed("mark", SHARED, {
