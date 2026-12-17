@@ -102,7 +102,7 @@ function fieldClass({
 // they follow the text of the field; each part declares them on itself, so a field that is not a
 // Date input (a Date picker) reads the same ones.
 export const DATE_SEGMENT = [
-  "m-0 min-w-0 rounded-(--ok-radius-control) border-0 bg-transparent px-[0.15em] py-0 text-center font-[inherit] tabular-nums text-inherit caret-transparent outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent]",
+  "m-0 min-w-0 rounded-(--ok-radius-control) border-0 bg-transparent px-[0.15em] py-0 text-center font-[inherit] ok-figures tabular-nums text-inherit caret-transparent outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent]",
   "placeholder:text-muted-foreground selection:bg-transparent",
   "focus:bg-(--ok-fill-4) focus:text-foreground",
   "[--ok-date-input-digits:2em] [--ok-date-input-year:3.7em] [--ok-date-input-period:2.2em]",

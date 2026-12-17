@@ -6,6 +6,7 @@ import {
   measureGeometry,
   readSamples,
   type RowGeometry,
+  type RunCenter,
   type SampleGeometry,
 } from "../../scripts/looks/geometry";
 import {
@@ -42,33 +43,20 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   height: {},
   // The text of an Input and of a Select sits on the baseline of the Button's at the same size.
   baseline: {},
-  // The ink of the words is within `CENTER_TOLERANCE` of the middle of the box, in both scripts. What
-  // is listed is the ink of the words the page draws, which no control moves: one baseline serves both
-  // scripts, and a word's ink sits where its letters are, so the words themselves spread by about 2px.
+  // The band of the words (see "Where text is centered" in docs/design-system.md) is within
+  // `CENTER_TOLERANCE` of the middle of the box, in every script Estedad draws and in both languages.
   centered: {
-    // Figures and marks: the ink of "1", of "40" or of the dashes and slashes of an empty date sits at
-    // the height of the capitals, about a pixel above the middle of a lowercase word.
-    pagination: ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "date-input": ["md", "lg", "2xl"],
-    "date-picker": ["md", "lg", "2xl"],
-    "scrub-input": ["md", "lg"],
-    // The same: a number, the dots of a hidden password and a phone number have no lowercase word.
-    "number-input": ["sm", "md", "lg", "xl"],
-    "password-input": ["sm", "md", "lg", "xl"],
-    "phone-input": ["sm", "md", "lg", "xl", "2xl"],
-    // The same: a hex color is figures and capitals.
-    "color-picker": ["sm", "md", "lg", "xl", "2xl"],
-    // Arabic words with low bowls ("تصميم", "الملخص الأسبوعي", "التقرير الفصلي") put the middle of their
-    // ink 1.0 to 2.0px below the line, whereas "حفظ" is level with it; the baseline is the compromise
-    // between them and the Latin words, and a word that hangs low is where it falls.
-    badge: ["md", "lg", "xl"],
-    input: ["xs", "xl", "2xl"],
-    segmented: ["xl"],
-    select: ["xs", "sm", "xl", "2xl"],
-    "morph-select": ["xs", "sm", "xl", "2xl"],
-    "model-picker": ["xl"],
-    "mention-input": ["xs", "xl", "2xl"],
-    "tag-input": ["sm", "md", "lg", "xl", "2xl"],
+    // Figures in an Arabic line. One baseline serves a whole line, and the Arabic band is 0.1245em (1.3
+    // to 2.9px) lower than the figure band, so a Button or an Input whose label is only figures, in
+    // Arabic or Persian, sits with the Arabic words around it. A control that shows nothing but
+    // figures (the date, number, phone, page and color fields) takes the Latin line with `ok-figures`
+    // and is not listed.
+    "script-button/arabic-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
+    "script-input/arabic-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
+    "script-badge/arabic-figures": ["sm", "md", "lg", "xl"],
+    "script-button/persian-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
+    "script-input/persian-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
+    "script-badge/persian-figures": ["sm", "md", "lg", "xl"],
   },
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
@@ -122,8 +110,10 @@ const CHIPS = ["tag-input", "select-multiple"];
 const HEIGHT_TOLERANCE = 0.01;
 /** Half a pixel: text is drawn on whole-pixel baselines, so less than this does not move a line. */
 const BASELINE_TOLERANCE = 0.5;
-/** The words of a control sit this far, at most, from the vertical middle of its box (the badge spec's). */
-const CENTER_TOLERANCE = 1;
+/** The band of the words sits this far, at most, from the vertical middle of its box... */
+const CENTER_TOLERANCE = 0.5;
+/** ...and a layout unit (1/64px) more, which is what a position the browser lays out is rounded by. */
+const LAYOUT_UNIT = 1 / 64;
 /** Controls whose words are not drawn: an icon button, a search that is closed, a placeholder. */
 const NO_WORDS = [
   "button-icon",
@@ -169,12 +159,18 @@ test.describe("size geometry", () => {
   // One read of the page in four modes feeds every check.
   test.describe.configure({ mode: "serial" });
   let samples: SampleGeometry[];
+  let scripts: SampleGeometry[];
   let rows: RowGeometry[];
 
   test.beforeAll(async ({ browser }) => {
     test.setTimeout(1_800_000);
     const page = await browser.newPage();
-    ({ samples, rows } = await measureGeometry(page));
+    const read = await measureGeometry(page);
+    // The `Scripts` section draws a sample per script, which the checks of the control grid do not
+    // count: it has its own checks below.
+    samples = read.samples.filter((s) => !s.component.startsWith("script-"));
+    scripts = read.samples.filter((s) => s.component.startsWith("script-"));
+    rows = read.rows;
     await page.close();
   });
 
@@ -229,10 +225,20 @@ test.describe("size geometry", () => {
       if (s.component === "button" && s.baseline !== null) reference.set(key(s), s.baseline);
     }
     expect(reference.size).toBe(SIZES.length * 2 * 4);
+    for (const s of scripts) {
+      if (s.component.startsWith("script-button/") && s.baseline !== null) {
+        reference.set(key(s), s.baseline);
+      }
+    }
     expectKnown(
       "baseline",
       failures(
-        samples.filter((s) => s.baseline !== null && s.component !== "button"),
+        [...samples, ...scripts].filter(
+          (s) =>
+            s.baseline !== null &&
+            s.component !== "button" &&
+            !s.component.startsWith("script-button/"),
+        ),
         (s) => `${s.component}/${s.size}`,
         (s) => {
           const offset = s.baseline! - reference.get(key(s))!;
@@ -242,6 +248,87 @@ test.describe("size geometry", () => {
         },
       ),
     );
+  });
+
+  test("the words sit in the middle of the box, in the band of their script", () => {
+    // The controls of the grid, and a Button, an Input and a Badge for each script Estedad draws and for
+    // a line of one script inside another's. Both are held to the same band and the same tolerance.
+    const asserted = scripts.filter((s) => ASSERTED.includes(s.component.split("/")[1]!));
+    expect(asserted.length, "the Scripts section is drawn").toBeGreaterThan(0);
+    expectKnown(
+      "centered",
+      failures(
+        [...samples.filter((s) => !NO_WORDS.includes(s.component)), ...asserted],
+        (s) => `${s.component}/${s.size}`,
+        (s) => {
+          const found = worst(s.runs);
+          return found && Math.abs(found.offset) > CENTER_TOLERANCE + LAYOUT_UNIT
+            ? `${sayOffset(found.run, found.offset)} (${s.lang})`
+            : null;
+        },
+      ),
+    );
+  });
+
+  test("every script is measured against its own band", () => {
+    // A band that is not the height of the letters would hide an offset: the cap height of Estedad is
+    // 0.655em and the height of its figures 0.66em (0.69em for the Arabic-Indic ones), the teeth of its Arabic 0.406em.
+    const heights: Record<string, [number, number]> = {
+      cap: [0.64, 0.68],
+      figure: [0.64, 0.7],
+      arabic: [0.39, 0.42],
+    };
+    const wrong: string[] = [];
+    for (const s of scripts.filter((one) => ASSERTED.includes(one.component.split("/")[1]!))) {
+      for (const run of s.runs) {
+        const range = heights[run.script];
+        const em = run.band[1] / run.fontSize;
+        if (!range || em < range[0] || em > range[1]) {
+          wrong.push(`${s.component}/${s.size}: ${run.script} band is ${em.toFixed(3)}em`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  test("the word of the other script in a mixed line is read and bounded", () => {
+    // One baseline serves a line: the minority word sits where its band falls. Its offset is the cost of
+    // mixing, listed in the pull request; it is held to the two scripts' difference.
+    const spread: string[] = [];
+    for (const s of scripts.filter((one) =>
+      /\/(latin-in-arabic|arabic-in-latin)$/.test(one.component),
+    )) {
+      for (const run of s.runs) {
+        expect(run.also, `${s.component}/${s.size} has two scripts`).not.toBeNull();
+        const gap = Math.abs(run.also!.offset - run.offset);
+        const size = run.fontSize;
+        // 0.261em between the middle of the Latin cap band and of the Arabic teeth, and what the
+        // browser rounds.
+        if (gap > size * 0.27 + 1)
+          spread.push(`${s.component}/${s.size}: ${gap.toFixed(2)}px apart`);
+      }
+    }
+    expect(spread).toEqual([]);
+  });
+
+  test("a script that falls back to a system font is measured and reported", () => {
+    const testInfo = test.info();
+    const fallback = ["cyrillic", "greek", "hebrew", "chinese", "japanese", "devanagari"];
+    const table: Record<string, Record<string, number>> = {};
+    for (const s of scripts.filter((one) => fallback.includes(one.component.split("/")[1]!))) {
+      const [component, id] = s.component.split("/") as [string, string];
+      expect(s.runs.length).toBeGreaterThan(0);
+      const offset = s.runs[0]!.offset;
+      expect(Number.isFinite(offset)).toBe(true);
+      (table[`${id} ${component.replace("script-", "")}`] ??= {})[`${s.size} ${view(s)}`] =
+        +offset.toFixed(2);
+    }
+    expect(Object.keys(table).length).toBe(fallback.length * 3);
+    // What the system font does is the machine's: the numbers go to the report, not to an assertion.
+    void testInfo.attach("fallback-offsets.json", {
+      body: JSON.stringify(table, null, 1),
+      contentType: "application/json",
+    });
   });
 
   test("icon boxes sit on whole pixels", () => {
@@ -340,6 +427,7 @@ test.describe("size geometry", () => {
 
   test("every known failure names a component and size the page draws", () => {
     const drawn = new Set([
+      ...scripts.map((s) => `${s.component}/${s.size}`),
       ...samples.map((s) => `${s.component}/${s.size}`),
       ...rows.map((r) => `${r.component}/${r.size}`),
     ]);
@@ -356,61 +444,36 @@ test.describe("size geometry", () => {
   });
 });
 
-// Where the words sit in the box, read from pixels: the center of mass of their ink against the middle
-// of the box, at a device scale of 4 so a quarter pixel shows (the measure of the badge and Estedad
-// specs). Each box is drawn with its icons hidden and then with its words transparent, so only the
-// words are in the difference. It is a separate pass because it needs the scale, and the layout checks
-// above need none.
-type Centered = { mode: string; lang: string; component: string; size: string; offset: number };
+// Where the words sit in the box: the middle of the band of their script against the middle of the
+// box (see "Where text is centered" in docs/design-system.md). The band is read from the font the page
+// really draws (canvas metrics of "H", of the figures and of the dotless beh), the baseline from the
+// layout and rounded to the pixel the browser paints it on. It reads no pixels, so it costs no
+// screenshot: the pass that took one picture of each of 332 boxes twice, in four views at a scale of 4,
+// needed about nine minutes, more than the 420 s it was given. `centered ink` below keeps a few
+// pictures, to hold the geometry to what is drawn.
+const worst = (runs: RunCenter[]) =>
+  runs.reduce<{ run: RunCenter; offset: number } | null>(
+    (found, run) =>
+      Math.abs(run.offset) > Math.abs(found?.offset ?? -1) ? { run, offset: run.offset } : found,
+    null,
+  );
+const sayOffset = (run: RunCenter, offset: number) =>
+  `the ${run.script} words "${run.text}" are ${Math.abs(offset).toFixed(2)}px ${offset < 0 ? "above" : "below"} the middle`;
 
-test.describe("text is centered", () => {
-  test.describe.configure({ mode: "serial" });
-  let centered: Centered[];
-
-  test.beforeAll(async ({ browser }) => {
-    test.setTimeout(420_000);
-    const page = await browser.newPage({ deviceScaleFactor: 4 });
-    centered = [];
-    for (const { theme, dir } of MODES) {
-      const mode = `${theme}/${dir}`;
-      await openPage(page, GEOMETRY_PATH, theme, dir);
-      const read = (await page.evaluate(readSamples, mode)).filter(
-        (s) => !NO_WORDS.includes(s.component),
-      );
-      // `readSamples` marks the box of each sample, and a sample is one component, size and language.
-      const boxes = read.map((s) =>
-        page.locator(`[data-geo-box="${s.component}/${s.size}/${s.lang}"]`),
-      );
-      const offsets = await textInkOffsets(page, boxes);
-      read.forEach((s, i) => centered.push({ ...s, offset: offsets[i]! }));
-    }
-    await page.close();
-  });
-
-  test("every control draws words the reader can see", () => {
-    expect(
-      centered.filter((s) => !Number.isFinite(s.offset)).map((s) => `${s.component}/${s.size}`),
-    ).toEqual([]);
-    // Four views, two languages, every control at six sizes and a badge at four.
-    const drawn = (CONTROLS.length - NO_WORDS.length) * SIZES.length + BADGE_SIZES.length;
-    expect(centered).toHaveLength(4 * 2 * drawn);
-  });
-
-  test("the words sit in the middle of the box, in Latin and in Arabic", () => {
-    expectKnown(
-      "centered",
-      failures(
-        centered,
-        (s) => `${s.component}/${s.size}`,
-        (s) =>
-          Math.abs(s.offset) > CENTER_TOLERANCE
-            ? `the words are ${Math.abs(s.offset).toFixed(2)}px ${s.offset < 0 ? "above" : "below"} the middle (${s.lang})`
-            : null,
-      ),
-    );
-  });
-});
-
+/** Scripts Estedad draws, and the lines of one script inside another's. They are held to the band. */
+const ASSERTED = [
+  "latin",
+  "latin-ext",
+  "figures",
+  "arabic",
+  "arabic-short",
+  "persian",
+  "urdu",
+  "arabic-figures",
+  "persian-figures",
+  "latin-in-arabic",
+  "arabic-in-latin",
+];
 // A placeholder is as big as what it stands for. Each pair on the page is the real thing and its
 // Skeleton: a Button of a rung and a Skeleton of that control size, an Avatar and a Skeleton of its
 // size, and three lines of text of a step of the type scale and a SkeletonText of that step. The two

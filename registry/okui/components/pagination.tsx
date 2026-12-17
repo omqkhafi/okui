@@ -492,7 +492,7 @@ function PaginationLink({ page, className, children, ...props }: PaginationLinkP
         cn(
           buttonVariants({ variant: state.current ? c.currentVariant : c.variant, size: c.size }),
           MIN_WIDTH[c.size],
-          "tabular-nums aria-disabled:pointer-events-none",
+          "ok-figures tabular-nums aria-disabled:pointer-events-none",
           c.shape === "pill" && "rounded-(--ok-radius-full)",
           className,
         )
@@ -679,7 +679,7 @@ function PaginationStatus({ className, ...props }: React.ComponentProps<"span">)
     <span
       data-slot="pagination-status"
       className={cn(
-        "ok-text flex items-center justify-center font-medium whitespace-nowrap tabular-nums",
+        "ok-text ok-figures flex items-center justify-center font-medium whitespace-nowrap tabular-nums",
         px,
         text,
         c.joined && ["bg-secondary text-muted-foreground", height],
@@ -795,7 +795,7 @@ function PaginationGoto({ className, variant, focusRing }: FieldPartProps) {
         variant={flatVariant(variant)}
         focusRing={focusRing}
         placeholder={c.format(c.page)}
-        className={cn(INPUT_WIDTH[c.size], "text-center tabular-nums")}
+        className={cn(INPUT_WIDTH[c.size], "ok-figures text-center tabular-nums")}
       />
       {/* The button is the field's pair, so it takes the look the field was given here. */}
       <FieldLookProvider variant={variant}>

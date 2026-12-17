@@ -22,6 +22,24 @@ export const ROW_TOKENS: Record<string, string> = {
 };
 
 export type Icon = { width: number; height: number; top: number; edge: number };
+/**
+ * Where the words of one run sit against the middle of their box, by the optical band of their script
+ * (see "Where text is centered" in docs/design-system.md): positive when the band is low.
+ */
+export type RunCenter = {
+  text: string;
+  /** `cap` (Latin, Cyrillic, Greek), `arabic`, `figure`, or `other` (read from the ink, not asserted). */
+  script: Script;
+  /** The font size of the run, in px. */
+  fontSize: number;
+  /** The band above the baseline, in px: where it starts and where it ends (the cap height, say). */
+  band: [number, number];
+  /** The distance from the middle of the band to the middle of the box, in px, positive when low. */
+  offset: number;
+  /** A run of two scripts: the offset of the one that is not the run's own (a Latin word in Arabic). */
+  also: { script: Script; offset: number } | null;
+};
+export type Script = "cap" | "arabic" | "figure" | "other";
 export type SampleGeometry = {
   mode: string;
   lang: string;
@@ -36,6 +54,8 @@ export type SampleGeometry = {
   icons: Icon[];
   /** How many runs of words were read: a reader that finds none proves nothing. */
   texts: number;
+  /** Where each run of words sits in the box, in the band of its script. */
+  runs: RunCenter[];
   /** What is cut off, in words; empty when nothing is. */
   clipped: string[];
   /** The chip in the box, for a sample that holds one: its height, and the space above and below it. */
@@ -88,6 +108,55 @@ export function readSamples(mode: string): SampleGeometry[] {
     const rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== "hidden";
   };
+  // The optical band of a run, per script, measured in the font the page draws it in: Latin, Cyrillic
+  // and Greek from baseline to cap height; figures (Western and Arabic-Indic) from baseline to figure
+  // height; Arabic script (Arabic, Persian, Urdu) from baseline to the top of its teeth, the body of
+  // the letters without the tall strokes above and the tails and bowls below the line. Any other
+  // script has no band OKUI could name, so its own ink is taken (read and reported, not asserted).
+  const countLetters = (text: string) => {
+    const found = { arabic: 0, cap: 0, other: 0 };
+    for (const letter of text.match(/\p{L}/gu) ?? []) {
+      if (/\p{Script=Arabic}/u.test(letter)) found.arabic++;
+      else if (/[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u.test(letter)) found.cap++;
+      else found.other++;
+    }
+    return found;
+  };
+  const bandOf = (el: Element, text: string) => {
+    const style = getComputedStyle(el);
+    const size = parseFloat(style.fontSize);
+    // The browser rounds the box of a drawn glyph out to whole pixels, so the letters are measured at
+    // 1000px, where that is a thousandth of an em, and scaled to the size of the run.
+    context.font = `${style.fontStyle} ${style.fontWeight} 1000px ${style.fontFamily}`;
+    const scale = size / 1000;
+    const up = (sample: string) => context.measureText(sample).actualBoundingBoxAscent * scale;
+    const band = (script: Script): [number, number] => {
+      if (script === "arabic") return [0, up("\u066E")];
+      if (script === "cap") {
+        const capital = /[\u0400-\u04FF]/.test(text)
+          ? "\u041D"
+          : /[\u0370-\u03FF]/.test(text)
+            ? "\u0397"
+            : "H";
+        return [0, up(capital)];
+      }
+      if (script === "figure") {
+        return [0, up(/[\u0660-\u0669\u06F0-\u06F9]/.test(text) ? "١٢٣٤٥٦٧٨٩" : "0123456789")];
+      }
+      const ink = context.measureText(text);
+      return [-ink.actualBoundingBoxDescent * scale, ink.actualBoundingBoxAscent * scale];
+    };
+    const found = (Object.entries(countLetters(text)) as [Script, number][])
+      .filter(([, n]) => n > 0)
+      .sort((a, b) => b[1] - a[1]);
+    if (!found.length) return { script: "figure" as Script, band: band("figure"), also: null };
+    const [[script], second] = found as [[Script, number], [Script, number] | undefined];
+    return {
+      script,
+      band: band(script),
+      also: second ? { script: second[0], band: band(second[0]) } : null,
+    };
+  };
   // Where the baseline of a run of words is: a box of no size is put in line with it, and it sits on
   // the baseline. A parent that lays out its children (a flex container) gets the words wrapped for
   // the moment, so the probe is in the same line as the words; everything is put back.
@@ -112,7 +181,10 @@ export function readSamples(mode: string): SampleGeometry[] {
   type Run = { rect: DOMRect; baseline: number; clip: Element; text: string };
   const textsOf = (box: Element): Run[] => {
     const found: Run[] = [];
-    const inputs = [...box.querySelectorAll("input")].filter(
+    const inputs = [
+      ...(box.matches("input") ? [box] : []),
+      ...box.querySelectorAll("input"),
+    ].filter(
       (input) =>
         !["hidden", "radio", "checkbox"].includes(input.type) &&
         visible(input) &&
@@ -190,6 +262,20 @@ export function readSamples(mode: string): SampleGeometry[] {
       };
     });
 
+    const middle = rect.top + rect.height / 2;
+    const runs: RunCenter[] = texts.map((run) => {
+      const { script, band, also } = bandOf(run.clip, run.text);
+      const at = (b: [number, number]) => run.baseline - (b[0] + b[1]) / 2 - middle;
+      return {
+        text: run.text,
+        script,
+        fontSize: parseFloat(getComputedStyle(run.clip).fontSize),
+        band,
+        offset: at(band),
+        also: also ? { script: also.script, offset: at(also.band) } : null,
+      };
+    });
+
     const clipped: string[] = [];
     for (const run of texts) {
       const clip = clipperOf(run.clip, box);
@@ -231,6 +317,7 @@ export function readSamples(mode: string): SampleGeometry[] {
       baseline: sample.hasAttribute("data-baseline") ? (texts[0]?.baseline ?? null) : null,
       icons,
       texts: texts.length,
+      runs,
       clipped,
       chip,
     });
