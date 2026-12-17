@@ -37,7 +37,9 @@ export default function UndoToastTableExample() {
           <tr className="border-b border-border text-start text-muted-foreground">
             <th className="py-2 text-start font-medium">الاسم</th>
             <th className="py-2 text-start font-medium">الدور</th>
-            <th className="py-2" />
+            <th className="py-2">
+              <span className="sr-only">إجراءات</span>
+            </th>
           </tr>
         </thead>
         <tbody>

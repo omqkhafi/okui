@@ -32,6 +32,7 @@ import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { CloseCircleIcon } from "@/lib/okui/icons/close-circle";
 import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
+import { TONE, type Tone } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 type ButtonVariants = VariantProps<typeof buttonVariants>;
@@ -52,18 +53,32 @@ const POSITIONS: Record<ToastPosition, ["top" | "bottom", "start" | "center" | "
   "bottom-end": ["bottom", "end"],
 };
 
-// The viewport: a fixed box on the chosen edge, one toast wide, and as tall as the newest toast
-// (or, once the stack is open, as all of them). UI SDK renders it in the top layer, as a popover,
+// Component tokens (rule 13), written once here, in full, so Tailwind finds each class. They are
+// listed in the API table of the docs.
+//   --ok-toast-peek   how much of each older toast shows behind the newest, and the gap when open.
+//   --ok-toast-pad    the space between a toast's edge and what is in it (--ok-space-inset-sm).
+//   --ok-toast-gap    the space between the icon, the words and the buttons (--ok-space-stack-md).
+//   --ok-toast-icon   the box of the type's icon (--ok-control-2xl-icon).
+//   --ok-toast-width  how wide the region is: 24rem, or the page less --ok-space-inset-xl where that is less.
+//   --ok-toast-slide  how far the newest toast slides in from its edge, and out again, of its own height.
+//   --ok-toast-swipe  how far a swiped toast goes on, of its own size.
+// The last three are in foundation.css, which is where a length of its own or a percentage has a value.
+
+// The viewport: a fixed box on the chosen edge, one toast wide (`--ok-toast-width`), and as tall as
+// the newest toast (or, once the stack is open, as all of them). UI SDK renders it in the top layer, as a popover,
 // so the browser's own box for that is reset first. `start` and `end` are the logical edges, and a
-// centered one takes its margin from `auto` on both sides, which is right in both directions.
-// --ok-toast-dir is which way an older toast moves: up from a bottom edge, down from a top one.
+// centered one takes its margin from `auto` on both sides, which is right in both directions. UI SDK
+// centers a region with `left: 50%` and `translate: -50% 0`, which the `auto` margins already do, so
+// the translate is cleared or the region would sit half its width too far toward the start. The
+// region is on the toast layer (`--ok-z-toast`), above every other layer of the page, for a region
+// that is rendered in place and not in the top layer.
 const REGION = [
-  "group/toast-region ok-text fixed inset-auto m-0 box-border w-[min(24rem,calc(100vw-2rem))] overflow-visible border-0 bg-transparent p-0 text-foreground",
-  "[--ok-toast-peek:0.75rem] [--ok-toast-dir:1] data-[side=bottom]:[--ok-toast-dir:-1]",
+  "group/toast-region ok-text fixed inset-auto z-(--ok-z-toast) m-0 box-border w-(--ok-toast-width) overflow-visible border-0 bg-transparent p-0 text-foreground",
+  "[--ok-toast-peek:var(--ok-space-stack-md)]",
   "h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)_+_(var(--toast-count)_-_1)_*_var(--ok-toast-peek))]",
   "transition-[height] duration-(--ok-dur-modal) ease-(--ok-ease-out)",
-  "data-[side=bottom]:bottom-[calc(max(1rem,env(safe-area-inset-bottom))_+_var(--keyboard-inset,0px))] data-[side=top]:top-[max(1rem,env(safe-area-inset-top))]",
-  "data-[align=start]:start-4 data-[align=end]:end-4 data-[align=center]:inset-x-0 data-[align=center]:mx-auto",
+  "data-[side=bottom]:bottom-[calc(max(var(--ok-space-inset-md),env(safe-area-inset-bottom))_+_var(--keyboard-inset,0px))] data-[side=top]:top-[max(var(--ok-space-inset-md),env(safe-area-inset-top))]",
+  "data-[align=start]:start-(--ok-space-inset-md) data-[align=end]:end-(--ok-space-inset-md) data-[align=center]:inset-x-0 data-[align=center]:mx-auto data-[align=center]:translate-none",
 ].join(" ");
 
 type ToastRegionProps = Omit<ToastRegionPrimitiveProps, "className" | "children"> & {
@@ -79,7 +94,7 @@ type ToastRegionProps = Omit<ToastRegionPrimitiveProps, "className" | "children"
    * `side` and `align` set the two halves one by one and win over it.
    */
   position?: ToastPosition;
-  /** `tinted` lays a little of the toast's type color over its surface. */
+  /** `tinted` lays the wash step of the status recipe (`--ok-fill-1`) over its surface. The type is told by the icon. */
   variant?: "default" | "tinted";
 };
 
@@ -114,33 +129,43 @@ function ToastRegion({
   );
 }
 
-// One toast: a raised surface with the radius of a Popover. The SDK gives each toast
-// its place in the stack (--toast-index, --toast-offset) and its own height (--toast-height). A
-// collapsed stack shows the newest in full and the others as thin edges behind it, each a little
-// smaller; an open one lays them out with a gap. A toast leaves by sliding off the edge it came
-// from, or on along the swipe that dismissed it. Under reduced motion only the opacity changes,
-// over --ok-popup-fade, and the stack moves without easing.
+// One toast: the overlay level of the layer rules, so the float surface (`--ok-surface-float`, a step
+// lighter than a card in dark) under exactly `shadow-lg`, with the hairline of an overlay
+// (`--ok-edge-overlay`, clear in light, a faint line of the text color in dark) and the edge
+// `ok-edge-contrast` gives back under more contrast and in forced colors. Nothing inside it casts a
+// shadow. The two numbers a part set into it rounds by (`rounded-inner`) are set here. Its text is
+// the `sm` step of the type scale (`ok-step-sm`, with `ok-text` for the taller Arabic line height),
+// which the title and the description inherit.
+//
+// The SDK gives each toast its place in the stack (--toast-index, --toast-offset) and its own height
+// (--toast-height). A closed stack shows the newest in full and the others as thin edges behind it,
+// each a little smaller and one fill step off the surface; an open one lays them out with a gap. The
+// layer of each is the toast layer less its place, so the newest is on top. A toast leaves by sliding
+// off the edge it came from, or on along the swipe that dismissed it. Under reduced motion only the
+// opacity changes, over --ok-popup-fade, and the stack moves without easing.
+//
+// `before` is the wash of a `tinted` region (the fill step the status recipe of lib/tone.ts uses for
+// a large surface) and `after` the step back of a toast behind the newest. They sit under the
+// content and clip to the toast's corners, so neither is a box of its own.
 const TOAST = [
-  "group/toast ok-text ok-focus-ring pointer-events-auto absolute inset-x-0 z-[calc(100_-_var(--toast-index,0))] box-border flex h-(--toast-height) select-none items-center gap-3 overflow-hidden px-4 py-3 text-sm text-popover-foreground",
-  // Flat: no edge, set off by its shadow. In the dark, where a shadow barely shows, the fill is a
-  // step off the cards it may cover. More contrast and forced colors get an edge back.
-  "rounded-(--ok-radius-surface) bg-popover shadow-lg dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_7%)]",
-  "contrast-more:border contrast-more:border-(--border-strong,var(--border)) forced-colors:border",
-  // The toasts behind in a closed stack are told apart by their fill, not by a line.
-  "not-data-front:not-data-expanded:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)] dark:not-data-front:not-data-expanded:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_14%)]",
-  "group-data-[variant=tinted]/toast-region:bg-[color-mix(in_oklab,var(--ok-toast-tone)_8%,var(--popover))]",
-  "[--ok-toast-tone:var(--muted-foreground)] data-[type=success]:[--ok-toast-tone:var(--success)] data-[type=warning]:[--ok-toast-tone:var(--warning)] data-[type=info]:[--ok-toast-tone:var(--info)] data-[type=error]:[--ok-toast-tone:var(--destructive)]",
+  "group/toast ok-text ok-focus-ring ok-edge-contrast pointer-events-auto absolute inset-x-0 z-[calc(var(--ok-z-toast)_-_var(--toast-index,0))] box-border flex h-(--toast-height) select-none items-center gap-(--ok-toast-gap) overflow-hidden p-(--ok-toast-pad) ok-step-sm text-popover-foreground",
+  "rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  "[--ok-toast-pad:var(--ok-space-inset-sm)] [--ok-toast-gap:var(--ok-space-stack-md)] [--ok-toast-icon:var(--ok-control-2xl-icon)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-toast-pad)]",
+  "before:pointer-events-none before:absolute before:inset-0 before:-z-(--ok-z-raised) group-data-[variant=tinted]/toast-region:before:bg-(--ok-fill-1)",
+  "after:pointer-events-none after:absolute after:inset-0 after:-z-(--ok-z-raised) not-data-front:not-data-expanded:after:bg-(--ok-fill-2)",
   "group-data-[side=bottom]/toast-region:bottom-0 group-data-[side=bottom]/toast-region:origin-bottom group-data-[side=top]/toast-region:top-0 group-data-[side=top]/toast-region:origin-top",
-  "[--y:calc(var(--toast-index,0)_*_var(--ok-toast-peek)_*_var(--ok-toast-dir))]",
-  "[translate:calc(var(--toast-swipe-x,0px)_+_var(--ok-toast-out-x,0px))_calc(var(--y)_+_var(--toast-swipe-y,0px)_+_var(--ok-toast-out-y,0px))]",
-  "[scale:calc(1_-_var(--toast-index,0)_*_0.05)]",
   "not-data-front:not-data-expanded:h-(--toast-front-height)",
-  "data-expanded:[--y:calc((var(--toast-offset,0px)_+_var(--toast-index,0)_*_var(--ok-toast-peek))_*_var(--ok-toast-dir))] data-expanded:[scale:1]",
+  // Where it sits: the stack's offset, which way an older toast moves (down from a top edge, up from a
+  // bottom one), the swipe, and the slide in or out.
+  "group-data-[side=top]/toast-region:[--y:calc(var(--toast-index,0)_*_var(--ok-toast-peek))] group-data-[side=bottom]/toast-region:[--y:calc(var(--toast-index,0)_*_var(--ok-toast-peek)_*_-1)]",
+  "group-data-[side=top]/toast-region:data-expanded:[--y:calc(var(--toast-offset,0px)_+_var(--toast-index,0)_*_var(--ok-toast-peek))] group-data-[side=bottom]/toast-region:data-expanded:[--y:calc((var(--toast-offset,0px)_+_var(--toast-index,0)_*_var(--ok-toast-peek))_*_-1)]",
+  "[translate:calc(var(--toast-swipe-x,0px)_+_var(--ok-toast-out-x,0px))_calc(var(--y)_+_var(--toast-swipe-y,0px)_+_var(--ok-toast-out-y,0px))]",
+  "[scale:calc(1_-_var(--toast-index,0)_*_0.05)] data-expanded:scale-100",
   "transition-[translate,scale,opacity,height] duration-(--ok-dur-modal) ease-(--ok-ease-out) motion-reduce:transition-[opacity] motion-reduce:duration-(--ok-popup-fade)",
-  "data-starting-style:opacity-0 data-starting-style:transition-none motion-safe:data-front:data-starting-style:[--y:calc(var(--ok-toast-dir)_*_-100%)]",
-  "data-ending-style:opacity-0 data-swiping:transition-none",
-  "motion-safe:data-front:data-ending-style:not-data-swipe-direction:[--ok-toast-out-y:calc(var(--ok-toast-dir)_*_-100%)]",
-  "motion-safe:data-[swipe-direction=left]:[--ok-toast-out-x:-120%] motion-safe:data-[swipe-direction=right]:[--ok-toast-out-x:120%] motion-safe:data-[swipe-direction=up]:[--ok-toast-out-y:-120%] motion-safe:data-[swipe-direction=down]:[--ok-toast-out-y:120%]",
+  "data-starting-style:opacity-0 data-starting-style:transition-none data-ending-style:opacity-0 data-swiping:transition-none",
+  "motion-safe:group-data-[side=top]/toast-region:data-front:data-starting-style:[--y:calc(var(--ok-toast-slide)_*_-1)] motion-safe:group-data-[side=bottom]/toast-region:data-front:data-starting-style:[--y:var(--ok-toast-slide)]",
+  "motion-safe:group-data-[side=top]/toast-region:data-front:data-ending-style:not-data-swipe-direction:[--ok-toast-out-y:calc(var(--ok-toast-slide)_*_-1)] motion-safe:group-data-[side=bottom]/toast-region:data-front:data-ending-style:not-data-swipe-direction:[--ok-toast-out-y:var(--ok-toast-slide)]",
+  "motion-safe:data-[swipe-direction=left]:[--ok-toast-out-x:calc(var(--ok-toast-swipe)_*_-1)] motion-safe:data-[swipe-direction=right]:[--ok-toast-out-x:var(--ok-toast-swipe)] motion-safe:data-[swipe-direction=up]:[--ok-toast-out-y:calc(var(--ok-toast-swipe)_*_-1)] motion-safe:data-[swipe-direction=down]:[--ok-toast-out-y:var(--ok-toast-swipe)]",
 ].join(" ");
 
 type ToastProps = Omit<React.ComponentProps<typeof ToastPrimitive>, "className"> & {
@@ -174,10 +199,7 @@ function ToastTitle({
   ...props
 }: Omit<React.ComponentProps<typeof ToastTitlePrimitive>, "className"> & { className?: string }) {
   return (
-    <ToastTitlePrimitive
-      {...props}
-      className={cn("m-0 text-sm leading-5 font-medium text-pretty", className)}
-    />
+    <ToastTitlePrimitive {...props} className={cn("m-0 font-medium text-pretty", className)} />
   );
 }
 
@@ -191,7 +213,7 @@ function ToastDescription({
   return (
     <ToastDescriptionPrimitive
       {...props}
-      className={cn("m-0 text-sm leading-5 text-pretty text-muted-foreground", className)}
+      className={cn("m-0 text-pretty text-muted-foreground", className)}
     />
   );
 }
@@ -200,7 +222,7 @@ type ToastActionProps = Omit<React.ComponentProps<typeof ToastActionPrimitive>, 
   className?: string;
   /** The Button look of the action. `default` is the solid one. */
   variant?: NonNullable<ButtonVariants["variant"]>;
-  /** The Button size of the action. */
+  /** The Button size of the action, on the control ladder. `sm`, the one that fits a toast, by default. */
   size?: NonNullable<ButtonVariants["size"]>;
 };
 
@@ -230,8 +252,9 @@ type ToastCloseProps = Omit<React.ComponentProps<typeof ToastClosePrimitive>, "c
 };
 
 /**
- * Closes the toast. With no children it is a small icon button named from the page's language;
- * with children it is a quiet text button, like Dismiss. With an `action`, that runs first, and a
+ * Closes the toast. With no children it is a ghost icon Button named from the page's language;
+ * with children it is a quiet text Button, like Dismiss. Both are `sm` on the control ladder, the
+ * height of the action beside them. With an `action`, that runs first, and a
  * Promise from it keeps the toast open until it settles.
  */
 function ToastClose({ className, children, ...props }: ToastCloseProps) {
@@ -242,7 +265,7 @@ function ToastClose({ className, children, ...props }: ToastCloseProps) {
       aria-label={bare ? messages.toastClose : undefined}
       {...props}
       className={cn(
-        buttonVariants({ variant: "ghost", size: bare ? "icon-xs" : "sm" }),
+        buttonVariants({ variant: "ghost", size: bare ? "icon-sm" : "sm" }),
         "data-pending:cursor-progress data-pending:opacity-70",
         className,
       )}
@@ -259,9 +282,19 @@ const ICONS = {
   error: CloseCircleIcon,
 } as const;
 
-// The icon of a type, in the type's color. A toast that is loading shows the library's spinner. A
+// The tone of each type, in the vocabulary of the status recipe (lib/tone.ts). A toast that is
+// loading, or a default one, has no tone: its icon is the quiet text color.
+const TONES = {
+  success: "success",
+  info: "info",
+  warning: "warning",
+  error: "destructive",
+} as const satisfies Partial<Record<ToastType, Tone>>;
+
+// The icon of a type, in the tone's ink. A toast that is loading shows the library's spinner. A
 // default toast has none unless `icons.default` gives it one. It says nothing a screen reader
-// needs: the type is in the title's words, and an error is announced assertively.
+// needs: the type is in the title's words, and an error is announced assertively. It is centered
+// with the rest of the row, so it stays level with the words whether there is one line or two.
 function TypeIcon({
   type,
   icons,
@@ -274,15 +307,17 @@ function TypeIcon({
     given !== undefined ? (
       given
     ) : type === "loading" ? (
-      <span className="ok-spinner [--ok-spinner-size:1.125rem]" />
+      <span className="ok-spinner [--ok-spinner-size:var(--ok-control-xl-icon)]" />
     ) : type === "default" ? null : (
-      <Icon icon={ICONS[type]} className="size-5" />
+      <Icon icon={ICONS[type]} className="size-(--ok-toast-icon)" />
     );
+  const tone =
+    type in TONES ? TONE[TONES[type as keyof typeof TONES]].ink : "text-muted-foreground";
   return content ? (
     <span
       data-slot="toast-icon"
       aria-hidden="true"
-      className="flex size-5 shrink-0 items-center justify-center self-start text-(--ok-toast-tone)"
+      className={cn("flex size-(--ok-toast-icon) shrink-0 items-center justify-center", tone)}
     >
       {content}
     </span>
@@ -292,7 +327,7 @@ function TypeIcon({
 type ToasterProps = Omit<ToastRegionProps, "children"> & {
   /** Renders each toast yourself, instead of the library's look. */
   children?: ToastRegionProps["children"];
-  /** A close button on every toast that can be dismissed. Off by default: swiping and Escape close it. */
+  /** A ghost icon Button on every toast that can be dismissed, after the actions. Off by default: swiping and Escape close it. */
   closeButton?: boolean;
   /** Icons of your own for the types, `default` included. A type left out keeps the library's. */
   icons?: Partial<Record<ToastType, React.ReactNode>>;
@@ -343,12 +378,12 @@ function ToastContent({
   return (
     <>
       <TypeIcon type={data.type} icons={icons} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-(--ok-space-stack-xs)">
         <ToastTitle />
         <ToastDescription />
       </div>
       {buttons ? (
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-(--ok-space-stack-sm)">
           {data.cancel ? (
             <ToastClose action={data.cancel.onCancel}>{data.cancel.label}</ToastClose>
           ) : null}

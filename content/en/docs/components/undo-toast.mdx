@@ -54,73 +54,6 @@ function Files({ files, deleteFiles }) {
 
 Undo Toast is built on [Toast](/docs/components/toast): `UndoToaster` is a `ToastRegion` of its own with the layout of an undo, so it follows the same positions, stacking rules, swipe and motion. The queue is a controller made with `useUndoToast`, or with `createUndoToast` outside React. The shared `undoToast` is one made for you, for removals that happen away from a component.
 
-## API reference {/* #api */}
-
-### useUndoToast() {/* #api-hook */}
-
-`useUndoToast(options)` makes a controller and keeps it. It re-renders its component only when the set of hidden rows changes, never on the countdown, and it commits what is waiting when the component goes away, so a route change never loses a removal. The options are read on every render, so the latest `onCommit` and `onUndo` always run. `createUndoToast(options)` is the same without React.
-
-<PropsTable>
-
-| Option          | Type                       | Default   | Description                                                                                                       |
-| --------------- | -------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
-| `duration`      | `number`                   | `6000`    | How long a removal can be undone, in ms. `Infinity` never runs out. `0` commits at once, with no toast.           |
-| `policy`        | `"batch" \| "replace"`     | `"batch"` | What a new removal does when another waits: join it, or commit it at once and start a toast of its own.           |
-| `onCommit`      | `(entries) => unknown`     | none      | Runs for the whole batch when the time is up. A rejection brings the rows back and the toast says so.             |
-| `onUndo`        | `(entries) => unknown`     | none      | Runs for the whole batch on Undo. It can return a Promise. A rejection keeps the rows removed and the toast open. |
-| `onRemove`      | `(entries) => void`        | none      | Runs as each removal is made, for an optimistic update. Pair it with `onUndo`.                                    |
-| `onCommitError` | `(error, entries) => void` | none      | Runs after a commit that failed.                                                                                  |
-| `onUndoError`   | `(error, entries) => void` | none      | Runs after an undo that failed.                                                                                   |
-| `flushOnLeave`  | `boolean`                  | `true`    | Whether the batch is committed on `pagehide`, when the page is left.                                              |
-
-</PropsTable>
-
-### The controller {/* #api-controller */}
-
-<PropsTable>
-
-| Member                             | Description                                                                                                                                                                                                             |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `push(entry \| entries)`           | Hides one or more rows and starts, or refills, the window. An entry is `{ key, item, kind?, index?, onCommit?, onUndo? }`; `kind` is `"delete"` unless it says `"archive"`, `"move"`, `"remove"` or a word of your own. |
-| `isPending(key)`                   | Whether a row is hidden: waiting in the window, or committed and not yet settled. Filter your list with it.                                                                                                             |
-| `pendingKeys()`                    | The keys of the rows that are hidden now.                                                                                                                                                                               |
-| `undo()`                           | Runs the undo handlers and shows the rows. Resolves to whether it worked.                                                                                                                                               |
-| `commit()`                         | Keeps the removal now. Resolves when the handlers settle.                                                                                                                                                               |
-| `pause(reason)` / `resume(reason)` | Holds the countdown for a reason of your own, and lets it go on with what was left once every reason has let go.                                                                                                        |
-| `retry()` / `dismiss()`            | Puts a failed batch back in the window, or clears a face that has nothing left to do.                                                                                                                                   |
-| `remaining()`                      | The time left in the window, in ms.                                                                                                                                                                                     |
-| `attach(target?)`                  | Listens on the window: a hidden page or an inactive window holds the countdown, and leaving the page commits. `useUndoToast` does it.                                                                                   |
-| `getState()` / `subscribe()`       | The state for your own view: `phase`, `entries`, `duration`, `paused`, `error` and `generation`.                                                                                                                        |
-
-</PropsTable>
-
-A row that is pushed twice counts once. Entries of the same batch can carry their own `onCommit` and `onUndo`, which run beside the controller's.
-
-### UndoToaster {/* #api-toaster */}
-
-<PropsTable>
-
-| Prop           | Type                                 | Default           | Description                                                                                     |
-| -------------- | ------------------------------------ | ----------------- | ----------------------------------------------------------------------------------------------- |
-| `controller`   | `UndoToastController`                | the shared one    | The queue it shows.                                                                             |
-| `indicator`    | `"ring" \| "bar" \| "none"`          | `"ring"`          | The countdown you can see: a ring with the seconds in it, or a bar along the foot of the toast. |
-| `undoShortcut` | `string \| false`                    | `"mod+z"`         | The key that undoes while the toast shows, drawn on the button. `false` turns it off.           |
-| `closeButton`  | `boolean`                            | `false`           | A close button, which keeps the removal and closes the toast. Escape and a swipe do the same.   |
-| `noun`         | `(n: number) => string`              | the library's     | What the things are called, counted in your words: `(n) => n === 1 ? "a file" : n + " files"`.  |
-| `message`      | `(entries) => string`                | the library's     | The whole sentence for a batch, in place of "3 items deleted".                                  |
-| `position`     | `"top-start" \| ... \| "bottom-end"` | `"bottom-center"` | Where it sits. Start and end follow the page direction.                                         |
-| `variant`      | `"default" \| "tinted"`              | `"default"`       | As on `Toaster`.                                                                                |
-| `shortcut`     | `string \| null`                     | `"F6"`            | The key that moves focus into the region and back. `null` turns it off.                         |
-
-</PropsTable>
-
-The rest are those of `ToastRegion`. The toast has `data-slot="undo-toast"` with `data-phase` (`counting`, `undoing`, `undone` or `failed`), and `data-paused` while the countdown is held. The countdown is the custom property `--ok-undo-remaining`, from 1 down to 0, on that element.
-
-| Token                 | Default     | What it is                                          |
-| --------------------- | ----------- | --------------------------------------------------- |
-| `--ok-undo-remaining` | `1` to `0`  | The fraction of the window left, set while it runs. |
-| `--ok-radius-surface` | the theme's | The radius of the toast.                            |
-
 ## Anatomy {/* #anatomy */}
 
 A list, and `UndoToaster` with the controller. A removal hides the row and opens the toast: a ring that counts the seconds, what was done, and Undo with its shortcut. The row comes back where it was, because it never moved.
@@ -191,12 +124,84 @@ The toast uses Toast's motion: it slides in from the edge it sits on and fades i
 - **Focus.** Focus is not moved when the toast appears, so nobody is taken out of what they were doing. F6 moves focus into the toast and back, and the shortcut undoes without focus at all.
 - **Time.** Hovering or focusing the toast holds the countdown (WCAG 2.2.1), and it goes on with what was left. Someone who needs longer can rest focus on the toast, and a `duration` of `Infinity` is a window with no end.
 - **Not by color.** The ring has the seconds in it and the toast has a sentence. A restored batch shows a check and a failure shows an alert, each with words.
-- **Text and edges.** The text is `text-popover-foreground` on `bg-popover`, at 4.5:1 or more in light and dark. The arc of the ring and the fill of the bar are `foreground` over a track in the strong border color, so the part that is left is well above 3:1 against the surface.
+- **Text and edges.** The text is `text-popover-foreground` on `--ok-surface-float`, at 4.5:1 or more in light and dark. The arc of the ring and the fill of the bar are the primary color over a track of `--ok-fill-2`, the colors of a Meter, so the part that is left is well above 3:1 against the surface.
 - **Undo is a Button.** It has its name, a spinner and `aria-busy` while it runs, and it keeps its name when the shortcut is drawn on it.
 
 ## RTL {/* #rtl */}
 
 `start` and `end` follow the page direction, so `bottom-start` is the bottom left in English and the bottom right in Arabic. The ring turns the other way in right-to-left and the bar drains toward the end of the line, which is the left. The shortcut is drawn left to right in both directions. Arabic counts have a form for one, for two, for three to ten and for eleven or more, so a batch of two reads with the dual and a batch of twelve with the singular noun after the number, as Arabic grammar asks. Numbers are written with Western digits in both languages.
+
+## API reference {/* #api */}
+
+### useUndoToast() {/* #api-hook */}
+
+`useUndoToast(options)` makes a controller and keeps it. It re-renders its component only when the set of hidden rows changes, never on the countdown, and it commits what is waiting when the component goes away, so a route change never loses a removal. The options are read on every render, so the latest `onCommit` and `onUndo` always run. `createUndoToast(options)` is the same without React.
+
+<PropsTable>
+
+| Option          | Type                       | Default   | Description                                                                                                       |
+| --------------- | -------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `duration`      | `number`                   | `6000`    | How long a removal can be undone, in ms. `Infinity` never runs out. `0` commits at once, with no toast.           |
+| `policy`        | `"batch" \| "replace"`     | `"batch"` | What a new removal does when another waits: join it, or commit it at once and start a toast of its own.           |
+| `onCommit`      | `(entries) => unknown`     | none      | Runs for the whole batch when the time is up. A rejection brings the rows back and the toast says so.             |
+| `onUndo`        | `(entries) => unknown`     | none      | Runs for the whole batch on Undo. It can return a Promise. A rejection keeps the rows removed and the toast open. |
+| `onRemove`      | `(entries) => void`        | none      | Runs as each removal is made, for an optimistic update. Pair it with `onUndo`.                                    |
+| `onCommitError` | `(error, entries) => void` | none      | Runs after a commit that failed.                                                                                  |
+| `onUndoError`   | `(error, entries) => void` | none      | Runs after an undo that failed.                                                                                   |
+| `flushOnLeave`  | `boolean`                  | `true`    | Whether the batch is committed on `pagehide`, when the page is left.                                              |
+
+</PropsTable>
+
+### The controller {/* #api-controller */}
+
+<PropsTable>
+
+| Member                             | Description                                                                                                                                                                                                             |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `push(entry \| entries)`           | Hides one or more rows and starts, or refills, the window. An entry is `{ key, item, kind?, index?, onCommit?, onUndo? }`; `kind` is `"delete"` unless it says `"archive"`, `"move"`, `"remove"` or a word of your own. |
+| `isPending(key)`                   | Whether a row is hidden: waiting in the window, or committed and not yet settled. Filter your list with it.                                                                                                             |
+| `pendingKeys()`                    | The keys of the rows that are hidden now.                                                                                                                                                                               |
+| `undo()`                           | Runs the undo handlers and shows the rows. Resolves to whether it worked.                                                                                                                                               |
+| `commit()`                         | Keeps the removal now. Resolves when the handlers settle.                                                                                                                                                               |
+| `pause(reason)` / `resume(reason)` | Holds the countdown for a reason of your own, and lets it go on with what was left once every reason has let go.                                                                                                        |
+| `retry()` / `dismiss()`            | Puts a failed batch back in the window, or clears a face that has nothing left to do.                                                                                                                                   |
+| `remaining()`                      | The time left in the window, in ms.                                                                                                                                                                                     |
+| `attach(target?)`                  | Listens on the window: a hidden page or an inactive window holds the countdown, and leaving the page commits. `useUndoToast` does it.                                                                                   |
+| `getState()` / `subscribe()`       | The state for your own view: `phase`, `entries`, `duration`, `paused`, `error` and `generation`.                                                                                                                        |
+
+</PropsTable>
+
+A row that is pushed twice counts once. Entries of the same batch can carry their own `onCommit` and `onUndo`, which run beside the controller's.
+
+### UndoToaster {/* #api-toaster */}
+
+<PropsTable>
+
+| Prop           | Type                                 | Default           | Description                                                                                     |
+| -------------- | ------------------------------------ | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `controller`   | `UndoToastController`                | the shared one    | The queue it shows.                                                                             |
+| `indicator`    | `"ring" \| "bar" \| "none"`          | `"ring"`          | The countdown you can see: a ring with the seconds in it, or a bar along the foot of the toast. |
+| `undoShortcut` | `string \| false`                    | `"mod+z"`         | The key that undoes while the toast shows, drawn on the button. `false` turns it off.           |
+| `closeButton`  | `boolean`                            | `false`           | A close button, which keeps the removal and closes the toast. Escape and a swipe do the same.   |
+| `noun`         | `(n: number) => string`              | the library's     | What the things are called, counted in your words: `(n) => n === 1 ? "a file" : n + " files"`.  |
+| `message`      | `(entries) => string`                | the library's     | The whole sentence for a batch, in place of "3 items deleted".                                  |
+| `position`     | `"top-start" \| ... \| "bottom-end"` | `"bottom-center"` | Where it sits. Start and end follow the page direction.                                         |
+| `variant`      | `"default" \| "tinted"`              | `"default"`       | As on `Toaster`.                                                                                |
+| `shortcut`     | `string \| null`                     | `"F6"`            | The key that moves focus into the region and back. `null` turns it off.                         |
+
+</PropsTable>
+
+The rest are those of `ToastRegion`. The toast has `data-slot="undo-toast"` with `data-phase` (`counting`, `undoing`, `undone` or `failed`), and `data-paused` while the countdown is held. The countdown is the custom property `--ok-undo-toast-remaining`, from 1 down to 0, on that element.
+
+| Token                       | Default                    | What it is                                                                        |
+| --------------------------- | -------------------------- | --------------------------------------------------------------------------------- |
+| `--ok-undo-toast-remaining` | `1` to `0`                 | The fraction of the window left, set while it runs.                               |
+| `--ok-undo-toast-face`      | `var(--ok-control-sm)`     | The box of the ring, and of the icon that replaces it: the height of the Button.  |
+| `--ok-undo-toast-bar`       | `var(--ok-space-stack-xs)` | How thick the bar along the foot of the toast is: a Meter's thin track.           |
+| `--ok-fill-2`               | a wash of the text color   | The track of the ring and of the bar, as a Meter's track.                         |
+| `--primary`                 | the theme's                | The part of the ring and of the bar that is left, as a Meter's fill.              |
+| `--ok-surface-float`        | the popover color          | The surface of the toast, which is a Toast: its edge, shadow and layer are there. |
+| `--ok-radius-surface`       | the theme's                | The radius of the toast.                                                          |
 
 ## FAQ {/* #faq */}
 

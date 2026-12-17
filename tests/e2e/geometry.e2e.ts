@@ -22,6 +22,7 @@ import {
   layerItems,
   type LayerLocale,
 } from "../../app/lab/geometry/layers/examples";
+import { COPY } from "../../app/lab/geometry/toasts/copy";
 import { open, textInkOffsets } from "./helpers";
 
 // The size ladders, measured on /lab/geometry before components move to them: control heights against
@@ -972,5 +973,289 @@ test.describe("the popup surfaces", () => {
       );
       expect(drOrdered.at(-1)!.text, "drawer main action is last").toBe("Apply");
     });
+  }
+});
+
+// The toasts, on `/lab/geometry/toasts`. A toast is the overlay level: the float surface under exactly
+// `shadow-lg`, with the overlay hairline (`--ok-edge-overlay`, a visible one only in dark) and no shadow
+// inside it. Each toast in a stack is on the toast layer less its place (`--ok-z-toast` - index), and one
+// behind the newest steps back by a fill, so it is not the front's fill. The row is centered: the icon,
+// the words and the buttons share the middle of the toast, a button is `--ok-control-sm` high, and the
+// main action is last in reading order whatever the direction. The undo toast is the same toast, with the
+// countdown drawn in the colors of a Meter.
+const TOASTS_PATH = "/lab/geometry/toasts";
+
+type ToastMeasure = {
+  text: string;
+  shadow: string;
+  fill: string;
+  edge: string;
+  edgeWidth: string;
+  zIndex: string;
+  height: number;
+  layoutHeight: number;
+  middle: number;
+  pad: string;
+  scale: string;
+  step: string;
+  inner: string[];
+  parts: { name: string; middle: number; height: number; width: number; left: number }[];
+};
+
+// What a probe says `shadow-lg`, the surfaces, the overlay edge, the layers and the fill steps are.
+async function readToastScale(page: Page) {
+  return page.evaluate(() => {
+    const probe = (
+      init: (node: HTMLElement) => void,
+      read: (style: CSSStyleDeclaration) => string,
+    ) => {
+      const node = document.createElement("div");
+      init(node);
+      document.body.append(node);
+      const value = read(getComputedStyle(node));
+      node.remove();
+      return value;
+    };
+    const color = (token: string) =>
+      probe(
+        (node) => (node.style.color = `var(${token})`),
+        (style) => style.color,
+      );
+    return {
+      lg: probe(
+        (node) => node.classList.add("shadow-lg"),
+        (style) => style.boxShadow,
+      ),
+      float: probe(
+        (node) => (node.style.backgroundColor = "var(--ok-surface-float)"),
+        (style) => style.backgroundColor,
+      ),
+      edge: color("--ok-edge-overlay"),
+      fill2: color("--ok-fill-2"),
+      primary: color("--primary"),
+      z: Number(
+        probe(
+          (node) => (node.style.zIndex = "var(--ok-z-toast)"),
+          (style) => style.zIndex,
+        ),
+      ),
+      control: probe(
+        (node) => (node.style.height = "var(--ok-control-sm)"),
+        (style) => style.height,
+      ),
+    };
+  });
+}
+
+const toastOf = (page: Page, text: string) =>
+  page.locator("[data-slot=toast]", { hasText: text }).first();
+
+const toastMeasure = (locator: Locator): Promise<ToastMeasure> =>
+  locator.evaluate((node): ToastMeasure => {
+    const style = getComputedStyle(node);
+    const rect = node.getBoundingClientRect();
+    const after = getComputedStyle(node, "::after").backgroundColor;
+    const part = (child: Element, name: string) => {
+      const box = child.getBoundingClientRect();
+      return {
+        name,
+        middle: box.top + box.height / 2,
+        height: box.height,
+        width: box.width,
+        left: box.left,
+      };
+    };
+    const parts: ToastMeasure["parts"] = [];
+    const icon = node.querySelector("[data-slot=toast-icon]");
+    if (icon) parts.push(part(icon, "icon"));
+    const words = node.querySelector("[data-slot=toast-title]")?.parentElement;
+    if (words) parts.push(part(words, "words"));
+    for (const button of node.querySelectorAll("button, a[href]")) {
+      parts.push(
+        part(button, `button:${button.getAttribute("aria-label") ?? button.textContent?.trim()}`),
+      );
+    }
+    return {
+      text: node.textContent?.trim() ?? "",
+      shadow: style.boxShadow,
+      fill: style.backgroundColor,
+      edge: style.borderTopColor,
+      edgeWidth: style.borderTopWidth,
+      zIndex: style.zIndex,
+      height: rect.height,
+      layoutHeight: (node as HTMLElement).offsetHeight,
+      middle: rect.top + rect.height / 2,
+      pad: `${style.paddingTop}/${style.paddingLeft}`,
+      scale: style.scale,
+      step: after,
+      inner: [...node.querySelectorAll("*")]
+        .filter((child) => child.checkVisibility() && getComputedStyle(child).boxShadow !== "none")
+        .map((child) => `${child.tagName.toLowerCase()}[${child.getAttribute("data-slot") ?? ""}]`),
+      parts,
+    };
+  });
+
+const LANGS = [
+  { lang: "en", query: "", copy: COPY.en },
+  { lang: "ar", query: "?lang=ar", copy: COPY.ar },
+] as const;
+
+test.describe("the toasts", () => {
+  for (const { theme, dir } of MODES) {
+    for (const { lang, query, copy } of LANGS) {
+      // The Arabic page is right to left by itself: it is read in both themes, once.
+      if (lang === "ar" && dir === "ltr") continue;
+      test(`${theme}, ${dir}, ${lang}`, async ({ page }) => {
+        test.setTimeout(120_000);
+        await openPage(page, `${TOASTS_PATH}${query}`, theme, dir);
+        const scale = await readToastScale(page);
+        await expect(page.locator("[data-slot=toast]")).toHaveCount(8);
+        // The stack finishes sliding in.
+        await page.waitForTimeout(600);
+        expect(scale.lg).not.toBe("none");
+        expect(scale.z).toBe(60);
+
+        // The open stack: four toasts, front first, each in full.
+        const open = [
+          { text: copy.action, buttons: [copy.undo, copy.close], index: 0 },
+          { text: copy.two, buttons: [copy.dismiss, copy.view, copy.close], index: 1 },
+          { text: copy.error, buttons: [copy.close], index: 2 },
+          { text: copy.title, buttons: [], index: 3 },
+        ];
+        const measured: Record<string, ToastMeasure> = {};
+        for (const { text, buttons, index } of open) {
+          const one = await toastMeasure(toastOf(page, text));
+          measured[text] = one;
+          // The surface of the overlay level, and nothing inside it casts a shadow.
+          expect(one.shadow, `${text}: shadow`).toBe(scale.lg);
+          expect(one.fill, `${text}: fill`).toBe(scale.float);
+          expect(one.edge, `${text}: edge`).toBe(scale.edge);
+          expect(one.edgeWidth, `${text}: edge width`).toBe("1px");
+          expect(one.inner, `${text}: inner shadows`).toEqual([]);
+          expect(one.zIndex, `${text}: layer`).toBe(String(scale.z - index));
+          expect(one.step, `${text}: no step back in front`).toBe("rgba(0, 0, 0, 0)");
+          expect(one.pad, `${text}: padding`).toBe("12px/12px");
+
+          // The row is centered: the icon, the words and every button share the middle of the toast.
+          for (const part of one.parts) {
+            expect(
+              Math.abs(part.middle - one.middle),
+              `${text}: ${part.name} is centered`,
+            ).toBeLessThan(0.5);
+          }
+          // The buttons are `sm` on the control ladder: the text ones and the close one alike.
+          const rows = one.parts.filter((part) => part.name.startsWith("button:"));
+          expect(
+            rows.map((part) => part.name.slice(7)),
+            `${text}: buttons`,
+          ).toEqual(buttons);
+          for (const row of rows) {
+            expect(`${row.height}px`, `${text}: ${row.name} height`).toBe(scale.control);
+          }
+          const close = rows.find((row) => row.name === `button:${copy.close}`);
+          if (close) expect(close.width, `${text}: close is square`).toBe(close.height);
+          // The toast is as high as its tallest part and its padding and edge.
+          const tallest = Math.max(...one.parts.map((part) => part.height));
+          expect(one.height, `${text}: height`).toBeCloseTo(tallest + 24 + 2, 0);
+        }
+
+        // The main action is last in reading order, so it is the nearer to the end of the row in both
+        // directions, and the close button, which is not an action, follows it.
+        const two = measured[copy.two]!.parts.filter((part) => part.name.startsWith("button:"));
+        const reading = [...two].sort((a, b) =>
+          dir === "rtl" ? b.left - a.left : a.left - b.left,
+        );
+        expect(reading.map((part) => part.name.slice(7))).toEqual([
+          copy.dismiss,
+          copy.view,
+          copy.close,
+        ]);
+        // The icon is at the start of the row and the buttons at the end.
+        const icon = measured[copy.two]!.parts.find((part) => part.name === "icon")!;
+        expect(dir === "rtl" ? icon.left > two[0]!.left : icon.left < two[0]!.left).toBe(true);
+
+        // The text is the `sm` step.
+        const title = await toastOf(page, copy.action)
+          .locator("[data-slot=toast-title]")
+          .evaluate((node) => {
+            const style = getComputedStyle(node);
+            return { size: style.fontSize, weight: style.fontWeight, leading: style.lineHeight };
+          });
+        expect(title.size).toBe("14px");
+        expect(title.weight).toBe("500");
+        // The line height is the step's, and the taller Arabic one in Arabic.
+        expect(title.leading).toBe(lang === "ar" ? "24.5px" : "20px");
+
+        // The closed stack: the newest in front and two behind it, one layer apart.
+        const stack = [
+          await toastMeasure(toastOf(page, copy.third)),
+          await toastMeasure(toastOf(page, copy.second)),
+          await toastMeasure(toastOf(page, copy.first)),
+        ];
+        stack.forEach((one, index) => {
+          expect(one.shadow, `stack ${index}: shadow`).toBe(scale.lg);
+          expect(one.fill, `stack ${index}: fill`).toBe(scale.float);
+          expect(one.zIndex, `stack ${index}: layer`).toBe(String(scale.z - index));
+          expect(one.layoutHeight, `stack ${index}: height`).toBe(stack[0]!.layoutHeight);
+          expect(one.scale, `stack ${index}: scale`).toBe(String(1 - index * 0.05));
+        });
+        // A toast behind steps back by a fill step; the one in front has none.
+        expect(stack[0]!.step).toBe("rgba(0, 0, 0, 0)");
+        expect(stack[1]!.step).not.toBe("rgba(0, 0, 0, 0)");
+        expect(stack[2]!.step).toBe(stack[1]!.step);
+
+        // Where the regions sit: `start` and `end` are the logical edges, 16px (`--ok-space-inset-md`)
+        // from the page, and a centered one is in the middle, whichever way the page reads.
+        const wide = await page.evaluate(() => document.documentElement.clientWidth);
+        const edges = async (locator: Locator) => {
+          const box = (await locator.boundingBox())!;
+          return {
+            start: dir === "rtl" ? wide - (box.x + box.width) : box.x,
+            end: dir === "rtl" ? box.x : wide - (box.x + box.width),
+            center: box.x + box.width / 2,
+          };
+        };
+        expect((await edges(toastOf(page, copy.action))).start, "a start region").toBeCloseTo(
+          16,
+          0,
+        );
+        expect((await edges(toastOf(page, copy.third))).end, "an end region").toBeCloseTo(16, 0);
+        expect(
+          (await edges(page.locator("[data-slot=toast]:has([data-slot=undo-toast])"))).center,
+          "a centered region is in the middle",
+        ).toBeCloseTo(wide / 2, 0);
+
+        // The undo toast: the same toast, with the countdown ring in the colors of a Meter.
+        const undo = page.locator("[data-slot=toast]:has([data-slot=undo-toast])");
+        await expect(undo.locator("[data-slot=undo-toast-ring]")).toBeVisible();
+        const one = await toastMeasure(undo);
+        expect(one.shadow, "undo toast: shadow").toBe(scale.lg);
+        expect(one.fill, "undo toast: fill").toBe(scale.float);
+        expect(one.edge, "undo toast: edge").toBe(scale.edge);
+        expect(one.zIndex, "undo toast: layer").toBe(String(scale.z));
+        expect(one.inner, "undo toast: inner shadows").toEqual([]);
+        for (const part of one.parts) {
+          expect(
+            Math.abs(part.middle - one.middle),
+            `undo toast: ${part.name} is centered`,
+          ).toBeLessThan(0.5);
+        }
+        const ring = one.parts.find((part) => part.name === "icon")!;
+        expect(`${ring.height}px`, "the ring is as high as a button").toBe(scale.control);
+        expect(ring.width).toBe(ring.height);
+        const undoButton = one.parts.find((part) => part.name.startsWith("button:"))!;
+        expect(`${undoButton.height}px`).toBe(scale.control);
+        const strokes = await undo
+          .locator("[data-slot=undo-toast-ring] circle")
+          .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).stroke));
+        expect(strokes, "the ring's track and fill are a Meter's").toEqual([
+          scale.fill2,
+          scale.primary,
+        ]);
+        console.log(
+          `toasts ${theme}/${dir}/${lang} title-only ${measured[copy.title]!.height} action ${measured[copy.action]!.height} description ${measured[copy.error]!.height} description+buttons ${measured[copy.two]!.height} stack ${stack[0]!.height} undo ${one.height}`,
+        );
+      });
+    }
   }
 });
