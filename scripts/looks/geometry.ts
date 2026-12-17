@@ -241,7 +241,8 @@ export function readSamples(mode: string): SampleGeometry[] {
 /**
  * Which rows a list draws, as the page sees them once it is open. A popup is in the top layer, so a
  * Menu's items and a Trigger menu's are found there, and a Command, which is in the page, by its own
- * list: its rows are not the options of the others. A field not named here draws options.
+ * list: its rows are not the options of the others, though they carry the same role. A field not named
+ * here draws options.
  */
 const ROW_SELECTORS: Record<string, string> = {
   menu: "[data-slot=menu-content] [role^=menuitem]",
@@ -257,7 +258,7 @@ const ROW_SELECTORS: Record<string, string> = {
 async function openList(page: Page, list: Locator, component: string) {
   const own = ROW_SELECTORS[component];
   const rowsOf = (component === "command" ? list : page)
-    .locator(own ?? "[role=option]")
+    .locator(own ?? "[role=option]:not([data-slot=command-item])")
     .filter({ visible: true });
   if (component === "command") {
     // Open from the start.
@@ -340,11 +341,14 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
       };
     }, token);
     rows.push({ mode, lang, component, size, ...measured });
-    await page.keyboard.press("Escape");
-    await rowsOf
-      .first()
-      .waitFor({ state: "hidden", timeout: 3000 })
-      .catch(() => {});
+    // A Command stays on the page: there is no popup to wait for.
+    if (component !== "command") {
+      await page.keyboard.press("Escape");
+      await rowsOf
+        .first()
+        .waitFor({ state: "hidden", timeout: 3000 })
+        .catch(() => {});
+    }
     await page.mouse.move(0, 0);
   }
   return rows;

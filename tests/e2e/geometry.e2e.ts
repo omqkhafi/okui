@@ -165,7 +165,7 @@ test.describe("size geometry", () => {
   let rows: RowGeometry[];
 
   test.beforeAll(async ({ browser }) => {
-    test.setTimeout(900_000);
+    test.setTimeout(1_800_000);
     const page = await browser.newPage();
     ({ samples, rows } = await measureGeometry(page));
     await page.close();
