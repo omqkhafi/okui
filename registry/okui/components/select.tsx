@@ -596,7 +596,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
                   value={item}
                   className={cn(CHIP, chip.height, chip.text)}
                 >
-                  <span className="truncate">{value.labels[index]}</span>
+                  <span className="ok-text truncate">{value.labels[index]}</span>
                   {disabled || readOnly ? null : (
                     <ComboboxChipRemove
                       aria-label={messages.removeChip.replace("{label}", value.labels[index] ?? "")}

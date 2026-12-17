@@ -208,7 +208,9 @@ describe("foundation tokens", () => {
   });
 
   test("font role tokens carry a system-ui fallback", () => {
-    expect(tokens["--ok-font-sans"]).toContain("system-ui");
+    expect(tokens["--ok-font-fallback"]).toContain("system-ui");
+    expect(tokens["--ok-font-latin"]).toBe('"Estedad", var(--ok-font-fallback)');
+    expect(tokens["--ok-font-sans"]).toBe("var(--ok-font-latin)");
     expect(tokens["--ok-font-heading"]).toBeDefined();
   });
 

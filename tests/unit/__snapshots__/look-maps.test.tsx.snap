@@ -996,35 +996,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-xs)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-xs-px)] [--ok-date-input-icon:var(--ok-control-xs-icon)] h-(--ok-control-xs) gap-(--ok-control-xs-gap) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "9afd448f98570127",
+    "hash": "03c3bba03ef35926",
   },
   "bare/flat": {
-    "hash": "9afd448f98570127",
+    "hash": "03c3bba03ef35926",
   },
   "bare/raised": {
-    "hash": "9afd448f98570127",
+    "hash": "03c3bba03ef35926",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-xs)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-xs-px)] [--ok-date-input-icon:var(--ok-control-xs-icon)] h-(--ok-control-xs) gap-(--ok-control-xs-gap) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) px-(--ok-control-xs-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "a4b337e8073f077d",
+    "hash": "d7ecac70051c2414",
   },
   "outline/flat": {
-    "hash": "a4b337e8073f077d",
+    "hash": "d7ecac70051c2414",
   },
   "outline/raised": {
-    "hash": "a4b337e8073f077d",
+    "hash": "d7ecac70051c2414",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-xs)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-xs-px)] [--ok-date-input-icon:var(--ok-control-xs-icon)] h-(--ok-control-xs) gap-(--ok-control-xs-gap) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) px-(--ok-control-xs-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "a4b337e8073f077d",
+    "hash": "d7ecac70051c2414",
   },
   "soft/flat": {
-    "hash": "a4b337e8073f077d",
+    "hash": "d7ecac70051c2414",
   },
   "soft/raised": {
-    "hash": "a4b337e8073f077d",
+    "hash": "d7ecac70051c2414",
   },
 }
 `;
@@ -1034,35 +1034,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-sm)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-sm-px)] [--ok-date-input-icon:var(--ok-control-sm-icon)] h-(--ok-control-sm) gap-(--ok-control-sm-gap) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "0937f47ef7a6de99",
+    "hash": "a84cb683de14b52d",
   },
   "bare/flat": {
-    "hash": "0937f47ef7a6de99",
+    "hash": "a84cb683de14b52d",
   },
   "bare/raised": {
-    "hash": "0937f47ef7a6de99",
+    "hash": "a84cb683de14b52d",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-sm)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-sm-px)] [--ok-date-input-icon:var(--ok-control-sm-icon)] h-(--ok-control-sm) gap-(--ok-control-sm-gap) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) px-(--ok-control-sm-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "b4df9dc49c44873a",
+    "hash": "254a22efe800e827",
   },
   "outline/flat": {
-    "hash": "b4df9dc49c44873a",
+    "hash": "254a22efe800e827",
   },
   "outline/raised": {
-    "hash": "b4df9dc49c44873a",
+    "hash": "254a22efe800e827",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-sm)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-sm-px)] [--ok-date-input-icon:var(--ok-control-sm-icon)] h-(--ok-control-sm) gap-(--ok-control-sm-gap) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) px-(--ok-control-sm-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "b4df9dc49c44873a",
+    "hash": "254a22efe800e827",
   },
   "soft/flat": {
-    "hash": "b4df9dc49c44873a",
+    "hash": "254a22efe800e827",
   },
   "soft/raised": {
-    "hash": "b4df9dc49c44873a",
+    "hash": "254a22efe800e827",
   },
 }
 `;
@@ -1072,35 +1072,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "2fbc32e05cb53c00",
+    "hash": "8c13157122df43e8",
   },
   "bare/flat": {
-    "hash": "2fbc32e05cb53c00",
+    "hash": "8c13157122df43e8",
   },
   "bare/raised": {
-    "hash": "2fbc32e05cb53c00",
+    "hash": "8c13157122df43e8",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "outline/flat": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "outline/raised": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "soft/flat": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "soft/raised": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
 }
 `;
@@ -1110,35 +1110,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-lg)] [--ok-date-input-button:var(--ok-control-sm)] [--ok-date-input-px:var(--ok-control-lg-px)] [--ok-date-input-icon:var(--ok-control-lg-icon)] h-(--ok-control-lg) gap-(--ok-control-lg-gap) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "de2867abc1b84e72",
+    "hash": "7182d09933edb0c8",
   },
   "bare/flat": {
-    "hash": "de2867abc1b84e72",
+    "hash": "7182d09933edb0c8",
   },
   "bare/raised": {
-    "hash": "de2867abc1b84e72",
+    "hash": "7182d09933edb0c8",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-lg)] [--ok-date-input-button:var(--ok-control-sm)] [--ok-date-input-px:var(--ok-control-lg-px)] [--ok-date-input-icon:var(--ok-control-lg-icon)] h-(--ok-control-lg) gap-(--ok-control-lg-gap) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) px-(--ok-control-lg-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "317c2b2ebe19ffcd",
+    "hash": "21ceeaca0800bf8c",
   },
   "outline/flat": {
-    "hash": "317c2b2ebe19ffcd",
+    "hash": "21ceeaca0800bf8c",
   },
   "outline/raised": {
-    "hash": "317c2b2ebe19ffcd",
+    "hash": "21ceeaca0800bf8c",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-lg)] [--ok-date-input-button:var(--ok-control-sm)] [--ok-date-input-px:var(--ok-control-lg-px)] [--ok-date-input-icon:var(--ok-control-lg-icon)] h-(--ok-control-lg) gap-(--ok-control-lg-gap) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) px-(--ok-control-lg-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "317c2b2ebe19ffcd",
+    "hash": "21ceeaca0800bf8c",
   },
   "soft/flat": {
-    "hash": "317c2b2ebe19ffcd",
+    "hash": "21ceeaca0800bf8c",
   },
   "soft/raised": {
-    "hash": "317c2b2ebe19ffcd",
+    "hash": "21ceeaca0800bf8c",
   },
 }
 `;
@@ -1148,35 +1148,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-xl)] [--ok-date-input-button:var(--ok-control-md)] [--ok-date-input-px:var(--ok-control-xl-px)] [--ok-date-input-icon:var(--ok-control-xl-icon)] h-(--ok-control-xl) gap-(--ok-control-xl-gap) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "550c23e0326b1e2a",
+    "hash": "4c682cdc692fce5a",
   },
   "bare/flat": {
-    "hash": "550c23e0326b1e2a",
+    "hash": "4c682cdc692fce5a",
   },
   "bare/raised": {
-    "hash": "550c23e0326b1e2a",
+    "hash": "4c682cdc692fce5a",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-xl)] [--ok-date-input-button:var(--ok-control-md)] [--ok-date-input-px:var(--ok-control-xl-px)] [--ok-date-input-icon:var(--ok-control-xl-icon)] h-(--ok-control-xl) gap-(--ok-control-xl-gap) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) px-(--ok-control-xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "6ae6470fe271a294",
+    "hash": "724084330721eb60",
   },
   "outline/flat": {
-    "hash": "6ae6470fe271a294",
+    "hash": "724084330721eb60",
   },
   "outline/raised": {
-    "hash": "6ae6470fe271a294",
+    "hash": "724084330721eb60",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-xl)] [--ok-date-input-button:var(--ok-control-md)] [--ok-date-input-px:var(--ok-control-xl-px)] [--ok-date-input-icon:var(--ok-control-xl-icon)] h-(--ok-control-xl) gap-(--ok-control-xl-gap) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) px-(--ok-control-xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "6ae6470fe271a294",
+    "hash": "724084330721eb60",
   },
   "soft/flat": {
-    "hash": "6ae6470fe271a294",
+    "hash": "724084330721eb60",
   },
   "soft/raised": {
-    "hash": "6ae6470fe271a294",
+    "hash": "724084330721eb60",
   },
 }
 `;
@@ -1186,35 +1186,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-2xl)] [--ok-date-input-button:var(--ok-control-lg)] [--ok-date-input-px:var(--ok-control-2xl-px)] [--ok-date-input-icon:var(--ok-control-2xl-icon)] h-(--ok-control-2xl) gap-(--ok-control-2xl-gap) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "2b18c0ac3ed608ac",
+    "hash": "00c0ae8b0fc5f203",
   },
   "bare/flat": {
-    "hash": "2b18c0ac3ed608ac",
+    "hash": "00c0ae8b0fc5f203",
   },
   "bare/raised": {
-    "hash": "2b18c0ac3ed608ac",
+    "hash": "00c0ae8b0fc5f203",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-2xl)] [--ok-date-input-button:var(--ok-control-lg)] [--ok-date-input-px:var(--ok-control-2xl-px)] [--ok-date-input-icon:var(--ok-control-2xl-icon)] h-(--ok-control-2xl) gap-(--ok-control-2xl-gap) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) px-(--ok-control-2xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "4c3c359e24f95854",
+    "hash": "29e69714ea4144a4",
   },
   "outline/flat": {
-    "hash": "4c3c359e24f95854",
+    "hash": "29e69714ea4144a4",
   },
   "outline/raised": {
-    "hash": "4c3c359e24f95854",
+    "hash": "29e69714ea4144a4",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-2xl)] [--ok-date-input-button:var(--ok-control-lg)] [--ok-date-input-px:var(--ok-control-2xl-px)] [--ok-date-input-icon:var(--ok-control-2xl-icon)] h-(--ok-control-2xl) gap-(--ok-control-2xl-gap) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) px-(--ok-control-2xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "4c3c359e24f95854",
+    "hash": "29e69714ea4144a4",
   },
   "soft/flat": {
-    "hash": "4c3c359e24f95854",
+    "hash": "29e69714ea4144a4",
   },
   "soft/raised": {
-    "hash": "4c3c359e24f95854",
+    "hash": "29e69714ea4144a4",
   },
 }
 `;
@@ -1224,35 +1224,35 @@ exports[`every look map renders the same classes in each look, size and depth ti
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-fit",
     "classes": 8,
-    "hash": "2fbc32e05cb53c00",
+    "hash": "8c13157122df43e8",
   },
   "bare/flat": {
-    "hash": "2fbc32e05cb53c00",
+    "hash": "8c13157122df43e8",
   },
   "bare/raised": {
-    "hash": "2fbc32e05cb53c00",
+    "hash": "8c13157122df43e8",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "outline/flat": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "outline/raised": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none relative inline-flex min-w-0 items-center data-disabled:pointer-events-none [--ok-date-input-field:var(--ok-control-md)] [--ok-date-input-button:var(--ok-control-xs)] [--ok-date-input-px:var(--ok-control-md-px)] [--ok-date-input-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-fit",
     "classes": 8,
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "soft/flat": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
   "soft/raised": {
-    "hash": "046ed3cb18370f3f",
+    "hash": "6fa92b8cb0cff6d9",
   },
 }
 `;
@@ -1262,35 +1262,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-xs)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-xs-px)] [--ok-date-picker-icon:var(--ok-control-xs-icon)] h-(--ok-control-xs) gap-(--ok-control-xs-gap) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 12,
-    "hash": "59944832862c466a",
+    "hash": "478a74bfd8f0c701",
   },
   "bare/flat": {
-    "hash": "59944832862c466a",
+    "hash": "478a74bfd8f0c701",
   },
   "bare/raised": {
-    "hash": "59944832862c466a",
+    "hash": "478a74bfd8f0c701",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-xs)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-xs-px)] [--ok-date-picker-icon:var(--ok-control-xs-icon)] h-(--ok-control-xs) gap-(--ok-control-xs-gap) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) px-(--ok-control-xs-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "d7b1683f40bdbab3",
+    "hash": "d2e5b417d7e3b3c6",
   },
   "outline/flat": {
-    "hash": "d7b1683f40bdbab3",
+    "hash": "d2e5b417d7e3b3c6",
   },
   "outline/raised": {
-    "hash": "d7b1683f40bdbab3",
+    "hash": "d2e5b417d7e3b3c6",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-xs)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-xs-px)] [--ok-date-picker-icon:var(--ok-control-xs-icon)] h-(--ok-control-xs) gap-(--ok-control-xs-gap) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) px-(--ok-control-xs-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "d7b1683f40bdbab3",
+    "hash": "d2e5b417d7e3b3c6",
   },
   "soft/flat": {
-    "hash": "d7b1683f40bdbab3",
+    "hash": "d2e5b417d7e3b3c6",
   },
   "soft/raised": {
-    "hash": "d7b1683f40bdbab3",
+    "hash": "d2e5b417d7e3b3c6",
   },
 }
 `;
@@ -1300,35 +1300,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-sm)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-sm-px)] [--ok-date-picker-icon:var(--ok-control-sm-icon)] h-(--ok-control-sm) gap-(--ok-control-sm-gap) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 12,
-    "hash": "3132025b837a3d99",
+    "hash": "73bb40354daa0568",
   },
   "bare/flat": {
-    "hash": "3132025b837a3d99",
+    "hash": "73bb40354daa0568",
   },
   "bare/raised": {
-    "hash": "3132025b837a3d99",
+    "hash": "73bb40354daa0568",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-sm)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-sm-px)] [--ok-date-picker-icon:var(--ok-control-sm-icon)] h-(--ok-control-sm) gap-(--ok-control-sm-gap) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) px-(--ok-control-sm-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "acdb477a7ae47be9",
+    "hash": "d3330d945360b0ba",
   },
   "outline/flat": {
-    "hash": "acdb477a7ae47be9",
+    "hash": "d3330d945360b0ba",
   },
   "outline/raised": {
-    "hash": "acdb477a7ae47be9",
+    "hash": "d3330d945360b0ba",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-sm)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-sm-px)] [--ok-date-picker-icon:var(--ok-control-sm-icon)] h-(--ok-control-sm) gap-(--ok-control-sm-gap) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) px-(--ok-control-sm-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "acdb477a7ae47be9",
+    "hash": "d3330d945360b0ba",
   },
   "soft/flat": {
-    "hash": "acdb477a7ae47be9",
+    "hash": "d3330d945360b0ba",
   },
   "soft/raised": {
-    "hash": "acdb477a7ae47be9",
+    "hash": "d3330d945360b0ba",
   },
 }
 `;
@@ -1338,35 +1338,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 12,
-    "hash": "35a1f05f67e0b6f5",
+    "hash": "96cff6bc82b80ebe",
   },
   "bare/flat": {
-    "hash": "35a1f05f67e0b6f5",
+    "hash": "96cff6bc82b80ebe",
   },
   "bare/raised": {
-    "hash": "35a1f05f67e0b6f5",
+    "hash": "96cff6bc82b80ebe",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "3f3cb805b0ce3d72",
+    "hash": "a35f29bc89ed5cc5",
   },
   "outline/flat": {
-    "hash": "3f3cb805b0ce3d72",
+    "hash": "a35f29bc89ed5cc5",
   },
   "outline/raised": {
-    "hash": "3f3cb805b0ce3d72",
+    "hash": "a35f29bc89ed5cc5",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "3f3cb805b0ce3d72",
+    "hash": "a35f29bc89ed5cc5",
   },
   "soft/flat": {
-    "hash": "3f3cb805b0ce3d72",
+    "hash": "a35f29bc89ed5cc5",
   },
   "soft/raised": {
-    "hash": "3f3cb805b0ce3d72",
+    "hash": "a35f29bc89ed5cc5",
   },
 }
 `;
@@ -1376,35 +1376,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-lg)] [--ok-date-picker-button:var(--ok-control-sm)] [--ok-date-picker-px:var(--ok-control-lg-px)] [--ok-date-picker-icon:var(--ok-control-lg-icon)] h-(--ok-control-lg) gap-(--ok-control-lg-gap) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 12,
-    "hash": "3238ef6f107b1ab0",
+    "hash": "a0c70b1e2cd9edab",
   },
   "bare/flat": {
-    "hash": "3238ef6f107b1ab0",
+    "hash": "a0c70b1e2cd9edab",
   },
   "bare/raised": {
-    "hash": "3238ef6f107b1ab0",
+    "hash": "a0c70b1e2cd9edab",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-lg)] [--ok-date-picker-button:var(--ok-control-sm)] [--ok-date-picker-px:var(--ok-control-lg-px)] [--ok-date-picker-icon:var(--ok-control-lg-icon)] h-(--ok-control-lg) gap-(--ok-control-lg-gap) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) px-(--ok-control-lg-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "c15f8ac2a0e28b90",
+    "hash": "9115f1055bd54854",
   },
   "outline/flat": {
-    "hash": "c15f8ac2a0e28b90",
+    "hash": "9115f1055bd54854",
   },
   "outline/raised": {
-    "hash": "c15f8ac2a0e28b90",
+    "hash": "9115f1055bd54854",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-lg)] [--ok-date-picker-button:var(--ok-control-sm)] [--ok-date-picker-px:var(--ok-control-lg-px)] [--ok-date-picker-icon:var(--ok-control-lg-icon)] h-(--ok-control-lg) gap-(--ok-control-lg-gap) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) px-(--ok-control-lg-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "c15f8ac2a0e28b90",
+    "hash": "9115f1055bd54854",
   },
   "soft/flat": {
-    "hash": "c15f8ac2a0e28b90",
+    "hash": "9115f1055bd54854",
   },
   "soft/raised": {
-    "hash": "c15f8ac2a0e28b90",
+    "hash": "9115f1055bd54854",
   },
 }
 `;
@@ -1414,35 +1414,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-xl)] [--ok-date-picker-button:var(--ok-control-md)] [--ok-date-picker-px:var(--ok-control-xl-px)] [--ok-date-picker-icon:var(--ok-control-xl-icon)] h-(--ok-control-xl) gap-(--ok-control-xl-gap) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 12,
-    "hash": "97d22f2544aca7f2",
+    "hash": "924249a227deee06",
   },
   "bare/flat": {
-    "hash": "97d22f2544aca7f2",
+    "hash": "924249a227deee06",
   },
   "bare/raised": {
-    "hash": "97d22f2544aca7f2",
+    "hash": "924249a227deee06",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-xl)] [--ok-date-picker-button:var(--ok-control-md)] [--ok-date-picker-px:var(--ok-control-xl-px)] [--ok-date-picker-icon:var(--ok-control-xl-icon)] h-(--ok-control-xl) gap-(--ok-control-xl-gap) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) px-(--ok-control-xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "61a68b6cb103ecb8",
+    "hash": "3e712f14e65b7842",
   },
   "outline/flat": {
-    "hash": "61a68b6cb103ecb8",
+    "hash": "3e712f14e65b7842",
   },
   "outline/raised": {
-    "hash": "61a68b6cb103ecb8",
+    "hash": "3e712f14e65b7842",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-xl)] [--ok-date-picker-button:var(--ok-control-md)] [--ok-date-picker-px:var(--ok-control-xl-px)] [--ok-date-picker-icon:var(--ok-control-xl-icon)] h-(--ok-control-xl) gap-(--ok-control-xl-gap) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) px-(--ok-control-xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "61a68b6cb103ecb8",
+    "hash": "3e712f14e65b7842",
   },
   "soft/flat": {
-    "hash": "61a68b6cb103ecb8",
+    "hash": "3e712f14e65b7842",
   },
   "soft/raised": {
-    "hash": "61a68b6cb103ecb8",
+    "hash": "3e712f14e65b7842",
   },
 }
 `;
@@ -1452,35 +1452,35 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-2xl)] [--ok-date-picker-button:var(--ok-control-lg)] [--ok-date-picker-px:var(--ok-control-2xl-px)] [--ok-date-picker-icon:var(--ok-control-2xl-icon)] h-(--ok-control-2xl) gap-(--ok-control-2xl-gap) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 12,
-    "hash": "2c1104cd1aacb0c1",
+    "hash": "e119a99c15560856",
   },
   "bare/flat": {
-    "hash": "2c1104cd1aacb0c1",
+    "hash": "e119a99c15560856",
   },
   "bare/raised": {
-    "hash": "2c1104cd1aacb0c1",
+    "hash": "e119a99c15560856",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-2xl)] [--ok-date-picker-button:var(--ok-control-lg)] [--ok-date-picker-px:var(--ok-control-2xl-px)] [--ok-date-picker-icon:var(--ok-control-2xl-icon)] h-(--ok-control-2xl) gap-(--ok-control-2xl-gap) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) px-(--ok-control-2xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "c4b312d39aeaa5bd",
+    "hash": "5548397fee7653c9",
   },
   "outline/flat": {
-    "hash": "c4b312d39aeaa5bd",
+    "hash": "5548397fee7653c9",
   },
   "outline/raised": {
-    "hash": "c4b312d39aeaa5bd",
+    "hash": "5548397fee7653c9",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-2xl)] [--ok-date-picker-button:var(--ok-control-lg)] [--ok-date-picker-px:var(--ok-control-2xl-px)] [--ok-date-picker-icon:var(--ok-control-2xl-icon)] h-(--ok-control-2xl) gap-(--ok-control-2xl-gap) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) px-(--ok-control-2xl-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 12,
-    "hash": "c4b312d39aeaa5bd",
+    "hash": "5548397fee7653c9",
   },
   "soft/flat": {
-    "hash": "c4b312d39aeaa5bd",
+    "hash": "5548397fee7653c9",
   },
   "soft/raised": {
-    "hash": "c4b312d39aeaa5bd",
+    "hash": "5548397fee7653c9",
   },
 }
 `;
@@ -1490,38 +1490,38 @@ exports[`every look map renders the same classes in each look, size and depth da
   "bare/default": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 80,
-    "hash": "2a40dd885f10a41e",
+    "hash": "ea546d2703eb6e02",
     "popup": "group/popup ok-popup ok-text z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto whitespace-normal text-popover-foreground data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border data-[presentation=sheet]:border-(--ok-edge-overlay) data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "bare/flat": {
-    "hash": "2a40dd885f10a41e",
+    "hash": "ea546d2703eb6e02",
   },
   "bare/raised": {
-    "hash": "2a40dd885f10a41e",
+    "hash": "ea546d2703eb6e02",
   },
   "outline/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 80,
-    "hash": "dc3f128e6c9eafe4",
+    "hash": "17ff46607b9dead5",
     "popup": "group/popup ok-popup ok-text z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto whitespace-normal text-popover-foreground data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border data-[presentation=sheet]:border-(--ok-edge-overlay) data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "outline/flat": {
-    "hash": "dc3f128e6c9eafe4",
+    "hash": "17ff46607b9dead5",
   },
   "outline/raised": {
-    "hash": "dc3f128e6c9eafe4",
+    "hash": "17ff46607b9dead5",
   },
   "soft/default": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 80,
-    "hash": "dc3f128e6c9eafe4",
+    "hash": "17ff46607b9dead5",
     "popup": "group/popup ok-popup ok-text z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto whitespace-normal text-popover-foreground data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border data-[presentation=sheet]:border-(--ok-edge-overlay) data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "soft/flat": {
-    "hash": "dc3f128e6c9eafe4",
+    "hash": "17ff46607b9dead5",
   },
   "soft/raised": {
-    "hash": "dc3f128e6c9eafe4",
+    "hash": "17ff46607b9dead5",
   },
 }
 `;
@@ -1759,35 +1759,35 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "bare/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "1f10d026d0702811",
+    "hash": "545a2be5fee9e682",
   },
   "bare/flat": {
-    "hash": "1f10d026d0702811",
+    "hash": "545a2be5fee9e682",
   },
   "bare/raised": {
-    "hash": "1f10d026d0702811",
+    "hash": "545a2be5fee9e682",
   },
   "outline/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "5a6028ee8ab80c9a",
+    "hash": "5b51192070e08a88",
   },
   "outline/flat": {
-    "hash": "5a6028ee8ab80c9a",
+    "hash": "5b51192070e08a88",
   },
   "outline/raised": {
-    "hash": "5a6028ee8ab80c9a",
+    "hash": "5b51192070e08a88",
   },
   "soft/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "5a6028ee8ab80c9a",
+    "hash": "5b51192070e08a88",
   },
   "soft/flat": {
-    "hash": "5a6028ee8ab80c9a",
+    "hash": "5b51192070e08a88",
   },
   "soft/raised": {
-    "hash": "5a6028ee8ab80c9a",
+    "hash": "5b51192070e08a88",
   },
 }
 `;
@@ -1797,35 +1797,35 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "bare/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "6198bb8d8a88144d",
+    "hash": "4f749115c3d36f56",
   },
   "bare/flat": {
-    "hash": "6198bb8d8a88144d",
+    "hash": "4f749115c3d36f56",
   },
   "bare/raised": {
-    "hash": "6198bb8d8a88144d",
+    "hash": "4f749115c3d36f56",
   },
   "outline/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "d8cda3ab61ed63ef",
+    "hash": "6f2ca058a9c4a004",
   },
   "outline/flat": {
-    "hash": "d8cda3ab61ed63ef",
+    "hash": "6f2ca058a9c4a004",
   },
   "outline/raised": {
-    "hash": "d8cda3ab61ed63ef",
+    "hash": "6f2ca058a9c4a004",
   },
   "soft/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "d8cda3ab61ed63ef",
+    "hash": "6f2ca058a9c4a004",
   },
   "soft/flat": {
-    "hash": "d8cda3ab61ed63ef",
+    "hash": "6f2ca058a9c4a004",
   },
   "soft/raised": {
-    "hash": "d8cda3ab61ed63ef",
+    "hash": "6f2ca058a9c4a004",
   },
 }
 `;
@@ -1835,35 +1835,35 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "bare/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "69f42d16276e63dd",
+    "hash": "270ba8e6d4d81df5",
   },
   "bare/flat": {
-    "hash": "69f42d16276e63dd",
+    "hash": "270ba8e6d4d81df5",
   },
   "bare/raised": {
-    "hash": "69f42d16276e63dd",
+    "hash": "270ba8e6d4d81df5",
   },
   "outline/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "121d767689d3fa29",
+    "hash": "bcaf1bcc8006df67",
   },
   "outline/flat": {
-    "hash": "121d767689d3fa29",
+    "hash": "bcaf1bcc8006df67",
   },
   "outline/raised": {
-    "hash": "121d767689d3fa29",
+    "hash": "bcaf1bcc8006df67",
   },
   "soft/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "121d767689d3fa29",
+    "hash": "bcaf1bcc8006df67",
   },
   "soft/flat": {
-    "hash": "121d767689d3fa29",
+    "hash": "bcaf1bcc8006df67",
   },
   "soft/raised": {
-    "hash": "121d767689d3fa29",
+    "hash": "bcaf1bcc8006df67",
   },
 }
 `;
@@ -1873,35 +1873,35 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "bare/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "5e045ec4a267aea7",
+    "hash": "00f7aeee595444bd",
   },
   "bare/flat": {
-    "hash": "5e045ec4a267aea7",
+    "hash": "00f7aeee595444bd",
   },
   "bare/raised": {
-    "hash": "5e045ec4a267aea7",
+    "hash": "00f7aeee595444bd",
   },
   "outline/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "0499bb9537377cc7",
+    "hash": "65c1b07bbb21b0b0",
   },
   "outline/flat": {
-    "hash": "0499bb9537377cc7",
+    "hash": "65c1b07bbb21b0b0",
   },
   "outline/raised": {
-    "hash": "0499bb9537377cc7",
+    "hash": "65c1b07bbb21b0b0",
   },
   "soft/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "0499bb9537377cc7",
+    "hash": "65c1b07bbb21b0b0",
   },
   "soft/flat": {
-    "hash": "0499bb9537377cc7",
+    "hash": "65c1b07bbb21b0b0",
   },
   "soft/raised": {
-    "hash": "0499bb9537377cc7",
+    "hash": "65c1b07bbb21b0b0",
   },
 }
 `;
@@ -1911,35 +1911,35 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "bare/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "d6d1324cefa67745",
+    "hash": "c292151984c04a92",
   },
   "bare/flat": {
-    "hash": "d6d1324cefa67745",
+    "hash": "c292151984c04a92",
   },
   "bare/raised": {
-    "hash": "d6d1324cefa67745",
+    "hash": "c292151984c04a92",
   },
   "outline/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "42a0db4e2a772a7a",
+    "hash": "99567d35e7217668",
   },
   "outline/flat": {
-    "hash": "42a0db4e2a772a7a",
+    "hash": "99567d35e7217668",
   },
   "outline/raised": {
-    "hash": "42a0db4e2a772a7a",
+    "hash": "99567d35e7217668",
   },
   "soft/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "42a0db4e2a772a7a",
+    "hash": "99567d35e7217668",
   },
   "soft/flat": {
-    "hash": "42a0db4e2a772a7a",
+    "hash": "99567d35e7217668",
   },
   "soft/raised": {
-    "hash": "42a0db4e2a772a7a",
+    "hash": "99567d35e7217668",
   },
 }
 `;
@@ -1949,35 +1949,35 @@ exports[`every look map renders the same classes in each look, size and depth ph
   "bare/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "3df256defd067d31",
+    "hash": "62b389b7847643f4",
   },
   "bare/flat": {
-    "hash": "3df256defd067d31",
+    "hash": "62b389b7847643f4",
   },
   "bare/raised": {
-    "hash": "3df256defd067d31",
+    "hash": "62b389b7847643f4",
   },
   "outline/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "abc74e4021e8c41c",
+    "hash": "ece019676fe87718",
   },
   "outline/flat": {
-    "hash": "abc74e4021e8c41c",
+    "hash": "ece019676fe87718",
   },
   "outline/raised": {
-    "hash": "abc74e4021e8c41c",
+    "hash": "ece019676fe87718",
   },
   "soft/default": {
     "box": "relative inline-flex max-w-full [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)]",
     "classes": 10,
-    "hash": "abc74e4021e8c41c",
+    "hash": "ece019676fe87718",
   },
   "soft/flat": {
-    "hash": "abc74e4021e8c41c",
+    "hash": "ece019676fe87718",
   },
   "soft/raised": {
-    "hash": "abc74e4021e8c41c",
+    "hash": "ece019676fe87718",
   },
 }
 `;
@@ -3241,35 +3241,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:focus-visible:shadow-[inset_0_-2px_0_0_var(--ok-mark)]",
     "classes": 6,
-    "hash": "bb55abebd2e91222",
+    "hash": "33fd178dbfa42a26",
   },
   "bare/flat": {
-    "hash": "bb55abebd2e91222",
+    "hash": "33fd178dbfa42a26",
   },
   "bare/raised": {
-    "hash": "bb55abebd2e91222",
+    "hash": "33fd178dbfa42a26",
   },
   "outline/default": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) px-(--ok-control-md-px) ps-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2",
     "classes": 6,
-    "hash": "0744085c73066a9a",
+    "hash": "3ceb4e0c9f12d803",
   },
   "outline/flat": {
-    "hash": "0744085c73066a9a",
+    "hash": "3ceb4e0c9f12d803",
   },
   "outline/raised": {
-    "hash": "0744085c73066a9a",
+    "hash": "3ceb4e0c9f12d803",
   },
   "soft/default": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) px-(--ok-control-md-px) ps-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2",
     "classes": 6,
-    "hash": "0744085c73066a9a",
+    "hash": "3ceb4e0c9f12d803",
   },
   "soft/flat": {
-    "hash": "0744085c73066a9a",
+    "hash": "3ceb4e0c9f12d803",
   },
   "soft/raised": {
-    "hash": "0744085c73066a9a",
+    "hash": "3ceb4e0c9f12d803",
   },
 }
 `;
@@ -3279,38 +3279,38 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:focus-visible:shadow-[inset_0_-2px_0_0_var(--ok-mark)]",
     "classes": 27,
-    "hash": "20c24b200922bdc6",
+    "hash": "0e30154c363a8173",
     "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width) rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] overflow-auto p-0 [--ok-edge:var(--border-strong,var(--border))] [--ok-color-picker-width:20rem] [--ok-color-picker-area:10rem]",
   },
   "bare/flat": {
-    "hash": "20c24b200922bdc6",
+    "hash": "0e30154c363a8173",
   },
   "bare/raised": {
-    "hash": "20c24b200922bdc6",
+    "hash": "0e30154c363a8173",
   },
   "outline/default": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) px-(--ok-control-md-px) ps-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2",
     "classes": 27,
-    "hash": "ca6c8b03515a8d5a",
+    "hash": "c953ef857e203902",
     "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width) rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] overflow-auto p-0 [--ok-edge:var(--border-strong,var(--border))] [--ok-color-picker-width:20rem] [--ok-color-picker-area:10rem]",
   },
   "outline/flat": {
-    "hash": "ca6c8b03515a8d5a",
+    "hash": "c953ef857e203902",
   },
   "outline/raised": {
-    "hash": "ca6c8b03515a8d5a",
+    "hash": "c953ef857e203902",
   },
   "soft/default": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) px-(--ok-control-md-px) ps-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2",
     "classes": 27,
-    "hash": "ca6c8b03515a8d5a",
+    "hash": "c953ef857e203902",
     "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width) rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] overflow-auto p-0 [--ok-edge:var(--border-strong,var(--border))] [--ok-color-picker-width:20rem] [--ok-color-picker-area:10rem]",
   },
   "soft/flat": {
-    "hash": "ca6c8b03515a8d5a",
+    "hash": "c953ef857e203902",
   },
   "soft/raised": {
-    "hash": "ca6c8b03515a8d5a",
+    "hash": "c953ef857e203902",
   },
 }
 `;

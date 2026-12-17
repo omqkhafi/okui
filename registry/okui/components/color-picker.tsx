@@ -214,7 +214,7 @@ const TRIGGER =
 
 // The text of the trigger: the color itself at the size of a control, and the optional label above it
 // one step smaller, as a chip's text is.
-const TRIGGER_TEXT = "max-w-full truncate font-medium tabular-nums";
+const TRIGGER_TEXT = "max-w-full truncate font-medium ok-figures tabular-nums";
 
 const PANEL =
   "flex w-(--ok-color-picker-width) max-w-full flex-col gap-3 [--ok-edge:var(--border-strong,var(--border))]";
@@ -792,7 +792,7 @@ function FormatField({
             commit(String(Number.isNaN(base) ? shown : base + step));
           }
         }}
-        className="ok-text h-full w-full min-w-0 bg-transparent p-0 text-start text-sm tabular-nums text-foreground outline-none focus-visible:outline-none disabled:opacity-50"
+        className="ok-text h-full w-full min-w-0 bg-transparent p-0 text-start text-sm ok-figures tabular-nums text-foreground outline-none focus-visible:outline-none disabled:opacity-50"
       />
     </label>
   );
@@ -1245,7 +1245,7 @@ function Contrast({
         Aa
       </span>
       <span className="sr-only">{messages.colorContrast(shown, messages.colorGrade[earned])}</span>
-      <span aria-hidden="true" dir="ltr" className="font-medium tabular-nums">
+      <span aria-hidden="true" dir="ltr" className="font-medium ok-figures tabular-nums">
         {shown}:1
       </span>
       <span aria-hidden="true" className="min-w-0 truncate text-xs text-muted-foreground">

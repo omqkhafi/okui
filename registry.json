@@ -372,7 +372,9 @@
             "--ok-radius-outer": "var(--ok-radius-surface)",
             "--ok-inset": "var(--ok-space-inset-xs)",
             "--ok-radius-inner": "max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)))",
-            "--ok-font-sans": "\"Estedad\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
+            "--ok-font-fallback": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans Arabic\", sans-serif",
+            "--ok-font-latin": "\"Estedad\", var(--ok-font-fallback)",
+            "--ok-font-sans": "var(--ok-font-latin)",
             "--ok-font-heading": "var(--ok-font-sans)",
             "--ok-beam-1": "oklch(0.7 0.2 350)",
             "--ok-beam-2": "oklch(0.77 0.16 65)",
@@ -1320,8 +1322,11 @@
             "animation": "ok-pulse var(--ok-loader-speed, 1s) ease-in-out calc(var(--ok-loader-speed, 1s) * var(--ok-loader-bars-stagger) * var(--ok-i, 0)) infinite backwards"
           }
         },
+        "@utility ok-figures": {
+          "font-family": "var(--ok-font-latin)"
+        },
         "@utility ok-text": {
-          "&:lang(ar)": {
+          "&:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb)):not( .ok-figures )": {
             "letter-spacing": "0",
             "text-transform": "none",
             "line-height": "var(--ok-step-leading-ar)"

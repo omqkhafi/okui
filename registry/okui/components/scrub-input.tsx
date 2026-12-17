@@ -591,7 +591,7 @@ function ScrubInput({
           className={cn(
             // The text is the group's (its control size), and 16px on a narrow screen below `xl`, so a
             // phone does not zoom in on it.
-            "ok-text relative z-(--ok-z-raised) h-full min-w-0 flex-1 rounded-none border-0 bg-transparent text-start rtl:text-end text-foreground tabular-nums shadow-none outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground focus-visible:outline-none",
+            "ok-text relative z-(--ok-z-raised) h-full min-w-0 flex-1 rounded-none border-0 bg-transparent text-start rtl:text-end text-foreground ok-figures tabular-nums shadow-none outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground focus-visible:outline-none",
             size !== "xl" && size !== "2xl" && "max-md:text-base",
             // The handle sits before the number, so the number keeps only a little room.
             // A bare field has no side padding at the edges, only the gap to the handle and the unit.

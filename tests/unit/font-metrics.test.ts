@@ -4,73 +4,142 @@ import { existsSync, readFileSync } from "node:fs";
 
 // The metrics overrides of Estedad in registry/okui/styles/font-estedad.css (the one file: the docs site
 // imports it, the registry item font-estedad ships it) decide where the baseline of every line sits, so
-// their numbers are held here with the reason they are what they are. The browser rounds the ascent
-// and the descent to whole pixels (`floor(x + 0.5)`) and puts the baseline `ascent - descent` / 2 below
-// the middle of a line box, less half a pixel for a flex box when the leading is odd, whereas a native
-// input rounds that half the other way. With an odd leading, then, an input's text sits a pixel lower
-// than a Button's, which each field used to hide with `pb-0.5`. With ascent + descent even at a size
-// the two coincide, and no field needs padding to match another control. A box takes the baseline from
-// the Latin faces, even for Arabic words, and an input from the face of the text it shows. The 2xl size
-// (18px) is left odd for Latin on purpose: moving it moves the Arabic words of every Button, whose
-// line there is 31.5px. (tests/e2e/geometry.e2e.ts checks the result in the browser.)
+// their numbers are held here with the reason they are what they are.
+//
+// The rule they serve (written in the file and in docs/design-system.md, "Where text is centered"):
+// text is centered in its box by the optical band of its script, not by its ink: baseline to cap
+// height for Latin, Cyrillic and Greek (0.655em), baseline to figure height for figures (0.66em),
+// baseline to the top of the teeth for Arabic script (0.406em). The middle of the band is 0.3275em
+// above the baseline for Latin and 0.203em for Arabic. One pair of overrides cannot serve both, so
+// there are two families of the same files, and the language of an element picks one: "Estedad" for
+// everything but Arabic script, "Estedad AR" for Arabic, Persian, Urdu and the rest.
+//
+// The browser rounds the ascent and the descent to whole pixels (`floor(x + 0.5)`) and puts the
+// baseline `ascent - descent` / 2 below the middle of the line. A flex box takes the baseline from the
+// Latin faces even for Arabic words, a native input from the face of the text it shows, so each family
+// gives its Arabic face the pair of its Latin faces: an input and a Button then share a baseline with
+// no padding. (tests/e2e/geometry.e2e.ts measures the result in the browser: this file holds the
+// numbers and what can be checked without one.)
 
 const FILE = "registry/okui/styles/font-estedad.css";
 const css = readFileSync(FILE, "utf8");
-const faces = [...css.matchAll(/@font-face\s*{([^}]*)}/g)]
-  .map((match) => match[1]!)
-  .filter((body) => /font-family:\s*"Estedad"/.test(body));
 const percent = (body: string, name: string) =>
   Number(new RegExp(`${name}-override:\\s*([\\d.]+)%`).exec(body)?.[1]);
+const facesOf = (family: string) =>
+  [...css.matchAll(/@font-face\s*{([^}]*)}/g)]
+    .map((match) => match[1]!)
+    .filter((body) => body.includes(`font-family: "${family}";`));
 
-// The text sizes a control has, in px (`--ok-control-*-text`): xs, sm, md and lg, xl, then 2xl.
-const SIZES = [12, 12.8, 14, 16, 18];
-// Where the baseline of a flex box sits below the middle of its line at each size, which is what puts
-// Latin and Arabic words within about a pixel of the middle (the `centered` check of the geometry spec).
-const BASELINE = [3, 3, 3, 4, 4];
-// Whether ascent + descent is odd at the size: only the 2xl size is.
-const ODD = [0, 0, 0, 0, 1];
-// The pair the Arabic face rounds to: the ones for which an input shows Arabic where a Button does, at
-// every size (found by sweeping the pairs in the browser; the geometry spec's baseline check holds it).
-const ARABIC = [
-  [11, 6],
-  [12, 6],
-  [13, 7],
-  [15, 8],
-  [17, 9],
-];
+// The text sizes a control and a badge have, in px: 11 (a small badge), 12, 12.8, 14, 16 and 18.
+const SIZES = [11, 12, 12.8, 14, 16, 18];
 const round = (value: number) => Math.floor(value + 0.5);
 const pair = (face: string, size: number) => [
   round((percent(face, "ascent") / 100) * size),
   round((percent(face, "descent") / 100) * size),
 ];
-const arabic = faces.filter((face) => face.includes("estedad-arabic"));
-const latin = faces.filter((face) => !face.includes("estedad-arabic"));
 
-test("the Latin faces carry one override, and the Arabic face one of its own", () => {
-  expect(latin.length).toBe(2);
-  expect(arabic.length).toBe(1);
-  for (const face of latin) {
-    expect(percent(face, "ascent")).toBe(percent(latin[0]!, "ascent"));
-    expect(percent(face, "descent")).toBe(percent(latin[0]!, "descent"));
-  }
-  for (const face of [...latin, ...arabic]) {
-    expect(Number.isFinite(percent(face, "ascent"))).toBe(true);
-    expect(Number.isFinite(percent(face, "descent"))).toBe(true);
-  }
-});
+// What was found by sweeping the pairs in the browser against the bands (the geometry spec holds the
+// result): every Latin, Cyrillic, Greek and figure line within 0.5px of the middle, every Arabic line
+// the same, and an input on the baseline of a Button at every size.
+const FAMILIES = [
+  {
+    name: "Estedad",
+    ascent: 96.5,
+    descent: 30,
+    rounded: [
+      [11, 3],
+      [12, 4],
+      [12, 4],
+      [14, 4],
+      [15, 5],
+      [17, 5],
+    ],
+  },
+  {
+    name: "Estedad AR",
+    ascent: 90,
+    descent: 48,
+    rounded: [
+      [10, 5],
+      [11, 6],
+      [12, 6],
+      [13, 7],
+      [14, 8],
+      [16, 9],
+    ],
+  },
+];
 
-test("the Latin sum is even where an input and a Button must agree, and the baseline is where it was tuned", () => {
-  const rows = SIZES.map((size) => {
-    const [up, down] = pair(latin[0]!, size);
-    // A flex box floors an odd half-line, so its baseline is half a pixel higher then.
-    return { odd: (up! + down!) % 2, baseline: (up! - down! - ((up! + down!) % 2)) / 2 };
+describe("the two families of Estedad", () => {
+  for (const family of FAMILIES) {
+    const faces = facesOf(family.name);
+
+    test(`${family.name}: three faces (Arabic, Latin Extended, Latin), one pair for all of them`, () => {
+      expect(faces.length).toBe(3);
+      expect(faces.filter((face) => face.includes("estedad-arabic")).length).toBe(1);
+      expect(faces.filter((face) => face.includes("estedad-latin-ext")).length).toBe(1);
+      expect(faces.filter((face) => /estedad-latin\.woff2/.test(face)).length).toBe(1);
+      for (const face of faces) {
+        expect(percent(face, "ascent")).toBe(family.ascent);
+        expect(percent(face, "descent")).toBe(family.descent);
+      }
+    });
+
+    test(`${family.name}: rounds to the pixels it was tuned with`, () => {
+      expect(SIZES.map((size) => pair(faces[0]!, size))).toEqual(family.rounded);
+    });
+  }
+
+  test("the Latin family has an even leading sum at every size, so an input does not sit a pixel off a Button", () => {
+    // `ascent + descent` even makes a flex box and an input put the baseline on the same pixel.
+    for (const size of SIZES) {
+      const [up, down] = pair(facesOf("Estedad")[0]!, size);
+      expect((up! - down!) % 2, `${size}px`).toBe(0);
+    }
   });
-  expect(rows.map((row) => row.odd)).toEqual(ODD);
-  expect(rows.map((row) => row.baseline)).toEqual(BASELINE);
+
+  test("the Latin family puts the baseline where the middle of the cap band is, within half a pixel", () => {
+    // baseline below the middle of the line = (ascent - descent) / 2; the middle of the cap band is
+    // 0.3275em above the baseline.
+    for (const size of SIZES) {
+      const [up, down] = pair(facesOf("Estedad")[0]!, size);
+      expect(Math.abs((up! - down!) / 2 - 0.3275 * size), `${size}px`).toBeLessThanOrEqual(0.5);
+    }
+  });
+
+  test("the Arabic family sits lower in the box than the Latin one, by about 0.1245em", () => {
+    for (const size of SIZES) {
+      const latin = pair(facesOf("Estedad")[0]!, size);
+      const arabic = pair(facesOf("Estedad AR")[0]!, size);
+      const drop = (latin[0]! - latin[1]!) / 2 - (arabic[0]! - arabic[1]!) / 2;
+      expect(Math.abs(drop - 0.1245 * size), `${size}px`).toBeLessThanOrEqual(1);
+    }
+  });
 });
 
-test("the Arabic face rounds to the pair that puts an input's Arabic where a Button's is", () => {
-  expect(SIZES.map((size) => pair(arabic[0]!, size))).toEqual(ARABIC);
+describe("the language picks the family", () => {
+  const LANGS = ["ar", "fa", "ur", "ps", "sd", "ug", "ckb"];
+  const foundation = readFileSync("registry/okui/styles/foundation.css", "utf8");
+
+  test("font-estedad.css names every Arabic-script language, and the Latin line restores itself in a subtree", () => {
+    for (const lang of LANGS) expect(css).toContain(`[lang|="${lang}"]`);
+    expect(css).toContain(":root:not([lang]):dir(rtl)");
+    expect(css).toContain('--ok-font-sans: "Estedad AR"');
+    expect(css).toContain('--ok-font-sans: "Estedad",');
+    // Code keeps its own font.
+    expect(css).toContain(":not(code, pre, kbd, samp)");
+  });
+
+  test("the Arabic line height of ok-text is for the same languages", () => {
+    const block = /@utility ok-text {[^}]*}/.exec(foundation)?.[0] ?? "";
+    expect([...block.matchAll(/:lang\((\w+)\)/g)].map((match) => match[1])).toEqual(LANGS);
+  });
+
+  test("ok-figures is the Latin line, and the foundation names the fallback once", () => {
+    expect(foundation).toMatch(/@utility ok-figures {\s*font-family: var\(--ok-font-latin\);\s*}/);
+    expect(foundation).toContain('--ok-font-latin: "Estedad", var(--ok-font-fallback);');
+    expect(foundation).toContain("--ok-font-sans: var(--ok-font-latin);");
+  });
 });
 
 // One source of truth: the faces live in the shipped file, and nothing else declares them.
@@ -85,7 +154,7 @@ describe("the font file is the only place the faces are declared", () => {
     }[];
   };
   const item = registry.items.find((entry) => entry.name === "font-estedad");
-  const urls = [...css.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1]!);
+  const urls = [...new Set([...css.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1]!))];
 
   test("the docs site imports it and declares no Estedad face of its own", () => {
     const globals = readFileSync("app/globals.css", "utf8");

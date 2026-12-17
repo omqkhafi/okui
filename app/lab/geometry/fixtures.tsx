@@ -79,9 +79,26 @@ import { SearchIcon } from "@/lib/okui/icons/search";
 import { BADGE_SIZES, LANGS, ROW_SIZES, SIZES, type Lang, type RowSize, type Size } from "./sizes";
 
 // What each language says. The same words in both, so a box that fits one and clips the other shows.
-const WORDS: Record<Lang, Record<"label" | "value" | "tag" | "option", string>> = {
-  en: { label: "Save", value: "Quarterly report", tag: "Design", option: "Weekly summary" },
-  ar: { label: "حفظ", value: "التقرير الفصلي", tag: "تصميم", option: "الملخص الأسبوعي" },
+const WORDS: Record<
+  Lang,
+  Record<"label" | "value" | "tag" | "option" | "placeholder" | "secret", string>
+> = {
+  en: {
+    label: "Save",
+    value: "Quarterly report",
+    tag: "Design",
+    option: "Weekly summary",
+    placeholder: "Select an option",
+    secret: "secret",
+  },
+  ar: {
+    label: "حفظ",
+    value: "التقرير الفصلي",
+    tag: "تصميم",
+    option: "الملخص الأسبوعي",
+    placeholder: "اختر خيارًا",
+    secret: "كلمة السر",
+  },
 };
 const OPTIONS: Record<Lang, string[]> = {
   en: ["Weekly summary", "Monthly report", "Yearly review"],
@@ -114,7 +131,7 @@ type SampleProps = {
   /** The component, and the key of its known failures in the spec. */
   component: string;
   size: Size | string;
-  lang: Lang;
+  lang: string;
   /** The token the box is as high as, without the `var()`: `--ok-control-md`. */
   token: string;
   /** Where the box is, from the sample. Left out: its first child. */
@@ -268,6 +285,7 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
             size={size.field}
             items={OPTIONS[lang]}
             defaultValue={[OPTIONS[lang][0]!]}
+            placeholder={WORDS[lang].placeholder}
           >
             <SelectTrigger aria-label={name("Select several")} className="w-96" />
             <SelectContent />
@@ -331,7 +349,11 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
           <NumberInput size={size.field} aria-label={name("Quantity")} defaultValue={40} stepper />
         </Sample>
         <Sample component="password-input" size={size.name} lang={lang} token={token}>
-          <PasswordInput size={size.field} aria-label={name("Password")} defaultValue="secret" />
+          <PasswordInput
+            size={size.field}
+            aria-label={name("Password")}
+            defaultValue={WORDS[lang].secret}
+          />
         </Sample>
         <Sample
           component="phone-input"
@@ -454,6 +476,80 @@ function Badges({ lang }: { lang: Lang }) {
             {WORDS[lang].tag}
           </Badge>
         </Sample>
+      ))}
+    </div>
+  );
+}
+
+// One line of text per script Estedad draws (and the scripts it does not, which the browser draws in a
+// system font), each in a Button, an Input and a Badge at every size. `lang` is what a page would say
+// for it. Words with descenders and low bowls on purpose: the spec centers the band of the script, not
+// the ink, so what hangs below the line does not move a box. A line that mixes two scripts is the case
+// of one script inside the other's page.
+export const SCRIPT_SAMPLES = [
+  { id: "latin", lang: "en", text: "Copy page" },
+  { id: "latin-ext", lang: "fr", text: "Café Ñandú Ångström" },
+  { id: "figures", lang: "en", text: "2026 1,240" },
+  { id: "arabic", lang: "ar", text: "التقرير الفصلي" },
+  { id: "arabic-short", lang: "ar", text: "حفظ" },
+  { id: "persian", lang: "fa", text: "پیام‌های چگونه" },
+  { id: "urdu", lang: "ur", text: "ٹھنڈی ہوا میں" },
+  { id: "arabic-figures", lang: "ar", text: "٢٠٢٦ ١٢٤٠" },
+  { id: "persian-figures", lang: "fa", text: "۱۴۰۵ ۱۲۴۰" },
+  { id: "latin-in-arabic", lang: "ar", text: "ملف OKUI الجديد" },
+  { id: "arabic-in-latin", lang: "en", text: "Save حفظ file" },
+  { id: "cyrillic", lang: "ru", text: "Привет, мир" },
+  { id: "greek", lang: "el", text: "Γειά σου Κόσμε" },
+  { id: "hebrew", lang: "he", text: "שלום עולם" },
+  { id: "chinese", lang: "zh", text: "你好世界" },
+  { id: "japanese", lang: "ja", text: "こんにちは" },
+  { id: "devanagari", lang: "hi", text: "नमस्ते दुनिया" },
+] as const;
+
+function ScriptSamples() {
+  return (
+    <div className="flex flex-col gap-3">
+      {SCRIPT_SAMPLES.map(({ id, lang, text }) => (
+        <div key={id} className="flex flex-col gap-2">
+          <h4 className="text-xs text-muted-foreground">{id}</h4>
+          {SIZES.map((size) => (
+            <div
+              key={size.name}
+              className="flex flex-wrap items-center gap-3"
+              data-geo-row={`${id}-${size.name}`}
+            >
+              <Sample
+                component={`script-button/${id}`}
+                size={size.name}
+                lang={lang}
+                token={control(size)}
+                baseline
+              >
+                <Button size={size.button}>{text}</Button>
+              </Sample>
+              <Sample
+                component={`script-input/${id}`}
+                size={size.name}
+                lang={lang}
+                token={control(size)}
+                baseline
+              >
+                <Input size={size.field} aria-label={`${id} ${size.name}`} defaultValue={text} />
+              </Sample>
+              {BADGE_SIZES.filter((badge) => badge.name === size.name).map((badge) => (
+                <Sample
+                  key={badge.name}
+                  component={`script-badge/${id}`}
+                  size={badge.name}
+                  lang={lang}
+                  token={`--ok-badge-${badge.token}`}
+                >
+                  <Badge size={badge.badge}>{text}</Badge>
+                </Sample>
+              ))}
+            </div>
+          ))}
+        </div>
       ))}
     </div>
   );
@@ -929,6 +1025,10 @@ export function Fixtures() {
           </div>
         </section>
       ))}
+      <section aria-label="Scripts" className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">Scripts</h2>
+        <ScriptSamples />
+      </section>
       <ChartFrame />
     </main>
   );

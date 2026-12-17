@@ -63,6 +63,24 @@ Tailwind's sizes, plus `2xs` below them. Each step has a size, a line height and
 
 The Arabic line height of each step is its own token (`--ok-leading-<step>-ar`), all 1.75 for now, so one step can be tuned alone. `ok-text` reads the one of the step an element is in; `ok-step-<step>` sets the size, the line height and that Arabic value together. Under `:lang(ar)` `ok-text` also zeroes letter spacing and drops text transform. A component that sets a size sets it through a step, and puts `ok-text` where its text can be Arabic.
 
+## Where text is centered
+
+Text in a box of fixed height (a Button, an Input, a Badge, a chip, a filled box, a row) is centered by the **optical band** of its script, the part of the letters the eye centers, not by its ink. Ink counts descenders and ascenders, so a word with `p`, `g` or `y` looks high when its ink is centered.
+
+| Script                                | Band                                                                                                                                                 | In Estedad | Middle of the band above the baseline |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------- |
+| Latin, Cyrillic, Greek                | baseline to cap height (what `text-box: trim-both cap alphabetic` and Figma's vertical trim center)                                                  | 0.655em    | 0.3275em                              |
+| Figures, Western and Arabic-Indic     | baseline to figure height                                                                                                                            | 0.66em     | 0.33em                                |
+| Arabic script (Arabic, Persian, Urdu) | baseline to the top of the teeth (the dotless beh), the body of the letters without the tall strokes above the line and the tails and bowls below it | 0.406em    | 0.203em                               |
+
+The band of a run is measured in the font the page draws it in, at 1000px so rounding is a thousandth of an em. A script OKUI cannot name a band for (Hebrew, CJK, Devanagari) is measured from its own ink and reported, not held.
+
+- **Tolerance.** The middle of the band is within 0.5px of the middle of the box (plus one layout unit, 1/64px) for every control size, 24 to 48, and every component: `tests/e2e/geometry.e2e.ts`, `centered`.
+- **How.** The baseline of a line is set by the ascent and descent overrides of the first face (`registry/okui/styles/font-estedad.css`). One pair cannot put the Latin band and the Arabic band, 0.1245em apart, on the middle of the box, so Estedad is two families of the same files, "Estedad" and "Estedad AR", and the `lang` of an element picks one. Each family gives its Arabic face the pair of its Latin faces, so an input and a Button share a baseline with no padding.
+- **One baseline per line.** A word of the other script inside a line sits where its own band falls (a Latin word in an Arabic line is about 1.5 to 2.8px high, an Arabic word in an English line 1.3 to 2.5px low), and so does a line of figures in an Arabic line (about 1.3 to 2.9px high). Content that is only figures (a date, a number, a phone number, a page, a color code) takes the Latin line whatever the language, through `ok-figures`, so it is centered by the figure band.
+- **Arabic-script languages** are `ar`, `fa`, `ur`, `ps`, `sd`, `ug` and `ckb`: the same list picks the family and the Arabic line height of `ok-text`.
+- **Not controlled.** What a system font does for a script Estedad does not draw (the sizes it takes, its own ascent and descent) is the machine's. The geometry spec reports the offsets it measures; the pull request that introduced this rule lists them.
+
 ## Fills
 
 A fill is a wash of the text color, so it follows the theme and the mode. Steps are one notch apart and every step reads against every surface.

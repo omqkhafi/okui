@@ -429,7 +429,7 @@ function NumberInput({
           prefix={start}
           suffix={end}
           // Between two buttons the number sits in the middle.
-          className={cn(stepper && "text-center", className)}
+          className={cn("ok-figures", stepper && "text-center", className)}
           {...props}
         />
       </span>

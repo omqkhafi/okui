@@ -67,73 +67,14 @@ mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext
 import "@/styles/okui/font-estedad.css";
 ```
 
-<Callout type="note" title="Next.js: ‏next/font/local">
-  يمكن لمشروع Next.js تحميل الأوجه نفسها بـ `next/font/local` بدل ملف CSS؛ استورد أحدهما لا كليهما.
-  تسري `declarations` في الاستدعاء الواحد على كل ملفاته، فلكل وجه استدعاؤه. وتسمّي `font-family` في
-  `declarations` الأوجه الثلاثة "Estedad"، ويختار المتصفح بينها بـ `unicode-range`. اضبط
-  `adjustFontFallback` على `false` لأن التعديلات تُضبط يدويًا.
+<Callout type="note" title="لماذا ملف CSS لا next/font/local">
+  يعلن الملف عائلتين من ملفات الخط الثلاثة نفسها، "Estedad" و"Estedad AR"، لكل منهما تعديلاتها، وتختار
+  `lang` العنصر إحداهما. أما `next/font/local` فيعلن عائلة واحدة في كل استدعاء ولا يحمل قواعد `lang`،
+  فاستورد ملف CSS. اضبط `lang` على `<html>` (`ar` أو `fa` أو `ur` للكتابة العربية، وغيرها لسائر
+  اللغات)، وعلى كل شجرة فرعية بلغة أخرى.
 </Callout>
 
-```ts title="app/fonts.ts"
-import localFont from "next/font/local";
-
-export const estedadArabic = localFont({
-  src: "../public/fonts/estedad-arabic.woff2",
-  weight: "100 900",
-  display: "swap",
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "font-family", value: "Estedad" },
-    { prop: "ascent-override", value: "94%" },
-    { prop: "descent-override", value: "50%" },
-    {
-      prop: "unicode-range",
-      value:
-        "U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
-    },
-  ],
-});
-
-export const estedadLatinExt = localFont({
-  src: "../public/fonts/estedad-latin-ext.woff2",
-  weight: "100 900",
-  display: "swap",
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "font-family", value: "Estedad" },
-    { prop: "ascent-override", value: "88%" },
-    { prop: "descent-override", value: "40%" },
-    {
-      prop: "unicode-range",
-      value:
-        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
-    },
-  ],
-});
-
-export const estedadLatin = localFont({
-  src: "../public/fonts/estedad-latin.woff2",
-  weight: "100 900",
-  display: "swap",
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "font-family", value: "Estedad" },
-    { prop: "ascent-override", value: "88%" },
-    { prop: "descent-override", value: "40%" },
-    {
-      prop: "unicode-range",
-      value:
-        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
-    },
-  ],
-});
-```
-
-```tsx title="app/layout.tsx"
-import "./fonts";
-```
-
-للتحقق من نجاح الخطوة افتح صفحتك والصق هذا في وحدة تحكم DevTools. يعرض الأوجه مع حالتها وتعديلاتها. يظهر الوجه اللاتيني والعربي `loaded` متى وُجد في الصفحة حرف من كتابته، مع `88%` و`40%` للوجهين اللاتينيين و`94%` و`50%` للوجه العربي:
+للتحقق من نجاح الخطوة افتح صفحتك والصق هذا في وحدة تحكم DevTools. يعرض الأوجه مع حالتها وتعديلاتها. يظهر الوجه اللاتيني والعربي `loaded` متى وُجد في الصفحة حرف من كتابته، مع `96.5%` و`30%` على أوجه "Estedad" الثلاثة و`90%` و`48%` على أوجه "Estedad AR" الثلاثة:
 
 ```js
 [...document.fonts]
@@ -141,15 +82,17 @@ import "./fonts";
   .map((f) => [f.status, f.ascentOverride, f.descentOverride]);
 ```
 
-في تبويب Network تأتي ملفات `.woff2` من أصل مشروعك نفسه. وفي Elements ثم Computed يذكر "Rendered Fonts" للزر أن الخط Estedad. وإن غابت التعديلات ابتعدت العناصر بكسلًا أو بكسلين عن المنتصف، ولم يشترك الزر والحقل المجاور له في خط الأساس. وصفحة `/lab/text` في موقع التوثيق ترسم الأزرار والحقول والشارات نفسها باللاتينية والعربية لتقارن بها مشروعك.
+في تبويب Network تأتي ملفات `.woff2` من أصل مشروعك نفسه. وفي Elements ثم Computed يذكر "Rendered Fonts" للزر أن الخط Estedad. وإن غابت التعديلات ابتعدت العناصر بكسلًا أو بكسلين عن المنتصف، ولم يشترك الزر والحقل المجاور له في خط الأساس. وصفحة `/lab/geometry` في موقع التوثيق ترسم الأزرار والحقول والشارات نفسها باللاتينية والعربية وسائر الكتابات لتقارن بها مشروعك.
 
 <Callout type="note" title="خط آخر">
-  أرقام الهندسة في OKUI تفترض Estedad بهذه التعديلات: نص عنصر ارتفاعه 32 بكسلًا في حدود بكسل من
-  منتصفه، بالعربية واللاتينية، ويشترك الحقل والزر من الحجم نفسه في خط الأساس. فإن ضبطت
-  `--ok-font-sans` على خط آخر فأعطِ كل وجه من أوجهه `ascent-override` و`descent-override` وقِس من
-  جديد: عند 12 و12.8 و14 و16 بكسلًا يجب أن يكون مجموع الصعود والهبوط، كلٌّ منهما مقرَّبًا إلى بكسلات
-  كاملة، عددًا زوجيًا، وأن يقع حبر كلمة لاتينية وكلمة عربية في حدود بكسل من منتصف الصندوق. قِس بزر وحقل
-  متجاورين في كل حجم. وتشرح الأرقام في `registry/okui/styles/font-estedad.css` كيف اختيرت.
+  أرقام الهندسة في OKUI تفترض Estedad بهذه التعديلات: يتوسّط النص صندوقه بنطاق كتابته في حدود نصف
+  بكسل، ويشترك الحقل والزر من الحجم نفسه في خط الأساس. والنطاق من خط الأساس إلى ارتفاع الحروف
+  الكبيرة في اللاتينية والسيريلية واليونانية، ومن خط الأساس إلى ارتفاع الأرقام للأرقام، ومن خط
+  الأساس إلى رأس الأسنان للكتابة العربية. فإن ضبطت `--ok-font-sans` على خط آخر فأعطِ كل وجه من أوجهه
+  `ascent-override` و`descent-override` وقِس من جديد، مرة للاتينية ومرة للعربية: يجب أن يقع منتصف
+  النطاق في منتصف الصندوق عند 12 و12.8 و14 و16 و18 بكسلًا، وأن يكون الصعود ناقص الهبوط، كلٌّ منهما
+  مقرَّبًا إلى بكسلات كاملة، عددًا زوجيًا. قِس بزر وحقل متجاورين في كل حجم. ويشرح
+  `registry/okui/styles/font-estedad.css` كيف اختيرت الأرقام.
 </Callout>
 
 رخصة Estedad هي SIL Open Font License 1.1 (OFL). أبقِ `public/fonts/OFL.txt` مع ملفات الخط، حتى لو نسختها إلى مكان آخر.

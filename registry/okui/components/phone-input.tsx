@@ -284,7 +284,7 @@ function CountryPicker({
   }, [list, preferred, named, locale, messages.commonCountries, messages.otherCountries]);
 
   const code = (
-    <bdi dir="ltr" className="tabular-nums">
+    <bdi dir="ltr" className="ok-figures tabular-nums">
       +{country.dial}
     </bdi>
   );
@@ -325,6 +325,7 @@ function CountryPicker({
             below.text,
             below.icon,
             START_ROOM,
+            "ok-figures",
           )}
         >
           {code}
@@ -356,7 +357,7 @@ function CountryPicker({
                 >
                   <bdi
                     dir="ltr"
-                    className="w-14 shrink-0 text-start whitespace-nowrap tabular-nums text-muted-foreground"
+                    className="w-14 shrink-0 text-start whitespace-nowrap ok-figures tabular-nums text-muted-foreground"
                   >
                     +{one.dial}
                   </bdi>
@@ -597,6 +598,7 @@ function PhoneInput({
           }
           suffix={end}
           {...props}
+          className={cn("ok-figures", props.className)}
         />
       </span>
       {name ? <input type="hidden" name={name} value={outgoing} disabled={disabled} /> : null}
