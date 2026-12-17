@@ -502,6 +502,9 @@
             "stroke-width": "var(--ok-icon-stroke)"
           },
           "@media (prefers-reduced-motion: reduce)": {
+            ".ok-marquee-fade[data-fade], .ok-marquee-fade[data-fade][data-orientation=\"vertical\"]": {
+              "mask-image": "none !important"
+            },
             ":where(:root)": {
               "--ok-dur-press": "1ms !important",
               "--ok-dur-hover": "1ms !important",
@@ -534,6 +537,9 @@
             }
           },
           "@media (prefers-contrast: more)": {
+            ".ok-edge-contrast": {
+              "border": "1px solid var(--border-strong, var(--border)) !important"
+            },
             ":where(:root)": {
               "--ok-ring-width": "4px",
               "--ok-ring-offset": "3px"
@@ -549,6 +555,9 @@
           "@media (forced-colors: active)": {
             ":where(:root)": {
               "--ok-ring-color": "Highlight"
+            },
+            ".ok-edge-contrast": {
+              "border": "1px solid var(--border-strong, var(--border)) !important"
             },
             ".ok-beam, .ok-wave-haze, .ok-wave-front": {
               "display": "none"
@@ -1361,14 +1370,6 @@
         "@utility rounded-inner": {
           "border-radius": "max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)))"
         },
-        "@utility ok-edge-contrast": {
-          "@variant contrast-more": {
-            "border": "1px solid var(--border-strong, var(--border))"
-          },
-          "@variant forced-colors": {
-            "border": "1px solid var(--border-strong, var(--border))"
-          }
-        },
         "@utility ok-waterfall": {
           ":where(&)": {
             "--ok-waterfall-pad": "var(--ok-space-inset-xs)",
@@ -1391,7 +1392,7 @@
         "@utility ok-scroll-fade": {
           "--ok-scroll-area-fade-y": "linear-gradient( to bottom, transparent, currentcolor min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-y-start, 0px)), currentcolor calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-y-end, 0px))), transparent )",
           "--ok-scroll-area-fade-x": "linear-gradient( to right, transparent, currentcolor min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px)), currentcolor calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))), transparent )",
-          "@variant rtl": {
+          "&:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
             "--ok-scroll-area-fade-x": "linear-gradient( to left, transparent, currentcolor min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px)), currentcolor calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))), transparent )"
           },
           "&[data-fade=\"vertical\"]": {
@@ -1406,6 +1407,12 @@
           }
         },
         "@utility ok-scroll-shade": {
+          "--ok-scroll-shade-start": "to right",
+          "--ok-scroll-shade-end": "to left",
+          "&:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
+            "--ok-scroll-shade-start": "to left",
+            "--ok-scroll-shade-end": "to right"
+          },
           "&[data-edge=\"top\"]": {
             "inset-inline": "0",
             "inset-block-start": "0",
@@ -1422,25 +1429,19 @@
             "inset-block": "0",
             "inset-inline-start": "0",
             "inline-size": "min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px))",
-            "background-image": "linear-gradient(to right, var(--ok-scroll-area-shade), transparent)",
-            "@variant rtl": {
-              "background-image": "linear-gradient(to left, var(--ok-scroll-area-shade), transparent)"
-            }
+            "background-image": "linear-gradient( var(--ok-scroll-shade-start), var(--ok-scroll-area-shade), transparent )"
           },
           "&[data-edge=\"end\"]": {
             "inset-block": "0",
             "inset-inline-end": "0",
             "inline-size": "min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))",
-            "background-image": "linear-gradient(to left, var(--ok-scroll-area-shade), transparent)",
-            "@variant rtl": {
-              "background-image": "linear-gradient(to right, var(--ok-scroll-area-shade), transparent)"
-            }
+            "background-image": "linear-gradient( var(--ok-scroll-shade-end), var(--ok-scroll-area-shade), transparent )"
           }
         },
         "@utility ok-over-content": {
           "background-color": "color-mix(in oklab, var(--popover), var(--popover-foreground) 10%)",
           "color": "var(--popover-foreground)",
-          "@variant dark": {
+          "&:where(.dark, .dark *)": {
             "background-color": "color-mix(in oklab, var(--popover), var(--popover-foreground) 16%)"
           }
         },
@@ -1460,11 +1461,6 @@
           },
           "&[data-fade=\"lg\"]": {
             "--ok-marquee-fade": "calc(var(--spacing) * 20)"
-          },
-          "@variant motion-reduce": {
-            "&[data-fade], &[data-fade][data-orientation=\"vertical\"]": {
-              "mask-image": "none"
-            }
           }
         },
         "@utility ok-image-cropper-scrim": {
@@ -1494,6 +1490,10 @@
         },
         "@utility ok-image-cropper-zoom": {
           "--ok-image-cropper-fill": "0%",
+          "--ok-image-cropper-rail": "to right",
+          "&:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *)": {
+            "--ok-image-cropper-rail": "to left"
+          },
           "appearance": "none",
           "background": "transparent",
           "--ok-image-cropper-track": "calc(var(--spacing) * 1.5)",
@@ -1501,10 +1501,7 @@
           "&::-webkit-slider-runnable-track": {
             "height": "var(--ok-image-cropper-track)",
             "border-radius": "var(--ok-radius-control)",
-            "background": "linear-gradient( to right, var(--primary) var(--ok-image-cropper-fill), var(--secondary) var(--ok-image-cropper-fill) )",
-            "@variant rtl": {
-              "background": "linear-gradient( to left, var(--primary) var(--ok-image-cropper-fill), var(--secondary) var(--ok-image-cropper-fill) )"
-            }
+            "background": "linear-gradient( var(--ok-image-cropper-rail), var(--primary) var(--ok-image-cropper-fill), var(--secondary) var(--ok-image-cropper-fill) )"
           },
           "&::-webkit-slider-thumb": {
             "appearance": "none",
@@ -3959,15 +3956,17 @@
             "--ok-heatmap-chart-halo": "3px",
             "--ok-chart-reveal-dur": "1100ms",
             "--ok-chart-reveal-ease": "cubic-bezier(0.85, 0, 0.15, 1)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            ".ok-gantt-wipe": {
+              "clip-path": "none !important"
+            }
           }
         },
         "@utility ok-gantt-wipe": {
           "clip-path": "inset(-30% var(--gantt-wipe, 0%) -30% 0%)",
           "&:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
             "clip-path": "inset(-30% 0% -30% var(--gantt-wipe, 0%))"
-          },
-          "@media (prefers-reduced-motion: reduce)": {
-            "clip-path": "none !important"
           }
         },
         "@utility ok-gantt-gutter": {

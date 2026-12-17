@@ -156,7 +156,6 @@ describe("shipped-file hygiene", () => {
     // utilities beside it.
     expect(names.sort()).toEqual([
       "ok-bare-autofill",
-      "ok-edge-contrast",
       "ok-flash",
       "ok-focus-ring",
       "ok-image-cropper-grid",

@@ -531,6 +531,15 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* Under reduced motion the Marquee row is a scroller or a grid and the fade at its ends is gone.
+       This is not in the utility: the shadcn CLI writes a media query inside an `@utility` wrong (a rule
+       in it is lifted out without its selector) and adds it again at each install. It is important so
+       that this layer, the first, wins over the utility. */
+    .ok-marquee-fade[data-fade],
+    .ok-marquee-fade[data-fade][data-orientation="vertical"] {
+      mask-image: none !important;
+    }
+
     :where(:root) {
       --ok-dur-press: 1ms !important;
       --ok-dur-hover: 1ms !important;
@@ -565,6 +574,11 @@
 
   /* A person who asks for more contrast gets a thicker, further-out focus ring. */
   @media (prefers-contrast: more) {
+    /* The edge a fill-only thing (`ok-edge-contrast`) gets back, as in forced colors below. */
+    .ok-edge-contrast {
+      border: 1px solid var(--border-strong, var(--border)) !important;
+    }
+
     :where(:root) {
       --ok-ring-width: 4px;
       --ok-ring-offset: 3px;
@@ -585,6 +599,10 @@
   @media (forced-colors: active) {
     :where(:root) {
       --ok-ring-color: Highlight;
+    }
+
+    .ok-edge-contrast {
+      border: 1px solid var(--border-strong, var(--border)) !important;
     }
 
     /* Light is decoration, and the browser's colors leave it nothing to say. */
@@ -1826,16 +1844,6 @@
   border-radius: max(0px, calc(var(--ok-radius-outer) - var(--ok-inset)));
 }
 
-/* The edge a fill-only thing gets back for a person who asks for more contrast, or in forced colors. */
-@utility ok-edge-contrast {
-  @variant contrast-more {
-    border: 1px solid var(--border-strong, var(--border));
-  }
-  @variant forced-colors {
-    border: 1px solid var(--border-strong, var(--border));
-  }
-}
-
 /* The defaults of a Waterfall's component tokens. They are set at no specificity, so a class on the
    root (`[--ok-waterfall-cols:8rem_1fr]`) wins in any order. The columns are the tracks of every row, and
    a layout of your own sets them again for each cell it adds or removes. */
@@ -1885,7 +1893,7 @@
       calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))),
     transparent
   );
-  @variant rtl {
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
     --ok-scroll-area-fade-x: linear-gradient(
       to left,
       transparent,
@@ -1914,6 +1922,13 @@
    nothing, as thick as the content reaches past the edge, up to the fade size, so it grows in as the
    view leaves the edge. The part takes the overflow variables it reads from the root. */
 @utility ok-scroll-shade {
+  --ok-scroll-shade-start: to right;
+  --ok-scroll-shade-end: to left;
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --ok-scroll-shade-start: to left;
+    --ok-scroll-shade-end: to right;
+  }
+
   &[data-edge="top"] {
     inset-inline: 0;
     inset-block-start: 0;
@@ -1932,20 +1947,22 @@
     inset-block: 0;
     inset-inline-start: 0;
     inline-size: min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px));
-    background-image: linear-gradient(to right, var(--ok-scroll-area-shade), transparent);
-    @variant rtl {
-      background-image: linear-gradient(to left, var(--ok-scroll-area-shade), transparent);
-    }
+    background-image: linear-gradient(
+      var(--ok-scroll-shade-start),
+      var(--ok-scroll-area-shade),
+      transparent
+    );
   }
 
   &[data-edge="end"] {
     inset-block: 0;
     inset-inline-end: 0;
     inline-size: min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px));
-    background-image: linear-gradient(to left, var(--ok-scroll-area-shade), transparent);
-    @variant rtl {
-      background-image: linear-gradient(to right, var(--ok-scroll-area-shade), transparent);
-    }
+    background-image: linear-gradient(
+      var(--ok-scroll-shade-end),
+      var(--ok-scroll-area-shade),
+      transparent
+    );
   }
 }
 
@@ -1956,7 +1973,7 @@
   background-color: color-mix(in oklab, var(--popover), var(--popover-foreground) 10%);
   color: var(--popover-foreground);
 
-  @variant dark {
+  &:where(.dark, .dark *) {
     background-color: color-mix(in oklab, var(--popover), var(--popover-foreground) 16%);
   }
 }
@@ -1996,13 +2013,6 @@
 
   &[data-fade="lg"] {
     --ok-marquee-fade: calc(var(--spacing) * 20);
-  }
-
-  @variant motion-reduce {
-    &[data-fade],
-    &[data-fade][data-orientation="vertical"] {
-      mask-image: none;
-    }
   }
 }
 
@@ -2050,6 +2060,10 @@
    The thumb has no shadow. A focused thumb takes the ring tokens. The rail runs the other way in RTL. */
 @utility ok-image-cropper-zoom {
   --ok-image-cropper-fill: 0%;
+  --ok-image-cropper-rail: to right;
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --ok-image-cropper-rail: to left;
+  }
   appearance: none;
   background: transparent;
   --ok-image-cropper-track: calc(var(--spacing) * 1.5);
@@ -2059,17 +2073,10 @@
     height: var(--ok-image-cropper-track);
     border-radius: var(--ok-radius-control);
     background: linear-gradient(
-      to right,
+      var(--ok-image-cropper-rail),
       var(--primary) var(--ok-image-cropper-fill),
       var(--secondary) var(--ok-image-cropper-fill)
     );
-    @variant rtl {
-      background: linear-gradient(
-        to left,
-        var(--primary) var(--ok-image-cropper-fill),
-        var(--secondary) var(--ok-image-cropper-fill)
-      );
-    }
   }
 
   &::-webkit-slider-thumb {

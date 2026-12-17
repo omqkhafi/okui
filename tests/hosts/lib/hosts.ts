@@ -708,7 +708,7 @@ function Probe() {
         </CardHeader>
         <CardContent>Content</CardContent>
       </Card>
-      <Collapsible variant="outline">
+      <Collapsible variant="soft">
         <CollapsibleTrigger>Details</CollapsibleTrigger>
         <CollapsiblePanel keepMounted>More</CollapsiblePanel>
       </Collapsible>
