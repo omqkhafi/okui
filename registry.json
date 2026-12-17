@@ -1595,7 +1595,7 @@
           }
         }
       },
-      "docs": "Estedad needs one more step, because a registry cannot carry binary files: copy the three woff2 files into public/fonts (one time, from the docs site; the fonts are then served by your own project).\n\n  mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext; do curl -fsSL -o public/fonts/$f.woff2 https://ui.omqkhafi.dev/fonts/$f.woff2; done\n\nThen load the faces once, in your root layout (use your own alias prefix if it is not @/):\n\n  import \"@/styles/okui/font-estedad.css\";\n\nA Next.js project can use next/font/local instead: https://ui.omqkhafi.dev/en/docs/installation#font"
+      "docs": "Estedad needs one more step, because a registry cannot carry binary files: copy the three woff2 files into public/fonts (one time, from the docs site; the fonts are then served by your own project).\n\n  mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext; do curl -fsSL -o public/fonts/$f.woff2 https://ui.omqkhafi.dev/fonts/$f.woff2; done\n\nThen load the faces once, in your root layout (use your own alias prefix if it is not @/):\n\n  import \"@/styles/okui/font-estedad.css\";\n\nThe CSS file is the way to load the font (one family per script, picked by lang): https://ui.omqkhafi.dev/en/docs/installation#font"
     },
     {
       "name": "utils",
