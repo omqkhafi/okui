@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Estedad (SIL OFL 1.1, see public/fonts/OFL.txt) with the metrics OKUI's geometry assumes. It is the
+   first name of the foundation's --ok-font-sans. The woff2 files are read from /fonts at the root of
+   the site (public/fonts in a project): the docs site serves them from there, and a project copies
+   them there when it installs this item (the registry cannot carry binary files).
+   One source: the docs site imports this file, the registry item font-estedad ships it, and
+   tests/unit/font-metrics.test.ts reads it.
+   Every face carries a metrics override: the ascent and descent the browser rounds to whole pixels and
+   puts the baseline by. The font's own metrics (ascent 1025, descent 500) put Latin caps about 1.3px
+   above the middle of a fixed-height control and Arabic words about 1.4px below it. These put the
+   baseline where Latin words and Arabic words are both within about 1px of the middle (the Badge,
+   Estedad and Geometry specs).
+   Which face counts depends on the box. A line in a box (a Button, a Badge) takes its baseline from the
+   Latin faces, even for Arabic words; a native input takes it from the face of the text it shows, so an
+   Arabic value is placed by the Arabic face. Each pair is chosen so that a field and a Button share a
+   baseline with no padding: when the line height less (ascent + descent) is odd, a flex box puts its
+   line half a pixel high and an input half a pixel low, a pixel apart, which each field used to hide with
+   padding. For Latin the rounded sum is even at 12, 12.8, 14 and 16px, and odd at 18px (the 2xl size) on
+   purpose, because the Arabic line there is 31.5px and an even sum would move every Arabic Button. The
+   Arabic face is set so that an input shows Arabic where a Button does at every size.
+   The browser rounds, so a value that looks close can measure the same: change them with
+   tests/unit/font-metrics.test.ts and tests/e2e/geometry.e2e.ts. */
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/estedad-arabic.woff2") format("woff2");
+  ascent-override: 94%;
+  descent-override: 50%;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
+    U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/estedad-latin-ext.woff2") format("woff2");
+  ascent-override: 88%;
+  descent-override: 40%;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/estedad-latin.woff2") format("woff2");
+  ascent-override: 88%;
+  descent-override: 40%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

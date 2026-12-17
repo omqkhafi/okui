@@ -18,7 +18,7 @@ Read `/en/docs/installation.md` and `/en/docs/installation/presets.md`. In short
 - An item: `bunx --bun shadcn@latest add @okui/<name>`. Dependencies install with it.
 - Files land in `components/okui/`, `lib/okui/` and `hooks/okui/`. Never `components/ui/`, and import from `@/components/okui/<name>`. If a file went to `components/ui/`, the registry is not `@okui`.
 - Use the package manager the project already uses for the CLI; the commands above are the bun form.
-- `init` cannot edit the root layout. Wrap the app in `MessagesProvider` from `@/hooks/okui/use-messages` with `lang` and `dir` on `html`.
+- `init` cannot edit the root layout or copy binary files. Wrap the app in `MessagesProvider` from `@/hooks/okui/use-messages` with `lang` and `dir` on `html`, import `@/styles/okui/font-estedad.css` there, and copy the three Estedad woff2 files into `public/fonts` (the command is in the `init` output and in Installation, #font). Without the faces and their metrics, controls sit a pixel or two off the middle.
 
 ## Use
 

@@ -199,6 +199,7 @@ describe("registry items", () => {
         "wave",
         "drawer",
         "sounds",
+        "font-estedad",
         ...themeItems().map((item) => item.name),
       ].sort(),
     );
@@ -208,16 +209,22 @@ describe("registry items", () => {
     for (const item of registry.items) expect(item.meta?.license).toBe("Apache-2.0");
   });
 
-  test("every file has an explicit target under components/okui, lib/okui or hooks/okui", () => {
+  test("every file has an explicit target under components/okui, lib/okui or hooks/okui (utils and the font item aside)", () => {
     for (const item of registry.items) {
       for (const file of item.files ?? []) {
         // The one file outside okui/ is the project's `cn`, which init installs where shadcn keeps it.
         if (item.name === "utils") expect(file.target).toBe("lib/utils.ts");
+        // The font item's CSS and the license of the font go where the docs say (tests/unit/font-metrics.test.ts).
+        else if (item.name === "font-estedad")
+          expect(["styles/okui/font-estedad.css", "~/public/fonts/OFL.txt"]).toContain(
+            file.target ?? "",
+          );
         else
           expect(file.target).toMatch(
             /^((components|lib|hooks)\/okui|lib\/okui\/icons)\/[\w-]+\.tsx?$/,
           );
-        expect(file.path).toStartWith("registry/okui/");
+        // The license text of the font is the one copy the docs site also serves.
+        if (file.path !== "public/fonts/OFL.txt") expect(file.path).toStartWith("registry/okui/");
       }
     }
   });

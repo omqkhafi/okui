@@ -112,10 +112,17 @@ function themeDependencies(choice: PresetLook): string[] {
 
 function nextSteps(): string {
   const lines = [
-    "OKUI is set up. One edit to your root layout is left, because a command does not edit your layout.",
-    "Add this import to it (use your own alias prefix if it is not @/):",
+    "OKUI is set up. Two steps are left, because a command does not edit your layout or copy binary files.",
+    "",
+    "1. Copy the Estedad fonts (the registry cannot carry woff2 files) into public/fonts, once:",
+    "",
+    "  mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext; do curl -fsSL -o public/fonts/$f.woff2 https://ui.omqkhafi.dev/fonts/$f.woff2; done",
+    "",
+    "2. Add these imports to your root layout (use your own alias prefix if it is not @/). The second one",
+    "loads the faces with the metrics OKUI's geometry is measured with:",
     "",
     '  import { MessagesProvider } from "@/hooks/okui/use-messages";',
+    '  import "@/styles/okui/font-estedad.css";',
     "",
     "and make the <html> and <body> of the layout read:",
     "",
@@ -176,6 +183,7 @@ export function presetItem(
     registryDependencies: [
       `${REGISTRY_NAME}/utils`,
       `${REGISTRY_NAME}/foundation`,
+      `${REGISTRY_NAME}/font-estedad`,
       ...themeDependencies(choice),
     ],
     config: {

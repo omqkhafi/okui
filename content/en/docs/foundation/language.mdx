@@ -39,28 +39,9 @@ To change a text, pass `messages` to `MessagesProvider`: an object keyed by lang
 
 <ComponentPreview name="foundation/text-arabic" />
 
-The font is `--ok-font-sans`: Estedad first, then the system fonts with Noto Sans Arabic. Load Estedad yourself; the docs site does, with a metrics override on each face that moves its baseline to where Latin and Arabic words both sit in the middle of a control:
+The font is `--ok-font-sans`: Estedad first, then the system fonts with Noto Sans Arabic. `init` installs it with the `font-estedad` item, which ships the `@font-face` rules and a metrics override on each face that moves its baseline to where Latin and Arabic words both sit in the middle of a control. How the files arrive, the `next/font/local` form and how to check it are in [Installation](/docs/installation#font). The rules are one file, `registry/okui/styles/font-estedad.css`; the docs site imports the same file.
 
-```css
-@font-face {
-  font-family: "Estedad";
-  src: url("/fonts/estedad-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  ascent-override: 88%;
-  descent-override: 40%;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
-}
-@font-face {
-  font-family: "Estedad";
-  src: url("/fonts/estedad-arabic.woff2") format("woff2");
-  font-weight: 100 900;
-  ascent-override: 94%;
-  descent-override: 50%;
-  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
-}
-```
-
-Without them the font's own metrics put Latin text about a pixel high in a control, and an input's text a pixel off a Button's at some sizes. The browser rounds the ascent and the descent to whole pixels, so the numbers are chosen by what they round to: the Latin face places a line in a box, the Arabic face places Arabic text in an input. With another font, keep its ascent plus its descent, each rounded, even at the text sizes of the controls (12, 12.8, 14 and 16 px), so that an input and a Button of one size share a baseline.
+Without the overrides the font's own metrics put Latin text about a pixel high in a control, and an input's text a pixel off a Button's at some sizes. The browser rounds the ascent and the descent to whole pixels, so the numbers are chosen by what they round to: the Latin faces place a line in a box, the Arabic face places Arabic text in an input. With another font, keep its ascent plus its descent, each rounded, even at the text sizes of the controls (12, 12.8, 14 and 16 px), so that an input and a Button of one size share a baseline, and measure the ink of a Latin and an Arabic word against the middle of a control.
 
 ## Direction {/* #direction */}
 

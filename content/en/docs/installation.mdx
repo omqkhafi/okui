@@ -32,10 +32,10 @@ Run this once, in a new project or in one that has Tailwind CSS v4 and no `compo
 It does the following, and you can check each of them in your project afterwards.
 
 - Writes `components.json`: the `@okui` registry and the shadcn base color, `neutral`.
-- Installs the `cn` helper, Foundation and the neutral theme, and the dependencies they need.
+- Installs the `cn` helper, Foundation, the Estedad font item and the neutral theme, and the dependencies they need.
 - Adds the UI SDK layer line, `@layer ui-sdk, ok;`, to your global CSS, before the Tailwind import.
 - Writes `lib/okui/look.ts`, the default look of the text fields, which a [preset](/docs/installation/presets) can change.
-- Prints the one edit it cannot make for you, the root layout. It is the next step.
+- Prints the two steps it cannot do for you: copying the font files and editing the root layout. They are the next steps.
 
 Components go to `components/okui/`, library code to `lib/okui/` and hooks to `hooks/okui/`, never to `components/ui/`. Running the command again is safe: it adds nothing twice.
 
@@ -46,6 +46,115 @@ To start from a look you saved in Preview settings, run the same command with `-
   project already ran `shadcn init`, or has its own colors or its own `cn`, set it up by hand with
   the steps [below](#by-hand): `init` would reset what `shadcn init` chose, such as the style.
 </Callout>
+
+### Add the Estedad fonts {/* #font */}
+
+`init` installs the `font-estedad` item. It writes two text files and points the page font at Foundation's `--ok-font-sans`, which names Estedad first:
+
+- `styles/okui/font-estedad.css`: the three `@font-face` rules of Estedad (Arabic, Latin and Latin extended). Each has the `ascent-override` and `descent-override` that every size in OKUI is measured with, so text sits in the middle of a control and a Button and an Input share a baseline. The rules read the font files from `/fonts`.
+- `public/fonts/OFL.txt`: the license of the font.
+- `--font-sans` in your theme and the `html` font family, both set to `--ok-font-sans`. If your global CSS already sets a font family on `body`, change it to `var(--ok-font-sans)`.
+
+A registry carries text only, so the woff2 files are not in it. Copy them into `public/fonts` once. From then on your own project serves them, and nothing is fetched from this site when a visitor opens your page.
+
+```bash
+mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext; do curl -fsSL -o public/fonts/$f.woff2 https://ui.omqkhafi.dev/fonts/$f.woff2; done
+```
+
+Then import the faces once, in the root layout:
+
+```tsx title="app/layout.tsx"
+import "@/styles/okui/font-estedad.css";
+```
+
+<Callout type="note" title="Next.js: next/font/local">
+  A Next.js project can load the same faces with `next/font/local` instead of the CSS file; import
+  one or the other, not both. The `declarations` of a call apply to every file in it, so each face
+  is its own call. `font-family` in `declarations` names all three "Estedad", and the browser picks
+  by `unicode-range`. Set `adjustFontFallback` to `false`, because the overrides are set by hand.
+</Callout>
+
+```ts title="app/fonts.ts"
+import localFont from "next/font/local";
+
+export const estedadArabic = localFont({
+  src: "../public/fonts/estedad-arabic.woff2",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Estedad" },
+    { prop: "ascent-override", value: "94%" },
+    { prop: "descent-override", value: "50%" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC",
+    },
+  ],
+});
+
+export const estedadLatinExt = localFont({
+  src: "../public/fonts/estedad-latin-ext.woff2",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Estedad" },
+    { prop: "ascent-override", value: "88%" },
+    { prop: "descent-override", value: "40%" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
+});
+
+export const estedadLatin = localFont({
+  src: "../public/fonts/estedad-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "font-family", value: "Estedad" },
+    { prop: "ascent-override", value: "88%" },
+    { prop: "descent-override", value: "40%" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
+});
+```
+
+```tsx title="app/layout.tsx"
+import "./fonts";
+```
+
+To check that it worked, open your page and paste this in the DevTools console. It lists the faces with their status and overrides. The Latin and Arabic faces show `loaded` once a character of that script is on the page, with `88%` / `40%` for the two Latin faces and `94%` / `50%` for the Arabic one:
+
+```js
+[...document.fonts]
+  .filter((f) => f.family.includes("Estedad"))
+  .map((f) => [f.status, f.ascentOverride, f.descentOverride]);
+```
+
+In the Network tab the `.woff2` files come from your own origin. In Elements, Computed, "Rendered Fonts" of a Button says Estedad. If the overrides are missing, the controls sit one or two pixels off the middle, and a Button and an Input beside it do not share a baseline. The docs site's `/lab/text` page draws the same Buttons, Inputs and Badges in Latin and in Arabic, to compare yours with.
+
+<Callout type="note" title="Another font">
+  The geometry numbers of OKUI assume Estedad with these overrides: the text of a 32px control is
+  within a pixel of its middle, in Arabic and in Latin, and an Input and a Button of one size share
+  a baseline. If you set `--ok-font-sans` to another font, give each of its faces an
+  `ascent-override` and a `descent-override` and measure again: at 12, 12.8, 14 and 16px the ascent
+  and the descent, each rounded to whole pixels, should add up to an even number, and the ink of a
+  Latin word and of an Arabic word should sit within a pixel of the middle of the box. Check with a
+  Button and an Input side by side at each size. The numbers in
+  `registry/okui/styles/font-estedad.css` explain how they were chosen.
+</Callout>
+
+Estedad is licensed under the SIL Open Font License 1.1 (OFL). Keep `public/fonts/OFL.txt` with the font files, also if you copy them elsewhere.
 
 ### Wrap the app in MessagesProvider {/* #messages */}
 
@@ -107,7 +216,7 @@ The registry index is at `/r/registry.json`, and every item is at `/r/<name>.jso
 
 ### Install an item, and wrap the app {/* #by-hand-install */}
 
-Install an item as shown [above](#install), and wrap the app in `MessagesProvider` as shown [above](#messages). Both are the same in a project set up by hand.
+Install an item as shown [above](#install), and wrap the app in `MessagesProvider` as shown [above](#messages). Both are the same in a project set up by hand. To get the font, install `@okui/font-estedad` and follow [the font step](#font).
 
 ### Opt in to the theme {/* #theme */}
 
