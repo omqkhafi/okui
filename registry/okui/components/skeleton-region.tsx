@@ -134,11 +134,11 @@ function SkeletonRegion({
 
   const repeat = Number.isFinite(count) ? Math.min(Math.max(Math.trunc(count), 1), MAX_COUNT) : 1;
   const placeholder = (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-(--ok-space-stack-lg)">
       {Array.from({ length: repeat }, (_, index) => (
         <React.Fragment key={index}>
           {fallback ?? (
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-(--ok-space-stack-md)">
               {avatar ? (
                 <Skeleton shape="avatar" size={avatarSize} animation={animation} speed={speed} />
               ) : null}

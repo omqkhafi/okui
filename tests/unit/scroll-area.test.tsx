@@ -15,6 +15,7 @@ import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 
 const source = readFileSync("registry/okui/components/scroll-area.tsx", "utf8");
+const css = readFileSync("registry/okui/styles/foundation.css", "utf8");
 const html = (props: Partial<React.ComponentProps<typeof ScrollArea>> = {}) =>
   renderToStaticMarkup(
     <ScrollArea className="h-40" {...props}>
@@ -27,14 +28,15 @@ describe("ScrollArea", () => {
   test("by default no scrollbar is drawn, the browser's is put away and the edges fade", () => {
     const out = html();
     expect(bars(out)).toBe(0);
-    expect(out).toContain("[scrollbar-width:none]");
-    expect(out).toContain("[mask-image:var(--ok-fade-y)]");
+    expect(out).toContain("scrollbar-none");
+    expect(out).toContain("ok-scroll-fade");
+    expect(out).toContain('data-fade="vertical"');
     expect(out).toContain('data-slot="scroll-area-ring"');
   });
 
   test("a viewport holds the content, and a scrollbar with a thumb comes when asked for", () => {
     const out = html({ scrollbar: true });
-    expect(out).not.toContain("[scrollbar-width:none]");
+    expect(out).not.toContain("scrollbar-none");
     expect(out).toContain('data-slot="scroll-area"');
     expect(out).toContain('data-slot="scroll-area-viewport"');
     expect(out).toContain('data-slot="scroll-area-content"');
@@ -63,7 +65,7 @@ describe("ScrollArea", () => {
 
   test("native leaves the browser's own scrollbars, with no fade over them", () => {
     const out = html({ native: true, orientation: "both" });
-    expect(out).not.toContain("[scrollbar-width:none]");
+    expect(out).not.toContain("scrollbar-none");
     expect(out).not.toContain("mask-image");
     expect(bars(out)).toBe(0);
     expect(out).not.toContain('data-slot="scroll-area-corner"');
@@ -91,43 +93,50 @@ describe("ScrollArea", () => {
   });
 
   test("the size is one token on the root", () => {
-    expect(html()).toContain("[--ok-scrollbar:0.75rem]");
-    expect(html({ size: "sm" })).toContain("[--ok-scrollbar:0.625rem]");
-    expect(html({ size: "lg" })).toContain("[--ok-scrollbar:1rem]");
+    expect(html()).toContain("[--ok-scroll-area-bar:calc(var(--spacing)*3)]");
+    expect(html({ size: "sm" })).toContain("[--ok-scroll-area-bar:calc(var(--spacing)*2.5)]");
+    expect(html({ size: "lg" })).toContain("[--ok-scroll-area-bar:calc(var(--spacing)*4)]");
   });
 
   test("the edges are a mask on the viewport, or four shades laid over the root", () => {
-    expect(html({ edges: "none" })).not.toContain("mask-image");
+    expect(html({ edges: "none" })).not.toContain("ok-scroll-fade");
     const fade = html({ edges: "fade" });
-    expect(fade).toContain("[--ok-fade:2rem]");
-    expect(fade).toContain("[mask-image:var(--ok-fade-y)]");
-    expect(fade).toContain("[--scroll-area-overflow-y-start:inherit]");
+    expect(fade).toContain("[--ok-scroll-area-fade:calc(var(--spacing)*8)]");
+    expect(fade).toContain("ok-scroll-fade");
     expect(fade).not.toContain('data-slot="scroll-area-edge"');
-    expect(html({ edges: "fade", orientation: "horizontal" })).toContain(
-      "[mask-image:var(--ok-fade-x)]",
-    );
-    expect(html({ edges: "fade", orientation: "both" })).toContain("[mask-composite:intersect]");
+    expect(html({ edges: "fade", orientation: "horizontal" })).toContain('data-fade="horizontal"');
+    expect(html({ edges: "fade", orientation: "both" })).toContain('data-fade="both"');
     const shadow = html({ edges: "shadow" });
     expect(shadow.match(/data-slot="scroll-area-edge"/g)?.length).toBe(2);
     expect(
       html({ edges: "shadow", orientation: "both" }).match(/data-slot="scroll-area-edge"/g)?.length,
     ).toBe(4);
-    expect(shadow).not.toContain("mask-image");
+    expect(shadow).not.toContain("ok-scroll-fade");
+    expect(shadow).toContain('data-edge="top"');
+    expect(shadow).toContain("ok-scroll-shade");
   });
 
   test("the horizontal fade and shades turn around in a right-to-left page", () => {
-    expect(html({ edges: "fade", orientation: "horizontal" })).toContain(
-      "rtl:[--ok-fade-x:linear-gradient(to_left",
+    // The gradients live in foundation.css, where each has an `@variant rtl` that turns it around.
+    const fade = css.slice(
+      css.indexOf("@utility ok-scroll-fade"),
+      css.indexOf("@utility ok-scroll-shade"),
     );
-    expect(html({ edges: "shadow", orientation: "horizontal" })).toContain("rtl:bg-linear-to-l");
+    const shade = css.slice(
+      css.indexOf("@utility ok-scroll-shade"),
+      css.indexOf("@utility ok-over-content"),
+    );
+    expect(fade).toMatch(/@variant rtl \{[^}]*to left/);
+    expect(shade.match(/@variant rtl/g)?.length).toBe(2);
+    expect(html({ edges: "shadow", orientation: "horizontal" })).toContain('data-edge="start"');
   });
 
   test("maxHeight and edgeSize are inline on the root, and the viewport follows the root's maximum", () => {
     const out = html({ maxHeight: "14rem", edgeSize: 24, edges: "fade" });
     expect(out).toContain("max-height:14rem");
-    expect(out).toContain("--ok-fade:24px");
+    expect(out).toContain("--ok-scroll-area-fade:24px");
     expect(out).toContain("max-h-[inherit]");
-    expect(html({ edgeSize: "3rem" })).toContain("--ok-fade:3rem");
+    expect(html({ edgeSize: "3rem" })).toContain("--ok-scroll-area-fade:3rem");
     expect(html()).not.toContain("max-height:");
   });
 
@@ -210,8 +219,9 @@ describe("the source", () => {
   test("uses logical sides only", () => {
     expect(source).not.toMatch(/\b(ml|mr|pl|pr)-|text-(left|right)|rounded-[lr]\b|border-[lr]\b/);
     expect(source).not.toMatch(/\b(left|right)-\d|\b(left|right)-\[/);
-    expect(source).toContain("end-3");
-    expect(source).toContain("start-0");
+    expect(source).toContain("end-(--ok-space-inset-sm)");
+    expect(css).toContain("inset-inline-start");
+    expect(css).toContain("inset-inline-end");
   });
 
   test("every corner comes from a radius token of the theme", () => {

@@ -30,27 +30,6 @@ import { Separator } from "@/components/okui/separator";
 
 Separator is built on the UI SDK Separator. `orientation`, `decorative` and `render` pass through, and `className` is merged last, so a class such as `h-0.5` replaces the thickness. It is one line from the border color token. It is not a replacement for the separators that belong to other components: `ButtonGroupSeparator` and `FieldSeparator` stay where they are, and installing Button or Field never installs Separator.
 
-## API reference {/* #api */}
-
-### Separator {/* #api-separator */}
-
-<PropsTable>
-
-| Prop          | Type                              | Default        | Description                                                                                                                        |
-| ------------- | --------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"`      | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                                                               |
-| `decorative`  | `boolean`                         | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`.                                            |
-| `variant`     | `"solid" \| "dashed" \| "dotted"` | `"solid"`      | The line: a fill, or a dashed or dotted border. In either orientation.                                                             |
-| `strong`      | `boolean`                         | `false`        | The strong border color, for a line that has to stand out.                                                                         |
-| `label`       | `ReactNode`                       | none           | Words in the line, like "or". A horizontal separator only: it becomes a row of two lines around the words, which are read as text. |
-| `labelAlign`  | `"start" \| "center" \| "end"`    | `"center"`     | Where the words sit, in the writing direction.                                                                                     |
-| `render`      | element or function               | none           | Renders another element in its place, such as `<li />` or `<hr />`.                                                                |
-| `className`   | `string`                          | none           | Merged last: it can replace the color or the thickness.                                                                            |
-
-</PropsTable>
-
-A `div` with `data-slot="separator"` and `data-orientation`. Other props of the UI SDK Separator pass through.
-
 ## Orientation {/* #orientation */}
 
 `orientation` is `horizontal` (the default) or `vertical`.
@@ -105,7 +84,7 @@ The same line between links in a row. It is a line at least one em tall, so it a
 
 ## Thickness and color {/* #thickness */}
 
-`className` is merged last, so a class replaces the thickness or the color: `h-0.5` for a horizontal line and `w-0.5` for a vertical one, and a background class for the color.
+`className` is merged last, so a class replaces the thickness or the color: `h-0.5` for a horizontal line and `w-0.5` for a vertical one, and a background class for the color. The color is one token on the line, `--ok-separator-line` (the border color, and the strong one with `strong`), so `className="[--ok-separator-line:var(--primary)]"` colors a solid, a dashed and a dotted line alike.
 
 <ComponentPreview name="separator/thickness" />
 
@@ -163,6 +142,27 @@ None, and no sound. There is no `motion` in this item.
 ## RTL {/* #rtl */}
 
 Nothing to set. The line is symmetric, and the margins you give it with `mx-*` are the same on both sides. In right-to-left a row reads from the right, so the order of what the line divides follows the page.
+
+## API reference {/* #api */}
+
+### Separator {/* #api-separator */}
+
+<PropsTable>
+
+| Prop          | Type                              | Default        | Description                                                                                                                        |
+| ------------- | --------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"`      | `"horizontal"` | Which way the line runs. A vertical one takes the height of its row.                                                               |
+| `decorative`  | `boolean`                         | `true`         | Hides it from assistive technology. The default is the constant `SEPARATOR_DECORATIVE`.                                            |
+| `variant`     | `"solid" \| "dashed" \| "dotted"` | `"solid"`      | The line: a fill, or a dashed or dotted border. In either orientation.                                                             |
+| `strong`      | `boolean`                         | `false`        | The strong border color, for a line that has to stand out.                                                                         |
+| `label`       | `ReactNode`                       | none           | Words in the line, like "or". A horizontal separator only: it becomes a row of two lines around the words, which are read as text. |
+| `labelAlign`  | `"start" \| "center" \| "end"`    | `"center"`     | Where the words sit, in the writing direction.                                                                                     |
+| `render`      | element or function               | none           | Renders another element in its place, such as `<li />` or `<hr />`.                                                                |
+| `className`   | `string`                          | none           | Merged last: it can replace the color or the thickness.                                                                            |
+
+</PropsTable>
+
+A `div` with `data-slot="separator"` and `data-orientation`. Other props of the UI SDK Separator pass through.
 
 ## FAQ {/* #faq */}
 

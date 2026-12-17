@@ -48,85 +48,86 @@ type Crop = Required<ImageCrop>;
 // The size is two tokens on the root: how wide the cropper may be and how tall the picture may
 // get, and a third for the frame of an avatar editor. Class names are written out in full, since
 // Tailwind finds classes by reading the source.
+//
+// Component tokens:
+//   --ok-image-cropper-width|height|frame   the size map below, on the root
+//   --ok-image-cropper-ratio                the picture's ratio, read from the SDK's `--image-cropper-aspect-ratio`
+//   --ok-image-cropper-fill                 how far the zoom is, a share the zoom part writes
+//   --ok-image-cropper-track|thumb          the zoom rail's thickness and its thumb, set by `ok-image-cropper-zoom`
+//   --ok-image-cropper-scrim|ink|line|handle|handle-edge   what is drawn on the photograph (foundation.css)
 const SIZE = {
-  sm: "[--ok-cropper-width:20rem] [--ok-cropper-height:14rem] [--ok-cropper-frame:14rem]",
-  default: "[--ok-cropper-width:32rem] [--ok-cropper-height:22rem] [--ok-cropper-frame:18rem]",
-  lg: "[--ok-cropper-width:44rem] [--ok-cropper-height:30rem] [--ok-cropper-frame:24rem]",
+  sm: "[--ok-image-cropper-width:calc(var(--spacing)*80)] [--ok-image-cropper-height:calc(var(--spacing)*56)] [--ok-image-cropper-frame:calc(var(--spacing)*56)]",
+  default:
+    "[--ok-image-cropper-width:calc(var(--spacing)*128)] [--ok-image-cropper-height:calc(var(--spacing)*88)] [--ok-image-cropper-frame:calc(var(--spacing)*72)]",
+  lg: "[--ok-image-cropper-width:calc(var(--spacing)*176)] [--ok-image-cropper-height:calc(var(--spacing)*120)] [--ok-image-cropper-frame:calc(var(--spacing)*96)]",
 } as const;
 
 // The root is a column: the picture, then its controls. In a frame (an avatar editor) it is as wide
 // as the frame, which is square.
 const ROOT = [
-  "group/cropper relative flex w-full min-w-0 max-w-(--ok-cropper-width) flex-col gap-3 text-sm",
-  "data-[mode=frame]:max-w-(--ok-cropper-frame)",
+  "group/cropper relative flex w-full min-w-0 max-w-(--ok-image-cropper-width) flex-col gap-3 text-sm",
+  "data-[mode=frame]:max-w-(--ok-image-cropper-frame)",
   "data-disabled:opacity-50",
 ].join(" ");
 
-// The picture's area. Its padding keeps the picture off the edges so a handle there can be reached.
-// The picture's own ratio, once it loads, is the viewport's, up to the height the size allows; a
-// frame is square. The dim outside the crop is a shadow of the selection, clipped by the viewport.
+// The picture's area, a fill step rather than a box. Its padding keeps the picture off the edges so
+// a handle there can be reached. The picture's own ratio, once it loads, is the viewport's, up to
+// the height the size allows; a frame is square. The dim outside the crop is a shadow of the
+// selection, clipped by the viewport.
 const VIEWPORT = [
-  "relative block w-full touch-none select-none overflow-hidden rounded-(--ok-radius-surface) bg-muted p-3",
-  "max-h-(--ok-cropper-height) [aspect-ratio:var(--image-cropper-aspect-ratio,4/3)]",
+  "relative block w-full touch-none select-none overflow-hidden rounded-(--ok-radius-surface) bg-(--ok-fill-2) p-(--ok-space-inset-sm)",
+  "[--ok-image-cropper-ratio:var(--image-cropper-aspect-ratio,4/3)]",
+  "max-h-(--ok-image-cropper-height) aspect-(--ok-image-cropper-ratio)",
   "data-[mode=frame]:max-h-none data-[mode=frame]:aspect-square",
   "data-readonly:cursor-default!",
 ].join(" ");
 
 // The photograph is drawn on, so the crop's edge and its lines are white over a black dim in both
-// themes, as the scrim of a dialog is black: they need to read on any picture.
+// themes, as the scrim of a dialog is black: they need to read on any picture. The edge, like the
+// dim, is a shadow of the selection (`ok-image-cropper-scrim`), so the selection has no border.
 const SELECTION = [
-  "box-border border border-white/90 outline-none ok-focus-ring",
-  "shadow-[0_0_0_100vmax_color-mix(in_oklab,black_55%,transparent)]",
+  "ok-image-cropper-scrim box-border outline-none ok-focus-ring",
   "transition-[border-radius] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
   "data-[shape=circle]:rounded-(--ok-radius-full)",
   "data-readonly:cursor-default!",
 ].join(" ");
 
-// Two lines each way, in thirds. They show while a drag is under way, or always.
+// Two lines each way, in thirds (`ok-image-cropper-grid`, drawn by its two pseudo-elements). They
+// show while a drag is under way, or always.
 const GRID = [
-  "[--ok-cropper-line:color-mix(in_oklab,white_65%,transparent)]",
-  "[background:linear-gradient(to_right,transparent_calc(100%/3_-_0.5px),var(--ok-cropper-line)_calc(100%/3_-_0.5px),var(--ok-cropper-line)_calc(100%/3_+_0.5px),transparent_calc(100%/3_+_0.5px),transparent_calc(200%/3_-_0.5px),var(--ok-cropper-line)_calc(200%/3_-_0.5px),var(--ok-cropper-line)_calc(200%/3_+_0.5px),transparent_calc(200%/3_+_0.5px)),linear-gradient(to_bottom,transparent_calc(100%/3_-_0.5px),var(--ok-cropper-line)_calc(100%/3_-_0.5px),var(--ok-cropper-line)_calc(100%/3_+_0.5px),transparent_calc(100%/3_+_0.5px),transparent_calc(200%/3_-_0.5px),var(--ok-cropper-line)_calc(200%/3_-_0.5px),var(--ok-cropper-line)_calc(200%/3_+_0.5px),transparent_calc(200%/3_+_0.5px))]",
+  "ok-image-cropper-grid",
   "data-[shape=circle]:rounded-(--ok-radius-full)",
   "transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
 ].join(" ");
 
 // A handle is white with a dark hairline, like the crop's edge, so it reads on any picture and in
 // both themes. It sits on an edge of the selection, centered on it (the part places it by pixels, so the
-// centering is a plain translation that no direction changes). The hit area is a layer around it:
-// at least 24 px, and 44 px on a coarse pointer, as around every OKUI control.
+// centering is a plain translation that no direction changes). The hit area is a layer around it,
+// centered on it: a control of the smallest rung, and 44 px on a coarse pointer, as around every
+// OKUI control.
 const HANDLE = [
-  "z-10 block -translate-x-1/2 -translate-y-1/2 border border-black/40 bg-white shadow-sm outline-none ok-focus-ring",
+  "ok-image-cropper-handle z-(--ok-z-raised) block -translate-x-1/2 -translate-y-1/2 outline-none ok-focus-ring",
   "rounded-(--ok-radius-control-xs) transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
-  "after:absolute after:-inset-2 after:content-[''] pointer-coarse:after:-inset-3.5",
-  "data-dragging:border-primary data-dragging:bg-primary",
+  "after:absolute after:inset-0 after:m-auto after:size-(--ok-control-xs) pointer-coarse:after:size-(--ok-hit-min)",
+  "data-dragging:bg-primary",
   "data-[position=n]:h-1.5 data-[position=n]:w-5 data-[position=s]:h-1.5 data-[position=s]:w-5",
   "data-[position=e]:h-5 data-[position=e]:w-1.5 data-[position=w]:h-5 data-[position=w]:w-1.5",
   "data-[position=ne]:size-3 data-[position=nw]:size-3 data-[position=se]:size-3 data-[position=sw]:size-3",
 ].join(" ");
 
-// The zoom is the SDK's native range input, drawn like an OKUI Slider: a rail that fills with the
-// primary color up to the value and a thumb that is a ring around the page background. The fill is
-// a percentage the part writes, and it runs the way the input does in each direction.
+// The zoom is the SDK's native range input, drawn like an OKUI Slider by `ok-image-cropper-zoom` in
+// foundation.css: a rail that fills with the primary color up to the value and a thumb that is a ring
+// around the page background. The fill is a share the part writes, and it runs the way the input does
+// in each direction.
 const ZOOM = [
-  "block h-(--ok-control-xs) min-w-0 flex-1 cursor-pointer appearance-none bg-transparent outline-none pointer-coarse:h-(--ok-hit-min)",
-  "[--ok-cropper-track:0.375rem] [--ok-cropper-thumb:1.125rem]",
-  "[&::-webkit-slider-runnable-track]:h-(--ok-cropper-track) [&::-webkit-slider-runnable-track]:rounded-(--ok-radius-control)",
-  "[&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--primary)_var(--ok-zoom-fill),var(--secondary)_var(--ok-zoom-fill))]",
-  "rtl:[&::-webkit-slider-runnable-track]:[background:linear-gradient(to_left,var(--primary)_var(--ok-zoom-fill),var(--secondary)_var(--ok-zoom-fill))]",
-  "[&::-webkit-slider-thumb]:-mt-1.5 [&::-webkit-slider-thumb]:size-(--ok-cropper-thumb) [&::-webkit-slider-thumb]:appearance-none",
-  "[&::-webkit-slider-thumb]:rounded-(--ok-radius-control) [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary",
-  "[&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-xs",
-  "[&::-moz-range-track]:h-(--ok-cropper-track) [&::-moz-range-track]:rounded-(--ok-radius-control) [&::-moz-range-track]:bg-secondary",
-  "[&::-moz-range-progress]:h-(--ok-cropper-track) [&::-moz-range-progress]:rounded-(--ok-radius-control) [&::-moz-range-progress]:bg-primary",
-  "[&::-moz-range-thumb]:size-(--ok-cropper-thumb) [&::-moz-range-thumb]:rounded-(--ok-radius-control) [&::-moz-range-thumb]:border-2",
-  "[&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-xs",
-  "focus-visible:[&::-webkit-slider-thumb]:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] focus-visible:[&::-webkit-slider-thumb]:[outline-offset:var(--ok-ring-offset)]",
-  "focus-visible:[&::-moz-range-thumb]:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] focus-visible:[&::-moz-range-thumb]:[outline-offset:var(--ok-ring-offset)]",
+  "ok-image-cropper-zoom block h-(--ok-control-xs) min-w-0 flex-1 cursor-pointer outline-none pointer-coarse:h-(--ok-hit-min)",
   "disabled:cursor-default disabled:opacity-50",
 ].join(" ");
 
+// What stands in for the picture while there is none: it takes the viewport's fill, with no fill of
+// its own, so the viewport holds one painted layer.
 const STATUS = [
-  "absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-muted p-4 text-center text-muted-foreground",
+  "absolute inset-0 z-(--ok-z-raised) flex flex-col items-center justify-center gap-3 p-(--ok-space-inset-md) text-center text-muted-foreground",
 ].join(" ");
 
 type RatioOption = number | null | { value: number | null; label?: React.ReactNode };
@@ -722,7 +723,7 @@ function ImageCropperZoom({
       disabled={readOnly || disabled}
       style={
         {
-          "--ok-zoom-fill": `${fill}%`,
+          "--ok-image-cropper-fill": `${fill}%`,
           ...(typeof style === "object" ? style : null),
         } as React.CSSProperties
       }

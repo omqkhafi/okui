@@ -322,7 +322,7 @@
             "--ok-ripple-opacity-destructive": "0.06",
             "--ok-spinner-size": "1rem",
             "--ok-spinner-speed": "700ms",
-            "--ok-skeleton": "color-mix(in srgb, var(--foreground) 13%, transparent)",
+            "--ok-skeleton": "var(--ok-fill-3)",
             "--ok-skeleton-shine": "color-mix(in srgb, var(--background) 60%, transparent)",
             "--ok-skeleton-shimmer-speed": "1.6s",
             "--ok-skeleton-pulse-speed": "2s",
@@ -377,7 +377,16 @@
             "--ok-beam-speed": "3200ms",
             "--ok-beam-spread": "1rem",
             "--ok-beam-hue": "0deg",
-            "--ok-beam-brightness": "1"
+            "--ok-beam-brightness": "1",
+            "--ok-wave-1": "oklch(0.7 0.2 350)",
+            "--ok-wave-2": "oklch(0.77 0.16 65)",
+            "--ok-wave-3": "oklch(0.75 0.16 160)",
+            "--ok-wave-4": "oklch(0.66 0.18 265)",
+            "--ok-image-cropper-scrim": "oklch(0 0 0 / 0.55)",
+            "--ok-image-cropper-ink": "oklch(1 0 0 / 0.9)",
+            "--ok-image-cropper-line": "oklch(1 0 0 / 0.65)",
+            "--ok-image-cropper-handle": "oklch(1 0 0)",
+            "--ok-image-cropper-handle-edge": "oklch(0 0 0 / 0.4)"
           },
           ":where(.dark)": {
             "--ok-skeleton-shine": "color-mix(in srgb, var(--foreground) 9%, transparent)",
@@ -658,67 +667,129 @@
             }
           },
           ":where(:root, .dark, .light)": {
+            "--ok-scroll-area-fade": "calc(var(--spacing) * 8)",
+            "--ok-scroll-area-shade": "var(--ok-fill-2)",
             "--ok-beam-strength": "0.6"
           },
-          ".ok-beam[data-tone=\"mono\"], .ok-wave[data-tone=\"mono\"]": {
+          ".ok-beam[data-tone=\"mono\"]": {
             "--ok-beam-1": "var(--foreground)",
             "--ok-beam-2": "var(--foreground)",
             "--ok-beam-3": "var(--foreground)",
             "--ok-beam-4": "var(--foreground)"
           },
-          ".ok-beam[data-tone=\"ocean\"], .ok-wave[data-tone=\"ocean\"]": {
+          ".ok-wave[data-tone=\"mono\"]": {
+            "--ok-wave-1": "var(--foreground)",
+            "--ok-wave-2": "var(--foreground)",
+            "--ok-wave-3": "var(--foreground)",
+            "--ok-wave-4": "var(--foreground)"
+          },
+          ".ok-beam[data-tone=\"ocean\"]": {
             "--ok-beam-1": "oklch(0.65 0.17 255)",
             "--ok-beam-2": "oklch(0.75 0.12 215)",
             "--ok-beam-3": "oklch(0.74 0.12 185)",
             "--ok-beam-4": "oklch(0.58 0.19 275)"
           },
-          ".ok-beam[data-tone=\"sunset\"], .ok-wave[data-tone=\"sunset\"]": {
+          ".ok-wave[data-tone=\"ocean\"]": {
+            "--ok-wave-1": "oklch(0.65 0.17 255)",
+            "--ok-wave-2": "oklch(0.75 0.12 215)",
+            "--ok-wave-3": "oklch(0.74 0.12 185)",
+            "--ok-wave-4": "oklch(0.58 0.19 275)"
+          },
+          ".ok-beam[data-tone=\"sunset\"]": {
             "--ok-beam-1": "oklch(0.65 0.22 15)",
             "--ok-beam-2": "oklch(0.71 0.19 45)",
             "--ok-beam-3": "oklch(0.8 0.16 75)",
             "--ok-beam-4": "oklch(0.62 0.2 325)"
           },
-          ".ok-beam[data-tone=\"forest\"], .ok-wave[data-tone=\"forest\"]": {
+          ".ok-wave[data-tone=\"sunset\"]": {
+            "--ok-wave-1": "oklch(0.65 0.22 15)",
+            "--ok-wave-2": "oklch(0.71 0.19 45)",
+            "--ok-wave-3": "oklch(0.8 0.16 75)",
+            "--ok-wave-4": "oklch(0.62 0.2 325)"
+          },
+          ".ok-beam[data-tone=\"forest\"]": {
             "--ok-beam-1": "oklch(0.6 0.13 155)",
             "--ok-beam-2": "oklch(0.72 0.16 135)",
             "--ok-beam-3": "oklch(0.8 0.15 110)",
             "--ok-beam-4": "oklch(0.66 0.1 180)"
           },
-          ".ok-beam[data-tone=\"candy\"], .ok-wave[data-tone=\"candy\"]": {
+          ".ok-wave[data-tone=\"forest\"]": {
+            "--ok-wave-1": "oklch(0.6 0.13 155)",
+            "--ok-wave-2": "oklch(0.72 0.16 135)",
+            "--ok-wave-3": "oklch(0.8 0.15 110)",
+            "--ok-wave-4": "oklch(0.66 0.1 180)"
+          },
+          ".ok-beam[data-tone=\"candy\"]": {
             "--ok-beam-1": "oklch(0.72 0.2 355)",
             "--ok-beam-2": "oklch(0.74 0.18 320)",
             "--ok-beam-3": "oklch(0.8 0.11 225)",
             "--ok-beam-4": "oklch(0.86 0.13 95)"
           },
-          ".ok-beam[data-tone=\"ice\"], .ok-wave[data-tone=\"ice\"]": {
+          ".ok-wave[data-tone=\"candy\"]": {
+            "--ok-wave-1": "oklch(0.72 0.2 355)",
+            "--ok-wave-2": "oklch(0.74 0.18 320)",
+            "--ok-wave-3": "oklch(0.8 0.11 225)",
+            "--ok-wave-4": "oklch(0.86 0.13 95)"
+          },
+          ".ok-beam[data-tone=\"ice\"]": {
             "--ok-beam-1": "oklch(0.83 0.07 225)",
             "--ok-beam-2": "oklch(0.74 0.11 240)",
             "--ok-beam-3": "oklch(0.89 0.05 200)",
             "--ok-beam-4": "oklch(0.7 0.09 265)"
           },
-          ".ok-beam[data-tone=\"gold\"], .ok-wave[data-tone=\"gold\"]": {
+          ".ok-wave[data-tone=\"ice\"]": {
+            "--ok-wave-1": "oklch(0.83 0.07 225)",
+            "--ok-wave-2": "oklch(0.74 0.11 240)",
+            "--ok-wave-3": "oklch(0.89 0.05 200)",
+            "--ok-wave-4": "oklch(0.7 0.09 265)"
+          },
+          ".ok-beam[data-tone=\"gold\"]": {
             "--ok-beam-1": "oklch(0.68 0.13 65)",
             "--ok-beam-2": "oklch(0.8 0.15 85)",
             "--ok-beam-3": "oklch(0.89 0.12 97)",
             "--ok-beam-4": "oklch(0.75 0.14 75)"
           },
-          ".ok-beam[data-tone=\"success\"], .ok-wave[data-tone=\"success\"]": {
+          ".ok-wave[data-tone=\"gold\"]": {
+            "--ok-wave-1": "oklch(0.68 0.13 65)",
+            "--ok-wave-2": "oklch(0.8 0.15 85)",
+            "--ok-wave-3": "oklch(0.89 0.12 97)",
+            "--ok-wave-4": "oklch(0.75 0.14 75)"
+          },
+          ".ok-beam[data-tone=\"success\"]": {
             "--ok-beam-1": "var(--success)",
             "--ok-beam-2": "var(--success)",
             "--ok-beam-3": "var(--success)",
             "--ok-beam-4": "var(--success)"
           },
-          ".ok-beam[data-tone=\"warning\"], .ok-wave[data-tone=\"warning\"]": {
+          ".ok-wave[data-tone=\"success\"]": {
+            "--ok-wave-1": "var(--success)",
+            "--ok-wave-2": "var(--success)",
+            "--ok-wave-3": "var(--success)",
+            "--ok-wave-4": "var(--success)"
+          },
+          ".ok-beam[data-tone=\"warning\"]": {
             "--ok-beam-1": "var(--warning)",
             "--ok-beam-2": "var(--warning)",
             "--ok-beam-3": "var(--warning)",
             "--ok-beam-4": "var(--warning)"
           },
-          ".ok-beam[data-tone=\"destructive\"], .ok-wave[data-tone=\"destructive\"]": {
+          ".ok-wave[data-tone=\"warning\"]": {
+            "--ok-wave-1": "var(--warning)",
+            "--ok-wave-2": "var(--warning)",
+            "--ok-wave-3": "var(--warning)",
+            "--ok-wave-4": "var(--warning)"
+          },
+          ".ok-beam[data-tone=\"destructive\"]": {
             "--ok-beam-1": "var(--destructive)",
             "--ok-beam-2": "var(--destructive)",
             "--ok-beam-3": "var(--destructive)",
             "--ok-beam-4": "var(--destructive)"
+          },
+          ".ok-wave[data-tone=\"destructive\"]": {
+            "--ok-wave-1": "var(--destructive)",
+            "--ok-wave-2": "var(--destructive)",
+            "--ok-wave-3": "var(--destructive)",
+            "--ok-wave-4": "var(--destructive)"
           },
           ".ok-wave": {
             "position": "relative",
@@ -953,7 +1024,7 @@
           ".ok-skeleton[data-animation=\"shimmer\"]::after": {
             "display": "block",
             "animation": "ok-shimmer var(--ok-skeleton-shimmer-speed) ease-in-out infinite",
-            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-skeleton-stagger, 0ms))",
+            "animation-delay": "calc(var(--ok-skeleton-index, 0) * var(--ok-skeleton-stagger, 0ms))",
             "animation-fill-mode": "backwards"
           },
           ".ok-skeleton-region[data-resizing]": {
@@ -1157,12 +1228,13 @@
           "animation": "ok-spin var(--ok-spinner-speed) linear infinite"
         },
         "@utility ok-skeleton": {
+          "--ok-skeleton-index": "0",
           "position": "relative",
           "overflow": "hidden",
           "background-color": "var(--ok-skeleton)",
           "&[data-animation=\"shimmer\"], &[data-animation=\"pulse\"]": {
             "animation": "ok-pulse var(--ok-skeleton-pulse-speed) ease-in-out infinite",
-            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-skeleton-stagger, 0ms))",
+            "animation-delay": "calc(var(--ok-skeleton-index, 0) * var(--ok-skeleton-stagger, 0ms))",
             "animation-fill-mode": "backwards"
           },
           "&::after": {
@@ -1290,6 +1362,178 @@
           },
           "@variant forced-colors": {
             "border": "1px solid var(--border-strong, var(--border))"
+          }
+        },
+        "@utility ok-waterfall": {
+          ":where(&)": {
+            "--ok-waterfall-pad": "var(--ok-space-inset-xs)",
+            "--ok-waterfall-indent": "var(--ok-space-inset-md)",
+            "--ok-waterfall-icon": "calc(var(--spacing) * 4)",
+            "--ok-waterfall-min": "calc(var(--spacing) * 136)",
+            "--ok-waterfall-head": "var(--ok-control-xl)",
+            "--ok-waterfall-reach": "200vh",
+            "--ok-waterfall-cols": "minmax(calc(var(--spacing) * 32), calc(var(--spacing) * 48)) minmax(calc(var(--spacing) * 56), 1fr)"
+          }
+        },
+        "@utility ok-signature-pad": {
+          ":where(&)": {
+            "--ok-signature-pad-ink-ink": "var(--foreground)",
+            "--ok-signature-pad-ink-blue": "var(--info)",
+            "--ok-signature-pad-ink-violet": "oklch(from var(--info) l c 295)",
+            "--ok-signature-pad-ink-red": "var(--destructive)"
+          }
+        },
+        "@utility ok-scroll-fade": {
+          "--ok-scroll-area-fade-y": "linear-gradient( to bottom, transparent, currentcolor min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-y-start, 0px)), currentcolor calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-y-end, 0px))), transparent )",
+          "--ok-scroll-area-fade-x": "linear-gradient( to right, transparent, currentcolor min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px)), currentcolor calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))), transparent )",
+          "@variant rtl": {
+            "--ok-scroll-area-fade-x": "linear-gradient( to left, transparent, currentcolor min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px)), currentcolor calc(100% - min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))), transparent )"
+          },
+          "&[data-fade=\"vertical\"]": {
+            "mask-image": "var(--ok-scroll-area-fade-y)"
+          },
+          "&[data-fade=\"horizontal\"]": {
+            "mask-image": "var(--ok-scroll-area-fade-x)"
+          },
+          "&[data-fade=\"both\"]": {
+            "mask-image": "var(--ok-scroll-area-fade-y), var(--ok-scroll-area-fade-x)",
+            "mask-composite": "intersect"
+          }
+        },
+        "@utility ok-scroll-shade": {
+          "&[data-edge=\"top\"]": {
+            "inset-inline": "0",
+            "inset-block-start": "0",
+            "block-size": "min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-y-start, 0px))",
+            "background-image": "linear-gradient(to bottom, var(--ok-scroll-area-shade), transparent)"
+          },
+          "&[data-edge=\"bottom\"]": {
+            "inset-inline": "0",
+            "inset-block-end": "0",
+            "block-size": "min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-y-end, 0px))",
+            "background-image": "linear-gradient(to top, var(--ok-scroll-area-shade), transparent)"
+          },
+          "&[data-edge=\"start\"]": {
+            "inset-block": "0",
+            "inset-inline-start": "0",
+            "inline-size": "min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-start, 0px))",
+            "background-image": "linear-gradient(to right, var(--ok-scroll-area-shade), transparent)",
+            "@variant rtl": {
+              "background-image": "linear-gradient(to left, var(--ok-scroll-area-shade), transparent)"
+            }
+          },
+          "&[data-edge=\"end\"]": {
+            "inset-block": "0",
+            "inset-inline-end": "0",
+            "inline-size": "min(var(--ok-scroll-area-fade), var(--scroll-area-overflow-x-end, 0px))",
+            "background-image": "linear-gradient(to left, var(--ok-scroll-area-shade), transparent)",
+            "@variant rtl": {
+              "background-image": "linear-gradient(to right, var(--ok-scroll-area-shade), transparent)"
+            }
+          }
+        },
+        "@utility ok-over-content": {
+          "background-color": "color-mix(in oklab, var(--popover), var(--popover-foreground) 10%)",
+          "color": "var(--popover-foreground)",
+          "@variant dark": {
+            "background-color": "color-mix(in oklab, var(--popover), var(--popover-foreground) 16%)"
+          }
+        },
+        "@utility ok-marquee-fade": {
+          "&[data-fade]": {
+            "--ok-marquee-edge": "min(var(--ok-marquee-fade), 40%)",
+            "mask-image": "linear-gradient( 90deg, transparent, currentcolor var(--ok-marquee-edge), currentcolor calc(100% - var(--ok-marquee-edge)), transparent )"
+          },
+          "&[data-fade][data-orientation=\"vertical\"]": {
+            "mask-image": "linear-gradient( 180deg, transparent, currentcolor var(--ok-marquee-edge), currentcolor calc(100% - var(--ok-marquee-edge)), transparent )"
+          },
+          "&[data-fade=\"sm\"]": {
+            "--ok-marquee-fade": "calc(var(--spacing) * 6)"
+          },
+          "&[data-fade=\"default\"]": {
+            "--ok-marquee-fade": "calc(var(--spacing) * 12)"
+          },
+          "&[data-fade=\"lg\"]": {
+            "--ok-marquee-fade": "calc(var(--spacing) * 20)"
+          },
+          "@variant motion-reduce": {
+            "&[data-fade], &[data-fade][data-orientation=\"vertical\"]": {
+              "mask-image": "none"
+            }
+          }
+        },
+        "@utility ok-image-cropper-scrim": {
+          "box-shadow": "0 0 0 100vmax var(--ok-image-cropper-scrim), inset 0 0 0 1px var(--ok-image-cropper-ink)"
+        },
+        "@utility ok-image-cropper-grid": {
+          "&::before, &::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "pointer-events": "none",
+            "border": "0 solid var(--ok-image-cropper-line)"
+          },
+          "&::before": {
+            "inset-block": "0",
+            "inset-inline": "calc(100% / 3)",
+            "border-inline-width": "1px"
+          },
+          "&::after": {
+            "inset-inline": "0",
+            "inset-block": "calc(100% / 3)",
+            "border-block-width": "1px"
+          }
+        },
+        "@utility ok-image-cropper-handle": {
+          "background-color": "var(--ok-image-cropper-handle)",
+          "box-shadow": "0 0 0 1px var(--ok-image-cropper-handle-edge)"
+        },
+        "@utility ok-image-cropper-zoom": {
+          "--ok-image-cropper-fill": "0%",
+          "appearance": "none",
+          "background": "transparent",
+          "--ok-image-cropper-track": "calc(var(--spacing) * 1.5)",
+          "--ok-image-cropper-thumb": "calc(var(--spacing) * 4.5)",
+          "&::-webkit-slider-runnable-track": {
+            "height": "var(--ok-image-cropper-track)",
+            "border-radius": "var(--ok-radius-control)",
+            "background": "linear-gradient( to right, var(--primary) var(--ok-image-cropper-fill), var(--secondary) var(--ok-image-cropper-fill) )",
+            "@variant rtl": {
+              "background": "linear-gradient( to left, var(--primary) var(--ok-image-cropper-fill), var(--secondary) var(--ok-image-cropper-fill) )"
+            }
+          },
+          "&::-webkit-slider-thumb": {
+            "appearance": "none",
+            "margin-block-start": "calc((var(--ok-image-cropper-track) - var(--ok-image-cropper-thumb)) / 2)",
+            "width": "var(--ok-image-cropper-thumb)",
+            "height": "var(--ok-image-cropper-thumb)",
+            "border": "2px solid var(--primary)",
+            "border-radius": "var(--ok-radius-control)",
+            "background-color": "var(--background)"
+          },
+          "&::-moz-range-track": {
+            "height": "var(--ok-image-cropper-track)",
+            "border-radius": "var(--ok-radius-control)",
+            "background-color": "var(--secondary)"
+          },
+          "&::-moz-range-progress": {
+            "height": "var(--ok-image-cropper-track)",
+            "border-radius": "var(--ok-radius-control)",
+            "background-color": "var(--primary)"
+          },
+          "&::-moz-range-thumb": {
+            "width": "var(--ok-image-cropper-thumb)",
+            "height": "var(--ok-image-cropper-thumb)",
+            "border": "2px solid var(--primary)",
+            "border-radius": "var(--ok-radius-control)",
+            "background-color": "var(--background)"
+          },
+          "&:focus-visible::-webkit-slider-thumb": {
+            "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",
+            "outline-offset": "var(--ok-ring-offset)"
+          },
+          "&:focus-visible::-moz-range-thumb": {
+            "outline": "var(--ok-ring-width) solid var(--ok-ring-color)",
+            "outline-offset": "var(--ok-ring-offset)"
           }
         }
       },

@@ -79,9 +79,9 @@ describe("Float", () => {
     const none = renderToStaticMarkup(<Float motion="none" />);
     expect(none).toContain("data-[hidden=true]:invisible");
     expect(none).not.toContain("transition-");
-    expect(renderToStaticMarkup(<Float />)).toContain("z-30");
-    expect(renderToStaticMarkup(<Float layer="base" />)).toContain("z-10");
-    expect(renderToStaticMarkup(<Float layer="overlay" />)).toContain("z-50");
+    expect(renderToStaticMarkup(<Float />)).toContain("z-(--ok-z-float)");
+    expect(renderToStaticMarkup(<Float layer="base" />)).toContain("z-(--ok-z-sticky)");
+    expect(renderToStaticMarkup(<Float layer="overlay" />)).toContain("z-(--ok-z-popup)");
     const plain = renderToStaticMarkup(<Float safeArea={false} />);
     expect(plain).toContain("bottom-(--ok-float-y)");
     expect(plain).not.toContain("safe-area-inset-bottom");

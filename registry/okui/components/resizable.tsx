@@ -74,14 +74,20 @@ function ResizablePanel({ className, ...props }: ResizablePanelProps) {
 // and 24 for touch). On hover, while dragging and on keyboard focus a bar of three pixels shows
 // over the line, drawn from a pseudo-element so the panels never move: the line stays where it is
 // and the bar is as far past each side of it. Hover uses the strong border, a drag and focus the
-// primary color and the focus ring.
+// primary color and the focus ring. Where the pointer is coarse, a second pseudo-element widens the
+// target to the hit minimum (--ok-hit-min), the same distance past each side, so the line stays
+// at the middle of it in a page that runs either way.
+//
+// Component tokens, on the handle: --ok-resizable-edge is the bar's color on hover.
 const HANDLE = [
-  "group/handle relative z-10 flex shrink-0 items-center justify-center bg-border outline-none forced-colors:bg-[CanvasText]",
-  "[--ok-edge:var(--border-strong,var(--border))]",
+  "[--ok-resizable-edge:var(--border-strong,var(--border))]",
+  "group/handle relative z-(--ok-z-sticky) flex shrink-0 items-center justify-center bg-border outline-none forced-colors:bg-[CanvasText]",
   "after:pointer-events-none after:absolute after:rounded-full after:bg-transparent after:transition-colors after:duration-(--ok-dur-hover) after:ease-(--ok-ease-out) motion-reduce:after:transition-none",
   "data-[orientation=horizontal]:w-px data-[orientation=horizontal]:cursor-col-resize data-[orientation=horizontal]:after:inset-y-0 data-[orientation=horizontal]:after:-inset-x-px",
   "data-[orientation=vertical]:h-px data-[orientation=vertical]:cursor-row-resize data-[orientation=vertical]:after:inset-x-0 data-[orientation=vertical]:after:-inset-y-px",
-  "not-data-disabled:data-hovering:after:bg-(--ok-edge)",
+  "pointer-coarse:before:absolute pointer-coarse:data-[orientation=horizontal]:before:inset-y-0 pointer-coarse:data-[orientation=horizontal]:before:-inset-x-[calc(var(--ok-hit-min)/2)]",
+  "pointer-coarse:data-[orientation=vertical]:before:inset-x-0 pointer-coarse:data-[orientation=vertical]:before:-inset-y-[calc(var(--ok-hit-min)/2)]",
+  "not-data-disabled:data-hovering:after:bg-(--ok-resizable-edge)",
   "not-data-disabled:data-dragging:after:bg-primary",
   "focus-visible:after:bg-(--ok-ring-color) focus-visible:data-dragging:after:bg-primary",
   "forced-colors:not-data-disabled:data-hovering:after:bg-[Highlight] forced-colors:focus-visible:after:bg-[Highlight]",
@@ -89,14 +95,16 @@ const HANDLE = [
 ].join(" ");
 
 // The grip: a small raised tab on the line with three rows of dots (two columns of three for a
-// handle that runs up and down, and the same turned a quarter for one across).
+// handle that runs up and down, and the same turned a quarter for one across). The line is a flex
+// container that centers it, so it overflows the line by the same amount on each side. A tab is
+// as long as the smallest control (--ok-control-xs) and as wide as the icon with its padding.
 const GRIP = [
-  "pointer-events-none z-10 flex shrink-0 items-center justify-center rounded-(--ok-radius-control-xs) bg-secondary text-secondary-foreground",
+  "pointer-events-none z-(--ok-z-raised) flex shrink-0 items-center justify-center rounded-(--ok-radius-control-xs) bg-secondary text-secondary-foreground",
   "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none",
-  "group-data-[orientation=horizontal]/handle:h-6 group-data-[orientation=horizontal]/handle:w-4",
-  "group-data-[orientation=vertical]/handle:h-4 group-data-[orientation=vertical]/handle:w-6 group-data-[orientation=vertical]/handle:[&>svg]:rotate-90",
+  "group-data-[orientation=horizontal]/handle:h-(--ok-control-xs) group-data-[orientation=horizontal]/handle:w-4",
+  "group-data-[orientation=vertical]/handle:h-4 group-data-[orientation=vertical]/handle:w-(--ok-control-xs) group-data-[orientation=vertical]/handle:[&>svg]:rotate-90",
   "group-not-data-disabled/handle:group-data-hovering/handle:text-foreground group-not-data-disabled/handle:group-data-dragging/handle:text-foreground",
-  "group-focus-visible/handle:[outline:var(--ok-ring-width)_solid_var(--ok-ring-color)] group-focus-visible/handle:[outline-offset:var(--ok-ring-offset)]",
+  "group-focus-visible/handle:outline-solid group-focus-visible/handle:outline-(length:--ok-ring-width) group-focus-visible/handle:outline-(--ok-ring-color) group-focus-visible/handle:outline-offset-(--ok-ring-offset)",
   "group-data-disabled/handle:opacity-50",
 ].join(" ");
 

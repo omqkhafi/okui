@@ -1,4 +1,3 @@
-import { Avatar, AvatarBadge } from "@/components/okui/avatar";
 import { Button } from "@/components/okui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Separator } from "@/components/okui/separator";
@@ -14,10 +13,7 @@ const stats = [
 export default function SeparatorContextProfileExample() {
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-3">
-        <Avatar size="lg" name="نورة العتيبي" className="row-span-2">
-          <AvatarBadge label="متصل" />
-        </Avatar>
+      <CardHeader>
         <CardTitle as="h3">نورة العتيبي</CardTitle>
         <CardDescription>مهندسة برمجيات</CardDescription>
       </CardHeader>

@@ -3,6 +3,7 @@
 
 import type { ReactNode } from "react";
 
+import { Avatar } from "@/components/okui/avatar";
 import { Badge } from "@/components/okui/badge";
 import { Button } from "@/components/okui/button";
 import { ChartTooltip, Grid, Legend, XAxis, YAxis } from "@/components/okui/chart";
@@ -22,6 +23,7 @@ import { Icon } from "@/components/okui/icon";
 import { ColorPicker } from "@/components/okui/color-picker";
 import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/resizable";
 import {
   Menu,
   MenuCheckboxItem,
@@ -66,6 +68,7 @@ import { Question } from "@/components/okui/question";
 import { ScrubInput } from "@/components/okui/scrub-input";
 import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
+import { Skeleton, SkeletonText } from "@/components/okui/skeleton";
 import { SplitButton } from "@/components/okui/split-button";
 import { TagInput } from "@/components/okui/tag-input";
 import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
@@ -352,6 +355,10 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
             defaultPage={2}
             size={size.field}
           />
+        </Sample>
+        {/* A placeholder for a control is as high as the control it stands for. */}
+        <Sample component="skeleton" size={size.name} lang={lang} token={token}>
+          <Skeleton size={size.token} className="w-24" />
         </Sample>
         <Sample
           component="expanding-search"
@@ -649,6 +656,98 @@ function RowLists({ lang }: { lang: Lang }) {
   );
 }
 
+// A placeholder next to what it stands for: the spec reads the two boxes of each pair and holds them
+// to one size. A control is a Button of the rung, an avatar is an Avatar, and a paragraph is as many
+// lines of text of the same step of the type scale. The pair's first child is the real thing.
+const TEXT_STEPS = [
+  { size: "sm", step: "ok-step-xs" },
+  { size: "default", step: "ok-step-sm" },
+  { size: "lg", step: "ok-step-base" },
+] as const;
+const AVATAR_SIZES = [
+  { skeleton: "sm", avatar: "sm" },
+  { skeleton: "md", avatar: "default" },
+  { skeleton: "lg", avatar: "lg" },
+  { skeleton: "xl", avatar: "xl" },
+] as const;
+
+// A handle with a grip, on a line that runs up and down and on one that runs across. The grip is
+// centered on the line, whatever the direction of the page.
+function ResizableHandles({ lang }: { lang: Lang }) {
+  return (
+    <div lang={lang} className="flex flex-wrap gap-6" aria-label="Resizable handles">
+      {(["horizontal", "vertical"] as const).map((orientation) => (
+        <div
+          key={orientation}
+          data-resizable-pair={orientation}
+          data-lang={lang}
+          className="h-32 w-64"
+        >
+          <Resizable orientation={orientation}>
+            <ResizablePanel defaultSize={50} />
+            <ResizableHandle withHandle aria-label={orientation} />
+            <ResizablePanel defaultSize={50} />
+          </Resizable>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SkeletonPairs({ lang }: { lang: Lang }) {
+  const words = WORDS[lang];
+  const lines = [words.value, words.option, words.tag];
+  return (
+    <div lang={lang} className="flex flex-col gap-4" aria-label="Skeletons">
+      <div className="flex flex-wrap items-end gap-6">
+        {SIZES.map((size) => (
+          <div
+            key={size.name}
+            data-skeleton-pair={`control/${size.name}`}
+            data-lang={lang}
+            className="flex flex-col gap-2"
+          >
+            <Button size={size.button}>{words.label}</Button>
+            <Skeleton size={size.token} className="w-full" />
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-end gap-6">
+        {AVATAR_SIZES.map((size) => (
+          <div
+            key={size.skeleton}
+            data-skeleton-pair={`avatar/${size.skeleton}`}
+            data-lang={lang}
+            className="flex flex-col gap-2"
+          >
+            <Avatar size={size.avatar} name={words.value} />
+            <Skeleton shape="avatar" size={size.skeleton} />
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-start gap-6">
+        {TEXT_STEPS.map(({ size, step }) => (
+          <div
+            key={size}
+            data-skeleton-pair={`text/${size}`}
+            data-lang={lang}
+            className="flex w-64 flex-col gap-2"
+          >
+            <p className={`ok-text ${step}`}>
+              {lines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
+            <SkeletonText lines={3} size={size} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // The chart frame: a line chart on its panel, with its axes, its legend and its tooltip. The spec
 // measures the type of the ticks, the shadow of the panel and of the tooltip, and that nothing inside
 // the panel casts a shadow of its own. Fixed rows, so every view draws the same chart.
@@ -811,6 +910,14 @@ export function Fixtures() {
             <h3 className="text-sm text-muted-foreground">List rows</h3>
             <Rows lang={lang} />
             <RowLists lang={lang} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-sm text-muted-foreground">Placeholders and what they stand for</h3>
+            <SkeletonPairs lang={lang} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-sm text-muted-foreground">Resizable handles</h3>
+            <ResizableHandles lang={lang} />
           </div>
           <div className="flex flex-col gap-3">
             <h3 className="text-sm text-muted-foreground">Messages and a question</h3>

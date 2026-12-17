@@ -23,18 +23,32 @@ import { cn } from "@/lib/utils";
 
 // The size is one token on the root: how thick the scrollbar is, with its padding. Class names are
 // written out in full, since Tailwind finds classes by reading the source.
+//
+// Component tokens, all on the root:
+//   --ok-scroll-area-bar    how thick a drawn scrollbar is (the SIZE map)
+//   --ok-scroll-area-fade   how far a fade or a shade reaches from its edge
+//   --ok-scroll-area-shade  the color of a shade, read by `ok-scroll-shade` (a fill step by default)
+//   --ok-scroll-area-thumb  the thumb's color at rest
 const SIZE = {
-  sm: "[--ok-scrollbar:0.625rem]",
-  default: "[--ok-scrollbar:0.75rem]",
-  lg: "[--ok-scrollbar:1rem]",
+  sm: "[--ok-scroll-area-bar:calc(var(--spacing)*2.5)]",
+  default: "[--ok-scroll-area-bar:calc(var(--spacing)*3)]",
+  lg: "[--ok-scroll-area-bar:calc(var(--spacing)*4)]",
 } as const;
 
 type Size = keyof typeof SIZE;
 type Orientation = "vertical" | "horizontal" | "both";
 type Edges = "none" | "fade" | "shadow";
 
-// The edge indicators read how far the content reaches past each edge. The SDK writes those
-// variables on the root and they do not inherit, so what reads them takes them with `inherit`.
+// A fade is a mask on the viewport (`ok-scroll-fade`, in foundation.css, keyed by `data-fade`), so
+// it needs no color to match the background: the content turns transparent at an edge it continues
+// past, and is whole again at the end.
+
+// No scrollbar is drawn and the browser's is put away: the wheel, touch and the keyboard scroll, and
+// the fade says there is more. The SDK hides the browser's bar only when it has one of its own.
+const NO_BAR = "scrollbar-none";
+
+// The SDK writes how far the content reaches past each edge on the root, and the variables do not
+// inherit, so what reads them (the fade on the viewport, a shade) takes them with `inherit`.
 const OVERFLOW = [
   "[--scroll-area-overflow-y-start:inherit]",
   "[--scroll-area-overflow-y-end:inherit]",
@@ -42,42 +56,24 @@ const OVERFLOW = [
   "[--scroll-area-overflow-x-end:inherit]",
 ].join(" ");
 
-// A fade is a mask on the viewport, so it needs no color to match the background: the content
-// turns transparent at an edge it continues past, and is whole again at the end. The gradient on
-// the horizontal axis runs toward the inline end, so it is turned around when the page runs the
-// other way.
-const FADE_Y =
-  "[--ok-fade-y:linear-gradient(to_bottom,transparent,#000_min(var(--ok-fade),var(--scroll-area-overflow-y-start,0px)),#000_calc(100%_-_min(var(--ok-fade),var(--scroll-area-overflow-y-end,0px))),transparent)]";
-const FADE_X =
-  "[--ok-fade-x:linear-gradient(to_right,transparent,#000_min(var(--ok-fade),var(--scroll-area-overflow-x-start,0px)),#000_calc(100%_-_min(var(--ok-fade),var(--scroll-area-overflow-x-end,0px))),transparent)] rtl:[--ok-fade-x:linear-gradient(to_left,transparent,#000_min(var(--ok-fade),var(--scroll-area-overflow-x-start,0px)),#000_calc(100%_-_min(var(--ok-fade),var(--scroll-area-overflow-x-end,0px))),transparent)]";
-
-const FADE = {
-  vertical: `${FADE_Y} [mask-image:var(--ok-fade-y)]`,
-  horizontal: `${FADE_X} [mask-image:var(--ok-fade-x)]`,
-  both: `${FADE_Y} ${FADE_X} [mask-image:var(--ok-fade-y),var(--ok-fade-x)] [mask-composite:intersect]`,
-} as const;
-
-// No scrollbar is drawn and the browser's is put away: the wheel, touch and the keyboard scroll, and
-// the fade says there is more. The SDK hides the browser's bar only when it has one of its own.
-const NO_BAR = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
-
 // The fade is a mask on the viewport, so it takes the viewport's focus ring with it at a faded edge.
-// This draws the ring again over the area, where nothing masks it.
+// This draws the ring again over the area, where nothing masks it. It takes the root's corners
+// (`rounded-[inherit]`, a keyword the scale has no name for).
 const RING = [
-  "pointer-events-none absolute inset-0 z-20 rounded-[inherit]",
+  "pointer-events-none absolute inset-0 z-(--ok-z-float) rounded-[inherit]",
   "peer-focus-visible:outline-solid peer-focus-visible:outline-(length:--ok-ring-width)",
   "peer-focus-visible:outline-(--ok-ring-color) peer-focus-visible:outline-offset-[calc(var(--ok-ring-width)*-1)]",
 ].join(" ");
 
-// A shadow is a gradient laid over an edge, as tall (or wide) as the content reaches past it, up to
-// the fade size, so it grows in as the view leaves the edge. The color is one token on the root.
-const SHADOW = "pointer-events-none absolute z-[1]";
-const SHADOW_COLOR = "[--ok-edge:color-mix(in_oklab,var(--foreground)_16%,transparent)]";
+// A shade is a gradient laid over an edge (`ok-scroll-shade`), as tall (or wide) as the content
+// reaches past it, up to the fade size, so it grows in as the view leaves the edge.
+const SHADE = `ok-scroll-shade pointer-events-none absolute z-(--ok-z-raised) ${OVERFLOW}`;
 
-const ROOT = "group/scroll-area relative min-h-0 min-w-0 overflow-hidden [--ok-scrollbar:0.75rem]";
+const ROOT = "group/scroll-area relative min-h-0 min-w-0 overflow-hidden";
 
 // The viewport is the real scroller. It fills the root and takes the root's corners, and a keyboard
-// user who lands on it gets a ring drawn inside its edge, where the root's clip cannot cut it.
+// user who lands on it gets a ring drawn inside its edge, where the root's clip cannot cut it. The
+// `inherit` keywords pass the root's corners and height limit down.
 const VIEWPORT = [
   "size-full max-h-[inherit] rounded-[inherit]",
   "ok-focus-ring focus-visible:[outline-offset:calc(var(--ok-ring-width)*-1)]",
@@ -85,21 +81,24 @@ const VIEWPORT = [
 
 // A scrollbar is a transparent gutter along an edge with the thumb inside it. It is there for the
 // pointer: the SDK hides it from a screen reader, which scrolls the viewport itself. It fades with
-// the scroll area's `type` and lets presses through while it is hidden.
+// the scroll area's `type` and lets presses through while it is hidden. Where the pointer is coarse,
+// the gutter grows to the hit minimum (--ok-hit-min) and the thumb keeps its look.
 const SCROLLBAR = [
-  "group/bar flex z-10 touch-none select-none p-0.5",
+  "group/bar flex z-(--ok-z-sticky) touch-none select-none p-0.5",
   "data-[orientation=vertical]:justify-end data-[orientation=horizontal]:items-end",
-  "opacity-0 transition-opacity duration-200 ease-(--ok-ease-out) motion-reduce:transition-none",
+  "opacity-0 transition-opacity duration-(--ok-dur-base) ease-(--ok-ease-out) motion-reduce:transition-none",
   "data-visible:opacity-100",
-  "data-[orientation=vertical]:w-(--ok-scrollbar) data-[orientation=horizontal]:h-(--ok-scrollbar)",
+  "data-[orientation=vertical]:w-(--ok-scroll-area-bar) data-[orientation=horizontal]:h-(--ok-scroll-area-bar)",
+  "pointer-coarse:data-[orientation=vertical]:min-w-(--ok-hit-min) pointer-coarse:data-[orientation=horizontal]:min-h-(--ok-hit-min)",
 ].join(" ");
 
 // The thumb takes its length and place from the SDK. It follows the shape of the theme and rests on
 // the strong border color. It is slim until the pointer is over its scrollbar (or it is dragged),
 // then fills the gutter and darkens. A touch screen has no hover, so it stays slim there.
 const THUMB = [
-  "shrink-0 rounded-(--ok-radius-control) bg-[color:var(--border-strong,var(--border))]",
-  "transition-[background-color,width,height] duration-150 motion-reduce:transition-none",
+  "[--ok-scroll-area-thumb:var(--border-strong,var(--border))]",
+  "shrink-0 rounded-(--ok-radius-control) bg-(--ok-scroll-area-thumb)",
+  "transition-[background-color,width,height] duration-(--ok-dur-fast) motion-reduce:transition-none",
   "hover:bg-muted-foreground group-hover/bar:bg-muted-foreground data-dragging:bg-muted-foreground",
   "data-[orientation=vertical]:w-3/5 data-[orientation=horizontal]:h-3/5",
   "group-hover/bar:data-[orientation=vertical]:w-full group-hover/bar:data-[orientation=horizontal]:h-full",
@@ -107,9 +106,11 @@ const THUMB = [
   "forced-colors:bg-[CanvasText]",
 ].join(" ");
 
+// A flat button, solid over the content (`ok-over-content`), with no shadow: the area may be a
+// raised surface, and nothing inside one draws its own.
 const TO_END = [
-  "absolute bottom-3 end-3 z-20 shadow-sm",
-  "translate-y-1 opacity-0 transition-[opacity,translate] duration-200 ease-(--ok-ease-out)",
+  "ok-over-content absolute bottom-(--ok-space-inset-sm) end-(--ok-space-inset-sm) z-(--ok-z-float)",
+  "translate-y-1 opacity-0 transition-[opacity,translate] duration-(--ok-dur-base) ease-(--ok-ease-out)",
   "motion-reduce:transition-none data-visible:translate-y-0 data-visible:opacity-100",
 ].join(" ");
 
@@ -385,16 +386,14 @@ function ScrollArea({
   const vertical = orientation !== "horizontal";
   const horizontal = orientation !== "vertical";
   const named = label || labelledBy;
-  const fade = edges === "fade" ? FADE[orientation] : undefined;
 
   return (
     <ScrollAreaRoot
       controller={controller}
       className={cn(
         SIZE[size],
-        edges === "fade" && "[--ok-fade:2rem]",
-        edges === "shadow" && "[--ok-fade:0.75rem]",
-        edges === "shadow" && SHADOW_COLOR,
+        edges === "fade" && "[--ok-scroll-area-fade:calc(var(--spacing)*8)]",
+        edges === "shadow" && "[--ok-scroll-area-fade:calc(var(--spacing)*3)]",
         surface &&
           "rounded-(--ok-radius-surface) bg-card text-card-foreground shadow-md forced-colors:border",
         className,
@@ -404,7 +403,7 @@ function ScrollArea({
         ...(maxHeight === undefined ? null : { maxHeight }),
         ...(edgeSize === undefined
           ? null
-          : { "--ok-fade": typeof edgeSize === "number" ? `${edgeSize}px` : edgeSize }),
+          : { "--ok-scroll-area-fade": typeof edgeSize === "number" ? `${edgeSize}px` : edgeSize }),
         ...(props.style as React.CSSProperties | undefined),
       }}
     >
@@ -419,10 +418,10 @@ function ScrollArea({
         }}
         ref={ref}
         onScroll={handleScroll}
+        data-fade={edges === "fade" ? orientation : undefined}
         className={cn(
           "peer",
-          OVERFLOW,
-          fade,
+          edges === "fade" && `ok-scroll-fade ${OVERFLOW}`,
           !scrollbar && !native && NO_BAR,
           native && "ok-scrollbar",
           !horizontal && "overflow-x-hidden!",
@@ -446,31 +445,23 @@ function ScrollArea({
   );
 }
 
-// The four shades, one per edge, each as thick as the content reaches past its edge.
-const SHADES = {
-  top: "inset-x-0 top-0 h-[min(var(--ok-fade),var(--scroll-area-overflow-y-start,0px))] bg-linear-to-b from-(--ok-edge) to-transparent [--scroll-area-overflow-y-start:inherit]",
-  bottom:
-    "inset-x-0 bottom-0 h-[min(var(--ok-fade),var(--scroll-area-overflow-y-end,0px))] bg-linear-to-t from-(--ok-edge) to-transparent [--scroll-area-overflow-y-end:inherit]",
-  start:
-    "inset-y-0 start-0 w-[min(var(--ok-fade),var(--scroll-area-overflow-x-start,0px))] bg-linear-to-r rtl:bg-linear-to-l from-(--ok-edge) to-transparent [--scroll-area-overflow-x-start:inherit]",
-  end: "inset-y-0 end-0 w-[min(var(--ok-fade),var(--scroll-area-overflow-x-end,0px))] bg-linear-to-l rtl:bg-linear-to-r from-(--ok-edge) to-transparent [--scroll-area-overflow-x-end:inherit]",
-} as const;
+// The four shades, one per edge (`data-edge`), each as thick as the content reaches past its edge.
+const EDGES = ["top", "bottom", "start", "end"] as const;
 
 function Shadows({ vertical, horizontal }: { vertical: boolean; horizontal: boolean }) {
   return (
     <>
-      {vertical ? (
-        <>
-          <div aria-hidden data-slot="scroll-area-edge" className={cn(SHADOW, SHADES.top)} />
-          <div aria-hidden data-slot="scroll-area-edge" className={cn(SHADOW, SHADES.bottom)} />
-        </>
-      ) : null}
-      {horizontal ? (
-        <>
-          <div aria-hidden data-slot="scroll-area-edge" className={cn(SHADOW, SHADES.start)} />
-          <div aria-hidden data-slot="scroll-area-edge" className={cn(SHADOW, SHADES.end)} />
-        </>
-      ) : null}
+      {EDGES.filter((edge) => (edge === "top" || edge === "bottom" ? vertical : horizontal)).map(
+        (edge) => (
+          <div
+            key={edge}
+            aria-hidden
+            data-slot="scroll-area-edge"
+            data-edge={edge}
+            className={SHADE}
+          />
+        ),
+      )}
     </>
   );
 }

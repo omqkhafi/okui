@@ -56,69 +56,6 @@ import {
 </Carousel>;
 ```
 
-## API reference {/* #api */}
-
-### Carousel {/* #api-carousel */}
-
-The props of Carousel. It also takes the options of the UI SDK carousel.
-
-<PropsTable>
-
-| Prop                   | Type                             | Default        | Description                                                                                                                                                                                       |
-| ---------------------- | -------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`                | `ReactNode[]`                    | none           | The slides, one node each. The carousel lays them out with the controls below. Without it, give the parts as `children`.                                                                          |
-| `perView`              | `number`                         | `1`            | How many slides show at once. It can be fractional, `1.5`, so the next slide peeks in.                                                                                                            |
-| `gap`                  | `"none" \| "sm" \| "md" \| "lg"` | `"md"`         | The space between slides.                                                                                                                                                                         |
-| `effect`               | `"slide" \| "fade" \| "scale"`   | `"slide"`      | How a slide looks as it goes: it only slides, or it also fades, or fades and shrinks.                                                                                                             |
-| `arrows`               | `boolean \| "hover"`             | `true`         | With `items`, Previous and Next over the slides. `"hover"` shows them only while the pointer is over the slides or focus is inside, and hides them when it leaves; with no hover they stay shown. |
-| `indicators`           | `boolean`                        | `false`        | With `items`, a dot for each page. While it rotates, the shown dot fills in the time left.                                                                                                        |
-| `progress`             | `boolean`                        | `false`        | With `items`, a bar that follows how far the slides have scrolled.                                                                                                                                |
-| `playToggle`           | `boolean`                        | `false`        | With `items`, a button that starts and stops the rotation.                                                                                                                                        |
-| `orientation`          | `"horizontal" \| "vertical"`     | `"horizontal"` | Which way the slides scroll, and which arrow keys page. A vertical carousel is as tall as `--ok-car-height`, 20rem by default.                                                                    |
-| `align`                | `"start" \| "center" \| "end"`   | `"start"`      | Where a page lines up in the viewport. Centered slides narrower than the viewport let their neighbors peek in.                                                                                    |
-| `slidesPerPage`        | `number \| "auto"`               | `1`            | How many slides a page holds: Next moves that many, and each dot stands for that many. `"auto"` fits as many as show.                                                                             |
-| `loop`                 | `boolean`                        | `false`        | The slides go round: Next on the last goes to the first, and a swipe back from the first reaches the last.                                                                                        |
-| `page`                 | `number`                         | none           | The current page, from 1. Use it with `onPageChange`.                                                                                                                                             |
-| `defaultPage`          | `number`                         | `1`            | The page it starts on.                                                                                                                                                                            |
-| `onPageChange`         | `(page, details) => void`        | none           | Called when the page wants to change. `details.reason` says why, and `details.cancel()` stays on the page.                                                                                        |
-| `onPageChangeComplete` | `(page) => void`                 | none           | Called once the slides come to rest on a page. Start work there that would stutter the motion, like loading the next images.                                                                      |
-| `playing`              | `boolean`                        | none           | Whether it rotates on its own. Use it with `onPlayingChange`.                                                                                                                                     |
-| `defaultPlaying`       | `boolean`                        | `false`        | Starts rotating. It does not when the person asks for reduced motion; the play toggle still starts it.                                                                                            |
-| `onPlayingChange`      | `(playing, details) => void`     | none           | Called when rotation wants to start or stop, with the reason: focus moving in, the person paging, the toggle.                                                                                     |
-| `interval`             | `number`                         | `5000`         | How long each page shows while rotating, in milliseconds.                                                                                                                                         |
-| `skipSnaps`            | `boolean`                        | `false`        | A fast swipe can pass over pages. Without it, one swipe moves one page.                                                                                                                           |
-| `dragFree`             | `boolean`                        | `false`        | Swipes and drags coast to wherever they stop, and the nearest page becomes the current one.                                                                                                       |
-| `drag`                 | `boolean`                        | `true`         | Whether swiping, dragging and the wheel move the slides. Off, only the parts, the keys and a controller do.                                                                                       |
-| `disabled`             | `boolean`                        | `false`        | Turns it off for now, as at a width where the slides lay out as a grid. The controls hide and every slide stays reachable.                                                                        |
-| `controller`           | `CarouselController`             | none           | Pages it from anywhere. Create one with `createCarouselController()`.                                                                                                                             |
-| `className`            | `string`                         | none           | Classes for the root.                                                                                                                                                                             |
-
-</PropsTable>
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part                 | Props                              | Description                                                                                                                                   |
-| -------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CarouselViewport`   | `className`                        | The scrolling window. It takes focus for the arrow keys. Its scrollbar is hidden.                                                             |
-| `CarouselContent`    | `className`                        | The row of slides, or the column when vertical. A slide with no `aria-label` is named by its place, "2 of 5".                                 |
-| `CarouselItem`       | `className`                        | One slide, as wide as `perView` of them make it. It is out of reach, and hidden from a screen reader, while it is more than half out of view. |
-| `CarouselPrevious`   | `controller`, `className`          | Shows the previous page. It stays focusable at the first page, with `aria-disabled`. Put your own icon or text inside to replace the arrow.   |
-| `CarouselNext`       | `controller`, `className`          | Shows the next page. The same.                                                                                                                |
-| `CarouselIndicators` | `count`, `controller`, `className` | The dots, one Tab stop. `count` draws them before the slides are measured, so the first paint has them.                                       |
-| `CarouselIndicator`  | `page`, `className`                | One dot, for building your own. `page` counts from 1.                                                                                         |
-| `CarouselPlayToggle` | `controller`, `className`          | Starts and stops the rotation. It is named by what pressing it does.                                                                          |
-| `CarouselProgress`   | `className`                        | A bar that follows the scroll. It reads `--carousel-progress`, so it never re-renders.                                                        |
-
-</PropsTable>
-
-Every part also takes the props of the UI SDK part it is built on, including `render`, and a `className` or `children` that is a function of the part's state.
-
-### Styling {/* #api-styling */}
-
-The root sets `--ok-car-gap` and `--ok-car-per-view`, and the viewport of a vertical carousel is `--ok-car-height` tall. Set them with a class on the root, `className="[--ok-car-height:15rem]"`. The UI SDK sets `--carousel-progress` on the root, from 0 to 1, and `--carousel-item-progress` on each slide, 0 at rest and 1 or -1 a page away, so slides can fade, scale or tilt in CSS. `data-playing` and `data-paused` are on the root, and `data-active`, `data-in-view` on slides.
-
 ## Overview {/* #overview */}
 
 One slide at a time, with arrows over it and a dot for each slide. Swipe it, drag it with a mouse, or focus the slides and use the arrow keys.
@@ -163,7 +100,7 @@ One slide at a time, with arrows over it and a dot for each slide. Swipe it, dra
 
 ## Vertical {/* #vertical */}
 
-`orientation="vertical"` scrolls up and down, and the up and down arrow keys page it. Give it a height with `--ok-car-height`; `perView` divides that height between the slides.
+`orientation="vertical"` scrolls up and down, and the up and down arrow keys page it. Give it a height with `--ok-carousel-height`; `perView` divides that height between the slides.
 
 <ComponentPreview name="carousel/vertical" />
 
@@ -229,6 +166,69 @@ The parts in a layout of your own: here the arrows sit beside the slides, with t
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the slides start at the right, Previous is on the right and its arrow turns, the arrow keys swap, and a swipe to the left pages forward. The dots, the progress bar and the timer fill start from the right. The slide labels, "2 of 5", are in the digits and words of the language.
+
+## API reference {/* #api */}
+
+### Carousel {/* #api-carousel */}
+
+The props of Carousel. It also takes the options of the UI SDK carousel.
+
+<PropsTable>
+
+| Prop                   | Type                             | Default        | Description                                                                                                                                                                                       |
+| ---------------------- | -------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`                | `ReactNode[]`                    | none           | The slides, one node each. The carousel lays them out with the controls below. Without it, give the parts as `children`.                                                                          |
+| `perView`              | `number`                         | `1`            | How many slides show at once. It can be fractional, `1.5`, so the next slide peeks in.                                                                                                            |
+| `gap`                  | `"none" \| "sm" \| "md" \| "lg"` | `"md"`         | The space between slides.                                                                                                                                                                         |
+| `effect`               | `"slide" \| "fade" \| "scale"`   | `"slide"`      | How a slide looks as it goes: it only slides, or it also fades, or fades and shrinks.                                                                                                             |
+| `arrows`               | `boolean \| "hover"`             | `true`         | With `items`, Previous and Next over the slides. `"hover"` shows them only while the pointer is over the slides or focus is inside, and hides them when it leaves; with no hover they stay shown. |
+| `indicators`           | `boolean`                        | `false`        | With `items`, a dot for each page. While it rotates, the shown dot fills in the time left.                                                                                                        |
+| `progress`             | `boolean`                        | `false`        | With `items`, a bar that follows how far the slides have scrolled.                                                                                                                                |
+| `playToggle`           | `boolean`                        | `false`        | With `items`, a button that starts and stops the rotation.                                                                                                                                        |
+| `orientation`          | `"horizontal" \| "vertical"`     | `"horizontal"` | Which way the slides scroll, and which arrow keys page. A vertical carousel is as tall as `--ok-carousel-height`, 20rem by default (`calc(var(--spacing)*80)`).                                   |
+| `align`                | `"start" \| "center" \| "end"`   | `"start"`      | Where a page lines up in the viewport. Centered slides narrower than the viewport let their neighbors peek in.                                                                                    |
+| `slidesPerPage`        | `number \| "auto"`               | `1`            | How many slides a page holds: Next moves that many, and each dot stands for that many. `"auto"` fits as many as show.                                                                             |
+| `loop`                 | `boolean`                        | `false`        | The slides go round: Next on the last goes to the first, and a swipe back from the first reaches the last.                                                                                        |
+| `page`                 | `number`                         | none           | The current page, from 1. Use it with `onPageChange`.                                                                                                                                             |
+| `defaultPage`          | `number`                         | `1`            | The page it starts on.                                                                                                                                                                            |
+| `onPageChange`         | `(page, details) => void`        | none           | Called when the page wants to change. `details.reason` says why, and `details.cancel()` stays on the page.                                                                                        |
+| `onPageChangeComplete` | `(page) => void`                 | none           | Called once the slides come to rest on a page. Start work there that would stutter the motion, like loading the next images.                                                                      |
+| `playing`              | `boolean`                        | none           | Whether it rotates on its own. Use it with `onPlayingChange`.                                                                                                                                     |
+| `defaultPlaying`       | `boolean`                        | `false`        | Starts rotating. It does not when the person asks for reduced motion; the play toggle still starts it.                                                                                            |
+| `onPlayingChange`      | `(playing, details) => void`     | none           | Called when rotation wants to start or stop, with the reason: focus moving in, the person paging, the toggle.                                                                                     |
+| `interval`             | `number`                         | `5000`         | How long each page shows while rotating, in milliseconds.                                                                                                                                         |
+| `skipSnaps`            | `boolean`                        | `false`        | A fast swipe can pass over pages. Without it, one swipe moves one page.                                                                                                                           |
+| `dragFree`             | `boolean`                        | `false`        | Swipes and drags coast to wherever they stop, and the nearest page becomes the current one.                                                                                                       |
+| `drag`                 | `boolean`                        | `true`         | Whether swiping, dragging and the wheel move the slides. Off, only the parts, the keys and a controller do.                                                                                       |
+| `disabled`             | `boolean`                        | `false`        | Turns it off for now, as at a width where the slides lay out as a grid. The controls hide and every slide stays reachable.                                                                        |
+| `controller`           | `CarouselController`             | none           | Pages it from anywhere. Create one with `createCarouselController()`.                                                                                                                             |
+| `className`            | `string`                         | none           | Classes for the root.                                                                                                                                                                             |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                 | Props                              | Description                                                                                                                                   |
+| -------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CarouselViewport`   | `className`                        | The scrolling window. It takes focus for the arrow keys. Its scrollbar is hidden.                                                             |
+| `CarouselContent`    | `className`                        | The row of slides, or the column when vertical. A slide with no `aria-label` is named by its place, "2 of 5".                                 |
+| `CarouselItem`       | `className`                        | One slide, as wide as `perView` of them make it. It is out of reach, and hidden from a screen reader, while it is more than half out of view. |
+| `CarouselPrevious`   | `controller`, `className`          | Shows the previous page. It stays focusable at the first page, with `aria-disabled`. Put your own icon or text inside to replace the arrow.   |
+| `CarouselNext`       | `controller`, `className`          | Shows the next page. The same.                                                                                                                |
+| `CarouselIndicators` | `count`, `controller`, `className` | The dots, one Tab stop. `count` draws them before the slides are measured, so the first paint has them.                                       |
+| `CarouselIndicator`  | `page`, `className`                | One dot, for building your own. `page` counts from 1.                                                                                         |
+| `CarouselPlayToggle` | `controller`, `className`          | Starts and stops the rotation. It is named by what pressing it does.                                                                          |
+| `CarouselProgress`   | `className`                        | A bar that follows the scroll. It reads `--carousel-progress`, so it never re-renders.                                                        |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on, including `render`, and a `className` or `children` that is a function of the part's state.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-carousel-gap` (`gap` picks a step of the spacing scale: `--ok-space-stack-sm`, `-lg` or `-xl`) and `--ok-carousel-per-view`, and the viewport of a vertical carousel is `--ok-carousel-height` tall, 20rem by default. Set them with a class on the root, `className="[--ok-carousel-height:calc(var(--spacing)*60)]"`. Previous and Next are secondary icon Buttons of the control ladder; over the slides they take a solid fill (`ok-over-content`) with no shadow and no blur, and `ok-edge-contrast` gives them their edge back under more contrast. The UI SDK sets `--carousel-progress` on the root, from 0 to 1, and `--carousel-item-progress` on each slide, 0 at rest and 1 or -1 a page away, so slides can fade, scale or tilt in CSS. `data-playing` and `data-paused` are on the root, and `data-active`, `data-in-view` on slides.
 
 ## FAQ {/* #faq */}
 

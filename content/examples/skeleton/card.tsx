@@ -16,7 +16,7 @@ export default function SkeletonCardExample() {
         <Skeleton className="h-4 w-3/4" />
       </CardContent>
       <CardFooter>
-        <Skeleton className="h-(--ok-control-sm) w-20" />
+        <Skeleton size="sm" className="w-20" />
       </CardFooter>
     </Card>
   );

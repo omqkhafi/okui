@@ -110,6 +110,7 @@ const CONTROLS = [
   "nav-trigger",
   "prompt-input",
   "prompt-input-bare",
+  "skeleton",
 ];
 /** The fields whose open list the page measures. */
 const ROW_FIELDS = ["select", "select-combobox", "morph-select", "tag-input", "mention-input"];
@@ -123,8 +124,14 @@ const HEIGHT_TOLERANCE = 0.01;
 const BASELINE_TOLERANCE = 0.5;
 /** The words of a control sit this far, at most, from the vertical middle of its box (the badge spec's). */
 const CENTER_TOLERANCE = 1;
-/** Controls whose words are not drawn: an icon button and a search that is closed. */
-const NO_WORDS = ["button-icon", "expanding-search", "prompt-input", "prompt-input-bare"];
+/** Controls whose words are not drawn: an icon button, a search that is closed, a placeholder. */
+const NO_WORDS = [
+  "button-icon",
+  "expanding-search",
+  "prompt-input",
+  "prompt-input-bare",
+  "skeleton",
+];
 /** A layout unit is 1/64 px, and a position is the difference of two. */
 const WHOLE_TOLERANCE = 0.03;
 
@@ -401,6 +408,116 @@ test.describe("text is centered", () => {
             : null,
       ),
     );
+  });
+});
+
+// A placeholder is as big as what it stands for. Each pair on the page is the real thing and its
+// Skeleton: a Button of a rung and a Skeleton of that control size, an Avatar and a Skeleton of its
+// size, and three lines of text of a step of the type scale and a SkeletonText of that step. The two
+// are the same height (and, for an avatar, the same width), in both scripts and in all four views.
+// (A Skeleton of a control size is also held to `--ok-control-<size>` with the rest of the controls.)
+type PairMeasure = {
+  name: string;
+  lang: string;
+  real: [number, number];
+  skeleton: [number, number];
+};
+
+test.describe("a placeholder is the size of what it stands for", () => {
+  test.describe.configure({ mode: "serial" });
+  const pairs: Array<PairMeasure & { mode: string }> = [];
+
+  test.beforeAll(async ({ browser }) => {
+    test.setTimeout(240_000);
+    const page = await browser.newPage();
+    for (const { theme, dir } of MODES) {
+      await openPage(page, GEOMETRY_PATH, theme, dir);
+      const read = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("[data-skeleton-pair]")].map((pair) => {
+          const [real, skeleton] = [...pair.children].map((child) => {
+            const box = child.getBoundingClientRect();
+            return [box.width, box.height] as [number, number];
+          });
+          return {
+            name: pair.dataset.skeletonPair!,
+            lang: pair.dataset.lang!,
+            real: real!,
+            skeleton: skeleton!,
+          };
+        }),
+      );
+      pairs.push(...read.map((pair) => ({ ...pair, mode: `${theme}/${dir}` })));
+    }
+    await page.close();
+  });
+
+  test("the page draws every pair, in two languages and four views", () => {
+    // Six control rungs, four avatar sizes and three text steps.
+    expect(pairs).toHaveLength((SIZES.length + 4 + 3) * 2 * 4);
+    expect(new Set(pairs.map((pair) => pair.name)).size).toBe(SIZES.length + 4 + 3);
+  });
+
+  test("a Skeleton is as high as the control, the avatar or the lines of text it stands for", () => {
+    const off = pairs
+      .filter((pair) => Math.abs(pair.real[1] - pair.skeleton[1]) > HEIGHT_TOLERANCE)
+      .map(
+        (pair) =>
+          `${pair.name} (${pair.mode}, ${pair.lang}): the placeholder is ${pair.skeleton[1]}px, the real one ${pair.real[1]}px`,
+      );
+    expect(off).toEqual([]);
+  });
+
+  test("an avatar placeholder is as wide as the avatar", () => {
+    const off = pairs
+      .filter((pair) => pair.name.startsWith("avatar/"))
+      .filter((pair) => Math.abs(pair.real[0] - pair.skeleton[0]) > HEIGHT_TOLERANCE)
+      .map((pair) => `${pair.name} (${pair.mode}, ${pair.lang})`);
+    expect(off).toEqual([]);
+  });
+});
+
+// A resizable handle is a line, and its grip sits on the middle of it: the center of the grip is the
+// center of the handle, along the line and across it, in both scripts and in all four views.
+test.describe("a resizable grip is centered on its line", () => {
+  test.describe.configure({ mode: "serial" });
+  const grips: Array<{ name: string; lang: string; mode: string; dx: number; dy: number }> = [];
+
+  test.beforeAll(async ({ browser }) => {
+    test.setTimeout(240_000);
+    const page = await browser.newPage();
+    for (const { theme, dir } of MODES) {
+      await openPage(page, GEOMETRY_PATH, theme, dir);
+      const read = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("[data-resizable-pair]")].map((pair) => {
+          const handle = pair
+            .querySelector("[data-slot=resizable-handle]")!
+            .getBoundingClientRect();
+          const grip = pair.querySelector("[data-slot=resizable-grip]")!.getBoundingClientRect();
+          return {
+            name: pair.dataset.resizablePair!,
+            lang: pair.dataset.lang!,
+            dx: grip.x + grip.width / 2 - (handle.x + handle.width / 2),
+            dy: grip.y + grip.height / 2 - (handle.y + handle.height / 2),
+          };
+        }),
+      );
+      grips.push(...read.map((grip) => ({ ...grip, mode: `${theme}/${dir}` })));
+    }
+    await page.close();
+  });
+
+  test("the page draws both orientations, in two languages and four views", () => {
+    expect(grips).toHaveLength(2 * 2 * 4);
+  });
+
+  test("the grip is on the middle of the line, with a pixel to spare", () => {
+    const off = grips
+      .filter((grip) => Math.abs(grip.dx) > 0.5 || Math.abs(grip.dy) > 0.5)
+      .map(
+        (grip) =>
+          `${grip.name} (${grip.mode}, ${grip.lang}): ${grip.dx}px across, ${grip.dy}px along`,
+      );
+    expect(off).toEqual([]);
   });
 });
 
@@ -890,8 +1007,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "badge/context-team.ar",
     "badge/dot",
     "badge/dot.ar",
-    "beam/playground",
-    "beam/playground.ar",
     "button/use-destructive",
     "button/use-destructive.ar",
     "calendar/context-schedule",
@@ -914,14 +1029,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "hold-button/pending.ar",
     "hold-button/variants",
     "hold-button/variants.ar",
-    "image-cropper/compose",
-    "image-cropper/compose.ar",
-    "image-cropper/file",
-    "image-cropper/file.ar",
-    "image-cropper/grid-handles",
-    "image-cropper/grid-handles.ar",
-    "image-cropper/states",
-    "image-cropper/states.ar",
     "input/context-profile",
     "input/context-profile.ar",
     "meter/context-usage",
@@ -930,14 +1037,10 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "segmented/context-pricing.ar",
     "select/context-invite",
     "select/context-invite.ar",
-    "separator/context-profile",
-    "separator/context-profile.ar",
     "swap-button/overview",
     "swap-button/overview.ar",
     "toolbar/vertical",
     "toolbar/vertical.ar",
-    "wave/playground",
-    "wave/playground.ar",
   ],
   shadow: [
     "avatar/context-comments",
@@ -960,8 +1063,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "radio/context-plan.ar",
     "radio/context-shipping",
     "radio/context-shipping.ar",
-    "separator/context-profile",
-    "separator/context-profile.ar",
     "slide-button/variants",
     "slide-button/variants.ar",
   ],

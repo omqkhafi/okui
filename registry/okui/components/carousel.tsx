@@ -28,20 +28,20 @@ import { cn } from "@/lib/utils";
 
 // The space between slides, a token on the root so the width of a slide can take it out of its share.
 const GAP = {
-  none: "[--ok-car-gap:0px]",
-  sm: "[--ok-car-gap:0.5rem]",
-  md: "[--ok-car-gap:1rem]",
-  lg: "[--ok-car-gap:1.5rem]",
+  none: "[--ok-carousel-gap:calc(var(--spacing)*0)]",
+  sm: "[--ok-carousel-gap:var(--ok-space-stack-sm)]",
+  md: "[--ok-carousel-gap:var(--ok-space-stack-lg)]",
+  lg: "[--ok-carousel-gap:var(--ok-space-stack-xl)]",
 } as const;
 
 // How a slide looks as it leaves its place: --carousel-item-progress is 0 at rest and 1 or -1 a page
-// away, and `--ok-car-away` is its size either way, so the two ends read the same. A slide that
+// away, and `--ok-carousel-away` is its size either way, so the two ends read the same. A slide that
 // only shrinks never moves past its neighbor, so a loop still measures right.
 const EFFECT = {
   slide: "",
-  fade: "[--ok-car-away:min(1,max(var(--carousel-item-progress,0),calc(var(--carousel-item-progress,0)*-1)))] opacity-[calc(1-var(--ok-car-away)*0.65)]",
+  fade: "[--ok-carousel-away:min(1,max(var(--carousel-item-progress,0),calc(var(--carousel-item-progress,0)*-1)))] opacity-[calc(1-var(--ok-carousel-away)*0.65)]",
   scale:
-    "[--ok-car-away:min(1,max(var(--carousel-item-progress,0),calc(var(--carousel-item-progress,0)*-1)))] opacity-[calc(1-var(--ok-car-away)*0.5)] scale-[calc(1-var(--ok-car-away)*0.1)]",
+    "[--ok-carousel-away:min(1,max(var(--carousel-item-progress,0),calc(var(--carousel-item-progress,0)*-1)))] opacity-[calc(1-var(--ok-carousel-away)*0.5)] scale-[calc(1-var(--ok-carousel-away)*0.1)]",
 } as const;
 
 // Arrows that show on hover settle in: they fade in as they come from just outside their place
@@ -49,7 +49,7 @@ const EFFECT = {
 // and leave faster, over the swap-out time. Focus inside shows them too, and a screen with no hover
 // keeps them shown. Under reduced motion both times are a millisecond.
 const HOVER_ARROWS = [
-  "scale-[1.06] opacity-0 transition-[opacity,scale] duration-(--ok-dur-swap-out) ease-(--ok-ease-out)",
+  "scale-106 opacity-0 transition-[opacity,scale] duration-(--ok-dur-swap-out) ease-(--ok-ease-out)",
   "group-hover/stage:scale-100 group-hover/stage:opacity-100 group-hover/stage:duration-(--ok-dur-swap-in)",
   "group-focus-within/stage:scale-100 group-focus-within/stage:opacity-100 group-focus-within/stage:duration-(--ok-dur-swap-in)",
   "pointer-coarse:scale-100 pointer-coarse:opacity-100",
@@ -136,9 +136,9 @@ function Carousel({
         />
       )}
       orientation={orientation}
-      style={{ "--ok-car-per-view": perView, ...style } as React.CSSProperties}
+      style={{ "--ok-carousel-per-view": perView, ...style } as React.CSSProperties}
       className={cn(
-        "group/carousel ok-text relative flex min-w-0 flex-col gap-3 text-foreground [--ok-car-height:20rem]",
+        "group/carousel ok-text relative flex min-w-0 flex-col gap-3 text-foreground [--ok-carousel-height:calc(var(--spacing)*80)]",
         "data-[orientation=vertical]:flex-row",
         GAP[gap],
         className,
@@ -161,20 +161,24 @@ function Carousel({
               <div
                 data-slot="carousel-arrows"
                 className={cn(
-                  "pointer-events-none absolute inset-0 z-10 *:pointer-events-auto",
+                  "pointer-events-none absolute inset-0 z-(--ok-z-raised) *:pointer-events-auto",
                   arrows === "hover" && HOVER_ARROWS,
                 )}
               >
                 <CarouselPrevious
                   className={cn(
-                    "absolute bg-background/90 shadow-xs backdrop-blur-sm",
-                    vertical ? "inset-x-0 top-2 mx-auto" : "inset-y-0 start-2 my-auto",
+                    "ok-over-content ok-edge-contrast absolute",
+                    vertical
+                      ? "inset-x-0 top-(--ok-space-inset-xs) mx-auto"
+                      : "inset-y-0 start-(--ok-space-inset-xs) my-auto",
                   )}
                 />
                 <CarouselNext
                   className={cn(
-                    "absolute bg-background/90 shadow-xs backdrop-blur-sm",
-                    vertical ? "inset-x-0 bottom-2 mx-auto" : "inset-y-0 end-2 my-auto",
+                    "ok-over-content ok-edge-contrast absolute",
+                    vertical
+                      ? "inset-x-0 bottom-(--ok-space-inset-xs) mx-auto"
+                      : "inset-y-0 end-(--ok-space-inset-xs) my-auto",
                   )}
                 />
               </div>
@@ -206,8 +210,8 @@ function CarouselViewport({ className, ...props }: PartOf<typeof CarouselViewpor
   return (
     <CarouselViewportPrimitive
       className={cn(
-        "ok-focus-ring rounded-(--ok-radius-surface) outline-transparent [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-        "data-[orientation=vertical]:h-(--ok-car-height)",
+        "ok-focus-ring rounded-(--ok-radius-surface) outline-transparent scrollbar-none",
+        "data-[orientation=vertical]:h-(--ok-carousel-height)",
         className,
       )}
       {...props}
@@ -227,7 +231,7 @@ function CarouselContent({
   const messages = useMessages();
   const slides = typeof children === "function" ? null : React.Children.toArray(children);
   return (
-    <CarouselContentPrimitive className={cn("gap-(--ok-car-gap)", className)} {...props}>
+    <CarouselContentPrimitive className={cn("gap-(--ok-carousel-gap)", className)} {...props}>
       {slides === null
         ? (children as never)
         : slides.map((child, index) =>
@@ -261,8 +265,8 @@ function CarouselItem({ className, ...props }: PartOf<typeof CarouselItemPrimiti
         />
       )}
       className={cn(
-        "min-w-0 basis-[calc((100%-var(--ok-car-gap)*(var(--ok-car-per-view)-1))/var(--ok-car-per-view))]",
-        "data-[orientation=vertical]:basis-[calc((var(--ok-car-height)-var(--ok-car-gap)*(var(--ok-car-per-view)-1))/var(--ok-car-per-view))]",
+        "min-w-0 basis-[calc((100%-var(--ok-carousel-gap)*(var(--ok-carousel-per-view)-1))/var(--ok-carousel-per-view))]",
+        "data-[orientation=vertical]:basis-[calc((var(--ok-carousel-height)-var(--ok-carousel-gap)*(var(--ok-carousel-per-view)-1))/var(--ok-carousel-per-view))]",
         "transition-[opacity,scale] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
         EFFECT[effect],
         className,
@@ -377,9 +381,9 @@ function CarouselIndicator({
       aria-label={page ? messages.carouselGoTo(page) : undefined}
       className={cn(
         "ok-focus-ring relative size-1.5 overflow-hidden rounded-full bg-foreground/25 outline-transparent transition-[width,height,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-        "after:absolute after:-inset-2 after:content-['']",
+        "after:absolute after:-inset-2",
         "hover:bg-foreground/45 data-selected:bg-foreground/25",
-        "data-selected:w-6 group-data-[orientation=vertical]/carousel:data-selected:h-6 group-data-[orientation=vertical]/carousel:data-selected:w-1.5",
+        "data-selected:w-(--ok-control-xs) group-data-[orientation=vertical]/carousel:data-selected:h-(--ok-control-xs) group-data-[orientation=vertical]/carousel:data-selected:w-1.5",
         // Not rotating, the shown dot is solid.
         "not-group-data-playing/carousel:data-selected:bg-foreground",
         className,
@@ -435,10 +439,10 @@ function CarouselProgress({ className, ...props }: React.ComponentProps<"div">) 
       {...props}
     >
       <div
-        className="block-full inline-(--ok-car-fill) rounded-full bg-foreground group-data-[orientation=vertical]/carousel:block-(--ok-car-fill) group-data-[orientation=vertical]/carousel:inline-full"
+        className="block-full inline-(--ok-carousel-fill) rounded-full bg-foreground group-data-[orientation=vertical]/carousel:block-(--ok-carousel-fill) group-data-[orientation=vertical]/carousel:inline-full"
         style={
           {
-            "--ok-car-fill": "max(0.25rem, calc(var(--carousel-progress, 0) * 100%))",
+            "--ok-carousel-fill": "max(0.25rem, calc(var(--carousel-progress, 0) * 100%))",
           } as React.CSSProperties
         }
       />

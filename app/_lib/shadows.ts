@@ -126,30 +126,19 @@ export const SHADOW_LEVELS: {
     rung: "xs",
     name: ["Resting", "ساكن"],
     use: [
-      "Something small that sits on the page and is a little above it: a small round button.",
-      "شيء صغير يستقر على الصفحة وفوقها قليلًا: زر دائري صغير.",
+      "Something small that sits on the page and is a little above it: a small round button. No component needs it yet.",
+      "شيء صغير يستقر على الصفحة وفوقها قليلًا: زر دائري صغير. لا يحتاجه أي مكوّن بعد.",
     ],
-    uses: [{ component: "carousel", part: ["The arrows", "الأسهم"], className: "shadow-xs" }],
+    uses: [],
   },
   {
     rung: "sm",
     name: ["Raised", "مرتفع"],
     use: [
-      "A small thing that floats, or a resting thing that answers a hover.",
-      "شيء صغير يطفو، أو شيء ساكن يستجيب لتمرير المؤشر.",
+      "A small thing that floats, or a resting thing that answers a hover. No component needs it yet.",
+      "شيء صغير يطفو، أو شيء ساكن يستجيب لتمرير المؤشر. لا يحتاجه أي مكوّن بعد.",
     ],
-    uses: [
-      {
-        component: "scroll-area",
-        part: ["The back-to-top button", "زر العودة للأعلى"],
-        className: "shadow-sm",
-      },
-      {
-        component: "image-cropper",
-        part: ["The crop handle", "مقبض القص"],
-        className: "shadow-sm",
-      },
-    ],
+    uses: [],
   },
   {
     rung: "md",

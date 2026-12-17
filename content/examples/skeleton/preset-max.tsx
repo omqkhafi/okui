@@ -10,7 +10,7 @@ export default function SkeletonPresetMaxExample() {
       style={{ "--ok-radius": "1.5rem" } as CSSProperties}
       className="flex items-center gap-4"
     >
-      <Skeleton className="h-(--ok-control-md) w-40" />
+      <Skeleton size="md" className="w-40" />
       <Skeleton className="size-(--ok-control-md)" />
     </div>
   );

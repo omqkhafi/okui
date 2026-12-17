@@ -159,14 +159,23 @@ describe("shipped-file hygiene", () => {
       "ok-edge-contrast",
       "ok-flash",
       "ok-focus-ring",
+      "ok-image-cropper-grid",
+      "ok-image-cropper-handle",
+      "ok-image-cropper-scrim",
+      "ok-image-cropper-zoom",
       "ok-loader",
       "ok-loader-bars",
       "ok-loader-dots",
+      "ok-marquee-fade",
       "ok-morph",
       "ok-morph-part",
+      "ok-over-content",
       "ok-popup",
       "ok-press",
+      "ok-scroll-fade",
+      "ok-scroll-shade",
       "ok-scrollbar",
+      "ok-signature-pad",
       "ok-skeleton",
       "ok-skeleton-region",
       "ok-spinner",
@@ -179,6 +188,7 @@ describe("shipped-file hygiene", () => {
       "ok-step-xl",
       "ok-step-xs",
       "ok-text",
+      "ok-waterfall",
       "rounded-inner",
     ]);
   });
@@ -213,7 +223,7 @@ describe("shipped-file hygiene", () => {
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) {
       expect(selector).toMatch(
-        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.(dark|light)\)|:where\(:root, \.dark, \.light(, \[data-ok-scope\](, \.ok-lit)?)?\)|\.ok-[a-z-]+)/,
+        /^(\[[a-z-]+(="[a-z]+")?\]|:where\(:root\)|:where\(\.(dark|light)\)|:where\(:root, \.dark, \.light(, \[data-ok-scope\](, \.ok-lit)?)?\)|\.ok-[a-z-]+|:where\(&\))/,
       );
     }
   });

@@ -46,62 +46,6 @@ import { Float } from "@/components/okui/float";
 
 A float is fixed to the screen by default (`anchor="viewport"`). Put `anchor="container"` to place it inside the nearest positioned parent instead, which is how the examples on this page keep it in their frames.
 
-## API reference {/* #api */}
-
-### Float {/* #api-float */}
-
-<PropsTable>
-
-| Prop        | Type                                                                                                                                          | Default        | Description                                                                                                                                  |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `position`  | `"top-start" \| "top-center" \| "top-end" \| "center-start" \| "center" \| "center-end" \| "bottom-start" \| "bottom-center" \| "bottom-end"` | `"bottom-end"` | Where it sits: a row (top, center, bottom) and a column (start, center, end). `start` and `end` follow the page direction.                   |
-| `anchor`    | `"viewport" \| "container"`                                                                                                                   | `"viewport"`   | `viewport` is fixed to the screen. `container` is placed in the nearest positioned parent.                                                   |
-| `offset`    | `number \| string \| { x?, y? }`                                                                                                              | `"1rem"`       | Distance from the edge: pixels, a CSS length, or one value for each axis. It sets `--ok-float-offset`, or `--ok-float-x` and `--ok-float-y`. |
-| `visible`   | `boolean`                                                                                                                                     | `true`         | `false` hides it, with the motion, and takes it out of the tab order and of the accessibility tree.                                          |
-| `motion`    | `"scale" \| "fade" \| "none"`                                                                                                                 | `"scale"`      | How it shows and hides. Reduced motion shows and hides at once.                                                                              |
-| `layer`     | `"base" \| "raised" \| "overlay"`                                                                                                             | `"raised"`     | Where it stacks: `z-10`, `z-30` or `z-50`.                                                                                                   |
-| `safeArea`  | `boolean`                                                                                                                                     | `true`         | Keeps bottom positions clear of the safe area of a phone.                                                                                    |
-| `onDismiss` | `() => void`                                                                                                                                  | none           | Called when Escape is pressed inside it, for a float the person can dismiss.                                                                 |
-| `role`      | `string`                                                                                                                                      | none           | What the content is, such as `status`, `toolbar` or `region`. Name a region or a toolbar with `aria-label`.                                  |
-
-</PropsTable>
-
-A `div`. Other `div` props pass through, and `className` is merged last. Anything inside is laid out by the Float: a Float Button placed inside takes no position of its own.
-
-### FloatGroup {/* #api-float-group */}
-
-It takes the props of Float, and this one:
-
-<PropsTable>
-
-| Prop         | Type                                 | Default                    | Description                                                                                                                                       |
-| ------------ | ------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `direction`  | `"up" \| "down" \| "start" \| "end"` | away from the nearest edge | Where the stack grows from its first child: up from a bottom position, down from a top one, along the line from a side, and down from the middle. |
-| `aria-label` | `string`                             | none                       | Names the group. It needs this or `aria-labelledby`.                                                                                              |
-
-</PropsTable>
-
-Items align to the side of the group: to the end at an end position, to the start at a start position, and centered at the middle. A Float Button inside takes no position of its own.
-
-### Roles of the patterns {/* #api-patterns */}
-
-The patterns have no props of their own. They use the props of Float, and the roles in the table:
-
-<PropsTable>
-
-| Pattern | Role              | Name         | Why                                                            |
-| ------- | ----------------- | ------------ | -------------------------------------------------------------- |
-| Notice  | `region`          | `aria-label` | A landmark the person can find, which says what the notice is. |
-| Status  | `status`          | none         | A live region: the text is announced when it shows.            |
-| Toolbar | `toolbar`         | `aria-label` | Groups tools, which share the arrow keys inside each group.    |
-| Panel   | none, or `region` | `aria-label` | The launcher has `aria-expanded` and `aria-controls`.          |
-
-</PropsTable>
-
-### useFloatScroll {/* #api-use-float-scroll */}
-
-`useFloatScroll(target?, threshold = 80)` returns `true` once the page, or the element in `target` (a ref), has scrolled past `threshold` pixels. Use it for a float that shows only after a scroll, and pass the answer to `visible`.
-
 ## Placement {/* #placement */}
 
 ### Positions {/* #positions */}
@@ -124,7 +68,7 @@ Nine places, three rows by three columns. `start` and `end` are the edges of the
 
 ### Offset {/* #offset */}
 
-A number is pixels, a string is a CSS length, and `{ x, y }` sets each axis. The default is `1rem`.
+A number is pixels, a string is a CSS length, and `{ x, y }` sets each axis. The default is `1rem`, the `--ok-space-inset-md` step of the spacing scale, set on the float as `--ok-float-offset` (`--ok-float-x` and `--ok-float-y` read it).
 
 <ComponentPreview name="float/offset" />
 
@@ -150,7 +94,7 @@ A number is pixels, a string is a CSS length, and `{ x, y }` sets each axis. The
 
 ## Layers {/* #layers */}
 
-`layer` decides which float is on top where they overlap, whatever their order in the markup: `base`, `raised` (the default) or `overlay`.
+`layer` decides which float is on top where they overlap, whatever their order in the markup: `base` (`--ok-z-sticky`), `raised` (`--ok-z-float`, the default) or `overlay` (`--ok-z-popup`). They are the z tokens of the system, so a float sits where a sticky bar, a floating button and a popup do.
 
 <ComponentPreview name="float/layer" />
 
@@ -249,6 +193,62 @@ A launcher and the panel it opens, in one float. The button has `aria-expanded` 
 - Items align by `start` and `end`, so a group at an end position keeps its items on the end side in both directions.
 - The bottom center and top center places are the same in both directions.
 - Panels and notices lay out by the page direction, so their text and buttons read the way the page does.
+
+## API reference {/* #api */}
+
+### Float {/* #api-float */}
+
+<PropsTable>
+
+| Prop        | Type                                                                                                                                          | Default        | Description                                                                                                                                  |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `position`  | `"top-start" \| "top-center" \| "top-end" \| "center-start" \| "center" \| "center-end" \| "bottom-start" \| "bottom-center" \| "bottom-end"` | `"bottom-end"` | Where it sits: a row (top, center, bottom) and a column (start, center, end). `start` and `end` follow the page direction.                   |
+| `anchor`    | `"viewport" \| "container"`                                                                                                                   | `"viewport"`   | `viewport` is fixed to the screen. `container` is placed in the nearest positioned parent.                                                   |
+| `offset`    | `number \| string \| { x?, y? }`                                                                                                              | `"1rem"`       | Distance from the edge: pixels, a CSS length, or one value for each axis. It sets `--ok-float-offset`, or `--ok-float-x` and `--ok-float-y`. |
+| `visible`   | `boolean`                                                                                                                                     | `true`         | `false` hides it, with the motion, and takes it out of the tab order and of the accessibility tree.                                          |
+| `motion`    | `"scale" \| "fade" \| "none"`                                                                                                                 | `"scale"`      | How it shows and hides. Reduced motion shows and hides at once.                                                                              |
+| `layer`     | `"base" \| "raised" \| "overlay"`                                                                                                             | `"raised"`     | Where it stacks: `--ok-z-sticky` (`base`), `--ok-z-float` (`raised`) or `--ok-z-popup` (`overlay`).                                          |
+| `safeArea`  | `boolean`                                                                                                                                     | `true`         | Keeps bottom positions clear of the safe area of a phone.                                                                                    |
+| `onDismiss` | `() => void`                                                                                                                                  | none           | Called when Escape is pressed inside it, for a float the person can dismiss.                                                                 |
+| `role`      | `string`                                                                                                                                      | none           | What the content is, such as `status`, `toolbar` or `region`. Name a region or a toolbar with `aria-label`.                                  |
+
+</PropsTable>
+
+A `div`. Other `div` props pass through, and `className` is merged last. Anything inside is laid out by the Float: a Float Button placed inside takes no position of its own.
+
+### FloatGroup {/* #api-float-group */}
+
+It takes the props of Float, and this one:
+
+<PropsTable>
+
+| Prop         | Type                                 | Default                    | Description                                                                                                                                       |
+| ------------ | ------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `direction`  | `"up" \| "down" \| "start" \| "end"` | away from the nearest edge | Where the stack grows from its first child: up from a bottom position, down from a top one, along the line from a side, and down from the middle. |
+| `aria-label` | `string`                             | none                       | Names the group. It needs this or `aria-labelledby`.                                                                                              |
+
+</PropsTable>
+
+Items align to the side of the group: to the end at an end position, to the start at a start position, and centered at the middle. A Float Button inside takes no position of its own.
+
+### Roles of the patterns {/* #api-patterns */}
+
+The patterns have no props of their own. They use the props of Float, and the roles in the table:
+
+<PropsTable>
+
+| Pattern | Role              | Name         | Why                                                            |
+| ------- | ----------------- | ------------ | -------------------------------------------------------------- |
+| Notice  | `region`          | `aria-label` | A landmark the person can find, which says what the notice is. |
+| Status  | `status`          | none         | A live region: the text is announced when it shows.            |
+| Toolbar | `toolbar`         | `aria-label` | Groups tools, which share the arrow keys inside each group.    |
+| Panel   | none, or `region` | `aria-label` | The launcher has `aria-expanded` and `aria-controls`.          |
+
+</PropsTable>
+
+### useFloatScroll {/* #api-use-float-scroll */}
+
+`useFloatScroll(target?, threshold = 80)` returns `true` once the page, or the element in `target` (a ref), has scrolled past `threshold` pixels. Use it for a float that shows only after a scroll, and pass the answer to `visible`.
 
 ## FAQ {/* #faq */}
 

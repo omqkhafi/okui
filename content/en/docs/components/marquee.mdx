@@ -46,70 +46,6 @@ A Marquee is a named region, a `div` with `role="region"` and `data-slot="marque
   control. A person who asks their system for less motion gets no movement at all.
 </Callout>
 
-## API reference {/* #api */}
-
-### Marquee {/* #api-marquee */}
-
-The props of a row. It also takes the props of a `div`.
-
-<PropsTable>
-
-| Prop             | Type                         | Default        | Description                                                                                                                  |
-| ---------------- | ---------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | Along the line of text, or down a column. A vertical row needs a height from a class; it is `h-80` until you give one.       |
-| `reverse`        | `boolean`                    | `false`        | Runs the other way. A row moves toward the start of the line by default, so it is already turned around in an Arabic page.   |
-| `speed`          | `number`                     | `50`           | Pixels per second, whatever the width of the content.                                                                        |
-| `duration`       | `number`                     | none           | Seconds for one pass of the content, in place of `speed`. A wider content then moves faster.                                 |
-| `gap`            | `string \| number`           | `"1rem"`       | The space between items and between copies. A CSS length, or a number of pixels.                                             |
-| `repeat`         | `number`                     | auto           | The fewest copies of the content in the row. Auto is enough to fill the line plus one that leaves, and never fewer than two. |
-| `fade`           | `boolean \| "sm" \| "lg"`    | `true`         | The edges melt into the page: `true` is 3rem, `sm` is 1.5rem and `lg` is 5rem. `false` is a hard edge.                       |
-| `pauseOnHover`   | `boolean`                    | `true`         | Slows to a stop while a mouse or a pen is over the row.                                                                      |
-| `pauseOnFocus`   | `boolean`                    | `true`         | Stops while focus is inside, and brings the focused item into view.                                                          |
-| `pauseOnPress`   | `boolean`                    | `true`         | Stops while a finger or a button is held down on it.                                                                         |
-| `draggable`      | `boolean`                    | `false`        | Lets the row be dragged with a mouse, a pen or a finger. On release it carries on at the speed of the hand.                  |
-| `controls`       | `boolean`                    | `false`        | Shows a button under the row that pauses and resumes it.                                                                     |
-| `paused`         | `boolean`                    | none           | Controls whether the person has paused the row.                                                                              |
-| `defaultPaused`  | `boolean`                    | `false`        | Whether an uncontrolled row starts paused.                                                                                   |
-| `onPausedChange` | `(paused: boolean) => void`  | none           | Called with the new state when the button is pressed.                                                                        |
-| `reducedLayout`  | `"scroll" \| "wrap"`         | `"scroll"`     | What a person who asks for reduced motion gets: one row to scroll, or the items wrapped into a grid.                         |
-| `label`          | `string`                     | built in       | The name of the region, in the language of the page. It should say that the content moves.                                   |
-| `pauseLabel`     | `string`                     | built in       | The name of the button while the row moves.                                                                                  |
-| `playLabel`      | `string`                     | built in       | The name of the button while the row is paused.                                                                              |
-| `className`      | `string`                     | none           | Classes for the region.                                                                                                      |
-
-</PropsTable>
-
-### MarqueeGroup {/* #api-group */}
-
-Rows that belong together. It takes the props of a `div`, and passes its defaults to the `Marquee` rows inside it; a row's own prop wins.
-
-<PropsTable>
-
-| Prop                                                      | Type                         | Default        | Description                                                                    |
-| --------------------------------------------------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
-| `orientation`                                             | `"horizontal" \| "vertical"` | `"horizontal"` | `horizontal` rows stack down the page, and `vertical` ones stand side by side. |
-| `alternate`                                               | `boolean`                    | `true`         | Every other row runs the other way.                                            |
-| `gap`                                                     | `string \| number`           | `"1rem"`       | The space between rows.                                                        |
-| `pauseOnHover`                                            | `boolean`                    | `true`         | The mouse over any row slows all of them, so the block reads as one.           |
-| `speed`, `duration`, `fade`, `draggable`, `reducedLayout` | as `Marquee`                 | none           | The default of the rows.                                                       |
-
-</PropsTable>
-
-### Helpers {/* #api-helpers */}
-
-<PropsTable>
-
-| Name              | Description                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| `marqueeDuration` | `({ distance, speed?, duration? }) => number`: the milliseconds one pass takes. It is what the row uses.     |
-| `marqueeCopies`   | `({ view, group, repeat? }) => number`: how many copies fill a line of `view` pixels from copies of `group`. |
-
-</PropsTable>
-
-### Styling {/* #api-styling */}
-
-The row has three parts: `data-slot="marquee-viewport"`, which clips and holds the fade, `marquee-track`, which is the one element that moves, and `marquee-content`, one copy of the items. `--ok-marquee-gap` is the gap, and `--ok-marquee-fade` the size of the fade. The viewport has `data-held` while the row is stopped for any reason, `data-dragging` during a drag, and the region has `data-paused` while the person has paused it.
-
 ## Speed {/* #speed */}
 
 `speed` is pixels per second, so a row keeps its pace whatever its content, and a long row and a short one move at the same speed. `duration` is the seconds one copy takes to pass, for a row whose pace should depend on its width. Both can be given a different value on each row.
@@ -180,6 +116,70 @@ The row moves as one Web Animation of `transform` on one element, which the brow
 ## RTL {/* #rtl */}
 
 Nothing to set. In an Arabic page the row moves the other way and enters from the other end, the items keep their order, and the fade, which is the same at both ends, needs no mirror. A vertical row does not mirror: up is up.
+
+## API reference {/* #api */}
+
+### Marquee {/* #api-marquee */}
+
+The props of a row. It also takes the props of a `div`.
+
+<PropsTable>
+
+| Prop             | Type                         | Default        | Description                                                                                                                  |
+| ---------------- | ---------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `orientation`    | `"horizontal" \| "vertical"` | `"horizontal"` | Along the line of text, or down a column. A vertical row needs a height from a class; it is `h-80` until you give one.       |
+| `reverse`        | `boolean`                    | `false`        | Runs the other way. A row moves toward the start of the line by default, so it is already turned around in an Arabic page.   |
+| `speed`          | `number`                     | `50`           | Pixels per second, whatever the width of the content.                                                                        |
+| `duration`       | `number`                     | none           | Seconds for one pass of the content, in place of `speed`. A wider content then moves faster.                                 |
+| `gap`            | `string \| number`           | `"1rem"`       | The space between items and between copies. A CSS length, or a number of pixels.                                             |
+| `repeat`         | `number`                     | auto           | The fewest copies of the content in the row. Auto is enough to fill the line plus one that leaves, and never fewer than two. |
+| `fade`           | `boolean \| "sm" \| "lg"`    | `true`         | The edges melt into the page: `true` is 3rem, `sm` is 1.5rem and `lg` is 5rem. `false` is a hard edge.                       |
+| `pauseOnHover`   | `boolean`                    | `true`         | Slows to a stop while a mouse or a pen is over the row.                                                                      |
+| `pauseOnFocus`   | `boolean`                    | `true`         | Stops while focus is inside, and brings the focused item into view.                                                          |
+| `pauseOnPress`   | `boolean`                    | `true`         | Stops while a finger or a button is held down on it.                                                                         |
+| `draggable`      | `boolean`                    | `false`        | Lets the row be dragged with a mouse, a pen or a finger. On release it carries on at the speed of the hand.                  |
+| `controls`       | `boolean`                    | `false`        | Shows a button under the row that pauses and resumes it.                                                                     |
+| `paused`         | `boolean`                    | none           | Controls whether the person has paused the row.                                                                              |
+| `defaultPaused`  | `boolean`                    | `false`        | Whether an uncontrolled row starts paused.                                                                                   |
+| `onPausedChange` | `(paused: boolean) => void`  | none           | Called with the new state when the button is pressed.                                                                        |
+| `reducedLayout`  | `"scroll" \| "wrap"`         | `"scroll"`     | What a person who asks for reduced motion gets: one row to scroll, or the items wrapped into a grid.                         |
+| `label`          | `string`                     | built in       | The name of the region, in the language of the page. It should say that the content moves.                                   |
+| `pauseLabel`     | `string`                     | built in       | The name of the button while the row moves.                                                                                  |
+| `playLabel`      | `string`                     | built in       | The name of the button while the row is paused.                                                                              |
+| `className`      | `string`                     | none           | Classes for the region.                                                                                                      |
+
+</PropsTable>
+
+### MarqueeGroup {/* #api-group */}
+
+Rows that belong together. It takes the props of a `div`, and passes its defaults to the `Marquee` rows inside it; a row's own prop wins.
+
+<PropsTable>
+
+| Prop                                                      | Type                         | Default        | Description                                                                    |
+| --------------------------------------------------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------------ |
+| `orientation`                                             | `"horizontal" \| "vertical"` | `"horizontal"` | `horizontal` rows stack down the page, and `vertical` ones stand side by side. |
+| `alternate`                                               | `boolean`                    | `true`         | Every other row runs the other way.                                            |
+| `gap`                                                     | `string \| number`           | `"1rem"`       | The space between rows.                                                        |
+| `pauseOnHover`                                            | `boolean`                    | `true`         | The mouse over any row slows all of them, so the block reads as one.           |
+| `speed`, `duration`, `fade`, `draggable`, `reducedLayout` | as `Marquee`                 | none           | The default of the rows.                                                       |
+
+</PropsTable>
+
+### Helpers {/* #api-helpers */}
+
+<PropsTable>
+
+| Name              | Description                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `marqueeDuration` | `({ distance, speed?, duration? }) => number`: the milliseconds one pass takes. It is what the row uses.     |
+| `marqueeCopies`   | `({ view, group, repeat? }) => number`: how many copies fill a line of `view` pixels from copies of `group`. |
+
+</PropsTable>
+
+### Styling {/* #api-styling */}
+
+The row has three parts: `data-slot="marquee-viewport"`, which clips and holds the fade, `marquee-track`, which is the one element that moves, and `marquee-content`, one copy of the items. `--ok-marquee-gap` is the gap, and `--ok-marquee-fade` the size of the fade (`calc(var(--spacing)*6)`, `*12` or `*20` for `sm`, the default and `lg`), which the `ok-marquee-fade` utility of Foundation reads from `data-fade` and draws as a mask along the row; under reduced motion the mask is off. The viewport has `data-held` while the row is stopped for any reason, `data-dragging` during a drag, and the region has `data-paused` while the person has paused it.
 
 ## FAQ {/* #faq */}
 

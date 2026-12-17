@@ -32,83 +32,6 @@ import { SignaturePad } from "@/components/okui/signature-pad";
 
 The pad is drawn in SVG in a space 600 units wide, so it scales to any container without distortion and takes its colors from the theme with no canvas to repaint. A PNG is drawn only when you ask for one.
 
-## API reference {/* #api */}
-
-### SignaturePad {/* #api-pad */}
-
-The props of SignaturePad. Any other prop goes to the root element.
-
-<PropsTable>
-
-| Prop              | Type                                             | Default       | Description                                                                                                                                 |
-| ----------------- | ------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `value`           | `SignatureValue`                                 | none          | The signature. Pass it to control the pad.                                                                                                  |
-| `defaultValue`    | `SignatureValue`                                 | empty         | The signature at first, when uncontrolled. A form reset returns to it.                                                                      |
-| `onValueChange`   | `(value, details) => void`                       | none          | Runs after every change. `details.reason` is `stroke`, `undo`, `redo`, `clear`, `typed`, `set` or `reset`.                                  |
-| `onStrokeStart`   | `() => void`                                     | none          | Runs when a stroke begins.                                                                                                                  |
-| `onStrokeEnd`     | `(stroke) => void`                               | none          | Runs when a stroke is finished, with that stroke.                                                                                           |
-| `penColor`        | `"ink" \| "blue" \| "violet" \| "red" \| string` | `"ink"`       | The color of the pen: a named ink, which follows the theme, or any CSS color. `defaultPenColor` and `onPenColorChange` go with it.          |
-| `penWidth`        | `"fine" \| "medium" \| "bold"`                   | `"medium"`    | The nib. `defaultPenWidth` and `onPenWidthChange` go with it.                                                                               |
-| `minWidth`        | `number`                                         | from the nib  | The thinnest the line gets, in the pad's units (it is 600 wide). Overrides the nib.                                                         |
-| `maxWidth`        | `number`                                         | from the nib  | The thickest the line gets. Overrides the nib.                                                                                              |
-| `fixedWidth`      | `boolean`                                        | `false`       | Draws one width (`maxWidth`), whatever the speed or the pressure.                                                                           |
-| `smoothing`       | `number`                                         | `0.5`         | How much the path is averaged, from 0 (the hand as it is) to 1.                                                                             |
-| `aspectRatio`     | `number`                                         | `2.4`         | Width over height of the writing area.                                                                                                      |
-| `size`            | `"sm" \| "default" \| "lg" \| "full"`            | `"default"`   | How wide the pad may be: 20, 32 or 44 rem, or its whole container.                                                                          |
-| `disabled`        | `boolean`                                        | `false`       | Dims the pad, takes it out of the tab order and stops drawing.                                                                              |
-| `readOnly`        | `boolean`                                        | `false`       | Shows the signature and keeps it. The buttons and keys do nothing.                                                                          |
-| `required`        | `boolean`                                        | `false`       | Blocks form submission until there is a signature, with the browser's own message.                                                          |
-| `invalid`         | `boolean`                                        | `false`       | Marks the pad invalid: the edge and the focus ring take the destructive color and `aria-invalid` is set. A Field's `invalid` does the same. |
-| `name`            | `string`                                         | none          | The name the signature submits under.                                                                                                       |
-| `form`            | `string`                                         | none          | The id of a form to belong to, when the pad is not inside it.                                                                               |
-| `valueFormat`     | `"png" \| "svg" \| "json"`                       | `"png"`       | What a form receives: a PNG data URL, the SVG text or the JSON of the strokes. Nothing is submitted while the pad is empty.                 |
-| `placeholder`     | `ReactNode`                                      | "Sign here"   | The hint on the baseline, which goes once there is a signature.                                                                             |
-| `signer`          | `ReactNode`                                      | none          | A name printed under the baseline.                                                                                                          |
-| `baseline`        | `boolean`                                        | `true`        | Draws the baseline and its × mark, at the start of the line.                                                                                |
-| `controls`        | `boolean`                                        | `true`        | Shows Undo, Redo and Clear.                                                                                                                 |
-| `penControls`     | `boolean`                                        | `false`       | Shows the ink colors and the nib widths.                                                                                                    |
-| `colors`          | `string[]`                                       | the four inks | The inks the color choice offers, named or CSS colors.                                                                                      |
-| `typedFallback`   | `boolean`                                        | `false`       | Offers to type a name instead of drawing, for a person who cannot draw.                                                                     |
-| `downloadFormats` | `("png" \| "svg")[]`                             | none          | Adds buttons that save the signature as a file.                                                                                             |
-| `fileName`        | `string`                                         | `"signature"` | The name of a saved file, without its extension.                                                                                            |
-| `exportOptions`   | `SignatureExportOptions`                         | none          | Options for saved files, the form value and the controller's exports.                                                                       |
-| `controller`      | `SignaturePadController`                         | none          | Reads and sets the pad from anywhere. Create one with `createSignaturePadController()`, one for each pad that is mounted.                   |
-| `aria-label`      | `string`                                         | "Signature"   | Names the pad. The state ("No signature" or "Signed") is added to it.                                                                       |
-| `className`       | `string`                                         | none          | Added to the root. It sets `--ok-signature-width`, the widest the pad gets.                                                                 |
-
-</PropsTable>
-
-### Value {/* #api-value */}
-
-A `SignatureValue` is `{ strokes, image?, typed?, height? }`. `strokes` is a list of `{ color, min, max, fixed?, points }`, where `points` are `[x, y, t, pressure]` in the pad's space (600 wide), `t` in milliseconds from the start of the stroke. `image` is a saved picture, a data URL, shown under the ink and cleared by Clear. `typed` is a typed name. `height` is the height of the pad the signature was made on. A value with no strokes, no image and no name is empty.
-
-### Controller {/* #api-controller */}
-
-`createSignaturePadController()` returns `getValue()`, `setValue(value)`, `clear()`, `undo()`, `redo()`, `isEmpty()`, `focus()`, `toJSON()`, `toSVG(options?)` and `toDataURL(options?)`. The first set work as a person's change would, so they run `onValueChange` and can be undone. `toDataURL` returns a promise of a data URL, and the empty text when there is no signature.
-
-### Export {/* #api-export */}
-
-`SignatureExportOptions` are shared by the controller, `exportOptions` and the functions below.
-
-<PropsTable>
-
-| Option       | Type                        | Default | Description                                                                                               |
-| ------------ | --------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `trim`       | `boolean`                   | `true`  | Cuts the empty margin around the ink.                                                                     |
-| `padding`    | `number`                    | `8`     | The margin kept around trimmed ink, in the pad's units.                                                   |
-| `background` | `string`                    | none    | A background color. Without one a PNG or SVG is transparent (a JPEG is white).                            |
-| `color`      | `string`                    | none    | Draws every line in this color. Without it, named inks are exported in print inks and others as they are. |
-| `scale`      | `number`                    | `2`     | Pixels of a PNG for each unit of the pad. For SVG it sizes the file and defaults to `1`.                  |
-| `type`       | `"png" \| "jpeg" \| "webp"` | `"png"` | The picture format of `toDataURL`.                                                                        |
-
-</PropsTable>
-
-`signatureToSvg(value, options)`, `signatureToDataURL(value, options)`, `signatureToJSON(value)` and `parseSignature(input)` are exported for use without a mounted pad, for instance to render a stored signature on a server. `parseSignature` takes JSON text or an object and returns `null` for anything that is not a signature, and clamps coordinates to the pad.
-
-### Styling {/* #api-styling */}
-
-The root sets `--ok-signature-width` (through `size`), and the named inks as `--ok-ink-ink`, `--ok-ink-blue`, `--ok-ink-violet` and `--ok-ink-red`; set any with a class on the root, `className="[--ok-ink-blue:oklch(0.5_0.2_250)]"`. The writing area carries `data-empty`, and the root `data-disabled`, `data-readonly` and `data-invalid`. Corners come from the surface radius of the theme, and the edge is the strong border color, which keeps 3:1 against the page.
-
 ## Overview {/* #overview */}
 
 Draw with a mouse, a finger or a pen. Focus the pad and press Control or Command Z to undo, Shift with it to redo, and Delete to clear.
@@ -204,6 +127,83 @@ The keys work while focus is anywhere in the pad except a text field, where they
 ## RTL {/* #rtl */}
 
 Nothing to set. The × mark sits at the start of the baseline, which is the side where reading begins in either direction, and the arrows of Undo and Redo turn with the direction. The strokes are the same in both directions, since a signature is a drawing and is not mirrored. The names, the hint and the announcements are written in the language of the page.
+
+## API reference {/* #api */}
+
+### SignaturePad {/* #api-pad */}
+
+The props of SignaturePad. Any other prop goes to the root element.
+
+<PropsTable>
+
+| Prop              | Type                                             | Default       | Description                                                                                                                                 |
+| ----------------- | ------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value`           | `SignatureValue`                                 | none          | The signature. Pass it to control the pad.                                                                                                  |
+| `defaultValue`    | `SignatureValue`                                 | empty         | The signature at first, when uncontrolled. A form reset returns to it.                                                                      |
+| `onValueChange`   | `(value, details) => void`                       | none          | Runs after every change. `details.reason` is `stroke`, `undo`, `redo`, `clear`, `typed`, `set` or `reset`.                                  |
+| `onStrokeStart`   | `() => void`                                     | none          | Runs when a stroke begins.                                                                                                                  |
+| `onStrokeEnd`     | `(stroke) => void`                               | none          | Runs when a stroke is finished, with that stroke.                                                                                           |
+| `penColor`        | `"ink" \| "blue" \| "violet" \| "red" \| string` | `"ink"`       | The color of the pen: a named ink, which follows the theme, or any CSS color. `defaultPenColor` and `onPenColorChange` go with it.          |
+| `penWidth`        | `"fine" \| "medium" \| "bold"`                   | `"medium"`    | The nib. `defaultPenWidth` and `onPenWidthChange` go with it.                                                                               |
+| `minWidth`        | `number`                                         | from the nib  | The thinnest the line gets, in the pad's units (it is 600 wide). Overrides the nib.                                                         |
+| `maxWidth`        | `number`                                         | from the nib  | The thickest the line gets. Overrides the nib.                                                                                              |
+| `fixedWidth`      | `boolean`                                        | `false`       | Draws one width (`maxWidth`), whatever the speed or the pressure.                                                                           |
+| `smoothing`       | `number`                                         | `0.5`         | How much the path is averaged, from 0 (the hand as it is) to 1.                                                                             |
+| `aspectRatio`     | `number`                                         | `2.4`         | Width over height of the writing area.                                                                                                      |
+| `size`            | `"sm" \| "default" \| "lg" \| "full"`            | `"default"`   | How wide the pad may be: 20, 32 or 44 rem, or its whole container.                                                                          |
+| `disabled`        | `boolean`                                        | `false`       | Dims the pad, takes it out of the tab order and stops drawing.                                                                              |
+| `readOnly`        | `boolean`                                        | `false`       | Shows the signature and keeps it. The buttons and keys do nothing.                                                                          |
+| `required`        | `boolean`                                        | `false`       | Blocks form submission until there is a signature, with the browser's own message.                                                          |
+| `invalid`         | `boolean`                                        | `false`       | Marks the pad invalid: the edge and the focus ring take the destructive color and `aria-invalid` is set. A Field's `invalid` does the same. |
+| `name`            | `string`                                         | none          | The name the signature submits under.                                                                                                       |
+| `form`            | `string`                                         | none          | The id of a form to belong to, when the pad is not inside it.                                                                               |
+| `valueFormat`     | `"png" \| "svg" \| "json"`                       | `"png"`       | What a form receives: a PNG data URL, the SVG text or the JSON of the strokes. Nothing is submitted while the pad is empty.                 |
+| `placeholder`     | `ReactNode`                                      | "Sign here"   | The hint on the baseline, which goes once there is a signature.                                                                             |
+| `signer`          | `ReactNode`                                      | none          | A name printed under the baseline.                                                                                                          |
+| `baseline`        | `boolean`                                        | `true`        | Draws the baseline and its × mark, at the start of the line.                                                                                |
+| `controls`        | `boolean`                                        | `true`        | Shows Undo, Redo and Clear.                                                                                                                 |
+| `penControls`     | `boolean`                                        | `false`       | Shows the ink colors and the nib widths.                                                                                                    |
+| `colors`          | `string[]`                                       | the four inks | The inks the color choice offers, named or CSS colors.                                                                                      |
+| `typedFallback`   | `boolean`                                        | `false`       | Offers to type a name instead of drawing, for a person who cannot draw.                                                                     |
+| `downloadFormats` | `("png" \| "svg")[]`                             | none          | Adds buttons that save the signature as a file.                                                                                             |
+| `fileName`        | `string`                                         | `"signature"` | The name of a saved file, without its extension.                                                                                            |
+| `exportOptions`   | `SignatureExportOptions`                         | none          | Options for saved files, the form value and the controller's exports.                                                                       |
+| `controller`      | `SignaturePadController`                         | none          | Reads and sets the pad from anywhere. Create one with `createSignaturePadController()`, one for each pad that is mounted.                   |
+| `aria-label`      | `string`                                         | "Signature"   | Names the pad. The state ("No signature" or "Signed") is added to it.                                                                       |
+| `className`       | `string`                                         | none          | Added to the root. It sets `--ok-signature-pad-width`, the widest the pad gets.                                                             |
+
+</PropsTable>
+
+### Value {/* #api-value */}
+
+A `SignatureValue` is `{ strokes, image?, typed?, height? }`. `strokes` is a list of `{ color, min, max, fixed?, points }`, where `points` are `[x, y, t, pressure]` in the pad's space (600 wide), `t` in milliseconds from the start of the stroke. `image` is a saved picture, a data URL, shown under the ink and cleared by Clear. `typed` is a typed name. `height` is the height of the pad the signature was made on. A value with no strokes, no image and no name is empty.
+
+### Controller {/* #api-controller */}
+
+`createSignaturePadController()` returns `getValue()`, `setValue(value)`, `clear()`, `undo()`, `redo()`, `isEmpty()`, `focus()`, `toJSON()`, `toSVG(options?)` and `toDataURL(options?)`. The first set work as a person's change would, so they run `onValueChange` and can be undone. `toDataURL` returns a promise of a data URL, and the empty text when there is no signature.
+
+### Export {/* #api-export */}
+
+`SignatureExportOptions` are shared by the controller, `exportOptions` and the functions below.
+
+<PropsTable>
+
+| Option       | Type                        | Default | Description                                                                                               |
+| ------------ | --------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
+| `trim`       | `boolean`                   | `true`  | Cuts the empty margin around the ink.                                                                     |
+| `padding`    | `number`                    | `8`     | The margin kept around trimmed ink, in the pad's units.                                                   |
+| `background` | `string`                    | none    | A background color. Without one a PNG or SVG is transparent (a JPEG is white).                            |
+| `color`      | `string`                    | none    | Draws every line in this color. Without it, named inks are exported in print inks and others as they are. |
+| `scale`      | `number`                    | `2`     | Pixels of a PNG for each unit of the pad. For SVG it sizes the file and defaults to `1`.                  |
+| `type`       | `"png" \| "jpeg" \| "webp"` | `"png"` | The picture format of `toDataURL`.                                                                        |
+
+</PropsTable>
+
+`signatureToSvg(value, options)`, `signatureToDataURL(value, options)`, `signatureToJSON(value)` and `parseSignature(input)` are exported for use without a mounted pad, for instance to render a stored signature on a server. `parseSignature` takes JSON text or an object and returns `null` for anything that is not a signature, and clamps coordinates to the pad.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-signature-pad-width` (through `size`), and the named inks as `--ok-signature-pad-ink-ink`, `--ok-signature-pad-ink-blue`, `--ok-signature-pad-ink-violet` and `--ok-signature-pad-ink-red`; set any with a class on the root, `className="[--ok-signature-pad-ink-blue:oklch(0.5_0.2_250)]"`. The writing area carries `data-empty`, and the root `data-disabled`, `data-readonly` and `data-invalid`. Corners come from the surface radius of the theme, and the pad is a step of the fill (`--ok-fill-2`) with no border: an invalid pad is tinted with the destructive color and its mark turns red, and under more contrast or forced colors the edge comes back in `--ok-signature-pad-edge` (the strong border color, 3:1 against the page). The named inks are set at no specificity by `ok-signature-pad` in Foundation; `--ok-signature-pad-baseline` is where the baseline is.
 
 ## FAQ {/* #faq */}
 

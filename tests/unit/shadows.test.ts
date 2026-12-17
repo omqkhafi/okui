@@ -322,12 +322,9 @@ describe("the components", () => {
   const RUNG_NAMES = new Set(["none", ...SHADOW_RUNGS, "inset", "pressed"]);
 
   // A shadow with no blur is a line (a ring, an edge, a hairline), not a lift, so it is not on the
-  // scale. The two that are not lines are a cut-out scrim over a picture and a swatch's own edge,
+  // scale. The one that is not a line is a swatch's own edge,
   // which has to show on any color a person picks.
-  const EXCEPTIONS = [
-    "shadow-[0_0_0_100vmax_color-mix(in_oklab,black_55%,transparent)]",
-    "shadow-[0_0_0_1px_rgb(0_0_0/0.35),0_1px_3px_rgb(0_0_0/0.4)]",
-  ];
+  const EXCEPTIONS = ["shadow-[0_0_0_1px_rgb(0_0_0/0.35),0_1px_3px_rgb(0_0_0/0.4)]"];
 
   test("a shadow class is a rung of the scale", () => {
     const outside: string[] = [];
@@ -358,14 +355,11 @@ describe("the components", () => {
     expect(wrong).toEqual([]);
   });
 
-  test("the pure black of the excepted swatch stays in color-picker and image-cropper alone", () => {
+  test("the pure black of the excepted swatch stays in color-picker alone", () => {
     const users = files.filter((file) =>
       EXCEPTIONS.some((entry) => readFileSync(file, "utf8").includes(entry)),
     );
-    expect(users.map((file) => file.split("/").pop()).sort()).toEqual([
-      "color-picker.tsx",
-      "image-cropper.tsx",
-    ]);
+    expect(users.map((file) => file.split("/").pop()).sort()).toEqual(["color-picker.tsx"]);
   });
 
   test("the page's table is true: each component carries the class it is listed with", () => {

@@ -56,21 +56,26 @@ type Size = "sm" | "default" | "lg" | "full";
 // its ratio, so its height follows. Class names are written out in full, since Tailwind finds
 // classes by reading the source.
 const SIZE = {
-  sm: "[--ok-signature-width:20rem]",
-  default: "[--ok-signature-width:32rem]",
-  lg: "[--ok-signature-width:44rem]",
-  full: "[--ok-signature-width:100%]",
+  sm: "[--ok-signature-pad-width:calc(var(--spacing)*80)]",
+  default: "[--ok-signature-pad-width:calc(var(--spacing)*128)]",
+  lg: "[--ok-signature-pad-width:calc(var(--spacing)*176)]",
+  full: "max-w-none",
 } as const;
 
 // The named inks are theme tokens, so a pen follows the theme: the foreground, the info hue, that
 // hue turned to violet, and the destructive color. Each is read from the page when the ink is
 // drawn, since it is an SVG fill, not a canvas. A file made with the Export methods uses print
 // inks instead.
+//
+// Component tokens:
+//   --ok-signature-pad-width       how wide the pad may be (the SIZE map)
+//   --ok-signature-pad-edge        the baseline, and the edge under more contrast
+//   --ok-signature-pad-baseline    where the baseline is, a share of the height
+//   --ok-signature-pad-ink-ink|blue|violet|red   the four named inks, set by `ok-signature-pad` in foundation.css
 const ROOT = [
-  "group/signature relative flex w-full min-w-0 max-w-(--ok-signature-width) flex-col gap-2 text-sm",
-  "[--ok-ink-ink:var(--foreground)] [--ok-ink-blue:var(--info)] [--ok-ink-violet:oklch(from_var(--info)_l_c_295)] [--ok-ink-red:var(--destructive)]",
-  "[--ok-signature-edge:var(--border-strong,var(--border))]",
-  "data-invalid:[--ok-signature-edge:var(--destructive)] in-data-invalid:[--ok-signature-edge:var(--destructive)]",
+  "group/signature ok-signature-pad relative flex w-full min-w-0 max-w-(--ok-signature-pad-width) flex-col gap-2 text-sm",
+  "[--ok-signature-pad-edge:var(--border-strong,var(--border))]",
+  "data-invalid:[--ok-signature-pad-edge:var(--destructive)] in-data-invalid:[--ok-signature-pad-edge:var(--destructive)]",
   "data-disabled:opacity-50",
 ].join(" ");
 
@@ -79,7 +84,10 @@ const ROOT = [
 // cursor says so.
 const SURFACE = [
   "relative block w-full touch-none select-none overflow-hidden rounded-(--ok-radius-surface)",
-  "border border-transparent contrast-more:border-(--ok-signature-edge) in-data-invalid:border-(--ok-signature-edge) data-invalid:border-(--ok-signature-edge) bg-muted text-foreground outline-none ok-focus-ring cursor-crosshair",
+  // A fill, not a box: one step of the text color, which reads the same on the page and on a card.
+  // An invalid pad is tinted and its mark turns red; more contrast gives the edge back.
+  "bg-(--ok-fill-2) text-foreground outline-none ok-focus-ring ok-edge-contrast cursor-crosshair",
+  "in-data-invalid:bg-destructive/12 data-invalid:bg-destructive/12",
   "data-readonly:cursor-default data-disabled:cursor-not-allowed data-typed:cursor-default",
   "in-data-invalid:[--ok-ring-color:var(--destructive)] in-data-invalid:[--ok-mark-share:100%] data-invalid:[--ok-ring-color:var(--destructive)] data-invalid:[--ok-mark-share:100%]",
 ].join(" ");
@@ -163,7 +171,8 @@ function useControllable<T>(value: T | undefined, defaultValue: T) {
 }
 
 /** The CSS color a stroke is drawn in on the page. */
-const inkColor = (color: string) => (isNamedInk(color) ? `var(--ok-ink-${color})` : color);
+const inkColor = (color: string) =>
+  isNamedInk(color) ? `var(--ok-signature-pad-ink-${color})` : color;
 
 type FormFormat = "png" | "svg" | "json";
 
@@ -642,7 +651,7 @@ export function SignaturePad({
         style={
           {
             aspectRatio,
-            "--ok-signature-baseline": `${SIGNATURE_BASELINE * 100}%`,
+            "--ok-signature-pad-baseline": `${SIGNATURE_BASELINE * 100}%`,
           } as React.CSSProperties
         }
         onPointerDown={handlePointerDown}
@@ -695,12 +704,12 @@ export function SignaturePad({
             <div
               aria-hidden="true"
               data-slot="signature-baseline"
-              className="pointer-events-none absolute inset-x-4 top-(--ok-signature-baseline) border-t border-(--ok-signature-edge)"
+              className="pointer-events-none absolute inset-x-4 top-(--ok-signature-pad-baseline) border-t border-(--ok-signature-pad-edge)"
             />
             <span
               aria-hidden="true"
               data-slot="signature-mark"
-              className="pointer-events-none absolute start-4 top-(--ok-signature-baseline) -translate-y-full pb-1 text-lg leading-none text-muted-foreground"
+              className="pointer-events-none absolute start-4 top-(--ok-signature-pad-baseline) -translate-y-full pb-1 text-lg leading-none text-muted-foreground"
             >
               ×
             </span>
@@ -709,7 +718,7 @@ export function SignaturePad({
         <p
           aria-hidden="true"
           data-slot="signature-hint"
-          className="pointer-events-none absolute inset-x-0 top-0 flex h-(--ok-signature-baseline) items-end justify-center pb-3 text-muted-foreground transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none data-hidden:opacity-0"
+          className="pointer-events-none absolute inset-x-0 top-0 flex h-(--ok-signature-pad-baseline) items-end justify-center pb-3 text-muted-foreground transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none data-hidden:opacity-0"
           data-hidden={empty && !typing ? undefined : ""}
         >
           {placeholder ?? messages.signatureHint}
@@ -717,7 +726,7 @@ export function SignaturePad({
         {signer ? (
           <p
             data-slot="signature-signer"
-            className="pointer-events-none absolute inset-x-4 top-(--ok-signature-baseline) truncate pt-1.5 text-xs text-muted-foreground"
+            className="pointer-events-none absolute inset-x-4 top-(--ok-signature-pad-baseline) truncate pt-1.5 text-xs text-muted-foreground"
           >
             {signer}
           </p>
@@ -791,7 +800,7 @@ export function SignaturePad({
                   >
                     <span
                       aria-hidden="true"
-                      className="size-3.5 rounded-(--ok-radius-full) border border-(--ok-signature-edge)"
+                      className="size-3.5 rounded-(--ok-radius-full) ok-edge-contrast"
                       style={{ background: inkColor(entry) }}
                     />
                   </ToggleGroupItem>

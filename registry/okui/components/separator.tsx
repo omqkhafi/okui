@@ -37,11 +37,16 @@ import { cn } from "@/lib/utils";
  */
 const SEPARATOR_DECORATIVE = true;
 
-// One 1 px line from the border token. A horizontal one is a block as wide as its container. A
-// vertical one takes the height of its row (`self-stretch`), and is a 1em line on its own, so it
-// also sits between words of running text, centered on the line. The two sets are chosen by
-// `orientation` and are plain classes, so a `className` such as `h-0.5` replaces the thickness.
-const LINE = "bg-border forced-colors:bg-[CanvasText]";
+// Component token (rule 13): `--ok-separator-line` is the color of the line, the border token until
+// `strong` asks for the strong one. A dashed or dotted line draws its border in it too.
+//
+// One 1 px line. A horizontal one is a block as wide as its container. A vertical one takes the
+// height of its row (`self-stretch`), and is a 1em line on its own, so it also sits between words of
+// running text, centered on the line (an em has no token: it is the height of the text around it).
+// The two sets are chosen by `orientation` and are plain classes, so a `className` such as `h-0.5`
+// replaces the thickness and `bg-primary` the color.
+const TOKENS = "[--ok-separator-line:var(--border)]";
+const LINE = "bg-(--ok-separator-line) forced-colors:bg-[CanvasText]";
 const HORIZONTAL = "block h-px w-full";
 const VERTICAL = "inline-block min-h-[1em] w-px shrink-0 self-stretch align-middle";
 
@@ -60,16 +65,15 @@ type SeparatorProps = Omit<React.ComponentProps<typeof SeparatorPrimitive>, "cla
 // A dashed or dotted line is a border, so it has no fill of its own.
 const DRAWN = {
   dashed: {
-    horizontal: "h-0 border-0 border-t border-dashed border-border bg-transparent",
-    vertical: "w-0 border-0 border-s border-dashed border-border bg-transparent",
+    horizontal: "h-0 border-0 border-t border-dashed border-(--ok-separator-line) bg-transparent",
+    vertical: "w-0 border-0 border-s border-dashed border-(--ok-separator-line) bg-transparent",
   },
   dotted: {
-    horizontal: "h-0 border-0 border-t border-dotted border-border bg-transparent",
-    vertical: "w-0 border-0 border-s border-dotted border-border bg-transparent",
+    horizontal: "h-0 border-0 border-t border-dotted border-(--ok-separator-line) bg-transparent",
+    vertical: "w-0 border-0 border-s border-dotted border-(--ok-separator-line) bg-transparent",
   },
 } as const;
-const STRONG =
-  "bg-[var(--border-strong,var(--border))] border-[var(--border-strong,var(--border))]";
+const STRONG = "[--ok-separator-line:var(--border-strong,var(--border))]";
 
 /**
  * A line between groups of content. It is announced as a separator unless it is `decorative`,
@@ -93,6 +97,7 @@ function Separator({
       orientation={orientation}
       decorative={decorative}
       className={cn(
+        TOKENS,
         LINE,
         orientation === "vertical" ? VERTICAL : HORIZONTAL,
         variant !== "solid" && DRAWN[variant][orientation],

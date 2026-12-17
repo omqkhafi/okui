@@ -9,7 +9,7 @@ export default function SkeletonProfileExample() {
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-4 w-28" />
       </div>
-      <Skeleton className="h-(--ok-control-md) w-20" />
+      <Skeleton size="md" className="w-20" />
     </div>
   );
 }

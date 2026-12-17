@@ -8,7 +8,7 @@ const tile = (name: string) => (
   </div>
 );
 
-// The viewport needs a height: `--ok-car-height` is 20rem, and two slides share it here.
+// The viewport needs a height: `--ok-carousel-height` is 20rem, and two slides share it here.
 export default function CarouselVerticalExample() {
   return (
     <div className="w-full max-w-sm">
@@ -16,7 +16,7 @@ export default function CarouselVerticalExample() {
         aria-label="الصور"
         orientation="vertical"
         perView={2}
-        className="[--ok-car-height:15rem]"
+        className="[--ok-carousel-height:15rem]"
         items={photos.map(tile)}
         indicators
       />

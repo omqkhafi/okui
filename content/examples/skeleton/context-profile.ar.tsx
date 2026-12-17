@@ -49,11 +49,11 @@ export default function SkeletonContextProfileExample() {
               <Skeleton className="size-(--ok-avatar-xl) rounded-(--ok-radius-avatar)" />
               <div className="flex flex-col gap-2">
                 <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-(--ok-control-md) w-full" />
+                <Skeleton size="md" className="w-full" />
               </div>
               <div className="flex flex-col gap-2">
                 <Skeleton className="h-4 w-16" />
-                <Skeleton className="h-(--ok-control-md) w-full" />
+                <Skeleton size="md" className="w-full" />
               </div>
               <Skeleton className="h-5 w-40" />
             </div>

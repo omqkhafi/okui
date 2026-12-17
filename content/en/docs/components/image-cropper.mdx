@@ -65,101 +65,6 @@ import {
 </ImageCropper>;
 ```
 
-## API reference {/* #api */}
-
-### ImageCropper {/* #api-image-cropper */}
-
-The props of ImageCropper. It also takes the options of the UI SDK image cropper, and a `ref` and any attribute of its root.
-
-<PropsTable>
-
-| Prop                  | Type                                                     | Default            | Description                                                                                                                                                           |
-| --------------------- | -------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src`                 | `string`                                                 | none               | The picture's URL, which can be an object URL. A URL from another origin needs CORS for the crop to be cut out.                                                       |
-| `file`                | `Blob`                                                   | none               | A file or blob to crop. It shows through an object URL that is let go of when the file changes.                                                                       |
-| `alt`                 | `string`                                                 | the cropper's name | The picture's alternative text. The crop area is what a screen reader reaches.                                                                                        |
-| `mode`                | `"box" \| "frame"`                                       | `"box"`            | A box moves and resizes over the whole picture. A frame keeps the crop still and as large as it fits, and pans and zooms the picture under it, like an avatar editor. |
-| `shape`               | `"rectangle" \| "circle"`                                | `"rectangle"`      | The crop area's shape, for the eyes and for the saved file. A circle is still a box to the crop.                                                                      |
-| `aspectRatio`         | `number \| null`                                         | none               | Controls the ratio: the crop's width over its height, like `1` or `16 / 9`. `null` is free.                                                                           |
-| `defaultAspectRatio`  | `number \| null`                                         | `null`             | The ratio at first, when uncontrolled.                                                                                                                                |
-| `onAspectRatioChange` | `(ratio: number \| null) => void`                        | none               | Runs when the ratio changes, from the list of ratios or from outside.                                                                                                 |
-| `ratios`              | `boolean \| RatioOption[]`                               | none               | The list of ratios to choose from: numbers, `null` for free, or `{ value, label }`. `true` is free, 1:1, 4:3 and 16:9.                                                |
-| `minWidth`            | `number`                                                 | `1`                | The narrowest the crop gets, in the picture's pixels.                                                                                                                 |
-| `minHeight`           | `number`                                                 | `1`                | The shortest the crop gets, in the picture's pixels.                                                                                                                  |
-| `maxWidth`            | `number`                                                 | none               | The widest the crop gets, in the picture's pixels. A drag, key or zoom that would pass it does not happen.                                                            |
-| `maxHeight`           | `number`                                                 | none               | The tallest the crop gets, in the picture's pixels. Held the same way.                                                                                                |
-| `maxZoom`             | `number`                                                 | `10`               | How far the crop magnifies the picture, where 1 is the largest crop it allows.                                                                                        |
-| `crop`                | `ImageCrop`                                              | none               | The crop, in the picture's own pixels from the top left of the picture as it shows, with `rotation`, `flipX` and `flipY`. Pass it to control the cropper.             |
-| `defaultCrop`         | `ImageCrop`                                              | the middle         | The crop at first, when uncontrolled. By default the middle, four fifths of the largest in a box, the largest in a frame.                                             |
-| `onCropChange`        | `(crop, details) => void`                                | none               | Runs on every step of a drag, key or wheel, and once the picture loads. `details.reason` says why, and `details.cancel()` keeps the crop.                             |
-| `onCropCommit`        | `(crop, details) => void`                                | none               | Runs once when a drag, a key press or the wheel ends. The place to save.                                                                                              |
-| `controller`          | `ImageCropperController`                                 | none               | Sets the crop from anywhere. Create one with `createImageCropperController()`.                                                                                        |
-| `size`                | `"sm" \| "default" \| "lg"`                              | `"default"`        | How wide the cropper may be and how tall the picture gets.                                                                                                            |
-| `grid`                | `boolean \| "drag" \| "always"`                          | `"drag"`           | Lines in thirds across the crop: while it is dragged, always, or `false` for never.                                                                                   |
-| `handles`             | `boolean \| ImageCropperHandlePosition[]`                | `true`             | The resize handles of a box: all eight, none, or the compass points you list.                                                                                         |
-| `controls`            | `boolean \| ("zoom" \| "rotate" \| "flip" \| "reset")[]` | `true`             | The controls under the picture, or the ones you list.                                                                                                                 |
-| `readOnly`            | `boolean`                                                | `false`            | Shows the crop and changes nothing. The crop area can still be reached and read; the handles and controls are hidden.                                                 |
-| `disabled`            | `boolean`                                                | `false`            | Stops every change: nothing takes focus and the controls are disabled. The cropper is dimmed.                                                                         |
-| `onSave`              | `(result, crop) => unknown`                              | none               | Adds a Crop button, which cuts the crop out and passes the result here. A promise keeps the button busy.                                                              |
-| `output`              | `CropOutput`                                             | a PNG file         | What the Crop button writes: `type`, `quality`, `width`, `height`, `name`, and `as`: `"file"`, `"blob"`, `"dataURL"` or `"canvas"`.                                   |
-| `onFileChange`        | `(file: File) => void`                                   | none               | Adds a button that picks an image file, and invites you to pick one while there is none.                                                                              |
-| `children`            | `ReactNode \| (state) => ReactNode`                      | the default layout | Your own layout, from the parts below, or a function of the state.                                                                                                    |
-| `className`           | `string`                                                 | none               | Added to the root. The root sets `--ok-cropper-width`, `--ok-cropper-height` and `--ok-cropper-frame`.                                                                |
-
-</PropsTable>
-
-### The parts {/* #api-parts */}
-
-<PropsTable>
-
-| Part                     | Takes                                          | What it is                                                                                                                                           |
-| ------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ImageCropperViewport`   | `className`                                    | The area the picture shows in. Its padding keeps the picture off the edges, and it is as tall as the picture's ratio gives, up to the size's height. |
-| `ImageCropperImage`      | `alt`                                          | The picture, turned and flipped.                                                                                                                     |
-| `ImageCropperSelection`  | `className`                                    | The crop area, a slider you drag, or move with the arrow keys. It reads its size and place in the language of the page.                              |
-| `ImageCropperGrid`       | `visible: "drag" \| "always" \| "never"`       | Lines across the crop area in thirds.                                                                                                                |
-| `ImageCropperHandle`     | `position`                                     | An edge or corner, by compass point, that resizes a box. Put it beside the crop area, in the viewport.                                               |
-| `ImageCropperZoom`       | `className`                                    | The zoom range, from 1 to `maxZoom`, drawn like a Slider.                                                                                            |
-| `ImageCropperZoomButton` | `direction: "in" \| "out"`                     | A button that zooms by a step about the middle of the crop.                                                                                          |
-| `ImageCropperZoomRow`    | `className`                                    | Zoom out, the zoom range and zoom in, in a row.                                                                                                      |
-| `ImageCropperRotate`     | `direction: "clockwise" \| "counterclockwise"` | A button that turns the picture a quarter.                                                                                                           |
-| `ImageCropperFlip`       | `direction: "horizontal" \| "vertical"`        | A button that mirrors the picture.                                                                                                                   |
-| `ImageCropperReset`      | `className`                                    | A button that puts the crop, the turn, the flip and the ratio back as they were when the picture loaded.                                             |
-| `ImageCropperRatios`     | `ratios`                                       | The list of ratios, with the cropper's ratio pressed.                                                                                                |
-| `ImageCropperSave`       | `onSave`, `output`                             | The Crop button. It takes its `onSave` and `output` from the root when you do not give it its own.                                                   |
-| `ImageCropperFileButton` | `onFileChange`, `accept`                       | A button that picks an image file.                                                                                                                   |
-| `ImageCropperStatus`     | `className`                                    | What covers the picture while it loads, when it fails (with a Try again button) and when there is no picture yet.                                    |
-
-</PropsTable>
-
-Every part also takes the props of the UI SDK part it is built on. The buttons take the props of a Button.
-
-### Exporting {/* #api-export */}
-
-`exportCrop(source, crop, options)` is what the Crop button calls, and you can call it yourself. It resolves with a `File`, or with what `options.as` asks for.
-
-<PropsTable>
-
-| Option    | Type                                          | Default       | Description                                                                                   |
-| --------- | --------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
-| `as`      | `"file" \| "blob" \| "dataURL" \| "canvas"`   | `"file"`      | What comes back: a `File`, a `Blob`, a data URL string or a canvas with the cropped pixels.   |
-| `type`    | `"image/png" \| "image/jpeg" \| "image/webp"` | `"image/png"` | The file's type. A browser that cannot write it writes PNG, which the file's `type` says.     |
-| `quality` | `number`                                      | the browser's | From 0 to 1, for JPEG and WebP.                                                               |
-| `width`   | `number`                                      | the crop's    | The width in pixels. Left out, it follows `height` at the crop's ratio.                       |
-| `height`  | `number`                                      | the crop's    | The height in pixels. Left out, it follows `width` at the crop's ratio.                       |
-| `shape`   | `"rectangle" \| "circle"`                     | the root's    | `"circle"` leaves the corners outside the round crop transparent. JPEG fills them with black. |
-| `name`    | `string`                                      | the source's  | The file's name.                                                                              |
-
-</PropsTable>
-
-### The controller {/* #api-controller */}
-
-`createImageCropperController()` returns an object you pass as `controller`. It has `getCrop()`, `setCrop(crop)`, `rotate(direction?)`, `flip(direction?)`, `getZoom()`, `setZoom(zoom)` and `focus()`. Each write method returns whether the crop changed, and runs `onCropChange` like a drag, with the reason `imperative`.
-
-### Styling {/* #api-styling */}
-
-The root sets `--ok-cropper-width`, how wide the cropper may be, `--ok-cropper-height`, how tall the picture gets, and `--ok-cropper-frame`, the width of a frame; set any with a class on the root, `className="[--ok-cropper-width:48rem]"`. The root, the viewport, the crop area, the grid and the handles carry the `data-mode`, `data-shape`, `data-loading`, `data-error`, `data-disabled`, `data-readonly` and `data-dragging` attributes of the UI SDK for your own selectors. The viewport and the buttons take the radius of the theme's surfaces and controls, so the shape setting of the theme reaches them.
-
 ## Overview {/* #overview */}
 
 Drag the crop area or one of its handles, pick a ratio, then press Crop. The result here is a data URL 240 pixels wide.
@@ -258,6 +163,101 @@ Give `ImageCropper` children and put the parts together yourself. The picture, t
 ## RTL {/* #rtl */}
 
 The picture is not mirrored in a right-to-left page, and neither is its crop: a handle named for the top left corner sits on the top left of the picture, because a photograph has no direction. The parts of the UI SDK set their own direction, the zoom range runs from the right to the left, the toolbar of buttons reads from the right, and the arrow keys move the crop the way they point. Every name and the spoken crop come in Arabic.
+
+## API reference {/* #api */}
+
+### ImageCropper {/* #api-image-cropper */}
+
+The props of ImageCropper. It also takes the options of the UI SDK image cropper, and a `ref` and any attribute of its root.
+
+<PropsTable>
+
+| Prop                  | Type                                                     | Default            | Description                                                                                                                                                           |
+| --------------------- | -------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src`                 | `string`                                                 | none               | The picture's URL, which can be an object URL. A URL from another origin needs CORS for the crop to be cut out.                                                       |
+| `file`                | `Blob`                                                   | none               | A file or blob to crop. It shows through an object URL that is let go of when the file changes.                                                                       |
+| `alt`                 | `string`                                                 | the cropper's name | The picture's alternative text. The crop area is what a screen reader reaches.                                                                                        |
+| `mode`                | `"box" \| "frame"`                                       | `"box"`            | A box moves and resizes over the whole picture. A frame keeps the crop still and as large as it fits, and pans and zooms the picture under it, like an avatar editor. |
+| `shape`               | `"rectangle" \| "circle"`                                | `"rectangle"`      | The crop area's shape, for the eyes and for the saved file. A circle is still a box to the crop.                                                                      |
+| `aspectRatio`         | `number \| null`                                         | none               | Controls the ratio: the crop's width over its height, like `1` or `16 / 9`. `null` is free.                                                                           |
+| `defaultAspectRatio`  | `number \| null`                                         | `null`             | The ratio at first, when uncontrolled.                                                                                                                                |
+| `onAspectRatioChange` | `(ratio: number \| null) => void`                        | none               | Runs when the ratio changes, from the list of ratios or from outside.                                                                                                 |
+| `ratios`              | `boolean \| RatioOption[]`                               | none               | The list of ratios to choose from: numbers, `null` for free, or `{ value, label }`. `true` is free, 1:1, 4:3 and 16:9.                                                |
+| `minWidth`            | `number`                                                 | `1`                | The narrowest the crop gets, in the picture's pixels.                                                                                                                 |
+| `minHeight`           | `number`                                                 | `1`                | The shortest the crop gets, in the picture's pixels.                                                                                                                  |
+| `maxWidth`            | `number`                                                 | none               | The widest the crop gets, in the picture's pixels. A drag, key or zoom that would pass it does not happen.                                                            |
+| `maxHeight`           | `number`                                                 | none               | The tallest the crop gets, in the picture's pixels. Held the same way.                                                                                                |
+| `maxZoom`             | `number`                                                 | `10`               | How far the crop magnifies the picture, where 1 is the largest crop it allows.                                                                                        |
+| `crop`                | `ImageCrop`                                              | none               | The crop, in the picture's own pixels from the top left of the picture as it shows, with `rotation`, `flipX` and `flipY`. Pass it to control the cropper.             |
+| `defaultCrop`         | `ImageCrop`                                              | the middle         | The crop at first, when uncontrolled. By default the middle, four fifths of the largest in a box, the largest in a frame.                                             |
+| `onCropChange`        | `(crop, details) => void`                                | none               | Runs on every step of a drag, key or wheel, and once the picture loads. `details.reason` says why, and `details.cancel()` keeps the crop.                             |
+| `onCropCommit`        | `(crop, details) => void`                                | none               | Runs once when a drag, a key press or the wheel ends. The place to save.                                                                                              |
+| `controller`          | `ImageCropperController`                                 | none               | Sets the crop from anywhere. Create one with `createImageCropperController()`.                                                                                        |
+| `size`                | `"sm" \| "default" \| "lg"`                              | `"default"`        | How wide the cropper may be and how tall the picture gets.                                                                                                            |
+| `grid`                | `boolean \| "drag" \| "always"`                          | `"drag"`           | Lines in thirds across the crop: while it is dragged, always, or `false` for never.                                                                                   |
+| `handles`             | `boolean \| ImageCropperHandlePosition[]`                | `true`             | The resize handles of a box: all eight, none, or the compass points you list.                                                                                         |
+| `controls`            | `boolean \| ("zoom" \| "rotate" \| "flip" \| "reset")[]` | `true`             | The controls under the picture, or the ones you list.                                                                                                                 |
+| `readOnly`            | `boolean`                                                | `false`            | Shows the crop and changes nothing. The crop area can still be reached and read; the handles and controls are hidden.                                                 |
+| `disabled`            | `boolean`                                                | `false`            | Stops every change: nothing takes focus and the controls are disabled. The cropper is dimmed.                                                                         |
+| `onSave`              | `(result, crop) => unknown`                              | none               | Adds a Crop button, which cuts the crop out and passes the result here. A promise keeps the button busy.                                                              |
+| `output`              | `CropOutput`                                             | a PNG file         | What the Crop button writes: `type`, `quality`, `width`, `height`, `name`, and `as`: `"file"`, `"blob"`, `"dataURL"` or `"canvas"`.                                   |
+| `onFileChange`        | `(file: File) => void`                                   | none               | Adds a button that picks an image file, and invites you to pick one while there is none.                                                                              |
+| `children`            | `ReactNode \| (state) => ReactNode`                      | the default layout | Your own layout, from the parts below, or a function of the state.                                                                                                    |
+| `className`           | `string`                                                 | none               | Added to the root. The root sets `--ok-image-cropper-width`, `--ok-image-cropper-height` and `--ok-image-cropper-frame`.                                              |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+<PropsTable>
+
+| Part                     | Takes                                          | What it is                                                                                                                                           |
+| ------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ImageCropperViewport`   | `className`                                    | The area the picture shows in. Its padding keeps the picture off the edges, and it is as tall as the picture's ratio gives, up to the size's height. |
+| `ImageCropperImage`      | `alt`                                          | The picture, turned and flipped.                                                                                                                     |
+| `ImageCropperSelection`  | `className`                                    | The crop area, a slider you drag, or move with the arrow keys. It reads its size and place in the language of the page.                              |
+| `ImageCropperGrid`       | `visible: "drag" \| "always" \| "never"`       | Lines across the crop area in thirds.                                                                                                                |
+| `ImageCropperHandle`     | `position`                                     | An edge or corner, by compass point, that resizes a box. Put it beside the crop area, in the viewport.                                               |
+| `ImageCropperZoom`       | `className`                                    | The zoom range, from 1 to `maxZoom`, drawn like a Slider.                                                                                            |
+| `ImageCropperZoomButton` | `direction: "in" \| "out"`                     | A button that zooms by a step about the middle of the crop.                                                                                          |
+| `ImageCropperZoomRow`    | `className`                                    | Zoom out, the zoom range and zoom in, in a row.                                                                                                      |
+| `ImageCropperRotate`     | `direction: "clockwise" \| "counterclockwise"` | A button that turns the picture a quarter.                                                                                                           |
+| `ImageCropperFlip`       | `direction: "horizontal" \| "vertical"`        | A button that mirrors the picture.                                                                                                                   |
+| `ImageCropperReset`      | `className`                                    | A button that puts the crop, the turn, the flip and the ratio back as they were when the picture loaded.                                             |
+| `ImageCropperRatios`     | `ratios`                                       | The list of ratios, with the cropper's ratio pressed.                                                                                                |
+| `ImageCropperSave`       | `onSave`, `output`                             | The Crop button. It takes its `onSave` and `output` from the root when you do not give it its own.                                                   |
+| `ImageCropperFileButton` | `onFileChange`, `accept`                       | A button that picks an image file.                                                                                                                   |
+| `ImageCropperStatus`     | `className`                                    | What covers the picture while it loads, when it fails (with a Try again button) and when there is no picture yet.                                    |
+
+</PropsTable>
+
+Every part also takes the props of the UI SDK part it is built on. The buttons take the props of a Button.
+
+### Exporting {/* #api-export */}
+
+`exportCrop(source, crop, options)` is what the Crop button calls, and you can call it yourself. It resolves with a `File`, or with what `options.as` asks for.
+
+<PropsTable>
+
+| Option    | Type                                          | Default       | Description                                                                                   |
+| --------- | --------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
+| `as`      | `"file" \| "blob" \| "dataURL" \| "canvas"`   | `"file"`      | What comes back: a `File`, a `Blob`, a data URL string or a canvas with the cropped pixels.   |
+| `type`    | `"image/png" \| "image/jpeg" \| "image/webp"` | `"image/png"` | The file's type. A browser that cannot write it writes PNG, which the file's `type` says.     |
+| `quality` | `number`                                      | the browser's | From 0 to 1, for JPEG and WebP.                                                               |
+| `width`   | `number`                                      | the crop's    | The width in pixels. Left out, it follows `height` at the crop's ratio.                       |
+| `height`  | `number`                                      | the crop's    | The height in pixels. Left out, it follows `width` at the crop's ratio.                       |
+| `shape`   | `"rectangle" \| "circle"`                     | the root's    | `"circle"` leaves the corners outside the round crop transparent. JPEG fills them with black. |
+| `name`    | `string`                                      | the source's  | The file's name.                                                                              |
+
+</PropsTable>
+
+### The controller {/* #api-controller */}
+
+`createImageCropperController()` returns an object you pass as `controller`. It has `getCrop()`, `setCrop(crop)`, `rotate(direction?)`, `flip(direction?)`, `getZoom()`, `setZoom(zoom)` and `focus()`. Each write method returns whether the crop changed, and runs `onCropChange` like a drag, with the reason `imperative`.
+
+### Styling {/* #api-styling */}
+
+The root sets `--ok-image-cropper-width`, how wide the cropper may be, `--ok-image-cropper-height`, how tall the picture gets, and `--ok-image-cropper-frame`, the width of a frame; set any with a class on the root, `className="[--ok-image-cropper-width:calc(var(--spacing)*192)]"`. What is drawn on the photograph is five tokens in Foundation, the same in light and dark: `--ok-image-cropper-scrim` (the dim outside the crop), `-ink` (its edge), `-line` (the grid), `-handle` and `-handle-edge`. The viewport is a fill step, with no border; the crop edge, the dim and the handles are shadows and fills, not borders. A handle's hit area is centered on it and is the smallest control rung, and `--ok-hit-min` on a coarse pointer. The root, the viewport, the crop area, the grid and the handles carry the `data-mode`, `data-shape`, `data-loading`, `data-error`, `data-disabled`, `data-readonly` and `data-dragging` attributes of the UI SDK for your own selectors. The viewport and the buttons take the radius of the theme's surfaces and controls, so the shape setting of the theme reaches them.
 
 ## FAQ {/* #faq */}
 

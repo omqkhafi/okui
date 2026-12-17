@@ -108,11 +108,7 @@ export default function SkeletonContextOrderExample() {
           </div>
         </CardContent>
         <CardFooter>
-          {loading ? (
-            <Skeleton className="h-(--ok-control-md) w-32" />
-          ) : (
-            <Button>تتبّع الشحنة</Button>
-          )}
+          {loading ? <Skeleton size="md" className="w-32" /> : <Button>تتبّع الشحنة</Button>}
         </CardFooter>
       </Card>
     </div>
