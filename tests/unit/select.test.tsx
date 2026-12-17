@@ -209,16 +209,17 @@ describe("Select as a combobox", () => {
 });
 
 describe("Select looks", () => {
-  test("soft is the default, and bare takes the box away", () => {
+  test("soft is the default: a fill step, one more under the pointer, and bare takes the box away", () => {
     expect(server(roles())).toContain('data-variant="soft"');
     const soft = server(roles({ variant: "soft" }));
     expect(soft).toContain('data-variant="soft"');
-    expect(soft).toContain("border-transparent");
-    expect(soft).toContain("bg-muted");
+    expect(soft).toContain("bg-(--ok-fill-2)");
+    expect(soft).toContain("hover:bg-(--ok-fill-3)");
+    expect(soft).not.toContain("border-transparent");
     const bare = server(roles({ variant: "bare" }));
     expect(bare).toContain('data-variant="bare"');
     expect(bare).toContain("bg-transparent");
-    expect(bare).toContain("px-0");
+    expect(bare).not.toMatch(/ px-\(/);
   });
 
   test("a combobox takes the same looks", () => {
@@ -229,17 +230,90 @@ describe("Select looks", () => {
       </Select>,
     );
     expect(html).toContain('data-variant="soft"');
-    expect(html).toContain("has-[input:not(:placeholder-shown)]:bg-muted");
+    expect(html).toContain("bg-(--ok-fill-2)");
+  });
+
+  test("the look is soft or bare: no outline, no depth, no lit edge", () => {
+    expect(source).not.toMatch(/"outline"/);
+    expect(source).not.toMatch(/\bdepth\b|LIT_EDGE|useFieldLook\b|fieldLook\(|COMBOBOX_BARE/);
   });
 });
 
-describe("Select popup looks", () => {
-  const maps = readFileSync("registry/okui/lib/look-maps.ts", "utf8");
-  test("the popup is written with the look it follows, in the source", () => {
-    expect(source).toContain("POPUP_LOOK[variant]");
-    expect(source).toContain("variant: own");
-    expect(source).toContain("variant: inherited");
-    expect(source).toContain("data-variant={variant}");
-    expect(maps).toMatch(/soft: "border-transparent bg-secondary/);
+describe("Select open list", () => {
+  const open = (props: Record<string, unknown> = {}, content: Record<string, unknown> = {}) =>
+    server(
+      <Select defaultOpen defaultValue="viewer" {...props}>
+        <SelectTrigger aria-label="Role" />
+        <SelectContent {...content}>
+          <SelectItem value="viewer">Viewer</SelectItem>
+          <SelectItem value="editor">Editor</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+
+  test("the list is the overlay level, the same whatever the field's variant", () => {
+    const soft = open({ variant: "soft" });
+    const bare = open({ variant: "bare" });
+    for (const html of [soft, bare]) {
+      expect(html).toContain("bg-(--ok-surface-float)");
+      expect(html).toContain("shadow-lg");
+      expect(html).toContain("border-(--ok-edge-overlay)");
+      expect(html).toContain("ok-edge-contrast");
+      expect(html).toContain("z-(--ok-z-popup)");
+    }
+    // Only the field says its variant; the list does not.
+    const list = (html: string) => html.slice(html.indexOf('data-slot="select-content"'));
+    expect(list(soft)).not.toContain("data-variant");
+    expect(list(bare)).not.toContain("data-variant");
+  });
+
+  test("a chosen row has a check first, then a deeper fill and weight 500, never an inverted row", () => {
+    const html = open();
+    expect(html).toContain('data-slot="select-item-indicator"');
+    expect(html).toContain("data-selected:bg-(--ok-fill-1)");
+    expect(html).toContain("data-selected:font-medium");
+    expect(html).not.toMatch(/data-selected:bg-(foreground|primary|accent)\b/);
+    expect(html).not.toMatch(/data-highlighted:bg-(accent|primary|foreground)\b/);
+  });
+
+  test("the rows round by what is left of the list's corner", () => {
+    const html = open();
+    expect(html).toContain("rounded-inner");
+    expect(html).toContain("[--ok-radius-outer:var(--ok-radius-surface)]");
+  });
+});
+
+describe("Select source of the list", () => {
+  test("is built on the shared overlay pieces and keeps no look of its own for the popup", () => {
+    for (const name of [
+      "LIST_SURFACE",
+      "LIST_BODY",
+      "LIST_ROW",
+      "rowSize",
+      "chipSize",
+      "CHIP_BOX",
+    ]) {
+      expect(source).toContain(name);
+    }
+    for (const name of [
+      "POPUP_LOOK",
+      "LIT_EDGE",
+      "data-variant={variant}\n      className",
+      "group-data-[variant",
+    ]) {
+      expect(source).not.toContain(name);
+    }
+    // data-variant stays on the field and nowhere else.
+    expect(source.match(/data-variant=/g)).toHaveLength(2);
+  });
+
+  test("declares its component tokens once, at the top, and every one starts with --ok-select-", () => {
+    const set = [...strip(source).matchAll(/\[(--ok-[a-z-]+):/g)].map((match) => match[1]!);
+    const own = set.filter((name) => !name.startsWith("--ok-select-"));
+    // What it sets that is not its own: the loader's size, the chips' and the rows' radius numbers.
+    for (const name of own) {
+      expect(["--ok-loader-size", "--ok-radius-outer", "--ok-inset"]).toContain(name);
+    }
+    expect(source.indexOf("Component tokens")).toBeLessThan(source.indexOf("const TOKENS"));
   });
 });

@@ -42,45 +42,6 @@ const days = [
 
 You give it the days and their times. The value is the day and the time together, a string such as `"2026-12-16T10:00"`, with no time zone: say which zone the times are in near the picker. Both steps are radio groups, so each is one Tab stop and the arrow keys move between its choices.
 
-## API reference {/* #api */}
-
-### SlotPicker {/* #api-slot-picker */}
-
-<PropsTable>
-
-| Prop            | Type              | Default     | Description                                                                                               |
-| --------------- | ----------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `days`          | `SlotPickerDay[]` | none        | The days to choose from, in order, each with its times.                                                   |
-| `value`         | `string \| null`  | none        | The chosen time as the day and the time together, `"2026-12-16T10:00"`. Use it with `onValueChange`.      |
-| `defaultValue`  | `string \| null`  | `null`      | The time chosen at the start.                                                                             |
-| `onValueChange` | `(value) => void` | none        | Called with the new value. It is `null` when a different day is chosen, since its time is not chosen yet. |
-| `day`           | `string \| null`  | the value's | The day whose times are shown. It follows the value when there is one.                                    |
-| `defaultDay`    | `string \| null`  | none        | The day shown at the start.                                                                               |
-| `onDayChange`   | `(day) => void`   | none        | Called when a day is chosen.                                                                              |
-| `pageSize`      | `number`          | `7`         | How many days one page of the strip holds. The arrows page through the rest.                              |
-| `name`          | `string`          | none        | Sends the chosen time with a form, as the day and the time together.                                      |
-| `disabled`      | `boolean`         | `false`     | Stops every choice and both arrows.                                                                       |
-| `locale`        | `string`          | the page's  | The language of the names of the days and the months.                                                     |
-| `aria-label`    | `string`          | none        | Names the whole picker. Use it, or `aria-labelledby`, when the page has no label for it.                  |
-| `className`     | `string`          | none        | Classes for the root.                                                                                     |
-
-</PropsTable>
-
-### SlotPickerDay and SlotPickerSlot {/* #api-types */}
-
-<PropsTable>
-
-| Prop        | Type               | Default | Description                                                                                        |
-| ----------- | ------------------ | ------- | -------------------------------------------------------------------------------------------------- |
-| `date`      | `string`           | none    | A day, as an ISO date: `"2026-12-16"`.                                                             |
-| `slots`     | `SlotPickerSlot[]` | none    | The times of the day. A day with no time that can be chosen cannot be chosen itself.               |
-| `time`      | `string`           | none    | A time of day, `"10:00"`.                                                                          |
-| `available` | `number`           | none    | How many places are left. With none the time says it is full and cannot be chosen.                 |
-| `capacity`  | `number`           | none    | How many places it had. With it the time draws a bar of what is left, red when a third or less is. |
-| `disabled`  | `boolean`          | `false` | Stops this time from being chosen.                                                                 |
-
-</PropsTable>
-
 ## Days and times {/* #overview */}
 
 Choose a day and the times of that day appear under the strip. Choose a time and the value is the day and the time together. Choosing another day clears the time, since it belongs to the day before.
@@ -137,11 +98,50 @@ A visit booking in a card: the button waits for a time, and a line says what was
 - The heading of the months is read out when a page of days changes.
 - The times of a day rise in one after the other and the bars of places left fill, and a page of days slides in from the side it came from (flipped in a right-to-left page). They play only after the person chooses a day or pages, never on the first paint, and not at all when the person asks the system for reduced motion.
 - The arrows are buttons named "Earlier days" and "Later days", and they are disabled at the ends.
-- Color is never the only mark: a chosen card has a fill and a ring, a full time says it is full, and the bar of places left comes with the count in words.
+- Color is never the only mark: a chosen tile has a deeper fill, its text at weight 500 and a mark, a check on a time and a dot on a day (never an inverted block), a full time says it is full, and the bar of places left comes with the count in words.
 
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the days read from the right, the earlier and later arrows swap sides and turn, and the names of the days and the months, and the digits, are the language's. The arrow keys follow the order on the screen.
+
+## API reference {/* #api */}
+
+### SlotPicker {/* #api-slot-picker */}
+
+<PropsTable>
+
+| Prop            | Type              | Default     | Description                                                                                               |
+| --------------- | ----------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `days`          | `SlotPickerDay[]` | none        | The days to choose from, in order, each with its times.                                                   |
+| `value`         | `string \| null`  | none        | The chosen time as the day and the time together, `"2026-12-16T10:00"`. Use it with `onValueChange`.      |
+| `defaultValue`  | `string \| null`  | `null`      | The time chosen at the start.                                                                             |
+| `onValueChange` | `(value) => void` | none        | Called with the new value. It is `null` when a different day is chosen, since its time is not chosen yet. |
+| `day`           | `string \| null`  | the value's | The day whose times are shown. It follows the value when there is one.                                    |
+| `defaultDay`    | `string \| null`  | none        | The day shown at the start.                                                                               |
+| `onDayChange`   | `(day) => void`   | none        | Called when a day is chosen.                                                                              |
+| `pageSize`      | `number`          | `7`         | How many days one page of the strip holds. The arrows page through the rest.                              |
+| `name`          | `string`          | none        | Sends the chosen time with a form, as the day and the time together.                                      |
+| `disabled`      | `boolean`         | `false`     | Stops every choice and both arrows.                                                                       |
+| `locale`        | `string`          | the page's  | The language of the names of the days and the months.                                                     |
+| `aria-label`    | `string`          | none        | Names the whole picker. Use it, or `aria-labelledby`, when the page has no label for it.                  |
+| `className`     | `string`          | none        | Classes for the root.                                                                                     |
+
+</PropsTable>
+
+### SlotPickerDay and SlotPickerSlot {/* #api-types */}
+
+<PropsTable>
+
+| Prop        | Type               | Default | Description                                                                                        |
+| ----------- | ------------------ | ------- | -------------------------------------------------------------------------------------------------- |
+| `date`      | `string`           | none    | A day, as an ISO date: `"2026-12-16"`.                                                             |
+| `slots`     | `SlotPickerSlot[]` | none    | The times of the day. A day with no time that can be chosen cannot be chosen itself.               |
+| `time`      | `string`           | none    | A time of day, `"10:00"`.                                                                          |
+| `available` | `number`           | none    | How many places are left. With none the time says it is full and cannot be chosen.                 |
+| `capacity`  | `number`           | none    | How many places it had. With it the time draws a bar of what is left, red when a third or less is. |
+| `disabled`  | `boolean`          | `false` | Stops this time from being chosen.                                                                 |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

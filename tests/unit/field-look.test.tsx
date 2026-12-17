@@ -104,6 +104,12 @@ const FLAT = new Set([
   "InlineEdit",
   "RichTextEditor",
   "ColorPicker",
+  "Select",
+  "MorphSelect",
+  "TagInput",
+  "MentionInput",
+  "DatePicker",
+  "PaginationPageSize",
 ]);
 
 describe("every field has the same variant and focusRing options", () => {

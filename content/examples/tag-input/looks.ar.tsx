@@ -7,19 +7,15 @@ export default function TagInputLooksExample() {
   return (
     <div className="flex w-80 max-w-full flex-col gap-4">
       <Field>
-        <FieldLabel>محدد</FieldLabel>
-        <TagInput variant="outline" defaultValue={TAGS} fullWidth />
-      </Field>
-      <Field>
         <FieldLabel>ناعم</FieldLabel>
         <TagInput variant="soft" defaultValue={TAGS} fullWidth />
       </Field>
       <Field>
         <FieldLabel>بلا إطار</FieldLabel>
-        <TagInput variant="bare" defaultValue={TAGS} fullWidth />
+        <TagInput variant="bare" focusLine defaultValue={TAGS} fullWidth />
       </Field>
       <Field>
-        <FieldLabel>محدد مع حلقة التركيز</FieldLabel>
+        <FieldLabel>ناعم مع حلقة التركيز</FieldLabel>
         <TagInput focusRing defaultValue={TAGS} fullWidth />
       </Field>
     </div>

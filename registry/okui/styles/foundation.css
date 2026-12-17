@@ -84,6 +84,30 @@
     --ok-row-sm: 1.75rem;
     --ok-row-md: 2rem;
     --ok-row-lg: 2.25rem;
+    /* The chip inside a field (a tag, a mention, a chosen value of a multiple select): the field's
+       height less the room around it, so it sits centered with the same space above and below, one
+       step of text under the field's. `-room` is that space; a remove button sits `-edge` in from the
+       chip's own edge. The radius is the field's less the room (rounded-inner). */
+    --ok-chip-room: var(--ok-space-stack-xs);
+    --ok-chip-edge: calc(var(--ok-chip-room) / 2);
+    --ok-chip-xs: calc(var(--ok-control-xs) - var(--ok-chip-room) * 2);
+    --ok-chip-sm: calc(var(--ok-control-sm) - var(--ok-chip-room) * 2);
+    --ok-chip-md: calc(var(--ok-control-md) - var(--ok-chip-room) * 2);
+    --ok-chip-lg: calc(var(--ok-control-lg) - var(--ok-chip-room) * 2);
+    --ok-chip-xl: calc(var(--ok-control-xl) - var(--ok-chip-room) * 2);
+    --ok-chip-2xl: calc(var(--ok-control-2xl) - var(--ok-chip-room) * 2);
+    --ok-chip-xs-text: var(--ok-text-2xs);
+    --ok-chip-xs-leading: var(--ok-leading-2xs);
+    --ok-chip-sm-text: var(--ok-text-xs);
+    --ok-chip-sm-leading: var(--ok-leading-xs);
+    --ok-chip-md-text: var(--ok-text-xs);
+    --ok-chip-md-leading: var(--ok-leading-xs);
+    --ok-chip-lg-text: var(--ok-text-xs);
+    --ok-chip-lg-leading: var(--ok-leading-xs);
+    --ok-chip-xl-text: var(--ok-text-sm);
+    --ok-chip-xl-leading: var(--ok-leading-sm);
+    --ok-chip-2xl-text: var(--ok-text-base);
+    --ok-chip-2xl-leading: var(--ok-leading-base);
     --ok-badge-sm: 1rem;
     --ok-badge-md: 1.25rem;
     --ok-badge-lg: 1.5rem;
@@ -221,6 +245,8 @@
     --ok-popup-slide: 4px;
     --ok-popup-exit-ratio: 0.65;
     --ok-popup-fade: 100ms;
+    /* The widest an open list may be: the viewport less 0.5rem of room at each side. */
+    --ok-popup-max-width: calc(100vw - 1rem);
     /* The width of a toast region (Toast, UndoToast): one toast, or the page less --ok-space-inset-xl on a
        screen narrower than that. */
     --ok-toast-width: min(24rem, calc(100vw - var(--ok-space-inset-xl)));

@@ -70,7 +70,7 @@ describe("Morph Select on the server", () => {
     const full = server(field({ fullWidth: true }));
     expect(full).not.toContain("w-60");
     expect(full).toContain("w-full");
-    expect(server(field({ fit: true }))).toContain("max-w-[min(20rem,calc(100vw-2rem))]");
+    expect(server(field({ fit: true }))).toContain("max-w-xs");
   });
 
   test("the size sets the field's height", () => {
@@ -106,19 +106,49 @@ describe("Morph Select source", () => {
   });
 
   test("every corner comes from the radius tokens, and none is a fixed length", () => {
-    expect(code).not.toMatch(/rounded-\[|border-radius:\s*\d|--m-r:\s*\d/);
+    expect(code).not.toMatch(/rounded-\[|border-radius:\s*\d|--ok-morph-select-r:\s*\d/);
     expect(code).not.toMatch(/\brounded-(sm|md|lg|xl|2xl|3xl|full)\b/);
-    expect(code).toContain("rounded-(--m-r)");
-    expect(code).toContain("var(--ok-radius-surface)");
-    for (const token of [
-      "--ok-radius-control-xs",
-      "--ok-radius-control-sm",
-      "--ok-radius-control-lg",
-      "--ok-radius-control-xl",
-      "--ok-radius-control-2xl",
+    expect(code).toContain("rounded-(--ok-morph-select-r)");
+    // The surface is the overlay's radius open and the field's while it grows or folds.
+    expect(code).toContain("[--ok-morph-select-r:var(--ok-radius-surface)]");
+    expect(code).toContain("[--ok-morph-select-r:var(--ok-radius-control)]");
+    // The rows and the gliding bar round by what is left of the list's corner.
+    expect(code).toContain("rounded-inner");
+  });
+
+  test("the surface is the overlay level, whatever the trigger's variant", () => {
+    for (const name of [
+      "bg-(--ok-surface-float)",
+      "shadow-lg",
+      "border-(--ok-edge-overlay)",
+      "ok-edge-contrast",
     ]) {
-      expect(code).toContain(token);
+      expect(code).toContain(name);
     }
+    expect(code).not.toMatch(/depth|inset-shadow-lit|group-data-\[variant|data-variant|POPUP_LOOK/);
+    expect(code).not.toContain("color-mix(");
+    // A bare trigger starts the header with no padding, said by a class and not by an attribute.
+    expect(code).toContain("BARE_HEAD");
+  });
+
+  test("a chosen row is marked by a check and a deeper fill, never an inverted block", () => {
+    expect(code).toContain("data-deeper:bg-(--ok-fill-3)");
+    expect(code).toContain("bg-(--ok-fill-2)");
+    expect(code).not.toMatch(/data-(selected|highlighted):bg-(foreground|primary|accent)\b/);
+  });
+
+  test("the header and the rows are sized from the control and row ladders", () => {
+    expect(code).toContain("controlSize(step)");
+    expect(code).toContain("--ok-morph-select-head:var(--ok-control-md)");
+    for (const rung of ["xs", "sm", "md", "lg", "xl", "2xl"]) {
+      expect(code).toContain(`--ok-morph-select-pad:var(--ok-control-${rung}-px)`);
+    }
+    expect(code).not.toMatch(/text-xs"|text-sm"|text-base"|text-lg"/);
+  });
+
+  test("declares its tokens as --ok-morph-select-*", () => {
+    expect(source.indexOf("--ok-morph-select-pad")).toBeGreaterThan(-1);
+    expect(code).not.toMatch(/--m-[a-z]|--morph-/);
   });
 
   test("takes every string from the messages", () => {

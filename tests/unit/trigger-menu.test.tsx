@@ -73,7 +73,7 @@ describe("TriggerMenu on the server (the real UI SDK)", () => {
     expect(own).toContain('data-variant="bare"');
   });
 
-  test("a provider sets the look, and an unnamed look is outline without a halo", () => {
+  test("a provider sets the look, and an unnamed look is soft without a halo", () => {
     const wrapped = server(
       <FieldLookProvider variant="soft" focusRing>
         {basic()}
@@ -193,17 +193,19 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/(^|[\s"'`:])(ml|mr|pl|pr)-/);
     expect(source).not.toMatch(/text-(left|right)|rounded-[lr]\b|border-[lr]\b/);
     expect(source).toContain("ms-auto");
-    expect(source).toContain("ps-(--ok-trigger-menu-inset)");
-    expect(source).toContain("text-start");
+    expect(source).toContain("group-data-has-icons/list:[&:not([data-has-icon])]:ps-");
+    expect(readFileSync("registry/okui/lib/control.ts", "utf8")).toContain("text-start");
   });
 
   test("every radius comes from a token, and a row's is the nested one", () => {
     expect(source).not.toMatch(/rounded-(none|sm|md|lg|xl|2xl|full)\b/);
     expect(source).not.toMatch(/rounded-[a-z]+-(none|sm|md|lg|xl)\b/);
     expect(source).not.toMatch(/rounded-\[\d/);
-    expect(source).toContain("rounded-(--ok-radius-surface)");
-    expect(source).toContain("rounded-inner");
-    expect(source).not.toMatch(/rounded-\[/);
+    // The panel's corner is the overlay surface's, and a row's is the nested one, from the numbers the body sets.
+    expect(source).toContain("LIST_SURFACE");
+    expect(source).toContain("LIST_BODY");
+    expect(source).not.toMatch(/rounded-\[calc/);
+    expect(readFileSync("registry/okui/lib/control.ts", "utf8")).toContain("rounded-inner");
   });
 
   test("colors are theme tokens, not literals", () => {
@@ -217,23 +219,14 @@ describe("shipped source", () => {
     expect(source).not.toMatch(/from "motion/);
   });
 
-  test("the list is the overlay level on the row ladder, whatever the field's variant", () => {
-    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE|data-variant=\{variant\}|group-data-\[variant/);
-    for (const name of [
-      "bg-(--ok-surface-float)",
-      "border-(--ok-edge-overlay)",
-      "shadow-lg",
-      "z-(--ok-z-popup)",
-      "ok-edge-contrast",
-      "min-h-(--ok-trigger-menu-row)",
-      "data-highlighted:bg-(--ok-fill-2)",
-    ]) {
-      expect(source).toContain(name);
-    }
-    // The three steps of the ladder follow the field's size.
-    expect(source).toContain("--ok-row-sm");
-    expect(source).toContain("--ok-row-md");
-    expect(source).toContain("--ok-row-lg");
+  test("the list is the overlay surface and looks the same whatever the variant of the field", () => {
+    expect(source).toContain("LIST_SURFACE");
+    expect(source).toContain("LIST_ROW");
+    expect(source).toContain("rowSize(");
+    // No look of its own: no popup map, no lit edge, no variant on the list.
+    expect(source).not.toMatch(
+      /POPUP_LOOK|LIT_EDGE|useFieldLook|data-variant=\{variant\}|group-data-\[variant/,
+    );
   });
 
   test("it is built on the Textarea and the Input, and draws icons through Icon", () => {

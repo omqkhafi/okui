@@ -173,6 +173,26 @@ describe("DatePicker", () => {
     expect(html).not.toContain('role="dialog"');
   });
 
+  test("the field is a group on the control bundle, soft with a fill step or bare with no box", () => {
+    const soft = renderToStaticMarkup(<DatePicker clearable defaultValue="2026-11-02" />);
+    expect(soft).toContain("h-(--ok-control-md)");
+    expect(soft).toContain("bg-(--ok-fill-2)");
+    expect(soft).toContain("--ok-date-picker-field:var(--ok-control-md)");
+    expect(soft).not.toContain("inset-shadow-lit");
+    const bare = renderToStaticMarkup(<DatePicker variant="bare" />);
+    expect(bare).toContain("bg-transparent");
+    expect(bare).not.toContain("bg-(--ok-fill-2)");
+    expect(renderToStaticMarkup(<DatePicker size="2xl" />)).toContain("h-(--ok-control-2xl)");
+  });
+
+  test("the calendar and clear buttons are ghost icon Buttons two rungs below the field", () => {
+    const html = renderToStaticMarkup(<DatePicker size="lg" clearable defaultValue="2026-11-02" />);
+    expect(html).toContain('data-variant="ghost"');
+    expect(html).toContain('data-size="icon-sm"');
+    expect(html).toContain(`aria-label="${en.chooseDate}"`);
+    expect(html).toContain(`aria-label="${en.clearDate}"`);
+  });
+
   test("a range has a start and an end input", () => {
     const html = renderToStaticMarkup(<DatePicker mode="range" />);
     expect(html).toContain(`aria-label="${en.startDate}"`);

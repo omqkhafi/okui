@@ -2,17 +2,23 @@
 // What the size ladders measure on /lab/geometry, read from the page in light and dark, LTR and RTL:
 // the height of every control and badge against its token, where the text sits, the icon boxes, text
 // that is cut off, and the rows of a list. Used by the geometry spec, which asserts it.
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { MODES, openPage } from "./measure";
 
 export const GEOMETRY_PATH = "/lab/geometry";
 
-/** The row token each size of a list reads: only these three sizes have a row. */
+/**
+ * The row token each field size reads: the row ladder has three rungs, so `xs` and `sm` read the first
+ * and `lg` and above the last (`rowSize` in lib/control.ts).
+ */
 export const ROW_TOKENS: Record<string, string> = {
+  xs: "--ok-row-sm",
   sm: "--ok-row-sm",
   md: "--ok-row-md",
   lg: "--ok-row-lg",
+  xl: "--ok-row-lg",
+  "2xl": "--ok-row-lg",
 };
 
 export type Icon = { width: number; height: number; top: number; edge: number };
@@ -32,9 +38,9 @@ export type SampleGeometry = {
   texts: number;
   /** What is cut off, in words; empty when nothing is. */
   clipped: string[];
+  /** The chip in the box, for a sample that holds one: its height, and the space above and below it. */
+  chip: { height: number; expectedHeight: number; above: number; below: number } | null;
 };
-/** The lists that have rows on the row ladder. */
-export type RowKind = "select" | "menu" | "command" | "trigger-menu";
 export type MarkGeometry = {
   /** How far the middle of the check or the dot is from the middle of its row, in px. */
   offCenter: number;
@@ -48,7 +54,8 @@ export type MarkGeometry = {
 export type RowGeometry = {
   mode: string;
   lang: string;
-  kind: RowKind;
+  /** The component whose list is open, as the page names it. */
+  component: string;
   size: string;
   heights: number[];
   expectedHeight: number;
@@ -199,6 +206,18 @@ export function readSamples(mode: string): SampleGeometry[] {
       }
     }
 
+    // A chip is as high as `--ok-chip-<size>` and sits in the middle of its field.
+    const chipEl = sample.dataset.chip ? box.querySelector(sample.dataset.chip) : null;
+    const chipRect = chipEl?.getBoundingClientRect();
+    const chip = chipRect
+      ? {
+          height: chipRect.height,
+          expectedHeight: tokenPx(sample.dataset.chipToken!),
+          above: chipRect.top - rect.top,
+          below: rect.bottom - chipRect.bottom,
+        }
+      : null;
+
     results.push({
       mode,
       lang: sample.dataset.lang!,
@@ -213,6 +232,7 @@ export function readSamples(mode: string): SampleGeometry[] {
       icons,
       texts: texts.length,
       clipped,
+      chip,
     });
   }
   return results;
@@ -220,15 +240,42 @@ export function readSamples(mode: string): SampleGeometry[] {
 
 /**
  * Which rows a list draws, as the page sees them once it is open. A popup is in the top layer, so a
- * Select's options and a Trigger menu's are found there, and a Command, which is in the page, by its
- * own list: its rows are not the options of the others.
+ * Menu's items and a Trigger menu's are found there, and a Command, which is in the page, by its own
+ * list: its rows are not the options of the others. A field not named here draws options.
  */
-const ROW_SELECTORS: Record<RowKind, string> = {
-  select: "[popover] [role=option]",
+const ROW_SELECTORS: Record<string, string> = {
   menu: "[data-slot=menu-content] [role^=menuitem]",
   command: "[data-slot=command-item]",
   "trigger-menu": "[popover] [data-slot=trigger-menu-item]",
 };
+
+/**
+ * Opens the list of one field and returns its rows. A Command is always open. Most fields open with
+ * a press on their button; a field you type in opens by a key: a tag field with ArrowDown, a mention
+ * or Trigger menu field with its trigger character.
+ */
+async function openList(page: Page, list: Locator, component: string) {
+  const own = ROW_SELECTORS[component];
+  const rowsOf = (component === "command" ? list : page)
+    .locator(own ?? "[role=option]")
+    .filter({ visible: true });
+  if (component === "command") {
+    // Open from the start.
+  } else if (component === "mention-input") {
+    await list.locator("[data-slot=token-input-editor]").click();
+    await page.keyboard.type("@");
+  } else if (component === "trigger-menu") {
+    await list.locator("textarea, input").first().click();
+    await page.keyboard.type("@");
+  } else if (component === "tag-input" || component === "select-combobox") {
+    await list.locator("input").first().click();
+    await page.keyboard.press("ArrowDown");
+  } else {
+    await list.locator("[data-slot=select-trigger], button").first().click();
+  }
+  await rowsOf.first().waitFor({ state: "visible", timeout: 5000 });
+  return rowsOf;
+}
 
 /** Opens each list of rows and reads the height of its rows. */
 async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
@@ -237,22 +284,11 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
   for (let index = 0; index < (await lists.count()); index++) {
     const list = lists.nth(index);
     const size = (await list.getAttribute("data-rows"))!;
-    const kind = ((await list.getAttribute("data-rows-kind")) ?? "select") as RowKind;
     const lang = (await list.getAttribute("data-lang"))!;
+    const component = (await list.getAttribute("data-rows-of")) ?? "select";
     const token = ROW_TOKENS[size];
     if (!token) continue;
-    // A Command is always open; the others open from their trigger or, for a Trigger menu, when its
-    // trigger character is typed.
-    if (kind === "trigger-menu") {
-      await list.locator("textarea, input").first().click();
-      await page.keyboard.type("@");
-    } else if (kind !== "command") {
-      await list.locator("[data-slot=select-trigger], button").first().click();
-    }
-    const rowsOf = (kind === "command" ? list : page)
-      .locator(ROW_SELECTORS[kind])
-      .filter({ visible: true });
-    await rowsOf.first().waitFor({ state: "visible", timeout: 5000 });
+    const rowsOf = await openList(page, list, component);
     // The popup grows into place; measure it settled.
     await page.waitForTimeout(350);
     const measured = await rowsOf.evaluateAll((nodes, rowToken) => {
@@ -303,7 +339,7 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
         expectedGap: probe("height", "var(--ok-space-stack-sm)"),
       };
     }, token);
-    rows.push({ mode, lang, kind, size, ...measured });
+    rows.push({ mode, lang, component, size, ...measured });
     await page.keyboard.press("Escape");
     await rowsOf
       .first()

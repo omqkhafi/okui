@@ -4,10 +4,12 @@ import ExampleControlled from "./controlled";
 import ExampleDisabled from "./disabled";
 import ExampleOverview from "./overview";
 import ExampleSimple from "./simple";
+import ExampleSizes from "./sizes";
 
 export const examples = {
   controlled: ExampleControlled,
   disabled: ExampleDisabled,
   overview: ExampleOverview,
   simple: ExampleSimple,
+  sizes: ExampleSizes,
 } as const;

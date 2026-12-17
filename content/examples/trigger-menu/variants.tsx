@@ -13,8 +13,8 @@ const people = [
 ];
 
 // `variant` is set once on the TriggerMenu and draws the field: `soft` is a fill with no edge and
-// `bare` the text alone. The list that opens from it is the same overlay surface in both.
-// `focusRing` adds the soft halo while the field has the keyboard focus.
+// `bare` the text alone. The list that opens is the same for both. `focusRing` adds the soft halo
+// while the field has the keyboard focus.
 export default function TriggerMenuVariantsExample() {
   const outcome = useOutcome(); // @outcome
   return (

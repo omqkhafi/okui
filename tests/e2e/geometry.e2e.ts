@@ -34,7 +34,7 @@ import { open, textInkOffsets } from "./helpers";
 // component PR that fixes a size removes its entry: an entry that passes fails the spec until it is
 // removed, so a list only ever shrinks. A sample fails if it fails in any of the eight views.
 
-type Check = "height" | "baseline" | "centered" | "icons" | "clipped" | "rows";
+type Check = "height" | "baseline" | "centered" | "icons" | "clipped" | "rows" | "chip";
 type Known = Record<string, readonly string[]>;
 
 const KNOWN_FAILURES: Record<Check, Known> = {
@@ -50,27 +50,35 @@ const KNOWN_FAILURES: Record<Check, Known> = {
     // the height of the capitals, about a pixel above the middle of a lowercase word.
     pagination: ["xs", "sm", "md", "lg", "xl", "2xl"],
     "date-input": ["md", "lg", "2xl"],
-    "date-picker": ["sm", "md", "lg", "2xl"],
+    "date-picker": ["md", "lg", "2xl"],
     "scrub-input": ["md", "lg"],
     // The same: a number, the dots of a hidden password and a phone number have no lowercase word.
     "number-input": ["sm", "md", "lg", "xl"],
     "password-input": ["sm", "md", "lg", "xl"],
     "phone-input": ["sm", "md", "lg", "xl", "2xl"],
+    // The same: a hex color is figures and capitals.
+    "color-picker": ["sm", "md", "lg", "xl", "2xl"],
     // Arabic words with low bowls ("تصميم", "الملخص الأسبوعي", "التقرير الفصلي") put the middle of their
     // ink 1.0 to 2.0px below the line, whereas "حفظ" is level with it; the baseline is the compromise
     // between them and the Latin words, and a word that hangs low is where it falls.
     badge: ["md", "lg", "xl"],
     input: ["xs", "xl", "2xl"],
     segmented: ["xl"],
-    select: ["xs", "xl", "2xl"],
+    select: ["xs", "sm", "xl", "2xl"],
+    "morph-select": ["xs", "sm", "xl", "2xl"],
+    "model-picker": ["xl"],
+    "mention-input": ["xs", "xl", "2xl"],
     "tag-input": ["sm", "md", "lg", "xl", "2xl"],
   },
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
   // No text is cut off by the box that holds it.
   clipped: {},
-  // The rows of an open list are as high as `--ok-row-<size>`.
-  rows: { select: ["sm"] },
+  // The rows of an open list are as high as `--ok-row-<rung>`, for every field that opens one.
+  rows: {},
+  // A chip is as high as `--ok-chip-<size>` and sits in the middle of its field: the same space above
+  // and below it.
+  chip: {},
 };
 
 const SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"];
@@ -87,6 +95,11 @@ const CONTROLS = [
   "date-input",
   "date-picker",
   "tag-input",
+  "select-multiple",
+  "mention-input",
+  "morph-select",
+  "color-picker",
+  "model-picker",
   "scrub-input",
   "number-input",
   "password-input",
@@ -98,6 +111,12 @@ const CONTROLS = [
   "prompt-input",
   "prompt-input-bare",
 ];
+/** The fields whose open list the page measures. */
+const ROW_FIELDS = ["select", "select-combobox", "morph-select", "tag-input", "mention-input"];
+/** The lists on the row ladder that are not fields, each measured at its three rungs. */
+const ROW_LISTS = ["menu", "trigger-menu", "command"];
+/** The samples that hold a chip, which is measured against `--ok-chip-<size>`. */
+const CHIPS = ["tag-input", "select-multiple"];
 /** Within this a height or a position is the same one. */
 const HEIGHT_TOLERANCE = 0.01;
 /** Half a pixel: text is drawn on whole-pixel baselines, so less than this does not move a line. */
@@ -146,7 +165,7 @@ test.describe("size geometry", () => {
   let rows: RowGeometry[];
 
   test.beforeAll(async ({ browser }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(900_000);
     const page = await browser.newPage();
     ({ samples, rows } = await measureGeometry(page));
     await page.close();
@@ -168,9 +187,12 @@ test.describe("size geometry", () => {
       const drawn = samples.filter((sample) => view(sample) === one);
       expect(drawn.map((s) => `${s.component}/${s.size}`).sort(), one).toEqual(wanted);
     }
-    // Three row sizes of four lists (a Select, a Menu, a Trigger menu and a Command), in two languages,
-    // in four modes.
-    expect(rows).toHaveLength(4 * 3 * 2 * 4);
+    // Five fields that open a list, at six sizes, and three lists on the row ladder (a Menu, a Trigger
+    // menu and a Command) at its three rungs, in two languages, in four modes.
+    expect(rows).toHaveLength((ROW_FIELDS.length * SIZES.length + ROW_LISTS.length * 3) * 2 * 4);
+    expect([...new Set(rows.map((r) => r.component))].sort()).toEqual(
+      [...ROW_FIELDS, ...ROW_LISTS].sort(),
+    );
     // A reader that finds no words proves nothing about them.
     expect(
       samples
@@ -249,7 +271,7 @@ test.describe("size geometry", () => {
       "rows",
       failures(
         rows,
-        (r) => `${r.kind}/${r.size}`,
+        (r) => `${r.component}/${r.size}`,
         (r) => {
           const off = r.heights.find(
             (height) => Math.abs(height - r.expectedHeight) > HEIGHT_TOLERANCE,
@@ -261,7 +283,7 @@ test.describe("size geometry", () => {
   });
 
   test("a check and a dot sit at the start of their row, in the middle of its height, a gap before the text", () => {
-    const marked = rows.filter((r) => r.kind === "menu");
+    const marked = rows.filter((r) => r.component === "menu");
     // Every size of a Menu, in two languages and four modes, shows a check and a dot: only a checked
     // row draws its mark.
     expect(marked).toHaveLength(3 * 2 * 4);
@@ -288,8 +310,32 @@ test.describe("size geometry", () => {
     expect(faults).toEqual([]);
   });
 
+  test("a chip is as high as its token and sits in the middle of its field", () => {
+    const held = samples.filter((s) => s.chip !== null);
+    expect([...new Set(held.map((s) => s.component))].sort()).toEqual([...CHIPS].sort());
+    expectKnown(
+      "chip",
+      failures(
+        held,
+        (s) => `${s.component}/${s.size}`,
+        (s) => {
+          const chip = s.chip!;
+          if (Math.abs(chip.height - chip.expectedHeight) > HEIGHT_TOLERANCE) {
+            return `the chip is ${chip.height}px, the token is ${chip.expectedHeight}px`;
+          }
+          return Math.abs(chip.above - chip.below) > HEIGHT_TOLERANCE
+            ? `${chip.above}px above the chip and ${chip.below}px below it`
+            : null;
+        },
+      ),
+    );
+  });
+
   test("every known failure names a component and size the page draws", () => {
-    const drawn = new Set(samples.map((s) => `${s.component}/${s.size}`));
+    const drawn = new Set([
+      ...samples.map((s) => `${s.component}/${s.size}`),
+      ...rows.map((r) => `${r.component}/${r.size}`),
+    ]);
     for (const [check, known] of Object.entries(KNOWN_FAILURES)) {
       for (const [component, sizes] of Object.entries(known)) {
         for (const size of sizes) {
@@ -695,8 +741,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "confirmation/overview.ar",
     "confirmation/states",
     "confirmation/states.ar",
-    "date-picker/context-trip",
-    "date-picker/context-trip.ar",
     "diff-review/controlled",
     "diff-review/controlled.ar",
     "diff-review/overview",

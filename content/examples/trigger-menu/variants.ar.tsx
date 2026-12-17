@@ -12,9 +12,9 @@ const people = [
   { value: "abdullah", label: "عبدالله الحربي" },
 ];
 
-// `variant` تُضبط مرة واحدة على TriggerMenu وترسم الحقل: `soft` تعبئة بلا حدّ، و`bare` النص
-// وحده. والقائمة التي تنفتح منه هي سطح التراكب نفسه في الحالتين. و`focusRing` تضيف الهالة
-// الناعمة والحقل في تركيز لوحة المفاتيح.
+// `variant` is set once on the TriggerMenu and draws the field: `soft` is a fill with no edge and
+// `bare` the text alone. The list that opens is the same for both. `focusRing` adds the soft halo
+// while the field has the keyboard focus.
 export default function TriggerMenuVariantsExample() {
   const outcome = useOutcome(); // @outcome
   return (

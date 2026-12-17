@@ -34,11 +34,19 @@ import {
   type TriggerDefinition,
   type TriggerMenuController,
 } from "@/components/okui/trigger-menu";
-import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { CONTROL_SURFACE, fieldFocus } from "@/lib/okui/control";
+import {
+  CHIP_BOX,
+  CHIP_REMOVE_BOX,
+  chipSize,
+  controlSize,
+  FIELD_BOX,
+  fieldFocus,
+  fieldStep,
+} from "@/lib/okui/control";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { fieldLook } from "@/lib/okui/look-maps";
+import { TONE as RECIPE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
@@ -224,52 +232,68 @@ const tokensIn = (value: TokenInputValue): Token[] =>
 // Looks.
 // ---------------------------------------------------------------------------------------------
 
-// The three looks of every field, on an element that is not a text control: the box is the
-// element, and a mention is a part of its content.
-const VARIANT: Record<FieldVariant, string> = fieldLook({
-  soft: "not-data-empty:bg-muted",
-  bare: "not-data-empty:bg-transparent [&:is([aria-invalid=true],[data-invalid])]:text-destructive",
-});
+// The field is an element that is not a text control: the box is the element (`FIELD_BOX`, the two
+// flat looks of every field), and a mention is a part of its content.
+//
+// Component tokens (rule 13), set on the field and read by the mentions inside it, written in full so
+// Tailwind finds each class:
+//   --ok-mention-input-chip   the height of a mention: one line of the chip text, a step under the
+//                             field's, so it sits inside a line without making it taller
+//   --ok-mention-input-tone   the role color of a mention's tone, which its selection mark and its
+//                             dashed mark (a mention that did not resolve) are drawn in
+const CHIP_LINE: Record<Size, string> = {
+  xs: "[--ok-mention-input-chip:calc(var(--ok-chip-xs-text)*var(--ok-chip-xs-leading))]",
+  sm: "[--ok-mention-input-chip:calc(var(--ok-chip-sm-text)*var(--ok-chip-sm-leading))]",
+  default: "[--ok-mention-input-chip:calc(var(--ok-chip-md-text)*var(--ok-chip-md-leading))]",
+  lg: "[--ok-mention-input-chip:calc(var(--ok-chip-lg-text)*var(--ok-chip-lg-leading))]",
+  xl: "[--ok-mention-input-chip:calc(var(--ok-chip-xl-text)*var(--ok-chip-xl-leading))]",
+  "2xl": "[--ok-mention-input-chip:calc(var(--ok-chip-2xl-text)*var(--ok-chip-2xl-leading))]",
+};
 
-// Several lines: the minimum grows with the size as a Textarea's does, from `--ok-textarea-min`.
+// Several lines: the minimum grows with the size as a Textarea's does, from `--ok-textarea-min`, and
+// the top and bottom padding lines the first line up with the one of a one-line field. Where the text
+// is below 16px it is 16px on a narrow screen, so a phone does not zoom in when the field is focused.
 const AREA_SIZE: Record<Size, string> = {
-  xs: "min-h-[calc(var(--ok-textarea-min)*0.75)] rounded-(--ok-radius-control-xs) px-2 py-1 md:text-xs",
-  sm: "min-h-[calc(var(--ok-textarea-min)*0.875)] rounded-(--ok-radius-control-sm)",
-  default: "min-h-(--ok-textarea-min)",
-  lg: "min-h-[calc(var(--ok-textarea-min)*1.25)] rounded-(--ok-radius-control-lg)",
-  xl: "min-h-[calc(var(--ok-textarea-min)*1.5)] rounded-(--ok-radius-control-xl) px-3 md:text-base",
-  "2xl":
-    "min-h-[calc(var(--ok-textarea-min)*1.75)] rounded-(--ok-radius-control-2xl) px-3.5 text-lg md:text-lg",
+  xs: "min-h-[calc(var(--ok-textarea-min)*0.75)] py-1 max-md:text-base",
+  sm: "min-h-[calc(var(--ok-textarea-min)*0.875)] py-1 max-md:text-base",
+  default: "min-h-(--ok-textarea-min) py-1.5 max-md:text-base",
+  lg: "min-h-[calc(var(--ok-textarea-min)*1.25)] py-2 max-md:text-base",
+  xl: "min-h-[calc(var(--ok-textarea-min)*1.5)] py-2",
+  "2xl": "min-h-[calc(var(--ok-textarea-min)*1.75)] py-2.5",
 };
 
-// One line: the height token of the size, as an Input has.
+// One line: the height of the size, and a line as high as the box, so the text sits in the middle of
+// it as it does in an Input. The Arabic line height is the same (`ok-text` reads it from
+// `--ok-step-leading-ar`), so the box is the height of its token in both scripts.
 const LINE_SIZE: Record<Size, string> = {
-  xs: "h-(--ok-control-xs) rounded-(--ok-radius-control-xs) px-2 py-0 leading-[calc(var(--ok-control-xs)-2px)] md:text-xs",
-  sm: "h-(--ok-control-sm) rounded-(--ok-radius-control-sm) py-0 leading-[calc(var(--ok-control-sm)-2px)]",
-  default: "h-8 py-0 leading-[1.875rem]",
-  lg: "h-9 rounded-(--ok-radius-control-lg) py-0 leading-[2.125rem]",
-  xl: "h-10 rounded-(--ok-radius-control-xl) px-3 py-0 leading-[2.375rem] md:text-base",
-  "2xl": "h-12 rounded-(--ok-radius-control-2xl) px-3.5 py-0 text-lg leading-[2.875rem] md:text-lg",
+  xs: "h-(--ok-control-xs) leading-(--ok-control-xs) [--ok-step-leading-ar:var(--ok-control-xs)] max-md:text-base",
+  sm: "h-(--ok-control-sm) leading-(--ok-control-sm) [--ok-step-leading-ar:var(--ok-control-sm)] max-md:text-base",
+  default:
+    "h-(--ok-control-md) leading-(--ok-control-md) [--ok-step-leading-ar:var(--ok-control-md)] max-md:text-base",
+  lg: "h-(--ok-control-lg) leading-(--ok-control-lg) [--ok-step-leading-ar:var(--ok-control-lg)] max-md:text-base",
+  xl: "h-(--ok-control-xl) leading-(--ok-control-xl) [--ok-step-leading-ar:var(--ok-control-xl)]",
+  "2xl":
+    "h-(--ok-control-2xl) leading-(--ok-control-2xl) [--ok-step-leading-ar:var(--ok-control-2xl)]",
 };
 
-// A mention is a wash of its tone with the tone mixed into the text, as a soft Badge is, so the
-// text keeps its contrast in both modes. The radius is the badge's.
+// A mention is a soft fill of its tone with the tone as ink, the recipe every status uses (lib/tone.ts),
+// so it keeps its contrast in both modes. It sits in the text: as high as one line of its own text
+// (so it never makes the line taller), its corners the field's less the room around it. Selected, it
+// steps one fill deeper and takes an outline in its tone; one that did not resolve has a dashed one.
 const CHIP = [
-  "mx-px inline-flex max-w-full items-center gap-1 align-baseline [unicode-bidi:isolate]",
-  "rounded-(--ok-radius-badge) border border-transparent px-1.5 text-[0.9em] leading-[1.4] font-medium whitespace-nowrap",
-  "[--ok-chip-ink:color-mix(in_oklab,var(--ok-chip-tone)_80%,var(--foreground))]",
-  "bg-[color-mix(in_oklab,var(--ok-chip-tone)_14%,var(--background))] text-(color:--ok-chip-ink)",
-  "transition-[background-color,box-shadow] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
-  "data-selected:bg-[color-mix(in_oklab,var(--ok-chip-tone)_28%,var(--background))] data-selected:ring-2 data-selected:ring-(--ok-chip-tone)",
-  "data-pending:opacity-60 data-unresolved:border-dashed data-unresolved:border-(--ok-chip-tone)",
+  "mx-px inline-flex h-(--ok-mention-input-chip) max-w-full items-center gap-1 align-baseline [unicode-bidi:isolate]",
+  "px-1.5 font-medium whitespace-nowrap",
+  "transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
+  "data-selected:bg-(--ok-fill-3) data-selected:outline-2 data-selected:outline-solid data-selected:outline-(--ok-mention-input-tone)",
+  "data-pending:opacity-(--ok-disabled-opacity) data-unresolved:outline-1 data-unresolved:-outline-offset-1 data-unresolved:outline-dashed data-unresolved:outline-(--ok-mention-input-tone)",
 ].join(" ");
 
 const TONE: Record<Tone, string> = {
-  neutral: "[--ok-chip-tone:var(--foreground)]",
-  info: "[--ok-chip-tone:var(--info)]",
-  success: "[--ok-chip-tone:var(--success)]",
-  warning: "[--ok-chip-tone:var(--warning)]",
-  danger: "[--ok-chip-tone:var(--danger)]",
+  neutral: `${RECIPE.neutral.soft} [--ok-mention-input-tone:var(--foreground)]`,
+  info: `${RECIPE.info.soft} [--ok-mention-input-tone:var(--info)]`,
+  success: `${RECIPE.success.soft} [--ok-mention-input-tone:var(--success)]`,
+  warning: `${RECIPE.warning.soft} [--ok-mention-input-tone:var(--warning)]`,
+  danger: `${RECIPE.destructive.soft} [--ok-mention-input-tone:var(--danger)]`,
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -319,8 +343,8 @@ type MentionInputProps = Omit<
   placeholder?: string;
   /** The height of the field and of the rows of its lists. `default` unless set. */
   size?: Size;
-  /** The look: an edge and a light fill, a fill with no edge, or no box at all. */
-  variant?: FieldVariant;
+  /** The look: `soft` (default), a fill with no edge, or `bare`, no box at all. */
+  variant?: FlatVariant;
   /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -332,8 +356,6 @@ type MentionInputProps = Omit<
   minRows?: number;
   /** The lines it grows to before it scrolls. */
   maxRows?: number;
-  /** The look of a trigger menu's list. Taken from `variant` when omitted. */
-  listVariant?: FieldVariant;
   className?: string;
   id?: string;
   "aria-label"?: string;
@@ -375,7 +397,6 @@ function MentionInput({
   fullWidth = false,
   minRows,
   maxRows,
-  listVariant,
   className,
   id,
   tokenDeletion,
@@ -390,7 +411,10 @@ function MentionInput({
   ...props
 }: MentionInputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const step = fieldStep(size);
+  const { px, text } = controlSize(step);
+  const chip = chipSize(step);
   const [ownController] = React.useState(createTokenInputController);
   const input = controller ?? ownController;
   const [ownMenu] = React.useState(createTriggerMenuController);
@@ -547,7 +571,7 @@ function MentionInput({
         const trigger = triggerOf(token.type);
         return (
           <TokenInputToken
-            className={cn(CHIP, TONE[trigger?.tone ?? "info"])}
+            className={cn(CHIP, CHIP_BOX, chip.text, TONE[trigger?.tone ?? "info"])}
             data-trigger={trigger?.char ?? NO_TRIGGER}
           >
             <span className="min-w-0 truncate">
@@ -555,7 +579,12 @@ function MentionInput({
               {token.label}
             </span>
             {removable ? (
-              <TokenInputTokenRemove className="-me-1 inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-(--ok-radius-full) opacity-70 hover:bg-(--ok-chip-tone)/20 hover:opacity-100 data-disabled:hidden data-readonly:hidden">
+              <TokenInputTokenRemove
+                className={cn(
+                  "ok-hover -me-1 inline-flex size-[calc(var(--ok-mention-input-chip)-var(--ok-chip-edge)*2)] shrink-0 cursor-pointer items-center justify-center data-disabled:hidden data-readonly:hidden",
+                  CHIP_REMOVE_BOX,
+                )}
+              >
                 <Icon icon={CloseIcon} className="size-2.5" />
               </TokenInputTokenRemove>
             ) : null}
@@ -575,24 +604,25 @@ function MentionInput({
         data-slot="mention-input"
         style={style}
         className={cn(
-          CONTROL_SURFACE,
-          "block min-w-0 px-2.5 py-1.5 text-base outline-none md:text-sm",
+          FIELD_BOX[variant],
+          "block min-w-0 outline-none",
           "data-empty:[direction:inherit] data-empty:before:pointer-events-none data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)]",
-          "not-data-empty:bg-input/50 data-readonly:cursor-default",
+          "data-readonly:cursor-default",
           fullWidth ? "w-full" : "w-80",
+          text,
+          CHIP_LINE[size],
           multiline
             ? "max-h-(--ok-textarea-max) overflow-y-auto break-words whitespace-pre-wrap"
             : "overflow-x-auto overflow-y-hidden whitespace-nowrap [scrollbar-width:none]",
           multiline ? AREA_SIZE[size] : LINE_SIZE[size],
-          VARIANT[variant],
+          // `bare` has no box and no side padding; with the halo, `FIELD_FOCUS` gives it a box to draw on.
+          variant === "soft" && px,
           fieldFocus("self", variant, { focusRing, focusLine }),
           className,
         )}
       />
       <TriggerMenu
         triggers={items as unknown as TriggerDefinition[]}
-        variant={listVariant ?? variant}
-        focusRing={focusRing}
         size={size}
         controller={menu}
         autoHighlight={multiline}
@@ -623,7 +653,7 @@ function MentionRow({ option }: { option: Row }) {
       label={option.label}
       keywords={option.keywords}
       disabled={option.disabled}
-      className="py-1"
+      className={option.description ? "py-1" : undefined}
     >
       {option.icon ? (
         <TriggerMenuItemIcon>
@@ -640,7 +670,9 @@ function MentionRow({ option }: { option: Row }) {
       <span className="flex min-w-0 flex-col">
         <span className="truncate">{option.label}</span>
         {option.description ? (
-          <span className="truncate text-xs text-muted-foreground">{option.description}</span>
+          <span className={cn("truncate text-muted-foreground", controlSize("xs").text)}>
+            {option.description}
+          </span>
         ) : null}
       </span>
       {option.taken ? <TriggerMenuItemHint>{messages.mentionAdded}</TriggerMenuItemHint> : null}

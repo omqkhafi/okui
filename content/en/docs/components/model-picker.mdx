@@ -45,25 +45,6 @@ import { ModelPicker } from "@/components/okui/model-picker";
 />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop                                        | Type                              | Default     | Description                                                                        |
-| ------------------------------------------- | --------------------------------- | ----------- | ---------------------------------------------------------------------------------- |
-| `models`                                    | `ModelOption[]`                   | required    | The models. A model is `{ id, name, provider, description?, badges?, disabled? }`. |
-| `value`, `defaultValue`, `onValueChange`    | `string`, `(id, model) => void`   | none        | The id of the chosen model. With none chosen the button asks to choose.            |
-| `efforts`                                   | `(string \| { value, label? })[]` | none        | The effort levels. Without them the control is not drawn.                          |
-| `effort`, `defaultEffort`, `onEffortChange` | `string`, `(effort) => void`      | first level | The chosen level.                                                                  |
-| `disabled`                                  | `boolean`                         | `false`     | Turns the button off, such as while a reply is being written.                      |
-| `align`                                     | `"start" \| "end"`                | `"start"`   | Which edge of the button the panel lines up with.                                  |
-
-</PropsTable>
-
-A level given as a string is written in the page's language when it is `minimal`, `low`, `medium`, `high` or `max`; any other string is written as it is, and `{ value, label }` says it in your own words.
-
 ## Overview {/* #overview */}
 
 Search, pick a model from its group, and set how hard it thinks. The model unavailable on this plan is listed and cannot be chosen.
@@ -75,6 +56,12 @@ Search, pick a model from its group, and set how hard it thinks. The model unava
 Leave out `efforts` for models that have no levels, and the panel is only the search and the list.
 
 <ComponentPreview name="model-picker/simple" />
+
+## Sizes {/* #sizes */}
+
+`size` takes the sizes of a field, `xs` to `2xl`, and the button is level with a Button of that size. The default is `sm`, 28px. The rows of the list follow it: 28px for `xs` and `sm`, 32px for `default`, 36px for `lg` and above.
+
+<ComponentPreview name="model-picker/sizes" />
 
 ## While it answers {/* #disabled */}
 
@@ -90,7 +77,7 @@ Leave out `efforts` for models that have no levels, and the panel is only the se
 
 ## Accessibility {/* #accessibility */}
 
-- The button is named "Model: Atlas Fast", with the model's name read once. The panel is a popover: it opens by a press, Enter or Space, closes with Escape, and focus returns to the button.
+- The button is named "Model: Atlas Fast", with the model's name read once (its label replaces its text for a screen reader). The panel is a popover: it opens by a press, Enter or Space, closes with Escape, and focus returns to the button.
 - Focus goes to the search. The arrow keys move through the models, Home and End jump, and Enter chooses; focus stays in the search while the highlight moves.
 - Groups are named by their provider. The model in use is said as "(Selected)" after its name, and a check mark is only decoration.
 - Effort is a radio group with a name: one stop, arrow keys to change it.
@@ -99,6 +86,28 @@ Leave out `efforts` for models that have no levels, and the panel is only the se
 ## RTL {/* #rtl */}
 
 The button, the panel and the effort control flip with the page, and the arrow keys of the effort control swap. Names and descriptions follow the direction of their own text; badges are short words written as you give them.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                        | Type                                                 | Default     | Description                                                                                                                                                                               |
+| ------------------------------------------- | ---------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `models`                                    | `ModelOption[]`                                      | required    | The models. A model is `{ id, name, provider, description?, badges?, disabled? }`.                                                                                                        |
+| `value`, `defaultValue`, `onValueChange`    | `string`, `(id, model) => void`                      | none        | The id of the chosen model. With none chosen the button asks to choose.                                                                                                                   |
+| `efforts`                                   | `(string \| { value, label? })[]`                    | none        | The effort levels. Without them the control is not drawn.                                                                                                                                 |
+| `effort`, `defaultEffort`, `onEffortChange` | `string`, `(effort) => void`                         | first level | The chosen level.                                                                                                                                                                         |
+| `size`                                      | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"sm"`      | The height of the button, from the control tokens, level with a Button of that size. The rows of the list follow it: 28px for `xs` and `sm`, 32px for `default`, 36px for `lg` and above. |
+| `disabled`                                  | `boolean`                                            | `false`     | Turns the button off, such as while a reply is being written.                                                                                                                             |
+| `align`                                     | `"start" \| "end"`                                   | `"start"`   | Which edge of the button the panel lines up with.                                                                                                                                         |
+
+</PropsTable>
+
+The panel is the overlay surface of a Popover. Its rows sit on the row ladder, round by what is left of the panel's corner, and the model in use steps one fill deeper with its name at weight 500 and a check mark beside it, never an inverted row. The effort control sits on the panel under a divider, with no box of its own. The component declares no CSS variables: its button is a Button, which sets its own `--ok-button-*` handles from `size`.
+
+A level given as a string is written in the page's language when it is `minimal`, `low`, `medium`, `high` or `max`; any other string is written as it is, and `{ value, label }` says it in your own words.
 
 ## FAQ {/* #faq */}
 

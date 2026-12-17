@@ -170,19 +170,38 @@ describe("ColorPicker", () => {
     expect(html({ disabled: true })).toContain("data-disabled");
   });
 
-  test("the swatch and the popup follow the variant, as a Select does", () => {
-    const outline = html({ popover: true, label: "Accent", variant: "outline" });
+  test("the swatch is a field of the bundle: a fill step when soft, no box when bare", () => {
     const soft = html({ popover: true, label: "Accent", variant: "soft" });
     const bare = html({ popover: true, label: "Accent", variant: "bare" });
-    expect(soft).toContain("bg-muted");
-    expect(soft).not.toBe(outline);
-    expect(bare).not.toBe(outline);
+    expect(soft).toContain("bg-(--ok-fill-2)");
+    expect(soft).toContain("min-h-(--ok-control-md)");
+    expect(bare).not.toContain("bg-(--ok-fill-2)");
+    expect(bare).toContain("bg-transparent");
+    // The swatch is a chip of the trigger's size, and the hex is the control's text.
+    expect(soft).toContain("size-(--ok-chip-md)");
+    expect(soft).toContain("text-(length:--ok-control-md-text)");
+  });
+
+  test("the trigger follows the size of a control, from xs to 2xl", () => {
+    for (const [size, token] of [
+      ["xs", "xs"],
+      ["sm", "sm"],
+      ["default", "md"],
+      ["lg", "lg"],
+      ["xl", "xl"],
+      ["2xl", "2xl"],
+    ] as const) {
+      const out = html({ popover: true, size, defaultValue: "#3b82f6" });
+      expect(out).toContain(`min-h-(--ok-control-${token})`);
+      expect(out).toContain(`size-(--ok-chip-${token})`);
+    }
+  });
+
+  test("the popup is the overlay surface and the picker takes no look or depth of its own", () => {
     // The popup itself only exists while open, so its source is what is checked.
     const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
-    expect(source).toMatch(/POPUP_LOOK_FLAT\[variant\]/);
-    expect(readFileSync("registry/okui/lib/look-maps.ts", "utf8")).toMatch(
-      /POPUP_LOOK_FLAT[^=]+= \{[^}]*soft: `border-transparent \$\{FLOATING_FILL\}`/,
-    );
+    expect(source).toMatch(/LIST_SURFACE/);
+    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE|useFieldLook|depth|HEAD_EDGE|TRIGGER_VARIANT/);
   });
 
   test("every radius comes from the theme's tokens, so the shape setting reaches all of them", () => {
@@ -196,15 +215,17 @@ describe("ColorPicker", () => {
   });
 
   test("the size sets the tokens of the width and the area", () => {
-    expect(html({ size: "sm" })).toContain("--ok-cp-width:16rem");
-    expect(html({ size: "lg" })).toContain("--ok-cp-area:13rem");
+    expect(html({ size: "sm" })).toContain("--ok-color-picker-width:16rem");
+    expect(html({ size: "xs" })).toContain("--ok-color-picker-width:16rem");
+    expect(html({ size: "lg" })).toContain("--ok-color-picker-area:13rem");
+    expect(html({ size: "2xl" })).toContain("--ok-color-picker-area:13rem");
   });
 
   test("the fields take variant and focusRing like every field", () => {
-    const outline = html({ channels: true });
+    const soft = html({ channels: true });
     expect(html({ channels: true, variant: "soft" })).toContain("bg-(--ok-fill-2)");
-    expect(html({ channels: true, variant: "bare" })).not.toBe(outline);
-    expect(html({ channels: true, focusRing: true })).not.toBe(outline);
+    expect(html({ channels: true, variant: "bare" })).not.toBe(soft);
+    expect(html({ channels: true, focusRing: true })).not.toBe(soft);
   });
 
   test("every message exists in both languages", () => {

@@ -47,13 +47,15 @@ Trigger Menu is built on the UI SDK Trigger Menu. The exports are `TriggerMenu`,
 
 A Trigger Menu draws the field, the status line and the list for you when you leave them out. Put the parts directly inside the `TriggerMenu`, not inside a wrapper of your own, so it can see which ones you gave it.
 
-## Anatomy {/* #anatomy */}
+## Examples {/* #examples */}
+
+### Anatomy {/* #anatomy */}
 
 A field and the people that `@` lists. Type `@` and a name, move with the arrow keys, and press Enter or Tab: the trigger and what followed it are replaced by the name and a space, and the caret stays after it. Escape closes the list and keeps the text.
 
 <ComponentPreview name="trigger-menu/basic" />
 
-## Triggers {/* #triggers */}
+### Triggers {/* #triggers */}
 
 A trigger is a `char` and its `items`. One field can have several: people after `@`, commands after `/` and channels after `#`. A trigger mid-word does not open, and neither does one followed by a space. `boundary: "start"` makes a trigger match only at the start of the text, so a leading space escapes a command. Pasting a trigger opens the list, and focusing a field that already holds a match does not.
 
@@ -61,109 +63,109 @@ A trigger is a `char` and its `items`. One field can have several: people after 
 
 <ComponentPreview name="trigger-menu/triggers" />
 
-## Suggestions {/* #suggestions */}
+### Suggestions {/* #suggestions */}
 
-### As data {/* #data */}
+#### As data {/* #data */}
 
 Give `items` as strings, objects, groups and separators. Each object has a `value` and a `label`, and may have `keywords` (more words that match), `disabled`, `icon`, `mirror` and `hint`. The rows, the groups and the separators are drawn for you.
 
 <ComponentPreview name="trigger-menu/data" />
 
-### Composed {/* #composed */}
+#### Composed {/* #composed */}
 
 Compose the `TriggerMenuItem`s yourself when a row needs more than text. `label` is what is matched and inserted. A disabled item stays in the list and can be highlighted, but not chosen. `spaces`, `pattern` and `maxLength` decide what a query may hold, `insert` decides what replaces it, and an item's own `onSelect` runs first and can insert something else with `details.insert()`.
 
 <ComponentPreview name="trigger-menu/custom-items" />
 
-### Icons {/* #icons */}
+#### Icons {/* #icons */}
 
 Put an icon in a `TriggerMenuItemIcon` before the text. Screen readers skip it, and filtering and the inserted text ignore it, so an icon never joins a name. An icon that points a way takes `mirror`, so it flips in right-to-left text. An item with only an icon needs an `aria-label`.
 
 <ComponentPreview name="trigger-menu/icons" />
 
-### Nothing found {/* #empty */}
+#### Nothing found {/* #empty */}
 
 Without a `TriggerMenuEmpty` the list closes while nothing matches, and opens again when typing on or deleting back matches. With one, it stays open and says so.
 
 <ComponentPreview name="trigger-menu/empty" />
 
-### Loading {/* #async */}
+#### Loading {/* #async */}
 
 While a loader runs, the list is `aria-busy` and fades, and the last results stay until the next ones land. `TriggerMenuStatus` and `TriggerMenuEmpty` both know `loading`, so they can say so. Put a `visible` status at the top of the content to show it.
 
 <ComponentPreview name="trigger-menu/async" />
 
-### Searching Arabic {/* #filter */}
+#### Searching Arabic {/* #filter */}
 
 A trigger narrows its data items the way a [Command](/docs/components/command#arabic) does. It ignores case, accents, diacritics and tatweel, treats every alef and hamza as one letter, ta marbuta as heh and alef maqsura as yeh, so a name typed without the hamza finds the name written with it. `"contains"`, `"startsWith"` and a function of your own are choices on the trigger.
 
 <ComponentPreview name="trigger-menu/filter" />
 
-## Commands {/* #commands */}
+### Commands {/* #commands */}
 
 An item with `arguments` asks for each one in order once it is chosen. `TriggerMenuHint` shows what is left at the caret, Tab accepts the highlighted suggestion and moves to the next argument, Enter finishes once only optional arguments remain, and Backspace past an argument's start goes back. An argument without `items` is free text. `after: "submit"` sends the form once the item is inserted, and `onSelect` receives the arguments.
 
 <ComponentPreview name="trigger-menu/commands" />
 
-### Continuing {/* #continue */}
+#### Continuing {/* #continue */}
 
 `after: "continue"` keeps the list open after an item is chosen and lists the same trigger's items for the text typed next. Use it to build a path, or a name in parts, one choice at a time.
 
 <ComponentPreview name="trigger-menu/continue" />
 
-## One line {/* #single-line */}
+### One line {/* #single-line */}
 
 `multiline={false}` makes the field an Input. Enter often submits a form in one line, so `autoHighlight={false}` makes Enter choose only once an arrow key has highlighted an item, and `loop={false}` stops the arrows at the ends of the list.
 
 <ComponentPreview name="trigger-menu/single-line" />
 
-## Looks {/* #looks */}
+### Looks {/* #looks */}
 
-### Variants {/* #variants */}
+#### Variants and the focus ring {/* #variants */}
 
-`variant` is on the `TriggerMenu` and draws the field: `soft` is a fill with no edge, and `bare` the text alone, for a container of your own. The list is the same in both: the overlay level, the float fill under one large shadow, with no look of its own to choose. `focusRing` adds the soft halo while the field has the keyboard focus.
+`variant` and `focusRing` are on the `TriggerMenu` and draw the field, as on every field: `soft` (the default) is a fill with no edge, and `bare` is the text alone, for a container of your own. The list has no look of its own: it is the overlay surface of a Popover whatever the variant. A `FieldLookProvider` sets them for a whole tree.
 
 <ComponentPreview name="trigger-menu/variants" />
 
-### Sizes {/* #sizes */}
+#### Sizes {/* #sizes */}
 
-`size` gives the field its height and the rows of the list theirs, with their text, from `xs` to `2xl`. The rows take the row ladder: `xs` a 28px row, `sm` and `default` a 32px row, `lg` and up a 36px row.
+`size` gives the field its height and the rows of the list theirs, with their text, from `xs` to `2xl`. The rows are the rungs of the row ladder: 28px for `xs` and `sm`, 32px for `default`, 36px from `lg`. A row that holds more than one line grows with its content.
 
 <ComponentPreview name="trigger-menu/sizes" />
 
-## Position {/* #positioning */}
+### Position {/* #positioning */}
 
 The list opens below the caret and flips to stay on screen, keeping `collisionPadding` from the edges. `side`, `align`, `sideOffset` and `alignOffset` place it, `anchor` positions it against another element, such as the whole field, and `keepMounted` keeps it in the page while closed. `align="start"` follows the reading direction.
 
 <ComponentPreview name="trigger-menu/positioning" />
 
-## Controlling it {/* #controlled */}
+### Controlling it {/* #controlled */}
 
-### Controlled {/* #controlled-state */}
+#### Controlled {/* #controlled-state */}
 
 Pass `open` and update it in `onOpenChange` to own the state of the list. The details say why it changed. `onQueryChange` reports the text after the trigger and the argument being typed. Escape dismisses a match, and `shortcut` reopens it with the caret in it: Control+Space by default.
 
 <ComponentPreview name="trigger-menu/controlled" />
 
-### A controller {/* #controller */}
+#### A controller {/* #controller */}
 
 `createTriggerMenuController()` returns an object you pass as `controller`. `open({ trigger })` types the trigger at the caret and returns a promise that resolves once the list closes, `insert()` puts text at the caret, `getMatch()` and `getQuery()` read the current match, and `close()`, `setOpen()`, `isOpen()` and `focus()` do what they say. A button that drives it must not take the field's focus: stop its `mousedown`.
 
 <ComponentPreview name="trigger-menu/controller" />
 
-### Refusing a dismissal {/* #dismiss */}
+#### Refusing a dismissal {/* #dismiss */}
 
 `dismissible={false}` stops Escape and a press outside from closing the list, and `onDismissAttempt` reports the refused one. A choice, a deleted trigger and the caret leaving the match still end it.
 
 <ComponentPreview name="trigger-menu/dismiss" />
 
-### Any editor {/* #editor */}
+#### Any editor {/* #editor */}
 
 `editor` connects the list to a field you render yourself, or to another editor. `textFieldAdapter()` makes an adapter for a textarea or an input. An adapter for another editor reads its text and selection, measures a rectangle at an offset and replaces a range as one undo step. Choosing an item keeps the native field's undo history, so Command+Z or Control+Z brings the query back.
 
 <ComponentPreview name="trigger-menu/editor" />
 
-## Motion {/* #motion */}
+### Motion {/* #motion */}
 
 The list scales from `--ok-popup-scale` toward the caret, slides a few pixels from the side it landed on and fades over `--ok-dur-menu`. Under reduced motion only the fade is left. Fading while a loader runs is a transition on opacity.
 
@@ -176,7 +178,7 @@ It does not turn into a bottom sheet on touch screens, as a [Menu](/docs/compone
 - Counts and loading are said through the status line, a polite region, never through the field, so a typed character keeps being echoed. A Trigger Menu draws a hidden one when you leave it out; keep it.
 - Give the field a visible label, a Field label or an `aria-label`. In development an unnamed one logs a warning.
 - Disabled items can be highlighted, as the listbox pattern asks, but not chosen. The arrow keys do not skip them.
-- The text of the list meets contrast in both modes, the highlighted row is told by one step of fill, and under more contrast the list has an edge in the strong border color.
+- The text of the list and the highlight meet contrast in both modes, and under more contrast the list draws its edge.
 
 ### Keyboard {/* #keyboard */}
 
@@ -216,9 +218,9 @@ It does not turn into a bottom sheet on touch screens, as a [Menu](/docs/compone
 | `controller`           | `TriggerMenuController`                              | none           | Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`.                                                                                                               |
 | `editor`               | `TextEditorAdapter`                                  | none           | The editor to read and write, for a field that is not a `TriggerMenuInput`. See [Any editor](#editor).                                                                                                  |
 | `pendingAnnouncement`  | `string`                                             | built in       | What screen readers hear once an `onSelect` promise has been pending for a second. "Still working" in the page's language.                                                                              |
-| `variant`              | `"soft" \| "bare"`                                   | `"soft"`       | The look of the field: a fill, or the text alone for a container of your own. The list is the overlay level in both.                                                                                    |
-| `focusRing`            | `boolean`                                            | `false`        | Draws the soft halo while the field has the keyboard focus.                                                                                                                                             |
-| `size`                 | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | The height of the field, and of the rows of the list with their text: `xs` is a 28px row, `sm` and `default` a 32px row, and `lg` and up a 36px row.                                                    |
+| `variant`              | `"soft" \| "bare"`                                   | `"soft"`       | The look of the field: a fill with no edge, or no box. The list is the same either way. A `FieldLookProvider` sets it for a whole tree.                                                                 |
+| `focusRing`            | `boolean`                                            | `false`        | Draws the soft halo while the field has the keyboard focus. A `FieldLookProvider` sets it too.                                                                                                          |
+| `size`                 | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`    | The height of the field, and the rung of the row ladder of the list's rows (28, 32 or 36px) with their text.                                                                                            |
 | `container`            | `Element`                                            | none           | Renders the list into this element instead of in place.                                                                                                                                                 |
 
 </PropsTable>
@@ -262,18 +264,12 @@ An item as data has `value`, `label`, `keywords`, `disabled`, `after` and `argum
 
 ### Styling {/* #api-styling */}
 
-The content has `data-slot="trigger-menu-content"`, `data-open`, `data-side`, `data-align` and `data-trigger` (the trigger of the current match, so the commands can look different from the people). The list has `data-has-icons` while any item holds an icon, and `aria-busy` while a loader runs. An item has `data-highlighted`, `data-disabled` and `data-has-icon`. The content is the overlay level, as a menu and a popover are: the float fill, the surface radius, one large shadow and, in dark, a light edge. Every row rounds to that radius minus the padding.
+The content has `data-slot="trigger-menu-content"`, `data-open`, `data-side`, `data-align` and `data-trigger` (the trigger of the current match, so the commands can look different from the people). The list has `data-has-icons` while any item holds an icon, and `aria-busy` while a loader runs. An item has `data-highlighted`, `data-disabled` and `data-has-icon`. The content is the overlay surface of a Popover (the float fill, `shadow-lg`, a hairline in dark mode) with the surface radius, and every row rounds to that radius minus the padding (`rounded-inner`). The highlighted row is a fill step. Trigger Menu declares no `--ok-trigger-menu-*` variable of its own: its sizes are the control and row tokens of Foundation.
 
-| Token                     | Default                     | What it is                                                                                                      |
-| ------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `--ok-trigger-menu-row`   | `var(--ok-row-md)`          | The least height of a row, from the field's `size`: `--ok-row-sm`, `--ok-row-md` or `--ok-row-lg`.              |
-| `--ok-trigger-menu-icon`  | `var(--ok-control-md-icon)` | The size of a row's icon.                                                                                       |
-| `--ok-trigger-menu-pad`   | `var(--ok-space-stack-xs)`  | The padding of the list, which the row corners subtract from the list's radius.                                 |
-| `--ok-trigger-menu-px`    | `var(--ok-space-inset-xs)`  | The room at each side of a row.                                                                                 |
-| `--ok-trigger-menu-gap`   | `var(--ok-space-stack-sm)`  | The gap between the parts of a row.                                                                             |
-| `--ok-trigger-menu-inset` | icon, gap and room          | Where the text starts when another row has an icon.                                                             |
-| `--ok-dur-menu`           | `200ms`                     | The enter and exit of the list. It is 1ms under reduced motion, and the fade that is left is `--ok-popup-fade`. |
-| `--ok-popup-scale`        | `0.96`                      | The scale the list opens from, toward the caret.                                                                |
+| Token              | Default | What it is                                                                                                      |
+| ------------------ | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `--ok-dur-menu`    | `200ms` | The enter and exit of the list. It is 1ms under reduced motion, and the fade that is left is `--ok-popup-fade`. |
+| `--ok-popup-scale` | `0.96`  | The scale the list opens from, toward the caret.                                                                |
 
 ## FAQ {/* #faq */}
 

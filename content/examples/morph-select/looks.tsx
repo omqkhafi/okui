@@ -8,14 +8,13 @@ const items = [
   { value: "c", label: "Gamma" },
 ];
 
-// The three looks every field has, and the focus halo, which is off unless asked for. The surface
-// grows from whichever look the trigger has.
+// The two looks every field has, and the focus halo, which is off unless asked for. The surface
+// that grows is the same overlay whichever look the trigger has.
 export default function MorphSelectLooksExample() {
   return (
     <div className="grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
-      <MorphSelect label="Outline" variant="outline" items={items} defaultValue="a" />
       <MorphSelect label="Soft" variant="soft" items={items} defaultValue="b" />
-      <MorphSelect label="Bare" variant="bare" items={items} defaultValue="c" />
+      <MorphSelect label="Bare" variant="bare" focusLine items={items} defaultValue="c" />
       <MorphSelect label="Focus ring" focusRing items={items} defaultValue="a" />
     </div>
   );

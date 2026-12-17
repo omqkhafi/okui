@@ -1,5 +1,6 @@
 "use client";
 
+import { Card, CardContent } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
 import { MorphSelect } from "@/components/okui/morph-select";
 import { ClockIcon } from "@/lib/okui/icons/clock";
@@ -31,43 +32,45 @@ const Row = ({ name, children }: { name: string; children: React.ReactNode }) =>
 // row grow toward the start.
 export default function MorphSelectPanelExample() {
   return (
-    <div className="w-full max-w-sm rounded-(--ok-radius-surface) border border-border px-4 py-2">
-      <Row name="Status">
-        <MorphSelect
-          label="Status"
-          hideLabel
-          fit
-          align="end"
-          size="sm"
-          variant="soft"
-          items={status}
-          defaultValue="progress"
-        />
-      </Row>
-      <Row name="Assignee">
-        <MorphSelect
-          label="Assignee"
-          hideLabel
-          fit
-          align="end"
-          size="sm"
-          variant="soft"
-          items={people}
-          defaultValue="marcus"
-        />
-      </Row>
-      <Row name="Priority">
-        <MorphSelect
-          label="Priority"
-          hideLabel
-          fit
-          align="end"
-          size="sm"
-          variant="soft"
-          items={priority}
-          defaultValue="high"
-        />
-      </Row>
-    </div>
+    <Card className="w-full max-w-sm">
+      <CardContent className="py-0">
+        <Row name="Status">
+          <MorphSelect
+            label="Status"
+            hideLabel
+            fit
+            align="end"
+            size="sm"
+            variant="soft"
+            items={status}
+            defaultValue="progress"
+          />
+        </Row>
+        <Row name="Assignee">
+          <MorphSelect
+            label="Assignee"
+            hideLabel
+            fit
+            align="end"
+            size="sm"
+            variant="soft"
+            items={people}
+            defaultValue="marcus"
+          />
+        </Row>
+        <Row name="Priority">
+          <MorphSelect
+            label="Priority"
+            hideLabel
+            fit
+            align="end"
+            size="sm"
+            variant="soft"
+            items={priority}
+            defaultValue="high"
+          />
+        </Row>
+      </CardContent>
+    </Card>
   );
 }
