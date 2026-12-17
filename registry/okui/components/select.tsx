@@ -59,13 +59,25 @@ import {
 } from "@ui-sdk/react/combobox";
 import * as React from "react";
 
+import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
-import { COMBOBOX_BARE, fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import { fieldFocus, GROUP_SURFACE } from "@/lib/okui/control";
-import { FIELD_BUTTON, FIELD_SIZE, type FieldSize } from "@/lib/okui/date-field";
+import {
+  CHIP_BOX,
+  CHIP_REMOVE_BOX,
+  chipSize,
+  controlSize,
+  fieldFocus,
+  fieldStep,
+  GROUP_BOX,
+  LIST_BODY,
+  LIST_ROW,
+  LIST_SURFACE,
+  rowSize,
+  type ControlSize,
+} from "@/lib/okui/control";
 import { useOpenFeedback, useSelectFeedback } from "@/lib/okui/feedback";
 import { AddIcon } from "@/lib/okui/icons/add";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -74,7 +86,6 @@ import { ChevronUpIcon } from "@/lib/okui/icons/chevron-up";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { MinusIcon } from "@/lib/okui/icons/minus";
 import { SearchIcon } from "@/lib/okui/icons/search";
-import { endButtonsMargin, squareButtonStyle } from "@/lib/okui/inset";
 import { cn } from "@/lib/utils";
 
 // The root takes a different value type for one value and for several; what is left of the props
@@ -129,29 +140,57 @@ const COMBOBOX_PARTS = {
 
 const partsOf = (combobox: boolean) => (combobox ? COMBOBOX_PARTS : SELECT_PARTS);
 
-type SelectVariant = "outline" | "soft" | "bare";
-
-// `outline` is the edge and the light fill every field has. `soft` has no edge, only a filled
-// background, and the red edge still comes back when it is invalid. `bare` is the text and the arrow
-// with no box, for a container that draws its own.
-// Written out in full: Tailwind finds classes by reading the source.
-const FILLED_SOFT = [
-  "has-[[data-slot=select-trigger]:not([data-placeholder])]:bg-muted",
-  "has-[input:not(:placeholder-shown)]:bg-muted",
-  "has-[[data-slot=combobox-chip]]:bg-muted",
-  "has-[[data-filled]]:bg-muted",
-].join(" ");
-const FILLED_BARE = [
-  "has-[[data-slot=select-trigger]:not([data-placeholder])]:bg-transparent",
-  "has-[input:not(:placeholder-shown)]:bg-transparent",
-  "has-[[data-slot=combobox-chip]]:bg-transparent",
-  "has-[[data-filled]]:bg-transparent",
-].join(" ");
-const VARIANT: Record<SelectVariant, string> = {
-  ...fieldLook({ soft: FILLED_SOFT }),
-  // `COMBOBOX_BARE` keeps a clear edge; a bare field has none at all, so its width is 0.
-  bare: `${COMBOBOX_BARE} border-0 ${FILLED_BARE} has-[[aria-invalid=true],[data-invalid]]:text-destructive`,
+// Component tokens (rule 13), set on the field by its control size and read by its parts, written in
+// full so Tailwind finds each class. The clear button and the combobox arrow are two control sizes
+// below the field (a `md` field of 32px holds an `xs` button of 24px), held at `xs`:
+//   --ok-select-field    the height of the field, its control size (a field of chips is never lower)
+//   --ok-select-button   the side of the clear button and of the combobox arrow
+//   --ok-select-px       the side padding of a soft field, which the arrow button gives back
+//   --ok-select-icon     the icon of the field and of its parts, and the size of its spinner
+//   --ok-select-chip-px  the space before the text of a chip, twice the room around it
+const TOKENS: Record<ControlSize, string> = {
+  xs: "[--ok-select-field:var(--ok-control-xs)] [--ok-select-button:var(--ok-control-xs)] [--ok-select-px:var(--ok-control-xs-px)] [--ok-select-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-select-field:var(--ok-control-sm)] [--ok-select-button:var(--ok-control-xs)] [--ok-select-px:var(--ok-control-sm-px)] [--ok-select-icon:var(--ok-control-sm-icon)]",
+  md: "[--ok-select-field:var(--ok-control-md)] [--ok-select-button:var(--ok-control-xs)] [--ok-select-px:var(--ok-control-md-px)] [--ok-select-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-select-field:var(--ok-control-lg)] [--ok-select-button:var(--ok-control-sm)] [--ok-select-px:var(--ok-control-lg-px)] [--ok-select-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-select-field:var(--ok-control-xl)] [--ok-select-button:var(--ok-control-md)] [--ok-select-px:var(--ok-control-xl-px)] [--ok-select-icon:var(--ok-control-xl-icon)]",
+  "2xl":
+    "[--ok-select-field:var(--ok-control-2xl)] [--ok-select-button:var(--ok-control-lg)] [--ok-select-px:var(--ok-control-2xl-px)] [--ok-select-icon:var(--ok-control-2xl-icon)]",
 };
+
+// The Button size of the clear button and the arrow inside a field: two sizes below it.
+const INNER_BUTTON: Record<ControlSize, "icon-xs" | "icon-sm" | "icon" | "icon-lg"> = {
+  xs: "icon-xs",
+  sm: "icon-xs",
+  md: "icon-xs",
+  lg: "icon-sm",
+  xl: "icon",
+  "2xl": "icon-lg",
+};
+
+// The Button size of a clear button beside the field: as high as the field.
+const BESIDE_BUTTON: Record<
+  ControlSize,
+  NonNullable<Parameters<typeof buttonVariants>[0]>["size"]
+> = {
+  xs: "icon-xs",
+  sm: "icon-sm",
+  md: "icon",
+  lg: "icon-lg",
+  xl: "icon-xl",
+  "2xl": "icon-2xl",
+};
+
+// The arrow button sits the same room from the end edge as from the top and bottom: half of what the
+// field has over the button, less the side padding the field already keeps. A bare field has none.
+const END_ROOM =
+  "me-[calc((var(--ok-select-field)-var(--ok-select-button))/2-var(--ok-select-px))]";
+
+type SelectSize = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
+
+// `soft` is a fill and no edge, one step more under the pointer; `bare` is the text and the arrow with
+// no box and no side padding, for a container that draws its own. Both come from `GROUP_BOX`.
+type SelectVariant = FlatVariant;
 
 type SelectState = {
   variant: SelectVariant;
@@ -164,7 +203,7 @@ type SelectState = {
   multiple: boolean;
   /** Whether chips that do not fit on one line collapse into a count. */
   collapseChips: boolean;
-  size: FieldSize;
+  size: SelectSize;
   fullWidth: boolean;
   invalid: boolean;
   success: boolean;
@@ -187,74 +226,64 @@ function useSelectState(): SelectState {
   return state;
 }
 
-// The field: the edge, the fill and the ring of every field, read from the trigger inside it. The
-// trigger takes none of its own, and a press anywhere in the box reaches it (see TRIGGER).
+/** The row of an open list at the field's size: its height, side padding, gap, icon and text. */
+function useRow() {
+  return rowSize(fieldStep(useSelectState().size));
+}
+
+// The field: the fill and the focus mark of every field, read from the trigger inside it. The trigger
+// takes none of its own, and a press anywhere in the box reaches it (see TRIGGER).
 const SURFACE = [
-  GROUP_SURFACE,
-  "group/field relative inline-flex min-w-0 items-center gap-2",
-  "has-[[data-slot=select-trigger]:not([data-placeholder])]:bg-input/50",
-  "has-[[aria-readonly=true]]:bg-transparent",
-  "has-[[data-slot=select-trigger]:disabled]:opacity-50 has-[[data-slot=select-trigger]:disabled]:pointer-events-none",
+  "group/field relative inline-flex min-w-0 items-center",
+  "has-[[aria-readonly=true]]:bg-transparent has-[[aria-readonly=true]]:hover:bg-transparent",
+  "has-[[data-slot=select-trigger]:disabled]:opacity-(--ok-disabled-opacity) has-[[data-slot=select-trigger]:disabled]:pointer-events-none",
 ].join(" ");
 
 // The button spans the box: its ::after covers the whole field, so a press on the arrow or the
 // padding opens the list. The clear button sits above it.
 const TRIGGER =
-  "ok-text flex h-full min-w-0 flex-1 items-center gap-2 border-0 bg-transparent p-0 text-start font-[inherit] text-inherit outline-none after:absolute after:inset-0 after:content-[''] focus-visible:outline-none";
+  "ok-text flex h-full min-w-0 flex-1 items-center border-0 bg-transparent p-0 text-start text-inherit outline-none after:absolute after:inset-0 focus-visible:outline-none";
 
-// A combobox's field is read from the input in it, which also carries the filled and read-only
-// marks, and may hold chips that wrap onto more lines.
+// A combobox's field is read from the input in it, which also carries the read-only mark, and may
+// hold chips that wrap onto more lines.
 const COMBO_SURFACE = [
-  GROUP_SURFACE,
-  "group/field relative inline-flex min-w-0 items-center gap-2",
-  "has-[input:not(:placeholder-shown)]:bg-input/50",
-  "has-[[readonly]]:bg-transparent",
+  "group/field relative inline-flex min-w-0 items-center",
+  "has-[input[readonly]]:bg-transparent has-[input[readonly]]:hover:bg-transparent",
 ].join(" ");
 const INPUT =
-  "ok-text h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-[inherit] text-inherit outline-none placeholder:text-muted-foreground focus-visible:outline-none";
-const CHIP =
-  "inline-flex h-6 max-w-full min-w-0 shrink-0 items-center gap-1 rounded-(--ok-radius-control-sm) bg-muted ps-2 pe-0.5 text-xs text-foreground data-disabled:opacity-60";
+  "ok-text h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit outline-none placeholder:text-muted-foreground focus-visible:outline-none";
+
+// A chip is a fill step over the field's (two steps deep), one more under a field that is hovered.
+const CHIP = [
+  CHIP_BOX,
+  "inline-flex max-w-full min-w-0 shrink-0 items-center gap-(--ok-chip-edge) bg-(--ok-fill-3) ps-(--ok-select-chip-px) pe-(--ok-chip-edge) text-foreground",
+  "group-hover/field:bg-(--ok-fill-4) data-disabled:opacity-(--ok-disabled-opacity)",
+].join(" ");
 const CHIP_REMOVE =
-  "ok-press inline-flex size-5 shrink-0 items-center justify-center rounded-(--ok-radius-control-xs) text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground";
+  "ok-press ok-hover inline-flex shrink-0 items-center justify-center text-muted-foreground hover:text-foreground";
 
 const VALUE = "min-w-0 flex-1 truncate data-placeholder:text-muted-foreground";
 
-// The popup is a surface like the other popups: it grows out of the field over --ok-dur-popover.
-// As a sheet it is as wide as the screen with its top corners rounded.
-const POPUP = [
-  "group/popup ok-popup ok-text pointer-events-auto m-0 max-h-(--available-height) min-w-(--anchor-width) max-w-[calc(100vw-1rem)] rounded-(--ok-radius-surface) border border-(--ok-edge) bg-popover text-popover-foreground shadow-md whitespace-normal [--ok-edge:var(--border-strong,var(--border))]",
-  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-none",
-].join(" ");
-
-const ITEM_SIZE: Record<FieldSize, string> = {
-  xs: "min-h-7 text-xs",
-  sm: "min-h-8 text-sm",
-  default: "min-h-8 text-sm",
-  lg: "min-h-9 text-sm",
-  xl: "min-h-10 text-base",
-  "2xl": "min-h-12 text-lg",
-};
-
-const ROW =
-  "relative flex cursor-default items-center gap-2 rounded-(--ok-radius-control-sm) px-2.5 py-1.5 text-start select-none group-data-[presentation=sheet]/popup:min-h-11";
+// On a sheet, a touch screen, a row is a touch target.
+const SHEET_ROW = "group-data-[presentation=sheet]/popup:min-h-(--ok-hit-min)";
 
 type SelectProps<T = string, Multiple extends boolean | undefined = false> = SelectPrimitiveProps<
   T,
   Multiple
 > & {
-  /** The height of the field and the size of the rows, from the control tokens. */
-  size?: FieldSize;
+  /** The height of the field and the size of the rows, from the control tokens, level with a Button and an Input. */
+  size?: SelectSize;
   /** The field fills the width of its container. It is `15rem` wide otherwise. */
   fullWidth?: boolean;
-  /** Marks the choice wrong: the edge turns red and the field shakes once. A Field sets it for you. */
+  /** Marks the choice wrong: the fill turns red and the field shakes once. A Field sets it for you. */
   invalid?: boolean;
-  /** The edge takes the color of success. */
+  /** The fill takes the color of success. */
   success?: boolean;
   /** A spinner at the end, while the options or the choice are being checked. */
   loading?: boolean;
   /** A button that empties the choice, shown while something is chosen. */
   clearable?: boolean;
-  /** How the field looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
+  /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box. */
   variant?: SelectVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
@@ -306,7 +335,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   onValueChange,
   ...options
 }: SelectProps<T, Multiple>) {
-  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const [shell, setShell] = React.useState<HTMLElement | null>(null);
   const multiple = Boolean((options as { multiple?: boolean }).multiple);
@@ -397,7 +426,7 @@ type SelectTriggerProps = Omit<
 };
 
 /**
- * The field: the box with the edge, holding the button that opens the list, the chosen value, the
+ * The field: the box with the fill, holding the button that opens the list, the chosen value, the
  * spinner, the clear button and the arrow. With no children it shows the chosen icon and value.
  * Name it with a `SelectLabel`, a Field label, or `aria-label`.
  */
@@ -423,37 +452,46 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   const messages = useMessages();
   const P = partsOf(combobox);
   const chips = combobox && multiple;
+  const step = fieldStep(size);
+  const { height, px, gap, text } = controlSize(step);
+  const chip = chipSize(step);
+  const button = buttonVariants({ variant: "ghost", size: INNER_BUTTON[step] });
   const end = (
     <span
-      className="pointer-events-none relative z-10 flex shrink-0 items-center gap-1 self-center"
-      style={clearable ? endButtonsMargin(size) : undefined}
+      className={cn(
+        "pointer-events-none relative z-10 flex shrink-0 items-center gap-(--ok-space-stack-xs)",
+        // A field of chips wraps, so its end parts stay level with the first row.
+        chips ? cn("self-start", chip.height) : "self-center",
+        combobox && variant === "soft" && END_ROOM,
+      )}
     >
-      {loading ? <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" /> : null}
+      {loading ? (
+        <Loader aria-hidden size="sm" className="[--ok-loader-size:var(--ok-select-icon)]" />
+      ) : null}
       {clearable && !disabled && !readOnly ? (
         <P.Clear
           aria-label={messages.clearSelection}
-          style={squareButtonStyle(size)}
-          className={FIELD_BUTTON}
+          className={cn(button, "pointer-events-auto text-muted-foreground hover:text-foreground")}
         >
-          <Icon icon={CloseIcon} className="size-3.5" />
+          <Icon icon={CloseIcon} />
         </P.Clear>
       ) : null}
       {combobox ? (
         <ComboboxTrigger
           aria-label={messages.showOptions}
-          className="pointer-events-auto inline-flex shrink-0 items-center justify-center text-muted-foreground outline-none"
+          className={cn(button, "pointer-events-auto text-muted-foreground hover:text-foreground")}
         >
           <Icon
             icon={ChevronDownIcon}
             aria-hidden="true"
-            className="size-4 transition-transform duration-(--ok-dur-hover) group-has-[[data-open]]/field:rotate-180"
+            className="size-(--ok-select-icon) transition-transform duration-(--ok-dur-hover) group-has-[[data-open]]/field:rotate-180"
           />
         </ComboboxTrigger>
       ) : (
         <Icon
           icon={ChevronDownIcon}
           aria-hidden="true"
-          className="pointer-events-none size-4 text-muted-foreground transition-transform duration-(--ok-dur-hover) group-has-[[data-open]]/field:rotate-180"
+          className="pointer-events-none size-(--ok-select-icon) text-muted-foreground transition-transform duration-(--ok-dur-hover) group-has-[[data-open]]/field:rotate-180"
         />
       )}
     </span>
@@ -465,9 +503,14 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         data-slot="select-field"
         data-variant={variant}
         className={cn(
+          GROUP_BOX[variant],
           SURFACE,
-          FIELD_SIZE[size],
-          VARIANT[variant],
+          TOKENS[step],
+          height,
+          gap,
+          text,
+          // A bare field has no side padding: the halo gives it a box, and its focus mark its padding.
+          variant === "soft" && px,
           fieldFocus("within", variant, { focusRing, focusLine }),
           fullWidth ? "w-full" : "w-60",
           className,
@@ -476,7 +519,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         <SelectTriggerPrimitive
           aria-invalid={invalid || undefined}
           data-valid={success && !invalid ? "" : undefined}
-          className={TRIGGER}
+          className={cn(TRIGGER, gap)}
           {...props}
         >
           {children ?? (
@@ -495,7 +538,13 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
       aria-invalid={invalid || undefined}
       data-valid={success && !invalid ? "" : undefined}
       placeholder={placeholder}
-      className={cn(INPUT, chips && "h-6 min-w-16")}
+      className={cn(
+        INPUT,
+        // One row of chips is the control's height, and its input is as high as a chip, so it is
+        // level with them. The first input, with no chip before it, starts where a soft field's text does.
+        chips && cn(chip.height, "min-w-16"),
+        chips && variant === "soft" && "first:ps-[calc(var(--ok-select-px)-var(--ok-chip-room))]",
+      )}
       {...(props as Record<string, unknown>)}
     />
   );
@@ -513,11 +562,20 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         }
       }}
       className={cn(
+        GROUP_BOX[variant],
         COMBO_SURFACE,
-        FIELD_SIZE[size],
-        chips && "h-auto min-h-(--ok-control-md) items-start py-[3px]",
-        chips && variant === "outline" && "has-[[data-slot=combobox-chip]]:bg-input/50",
-        VARIANT[variant],
+        TOKENS[step],
+        gap,
+        text,
+        // One row of chips is exactly the control's height: the room above and below them is the
+        // chip's, and more rows keep the same gap.
+        chips
+          ? cn(
+              "h-auto min-h-(--ok-select-field) items-start [--ok-select-chip-px:calc(var(--ok-chip-room)*2)]",
+              variant === "soft" ? "p-(--ok-chip-room)" : "py-(--ok-chip-room)",
+            )
+          : height,
+        !chips && variant === "soft" && px,
         fieldFocus("within", variant, { focusRing, focusLine }),
         fullWidth ? "w-full" : "w-60",
         className,
@@ -526,21 +584,25 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
       {chips ? (
         <ComboboxChips
           className={cn(
-            "flex min-w-0 flex-1 items-center gap-1",
+            "flex min-w-0 flex-1 items-center gap-(--ok-chip-room)",
             collapseChips ? "flex-nowrap overflow-hidden" : "flex-wrap",
           )}
         >
           <ComboboxValue>
             {(value: { value: unknown; labels: string[] }) =>
               (Array.isArray(value.value) ? value.value : []).map((item, index) => (
-                <ComboboxChip key={`${value.labels[index]}-${index}`} value={item} className={CHIP}>
+                <ComboboxChip
+                  key={`${value.labels[index]}-${index}`}
+                  value={item}
+                  className={cn(CHIP, chip.height, chip.text)}
+                >
                   <span className="truncate">{value.labels[index]}</span>
                   {disabled || readOnly ? null : (
                     <ComboboxChipRemove
                       aria-label={messages.removeChip.replace("{label}", value.labels[index] ?? "")}
-                      className={CHIP_REMOVE}
+                      className={cn(CHIP_REMOVE, CHIP_REMOVE_BOX, chip.remove)}
                     >
-                      <Icon icon={CloseIcon} className="size-3" />
+                      <Icon icon={CloseIcon} className="size-(--ok-control-xs-icon)" />
                     </ComboboxChipRemove>
                   )}
                 </ComboboxChip>
@@ -548,7 +610,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
             }
           </ComboboxValue>
           {collapseChips ? (
-            <ComboboxChipsOverflow className="shrink-0 text-xs text-muted-foreground">
+            <ComboboxChipsOverflow className={cn("shrink-0 text-muted-foreground", chip.text)}>
               {(state: { count: number }) =>
                 messages.selectedMore.replace("{n}", String(state.count))
               }
@@ -558,7 +620,7 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
         </ComboboxChips>
       ) : (
         <>
-          <ComboboxValueIcon className="inline-flex shrink-0 [&_svg]:size-4" />
+          <ComboboxValueIcon className="inline-flex shrink-0" />
           {input}
         </>
       )}
@@ -624,9 +686,7 @@ function SelectValueIcon({
   ...props
 }: React.ComponentProps<typeof SelectValueIconPrimitive>) {
   const P = partsOf(useSelectState().combobox);
-  return (
-    <P.ValueIcon className={cn("inline-flex shrink-0 [&_svg]:size-4", className)} {...props} />
-  );
+  return <P.ValueIcon className={cn("inline-flex shrink-0", className)} {...props} />;
 }
 
 /** A visible label for the trigger. Inside a Field, use its label instead. */
@@ -647,14 +707,12 @@ type SelectContentProps = React.ComponentProps<typeof SelectContentPrimitive> & 
   emptyLabel?: React.ReactNode;
   /** Arrows at the top and bottom that scroll the list while the pointer rests on them. */
   scrollArrows?: boolean;
-  /** How the popup looks. It follows the select's `variant` unless you set it. */
-  variant?: SelectVariant;
 };
 
 /**
  * The popup with the options, opened against the field. Put `SelectItem`s in it, or leave it empty
  * to show the select's `items`. `search` adds a field that filters them, and `scrollArrows` adds
- * arrows for a long list.
+ * arrows for a long list. It is an overlay, the same surface as a Popover whatever the field's look.
  */
 function SelectContent({
   className,
@@ -662,16 +720,14 @@ function SelectContent({
   search,
   emptyLabel,
   scrollArrows,
-  variant: own,
   anchor,
   sideOffset = 6,
   align = "start",
   collisionPadding = 8,
   ...props
 }: SelectContentProps) {
-  const { shell, items, combobox, variant: inherited } = useSelectState();
-  const variant = own ?? inherited;
-  const { depth } = useFieldLook({ variant });
+  const { shell, items, combobox, size } = useSelectState();
+  const step = fieldStep(size);
   const messages = useMessages();
   const P = partsOf(combobox);
   // A combobox types in its field, so the popup has no search row, and it has no scroll arrows.
@@ -687,34 +743,40 @@ function SelectContent({
         : renderItems(items)
       : null)) as React.ReactNode;
   const label = typeof search === "string" ? search : messages.search;
+  const bundle = controlSize(step);
   return (
     <P.Content
       anchor={anchor ?? shell ?? undefined}
       sideOffset={sideOffset}
       align={align}
       collisionPadding={collisionPadding}
-      data-variant={variant}
       className={cn(
-        POPUP,
-        POPUP_LOOK[variant],
-        depth && LIT_EDGE[variant],
-        listed ? "flex flex-col overflow-hidden p-0" : "overflow-y-auto overscroll-contain p-1",
+        LIST_SURFACE,
+        "min-w-(--anchor-width)",
+        listed
+          ? "flex flex-col overflow-hidden p-0"
+          : cn("overflow-y-auto overscroll-contain", LIST_BODY),
         className as string | undefined,
       )}
       {...(combobox ? omitSelectOnly(props) : props)}
     >
       {searching ? (
-        <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-3 text-muted-foreground">
-          <Icon icon={SearchIcon} className="size-4 shrink-0" />
-          <SelectInput
-            aria-label={label}
-            placeholder={label}
-            className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground"
-          />
+        // The search row is a control's height, set off by a divider, with no box of its own.
+        <div
+          className={cn(
+            "flex shrink-0 items-center border-b border-border text-muted-foreground",
+            bundle.height,
+            bundle.px,
+            bundle.gap,
+            bundle.icon,
+          )}
+        >
+          <Icon icon={SearchIcon} />
+          <SelectInput aria-label={label} placeholder={label} />
         </div>
       ) : null}
       {searching || combobox ? (
-        <SelectEmpty className="px-3 py-6 text-center text-sm text-muted-foreground empty:hidden">
+        <SelectEmpty>
           {(state) =>
             state.empty
               ? state.loading
@@ -726,7 +788,9 @@ function SelectContent({
       ) : null}
       {arrows ? <SelectScrollUpArrow /> : null}
       {listed ? (
-        <P.List className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1">{body}</P.List>
+        <P.List className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", LIST_BODY)}>
+          {body}
+        </P.List>
       ) : (
         body
       )}
@@ -753,14 +817,19 @@ type SelectItemProps<T = string> = Omit<
  * chosen. Put a `SelectItemIcon` before the text for an icon.
  */
 function SelectItem<T = string>({ className, children, ...props }: SelectItemProps<T>) {
-  const { size, combobox } = useSelectState();
+  const { combobox } = useSelectState();
+  const row = useRow();
   const P = partsOf(combobox);
   return (
     <P.Item<T>
       className={cn(
-        ROW,
-        ITEM_SIZE[size],
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground group-data-[variant=soft]/popup:data-highlighted:bg-foreground/10 group-data-[variant=soft]/popup:data-highlighted:text-foreground data-disabled:opacity-50",
+        LIST_ROW,
+        SHEET_ROW,
+        row.height,
+        row.px,
+        row.gap,
+        row.text,
+        row.icon,
         className,
       )}
       {...(props as SelectItemProps<T>)}
@@ -772,7 +841,7 @@ function SelectItem<T = string>({ className, children, ...props }: SelectItemPro
       ) : (
         (children as React.ReactNode)
       )}
-      <P.ItemIndicator className="ms-auto inline-flex shrink-0 [&_svg]:size-4">
+      <P.ItemIndicator className="ms-auto inline-flex shrink-0">
         <Icon icon={CheckIcon} />
       </P.ItemIndicator>
     </P.Item>
@@ -787,7 +856,7 @@ function SelectItemIcon({
   const P = partsOf(useSelectState().combobox);
   return (
     <P.ItemIcon
-      className={cn("inline-flex shrink-0 text-muted-foreground [&_svg]:size-4", className)}
+      className={cn("inline-flex shrink-0 text-muted-foreground", className)}
       {...props}
     />
   );
@@ -804,9 +873,15 @@ function SelectGroupLabel({
   ...props
 }: React.ComponentProps<typeof SelectGroupLabelPrimitive>) {
   const P = partsOf(useSelectState().combobox);
+  const { px } = useRow();
   return (
     <P.GroupLabel
-      className={cn("ok-text px-2.5 py-1.5 text-xs font-medium text-muted-foreground", className)}
+      className={cn(
+        "ok-text py-(--ok-space-stack-xs) font-medium text-muted-foreground",
+        px,
+        controlSize("xs").text,
+        className,
+      )}
       {...props}
     />
   );
@@ -818,7 +893,12 @@ function SelectSeparator({
   ...props
 }: React.ComponentProps<typeof SelectSeparatorPrimitive>) {
   const P = partsOf(useSelectState().combobox);
-  return <P.Separator className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />;
+  return (
+    <P.Separator
+      className={cn("my-(--ok-space-stack-xs) h-px bg-(--ok-fill-2)", className)}
+      {...props}
+    />
+  );
 }
 
 /** A row of a multiple select that chooses every enabled item, or the ones in its group. */
@@ -827,15 +907,20 @@ function SelectSelectAll({
   children,
   ...props
 }: React.ComponentProps<typeof SelectSelectAllPrimitive>) {
-  const { size, combobox } = useSelectState();
+  const { combobox } = useSelectState();
+  const row = useRow();
   const messages = useMessages();
   const P = partsOf(combobox);
   return (
     <P.SelectAll
       className={cn(
-        ROW,
-        ITEM_SIZE[size],
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50",
+        LIST_ROW,
+        SHEET_ROW,
+        row.height,
+        row.px,
+        row.gap,
+        row.text,
+        row.icon,
         className as string | undefined,
       )}
       {...props}
@@ -844,8 +929,8 @@ function SelectSelectAll({
         ((state) => (
           <>
             <span className="min-w-0 flex-1 truncate">{messages.selectAll}</span>
-            {state.checked ? <Icon icon={CheckIcon} className="size-4 shrink-0" /> : null}
-            {state.indeterminate ? <Icon icon={MinusIcon} className="size-4 shrink-0" /> : null}
+            {state.checked ? <Icon icon={CheckIcon} className="shrink-0" /> : null}
+            {state.indeterminate ? <Icon icon={MinusIcon} className="shrink-0" /> : null}
           </>
         ))}
     </P.SelectAll>
@@ -855,25 +940,32 @@ function SelectSelectAll({
 /** A button beside the field that empties the choice. `clearable` on `Select` adds one inside. */
 function SelectClear({ className, ...props }: React.ComponentProps<typeof SelectClearPrimitive>) {
   const messages = useMessages();
-  const P = partsOf(useSelectState().combobox);
+  const { combobox, size } = useSelectState();
+  const P = partsOf(combobox);
   return (
     <P.Clear
       aria-label={messages.clearSelection}
-      className={cn(FIELD_BUTTON, "size-7 rounded-(--ok-radius-control-sm)", className)}
+      className={cn(
+        buttonVariants({ variant: "ghost", size: BESIDE_BUTTON[fieldStep(size)] }),
+        "text-muted-foreground hover:text-foreground",
+        className,
+      )}
       {...props}
     >
-      <Icon icon={CloseIcon} className="size-3.5" />
+      <Icon icon={CloseIcon} />
     </P.Clear>
   );
 }
 
 /** The search field inside `SelectContent`, for a layout `search` does not cover. */
 function SelectInput({ className, ...props }: React.ComponentProps<typeof SelectInputPrimitive>) {
-  const P = partsOf(useSelectState().combobox);
+  const { combobox, size } = useSelectState();
+  const P = partsOf(combobox);
   return (
     <P.Input
       className={cn(
-        "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground",
+        "ok-text h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground",
+        controlSize(fieldStep(size)).text,
         className,
       )}
       {...props}
@@ -882,25 +974,35 @@ function SelectInput({ className, ...props }: React.ComponentProps<typeof Select
 }
 
 function SelectEmpty({ className, ...props }: React.ComponentProps<typeof SelectEmptyPrimitive>) {
-  const P = partsOf(useSelectState().combobox);
+  const { combobox, size } = useSelectState();
+  const P = partsOf(combobox);
   return (
     <P.Empty
-      className={cn("px-3 py-6 text-center text-sm text-muted-foreground empty:hidden", className)}
+      className={cn(
+        "ok-text px-(--ok-space-inset-xs) py-(--ok-space-inset-md) text-center text-muted-foreground empty:hidden",
+        controlSize(fieldStep(size)).text,
+        className,
+      )}
       {...props}
     />
   );
 }
 
+// The arrows that scroll a long list are rows of the list: as high as one, with its icon.
 const ARROW_ROW =
-  "flex h-6 shrink-0 cursor-default items-center justify-center text-muted-foreground data-hidden:hidden [&_svg]:size-4";
+  "flex shrink-0 cursor-default items-center justify-center text-muted-foreground data-hidden:hidden";
 
 function SelectScrollUpArrow({
   className,
   ...props
 }: React.ComponentProps<typeof SelectScrollUpArrowPrimitive>) {
+  const row = useRow();
   if (useSelectState().combobox) return null;
   return (
-    <SelectScrollUpArrowPrimitive className={cn(ARROW_ROW, className)} {...props}>
+    <SelectScrollUpArrowPrimitive
+      className={cn(ARROW_ROW, row.height, row.icon, className)}
+      {...props}
+    >
       <Icon icon={ChevronUpIcon} />
     </SelectScrollUpArrowPrimitive>
   );
@@ -910,20 +1012,27 @@ function SelectScrollDownArrow({
   className,
   ...props
 }: React.ComponentProps<typeof SelectScrollDownArrowPrimitive>) {
+  const row = useRow();
   if (useSelectState().combobox) return null;
   return (
-    <SelectScrollDownArrowPrimitive className={cn(ARROW_ROW, className)} {...props}>
+    <SelectScrollDownArrowPrimitive
+      className={cn(ARROW_ROW, row.height, row.icon, className)}
+      {...props}
+    >
       <Icon icon={ChevronDownIcon} />
     </SelectScrollDownArrowPrimitive>
   );
 }
 
-/** An arrow on the edge of the popup that points at the field. */
+/** An arrow on the edge of the popup that points at the field, on the overlay's surface and edge. */
 function SelectArrow({ className, ...props }: React.ComponentProps<typeof SelectArrowPrimitive>) {
   const P = partsOf(useSelectState().combobox);
   return (
     <P.Arrow
-      className={cn("size-2 rotate-45 border border-(--ok-edge) bg-popover", className)}
+      className={cn(
+        "size-2 rotate-45 border border-(--ok-edge-overlay) bg-(--ok-surface-float)",
+        className,
+      )}
       {...props}
     />
   );
@@ -951,14 +1060,19 @@ type SelectCreateProps = Omit<React.ComponentProps<typeof ComboboxCreate>, "clas
  * so add the item and select it once it is saved.
  */
 function SelectCreate({ className, children, ...props }: SelectCreateProps) {
-  const { size } = useSelectState();
+  const row = useRow();
   const messages = useMessages();
   return (
     <ComboboxCreate
       className={cn(
-        ROW,
-        ITEM_SIZE[size],
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-pending:opacity-60",
+        LIST_ROW,
+        SHEET_ROW,
+        row.height,
+        row.px,
+        row.gap,
+        row.text,
+        row.icon,
+        "data-pending:opacity-(--ok-disabled-opacity)",
         className,
       )}
       {...props}
@@ -966,7 +1080,7 @@ function SelectCreate({ className, children, ...props }: SelectCreateProps) {
       {children ??
         ((state: { query: string }) => (
           <>
-            <Icon icon={AddIcon} className="size-4 shrink-0 text-muted-foreground" />
+            <Icon icon={AddIcon} className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 truncate">
               {messages.createOption.replace("{query}", state.query)}
             </span>
@@ -1040,5 +1154,6 @@ export type {
   SelectCreateProps,
   SelectItemProps,
   SelectProps,
+  SelectSize,
   SelectTriggerProps,
 };

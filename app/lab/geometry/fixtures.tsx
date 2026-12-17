@@ -10,8 +10,12 @@ import { ConfirmButton } from "@/components/okui/confirm-button";
 import { DateInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
+import { ColorPicker } from "@/components/okui/color-picker";
 import { ExpandingSearch } from "@/components/okui/expanding-search";
 import { Input } from "@/components/okui/input";
+import { MentionInput } from "@/components/okui/mention-input";
+import { ModelPicker } from "@/components/okui/model-picker";
+import { MorphSelect } from "@/components/okui/morph-select";
 import { NumberInput } from "@/components/okui/number-input";
 import { PasswordInput } from "@/components/okui/password-input";
 import { PhoneInput } from "@/components/okui/phone-input";
@@ -49,6 +53,28 @@ const OPTIONS: Record<Lang, string[]> = {
   ar: ["الملخص الأسبوعي", "التقرير الشهري", "المراجعة السنوية"],
 };
 
+// The people a mention field suggests, and the models a model picker lists.
+const PEOPLE: Record<Lang, { value: string; label: string }[]> = {
+  en: [
+    { value: "maya", label: "Maya Chen" },
+    { value: "omar", label: "Omar Haddad" },
+  ],
+  ar: [
+    { value: "maya", label: "مايا شين" },
+    { value: "omar", label: "عمر حداد" },
+  ],
+};
+const MODELS: Record<Lang, { id: string; name: string; provider: string }[]> = {
+  en: [
+    { id: "a", name: "Quarterly report", provider: "Studio" },
+    { id: "b", name: "Weekly summary", provider: "Studio" },
+  ],
+  ar: [
+    { id: "a", name: "التقرير الفصلي", provider: "الاستوديو" },
+    { id: "b", name: "الملخص الأسبوعي", provider: "الاستوديو" },
+  ],
+};
+
 type SampleProps = {
   /** The component, and the key of its known failures in the spec. */
   component: string;
@@ -60,13 +86,25 @@ type SampleProps = {
   box?: string;
   /** Measured for the baseline check: it is compared with the others of the same row. */
   baseline?: boolean;
+  /** Where a chip is in the box. The chip is as high as `--ok-chip-<size>` and sits in the middle of it. */
+  chip?: string;
   /** Takes a width of its own, for a field that fills its container. */
   wide?: boolean;
   children: ReactNode;
 };
 
 // The measuring script reads these attributes, so what a sample expects is written once, here.
-function Sample({ component, size, lang, token, box, baseline, wide, children }: SampleProps) {
+function Sample({
+  component,
+  size,
+  lang,
+  token,
+  box,
+  baseline,
+  chip,
+  wide,
+  children,
+}: SampleProps) {
   return (
     <div
       lang={lang}
@@ -76,6 +114,8 @@ function Sample({ component, size, lang, token, box, baseline, wide, children }:
       data-lang={lang}
       data-token={token}
       data-box={box}
+      data-chip={chip}
+      data-chip-token={chip ? token.replace("--ok-control-", "--ok-chip-") : undefined}
       data-baseline={baseline ? "" : undefined}
       className={wide ? "flex w-96 max-w-full" : "flex"}
     >
@@ -165,12 +205,77 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
         <Sample component="date-picker" size={size.name} lang={lang} token={token} box={FRAMED}>
           <DatePicker size={size.field} aria-label={name("Date picker")} />
         </Sample>
-        <Sample component="tag-input" size={size.name} lang={lang} token={token}>
+        <Sample
+          component="tag-input"
+          size={size.name}
+          lang={lang}
+          token={token}
+          chip="[data-slot=combobox-chip]"
+        >
           <TagInput
             size={size.field}
             aria-label={name("Tags")}
             defaultValue={[words.tag]}
             onValueChange={() => {}}
+          />
+        </Sample>
+        <Sample
+          component="select-multiple"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=select-field]"
+          chip="[data-slot=combobox-chip]"
+        >
+          <Select
+            combobox
+            multiple
+            size={size.field}
+            items={OPTIONS[lang]}
+            defaultValue={[OPTIONS[lang][0]!]}
+          >
+            <SelectTrigger aria-label={name("Select several")} className="w-96" />
+            <SelectContent />
+          </Select>
+        </Sample>
+        <Sample component="mention-input" size={size.name} lang={lang} token={token}>
+          <MentionInput
+            multiline={false}
+            size={size.field}
+            aria-label={name("Mention")}
+            defaultValue={{ text: words.value, mentions: [] }}
+            triggers={[{ char: "@", type: "person", items: PEOPLE[lang] }]}
+          />
+        </Sample>
+        <Sample
+          component="morph-select"
+          size={size.name}
+          lang={lang}
+          token={token}
+          box="[data-slot=select-field]"
+        >
+          <MorphSelect
+            size={size.field}
+            label={name("Morph")}
+            hideLabel
+            defaultValue={OPTIONS[lang][0]}
+            items={OPTIONS[lang].map((option) => ({ value: option, label: option }))}
+          />
+        </Sample>
+        <Sample component="color-picker" size={size.name} lang={lang} token={token}>
+          <ColorPicker
+            popover
+            size={size.field}
+            aria-label={name("Color")}
+            defaultValue="#3b82f6"
+          />
+        </Sample>
+        <Sample component="model-picker" size={size.name} lang={lang} token={token}>
+          <ModelPicker
+            size={size.field}
+            models={MODELS[lang]}
+            defaultValue="a"
+            aria-label={name("Model")}
           />
         </Sample>
         <Sample component="scrub-input" size={size.name} lang={lang} token={token}>
@@ -280,25 +385,93 @@ function Badges({ lang }: { lang: Lang }) {
   );
 }
 
-// The rows of a list: a Select's options, which show when it is open. The spec opens each and
-// measures the rows against `--ok-row-*`.
+// The rows of a list: the options of every field that opens one, which show when it is open. The spec
+// opens each (`data-rows-of` says how) and measures the rows against `--ok-row-*`, which a field size
+// reads through `rowSize`: `xs` and `sm` the first rung, `lg` and above the last.
 function Rows({ lang }: { lang: Lang }) {
+  const options = OPTIONS[lang];
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {SIZES.map((size) => (
-        <div key={size.name} lang={lang} data-rows={size.name} data-lang={lang} className="flex">
-          <Select size={size.field} defaultValue={OPTIONS[lang][0]}>
+      {SIZES.flatMap((size) => [
+        <div
+          key={`select-${size.name}`}
+          lang={lang}
+          data-rows={size.name}
+          data-rows-of="select"
+          data-lang={lang}
+          className="flex"
+        >
+          <Select size={size.field} defaultValue={options[0]}>
             <SelectTrigger aria-label={`Rows ${size.name}`} />
             <SelectContent>
-              {OPTIONS[lang].map((option) => (
+              {options.map((option) => (
                 <SelectItem key={option} value={option}>
                   {option}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-        </div>
-      ))}
+        </div>,
+        <div
+          key={`combobox-${size.name}`}
+          lang={lang}
+          data-rows={size.name}
+          data-rows-of="select-combobox"
+          data-lang={lang}
+          className="flex"
+        >
+          <Select combobox size={size.field} items={options} defaultValue={options[0]}>
+            <SelectTrigger aria-label={`Combobox rows ${size.name}`} />
+            <SelectContent />
+          </Select>
+        </div>,
+        <div
+          key={`morph-${size.name}`}
+          lang={lang}
+          data-rows={size.name}
+          data-rows-of="morph-select"
+          data-lang={lang}
+          className="flex"
+        >
+          <MorphSelect
+            size={size.field}
+            label={`Morph rows ${size.name}`}
+            hideLabel
+            defaultValue={options[0]}
+            items={options.map((option) => ({ value: option, label: option }))}
+          />
+        </div>,
+        <div
+          key={`tag-${size.name}`}
+          lang={lang}
+          data-rows={size.name}
+          data-rows-of="tag-input"
+          data-lang={lang}
+          className="flex"
+        >
+          <TagInput
+            size={size.field}
+            aria-label={`Tag rows ${size.name}`}
+            suggestions={options}
+            onValueChange={() => {}}
+          />
+        </div>,
+        <div
+          key={`mention-${size.name}`}
+          lang={lang}
+          data-rows={size.name}
+          data-rows-of="mention-input"
+          data-lang={lang}
+          className="flex"
+        >
+          <MentionInput
+            multiline={false}
+            size={size.field}
+            aria-label={`Mention rows ${size.name}`}
+            triggers={[{ char: "@", type: "person", items: PEOPLE[lang] }]}
+          />
+        </div>,
+      ])}
     </div>
   );
 }

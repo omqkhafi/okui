@@ -5,7 +5,7 @@ export default function SelectVariantsExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-col gap-3">
-      {(["outline", "soft", "bare"] as const).map((variant) => (
+      {(["soft", "bare"] as const).map((variant) => (
         <Select
           onValueChange={outcome} // @outcome
           key={variant}

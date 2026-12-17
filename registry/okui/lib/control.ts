@@ -239,3 +239,125 @@ export function fieldStep(
 export function controlBelow(size: ControlSize, steps = 2): ControlSize {
   return LADDER[Math.max(0, LADDER.indexOf(size) - steps)]!;
 }
+
+// ---- Chips inside a field ------------------------------------------------------------------------
+//
+// A chip (a tag, a mention, a chosen value of a multiple select) is sized from the field it sits in:
+// the field's height less `--ok-chip-room` above and below, so it is centered with the same space on
+// both sides and the field is never taller than its token for one row of chips. Its text is one step
+// under the field's. Its corners are the field's less that space (`rounded-inner`), and a remove
+// button inside it keeps `--ok-chip-edge` more. The numbers are the `--ok-chip-*` tokens of
+// foundation.css; the class names are written out in full so Tailwind finds each one.
+
+type ChipBundle = Record<"height" | "text" | "remove", string>;
+
+const CHIP_SIZE: Record<ControlSize, ChipBundle> = {
+  xs: {
+    height: "h-(--ok-chip-xs)",
+    text: "text-(length:--ok-chip-xs-text) leading-(--ok-chip-xs-leading)",
+    remove: "size-[calc(var(--ok-chip-xs)-var(--ok-chip-edge)*2)]",
+  },
+  sm: {
+    height: "h-(--ok-chip-sm)",
+    text: "text-(length:--ok-chip-sm-text) leading-(--ok-chip-sm-leading)",
+    remove: "size-[calc(var(--ok-chip-sm)-var(--ok-chip-edge)*2)]",
+  },
+  md: {
+    height: "h-(--ok-chip-md)",
+    text: "text-(length:--ok-chip-md-text) leading-(--ok-chip-md-leading)",
+    remove: "size-[calc(var(--ok-chip-md)-var(--ok-chip-edge)*2)]",
+  },
+  lg: {
+    height: "h-(--ok-chip-lg)",
+    text: "text-(length:--ok-chip-lg-text) leading-(--ok-chip-lg-leading)",
+    remove: "size-[calc(var(--ok-chip-lg)-var(--ok-chip-edge)*2)]",
+  },
+  xl: {
+    height: "h-(--ok-chip-xl)",
+    text: "text-(length:--ok-chip-xl-text) leading-(--ok-chip-xl-leading)",
+    remove: "size-[calc(var(--ok-chip-xl)-var(--ok-chip-edge)*2)]",
+  },
+  "2xl": {
+    height: "h-(--ok-chip-2xl)",
+    text: "text-(length:--ok-chip-2xl-text) leading-(--ok-chip-2xl-leading)",
+    remove: "size-[calc(var(--ok-chip-2xl)-var(--ok-chip-edge)*2)]",
+  },
+};
+
+/**
+ * The classes of a chip in a field of a control size: its height, its text, and the side of its remove
+ * button (the chip less `--ok-chip-edge` at each side). Pair it with `CHIP_BOX` and `CHIP_REMOVE_BOX`.
+ */
+export function chipSize(size: ControlSize) {
+  return CHIP_SIZE[size];
+}
+
+/** What every chip shares: the radius of the field less the room around it (layer rule 8). */
+export const CHIP_BOX =
+  "rounded-inner [--ok-radius-outer:var(--ok-radius-control)] [--ok-inset:var(--ok-chip-room)]";
+
+/** The corner of a chip's remove button: the chip's less the edge it keeps. */
+export const CHIP_REMOVE_BOX =
+  "rounded-inner [--ok-inset:calc(var(--ok-chip-room)+var(--ok-chip-edge))]";
+
+// ---- The rows of an open list --------------------------------------------------------------------
+//
+// The rows of a list a field opens sit on the row ladder (`--ok-row-sm` 28px, `-md` 32px, `-lg` 36px)
+// and follow the field's size: `xs` and `sm` read the first rung, `lg` and above the last. A row's
+// text and icon are those of the control size of its rung.
+
+export type RowSize = "sm" | "md" | "lg";
+
+const ROW_OF: Record<ControlSize, RowSize> = {
+  xs: "sm",
+  sm: "sm",
+  md: "md",
+  lg: "lg",
+  xl: "lg",
+  "2xl": "lg",
+};
+
+const ROW_SIZE: Record<RowSize, string> = {
+  sm: "min-h-(--ok-row-sm)",
+  md: "min-h-(--ok-row-md)",
+  lg: "min-h-(--ok-row-lg)",
+};
+
+/** The row rung of a control size, and the classes of a row at it: its height, text, gap and icon. */
+export function rowSize(size: ControlSize) {
+  const rung = ROW_OF[size];
+  const { px, gap, icon, text } = controlSize(rung);
+  return { rung, height: ROW_SIZE[rung], px, gap, icon, text };
+}
+
+/**
+ * A row of an open list. It rounds by what is left of the list's corner (`rounded-inner`, from the two
+ * numbers `LIST_BODY` sets), a highlight is a fill step and the chosen row steps one deeper with its
+ * label at weight 500. The check that marks it is the row's `ItemIndicator`; the fill and the weight
+ * only agree with it, and a chosen row is never an inverted block (layer rule 6).
+ */
+export const LIST_ROW = [
+  "ok-text relative flex cursor-default items-center rounded-inner text-start outline-none select-none",
+  "data-highlighted:bg-(--ok-fill-2) data-highlighted:text-foreground",
+  "data-selected:bg-(--ok-fill-1) data-selected:font-medium data-selected:data-highlighted:bg-(--ok-fill-3)",
+  "data-disabled:opacity-(--ok-disabled-opacity) forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText]",
+].join(" ");
+
+// ---- The open list of a field --------------------------------------------------------------------
+//
+// What a field opens (a Select, a tag field's suggestions, a mention list) is the overlay level of the
+// layer rules, the same surface as a Popover whatever the variant of the field: the float surface under
+// exactly `shadow-lg`, the hairline of an overlay (`--ok-edge-overlay`, clear in light and a faint line
+// in dark), the edge `ok-edge-contrast` gives back under more contrast, and the popup layer. Padding
+// and the corner the rows round by are set on the body.
+
+/** The panel of an open list. A sheet fills the width and loses its lower corners. */
+export const LIST_SURFACE = [
+  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width)",
+  "rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal",
+  "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)]",
+].join(" ");
+
+/** The scrolling body of an open list: the rows sit `--ok-space-stack-xs` in from the panel's edge. */
+export const LIST_BODY =
+  "p-(--ok-space-stack-xs) [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-space-stack-xs)]";

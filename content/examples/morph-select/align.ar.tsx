@@ -1,5 +1,6 @@
 "use client";
 
+import { Card, CardContent } from "@/components/okui/card";
 import { MorphSelect } from "@/components/okui/morph-select";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
@@ -16,17 +17,19 @@ const priority = [
 export default function MorphSelectAlignExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <div className="flex w-full max-w-sm items-center justify-between gap-4 rounded-(--ok-radius-surface) border border-border p-4">
-      <span className="text-sm">الأولوية</span>
-      <MorphSelect
-        label="الأولوية"
-        hideLabel
-        fit
-        align="end"
-        items={priority}
-        defaultValue="high"
-        onValueChange={outcome} // @outcome
-      />
-    </div>
+    <Card className="w-full max-w-sm">
+      <CardContent className="flex items-center justify-between gap-4">
+        <span className="text-sm">الأولوية</span>
+        <MorphSelect
+          label="الأولوية"
+          hideLabel
+          fit
+          align="end"
+          items={priority}
+          defaultValue="high"
+          onValueChange={outcome} // @outcome
+        />
+      </CardContent>
+    </Card>
   );
 }

@@ -4,10 +4,12 @@ import ExampleControlled from "./controlled.ar";
 import ExampleDisabled from "./disabled.ar";
 import ExampleOverview from "./overview.ar";
 import ExampleSimple from "./simple.ar";
+import ExampleSizes from "./sizes.ar";
 
 export const examples = {
   controlled: ExampleControlled,
   disabled: ExampleDisabled,
   overview: ExampleOverview,
   simple: ExampleSimple,
+  sizes: ExampleSizes,
 } as const;

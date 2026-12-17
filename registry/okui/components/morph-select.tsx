@@ -24,11 +24,12 @@ import {
   SelectValue,
   createSelectController,
   type ListData,
+  type SelectSize,
   type SelectVariant,
 } from "@/components/okui/select";
-import { useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
-import type { FieldSize } from "@/lib/okui/date-field";
+import { controlSize, fieldStep, LIST_BODY, type ControlSize } from "@/lib/okui/control";
 import { useFeedback, useOpenFeedback } from "@/lib/okui/feedback";
 import { ChevronDownIcon } from "@/lib/okui/icons/chevron-down";
 import { DURATION, EASE_OUT } from "@/lib/okui/motion";
@@ -101,69 +102,60 @@ function buildModel(items: readonly MorphSelectItem[]): Model {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Sizes and the look of the surface.
+// Sizes and the surface.
 // ---------------------------------------------------------------------------------------------
 
-// What each size sets besides the field: the height the header keeps, so it sits exactly over the
-// trigger, its text, the inline space of the field, and the radius the surface starts from.
-const SIZE: Record<FieldSize, string> = {
-  xs: "[--morph-pad:0.5rem] [--morph-r:var(--ok-radius-control-xs)] [--morph-head:var(--ok-control-xs)]",
-  sm: "[--morph-pad:0.625rem] [--morph-r:var(--ok-radius-control-sm)] [--morph-head:var(--ok-control-sm)]",
-  default:
-    "[--morph-pad:0.625rem] [--morph-r:var(--ok-radius-control)] [--morph-head:var(--ok-control-md)]",
-  lg: "[--morph-pad:0.625rem] [--morph-r:var(--ok-radius-control-lg)] [--morph-head:var(--ok-control-lg)]",
-  xl: "[--morph-pad:0.75rem] [--morph-r:var(--ok-radius-control-xl)] [--morph-head:var(--ok-control-xl)]",
+// What each control size sets on the popup: the inline space of the header (the field's side
+// padding), the height it keeps so it sits exactly over the trigger, and the icon. The radius a
+// growing surface starts from is the field's, `--ok-radius-control`, the same for every size.
+const SIZE: Record<ControlSize, string> = {
+  xs: "[--ok-morph-select-pad:var(--ok-control-xs-px)] [--ok-morph-select-head:var(--ok-control-xs)] [--ok-morph-select-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-morph-select-pad:var(--ok-control-sm-px)] [--ok-morph-select-head:var(--ok-control-sm)] [--ok-morph-select-icon:var(--ok-control-sm-icon)]",
+  md: "[--ok-morph-select-pad:var(--ok-control-md-px)] [--ok-morph-select-head:var(--ok-control-md)] [--ok-morph-select-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-morph-select-pad:var(--ok-control-lg-px)] [--ok-morph-select-head:var(--ok-control-lg)] [--ok-morph-select-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-morph-select-pad:var(--ok-control-xl-px)] [--ok-morph-select-head:var(--ok-control-xl)] [--ok-morph-select-icon:var(--ok-control-xl-icon)]",
   "2xl":
-    "[--morph-pad:0.875rem] [--morph-r:var(--ok-radius-control-2xl)] [--morph-head:var(--ok-control-2xl)]",
-};
-
-// The header's own height and text size, the trigger's.
-const HEAD_SIZE: Record<FieldSize, string> = {
-  xs: "h-(--ok-control-xs) text-xs",
-  sm: "h-(--ok-control-sm) text-sm",
-  default: "h-(--ok-control-md) text-sm",
-  lg: "h-(--ok-control-lg) text-sm",
-  xl: "h-(--ok-control-xl) text-base",
-  "2xl": "h-(--ok-control-2xl) text-lg",
+    "[--ok-morph-select-pad:var(--ok-control-2xl-px)] [--ok-morph-select-head:var(--ok-control-2xl)] [--ok-morph-select-icon:var(--ok-control-2xl-icon)]",
 };
 
 // The popup itself is only the box the morph happens in: it has the final size, no edge, no fill
 // and no shadow, because the skin draws those while it grows. Only as a popover; a sheet keeps the
-// popup look of Select. The scale and slide of a popup are off (the skin is the motion), and the
-// fade at the end is what keeps the popup mounted until the skin has folded back.
+// surface of a Select's list. The scale and slide of a popup are off (the skin is the motion), and
+// the fade at the end is what keeps the popup mounted until the skin has folded back.
 //
-// The skin and the panel read five numbers off the popup: how far each edge of the skin is from
-// the popup's, and the radius. They are zero while open and the trigger's size and radius while
-// the popup is entering or leaving, which is what grows out of the trigger and folds back into it.
-// The side it landed on (`data-side`) and the edge it keeps (`data-align`) decide which edges move.
+// The skin and the panel read the component tokens off the popup: how far each edge of the skin is
+// from the popup's, the header's width and inline padding, and the radius. They are zero, the
+// panel's width, the header's own padding and the overlay's radius while open, and the trigger's
+// size and radius while the popup is entering or leaving, which is what grows out of the trigger and
+// folds back into it. The side it landed on (`data-side`) and the edge it keeps (`data-align`) decide
+// which edges move. A bare field has no side padding, so its header starts with none.
 const ROOT = [
   "[--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px]",
   "overflow-visible p-0",
-  "data-[presentation=popover]:w-[max(var(--anchor-width),min(var(--morph-panel,17rem),calc(100vw-2rem)))]",
-  "data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:shadow-none data-[presentation=popover]:inset-shadow-none data-[presentation=popover]:outline-none",
+  "data-[presentation=popover]:w-(--ok-morph-select-width)",
+  "data-[presentation=popover]:rounded-none data-[presentation=popover]:border-0 data-[presentation=popover]:bg-transparent data-[presentation=popover]:shadow-none data-[presentation=popover]:outline-none",
   "data-ending-style:opacity-0",
-  "[--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-hw:100%] [--m-hp:var(--morph-pad)] [--m-r:var(--ok-radius-surface)]",
-  "[&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--morph-r)] [&:is([data-starting-style],[data-ending-style])]:[--m-hw:var(--anchor-width)]",
-  "[&:is([data-starting-style],[data-ending-style])]:[--m-ie:calc(100%-var(--anchor-width))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:calc(100%-var(--anchor-height))]",
-  "[&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:calc(100%-var(--anchor-width))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px]",
-  "[&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:calc(100%-var(--anchor-height))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
-  "[&[data-variant=bare]:is([data-starting-style],[data-ending-style])]:[--m-hp:0px]",
+  "[--ok-morph-select-bs:0px] [--ok-morph-select-be:0px] [--ok-morph-select-is:0px] [--ok-morph-select-ie:0px] [--ok-morph-select-hw:100%] [--ok-morph-select-hp:var(--ok-morph-select-pad)] [--ok-morph-select-r:var(--ok-radius-surface)]",
+  "[&:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-hw:var(--anchor-width)]",
+  "[&:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-ie:calc(100%-var(--anchor-width))] [&:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-be:calc(100%-var(--anchor-height))]",
+  "[&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-is:calc(100%-var(--anchor-width))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-ie:0px]",
+  "[&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-bs:calc(100%-var(--anchor-height))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-be:0px]",
 ].join(" ");
+const BARE_HEAD = "[&:is([data-starting-style],[data-ending-style])]:[--ok-morph-select-hp:0px]";
 
 // How long the surface takes to grow, and to fold back (the exit ratio of a popup).
 const MORPH =
   "duration-(--ok-dur-modal) ease-(--ok-ease-out) group-data-[ending-style]/popup:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]";
 
-// The surface: the edge, the fill and the shadow of the popup, from the trigger's rectangle to the
-// popup's. It is drawn under the panel and never takes a press.
+// The surface: the fill, the hairline and the shadow of an overlay, from the trigger's rectangle to
+// the popup's. It is drawn under the panel and never takes a press. It has no edge and no shadow
+// while it is the size of the trigger, which has neither.
 const SKIN = [
-  "pointer-events-none absolute z-0 rounded-(--m-r) border border-(--ok-edge) bg-popover shadow-md",
-  "[inset-block-start:var(--m-bs)] [inset-block-end:var(--m-be)] [inset-inline-start:var(--m-is)] [inset-inline-end:var(--m-ie)]",
+  "ok-edge-contrast pointer-events-none absolute z-0 rounded-(--ok-morph-select-r) border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  "inset-bs-(--ok-morph-select-bs) inset-be-(--ok-morph-select-be) inset-s-(--ok-morph-select-is) inset-e-(--ok-morph-select-ie)",
   "transition-[inset-block-start,inset-block-end,inset-inline-start,inset-inline-end,border-radius,box-shadow,border-color]",
   "group-data-[presentation=sheet]/popup:hidden",
-  "group-data-[starting-style]/popup:shadow-none group-data-[ending-style]/popup:shadow-none",
-  "group-data-[variant=soft]/popup:border-transparent group-data-[variant=soft]/popup:bg-[color-mix(in_oklab,var(--popover)_92%,var(--foreground))]",
-  "group-data-[variant=bare]/popup:group-data-[starting-style]/popup:border-transparent group-data-[variant=bare]/popup:group-data-[ending-style]/popup:border-transparent",
+  "group-data-[starting-style]/popup:border-transparent group-data-[starting-style]/popup:shadow-none group-data-[ending-style]/popup:border-transparent group-data-[ending-style]/popup:shadow-none",
   MORPH,
 ].join(" ");
 
@@ -172,36 +164,36 @@ const SKIN = [
 // physical order, so the two inline ones swap in an RTL page.
 const PANEL = [
   "relative z-10 flex flex-col group-data-[side=top]/popup:flex-col-reverse",
-  "[clip-path:inset(var(--m-bs)_var(--m-ie)_var(--m-be)_var(--m-is)_round_var(--m-r))]",
-  "rtl:[clip-path:inset(var(--m-bs)_var(--m-is)_var(--m-be)_var(--m-ie)_round_var(--m-r))]",
+  "[clip-path:inset(var(--ok-morph-select-bs)_var(--ok-morph-select-ie)_var(--ok-morph-select-be)_var(--ok-morph-select-is)_round_var(--ok-morph-select-r))]",
+  "rtl:[clip-path:inset(var(--ok-morph-select-bs)_var(--ok-morph-select-is)_var(--ok-morph-select-be)_var(--ok-morph-select-ie)_round_var(--ok-morph-select-r))]",
   "group-data-[presentation=sheet]/popup:[clip-path:none]",
   "transition-[clip-path]",
   MORPH,
 ].join(" ");
 
-// The header is the trigger again: the same height, space and text, so the eye sees one thing that
-// grew. It is as wide as the trigger until the surface has grown, then as wide as the panel.
+// The header is the trigger again: the same height, space, text and icon, so the eye sees one thing
+// that grew. It is as wide as the trigger until the surface has grown, then as wide as the panel.
 const HEAD = [
-  "relative flex shrink-0 items-center gap-2 border border-transparent",
-  "[inline-size:var(--m-hw)] [padding-inline:var(--m-hp)] group-data-[align=end]/popup:ms-auto",
-  "transition-[inline-size,padding-inline]",
-  "group-data-[presentation=sheet]/popup:[inline-size:100%] group-data-[presentation=sheet]/popup:px-(--morph-pad)",
+  "relative flex shrink-0 items-center",
+  "w-(--ok-morph-select-hw) px-(--ok-morph-select-hp) group-data-[align=end]/popup:ms-auto",
+  "transition-[width,padding-inline]",
+  "group-data-[presentation=sheet]/popup:w-full group-data-[presentation=sheet]/popup:px-(--ok-morph-select-pad)",
   MORPH,
 ].join(" ");
 
-// The gliding highlight: one bar that moves between the rows. Its corner is the popup's minus the 0.25rem
-// of the list around it, so the two are concentric. It sits in the list and scrolls with
-// it, and its first placement has no transition so it does not slide in from the top.
+// The gliding highlight: one bar that moves between the rows, a fill step that is one deeper over the
+// chosen row. It rounds like a row (`rounded-inner` of the list's numbers), sits in the list and
+// scrolls with it, and its first placement has no transition so it does not slide in from the top.
 const GLIDE =
-  "pointer-events-none absolute inset-x-1 top-0 rounded-(--m-row-r) bg-accent opacity-0 transition-[transform,height,opacity] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-instant:transition-none data-on:opacity-100 group-data-[variant=soft]/popup:bg-foreground/10";
+  "pointer-events-none absolute inset-x-(--ok-space-stack-xs) top-0 rounded-inner bg-(--ok-fill-2) opacity-0 transition-[transform,height,opacity,background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-instant:transition-none data-on:opacity-100 data-deeper:bg-(--ok-fill-3)";
 
-// A row: the highlight is the glide, so the row itself stays clear. The list has 0.25rem around it,
-// so the text lines up with the header's.
+// A row: the highlight is the glide, so the row itself stays clear. The list has `--ok-space-stack-xs`
+// around it, so the text lines up with the header's.
 const ROW =
-  "data-highlighted:bg-transparent group-data-[variant=soft]/popup:data-highlighted:bg-transparent relative z-10 px-[calc(var(--morph-pad)-0.1875rem)]";
+  "z-10 px-[calc(var(--ok-morph-select-pad)-var(--ok-space-stack-xs))] data-highlighted:bg-transparent data-selected:data-highlighted:bg-transparent";
 
 const LIST =
-  "[--m-row-r:max(calc(var(--m-r)_-_0.25rem),0px)] relative min-h-0 overflow-y-auto overscroll-contain p-1 max-h-[min(var(--morph-list,18.5rem),calc(var(--available-height)-var(--morph-head)))] group-data-[presentation=sheet]/popup:max-h-none";
+  "relative min-h-0 overflow-y-auto overscroll-contain max-h-(--ok-morph-select-list-max) group-data-[presentation=sheet]/popup:max-h-none";
 
 // ---------------------------------------------------------------------------------------------
 // The parts that are drawn for you.
@@ -219,7 +211,17 @@ const ROLL = {
   exit: (direction: Direction) => ({ y: direction > 0 ? "-70%" : "70%", opacity: 0 }),
 };
 
-function Roll({ text, icon, muted }: { text: string; icon?: React.ReactNode; muted: boolean }) {
+function Roll({
+  text,
+  icon,
+  muted,
+  gap,
+}: {
+  text: string;
+  icon?: React.ReactNode;
+  muted: boolean;
+  gap: string;
+}) {
   const direction = React.useContext(RollContext);
   return (
     <span className="relative block min-w-0 flex-1 overflow-hidden">
@@ -232,9 +234,9 @@ function Roll({ text, icon, muted }: { text: string; icon?: React.ReactNode; mut
           animate="center"
           exit="exit"
           transition={{ duration: DURATION.menu, ease: EASE_OUT }}
-          className={cn("flex items-center gap-2", muted && "text-muted-foreground")}
+          className={cn("flex items-center", gap, muted && "text-muted-foreground")}
         >
-          {icon ? <span className="inline-flex shrink-0 [&_svg]:size-4">{icon}</span> : null}
+          {icon ? <span className="inline-flex shrink-0">{icon}</span> : null}
           <span className="min-w-0 truncate">{text}</span>
         </m.span>
       </AnimatePresence>
@@ -253,7 +255,7 @@ function renderOption(option: MorphSelectOption) {
       value={option.value}
       label={option.label}
       disabled={option.disabled}
-      className={ROW}
+      className={cn(ROW, option.description && "py-(--ok-space-stack-xs)")}
     >
       {option.icon ? <SelectItemIcon>{option.icon}</SelectItemIcon> : null}
       <span className="flex min-w-0 flex-1 flex-col">
@@ -316,6 +318,7 @@ function useGlide(list: React.RefObject<HTMLElement | null>) {
         return;
       }
       if (!placed) glide.setAttribute("data-instant", "");
+      glide.toggleAttribute("data-deeper", row.hasAttribute("data-selected"));
       glide.style.transform = `translateY(${row.offsetTop}px)`;
       glide.style.height = `${row.offsetHeight}px`;
       glide.setAttribute("data-on", "");
@@ -331,7 +334,7 @@ function useGlide(list: React.RefObject<HTMLElement | null>) {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ["data-highlighted"],
+      attributeFilter: ["data-highlighted", "data-selected"],
     });
     place();
     return () => observer.disconnect();
@@ -380,16 +383,18 @@ type MorphSelectProps = {
   required?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
-  /** Marks the choice wrong: the edge turns red and the field shakes once. A Field sets it for you. */
+  /** Marks the choice wrong: the fill turns red and the field shakes once. A Field sets it for you. */
   invalid?: boolean;
   /** A spinner in the trigger and the header. */
   loading?: boolean;
-  /** The height of the trigger and the rows, from the control tokens. */
-  size?: FieldSize;
-  /** `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
+  /** The height of the trigger and the rows, from the control tokens, level with a Button and an Input. */
+  size?: SelectSize;
+  /** `soft` (default), a fill with no edge, or `bare`, with no box. The open surface is the same for both. */
   variant?: SelectVariant;
   /** Shows the soft focus halo. Off by default, as on an `Input`. */
   focusRing?: boolean;
+  /** A `bare` trigger only: a thin line under the text while it has the keyboard focus. */
+  focusLine?: boolean;
   /** The trigger fills the width of its container. It is `15rem` wide otherwise. */
   fullWidth?: boolean;
   /** The trigger is as wide as its label, up to `20rem`, like a pill. */
@@ -445,14 +450,17 @@ function MorphSelect({
   invalid = false,
   loading = false,
   size = "default",
-  variant,
-  focusRing,
+  variant: ownVariant,
+  focusRing: ownRing,
+  focusLine = false,
   fullWidth = false,
   fit = false,
   className,
   emptyLabel,
 }: MorphSelectProps) {
-  const { depth } = useFieldLook({ variant });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const step = fieldStep(size);
+  const bundle = controlSize(step);
   const messages = useMessages();
   const model = React.useMemo(() => buildModel(items), [items]);
   const search = searchable === "auto" ? model.options.length > PAGE : searchable;
@@ -527,9 +535,11 @@ function MorphSelect({
   };
 
   const render = React.useMemo(() => entriesOf(model.byValue), [model]);
+  // The open surface is as wide as the panel, never narrower than the trigger or wider than the page,
+  // and the list is as tall as asked, never taller than what the page leaves under the header.
   const style = {
-    "--morph-panel": `${panelWidth}px`,
-    "--morph-list": `${maxListHeight}px`,
+    "--ok-morph-select-width": `max(var(--anchor-width), min(${panelWidth}px, calc(100vw - 2rem)))`,
+    "--ok-morph-select-list-max": `min(${maxListHeight}px, calc(var(--available-height) - var(--ok-morph-select-head)))`,
   } as React.CSSProperties;
 
   return (
@@ -538,7 +548,10 @@ function MorphSelect({
         <RollContext.Provider value={direction}>
           <div
             ref={host}
-            className={cn("inline-flex min-w-0 flex-col gap-1.5", fullWidth && "w-full")}
+            className={cn(
+              "inline-flex min-w-0 flex-col gap-(--ok-space-stack-xs)",
+              fullWidth && "w-full",
+            )}
           >
             <Select<string, false>
               controller={controller}
@@ -548,6 +561,7 @@ function MorphSelect({
               size={size}
               variant={variant}
               focusRing={focusRing}
+              focusLine={focusLine}
               fullWidth={fullWidth}
               invalid={invalid}
               loading={loading}
@@ -566,17 +580,14 @@ function MorphSelect({
               <SelectLabel className={hideLabel ? "sr-only" : undefined}>{label}</SelectLabel>
               <SelectTrigger
                 onKeyDown={keys}
-                className={cn(
-                  fit && "w-auto min-w-24 max-w-[min(20rem,calc(100vw-2rem))]",
-                  className,
-                )}
+                className={cn(fit && "w-auto min-w-24 max-w-xs", className)}
               >
                 {/* The icon comes from the data, so it shows before the list has ever opened. */}
-                <SelectValue className="flex items-center gap-2">
+                <SelectValue className={cn("flex items-center", bundle.gap)}>
                   {(value: { value: unknown; label: string; placeholder: boolean }) => (
                     <>
                       {value.placeholder || !model.byValue.get(String(value.value))?.icon ? null : (
-                        <span className="inline-flex shrink-0 [&_svg]:size-4">
+                        <span className="inline-flex shrink-0">
                           {model.byValue.get(String(value.value))?.icon}
                         </span>
                       )}
@@ -595,11 +606,10 @@ function MorphSelect({
                 sideOffset={-anchorHeight}
                 emptyLabel={emptyLabel}
                 style={style}
-                className={cn(ROOT, SIZE[size])}
+                className={cn(ROOT, SIZE[step], variant === "bare" && BARE_HEAD)}
               >
                 <Panel
-                  depth={depth}
-                  size={size}
+                  step={step}
                   search={search}
                   searchPlaceholder={searchPlaceholder ?? model.byValue.get(current ?? "")?.label}
                   placeholder={placeholder}
@@ -623,7 +633,7 @@ function MorphSelect({
 }
 
 type PanelProps = {
-  size: FieldSize;
+  step: ControlSize;
   search: boolean;
   searchPlaceholder?: string;
   placeholder?: string;
@@ -633,12 +643,11 @@ type PanelProps = {
   byValue: Map<string, MorphSelectOption>;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
   close: () => void;
-  depth: boolean;
 };
 
 // What is in the popup: the skin that grows, and over it the header and the list, clipped to it.
 function Panel({
-  size,
+  step,
   search,
   searchPlaceholder,
   placeholder,
@@ -648,19 +657,15 @@ function Panel({
   byValue,
   onKeyDown,
   close,
-  depth,
 }: PanelProps) {
   const messages = useMessages();
+  const { height, gap, icon, text } = controlSize(step);
   const list = React.useRef<HTMLDivElement>(null);
   const glide = useGlide(list);
   const empty = placeholder ?? messages.selectPlaceholder;
   return (
     <>
-      <span
-        aria-hidden="true"
-        data-slot="morph-select-skin"
-        className={cn(SKIN, depth && "inset-shadow-lit-bordered")}
-      />
+      <span aria-hidden="true" data-slot="morph-select-skin" className={SKIN} />
       <div data-slot="morph-select-panel" className={PANEL}>
         <div
           data-slot="morph-select-head"
@@ -671,8 +676,11 @@ function Panel({
           onClick={search ? undefined : close}
           className={cn(
             HEAD,
-            HEAD_SIZE[size],
-            search ? "" : "cursor-default group-data-[presentation=sheet]/popup:hidden",
+            height,
+            gap,
+            icon,
+            text,
+            !search && "cursor-default group-data-[presentation=sheet]/popup:hidden",
           )}
         >
           {search ? (
@@ -680,9 +688,7 @@ function Panel({
               <SelectValue className="flex-none overflow-visible">
                 {(value: { value: unknown; placeholder: boolean }) =>
                   value.placeholder ? null : (
-                    <span className="inline-flex [&_svg]:size-4">
-                      {byValue.get(String(value.value))?.icon}
-                    </span>
+                    <span className="inline-flex">{byValue.get(String(value.value))?.icon}</span>
                   )
                 }
               </SelectValue>
@@ -690,13 +696,13 @@ function Panel({
                 aria-label={searchPlaceholder ?? messages.search}
                 placeholder={searchPlaceholder ?? messages.search}
                 onKeyDown={onKeyDown}
-                className="ok-text min-w-0 flex-1 text-[length:inherit] placeholder:text-muted-foreground"
               />
             </>
           ) : (
             <SelectValue className="flex-1 overflow-visible">
               {(value: { value: unknown; label: string; placeholder: boolean }) => (
                 <Roll
+                  gap={gap}
                   text={value.placeholder ? empty : value.label.replace(/[⁦-⁩]/g, "")}
                   icon={value.placeholder ? undefined : byValue.get(String(value.value))?.icon}
                   muted={value.placeholder}
@@ -704,16 +710,22 @@ function Panel({
               )}
             </SelectValue>
           )}
-          <span className="pointer-events-none flex shrink-0 items-center gap-1">
-            {loading ? <Loader aria-hidden size="sm" className="[--ok-loader-size:1rem]" /> : null}
+          <span className="pointer-events-none flex shrink-0 items-center gap-(--ok-space-stack-xs)">
+            {loading ? (
+              <Loader
+                aria-hidden
+                size="sm"
+                className="[--ok-loader-size:var(--ok-morph-select-icon)]"
+              />
+            ) : null}
             <Icon
               icon={ChevronDownIcon}
               aria-hidden="true"
-              className="size-4 rotate-180 text-muted-foreground transition-transform duration-(--ok-dur-hover) group-data-[starting-style]/popup:rotate-0 group-data-[ending-style]/popup:rotate-0"
+              className="size-(--ok-morph-select-icon) rotate-180 text-muted-foreground transition-transform duration-(--ok-dur-hover) group-data-[starting-style]/popup:rotate-0 group-data-[ending-style]/popup:rotate-0"
             />
           </span>
         </div>
-        <SelectEmpty className="px-3 py-6 text-center text-sm text-muted-foreground empty:hidden">
+        <SelectEmpty>
           {(state) =>
             state.empty
               ? state.loading
@@ -722,7 +734,7 @@ function Panel({
               : null
           }
         </SelectEmpty>
-        <SelectList ref={list} className={LIST}>
+        <SelectList ref={list} className={cn(LIST, LIST_BODY)}>
           {(state: { items: ListData<unknown> }) => (
             <>
               <span

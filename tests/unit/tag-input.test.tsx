@@ -168,31 +168,76 @@ describe("TagInput on the server", () => {
 });
 
 describe("TagInput looks", () => {
-  test("outline, soft and bare differ, and focusRing changes the halo", () => {
-    const looks = (["outline", "soft", "bare"] as const).map((variant) =>
+  test("soft and bare differ, and focusRing changes the halo", () => {
+    const looks = (["soft", "bare"] as const).map((variant) =>
       html(<TagInput variant={variant} />),
     );
-    expect(new Set(looks).size).toBe(3);
-    expect(attr(/<div[^>]*data-slot="tag-input"[^>]*>/.exec(looks[1]!)![0], "data-variant")).toBe(
+    expect(new Set(looks).size).toBe(2);
+    expect(attr(/<div[^>]*data-slot="tag-input"[^>]*>/.exec(looks[0]!)![0], "data-variant")).toBe(
       "soft",
     );
     expect(html(<TagInput focusRing />)).not.toBe(html(<TagInput />));
   });
 
+  test("a soft field is a fill step with the size's padding; a bare one has no box", () => {
+    const shell = (markup: string) =>
+      /<div[^>]*data-slot="tag-input"[^>]*>/.exec(markup)![0].match(/class="([^"]*)"/)![1]!;
+    const soft = shell(html(<TagInput />));
+    expect(soft.split(" ")).toContain("p-(--ok-chip-room)");
+    expect(soft).toContain("bg-(--ok-fill-2)");
+    expect(soft).toContain("min-h-(--ok-tag-input-field)");
+    expect(soft).toContain("text-(length:--ok-control-md-text)");
+    const bare = shell(html(<TagInput variant="bare" />));
+    expect(bare).toContain("bg-transparent");
+    expect(bare.split(" ")).not.toContain("p-(--ok-chip-room)");
+    expect(bare).not.toMatch(/(^|\s)(bg-\(--ok-fill|rounded-|px-|shadow-)/);
+  });
+
   test("a FieldLookProvider sets the variant, and the prop wins", () => {
     const inherited = html(
-      <FieldLookProvider variant="soft">
+      <FieldLookProvider variant="bare">
         <TagInput />
       </FieldLookProvider>,
     );
-    expect(inherited).toContain('data-variant="soft"');
+    expect(inherited).toContain('data-variant="bare"');
     expect(
       html(
-        <FieldLookProvider variant="soft">
-          <TagInput variant="bare" />
+        <FieldLookProvider variant="bare">
+          <TagInput variant="soft" />
         </FieldLookProvider>,
       ),
-    ).toContain('data-variant="bare"');
+    ).toContain('data-variant="soft"');
+    // A look of the three that is `outline` reads as the soft one.
+    expect(
+      html(
+        <FieldLookProvider variant="outline">
+          <TagInput />
+        </FieldLookProvider>,
+      ),
+    ).toContain('data-variant="soft"');
+  });
+
+  test("a chip is sized from the field: its height, text and remove button are the chip family's", () => {
+    const sizes = ["xs", "sm", "default", "lg", "xl", "2xl"] as const;
+    const steps = ["xs", "sm", "md", "lg", "xl", "2xl"];
+    sizes.forEach((size, index) => {
+      const chip = chips(html(<TagInput size={size} defaultValue={["a"]} />))[0]![0];
+      const classes = attr(chip, "class")!.split(" ");
+      expect(classes).toContain(`h-(--ok-chip-${steps[index]})`);
+      expect(classes).toContain(`text-(length:--ok-chip-${steps[index]}-text)`);
+      expect(classes).toContain("rounded-inner");
+      expect(classes).not.toContain("h-6");
+    });
+  });
+
+  test("the list is the overlay surface, whatever the variant, and its rows are the ladder's", () => {
+    expect(source).toContain("LIST_SURFACE");
+    expect(source).toContain("LIST_BODY");
+    expect(source).toContain("LIST_ROW");
+    expect(source).toContain("rowSize(");
+    expect(source).not.toMatch(
+      /POPUP_LOOK|LIT_EDGE|useFieldLook|fieldLook\(|COMBOBOX_BARE|GROUP_SURFACE|FIELD_BUTTON|data-variant=\{variant\}\s*\n\s*className=\{cn\(LIST/,
+    );
   });
 
   test("six sizes are six different fields", () => {
@@ -305,12 +350,12 @@ const ratio = (a: Oklch, b: Oklch) => {
 };
 
 describe("TagInput contrast, in light and dark", () => {
-  test("the shares the test mixes are the ones the component sets", () => {
-    expect(source).toContain("bg-foreground/12");
-    expect(source).toContain("group-data-[variant=soft]/field:bg-foreground/16");
-    expect(source).toContain("data-invalid:bg-destructive/10");
-    expect(source).toContain("focus-visible:bg-foreground/28");
-    expect(source).toContain("data-invalid:focus-visible:bg-destructive/20");
+  test("the fills the test stacks are the ones the component sets", () => {
+    // A soft field is the second fill step and its chip the third; a bare field's chip is the second.
+    expect(source).toContain('soft: "bg-(--ok-fill-3) focus-visible:bg-(--ok-fill-4)"');
+    expect(source).toContain('bare: "bg-(--ok-fill-2) focus-visible:bg-(--ok-fill-3)"');
+    expect(source).toContain("data-invalid:bg-transparent");
+    expect(source).toContain("data-invalid:focus-visible:bg-destructive/12");
   });
 
   for (const [name, t] of [
@@ -321,8 +366,9 @@ describe("TagInput contrast, in light and dark", () => {
 
     test(`${name}: the text of a tag is 4.5:1 on its fill, and while it is selected`, () => {
       const foreground = parse(t["foreground"]!);
-      // The soft look's tag sits on a field already tinted by 8%, so its 16% is about 22% there.
-      for (const share of [0.12, 0.16, 0.22, 0.28]) {
+      // Fill steps are 10, 15 and 25% washes. A soft chip stacks the third on the field's second (about
+      // 23%), focused the fourth (about 33%); a bare chip is the second, focused the third.
+      for (const share of [0.1, 0.15, 0.235, 0.325]) {
         expect(
           ratio(foreground, mix(t["foreground"]!, share, t["background"]!)),
         ).toBeGreaterThanOrEqual(4.5);
@@ -331,12 +377,12 @@ describe("TagInput contrast, in light and dark", () => {
 
     test(`${name}: an invalid tag is 4.5:1 on its wash, and selected`, () => {
       const destructive = parse(t["destructive"]!);
-      expect(
-        ratio(destructive, mix(t["destructive"]!, 0.1, t["background"]!)),
-      ).toBeGreaterThanOrEqual(4.5);
-      expect(
-        ratio(destructive, mix(t["destructive"]!, 0.2, t["background"]!)),
-      ).toBeGreaterThanOrEqual(4.5);
+      // An invalid field tints to 12% (FIELD_BOX), its invalid chip keeps that, and focused it adds 12% (about 23%).
+      for (const share of [0.12, 0.226]) {
+        expect(
+          ratio(destructive, mix(t["destructive"]!, share, t["background"]!)),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
     });
 
     test(`${name}: the placeholder and the +N are 4.5:1 on the page, and the edge 3:1`, () => {

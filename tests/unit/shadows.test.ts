@@ -373,6 +373,7 @@ describe("the components", () => {
       for (const use of level.uses) {
         const source = readFileSync(`${root}/components/${use.component}.tsx`, "utf8");
         const lookMaps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
+        const controlLib = readFileSync(`${root}/lib/control.ts`, "utf8");
         expect({
           rung: level.rung,
           use: use.component,
@@ -382,7 +383,9 @@ describe("the components", () => {
             (/CONTROL_DEPTH|BOX_DEPTH|SURFACE_DEPTH|SURFACE_LOOK/.test(source) &&
               lookMaps.includes(use.className)) ||
             // A popup takes its look from the shared maps, which write the class out.
-            (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)),
+            (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)) ||
+            // An open list is the overlay surface of lib/control.ts.
+            (source.includes("LIST_SURFACE") && controlLib.includes(use.className)),
         }).toEqual({
           rung: level.rung,
           use: use.component,
@@ -426,7 +429,7 @@ describe("the components", () => {
         maps,
       );
     expect(soft?.[1]).toBe("shadow-lg");
-    for (const name of ["menu", "select", "input", "command", "expanding-search"]) {
+    for (const name of ["menu", "input", "command", "expanding-search"]) {
       const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
       expect({ name, shared: /\bPOPUP_LOOK\b/.test(source) }).toEqual({ name, shared: true });
     }

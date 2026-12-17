@@ -745,7 +745,7 @@ function PaginationPageSize({ className, variant, focusRing, sizes }: PageSizePr
         onValueChange={(next) => c.setPageSize(Number(next))}
         disabled={c.disabled}
         size={c.size}
-        variant={variant}
+        variant={flatVariant(variant)}
         focusRing={focusRing}
       >
         <SelectLabel className="whitespace-nowrap text-muted-foreground">

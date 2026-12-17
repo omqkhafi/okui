@@ -8,7 +8,6 @@ import ExampleForm from "./form.ar";
 import ExampleFormat from "./format.ar";
 import ExampleGamut from "./gamut.ar";
 import ExampleLooksBare from "./looks-bare.ar";
-import ExampleLooksOutline from "./looks-outline.ar";
 import ExampleLooksSoft from "./looks-soft.ar";
 import ExampleOverview from "./overview.ar";
 import ExampleParts from "./parts.ar";
@@ -31,7 +30,6 @@ export const examples = {
   format: ExampleFormat,
   gamut: ExampleGamut,
   "looks-bare": ExampleLooksBare,
-  "looks-outline": ExampleLooksOutline,
   "looks-soft": ExampleLooksSoft,
   overview: ExampleOverview,
   parts: ExampleParts,

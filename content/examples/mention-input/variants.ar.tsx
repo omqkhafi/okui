@@ -10,13 +10,12 @@ const people: MentionOption[] = [
   { value: "abdullah", label: "عبدالله الحربي", description: "البحث" },
 ];
 
-// The same three looks as every field: `outline`, `soft` and `bare`. `focusRing` adds the soft
-// halo while the field has the keyboard focus. The list that opens follows the look of the field.
+// The two looks of every field: `soft` and `bare`. `focusRing` adds the soft halo while the field has
+// the keyboard focus, and `focusLine` a line under a bare one. The list that opens is the same for both.
 export default function MentionInputVariantsExample() {
   const triggers = [{ char: "@", type: "person", avatars: true, items: people }];
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <MentionInput aria-label="مخطط" fullWidth placeholder="مخطط" triggers={triggers} />
       <MentionInput
         aria-label="ناعم"
         fullWidth
@@ -29,13 +28,15 @@ export default function MentionInputVariantsExample() {
         fullWidth
         placeholder="بلا إطار"
         variant="bare"
+        focusLine
         triggers={triggers}
       />
       <MentionInput
-        aria-label="مخطط مع حلقة تركيز"
+        aria-label="ناعم مع حلقة تركيز"
         fullWidth
+        variant="soft"
         focusRing
-        placeholder="مخطط مع حلقة تركيز"
+        placeholder="ناعم مع حلقة تركيز"
         triggers={triggers}
       />
     </div>

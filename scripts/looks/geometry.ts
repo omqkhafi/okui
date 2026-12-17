@@ -2,17 +2,23 @@
 // What the size ladders measure on /lab/geometry, read from the page in light and dark, LTR and RTL:
 // the height of every control and badge against its token, where the text sits, the icon boxes, text
 // that is cut off, and the rows of a list. Used by the geometry spec, which asserts it.
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { MODES, openPage } from "./measure";
 
 export const GEOMETRY_PATH = "/lab/geometry";
 
-/** The row token each size of a list reads: only these three sizes have a row. */
+/**
+ * The row token each field size reads: the row ladder has three rungs, so `xs` and `sm` read the first
+ * and `lg` and above the last (`rowSize` in lib/control.ts).
+ */
 export const ROW_TOKENS: Record<string, string> = {
+  xs: "--ok-row-sm",
   sm: "--ok-row-sm",
   md: "--ok-row-md",
   lg: "--ok-row-lg",
+  xl: "--ok-row-lg",
+  "2xl": "--ok-row-lg",
 };
 
 export type Icon = { width: number; height: number; top: number; edge: number };
@@ -32,10 +38,14 @@ export type SampleGeometry = {
   texts: number;
   /** What is cut off, in words; empty when nothing is. */
   clipped: string[];
+  /** The chip in the box, for a sample that holds one: its height, and the space above and below it. */
+  chip: { height: number; expectedHeight: number; above: number; below: number } | null;
 };
 export type RowGeometry = {
   mode: string;
   lang: string;
+  /** The component whose list is open, as the page names it. */
+  component: string;
   size: string;
   heights: number[];
   expectedHeight: number;
@@ -182,6 +192,18 @@ export function readSamples(mode: string): SampleGeometry[] {
       }
     }
 
+    // A chip is as high as `--ok-chip-<size>` and sits in the middle of its field.
+    const chipEl = sample.dataset.chip ? box.querySelector(sample.dataset.chip) : null;
+    const chipRect = chipEl?.getBoundingClientRect();
+    const chip = chipRect
+      ? {
+          height: chipRect.height,
+          expectedHeight: tokenPx(sample.dataset.chipToken!),
+          above: chipRect.top - rect.top,
+          below: rect.bottom - chipRect.bottom,
+        }
+      : null;
+
     results.push({
       mode,
       lang: sample.dataset.lang!,
@@ -196,9 +218,29 @@ export function readSamples(mode: string): SampleGeometry[] {
       icons,
       texts: texts.length,
       clipped,
+      chip,
     });
   }
   return results;
+}
+
+/**
+ * Opens the list of one field. Most open with a press on their button; a field you type in opens by
+ * a key: a tag field with ArrowDown, a mention field with its trigger character.
+ */
+async function openList(page: Page, list: Locator, component: string) {
+  const options = page.getByRole("option").filter({ visible: true });
+  if (component === "mention-input") {
+    await list.locator("[data-slot=token-input-editor]").click();
+    await page.keyboard.type("@");
+  } else if (component === "tag-input" || component === "select-combobox") {
+    await list.locator("input").first().click();
+    await page.keyboard.press("ArrowDown");
+  } else {
+    await list.locator("[data-slot=select-trigger], button").first().click();
+  }
+  await options.first().waitFor({ state: "visible", timeout: 5000 });
+  return options;
 }
 
 /** Opens each list of rows and reads the height of its rows. */
@@ -209,11 +251,10 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
     const list = lists.nth(index);
     const size = (await list.getAttribute("data-rows"))!;
     const lang = (await list.getAttribute("data-lang"))!;
+    const component = (await list.getAttribute("data-rows-of")) ?? "select";
     const token = ROW_TOKENS[size];
     if (!token) continue;
-    await list.locator("[data-slot=select-trigger], button").first().click();
-    const options = page.getByRole("option").filter({ visible: true });
-    await options.first().waitFor({ state: "visible", timeout: 5000 });
+    const options = await openList(page, list, component);
     // The popup grows into place; measure it settled.
     await page.waitForTimeout(350);
     const measured = await options.evaluateAll((nodes, rowToken) => {
@@ -225,7 +266,7 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
       probe.remove();
       return { heights: nodes.map((node) => node.getBoundingClientRect().height), expectedHeight };
     }, token);
-    rows.push({ mode, lang, size, ...measured });
+    rows.push({ mode, lang, component, size, ...measured });
     await page.keyboard.press("Escape");
     await options
       .first()

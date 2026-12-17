@@ -280,6 +280,43 @@ test.describe("states and forms", () => {
   });
 });
 
+test.describe("geometry", () => {
+  test("one row of chips is exactly the control height, and a chip sits centered in it", async ({
+    page,
+  }) => {
+    const box = shell(page, "Basic");
+    const outer = (await box.boundingBox())!;
+    const chip = (await chips(box).first().boundingBox())!;
+    const control = await page.evaluate(
+      () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 2,
+    );
+    expect(outer.height).toBeCloseTo(control, 0);
+    // The same space above and below, and a chip a step under the field.
+    expect(chip.y - outer.y).toBeCloseTo(outer.y + outer.height - (chip.y + chip.height), 0);
+    expect(chip.height).toBeLessThan(outer.height);
+  });
+
+  test("the text line and the chips share the row, and the suggestion rows are on the ladder", async ({
+    page,
+  }) => {
+    const box = shell(page, "Suggest");
+    const input = field(page, "Suggest");
+    await input.click();
+    await input.pressSequentially("ne");
+    const rows = page.getByRole("option");
+    await expect(rows).toHaveCount(2);
+    const host = (await box.boundingBox())!;
+    // The popup grows into place, so a row is read once it has settled.
+    await expect
+      .poll(async () => (await rows.first().boundingBox())!.height)
+      .toBeCloseTo(host.height, 0);
+    // The list is one surface whatever the field: the overlay level, not a box of the field's look.
+    const popup = page.locator("[data-tag-popup]");
+    await expect(popup).toHaveCSS("z-index", /\d+/);
+    expect(await popup.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none");
+  });
+});
+
 test("the page has no axe violations", async ({ page }) => {
   const results = await new AxeBuilder({ page }).include("main").analyze();
   expect(results.violations).toEqual([]);

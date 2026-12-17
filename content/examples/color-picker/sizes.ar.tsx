@@ -1,14 +1,22 @@
 import { ColorPicker } from "@/components/okui/color-picker";
 
-const LABELS = { sm: "صغير", default: "افتراضي", lg: "كبير" } as const;
+const LABELS = {
+  xs: "صغير جدًا",
+  sm: "صغير",
+  default: "افتراضي",
+  lg: "كبير",
+  xl: "كبير جدًا",
+  "2xl": "ضخم",
+} as const;
 
-// size يحدد عرض المنتقي وارتفاع مساحته.
+// size حجم تحكم: دائرة اللون التي تفتح المنتقي بارتفاع حقل إدخال من الحجم نفسه، واللوحة التي تفتحها بأحد ثلاثة عروض.
 export default function ColorPickerSizesExample() {
   return (
-    <div className="flex flex-wrap items-start gap-6">
-      {(["sm", "default", "lg"] as const).map((size) => (
+    <div className="flex flex-wrap items-start gap-4">
+      {(["xs", "sm", "default", "lg", "xl", "2xl"] as const).map((size) => (
         <ColorPicker
           key={size}
+          popover
           size={size}
           label={LABELS[size]}
           defaultValue="#a855f7"

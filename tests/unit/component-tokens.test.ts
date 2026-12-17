@@ -53,12 +53,8 @@ const ALLOWED: Allowed[] = [
   ...listed("car", SHORT, {
     "components/carousel.tsx": 5,
   }),
-  ...listed("chip", SHORT, {
-    "components/mention-input.tsx": 2,
-  }),
-  ...listed("cp", SHORT, {
-    "components/color-picker.tsx": 2,
-  }),
+  ...listed("chip", SHORT, {}),
+  ...listed("cp", SHORT, {}),
   ...listed("cropper", SHORT, {
     "components/image-cropper.tsx": 6,
   }),
@@ -99,9 +95,7 @@ const ALLOWED: Allowed[] = [
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
   }),
-  ...listed("tm", SHORT, {
-    "components/trigger-menu.tsx": 2,
-  }),
+  ...listed("tm", SHORT, {}),
   ...listed("zoom", SHORT, {
     "components/image-cropper.tsx": 1,
   }),
@@ -116,18 +110,14 @@ const ALLOWED: Allowed[] = [
     "components/color-picker.tsx": 1,
     "components/command.tsx": 1,
     "components/countdown.tsx": 1,
-    "components/date-picker.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/input.tsx": 1,
     "components/menu.tsx": 1,
     "components/resizable.tsx": 1,
     "components/scroll-area.tsx": 1,
-    "components/select.tsx": 1,
     "components/slot-picker.tsx": 1,
     "components/switch.tsx": 1,
-    "components/tag-input.tsx": 1,
     "components/tree.tsx": 1,
-    "components/trigger-menu.tsx": 1,
   }),
   ...listed("i", SHARED, {
     "components/loader.tsx": 1,
@@ -136,14 +126,12 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("mark", SHARED, {
     "components/code-input.tsx": 1,
-    "components/date-picker.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/rating.tsx": 1,
     "components/signature-pad.tsx": 1,
     "components/slide-button.tsx": 1,
     "components/slider-strip.tsx": 1,
     "components/slider.tsx": 1,
-    "components/tag-input.tsx": 1,
   }),
   ...listed("popup", SHARED, {
     "components/date-picker.tsx": 1,

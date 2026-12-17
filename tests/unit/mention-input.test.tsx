@@ -134,18 +134,48 @@ describe("MentionInput on the server (the real UI SDK)", () => {
     expect(wide).toContain("w-full");
     expect(wide).not.toContain("w-80");
     const line = editorOf(server(field({ multiline: false })));
-    expect(classesOf(line)).toContain("h-8");
+    expect(classesOf(line)).toContain("h-(--ok-control-md)");
     expect(classesOf(line)).toContain("whitespace-nowrap");
   });
 
-  test("a size changes the height and the radius, from xs to 2xl", () => {
-    const radius = (size: string) =>
-      classesOf(editorOf(server(field({ size })))).find((name) =>
-        name.startsWith("rounded-(--ok-radius-control"),
-      );
-    expect(radius("default")).toBe("rounded-(--ok-radius-control)");
-    expect(radius("xs")).toBe("rounded-(--ok-radius-control-xs)");
-    expect(radius("2xl")).toBe("rounded-(--ok-radius-control-2xl)");
+  test("a size changes the height and the text from the control bundle, with one radius", () => {
+    const classes = (size: string, multiline = true) =>
+      classesOf(editorOf(server(field({ size, multiline }))));
+    // One line is the height token of the size, with a line as high as the box so the text is centered.
+    expect(classes("xs", false)).toContain("h-(--ok-control-xs)");
+    expect(classes("xs", false)).toContain("leading-(--ok-control-xs)");
+    expect(classes("2xl", false)).toContain("h-(--ok-control-2xl)");
+    expect(classes("xs", false)).toContain("text-(length:--ok-control-xs-text)");
+    expect(classes("2xl", false)).toContain("text-(length:--ok-control-2xl-text)");
+    // Several lines grow from the textarea minimum.
+    expect(classes("xs")).toContain("min-h-[calc(var(--ok-textarea-min)*0.75)]");
+    expect(classes("2xl")).toContain("min-h-[calc(var(--ok-textarea-min)*1.75)]");
+    // Every size has the one radius, and a soft field has the size's side padding.
+    for (const size of ["xs", "default", "2xl"]) {
+      expect(classes(size)).toContain("rounded-(--ok-radius-control)");
+    }
+    expect(classes("lg")).toContain("px-(--ok-control-lg-px)");
+    // The mention is sized from the same family, one step under the text.
+    expect(classes("lg")).toContain(
+      "[--ok-mention-input-chip:calc(var(--ok-chip-lg-text)*var(--ok-chip-lg-leading))]",
+    );
+  });
+
+  test("a mention is built from the tone recipe and the chip family, with no mixed color", () => {
+    const own = source;
+    expect(own).toContain("CHIP_BOX");
+    expect(own).toContain("CHIP_REMOVE_BOX");
+    expect(own).toContain("RECIPE.info.soft");
+    expect(own).not.toMatch(
+      /color-mix|CONTROL_SURFACE|fieldLook|useFieldLook|listVariant|--ok-chip-tone/,
+    );
+    // The token draws on the client, so the recipe is read from the source: a soft fill and the tone as ink.
+    expect(readFileSync(join(root, "registry/okui/lib/control.ts"), "utf8")).toContain(
+      "rounded-inner",
+    );
+    expect(readFileSync(join(root, "registry/okui/lib/tone.ts"), "utf8")).toContain(
+      "soft: `${SOFT} text-info`",
+    );
   });
 
   test("minRows and maxRows set the height in lines, and only for several lines", () => {
