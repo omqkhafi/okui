@@ -125,6 +125,7 @@
     :root:not([lang]):dir(rtl)
   ):not(code, pre, kbd, samp) {
     --ok-font-sans: "Estedad AR", var(--ok-font-fallback, system-ui, sans-serif);
+    --ok-font-heading: var(--ok-font-sans);
     font-family: var(--ok-font-sans);
   }
   /* A subtree in another language inside it goes back to the Latin line. */
@@ -151,6 +152,7 @@
       samp
     ) {
     --ok-font-sans: "Estedad", var(--ok-font-fallback, system-ui, sans-serif);
+    --ok-font-heading: var(--ok-font-sans);
     font-family: var(--ok-font-sans);
   }
 }

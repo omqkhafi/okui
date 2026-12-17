@@ -126,6 +126,11 @@ describe("the language picks the family", () => {
     expect(css).toContain(":root:not([lang]):dir(rtl)");
     expect(css).toContain('--ok-font-sans: "Estedad AR"');
     expect(css).toContain('--ok-font-sans: "Estedad",');
+    // The heading font follows the pick: both rules set it beside --ok-font-sans.
+    const rules = css.slice(css.indexOf("@layer base"));
+    expect(rules.match(/--ok-font-heading: var\(--ok-font-sans\);/g)?.length).toBe(2);
+    expect(rules).toMatch(/"Estedad AR"[^;]*;\s*--ok-font-heading: var\(--ok-font-sans\);/);
+    expect(rules).toMatch(/"Estedad",[^;]*;\s*--ok-font-heading: var\(--ok-font-sans\);/);
     // Code keeps its own font.
     expect(css).toContain(":not(code, pre, kbd, samp)");
   });
