@@ -456,7 +456,7 @@ test.describe("tooltip: grouping and data-instant", () => {
     const [bold, italic] = await Promise.all(
       ["bar-bold", "bar-italic"].map((id) => recorded(page, id)),
     );
-    expect(bold!.opened[0]!.duration).toBe("0.18s");
+    expect(bold!.opened[0]!.duration).toBe("0.15s");
     expect(bold!.opened[0]!.property).toBe("opacity, scale, translate");
     expect(italic!.opened[0]!.instant).toBe(true);
     expect(italic!.opened[0]!.duration).toBe("0s");
@@ -555,8 +555,8 @@ test.describe("tooltip: motion", () => {
       const rec = await recorded(page, id);
       slides[id] = rec.starting[0]!.translate;
       expect(rec.starting[0]!.scale).toBe("0.96");
-      expect(rec.opened[0]!.duration).toBe("0.18s");
-      expect(rec.ending[0]!.duration).toBe("0.117s");
+      expect(rec.opened[0]!.duration).toBe("0.15s");
+      expect(rec.ending[0]!.duration).toBe("0.0975s");
       expect(rec.ending[0]!.scaleTo).toBe("0.96");
       await settle(page);
     }

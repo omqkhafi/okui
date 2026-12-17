@@ -440,7 +440,7 @@ test.describe("avatar group", () => {
       const ids = ["g-p1", "g-p2", "g-p3", "g-p4", "g-p5", "g-count"];
       const before = await lefts(page, ids);
       await tid(page, "g-p3").hover();
-      // Wait until the move has settled: 0.18 s.
+      // Wait until the move has settled: 0.2 s.
       await expect
         .poll(async () => Math.abs((await lefts(page, ids))[1]! - before[1]!), { timeout: 3000 })
         .toBeGreaterThan(2);
@@ -483,7 +483,7 @@ test.describe("avatar group", () => {
     await context.close();
   });
 
-  test("an avatar that joins grows in from 0.6 over 0.18 s", async ({ page }) => {
+  test("an avatar that joins grows in from 0.6 over 0.2 s", async ({ page }) => {
     await fixtures(page);
     await expect(tid(page, "group-add")).toHaveAttribute("data-mounted", "");
     const seen = await page.evaluate(
@@ -516,7 +516,7 @@ test.describe("avatar group", () => {
     // The ones that were there did not play it: the new one is the only one that moved.
     expect(
       await tid(page, "a-p4").evaluate((el) => getComputedStyle(el).transitionDuration),
-    ).toContain("0.18s");
+    ).toContain("0.2s");
   });
 
   test("an avatar that joins appears at once under reduced motion", async ({ page }) => {
