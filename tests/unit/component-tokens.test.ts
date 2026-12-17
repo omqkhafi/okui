@@ -96,9 +96,6 @@ const ALLOWED: Allowed[] = [
   ...listed("scrollbar", SHORT, {
     "components/scroll-area.tsx": 1,
   }),
-  ...listed("scroller", SHORT, {
-    "components/message-scroller.tsx": 1,
-  }),
   ...listed("signature", SHORT, {
     "components/signature-pad.tsx": 3,
   }),

@@ -17,12 +17,17 @@ import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { CopyIcon } from "@/lib/okui/icons/copy";
 import { ThumbsDownIcon } from "@/lib/okui/icons/thumbs-down";
 import { ThumbsUpIcon } from "@/lib/okui/icons/thumbs-up";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
-// One turn of a conversation. A person's turn is a fill that sits at the end of the line; the
-// reply of a model is flat and takes the whole width, because it is long and holds blocks. Each
-// takes the direction of its own text (`dir="auto"`), so an Arabic question and an English answer
-// each sit on their own side of the same page.
+// One turn of a conversation. A person's turn is one fill step (`--ok-fill-2`) that sits at the end of
+// the line; the reply of a model has no box at all and takes the whole width, because it is long and
+// holds blocks. Each takes the direction of its own text (`dir="auto"`), so an Arabic question and an
+// English answer each sit on their own side of the same page.
+//
+// Flat: no turn, part or action draws a shadow, and nothing is set off by an edge. The bubble sets the
+// two numbers of the nested radius on itself (its corner and its padding), so a block put inside it
+// (a quote, a code block, a file chip) rounds with `rounded-inner` by what is left of the corner.
 
 type MessageFrom = "user" | "assistant";
 
@@ -112,8 +117,8 @@ function MessageAvatar({ name, src, className }: MessageAvatarProps) {
 }
 
 /**
- * The text of the turn. A person's is a fill at most 80% wide and takes the direction of its own
- * letters; a model's is flat and full. Put `Markdown`, text or any block in it.
+ * The text of the turn. A person's is one fill step at most 80% wide and takes the direction of its
+ * own letters; a model's has no box and is full. Put `Markdown`, text or any block in it.
  */
 function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   const { from } = React.useContext(MessageContext);
@@ -124,7 +129,7 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "min-w-0 text-start",
         from === "user" &&
-          "w-fit max-w-[80%] rounded-(--ok-radius-surface) bg-muted px-4 py-2.5 text-foreground wrap-anywhere whitespace-pre-wrap",
+          "ok-text w-fit max-w-4/5 rounded-(--ok-radius-surface) bg-(--ok-fill-2) p-(--ok-space-inset-sm) text-foreground wrap-anywhere whitespace-pre-wrap [--ok-inset:var(--ok-space-inset-sm)] [--ok-radius-outer:var(--ok-radius-surface)]",
         from === "assistant" && "w-full text-foreground",
         className,
       )}
@@ -177,7 +182,7 @@ function MessageNotice({ className, children, ...props }: React.ComponentProps<"
       role={error ? "alert" : "status"}
       className={cn(
         "flex flex-wrap items-center gap-x-2 gap-y-1 text-sm",
-        error ? "text-destructive" : "text-muted-foreground",
+        error ? TONE.destructive.ink : "text-muted-foreground",
         className,
       )}
       {...props}
@@ -209,7 +214,7 @@ function MessageActions({ reveal = "hover", label, className, ...props }: Messag
       className={cn(
         "flex items-center gap-0.5 text-muted-foreground",
         reveal === "hover" &&
-          "opacity-0 transition-opacity group-focus-within/message:opacity-100 group-hover/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none",
+          "opacity-0 transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) group-focus-within/message:opacity-100 group-hover/message:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none",
         className,
       )}
       {...props}

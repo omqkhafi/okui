@@ -4,14 +4,6 @@ import { useEffect, useState } from "react";
 
 import { Attachment, Attachments } from "@/components/okui/attachment";
 import { Button } from "@/components/okui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/okui/card";
 
 // `status` و`progress`. والملف الفاشل يحتفظ بزر إزالته، ويقول لماذا فشل.
 export default function AttachmentUploadExample() {
@@ -24,12 +16,9 @@ export default function AttachmentUploadExample() {
   }, [round]);
 
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>الرفع</CardTitle>
-        <CardDescription>تقدّم، ودوّارة حين لا يُعرف، وفشل يقول لماذا.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">تقدّم، ودوّارة حين لا يُعرف، وفشل يقول لماذا.</p>
+      <div className="flex flex-col gap-3">
         <Attachments>
           <Attachment
             name="design.fig"
@@ -54,19 +43,19 @@ export default function AttachmentUploadExample() {
           />
           <Attachment name="مسودة.docx" size={18000} onRemove={() => {}} />
         </Attachments>
-      </CardContent>
-      <CardFooter>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setProgress(0);
-            setRound((value) => value + 1);
-          }}
-        >
-          ابدأ من جديد
-        </Button>
-      </CardFooter>
-    </Card>
+      </div>
+
+      <Button
+        variant="ghost"
+        className="self-start"
+        size="sm"
+        onClick={() => {
+          setProgress(0);
+          setRound((value) => value + 1);
+        }}
+      >
+        ابدأ من جديد
+      </Button>
+    </div>
   );
 }

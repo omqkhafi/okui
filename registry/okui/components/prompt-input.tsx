@@ -15,16 +15,27 @@ import {
   type TriggerMenuProps,
 } from "@/components/okui/trigger-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
-import { FieldLookProvider, flatVariant, useFieldLook } from "@/hooks/okui/use-field-look";
+import { useFlatFieldLook } from "@/hooks/okui/use-field-look";
+import { FieldSizeProvider } from "@/hooks/okui/use-field-size";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { BUTTON_SIZE, controlSize, fieldStep, type ControlSize } from "@/lib/okui/control";
 import { ArrowUpIcon } from "@/lib/okui/icons/arrow-up";
 import { StopIcon } from "@/lib/okui/icons/stop";
 import { cn } from "@/lib/utils";
 
-// The field a person writes to a model in. It is an Input Group with a Textarea, so it has the
-// three looks, the focus mark and the sizes of every field; the pieces around the text (a header
-// for attachments, a footer for tools and the send button) are the group's block addons.
+// The field a person writes to a model in. It is an Input Group with a Textarea, so it is a flat field
+// like the others: `soft` is a fill with no edge, `bare` is the text alone (its focus is the caret, or
+// `focusLine`, or `focusRing`), and its sizes are the control ladder's. The pieces around the text (a
+// header for attachments, a footer for tools and the send button) are the group's block addons.
 //
+// The buttons in the footer are Buttons on the same rung as the field: ghost icon buttons for the
+// tools and one primary button to send. The parts a header holds (an attachment chip, a context chip)
+// are two rungs below the field, which they read from `FieldSizeProvider`. The group draws the box and
+// the mark, so the Textarea inside is always `bare`: no fill and no mark of its own.
+//
+// Component tokens (rule 13):
+//   --ok-prompt-input-min   the least height of the text, one and a half rungs of the field
+
 // Enter sends and Shift+Enter makes a line, except while an input method is composing (Arabic,
 // Chinese, Japanese and Korean keyboards use Enter to confirm a word) and on a touch screen, where
 // Enter makes a line and the button sends. While a reply is on its way the field stays writable,
@@ -37,6 +48,8 @@ import { cn } from "@/lib/utils";
 type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
 
 type PromptInputContextValue = {
+  step: ControlSize;
+  variant: "soft" | "bare";
   value: string;
   setValue: (value: string) => void;
   status: PromptInputStatus;
@@ -59,7 +72,7 @@ function usePromptInput(): PromptInputContextValue {
 
 type PromptInputProps = Omit<
   React.ComponentProps<typeof InputGroup>,
-  "onSubmit" | "defaultValue" | "children"
+  "onSubmit" | "defaultValue" | "children" | "fullWidth"
 > & {
   children?: React.ReactNode;
   /**
@@ -90,11 +103,26 @@ type PromptInputProps = Omit<
 
 const BUSY: PromptInputStatus[] = ["submitted", "streaming"];
 
+// The least height of the text at each rung: one and a half times the field's control height, written
+// in full so Tailwind finds each class.
+const MIN: Record<ControlSize, string> = {
+  xs: "[--ok-prompt-input-min:calc(var(--ok-control-xs)*1.5)]",
+  sm: "[--ok-prompt-input-min:calc(var(--ok-control-sm)*1.5)]",
+  md: "[--ok-prompt-input-min:calc(var(--ok-control-md)*1.5)]",
+  lg: "[--ok-prompt-input-min:calc(var(--ok-control-lg)*1.5)]",
+  xl: "[--ok-prompt-input-min:calc(var(--ok-control-xl)*1.5)]",
+  "2xl": "[--ok-prompt-input-min:calc(var(--ok-control-2xl)*1.5)]",
+};
+
+// A bare field has no side padding, and nor do the rows around its text.
+const BARE_EDGE = "group-data-[variant=bare]/input-group:px-0";
+
 /**
  * The field for writing to a model. Put a `PromptInputTextarea` in it, then a
  * `PromptInputHeader` (attachments), and a `PromptInputFooter` with tools and a
  * `PromptInputSubmit`. It is a form, so it sends on Enter and by the button, and a person's text
- * is cleared when it goes. It takes the looks of a field (`variant`, `focusRing`).
+ * is cleared when it goes. It is a flat field: `variant` is `soft` (default) or `bare`, and it takes
+ * `size`, `focusRing` and `focusLine` as every field does.
  */
 function PromptInput({
   children,
@@ -109,16 +137,17 @@ function PromptInput({
   onFiles,
   disabled = false,
   className,
+  size = "default",
   variant: ownVariant,
   focusRing: ownRing,
   ...props
 }: PromptInputProps) {
-  // The group and the textarea in it draw one field: both read the look resolved here.
-  const look = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const step = fieldStep(size ?? undefined);
   const [inner, setInner] = React.useState(defaultValue);
   const value = given ?? inner;
   const [dragging, setDragging] = React.useState(false);
-  const depth = React.useRef(0);
+  const entered = React.useRef(0);
 
   const setValue = React.useCallback(
     (next: string) => {
@@ -147,6 +176,8 @@ function PromptInput({
 
   const context = React.useMemo<PromptInputContextValue>(
     () => ({
+      step,
+      variant,
       value,
       setValue,
       status,
@@ -158,7 +189,21 @@ function PromptInput({
       submitOn,
       onFiles,
     }),
-    [value, setValue, status, submit, stop, busy, onStop, canSend, disabled, submitOn, onFiles],
+    [
+      step,
+      variant,
+      value,
+      setValue,
+      status,
+      submit,
+      stop,
+      busy,
+      onStop,
+      canSend,
+      disabled,
+      submitOn,
+      onFiles,
+    ],
   );
 
   const hasFiles = (event: React.DragEvent) => event.dataTransfer.types.includes("Files");
@@ -175,7 +220,7 @@ function PromptInput({
         }}
         onDragEnter={(event) => {
           if (!onFiles || !hasFiles(event)) return;
-          depth.current += 1;
+          entered.current += 1;
           setDragging(true);
         }}
         onDragOver={(event) => {
@@ -183,13 +228,13 @@ function PromptInput({
         }}
         onDragLeave={(event) => {
           if (!onFiles || !hasFiles(event)) return;
-          depth.current = Math.max(0, depth.current - 1);
-          if (depth.current === 0) setDragging(false);
+          entered.current = Math.max(0, entered.current - 1);
+          if (entered.current === 0) setDragging(false);
         }}
         onDrop={(event) => {
           if (!onFiles || !hasFiles(event)) return;
           event.preventDefault();
-          depth.current = 0;
+          entered.current = 0;
           setDragging(false);
           const files = Array.from(event.dataTransfer.files);
           if (files.length) onFiles(files);
@@ -197,16 +242,20 @@ function PromptInput({
       >
         <InputGroup
           fullWidth
-          variant={flatVariant(look.variant)}
-          focusRing={look.focusRing}
+          size={size}
+          variant={variant}
+          focusRing={focusRing}
           data-dragging={dragging ? "" : undefined}
           aria-disabled={disabled || undefined}
-          className={cn("data-dragging:bg-accent", className)}
+          className={cn(
+            // A composer holds rows, so it rounds like a surface, not like a one-line control.
+            "rounded-(--ok-radius-surface) data-dragging:bg-(--ok-fill-3)",
+            MIN[step],
+            className,
+          )}
           {...props}
         >
-          <FieldLookProvider variant={look.variant} focusRing={look.focusRing}>
-            {children}
-          </FieldLookProvider>
+          <FieldSizeProvider value={step}>{children}</FieldSizeProvider>
         </InputGroup>
       </form>
     </PromptInputContext.Provider>
@@ -215,7 +264,7 @@ function PromptInput({
 
 type PromptInputTextareaProps = Omit<
   TextareaProps,
-  "value" | "defaultValue" | "variant" | "focusRing" | "fullWidth"
+  "value" | "defaultValue" | "variant" | "focusRing" | "focusLine" | "fullWidth" | "size"
 > & {
   /**
    * Suggestions that open at the caret when a trigger is typed: `/` for commands and `@` for
@@ -246,14 +295,22 @@ function PromptInputTextarea({
   ...props
 }: PromptInputTextareaProps) {
   const messages = useMessages();
-  const { value, setValue, submit, submitOn, onFiles, disabled } = usePromptInput();
+  const { value, setValue, submit, submitOn, onFiles, disabled, step, variant } = usePromptInput();
   const shared = {
     fullWidth: true,
+    // The group draws the box and the mark; the text is the text alone, set in from the group's edge.
+    variant: "bare" as const,
+    focusRing: false,
+    size: step === "md" ? ("default" as const) : step,
     value,
     disabled,
     "aria-label": ariaLabel ?? messages.promptInput.label,
     placeholder: placeholder ?? messages.promptInput.placeholder,
-    className: cn("min-h-12", className),
+    className: cn(
+      "min-h-(--ok-prompt-input-min)",
+      variant === "soft" && controlSize(step).px,
+      className,
+    ),
     onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => setValue(event.target.value),
     onKeyDown: (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
       onKeyDown?.(event);
@@ -296,7 +353,7 @@ function PromptInputHeader({ className, ...props }: React.ComponentProps<"div">)
     <InputGroupAddon
       align="block-start"
       data-slot="prompt-input-header"
-      className={cn("flex-wrap gap-1.5", className)}
+      className={cn("flex-wrap", BARE_EDGE, className)}
       {...props}
     />
   );
@@ -307,7 +364,7 @@ function PromptInputFooter({ className, ...props }: React.ComponentProps<"div">)
     <InputGroupAddon
       align="block-end"
       data-slot="prompt-input-footer"
-      className={cn("justify-between gap-2", className)}
+      className={cn("justify-between", BARE_EDGE, className)}
       {...props}
     />
   );
@@ -318,7 +375,7 @@ function PromptInputTools({ className, ...props }: React.ComponentProps<"div">) 
   return (
     <div
       data-slot="prompt-input-tools"
-      className={cn("flex min-w-0 items-center gap-1", className)}
+      className={cn("flex min-w-0 items-center gap-(--ok-space-stack-xs)", className)}
       {...props}
     />
   );
@@ -343,16 +400,19 @@ function Hint({
   );
 }
 
-type PromptInputActionProps = Omit<ButtonProps, "children" | "aria-label"> & {
+type PromptInputActionProps = Omit<ButtonProps, "children" | "aria-label" | "variant" | "size"> & {
   /** What the tool is called. Shown as a tooltip and read by a screen reader. */
   label: string;
   /** The icon, an OKUI `Icon`. */
   children: React.ReactNode;
 };
 
-/** One icon button in the footer, named by a tooltip. For a button, not a menu: pass `render` for a trigger. */
+/**
+ * One icon button in the footer, named by a tooltip: a ghost Button at the field's rung. For a
+ * button, not a menu: pass `render` for a trigger.
+ */
 function PromptInputAction({ label, children, ...props }: PromptInputActionProps) {
-  const { disabled } = usePromptInput();
+  const { disabled, step } = usePromptInput();
   return (
     <Hint
       label={label}
@@ -360,7 +420,7 @@ function PromptInputAction({ label, children, ...props }: PromptInputActionProps
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size={BUTTON_SIZE[step].icon}
           agentConfirm={false}
           disabled={disabled}
           {...props}
@@ -372,7 +432,10 @@ function PromptInputAction({ label, children, ...props }: PromptInputActionProps
   );
 }
 
-type PromptInputSubmitProps = Omit<ButtonProps, "children" | "type" | "onClick" | "aria-label"> & {
+type PromptInputSubmitProps = Omit<
+  ButtonProps,
+  "children" | "type" | "onClick" | "aria-label" | "variant" | "size"
+> & {
   /** Replaces "Send". */
   sendLabel?: string;
   /** Replaces "Stop". */
@@ -380,13 +443,13 @@ type PromptInputSubmitProps = Omit<ButtonProps, "children" | "type" | "onClick" 
 };
 
 /**
- * Sends, and while a request is on its way stops it. Disabled while the field is empty. It shows an
- * up arrow to send, a spinner while the request waits for its first words and a square while the
- * reply arrives; its name says which.
+ * Sends, and while a request is on its way stops it: the one primary Button of the field, at the
+ * field's rung. Disabled while the field is empty. It shows an up arrow to send, a spinner while the
+ * request waits for its first words and a square while the reply arrives; its name says which.
  */
-function PromptInputSubmit({ sendLabel, stopLabel, className, ...props }: PromptInputSubmitProps) {
+function PromptInputSubmit({ sendLabel, stopLabel, ...props }: PromptInputSubmitProps) {
   const messages = useMessages();
-  const { status, stop, canSend, canStop, disabled } = usePromptInput();
+  const { status, stop, canSend, canStop, disabled, step } = usePromptInput();
   const busy = BUSY.includes(status);
   const label = busy
     ? (stopLabel ?? messages.promptInput.stop)
@@ -397,13 +460,11 @@ function PromptInputSubmit({ sendLabel, stopLabel, className, ...props }: Prompt
       control={
         <Button
           type={busy ? "button" : "submit"}
-          size="icon-sm"
+          size={BUTTON_SIZE[step].icon}
           agentConfirm={false}
           disabled={busy ? !canStop || disabled : !canSend}
           onClick={busy ? stop : undefined}
-          data-slot="prompt-input-submit"
           data-status={status}
-          className={cn("rounded-full", className)}
           {...props}
         />
       }

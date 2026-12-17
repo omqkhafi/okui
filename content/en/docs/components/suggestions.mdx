@@ -40,33 +40,6 @@ import { Suggestion, Suggestions } from "@/components/okui/suggestions";
 </Suggestions>;
 ```
 
-## API reference {/* #api */}
-
-`Suggestions` takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop       | Type                           | Default             | Description                                                                      |
-| ---------- | ------------------------------ | ------------------- | -------------------------------------------------------------------------------- |
-| `onSelect` | `(suggestion: string) => void` | none                | Called with the text of the suggestion pressed. A `Suggestion` can have its own. |
-| `disabled` | `boolean`                      | `false`             | Turns every suggestion off.                                                      |
-| `layout`   | `"scroll" \| "wrap"`           | `"scroll"`          | One row that scrolls sideways, or as many lines as it needs.                     |
-| `label`    | `string`                       | "Suggested prompts" | Names the group for a screen reader, in the page's language by default.          |
-
-</PropsTable>
-
-`Suggestion` takes the props of `Button`, except `variant` and `size`, and these.
-
-<PropsTable>
-
-| Prop         | Type                           | Default  | Description                                                               |
-| ------------ | ------------------------------ | -------- | ------------------------------------------------------------------------- |
-| `suggestion` | `string`                       | required | The text it hands over. It is also what the button says without children. |
-| `children`   | `ReactNode`                    | none     | A shorter label for the button. The message is still `suggestion`.        |
-| `onSelect`   | `(suggestion: string) => void` | none     | Called when pressed, in place of the group's.                             |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 Press a suggestion to put it in the box. The row scrolls sideways, and the edge fades where there is more.
@@ -101,6 +74,35 @@ A button can say less than the message it sends. What is sent is `suggestion`, a
 ## RTL {/* #rtl */}
 
 The row starts at the inline start, scrolls toward the inline end, and the fade follows the side where there is more. Each button takes the direction of its own text.
+
+## API reference {/* #api */}
+
+`Suggestions` takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop       | Type                                            | Default             | Description                                                                      |
+| ---------- | ----------------------------------------------- | ------------------- | -------------------------------------------------------------------------------- |
+| `onSelect` | `(suggestion: string) => void`                  | none                | Called with the text of the suggestion pressed. A `Suggestion` can have its own. |
+| `disabled` | `boolean`                                       | `false`             | Turns every suggestion off.                                                      |
+| `layout`   | `"scroll" \| "wrap"`                            | `"scroll"`          | One row that scrolls sideways, or as many lines as it needs.                     |
+| `label`    | `string`                                        | "Suggested prompts" | Names the group for a screen reader, in the page's language by default.          |
+| `variant`  | `"soft" \| "ghost"`                             | `"soft"`            | A soft fill, or a quiet button with no fill until it is hovered.                 |
+| `size`     | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"sm"`              | The rung of every suggestion on the control ladder.                              |
+
+</PropsTable>
+
+`Suggestion` takes the props of `Button`, except `variant` and `size`, and these.
+
+<PropsTable>
+
+| Prop         | Type                           | Default  | Description                                                               |
+| ------------ | ------------------------------ | -------- | ------------------------------------------------------------------------- |
+| `suggestion` | `string`                       | required | The text it hands over. It is also what the button says without children. |
+| `children`   | `ReactNode`                    | none     | A shorter label for the button. The message is still `suggestion`.        |
+| `onSelect`   | `(suggestion: string) => void` | none     | Called when pressed, in place of the group's.                             |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

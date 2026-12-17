@@ -13,13 +13,21 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/okui/popover";
+import { useFieldSize } from "@/hooks/okui/use-field-size";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { BUTTON_SIZE, controlBelow, type ControlSize } from "@/lib/okui/control";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // How much of a model's context window a conversation has used. A small ring or bar with the
 // percentage, which opens a panel with the tokens used out of the window and where they went:
 // input, output, reasoning and the cache. It measures nothing: you pass the numbers the model
 // reported, in tokens.
+//
+// Flat, and a chip: the trigger is a ghost Button on the control ladder, at the rung `size` says, or
+// two rungs below the field it sits in (a Prompt Input's footer), or `sm`. The ring reads the icon
+// size of its rung, so it is the size of an icon at every rung. The tone of the share is the status
+// recipe's: ink for the ring, fill for the bar. No shadow: the panel is a popover and draws its own.
 
 type ContextUsage = {
   input?: number;
@@ -44,6 +52,11 @@ type ContextProps = Omit<React.ComponentProps<"div">, "children"> & {
   variant?: "ring" | "bar";
   /** Opens the panel when the pointer rests on the trigger. Pressing it always opens it. */
   openOnHover?: boolean;
+  /**
+   * The rung of the control ladder the trigger is drawn at. Inside a Prompt Input it is two rungs
+   * below the field's, and anywhere else `sm`.
+   */
+  size?: ControlSize;
 };
 
 type Level = "default" | "warning" | "destructive";
@@ -56,36 +69,37 @@ const ALERT = 90;
 const level = (percent: number): Level =>
   percent >= ALERT ? "destructive" : percent >= WARN ? "warning" : "default";
 
-const STROKE: Record<Level, string> = {
-  default: "stroke-primary",
-  warning: "stroke-(--warning)",
-  destructive: "stroke-(--destructive)",
+// The ring is drawn in the ink of its tone (`stroke-current`), the bar in its fill.
+const INK: Record<Level, string> = {
+  default: "text-primary",
+  warning: TONE.warning.ink,
+  destructive: TONE.destructive.ink,
 };
 
 const FILL: Record<Level, string> = {
   default: "bg-primary",
-  warning: "bg-(--warning)",
-  destructive: "bg-(--destructive)",
+  warning: TONE.warning.fill,
+  destructive: TONE.destructive.fill,
 };
+
+// The trigger of a chip outside a field is a small button.
+const STANDALONE: ControlSize = "sm";
 
 function Ring({ percent, tone }: { percent: number; tone: Level }) {
   // `pathLength` makes the dash arithmetic percent, whatever the radius is.
   return (
-    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden className="shrink-0 -rotate-90">
-      <circle cx="10" cy="10" r="8" fill="none" strokeWidth="2.5" className="stroke-secondary" />
+    <svg viewBox="0 0 20 20" aria-hidden className={cn("shrink-0 -rotate-90", INK[tone])}>
+      <circle cx="10" cy="10" r="8" fill="none" strokeWidth="3" className="stroke-(--ok-fill-3)" />
       <circle
         cx="10"
         cy="10"
         r="8"
         fill="none"
-        strokeWidth="2.5"
+        strokeWidth="3"
         strokeLinecap="round"
         pathLength={100}
         strokeDasharray={`${Math.min(100, Math.max(0, percent))} 100`}
-        className={cn(
-          STROKE[tone],
-          "transition-[stroke-dasharray] duration-500 ease-(--ok-ease-out) motion-reduce:transition-none forced-colors:stroke-[Highlight]",
-        )}
+        className="stroke-current transition-[stroke-dasharray] duration-(--ok-dur-slower) ease-(--ok-ease-out) motion-reduce:transition-none forced-colors:stroke-[Highlight]"
       />
     </svg>
   );
@@ -95,11 +109,11 @@ function Bar({ percent, tone }: { percent: number; tone: Level }) {
   return (
     <span
       aria-hidden
-      className="relative block h-1.5 w-12 shrink-0 overflow-hidden rounded-(--ok-radius-control) bg-secondary forced-colors:border forced-colors:border-[CanvasText]"
+      className="relative block h-1.5 w-12 shrink-0 overflow-hidden rounded-(--ok-radius-control) bg-(--ok-fill-3) forced-colors:border forced-colors:border-[CanvasText]"
     >
       <span
         className={cn(
-          "block h-full rounded-(--ok-radius-control) transition-[width] duration-500 ease-(--ok-ease-out) motion-reduce:transition-none forced-colors:bg-[Highlight]",
+          "block h-full rounded-(--ok-radius-control) transition-[width] duration-(--ok-dur-slower) ease-(--ok-ease-out) motion-reduce:transition-none forced-colors:bg-[Highlight]",
           FILL[tone],
         )}
         style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
@@ -120,10 +134,13 @@ function Context({
   cost,
   variant = "ring",
   openOnHover = false,
+  size,
   className,
   ...props
 }: ContextProps) {
   const messages = useMessages();
+  const field = useFieldSize();
+  const rung = size ?? (field ? controlBelow(field) : STANDALONE);
   const locale = useLocale();
   const latin = `${locale}-u-nu-latn`;
   const compact = new Intl.NumberFormat(latin, { notation: "compact", maximumFractionDigits: 1 });
@@ -148,10 +165,10 @@ function Context({
           render={
             <Button
               variant="ghost"
-              size="sm"
+              size={BUTTON_SIZE[rung].text}
               agentConfirm={false}
               aria-label={messages.context.label(shown)}
-              className="gap-2 text-muted-foreground tabular-nums"
+              className="text-muted-foreground tabular-nums"
             />
           }
         >

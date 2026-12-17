@@ -1,16 +1,12 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Markdown } from "@/components/okui/markdown";
 import { Message, MessageAvatar, MessageContent, MessageHeader } from "@/components/okui/message";
 
 // دور الشخص خلفية في نهاية السطر، وردّ النموذج مسطّح بكامل العرض. وكلٌّ منهما يأخذ اتجاه نصه.
 export default function MessageOverviewExample() {
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>محادثة</CardTitle>
-        <CardDescription>دوران، لكل منهما اسم يسمعه قارئ الشاشة.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">دوران، لكل منهما اسم يسمعه قارئ الشاشة.</p>
+      <div className="flex flex-col gap-6">
         <Message from="user">
           <MessageContent>لماذا يفشل البناء عند المجموع؟</MessageContent>
         </Message>
@@ -27,7 +23,7 @@ export default function MessageOverviewExample() {
             </Markdown>
           </MessageContent>
         </Message>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

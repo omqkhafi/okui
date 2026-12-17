@@ -52,6 +52,36 @@ import { MessageScroller, MessageScrollerItem } from "@/components/okui/message-
 7. **Scrolling does not render React.** The work is on the element, and a state changes only when the jump button must show or hide. Turns far from the end skip layout until they are near (`content-visibility`).
 8. **It is a log.** `role="log"` with a name, `aria-relevant="additions"`, `aria-busy` while a reply arrives, reachable by keyboard.
 
+## Overview {/* #overview */}
+
+Press Ask. The question goes near the top and the answer streams in under it, with the live edge followed only while the view is there. Scroll up during the answer and it lets go; the button brings you back.
+
+<ComponentPreview name="message-scroller/overview" />
+
+## History above {/* #history */}
+
+Turns loaded above the one you are reading leave it where it is.
+
+<ComponentPreview name="message-scroller/history" />
+
+## Jump to a turn {/* #jump */}
+
+Turns have stable ids, so any of them can be scrolled to, and the one at the top is reported through `onCurrentChange`.
+
+<ComponentPreview name="message-scroller/jump" />
+
+## Accessibility {/* #accessibility */}
+
+- The scroller is a `log` with a name, so a screen reader announces what is added to it. While `busy` it is marked `aria-busy`, so the reader waits for the end of a reply instead of hearing each piece.
+- It takes keyboard focus, and arrows, Page Up, Page Down, Home and End scroll it. Those keys also stop the following of the live edge.
+- The button back to the latest is out of the tab order and the accessibility tree while there is nothing below, and named "Jump to latest" when there is.
+- Motion follows `prefers-reduced-motion`: moves to a new anchor are instant.
+- Moving to a new anchor never takes focus, and the following of the live edge stops when focus moves into a turn, so a link or a button inside a reply is not carried away from under the reader.
+
+## RTL {/* #rtl */}
+
+There is no left or right in it: the content's padding and the space between turns are logical, the jump button is centered, and scrolling is vertical. The log, the button and their names are in the page's language.
+
 ## API reference {/* #api */}
 
 ### MessageScroller {/* #api-message-scroller */}
@@ -99,35 +129,17 @@ One turn. It also takes the props of `div`.
 | `scrollToAnchor(options?)`   | Goes to the last anchor with its peek.                                                                                                          |
 | `getCurrent()`               | The id of the turn at the top, or `null`.                                                                                                       |
 
-## Overview {/* #overview */}
+### Tokens {/* #api-tokens */}
 
-Press Ask. The question goes near the top and the answer streams in under it, with the live edge followed only while the view is there. Scroll up during the answer and it lets go; the button brings you back.
+The component sets these; the parts read them. Set one with a class on the root.
 
-<ComponentPreview name="message-scroller/overview" />
+<PropsTable>
 
-## History above {/* #history */}
+| Token                       | Set by | Description              |
+| --------------------------- | ------ | ------------------------ |
+| `--ok-message-scroller-gap` | `gap`  | The space between turns. |
 
-Turns loaded above the one you are reading leave it where it is.
-
-<ComponentPreview name="message-scroller/history" />
-
-## Jump to a turn {/* #jump */}
-
-Turns have stable ids, so any of them can be scrolled to, and the one at the top is reported through `onCurrentChange`.
-
-<ComponentPreview name="message-scroller/jump" />
-
-## Accessibility {/* #accessibility */}
-
-- The scroller is a `log` with a name, so a screen reader announces what is added to it. While `busy` it is marked `aria-busy`, so the reader waits for the end of a reply instead of hearing each piece.
-- It takes keyboard focus, and arrows, Page Up, Page Down, Home and End scroll it. Those keys also stop the following of the live edge.
-- The button back to the latest is out of the tab order and the accessibility tree while there is nothing below, and named "Jump to latest" when there is.
-- Motion follows `prefers-reduced-motion`: moves to a new anchor are instant.
-- Moving to a new anchor never takes focus, and the following of the live edge stops when focus moves into a turn, so a link or a button inside a reply is not carried away from under the reader.
-
-## RTL {/* #rtl */}
-
-There is no left or right in it: the content's padding and the space between turns are logical, the jump button is centered, and scrolling is vertical. The log, the button and their names are in the page's language.
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

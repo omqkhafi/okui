@@ -50,31 +50,6 @@ import { Question } from "@/components/okui/question";
 />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop          | Type                                  | Default    | Description                                                                                         |
-| ------------- | ------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
-| `title`       | `ReactNode`                           | required   | The question.                                                                                       |
-| `description` | `ReactNode`                           | none       | Why it is asked or what each choice leads to.                                                       |
-| `options`     | `QuestionOption[]`                    | `[]`       | The choices: `{ value, label, description?, risk?, recommended? }`. With none, the person writes.   |
-| `multiple`    | `boolean`                             | `false`    | Checkboxes instead of a radio group.                                                                |
-| `other`       | `boolean`                             | `false`    | A last choice that opens a field for the person's own words.                                        |
-| `variant`     | `"soft" \| "bare"`                    | `"soft"`   | `soft` draws a panel of its own. `bare` draws none: use it inside a card, a popover or any surface. |
-| `state`       | `"asking" \| "answered" \| "skipped"` | `"asking"` | Asks, or shows how it ended as a line.                                                              |
-| `answer`      | `{ values: string[]; text?: string }` | none       | The answer to show once `state` is `answered`.                                                      |
-| `onSubmit`    | `(answer) => void`                    | none       | Called with the answer when the person sends it.                                                    |
-| `onSkip`      | `() => void`                          | none       | Called when the person skips. The Skip button is drawn only with this.                              |
-| `disabled`    | `boolean`                             | `false`    | Turns every control off, such as while your answer is on its way.                                   |
-| `instant`     | `boolean`                             | `false`    | One press, or the number of a choice, is the answer, with no Send button.                           |
-| `onUndo`      | `(answer) => void`                    | none       | Shows Undo in the answered line and calls this when a person presses it.                            |
-| `undoSeconds` | `number`                              | none       | How long Undo stays. Without it, Undo stays as long as the line is shown.                           |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 The model needs one decision. Pick a choice, or write your own, and send it. Then ask again to see the form return.
@@ -117,6 +92,31 @@ An answered question keeps the question and, under it, the labels of the choices
 ## RTL {/* #rtl */}
 
 The form, the choices and the buttons flip with the page. The question and the labels follow the direction of their own text, and the field follows what is typed.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop          | Type                                  | Default    | Description                                                                                         |
+| ------------- | ------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
+| `title`       | `ReactNode`                           | required   | The question.                                                                                       |
+| `description` | `ReactNode`                           | none       | Why it is asked or what each choice leads to.                                                       |
+| `options`     | `QuestionOption[]`                    | `[]`       | The choices: `{ value, label, description?, risk?, recommended? }`. With none, the person writes.   |
+| `multiple`    | `boolean`                             | `false`    | Checkboxes instead of a radio group.                                                                |
+| `other`       | `boolean`                             | `false`    | A last choice that opens a field for the person's own words.                                        |
+| `variant`     | `"soft" \| "bare"`                    | `"soft"`   | `soft` draws a panel of its own. `bare` draws none: use it inside a card, a popover or any surface. |
+| `state`       | `"asking" \| "answered" \| "skipped"` | `"asking"` | Asks, or shows how it ended as a line.                                                              |
+| `answer`      | `{ values: string[]; text?: string }` | none       | The answer to show once `state` is `answered`.                                                      |
+| `onSubmit`    | `(answer) => void`                    | none       | Called with the answer when the person sends it.                                                    |
+| `onSkip`      | `() => void`                          | none       | Called when the person skips. The Skip button is drawn only with this.                              |
+| `disabled`    | `boolean`                             | `false`    | Turns every control off, such as while your answer is on its way.                                   |
+| `instant`     | `boolean`                             | `false`    | One press, or the number of a choice, is the answer, with no Send button.                           |
+| `onUndo`      | `(answer) => void`                    | none       | Shows Undo in the answered line and calls this when a person presses it.                            |
+| `undoSeconds` | `number`                              | none       | How long Undo stays. Without it, Undo stays as long as the line is shown.                           |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

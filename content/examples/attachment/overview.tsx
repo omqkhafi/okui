@@ -4,14 +4,6 @@ import { useState } from "react";
 
 import { Attachment, Attachments } from "@/components/okui/attachment";
 import { Button } from "@/components/okui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/okui/card";
 
 // A small picture, drawn in the page, so the example needs no network.
 const PICTURE = `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -30,14 +22,11 @@ const FILES = [
 export default function AttachmentOverviewExample() {
   const [files, setFiles] = useState(FILES);
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>Files in a message</CardTitle>
-        <CardDescription>
-          A picture shows itself; every other file shows the icon of its kind.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">
+        A picture shows itself; every other file shows the icon of its kind.
+      </p>
+      <div className="flex flex-col gap-3">
         <Attachments>
           {files.map((file) => (
             <Attachment
@@ -48,14 +37,12 @@ export default function AttachmentOverviewExample() {
             />
           ))}
         </Attachments>
-      </CardContent>
+      </div>
       {files.length < FILES.length ? (
-        <CardFooter>
-          <Button variant="ghost" size="sm" onClick={() => setFiles(FILES)}>
-            Start over
-          </Button>
-        </CardFooter>
+        <Button variant="ghost" size="sm" className="self-start" onClick={() => setFiles(FILES)}>
+          Start over
+        </Button>
       ) : null}
-    </Card>
+    </div>
   );
 }

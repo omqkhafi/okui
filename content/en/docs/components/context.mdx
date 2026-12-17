@@ -39,23 +39,6 @@ import { Context } from "@/components/okui/context";
 />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop          | Type                                                         | Default  | Description                                                                        |
-| ------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------- |
-| `used`        | `number`                                                     | required | The tokens in the window now.                                                      |
-| `limit`       | `number`                                                     | required | The size of the window, in tokens. With 0 the share is 0.                          |
-| `usage`       | `{ input?, output?, reasoning?, cachedInput?, cacheWrite? }` | none     | Where the tokens went, in tokens. Only the parts you give are listed.              |
-| `cost`        | `ReactNode`                                                  | none     | What it has cost so far, written as you want it shown. It is not formatted here.   |
-| `variant`     | `"ring" \| "bar"`                                            | `"ring"` | A small circle, or a thin bar, with the percentage.                                |
-| `openOnHover` | `boolean`                                                    | `false`  | Opens the panel when the pointer rests on the button. Pressing it always opens it. |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 Rest the pointer on the ring, or press it. The panel says the share and what is left, and lists where the tokens went.
@@ -84,6 +67,24 @@ Pass the new `used` as the conversation grows. The ring moves, and with reduced 
 ## RTL {/* #rtl */}
 
 The button and the panel flip with the page and the panel's numbers align to its end. The summary is written in the page's language, and the cost is kept left to right.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop          | Type                                                         | Default                   | Description                                                                        |
+| ------------- | ------------------------------------------------------------ | ------------------------- | ---------------------------------------------------------------------------------- |
+| `used`        | `number`                                                     | required                  | The tokens in the window now.                                                      |
+| `limit`       | `number`                                                     | required                  | The size of the window, in tokens. With 0 the share is 0.                          |
+| `usage`       | `{ input?, output?, reasoning?, cachedInput?, cacheWrite? }` | none                      | Where the tokens went, in tokens. Only the parts you give are listed.              |
+| `cost`        | `ReactNode`                                                  | none                      | What it has cost so far, written as you want it shown. It is not formatted here.   |
+| `variant`     | `"ring" \| "bar"`                                            | `"ring"`                  | A small circle, or a thin bar, with the percentage.                                |
+| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`              | from the field, or `"sm"` | The rung of the button. In a Prompt Input it sits two rungs below the field.       |
+| `openOnHover` | `boolean`                                                    | `false`                   | Opens the panel when the pointer rests on the button. Pressing it always opens it. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 
