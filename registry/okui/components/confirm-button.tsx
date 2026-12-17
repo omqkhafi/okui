@@ -813,7 +813,7 @@ function ConfirmButton({
             data-face={face}
             className={cn(
               "relative grid min-w-0 overflow-hidden rounded-[var(--ok-radius-self,var(--ok-radius-control))]",
-              "transition-[background-color] duration-200 ease-out motion-reduce:transition-none",
+              "transition-[background-color] duration-(--ok-dur-base) ease-(--ok-ease-out) motion-reduce:transition-none",
               SIZES[size],
               face === "idle" ? REST[variant] : ASKING,
               fullWidth && "w-full",

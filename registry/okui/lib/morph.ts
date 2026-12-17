@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import { DURATION, DURATION_MS, EASE_OUT } from "@/lib/okui/motion";
+import { DURATION, DURATION_BASE_MS, DURATION_MS, EASE_OUT } from "@/lib/okui/motion";
 
 /**
  * The parts of a morph that need no React: the springs a surface changes size on, what a face does
@@ -21,7 +21,7 @@ export const MORPH = {
   /** How long the frame takes to arrive at a bigger size, in seconds. */
   grow: DURATION.morph,
   /** Shrinking is a touch quicker than growing: a surface that gives something up has less to do. */
-  shrink: 0.24,
+  shrink: DURATION_BASE_MS.base / 1000,
   /** How long the content that is leaving takes to clear. */
   out: DURATION.morphOut,
   /** How long the content that arrives waits for its frame. */

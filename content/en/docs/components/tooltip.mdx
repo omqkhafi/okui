@@ -224,7 +224,7 @@ Rows with a Badge and icon-only actions. The owner's remove button is disabled b
 
 ## Motion {/* #motion */}
 
-The content grows out of its trigger: it scales from 0.96 to 1, slides 4px in from the side it landed on, and fades, over `--ok-dur-popover` (180 ms). It leaves faster, in 65% of that time. `transform-origin` is the point of the trigger it came from. A tooltip that opens at once, the next one in a group, skips the animation. These are the `ok-popup` utility from Foundation, which the other popups use as well.
+The content grows out of its trigger: it scales from 0.96 to 1, slides 4px in from the side it landed on, and fades, over `--ok-dur-popover` (150 ms). It leaves faster, in 65% of that time. `transform-origin` is the point of the trigger it came from. A tooltip that opens at once, the next one in a group, skips the animation. These are the `ok-popup` utility from Foundation, which the other popups use as well.
 
 Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade stays, for `--ok-popup-fade` (100 ms): Foundation sets every duration, `--ok-dur-popover` included, to 1 ms under reduced motion, which would be no fade at all, so the fade has a value of its own. The scale and the slide are written inside `prefers-reduced-motion: no-preference`, so reduced motion needs no override and nothing to undo.
 

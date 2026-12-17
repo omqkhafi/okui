@@ -113,7 +113,7 @@ function DoubtButton({
       >
         <span
           className={cn(
-            "h-full rounded-full opacity-70 transition-[width] duration-200 motion-reduce:transition-none",
+            "h-full rounded-full opacity-70 transition-[width] duration-(--ok-dur-base) ease-(--ok-ease-out) motion-reduce:transition-none",
             BAR[variant],
           )}
           style={{ width: `${total ? (at / total) * 100 : 0}%` }}

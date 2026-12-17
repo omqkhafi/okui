@@ -30,9 +30,9 @@ Three morphs built from the shared tools, and below them the order their parts m
 
 **1. It keeps its identity.** The surface that was pressed is the one that grows. It stays in the same place, it keeps its border and its fill, and what changes is its size, its corners and what is in it. A morph that starts from a new box has lost the thread.
 
-**2. The frame moves as one.** Width, height, corner radius and fill change together, on one curve and in one time, so that the shape reads as a single move. They are not tuned one by one. In OKUI the time is `--ok-dur-morph`, `280ms`, and growing is a touch slower than shrinking (`240ms`): a surface that gives something up has less to do.
+**2. The frame moves as one.** Width, height, corner radius and fill change together, on one curve and in one time, so that the shape reads as a single move. They are not tuned one by one. In OKUI the time is `--ok-dur-morph`, `300ms`, and growing is a touch slower than shrinking (`200ms`, `--ok-dur-base`): a surface that gives something up has less to do.
 
-**3. The content follows the frame.** The frame leads and the content comes after it. What arrives waits `--ok-dur-morph-delay`, `30ms`, then settles from a `2px` blur in `180ms`; what leaves clears first, in `--ok-dur-morph-out`, `100ms`. On closing, the content goes before the frame, so nothing is left hanging outside a shape that has already shrunk.
+**3. The content follows the frame.** The frame leads and the content comes after it. What arrives waits `--ok-dur-morph-delay`, `30ms`, then settles from a `2px` blur in `200ms`; what leaves clears first, in `--ok-dur-morph-out`, `80ms`. On closing, the content goes before the frame, so nothing is left hanging outside a shape that has already shrunk.
 
 <MorphSequence />
 
@@ -106,7 +106,7 @@ The tools are the foundation's: `lib/okui/morph.ts` for the numbers and the pure
 ```ts
 import { MORPH, faceMotion, morphOrder, morphTransition, settle } from "@/lib/okui/morph";
 
-settle(0.28); // a spring that arrives in 280 ms and never overshoots
+settle(0.3); // a spring that arrives in 300 ms and never overshoots
 morphOrder("open"); // { frame: 0, content: 0.03 }, in seconds
 morphOrder("close"); // { frame: 0.05, content: 0 }
 ```

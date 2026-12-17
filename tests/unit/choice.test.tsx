@@ -12,6 +12,7 @@ import { CHOICE_SIZE, CHOICE_SURFACE } from "../../registry/okui/lib/choice";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { validityText, type Control } from "../../registry/okui/lib/validity";
 import { readStyle, root } from "./helpers/files";
+import { resolveMs } from "./helpers/motion";
 
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 // The code without its comments, which say what the code leaves out.
@@ -231,7 +232,7 @@ describe("the foundation of a choice", () => {
     expect(Number.parseFloat(tokens["--ok-nudge-distance"]!)).toBeLessThan(
       Number.parseFloat(tokens["--ok-shake-distance"]!),
     );
-    expect(tokens["--ok-dur-nudge"]).toBe("200ms");
+    expect(resolveMs(tokens, "--ok-dur-nudge")).toBe(200);
     const css = read("registry/okui/styles/foundation.css");
     expect(css).toMatch(/translate:\s*calc\(var\(--ok-shake-distance\) \* -1\) 0/);
     const motion = /@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/.exec(

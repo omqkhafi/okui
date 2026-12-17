@@ -127,7 +127,7 @@ function RevealButton({
               "truncate text-start [grid-area:1/1]",
               // The blur-in is for a value that arrives, not for the mask at first paint.
               revealed &&
-                "transition-[filter,opacity] duration-200 motion-reduce:transition-none starting:opacity-0 starting:blur-sm",
+                "transition-[filter,opacity] duration-(--ok-dur-base) ease-(--ok-ease-out) motion-reduce:transition-none starting:opacity-0 starting:blur-sm",
             )}
           >
             {revealed ? secret : masked}

@@ -6,33 +6,45 @@
     --ok-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ok-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ok-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    /* Three curves are every curve of a transition. The ambient loops below (shimmer, pulse, beam,
+       loader) are not transitions: they keep CSS `ease-in-out`, whose gentle sine-like turn reads as
+       breathing, where --ok-ease-in-out holds still for most of a cycle. `ease-in` of the beam's
+       fall is gravity, an acceleration with no token. `linear` is for constant motion only. */
 
-    --ok-dur-press: 120ms;
-    --ok-dur-hover: 150ms;
-    --ok-dur-popover: 180ms;
-    --ok-dur-menu: 200ms;
-    --ok-dur-modal: 300ms;
-    --ok-dur-ripple: 800ms;
-    --ok-dur-swap-in: 180ms;
-    --ok-dur-swap-out: 120ms;
-    --ok-dur-shake: 450ms;
-    --ok-dur-draw: 350ms;
-    --ok-dur-nudge: 200ms;
-    --ok-dur-switch: 200ms;
-    /* The micro interaction dictionary (lib/okui/micro.ts) and the morph (lib/okui/morph.ts). A mark
-       that draws itself, the flash of a result, how long a surface takes to grow, how fast the
-       content that is leaving clears, and how long the content that arrives waits for its frame. */
-    --ok-dur-check: 200ms;
-    --ok-dur-flash: 300ms;
-    --ok-dur-morph: 280ms;
-    --ok-dur-morph-out: 100ms;
-    --ok-dur-morph-delay: 30ms;
-    /* The base durations the use-names above are measured against (lib/okui/motion.ts mirrors them). */
+    /* The base durations: the only milliseconds a transition is measured in (lib/okui/motion.ts
+       mirrors them, and tests/unit/tokens.test.ts holds the two equal). */
     --ok-dur-instant: 80ms;
     --ok-dur-fast: 150ms;
     --ok-dur-base: 200ms;
     --ok-dur-slow: 300ms;
     --ok-dur-slower: 500ms;
+
+    /* The use-names. Each points at a base, so retiming one use is a change of which base it points
+       at, never a new number. An exit is never longer than its enter. */
+    --ok-dur-press: var(--ok-dur-instant);
+    --ok-dur-hover: var(--ok-dur-fast);
+    --ok-dur-popover: var(--ok-dur-fast);
+    --ok-dur-menu: var(--ok-dur-base);
+    --ok-dur-modal: var(--ok-dur-slow);
+    --ok-dur-swap-in: var(--ok-dur-base);
+    --ok-dur-swap-out: var(--ok-dur-fast);
+    --ok-dur-nudge: var(--ok-dur-base);
+    --ok-dur-switch: var(--ok-dur-base);
+    /* The micro interaction dictionary (lib/okui/micro.ts) and the morph (lib/okui/morph.ts). A mark
+       that draws itself, the flash of a result, how long a surface takes to grow, how fast the
+       content that is leaving clears, and how long the content that arrives waits for its frame. */
+    --ok-dur-check: var(--ok-dur-base);
+    --ok-dur-flash: var(--ok-dur-slow);
+    --ok-dur-morph: var(--ok-dur-slow);
+    --ok-dur-morph-out: var(--ok-dur-instant);
+    --ok-dur-morph-delay: var(--ok-stagger-step);
+
+    /* The named exceptions: effects that are not a transition between two states, so no base fits
+       them. A ripple spreads over the whole control, a shake is a decaying oscillation and a drawn
+       mark is a stroke that traces its path; each is tuned to its own shape. */
+    --ok-dur-ripple: 800ms;
+    --ok-dur-shake: 450ms;
+    --ok-dur-draw: 350ms;
     --ok-morph-blur: 2px;
     --ok-flash-opacity: 0.18;
     /* The beat between the members of a group that arrives together (--ok-i is each one's place). */
@@ -1309,7 +1321,7 @@
 
   .ok-grow[data-enter] {
     animation: ok-bar-grow var(--ok-dur-draw) var(--ok-ease-out) backwards;
-    animation-delay: calc(var(--ok-i, 0) * var(--ok-stagger-step) + 120ms);
+    animation-delay: calc(var(--ok-i, 0) * var(--ok-stagger-step) + var(--ok-dur-fast));
   }
 
   /* Without motion a shimmer is the pulse (the base rule of ok-skeleton); with motion the element
@@ -1478,7 +1490,7 @@
     inline-size: 60cqw;
     background: linear-gradient(90deg, transparent, var(--ok-beam-2), transparent);
     opacity: 1;
-    animation: ok-beam-wave var(--ok-beam-speed) ease-out both;
+    animation: ok-beam-wave var(--ok-beam-speed) var(--ok-ease-out) both;
   }
 
   .ok-beam[data-finish="fall"]::before {
@@ -1682,11 +1694,11 @@
     inset-inline: 0;
     inset-block-start: 0;
     pointer-events: none;
-    animation: ok-reveal var(--ok-skeleton-swap) ease-out reverse both;
+    animation: ok-reveal var(--ok-skeleton-swap) var(--ok-ease-out) reverse both;
   }
 
   & > [data-slot="skeleton-region-content"][data-entering] {
-    animation: ok-reveal var(--ok-skeleton-swap) ease-out both;
+    animation: ok-reveal var(--ok-skeleton-swap) var(--ok-ease-out) both;
   }
 
   & > [data-slot="skeleton-region-placeholder"][data-delayed] {

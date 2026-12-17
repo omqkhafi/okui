@@ -114,7 +114,7 @@ export const SCALE_RULES: ScaleRule[] = [
     rule: "ease",
     designRule: 9,
     fix: "ease-(--ok-ease-*)",
-    match: (use) => /^ease-(in|out|in-out|\[.+\])$/.test(use.utility) && notAllowedForm(use),
+    match: (use) => /^ease-(in|out|in-out|linear|\[.+\])$/.test(use.utility) && notAllowedForm(use),
   },
   {
     rule: "z-index",

@@ -13,7 +13,7 @@ import {
 
 // The scale rules of docs/design-system.md: a raw utility where the system has a token or a step.
 //   duration      `duration-200`, `duration-[400ms]`            rule 9: --ok-dur-*
-//   ease          `ease-out`, `ease-in-out`, `ease-[…]`          rule 9: --ok-ease-*
+//   ease          `ease-out`, `ease-in-out`, `ease-linear`, `ease-[…]`   rule 9: --ok-ease-*
 //   z-index       `z-10`, `z-[50]`                              rule 10: --ok-z-*
 //   opacity       `opacity-40`, `opacity-60`                    rule 8: --ok-disabled-opacity
 //   radius        `rounded`, `rounded-sm`, `-md`, `-lg`, also on one side or corner (`rounded-s-md`)
@@ -34,9 +34,6 @@ import {
 // ("rounded" is an icon family), not classes, and are skipped.
 
 const REASON = {
-  duration:
-    "A raw duration in a class. An --ok-dur-* token replaces it when the component is reviewed (rule 9).",
-  ease: "A raw easing in a class (ease-out, ease-in-out, a cubic-bezier). --ok-ease-* replaces it when the component is reviewed (rule 9).",
   zIndex:
     "A raw z-index in a class. An --ok-z-* layer replaces it when the component is reviewed (rule 10).",
   opacity:
@@ -96,18 +93,16 @@ const ALLOWED = [
     "components/toolbar.tsx": 1,
   }),
   ...listed("control-height", REASON.controlHeight, {}),
-  ...listed("ease", REASON.ease, {
-    "components/confirm-button.tsx": 1,
-    "components/slider-styles.tsx": 1,
-  }),
-  ...listed("duration", REASON.duration, {
-    "components/confirm-button.tsx": 1,
-    "components/doubt-button.tsx": 1,
-    "components/float-button.tsx": 2,
-    "components/hold-button.tsx": 1,
-    "components/reveal-button.tsx": 1,
-    "components/slide-button.tsx": 2,
-  }),
+  ...listed(
+    "ease",
+    "The stepped thumb's bar overshoots on a press and settles back, a back-out curve (`cubic-bezier(0.34,1.56,0.64,1)`) that none of the three curves has: --ok-ease-out never passes its end value.",
+    { "components/slider-styles.tsx": 1 },
+  ),
+  ...listed(
+    "ease",
+    "`ease-linear` is for constant motion. The fill of a hold runs at one speed from the press to the end of `--ok-hold-ms`, so the person reads the time left from how far it is; an eased fill would lie about it.",
+    { "components/hold-button.tsx": 1 },
+  ),
   ...listed("leading", REASON.leading, {
     "components/inline-edit.tsx": 1,
   }),
@@ -138,11 +133,9 @@ describe("the reader", () => {
     expect(found("text-[13px]")).toEqual(["text-size"]);
     expect(found("leading-[1.4]")).toEqual(["leading"]);
     expect(found("duration-200 hover:duration-[400ms]")).toEqual(["duration", "duration"]);
-    expect(found("ease-out ease-in-out ease-[cubic-bezier(0.1,0.2,0.3,0.4)]")).toEqual([
-      "ease",
-      "ease",
-      "ease",
-    ]);
+    expect(
+      found("ease-out ease-in ease-in-out ease-linear ease-[cubic-bezier(0.1,0.2,0.3,0.4)]"),
+    ).toEqual(["ease", "ease", "ease", "ease", "ease"]);
     expect(found("z-10 -z-10 z-[50]")).toEqual(["z-index", "z-index", "z-index"]);
     expect(found("opacity-40 disabled:opacity-60")).toEqual(["opacity", "opacity"]);
     expect(found("rounded rounded-sm rounded-md rounded-lg rounded-s-md")).toHaveLength(5);
@@ -157,7 +150,7 @@ describe("the reader", () => {
           "opacity-50 rounded-(--ok-radius-control) rounded-inner rounded-full shadow-md shadow-lg shadow-xl " +
           "shadow-none shadow-foreground/10 text-sm text-(length:--ok-control-md-text) " +
           "leading-(--ok-control-md-leading) h-(--ok-control-md) h-5 h-14 motion-reduce:duration-0 " +
-          "ease-linear z-[calc(100-var(--toast-index,0))] forced-colors:text-[HighlightText]",
+          "z-[calc(100-var(--toast-index,0))] forced-colors:text-[HighlightText]",
       ),
     ).toEqual([]);
   });
