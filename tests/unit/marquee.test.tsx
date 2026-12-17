@@ -282,7 +282,11 @@ describe("the source", () => {
     expect(source).toContain("ok-marquee-fade");
     expect(fade).toContain("linear-gradient(\n      90deg");
     expect(fade).toContain("currentcolor");
-    expect(fade).toContain("mask-image: none");
+    // Under reduced motion the mask is off, in the ok layer's media query and not in the utility.
+    expect(fade).not.toContain("@media");
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.ok-marquee-fade\[data-fade\],\s*\.ok-marquee-fade\[data-fade\]\[data-orientation="vertical"\] \{\s*mask-image: none !important;/,
+    );
     expect(fade).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(source).not.toMatch(/\b(rgb|hsl|oklch)\(/);

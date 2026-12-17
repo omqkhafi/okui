@@ -117,7 +117,8 @@ describe("ScrollArea", () => {
   });
 
   test("the horizontal fade and shades turn around in a right-to-left page", () => {
-    // The gradients live in foundation.css, where each has an `@variant rtl` that turns it around.
+    // The gradients live in foundation.css, where each has a rule for a right-to-left page that turns it around
+    // (a selector, as `@variant rtl` in an `@utility` is not kept by the shadcn CLI).
     const fade = css.slice(
       css.indexOf("@utility ok-scroll-fade"),
       css.indexOf("@utility ok-scroll-shade"),
@@ -126,8 +127,10 @@ describe("ScrollArea", () => {
       css.indexOf("@utility ok-scroll-shade"),
       css.indexOf("@utility ok-over-content"),
     );
-    expect(fade).toMatch(/@variant rtl \{[^}]*to left/);
-    expect(shade.match(/@variant rtl/g)?.length).toBe(2);
+    const rtl = /&:where\(:dir\(rtl\), \[dir="rtl"\], \[dir="rtl"\] \*\) \{[^}]*to left/;
+    expect(fade).toMatch(rtl);
+    expect(shade).toMatch(/&:where\(:dir\(rtl\), \[dir="rtl"\], \[dir="rtl"\] \*\) \{/);
+    expect(shade).not.toContain("@variant");
     expect(html({ edges: "shadow", orientation: "horizontal" })).toContain('data-edge="start"');
   });
 

@@ -432,9 +432,11 @@ for (const def of selected(HOSTS)) {
         expect(source).not.toMatch(/@radix-ui|@base-ui|@ui-sdk|@hugeicons|from "motion/);
         expect(source).toContain(`from "${r.host.alias}lib/utils"`);
       }
-      // Loader reads its label from the messages the foundation installed; Skeleton imports nothing of OKUI.
+      // Loader reads its label from the messages the foundation installed; Skeleton takes the control
+      // ladder from lib/okui/control and nothing else of OKUI.
       expect(loader).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
-      expect(skeleton).not.toMatch(/@\/(hooks|components|lib)\/okui/);
+      expect(skeleton).toContain(`from "${r.host.alias}lib/okui/control"`);
+      expect(skeleton).not.toMatch(/@\/(hooks|components)\/okui/);
       // SkeletonRegion reads Loading and Done from the same messages, and builds on Skeleton.
       expect(region).toContain(`from "${r.host.alias}hooks/okui/use-messages"`);
       expect(region).toContain(`from "${r.host.alias}components/okui/skeleton"`);
@@ -495,16 +497,17 @@ for (const def of selected(HOSTS)) {
     test("no host color token or stock rule in the source CSS changed before the theme", async () => {
       const r = await report(def.name);
       const { removed } = diffSource(r.baseline.globals, r.items.globals);
-      // The shadow scale and the lit edges are the only things added to the host's @theme inline:
-      // without them, the block is as it was.
-      const rest = (css: string) => css.replace(/^\s*--(inset-)?shadow-[\w-]+:[^;]*;\n/gm, "");
+      // The shadow scale, the lit edges and the 2xs text step are the only things added to the host's
+      // @theme inline: without them, the block is as it was.
+      const rest = (css: string) =>
+        css.replace(/^\s*--((inset-)?shadow-[\w-]+|text-2xs(--line-height)?):[^;]*;\n/gm, "");
       const other = diffSource(rest(r.baseline.globals), rest(r.items.globals));
       expect(other.removed.map((node) => node.id)).toEqual([]);
       expect(removed.map((node) => node.id).filter((id) => id !== "@theme inline")).toEqual([]);
       // The press wash of ok-hover is a plain rule after the hover query, so that a finger gets it.
       for (const node of other.added) {
         expect(node.id).toMatch(
-          /^(@layer (ui-sdk, ok|ok)|@utility ok-.*|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\)|\.ok-hover:active:not\(:disabled, \[aria-disabled="true"\]\))$/,
+          /^(@layer (ui-sdk, ok|ok)|@utility (ok-.*|rounded-inner)|@keyframes ok-.*|@media \((hover: hover|prefers-reduced-motion: no-preference)\)|\.ok-hover:active:not\(:disabled, \[aria-disabled="true"\]\))$/,
         );
       }
     });
@@ -629,7 +632,8 @@ for (const def of selected(INITS)) {
         false,
       );
       expect(r.plain.globals).toContain("--font-sans: var(--ok-font-sans)");
-      expect(r.plain.globals).toMatch(/html\s*{\s*font-family:\s*var\(--ok-font-sans\)/);
+      // Where a project ran `shadcn init`, the rule is its own `html { @apply font-sans }`, which gains the family.
+      expect(r.plain.globals).toMatch(/html\s*{[^}]*font-family:\s*var\(--ok-font-sans\)/);
     });
 
     test("adds the packages cn needs, pinned", async () => {

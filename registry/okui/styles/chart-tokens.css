@@ -47,17 +47,23 @@
     --ok-chart-reveal-dur: 1100ms;
     --ok-chart-reveal-ease: cubic-bezier(0.85, 0, 0.15, 1);
   }
+
+  /* The Gantt wipe (`ok-gantt-wipe`) is off for a reader who asks for less motion. It is not in the
+     utility: the shadcn CLI writes a media query inside an `@utility` wrong and adds it again at each
+     install. It is important so that this layer, the first, wins over the utility. */
+  @media (prefers-reduced-motion: reduce) {
+    .ok-gantt-wipe {
+      clip-path: none !important;
+    }
+  }
 }
 
 /* The wipe the Gantt rows enter with: a clip that opens from the start edge as `--gantt-wipe` runs
-   from 100% to 0%, and is off for a reader who asks for less motion. */
+   from 100% to 0%. */
 @utility ok-gantt-wipe {
   clip-path: inset(-30% var(--gantt-wipe, 0%) -30% 0%);
   &:where([dir="rtl"], [dir="rtl"] *) {
     clip-path: inset(-30% 0% -30% var(--gantt-wipe, 0%));
-  }
-  @media (prefers-reduced-motion: reduce) {
-    clip-path: none !important;
   }
 }
 
