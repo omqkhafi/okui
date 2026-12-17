@@ -141,7 +141,7 @@ OKUI rules win over the `shadcn` skill wherever they differ:
 
 `shadcn init` can set a project up for OKUI. Both forms go through a registry item of type `registry:base` (`extends: "none"`, so the CLI does not install shadcn's own style):
 
-- `init` is the static item `/r/init.json`, written into `registry.json` by `bun run registry:sync` from `presetItem(DEFAULT_PRESET, { withLook: false })` (`app/_lib/preset-item.ts`). It depends on `utils` (the shadcn `cn`, the one shipped file allowed to import `clsx` and `tailwind-merge`), `foundation` and `theme-neutral`, and sets `config` (the `@okui` registry; it names no icon library) and the printed `docs`.
+- `init` is the static item `/r/init.json`, written into `registry.json` by `bun run registry:sync` from `presetItem(DEFAULT_PRESET, { withLook: false })` (`app/_lib/preset-item.ts`). It depends on `utils` (the shadcn `cn`, the one shipped file allowed to import `clsx` and `tailwind-merge`), `foundation`, `font-estedad` and `theme-neutral`, and sets `config` (the `@okui` registry; it names no icon library) and the printed `docs`.
 - A preset is `/r/preset/<code>.json` (`app/r/preset/[code]/route.ts`), the same item built from a code and refused with 400 when the code is invalid. The CLI cannot take a bare third-party code, so the command is `init --preset <that URL>`; `@okui/init` does not resolve on a fresh project because `@okui` is not in shadcn's index.
 - The code is `app/_lib/preset-code.ts`: a version digit, a mixed-radix number, an optional tint and color part, a check character. Version `2` is version `1` with the depth opposite to the variant's own. The tables of `V1` are frozen: a new option is a new version, and `tests/unit/preset-code.test.ts` compares the tables with the Preview settings sheet so a change there fails until a version is added.
 - There are two shapes, `sharp` and `rounded`. The largest radius is `max`, where a control is fully round and surfaces stop short of it (foundation.css). `pill` was a shape: its digit in the frozen `V1.shape` table now means rounded at `max`, and a stored `pill` setting reads the same way.
@@ -157,6 +157,10 @@ OKUI rules win over the `shadcn` skill wherever they differ:
 `bun run test:hosts` builds the registry, serves `public/r` from the test process, generates Next hosts (fresh, default base, UI SDK base, Radix, each with and without `src/`, plus alias probes) into `tests/hosts/.work/` (git-ignored), runs `bunx --bun shadcn@latest add <local url>` per item, and builds each host with `bun --bun run build`. It needs network access for npm and the shadcn registry, and takes minutes. A host must declare `"@okui": "<registry>/{name}.json"` under `registries` in `components.json`, because `icon` depends on `@okui/foundation`; the harness does the same.
 
 Helpers: `lib/registry.ts` serves, `lib/hosts.ts` generates and installs, `lib/inspect.ts` snapshots and diffs files and CSS, `hosts.test.ts` holds every assertion. Env: `OKUI_HOSTS_ONLY=fresh,shadcn-base` runs a subset, `OKUI_HOSTS_CONCURRENCY` sets parallel hosts, `OKUI_HOSTS_SHADCN` and `OKUI_HOSTS_CREATE_NEXT_APP` pin tool versions (default `latest`).
+
+## Font
+
+`registry/okui/styles/font-estedad.css` is the one place the Estedad `@font-face` rules and their `ascent-override` / `descent-override` live: `app/globals.css` imports it, the registry item `font-estedad` ships it (to `styles/okui/font-estedad.css`, with `public/fonts/OFL.txt` at the project root through `~/`) and `tests/unit/font-metrics.test.ts` reads it. A registry file is text (`shadcn build` reads it as UTF-8), so the woff2 files cannot be in the item: `init` and the item print the one `curl` step that copies them from `ui.omqkhafi.dev/fonts` into the project's `public/fonts`, and the docs (Installation, #font) cover it, the `next/font/local` form and the note for another font. Change a number there with `tests/e2e/geometry.e2e.ts`.
 
 ## Themes
 

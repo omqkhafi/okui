@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
 
-// The metrics overrides of Estedad in app/globals.css decide where the baseline of every line sits, so
+// The metrics overrides of Estedad in registry/okui/styles/font-estedad.css (the one file: the docs site
+// imports it, the registry item font-estedad ships it) decide where the baseline of every line sits, so
 // their numbers are held here with the reason they are what they are. The browser rounds the ascent
 // and the descent to whole pixels (`floor(x + 0.5)`) and puts the baseline `ascent - descent` / 2 below
 // the middle of a line box, less half a pixel for a flex box when the leading is odd, whereas a native
@@ -13,7 +14,8 @@ import { readFileSync } from "node:fs";
 // (18px) is left odd for Latin on purpose: moving it moves the Arabic words of every Button, whose
 // line there is 31.5px. (tests/e2e/geometry.e2e.ts checks the result in the browser.)
 
-const css = readFileSync("app/globals.css", "utf8");
+const FILE = "registry/okui/styles/font-estedad.css";
+const css = readFileSync(FILE, "utf8");
 const faces = [...css.matchAll(/@font-face\s*{([^}]*)}/g)]
   .map((match) => match[1]!)
   .filter((body) => /font-family:\s*"Estedad"/.test(body));
@@ -69,4 +71,53 @@ test("the Latin sum is even where an input and a Button must agree, and the base
 
 test("the Arabic face rounds to the pair that puts an input's Arabic where a Button's is", () => {
   expect(SIZES.map((size) => pair(arabic[0]!, size))).toEqual(ARABIC);
+});
+
+// One source of truth: the faces live in the shipped file, and nothing else declares them.
+describe("the font file is the only place the faces are declared", () => {
+  const registry = JSON.parse(readFileSync("registry.json", "utf8")) as {
+    items: {
+      name: string;
+      files?: { path: string; target?: string }[];
+      docs?: string;
+      cssVars?: { theme?: Record<string, string> };
+      css?: Record<string, Record<string, Record<string, string>>>;
+    }[];
+  };
+  const item = registry.items.find((entry) => entry.name === "font-estedad");
+  const urls = [...css.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1]!);
+
+  test("the docs site imports it and declares no Estedad face of its own", () => {
+    const globals = readFileSync("app/globals.css", "utf8");
+    expect(globals).toContain('@import "../registry/okui/styles/font-estedad.css";');
+    expect(globals).not.toContain("@font-face");
+  });
+
+  test("it has the SPDX line and names three woff2 files that the site serves, with the license", () => {
+    expect(css.startsWith("/* SPDX-License-Identifier: Apache-2.0 */")).toBe(true);
+    expect(urls.length).toBe(3);
+    for (const url of urls) {
+      expect(url.startsWith("/fonts/")).toBe(true);
+      expect(existsSync(`public${url}`)).toBe(true);
+    }
+    expect(existsSync("public/fonts/OFL.txt")).toBe(true);
+  });
+
+  test("the registry item ships the CSS and the license as text, to the places the docs name", () => {
+    expect(item?.files?.map((file) => [file.path, file.target])).toEqual([
+      [FILE, "styles/okui/font-estedad.css"],
+      ["public/fonts/OFL.txt", "~/public/fonts/OFL.txt"],
+    ]);
+    // A registry file is text: the woff2 files are not in it, so the item's docs say how to copy them.
+    for (const url of urls)
+      expect(item?.docs).toContain(url.slice("/fonts/".length, -".woff2".length));
+  });
+
+  test("the item points the theme and the page at --ok-font-sans, as the docs site does", () => {
+    const globals = readFileSync("app/globals.css", "utf8");
+    expect(item?.cssVars?.theme?.["font-sans"]).toBe("var(--ok-font-sans)");
+    expect(globals).toContain("--font-sans: var(--ok-font-sans);");
+    expect(item?.css?.["@layer base"]?.["html"]?.["font-family"]).toBe("var(--ok-font-sans)");
+    expect(globals).toContain("font-family: var(--ok-font-sans);");
+  });
 });

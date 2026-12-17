@@ -58,6 +58,7 @@ describe("presetItem", () => {
     expect(item.registryDependencies).toEqual([
       "@okui/utils",
       "@okui/foundation",
+      "@okui/font-estedad",
       "@okui/theme-neutral",
     ]);
     expect(item.meta.preset).toBe(encodePreset(DEFAULT_PRESET));
@@ -93,6 +94,9 @@ describe("presetItem", () => {
     expect(docs).toContain('<html lang="en" dir="ltr">');
     expect(docs).toContain('lang="ar" dir="rtl" for Arabic');
     expect(docs).toContain('"dark" class');
+    // The font: its import and the copy of the woff2 files, which the registry cannot carry.
+    expect(docs).toContain('import "@/styles/okui/font-estedad.css";');
+    expect(docs).toContain("public/fonts");
     expect(presetItem(choice({ radius: "max" })).docs).toBe(docs);
   });
 
@@ -107,7 +111,11 @@ describe("presetItem", () => {
 
   test("a color of your own is made inline from the generator, with no theme item", () => {
     const item = presetItem(choice({ tint: { hue: 200, chroma: 0.01 }, color: "#e11d48" }));
-    expect(item.registryDependencies).toEqual(["@okui/utils", "@okui/foundation"]);
+    expect(item.registryDependencies).toEqual([
+      "@okui/utils",
+      "@okui/foundation",
+      "@okui/font-estedad",
+    ]);
     expect(item.cssVars?.light["primary"]).toBeTruthy();
     expect(item.cssVars?.dark["primary"]).toBeTruthy();
     expect(item.config.tailwind.baseColor).toBe("neutral");

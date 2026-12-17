@@ -596,9 +596,17 @@ for (const def of selected(INITS)) {
       const r = await initReport(def.name);
       const { added, changed } = diffSnapshots(r.baseline, r.plain.files);
       // A project that ran `shadcn init` has lib/utils.ts already: init replaces it, so it is not added.
-      const expected = [...targets("foundation"), ...(def.base ? [] : targets("utils"))].map(
-        (target) => `${r.host.src}${target}`,
+      // The font item's files: the CSS goes where the alias points (under src/), the license at the
+      // project root, where `public/` is (`~/` in its target).
+      const font = targets("font-estedad").map((target) =>
+        target.startsWith("~/") ? target.slice(2) : `${r.host.src}${target}`,
       );
+      const expected = [
+        ...[...targets("foundation"), ...(def.base ? [] : targets("utils"))].map(
+          (target) => `${r.host.src}${target}`,
+        ),
+        ...font,
+      ];
       expect(
         added.filter((path) => !["components.json", "bun.lock"].includes(path)).sort(),
       ).toEqual([...expected].sort());
@@ -608,6 +616,20 @@ for (const def of selected(INITS)) {
       if (def.base) allowed.push("components.json", `${r.host.src}lib/utils.ts`);
       expect(changed.filter((path) => !allowed.includes(path))).toEqual([]);
       for (const target of targets("foundation")) expect(target).toMatch(/^(lib|hooks)\/okui\//);
+    });
+
+    test("the font item writes the faces, the license and the font family, and the woff2 files are left to the user", async () => {
+      const r = await initReport(def.name);
+      const css = await Bun.file(
+        join(r.host.dir, `${r.host.src}styles/okui/font-estedad.css`),
+      ).text();
+      expect(css.match(/ascent-override/g)?.length).toBe(3);
+      expect(await Bun.file(join(r.host.dir, "public/fonts/OFL.txt")).exists()).toBe(true);
+      expect(await Bun.file(join(r.host.dir, "public/fonts/estedad-latin.woff2")).exists()).toBe(
+        false,
+      );
+      expect(r.plain.globals).toContain("--font-sans: var(--ok-font-sans)");
+      expect(r.plain.globals).toMatch(/html\s*{\s*font-family:\s*var\(--ok-font-sans\)/);
     });
 
     test("adds the packages cn needs, pinned", async () => {

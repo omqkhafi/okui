@@ -14,7 +14,12 @@
         "license": "Apache-2.0",
         "preset": "1000f8"
       },
-      "registryDependencies": ["@okui/utils", "@okui/foundation", "@okui/theme-neutral"],
+      "registryDependencies": [
+        "@okui/utils",
+        "@okui/foundation",
+        "@okui/font-estedad",
+        "@okui/theme-neutral"
+      ],
       "config": {
         "tailwind": {
           "baseColor": "neutral",
@@ -42,7 +47,7 @@
           "--ok-radius-surface-lg": "min(calc(var(--ok-radius) * 1.5), 1.5rem)"
         }
       },
-      "docs": "OKUI is set up. One edit to your root layout is left, because a command does not edit your layout.\nAdd this import to it (use your own alias prefix if it is not @/):\n\n  import { MessagesProvider } from \"@/hooks/okui/use-messages\";\n\nand make the <html> and <body> of the layout read:\n\n  <html lang=\"en\" dir=\"ltr\">\n    <body>\n      <MessagesProvider lang=\"en\">{children}</MessagesProvider>\n    </body>\n  </html>\n\nSet lang and dir from the language of your page: lang=\"ar\" dir=\"rtl\" for Arabic.\nThe dark theme applies under a \"dark\" class on <html> or an ancestor: add it when the reader chooses dark.\nDocs: https://ui.omqkhafi.dev/en/docs/installation"
+      "docs": "OKUI is set up. Two steps are left, because a command does not edit your layout or copy binary files.\n\n1. Copy the Estedad fonts (the registry cannot carry woff2 files) into public/fonts, once:\n\n  mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext; do curl -fsSL -o public/fonts/$f.woff2 https://ui.omqkhafi.dev/fonts/$f.woff2; done\n\n2. Add these imports to your root layout (use your own alias prefix if it is not @/). The second one\nloads the faces with the metrics OKUI's geometry is measured with:\n\n  import { MessagesProvider } from \"@/hooks/okui/use-messages\";\n  import \"@/styles/okui/font-estedad.css\";\n\nand make the <html> and <body> of the layout read:\n\n  <html lang=\"en\" dir=\"ltr\">\n    <body>\n      <MessagesProvider lang=\"en\">{children}</MessagesProvider>\n    </body>\n  </html>\n\nSet lang and dir from the language of your page: lang=\"ar\" dir=\"rtl\" for Arabic.\nThe dark theme applies under a \"dark\" class on <html> or an ancestor: add it when the reader chooses dark.\nDocs: https://ui.omqkhafi.dev/en/docs/installation"
     },
     {
       "name": "foundation",
@@ -1554,6 +1559,41 @@
           "inset-shadow-lit-bordered": "var(--ok-lit-bordered)"
         }
       }
+    },
+    {
+      "name": "font-estedad",
+      "type": "registry:file",
+      "title": "Estedad font faces",
+      "description": "The Estedad @font-face rules with the ascent and descent overrides OKUI's control geometry is measured with, and the font's license (SIL OFL 1.1). The woff2 files are copied into public/fonts in one documented step.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "registryDependencies": ["@okui/foundation"],
+      "files": [
+        {
+          "path": "registry/okui/styles/font-estedad.css",
+          "type": "registry:file",
+          "target": "styles/okui/font-estedad.css"
+        },
+        {
+          "path": "public/fonts/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/OFL.txt"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--ok-font-sans)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          "html": {
+            "font-family": "var(--ok-font-sans)"
+          }
+        }
+      },
+      "docs": "Estedad needs one more step, because a registry cannot carry binary files: copy the three woff2 files into public/fonts (one time, from the docs site; the fonts are then served by your own project).\n\n  mkdir -p public/fonts && for f in estedad-arabic estedad-latin estedad-latin-ext; do curl -fsSL -o public/fonts/$f.woff2 https://ui.omqkhafi.dev/fonts/$f.woff2; done\n\nThen load the faces once, in your root layout (use your own alias prefix if it is not @/):\n\n  import \"@/styles/okui/font-estedad.css\";\n\nA Next.js project can use next/font/local instead: https://ui.omqkhafi.dev/en/docs/installation#font"
     },
     {
       "name": "utils",
