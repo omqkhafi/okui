@@ -40,7 +40,12 @@ export default function DiffReviewControlledExample() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <DiffReview files={FILES} decisions={decisions} onDecisionsChange={setDecisions} />
+        <DiffReview
+          variant="bare"
+          files={FILES}
+          decisions={decisions}
+          onDecisionsChange={setDecisions}
+        />
       </CardContent>
     </Card>
   );

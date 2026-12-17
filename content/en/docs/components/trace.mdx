@@ -63,57 +63,6 @@ import {
 
 A `TraceLine` is always the line. To make it do something, put it inside the thing that does it: a `TraceCollapsibleTrigger` to open, a `TraceLink` to lead to a page, or the trigger of a dialog, given `TraceButton` as its `render`.
 
-## API reference {/* #api */}
-
-### Trace {/* #api-trace */}
-
-A list of lines. It is a `ul`, and each step is a `TraceItem`, an `li`. It takes the props of `ul`.
-
-### TraceLine {/* #api-line */}
-
-One line. It is a `span`, so it is read as text and is not a tab stop.
-
-<PropsTable>
-
-| Prop        | Type                                | Default | Description                                                                                                     |
-| ----------- | ----------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `status`    | `"running" \| "error" \| "pending"` | none    | The state of the work the line reports. None is work that is done. It is also set as `data-status` on the line. |
-| `className` | `string`                            | none    | Added to the line.                                                                                              |
-
-</PropsTable>
-
-### TraceIcon, TraceTitle, TraceDescription {/* #api-parts */}
-
-`TraceIcon` is decorative and hidden from assistive technology. With `icon` it shows that OKUI icon, the action the line names; without one it follows the status of its line: a spinner while it runs, a mark when it fails, a dashed circle before it starts and a small dot when it is done. `TraceTitle` is one sentence on one line, cut with an ellipsis, and it shimmers while the line runs. `TraceDescription` is secondary text that is never cut.
-
-### TraceCollapsible {/* #api-collapsible */}
-
-A row that opens. It takes the props of Collapsible, such as `defaultOpen`, `open`, `onOpenChange`, `controller` and `motion` (here `ease` by default), and:
-
-<PropsTable>
-
-| Prop      | Type      | Default | Description                                                                                                                                                                        |
-| --------- | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `running` | `boolean` | none    | Work in progress. The row opens while it is `true` and closes when it turns `false`. Once the reader presses the row their choice stays. `open` or a controller take over from it. |
-
-</PropsTable>
-
-`TraceCollapsibleTrigger` holds a `TraceLine` and adds a chevron after it. `TraceCollapsibleContent` is the detail, indented under the title; `keepMounted` keeps it in the page while the row is closed, so lines inside it keep their open state.
-
-### TraceLink and TraceButton {/* #api-link */}
-
-`TraceLink` is a link rendered through Button. It takes `href` and the props of a link, and:
-
-<PropsTable>
-
-| Prop       | Type      | Default | Description                                                                                                                                  |
-| ---------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `external` | `boolean` | `false` | The link leaves the page. It opens in a new tab, shows an arrow, and says "(opens in a new tab)" to a screen reader, in the page's language. |
-
-</PropsTable>
-
-`TraceButton` is the same row as a button, to give as the `render` of the trigger of a Dialog, a Drawer or a Popover.
-
 ## Overview {/* #overview */}
 
 Four steps in a Card: two that are done, one that runs and one that waits.
@@ -162,6 +111,69 @@ A line can open a dialog, a drawer or a popover: give `TraceButton` as the `rend
 ## RTL {/* #rtl */}
 
 Nothing to set. In a right-to-left page the icon sits on the right, the chevron and the arrow of an external link follow the reading direction, the detail is indented from the right, and the shimmer crosses the title from the right. A command, a path or a file name inside a title is text you give: wrap it in `<bdi>` so it keeps its own direction inside an Arabic sentence.
+
+## API reference {/* #api */}
+
+### Trace {/* #api-trace */}
+
+A list of lines. It is a `ul`, and each step is a `TraceItem`, an `li`. It takes the props of `ul`.
+
+### TraceLine {/* #api-line */}
+
+One line. It is a `span`, so it is read as text and is not a tab stop.
+
+<PropsTable>
+
+| Prop        | Type                                | Default | Description                                                                                                     |
+| ----------- | ----------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `status`    | `"running" \| "error" \| "pending"` | none    | The state of the work the line reports. None is work that is done. It is also set as `data-status` on the line. |
+| `className` | `string`                            | none    | Added to the line.                                                                                              |
+
+</PropsTable>
+
+### TraceIcon, TraceTitle, TraceDescription {/* #api-parts */}
+
+`TraceIcon` is decorative and hidden from assistive technology. With `icon` it shows that OKUI icon, the action the line names; without one it follows the status of its line: a spinner while it runs, a mark when it fails, a dashed circle before it starts and a small dot when it is done. `TraceTitle` is one sentence on one line, cut with an ellipsis, and it shimmers while the line runs. `TraceDescription` is secondary text that is never cut.
+
+`TraceStatic` is a line that is only text: a `span` on the same row height as a `TraceLine` (`--ok-row-sm`) and the same inset, for a title with no detail and no link. Reasoning, Tool, Plan and Terminal use it for their plain line.
+
+### Tokens {/* #api-tokens */}
+
+<PropsTable>
+
+| Variable            | Set by             | Description                                                                                               |
+| ------------------- | ------------------ | --------------------------------------------------------------------------------------------------------- |
+| `--ok-trace-indent` | `TraceCollapsible` | How far the detail sits in from the start of its title: `--ok-space-inset-md` plus `--ok-space-inset-xs`. |
+
+</PropsTable>
+
+### TraceCollapsible {/* #api-collapsible */}
+
+A row that opens. It takes the props of Collapsible, such as `defaultOpen`, `open`, `onOpenChange`, `controller` and `motion` (here `ease` by default), and:
+
+<PropsTable>
+
+| Prop      | Type      | Default | Description                                                                                                                                                                        |
+| --------- | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `running` | `boolean` | none    | Work in progress. The row opens while it is `true` and closes when it turns `false`. Once the reader presses the row their choice stays. `open` or a controller take over from it. |
+
+</PropsTable>
+
+`TraceCollapsibleTrigger` holds a `TraceLine` and adds a chevron after it. `TraceCollapsibleContent` is the detail, indented under the title; `keepMounted` keeps it in the page while the row is closed, so lines inside it keep their open state.
+
+### TraceLink and TraceButton {/* #api-link */}
+
+`TraceLink` is a link rendered through Button. It takes `href` and the props of a link, and:
+
+<PropsTable>
+
+| Prop       | Type      | Default | Description                                                                                                                                  |
+| ---------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `external` | `boolean` | `false` | The link leaves the page. It opens in a new tab, shows an arrow, and says "(opens in a new tab)" to a screen reader, in the page's language. |
+
+</PropsTable>
+
+`TraceButton` is the same row as a button, to give as the `render` of the trigger of a Dialog, a Drawer or a Popover.
 
 ## FAQ {/* #faq */}
 

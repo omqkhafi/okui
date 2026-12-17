@@ -13,6 +13,7 @@ import {
   TraceIcon,
   TraceItem,
   TraceLine,
+  TraceStatic,
   TraceTitle,
   type TraceCollapsibleProps,
 } from "@/components/okui/trace";
@@ -126,7 +127,7 @@ function Terminal({
               </TraceCollapsibleContent>
             </TraceCollapsible>
           ) : (
-            <span className="inline-flex px-2 py-0.5">{line}</span>
+            <TraceStatic>{line}</TraceStatic>
           )}
         </TraceItem>
       </Trace>

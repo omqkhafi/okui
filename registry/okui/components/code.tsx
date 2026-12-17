@@ -56,8 +56,28 @@ import { cn } from "@/lib/utils";
 // be cut to a few lines that open in place, lines can be numbered, marked or shown as a diff, and
 // code that is still being written (a model's answer) can be followed as it grows. The code is
 // always left to right, whatever the direction of the page.
+//
+// Flat, and by where it sits (layer rules 3 to 5 of docs/design-system.md): on the page or in a reply
+// it is `soft`, one fill step (`--ok-fill-1`) with the header and the code together; inside a card or
+// any surface it is `bare`, with no fill, so the lines it marks and the buttons it holds are never a
+// box in a box in a box. It is never `sunken` and casts no shadow.
+//
+// Its own tokens, declared once here and listed in the API table of the docs page:
+//   --ok-code-header   the height of the header row: the control ladder's `lg` rung
+//   --ok-code-pad      the room between the edge of the block and its text
+//   --ok-code-gutter   the width of the line numbers (set from the digits of the last line)
+//   --ok-code-lead     the room between the numbers and the code (set with the numbers)
+//   --ok-code-margin   the room of the `+`, `−` and `$` signs (set when a line has one)
+const VARS =
+  "[--ok-code-header:var(--ok-control-lg)] [--ok-code-pad:var(--ok-space-inset-sm)] [--ok-radius-outer:var(--ok-radius-surface)]";
 
-// Every color is at 4.5:1 or more on the muted fill and on the page, in both themes.
+/** What the block draws around itself. `bare` is no box at all. */
+const FRAME = {
+  soft: "rounded-(--ok-radius-surface) bg-(--ok-fill-1) forced-colors:border",
+  bare: "",
+} as const;
+
+// Every color is at 4.5:1 or more on the fill step and on the page, in both themes.
 const TOKEN: Record<CodeTokenKind, string> = {
   comment: "text-muted-foreground italic",
   string: "text-emerald-800 dark:text-emerald-300",
@@ -109,22 +129,22 @@ function lineSet(lines: readonly CodeLineRange[] | undefined) {
 // A line outside the focus: dimmed and slightly blurred, back in full while the pointer is over the
 // block or something in it has the focus. A reader who asked for more contrast sees every line.
 const DIM =
-  "transition-[opacity,filter] duration-200 motion-reduce:transition-none data-dimmed:opacity-40 data-dimmed:blur-[1.5px] group-hover/code:data-dimmed:opacity-100 group-hover/code:data-dimmed:blur-none group-focus-within/code:data-dimmed:opacity-100 group-focus-within/code:data-dimmed:blur-none contrast-more:data-dimmed:opacity-100 contrast-more:data-dimmed:blur-none forced-colors:data-dimmed:opacity-100 forced-colors:data-dimmed:blur-none";
+  "transition-[opacity,filter] duration-(--ok-dur-base) motion-reduce:transition-none data-dimmed:opacity-(--ok-disabled-opacity) data-dimmed:blur-[1.5px] group-hover/code:data-dimmed:opacity-100 group-hover/code:data-dimmed:blur-none group-focus-within/code:data-dimmed:opacity-100 group-focus-within/code:data-dimmed:blur-none contrast-more:data-dimmed:opacity-100 contrast-more:data-dimmed:blur-none forced-colors:data-dimmed:opacity-100 forced-colors:data-dimmed:blur-none";
 
 type LineKind = "added" | "removed" | "marked" | "command" | undefined;
 
-// The fill of a line that is marked, added or removed.
+// The fill of a line that is marked, added or removed: a step of the text color, or a role's wash.
 const TINT = {
-  added: "bg-emerald-500/10",
-  removed: "bg-rose-500/10",
-  marked: "bg-foreground/[0.07] contrast-more:border-s-2 contrast-more:border-foreground",
+  added: "bg-success/10",
+  removed: "bg-destructive/10",
+  marked: "bg-(--ok-fill-2) contrast-more:border-s-2 contrast-more:border-foreground",
   command: "",
 } as const;
 
 // What stands in the margin of a line, drawn by CSS so that a selection never picks it up.
 const SIGN = {
-  added: "after:text-emerald-800 dark:after:text-emerald-300 after:content-['+']",
-  removed: "after:text-rose-800 dark:after:text-rose-300 after:content-['−']",
+  added: "after:text-success after:content-['+']",
+  removed: "after:text-destructive after:content-['−']",
   command: "after:text-muted-foreground after:content-['$']",
 } as const;
 
@@ -182,10 +202,11 @@ type CodeProps = Omit<React.ComponentProps<"section">, "children" | "onCopy"> & 
   /** What the copy button says in place of "Copy code", such as what it copies. */
   copyLabel?: string;
   /**
-   * `panel` is a muted card with the header on it and the code on a panel of the page's fill.
-   * `soft` is one muted surface, header and code together.
+   * `soft` (the default) is one fill step with the header and the code together, for a block on the
+   * page or in a reply. `bare` has no fill: for a block inside a card or any surface, where a fill
+   * would make the lines it marks and its buttons a box in a box in a box.
    */
-  variant?: "panel" | "soft";
+  variant?: "soft" | "bare";
   /** `sm` is for a block inside a card or a message. */
   size?: "default" | "sm";
   /** Numbers the lines in a gutter that is not part of the text, so it is never copied. */
@@ -232,7 +253,7 @@ function Code({
   footer,
   actions,
   copyLabel,
-  variant = "panel",
+  variant = "soft",
   size = "default",
   lineNumbers = false,
   startLine = 1,
@@ -357,7 +378,9 @@ function Code({
   // smoothly. Until it is measured a cut block is clipped by CSS, so the server draws it cut.
   const pre = React.useRef<HTMLPreElement>(null);
   const height = useMotionValue<number | string>(
-    collapsible ? `calc(${maxLines * 1.7}em + 1.5rem)` : "auto",
+    collapsible
+      ? `calc(${maxLines} * var(--ok-leading-${small ? "xs" : "sm"}) * 1em + var(--ok-space-inset-md))`
+      : "auto",
   );
   const measured = React.useRef(false);
   const live = React.useRef(streaming);
@@ -412,7 +435,6 @@ function Code({
   const still = { duration: 0 };
   const digits = String(startLine + lines.length - 1).length;
   const floating = header === false;
-  const panel = variant === "panel";
 
   const controls = (
     <>
@@ -505,12 +527,9 @@ function Code({
       aria-label={label ?? messages.codeLabel(filename ?? kind)}
       aria-busy={streaming || undefined}
       className={cn(
-        "@container/code group/code relative w-full max-w-full min-w-0 overflow-hidden bg-muted text-start",
-        panel
-          ? // Concentric with the panel inside it, and square when the theme is: the extra 0.5rem (the padding) only
-            // counts when the surface radius is above zero.
-            "rounded-[calc(var(--ok-radius-surface)+min(var(--ok-radius-surface)*100,0.5rem))] p-2"
-          : "rounded-(--ok-radius-surface)",
+        "@container/code group/code relative w-full max-w-full min-w-0 overflow-hidden text-start",
+        VARS,
+        FRAME[variant],
         className,
       )}
       {...props}
@@ -521,17 +540,13 @@ function Code({
         // first characters.
         <div
           dir="ltr"
-          className={cn(
-            "pointer-events-none absolute inset-x-0 z-10 flex justify-end",
-            panel ? "top-3.5 px-3.5" : "top-1.5 px-1.5",
-          )}
+          className="pointer-events-none absolute inset-x-0 top-(--ok-space-inset-xs) z-(--ok-z-raised) flex justify-end px-(--ok-space-inset-xs)"
         >
+          {/* A fill step with a blur behind it, so the buttons are read over the lines under them and
+              the block needs no opaque color of its own. It sits 8px in from the corner. */}
           <div
             data-slot="code-actions"
-            className={cn(
-              "pointer-events-auto flex items-center gap-1 rounded-(--ok-radius-control) opacity-0 transition-opacity group-hover/code:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100",
-              panel ? "bg-background" : "bg-muted",
-            )}
+            className="pointer-events-auto flex items-center gap-1 rounded-inner bg-(--ok-fill-2) opacity-0 backdrop-blur-md transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) [--ok-inset:var(--ok-space-inset-xs)] group-hover/code:opacity-100 focus-within:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100"
           >
             {controls}
           </div>
@@ -540,16 +555,14 @@ function Code({
         <header
           data-slot="code-header"
           className={cn(
-            "flex items-center justify-between gap-2",
-            // The row is as tall as its buttons, with a little air; a taller one only pushes the code down.
-            // A `header` of your own (tabs, a segmented control) starts at the panel's own edge, so it
-            // lines up with the code under it; the default title is inset from it.
-            panel ? ["min-h-7", header === undefined && "ps-2"] : "min-h-9 py-1 ps-3 pe-1",
-            panel && !folded && "pb-1.5",
+            // The row is one rung of the control ladder, so the buttons in it sit in its middle. A
+            // `header` of your own (tabs, a segmented control) brings its own room at the start.
+            "flex min-h-(--ok-code-header) items-center justify-between gap-2 pe-1",
+            header === undefined ? "ps-(--ok-code-pad)" : "ps-1",
           )}
         >
           {header ?? (
-            <div className="flex min-w-0 items-center gap-2 text-sm font-medium">
+            <div className="ok-text flex min-w-0 items-center gap-2 text-sm font-medium">
               {icon === false ? null : (
                 <SourceIcon
                   source={icon ?? fileIconOf(filename, kind)}
@@ -582,22 +595,14 @@ function Code({
         </header>
       )}
       {toolbar ? (
-        <div data-slot="code-toolbar" hidden={folded} className={panel ? "pb-2" : "px-1.5 pt-1.5"}>
+        <div data-slot="code-toolbar" hidden={folded} className="px-(--ok-code-pad) pb-2">
           {toolbar}
         </div>
       ) : null}
-      <div
-        data-slot="code-panel"
-        hidden={folded}
-        className={cn(
-          "relative",
-          panel && "overflow-hidden rounded-(--ok-radius-surface) bg-background",
-        )}
-      >
+      <div data-slot="code-panel" hidden={folded} className="relative">
         <motion.div
           className={cn(
             "overflow-hidden",
-            small ? "text-xs" : "text-[0.8125rem]",
             !open && "[mask-image:linear-gradient(to_bottom,black_calc(100%-3.5rem),transparent)]",
           )}
           style={{ height }}
@@ -612,8 +617,8 @@ function Code({
             style={maxHeight === undefined ? undefined : { maxHeight }}
             onScroll={status ? watchScroll : undefined}
             className={cn(
-              "m-0 overflow-auto py-2.5 font-mono leading-[1.7] [font-variant-ligatures:none] [tab-size:2] ok-focus-ring focus-visible:-outline-offset-2",
-              small ? "text-xs" : "text-[0.8125rem]",
+              "m-0 overflow-auto py-2 font-mono [font-variant-ligatures:none] [tab-size:2] ok-focus-ring focus-visible:-outline-offset-2",
+              small ? "ok-step-xs" : "ok-step-sm",
               scrollbar && "ok-scrollbar",
               wrapped ? "wrap-anywhere whitespace-pre-wrap" : "whitespace-pre",
             )}
@@ -626,9 +631,9 @@ function Code({
                 style={
                   {
                     counterReset: `line ${startLine - 1}`,
-                    "--ok-gutter": lineNumbers ? `${digits}ch` : "0px",
-                    "--ok-lead": lineNumbers ? "0.75rem" : "0px",
-                    "--ok-margin": margin ? "1.25rem" : "0px",
+                    "--ok-code-gutter": lineNumbers ? `${digits}ch` : "0px",
+                    "--ok-code-lead": lineNumbers ? "var(--ok-space-inset-sm)" : "0px",
+                    "--ok-code-margin": margin ? "var(--ok-space-inset-md)" : "0px",
                   } as React.CSSProperties
                 }
                 initial={reduced ? false : { opacity: 0, y: 4 }}
@@ -648,14 +653,14 @@ function Code({
                       data-kind={entry}
                       data-dimmed={dimmed || undefined}
                       className={cn(
-                        "relative block pe-3 ps-[calc(0.75rem+var(--ok-gutter)+var(--ok-lead)+var(--ok-margin))]",
+                        "relative block pe-(--ok-code-pad) ps-[calc(var(--ok-code-pad)+var(--ok-code-gutter)+var(--ok-code-lead)+var(--ok-code-margin))]",
                         lineNumbers &&
-                          "[counter-increment:line] before:absolute before:top-0 before:start-3 before:w-(--ok-gutter) before:text-end before:text-muted-foreground before:tabular-nums before:select-none before:content-[counter(line)]",
+                          "[counter-increment:line] before:absolute before:top-0 before:start-(--ok-code-pad) before:w-(--ok-code-gutter) before:text-end before:text-muted-foreground before:tabular-nums before:select-none before:content-[counter(line)]",
                         entry && TINT[entry],
                         focused && DIM,
                         sign && [
                           SIGN[sign],
-                          "after:absolute after:top-0 after:start-[calc(0.75rem+var(--ok-gutter)+var(--ok-lead))] after:select-none",
+                          "after:absolute after:top-0 after:start-[calc(var(--ok-code-pad)+var(--ok-code-gutter)+var(--ok-code-lead))] after:select-none",
                         ],
                       )}
                     >
@@ -687,7 +692,9 @@ function Code({
           <div
             className={cn(
               "flex justify-center",
-              expanded ? "pb-3" : "pointer-events-none absolute inset-x-0 bottom-3",
+              expanded
+                ? "pb-(--ok-space-inset-xs)"
+                : "pointer-events-none absolute inset-x-0 bottom-(--ok-space-inset-xs)",
             )}
           >
             <Button
@@ -711,7 +718,11 @@ function Code({
         ) : null}
       </div>
       {footer ? (
-        <div data-slot="code-footer" hidden={folded} className={panel ? "pt-1.5" : "px-3 pb-3"}>
+        <div
+          data-slot="code-footer"
+          hidden={folded}
+          className="px-(--ok-code-pad) pt-2 pb-(--ok-code-pad)"
+        >
           {footer}
         </div>
       ) : null}

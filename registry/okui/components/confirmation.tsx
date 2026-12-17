@@ -15,6 +15,10 @@ import { cn } from "@/lib/utils";
 // It is not a step the agent takes, so it sits in the conversation and not in a Trace. Once it is
 // answered it becomes one quiet line that keeps the answer, and the tool that follows is a Tool.
 // It decides nothing and runs nothing: you hear the answer in a callback and carry it out.
+//
+// Flat, and by where it sits (layer rules 4 and 5 of docs/design-system.md): on the page or in a reply
+// the question is `soft`, one panel of a fill step; inside a card or any surface it is `bare`, with no
+// panel, so its buttons and a Code block put in it are not a box in a box in a box. It casts no shadow.
 
 /** `requested` waits for a person. `approved` and `denied` are the answer, kept as a line. */
 type ConfirmationState = "requested" | "approved" | "denied";
@@ -22,7 +26,24 @@ type ConfirmationState = "requested" | "approved" | "denied";
 /** `once` allows this call. `always` also asks that the tool is not asked about again: you keep that. */
 type ConfirmationScope = "once" | "always";
 
+/**
+ * `soft` draws its own panel, for a question on the page or in a reply. `bare` draws none: the
+ * question sits straight on the surface around it, as inside a Card (layer rule 5).
+ */
+type ConfirmationVariant = "soft" | "bare";
+
+// What the question draws around itself while it asks. `bare` is no box at all.
+const PANEL: Record<ConfirmationVariant, string> = {
+  soft: "rounded-(--ok-radius-surface) bg-(--ok-fill-1) p-(--ok-space-inset-sm)",
+  bare: "",
+};
+
 type ConfirmationProps = Omit<React.ComponentProps<"div">, "title" | "children"> & {
+  /**
+   * `soft` (the default) puts the question in a panel of its own. `bare` leaves the panel out, for a
+   * question inside a card or any surface. Give a Code block in `children` the same `variant`.
+   */
+  variant?: ConfirmationVariant;
   /** The tool's own name, such as `delete_files`. Shown as written, always left to right. */
   name: string;
   /** `requested` (the default) asks. `approved` and `denied` show the answer. */
@@ -55,6 +76,7 @@ type ConfirmationProps = Omit<React.ComponentProps<"div">, "title" | "children">
  */
 function Confirmation({
   name,
+  variant = "soft",
   state = "requested",
   title,
   description,
@@ -121,10 +143,8 @@ function Confirmation({
       aria-describedby={description ? `${id}-description` : undefined}
       data-slot="confirmation"
       data-state={state}
-      className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--ok-radius-surface) bg-muted p-3 text-sm",
-        className,
-      )}
+      data-variant={variant}
+      className={cn("flex min-w-0 flex-col gap-3 text-sm", PANEL[variant], className)}
       {...props}
     >
       <div className="flex min-w-0 items-start gap-2">
@@ -262,7 +282,7 @@ function ConfirmationGrants({
             <li
               key={grant.id}
               data-slot="confirmation-grant"
-              className="flex min-w-0 items-center gap-2 rounded-(--ok-radius-control) bg-muted px-3 py-2"
+              className="flex min-h-(--ok-row-lg) min-w-0 items-center gap-2 rounded-(--ok-radius-control) bg-(--ok-fill-1) px-(--ok-space-inset-sm) py-1"
             >
               <div className="flex min-w-0 flex-1 flex-col">
                 <bdi dir="ltr" className="font-mono text-[0.9em]">
@@ -298,6 +318,7 @@ function ConfirmationGrants({
 
 export { Confirmation, ConfirmationGrants };
 export type {
+  ConfirmationVariant,
   ConfirmationGrant,
   ConfirmationGrantsProps,
   ConfirmationProps,

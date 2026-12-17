@@ -12,6 +12,7 @@ export default function CodeCommandUsePromptExample() {
       </CardHeader>
       <CardContent>
         <CodeCommand
+          variant="bare"
           command="npx shadcn@latest add @okui/button"
           agentPrompt="Install the Button component from the OKUI registry into this project, and check that it builds without errors."
           storageKey={false}

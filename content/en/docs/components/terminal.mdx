@@ -35,24 +35,6 @@ import { Terminal } from "@/components/okui/terminal";
 <Terminal command="bun test" running={!finished} exitCode={code} output={text} />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop                                  | Type        | Default  | Description                                                                          |
-| ------------------------------------- | ----------- | -------- | ------------------------------------------------------------------------------------ |
-| `command`                             | `string`    | required | The command as it was typed. Shown as written, always left to right.                 |
-| `output`                              | `string`    | none     | What it wrote so far, with ANSI colors if it has them. Pass nothing until it writes. |
-| `running`                             | `boolean`   | `false`  | Still running: the title shimmers and the output follows its end.                    |
-| `exitCode`                            | `number`    | none     | How it ended. Not 0 is a failure. A command that is still `running` is never one.    |
-| `title`                               | `ReactNode` | none     | Replaces the title, such as "Installed the packages".                                |
-| `maxHeight`                           | `number`    | `280`    | The tallest the output grows before it scrolls, in pixels.                           |
-| `open`, `defaultOpen`, `onOpenChange` |             |          | The open state, as on Collapsible. Without them it follows the work.                 |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 Run the command. The line opens with the first output, follows the end while it grows, and folds when it finishes well. Scroll up inside the output and it stops following until you come back to the end.
@@ -75,6 +57,24 @@ A failed command opens by itself and shows its exit code, so the reason is in vi
 ## RTL {/* #rtl */}
 
 The line and its chevron flip with the page. The command and its output are always left to right, even in an Arabic page.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type        | Default  | Description                                                                          |
+| ------------------------------------- | ----------- | -------- | ------------------------------------------------------------------------------------ |
+| `command`                             | `string`    | required | The command as it was typed. Shown as written, always left to right.                 |
+| `output`                              | `string`    | none     | What it wrote so far, with ANSI colors if it has them. Pass nothing until it writes. |
+| `running`                             | `boolean`   | `false`  | Still running: the title shimmers and the output follows its end.                    |
+| `exitCode`                            | `number`    | none     | How it ended. Not 0 is a failure. A command that is still `running` is never one.    |
+| `title`                               | `ReactNode` | none     | Replaces the title, such as "Installed the packages".                                |
+| `maxHeight`                           | `number`    | `280`    | The tallest the output grows before it scrolls, in pixels.                           |
+| `open`, `defaultOpen`, `onOpenChange` |             |          | The open state, as on Collapsible. Without them it follows the work.                 |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

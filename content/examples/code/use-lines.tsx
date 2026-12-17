@@ -21,6 +21,7 @@ export default function CodeUseLinesExample() {
       </CardHeader>
       <CardContent>
         <Code
+          variant="bare"
           code={CODE}
           filename="load.ts"
           language="ts"

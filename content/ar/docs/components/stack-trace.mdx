@@ -49,25 +49,6 @@ const { name, message, frames } = parseStack(error.stack ?? "");
 // frames[0]: { fn: "getUser", file: "/app/src/users.ts", line: 42, column: 17, internal: false }
 ```
 
-## مرجع الواجهة {/* #api */}
-
-يأخذ خصائص `div` وهذه.
-
-<PropsTable>
-
-| Prop                                  | Type                                    | Default | Description                                                             |
-| ------------------------------------- | --------------------------------------- | ------- | ----------------------------------------------------------------------- |
-| `error`                               | `string \| { name?, message?, stack? }` | مطلوب   | نص `stack` بسطره الأول، أو الخطأ. وما أُعطي من `name` أو `message` يغلب. |
-| `frameHref`                           | `(frame) => string \| undefined`        | بلا     | العنوان الذي يقود إليه إطارك، مثل رابط محرّر. والإطار بلا عنوان نص.      |
-| `onFrameClick`                        | `(frame) => void`                       | بلا     | يُستدعى حين يُضغط إطارك إن لم يعطِ `frameHref` عنوانًا له.                  |
-| `internal`                            | `(frame) => boolean`                    | مدمجة   | أي الإطارات ليست لك. يستبدل القاعدة الافتراضية.                         |
-| `foldInternal`                        | `boolean`                               | `true`  | يطوي كل مجموعة إطارات ليست لك. وإيقافه يسرد كل الإطارات.                |
-| `open`، `defaultOpen`، `onOpenChange` |                                         |         | حالة الفتح، كما في Collapsible. ويبدأ مغلقًا.                            |
-
-</PropsTable>
-
-والإطار `{ raw, fn?, file?, line?, column?, native, internal }`. و`parseStack(text, internal?)` يعيد `{ name, message, frames }` و`isInternalFrame(frame)` هي القاعدة الافتراضية.
-
 ## نظرة عامة {/* #overview */}
 
 الخطأ هو السطر، مع عدد الإطارات. افتحه: إطارات شيفرتك كاملة، وإطارات المكتبات مطوية، وزر ينسخ المكدّس كله.
@@ -102,6 +83,25 @@ const { name, message, frames } = parseStack(error.stack ?? "");
 ## اتجاه الكتابة {/* #rtl */}
 
 ينقلب السطر وسهمه مع الصفحة، وتتبع الرسالة اتجاه نصها. والإطارات دائمًا من اليسار إلى اليمين، بمساراتها، حتى في صفحة عربية.
+
+## مرجع الواجهة {/* #api */}
+
+يأخذ خصائص `div` وهذه.
+
+<PropsTable>
+
+| Prop                                  | Type                                    | Default | Description                                                             |
+| ------------------------------------- | --------------------------------------- | ------- | ----------------------------------------------------------------------- |
+| `error`                               | `string \| { name?, message?, stack? }` | مطلوب   | نص `stack` بسطره الأول، أو الخطأ. وما أُعطي من `name` أو `message` يغلب. |
+| `frameHref`                           | `(frame) => string \| undefined`        | بلا     | العنوان الذي يقود إليه إطارك، مثل رابط محرّر. والإطار بلا عنوان نص.      |
+| `onFrameClick`                        | `(frame) => void`                       | بلا     | يُستدعى حين يُضغط إطارك إن لم يعطِ `frameHref` عنوانًا له.                  |
+| `internal`                            | `(frame) => boolean`                    | مدمجة   | أي الإطارات ليست لك. يستبدل القاعدة الافتراضية.                         |
+| `foldInternal`                        | `boolean`                               | `true`  | يطوي كل مجموعة إطارات ليست لك. وإيقافه يسرد كل الإطارات.                |
+| `open`، `defaultOpen`، `onOpenChange` |                                         |         | حالة الفتح، كما في Collapsible. ويبدأ مغلقًا.                            |
+
+</PropsTable>
+
+والإطار `{ raw, fn?, file?, line?, column?, native, internal }`. و`parseStack(text, internal?)` يعيد `{ name, message, frames }` و`isInternalFrame(frame)` هي القاعدة الافتراضية.
 
 ## الأسئلة الشائعة {/* #faq */}
 

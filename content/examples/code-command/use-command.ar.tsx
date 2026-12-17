@@ -11,7 +11,11 @@ export default function CodeCommandUseCommandExample() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <CodeCommand aria-label="تثبيت Button" command="npx shadcn@latest add @okui/button" />
+        <CodeCommand
+          variant="bare"
+          aria-label="تثبيت Button"
+          command="npx shadcn@latest add @okui/button"
+        />
       </CardContent>
     </Card>
   );

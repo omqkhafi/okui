@@ -51,6 +51,7 @@ export default function ConfirmationAlwaysExample() {
       <CardContent className="flex flex-col gap-3">
         {turns.map((turn) => (
           <Confirmation
+            variant="bare"
             key={turn.id}
             name="read_file"
             state={turn.state}

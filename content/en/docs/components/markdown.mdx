@@ -36,40 +36,6 @@ import { Markdown } from "@/components/okui/markdown";
 
 The reader is separate from the component, so you can use it without drawing anything: `parseMarkdown(text, { streaming })` returns the blocks, `parseInline` the inline part of one, and `safeHref` tells whether an address may be a link.
 
-## API reference {/* #api */}
-
-### Markdown {/* #api-markdown */}
-
-The props of Markdown. It also takes the props of `div`.
-
-<PropsTable>
-
-| Prop        | Type                | Default     | Description                                                                                                                                                                                                  |
-| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `children`  | `string`            | required    | The Markdown text.                                                                                                                                                                                           |
-| `streaming` | `boolean`           | `false`     | The text is still arriving. The last block is drawn as if what is open in it were closed.                                                                                                                    |
-| `size`      | `"sm" \| "default"` | `"default"` | 14 px or 16 px. Use `sm` inside a card or a narrow panel.                                                                                                                                                    |
-| `codeProps` | `CodeProps`         | none        | Props for each code block (all of `CodeProps` but `code` and `language`), such as `foldable`, `maxLines` or `lineNumbers`. The file name comes from the fence (`ts title="a.ts"`) unless you set `filename`. |
-| `className` | `string`            | none        | Added to the root.                                                                                                                                                                                           |
-
-</PropsTable>
-
-### What it reads {/* #api-reads */}
-
-| Markdown                                       | Drawn as                                                                                      |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `# Title` to `###### Title`                    | Headings, six sizes.                                                                          |
-| A paragraph                                    | A paragraph. A line that ends in two spaces or a backslash breaks the line.                   |
-| `- a`, `* a`, `1. a`, `- [x] a`                | A bullet, numbered or task list. A list inside an item is a nested list, whatever its indent. |
-| `> text`                                       | A quote on a muted fill.                                                                      |
-| A fence of backticks or tildes                 | A Code block. The first word is the language.                                                 |
-| Rows with `\|` and a row of dashes             | A table. `:--`, `:-:` and `--:` align a column to its start, center and end.                  |
-| `---`                                          | A rule.                                                                                       |
-| `**a**`, `*a*`, `~~a~~`, `` `a` ``             | Strong, emphasis, strikethrough and inline code.                                              |
-| `[text](address)`, `<address>`, a bare address | A link.                                                                                       |
-
-An image is not drawn: its text becomes a link, so a reply cannot make the page load an address you did not choose.
-
 ## Overview {/* #overview */}
 
 A reply as a model writes it: a heading, a list with a link, a code block and a quote.
@@ -106,6 +72,52 @@ A link leads only to a web, mail, phone or relative address; one with another sc
 ## RTL {/* #rtl */}
 
 Every block of text takes the direction of its own first letter (`dir="auto"`), and the direction of the page decides only where the block sits. So an Arabic paragraph, an English one and a list of either read right in one reply, the bullets and numbers of a list stand on the side the list reads from, and a table column aligned to `start` follows. Inline code is always left to right and isolated, so a command in an Arabic sentence is not scrambled.
+
+## API reference {/* #api */}
+
+### Markdown {/* #api-markdown */}
+
+The props of Markdown. It also takes the props of `div`.
+
+<PropsTable>
+
+| Prop        | Type                | Default     | Description                                                                                                                                                                                                  |
+| ----------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`  | `string`            | required    | The Markdown text.                                                                                                                                                                                           |
+| `streaming` | `boolean`           | `false`     | The text is still arriving. The last block is drawn as if what is open in it were closed.                                                                                                                    |
+| `size`      | `"sm" \| "default"` | `"default"` | 14 px or 16 px. Use `sm` inside a card or a narrow panel.                                                                                                                                                    |
+| `codeProps` | `CodeProps`         | none        | Props for each code block (all of `CodeProps` but `code` and `language`), such as `foldable`, `maxLines` or `lineNumbers`. The file name comes from the fence (`ts title="a.ts"`) unless you set `filename`. |
+| `className` | `string`            | none        | Added to the root.                                                                                                                                                                                           |
+
+</PropsTable>
+
+### Tokens {/* #api-tokens */}
+
+Markdown declares one variable on its root. It follows `size`, and a class on the root can set it.
+
+<PropsTable>
+
+| Variable            | Set by | Description                                                                                  |
+| ------------------- | ------ | -------------------------------------------------------------------------------------------- |
+| `--ok-markdown-row` | `size` | The height of a table row: `--ok-row-md` (32px) by default and `--ok-row-sm` (28px) at `sm`. |
+
+</PropsTable>
+
+### What it reads {/* #api-reads */}
+
+| Markdown                                       | Drawn as                                                                                         |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `# Title` to `###### Title`                    | Headings, six sizes.                                                                             |
+| A paragraph                                    | A paragraph. A line that ends in two spaces or a backslash breaks the line.                      |
+| `- a`, `* a`, `1. a`, `- [x] a`                | A bullet, numbered or task list. A list inside an item is a nested list, whatever its indent.    |
+| `> text`                                       | A quote on a fill step.                                                                          |
+| A fence of backticks or tildes                 | A Code block. The first word is the language.                                                    |
+| Rows with `\|` and a row of dashes             | A table. Its header and every other row take a fill step. `:--`, `:-:` and `--:` align a column. |
+| `---`                                          | A rule.                                                                                          |
+| `**a**`, `*a*`, `~~a~~`, `` `a` ``             | Strong, emphasis, strikethrough and inline code.                                                 |
+| `[text](address)`, `<address>`, a bare address | A link.                                                                                          |
+
+An image is not drawn: its text becomes a link, so a reply cannot make the page load an address you did not choose.
 
 ## FAQ {/* #faq */}
 

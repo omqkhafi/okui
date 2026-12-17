@@ -25,7 +25,7 @@ export default function CodeUseCollapseExample() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Code code={CODE} filename="package.json" language="json" maxLines={5} />
+        <Code variant="bare" code={CODE} filename="package.json" language="json" maxLines={5} />
       </CardContent>
     </Card>
   );

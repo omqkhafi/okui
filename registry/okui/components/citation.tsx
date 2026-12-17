@@ -113,7 +113,7 @@ function Citation({
               size="xs"
               agentConfirm={false}
               aria-label={`${messages.citation.heading(unique.length)}: ${names.join(", ")}`}
-              className="h-5 max-w-40 gap-1 px-1.5 align-baseline text-xs font-normal"
+              className="h-(--ok-badge-md) max-w-40 gap-1 px-1.5 align-baseline text-xs font-normal"
             />
           }
         >
@@ -178,7 +178,7 @@ function Citation({
                     <q
                       data-slot="citation-quote"
                       dir="auto"
-                      className="ok-text line-clamp-4 mt-1 block rounded-(--ok-radius-control) bg-muted px-2 py-1 text-sm leading-5 italic"
+                      className="ok-text line-clamp-4 mt-1 block rounded-(--ok-radius-control) bg-(--ok-fill-1) px-2 py-1 text-sm leading-5 italic"
                     >
                       <span className="sr-only">{messages.citation.quoted}: </span>
                       {source.quote}

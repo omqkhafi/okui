@@ -45,6 +45,7 @@ export default function CodeUseDiffExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <Code
+          variant="bare"
           code={CODE}
           filename="save.ts"
           language="ts"

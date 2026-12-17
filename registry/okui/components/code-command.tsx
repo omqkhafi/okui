@@ -137,7 +137,7 @@ function CodeCommand({
         <Segmented<CodeCommandTab>
           aria-label={messages.codePackageManager}
           size="sm"
-          // On the card there is no track: only the checked item has a fill.
+          // The block is the surface: there is no track, and only the checked item has a fill.
           className="bg-transparent"
           value={active}
           onValueChange={(next) => next && choose(next)}

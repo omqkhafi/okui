@@ -14,6 +14,7 @@ import {
   TraceIcon,
   TraceItem,
   TraceLine,
+  TraceStatic,
   TraceTitle,
   type TraceCollapsibleProps,
 } from "@/components/okui/trace";
@@ -116,7 +117,7 @@ function Step({ step, controls }: { step: PlanStep; controls?: StepControls }) {
       data-action={key}
       data-agent-confirm={options.confirm ? messages.confirmByPerson : undefined}
       disabled={options.disabled}
-      className="size-7 shrink-0"
+      className="shrink-0"
       onClick={onClick}
     >
       <Icon icon={icon} aria-hidden className="size-3.5" />
@@ -147,7 +148,7 @@ function Step({ step, controls }: { step: PlanStep; controls?: StepControls }) {
     <TraceItem
       data-status={step.status}
       data-step={step.id}
-      className="flex min-w-0 items-start gap-1"
+      className="flex min-w-0 items-center gap-1"
     >
       <div className="min-w-0 flex-1">
         {detail ? (
@@ -160,7 +161,7 @@ function Step({ step, controls }: { step: PlanStep; controls?: StepControls }) {
             </TraceCollapsibleContent>
           </TraceCollapsible>
         ) : (
-          <span className="inline-flex px-2 py-0.5">{line}</span>
+          <TraceStatic>{line}</TraceStatic>
         )}
       </div>
       {buttons}
@@ -287,7 +288,7 @@ function Plan({
         <div
           aria-hidden
           data-slot="plan-progress"
-          className="mx-2 mb-1 h-1 overflow-hidden rounded-full bg-muted"
+          className="mx-2 mb-1 h-1 overflow-hidden rounded-full bg-(--ok-fill-2)"
         >
           <div
             className="h-full rounded-full bg-primary transition-[width] duration-(--ok-dur-hover) ease-(--ok-ease-out) motion-reduce:transition-none"
@@ -298,7 +299,7 @@ function Plan({
       <Trace>
         <TraceItem>
           {steps.length === 0 && !description ? (
-            <span className="inline-flex px-2 py-0.5">{header}</span>
+            <TraceStatic>{header}</TraceStatic>
           ) : (
             <TraceCollapsible
               running={!complete}

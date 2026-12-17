@@ -20,12 +20,20 @@ import { cn } from "@/lib/utils";
 // its own direction (`dir="auto"`), so an Arabic paragraph, an English one and a list of either sit
 // right in one reply; code is always left to right. Nothing is animated letter by letter: that cuts
 // the joining of Arabic letters.
+//
+// Flat (layer rules 3 to 5 of docs/design-system.md): a quote is one panel of `--ok-fill-1`, inline
+// code is a chip of `--ok-fill-2` (bare inside a quote, so it is never a box in a box in a box), and
+// a table's header and every other row are a band of `--ok-fill-1`. Nothing is sunken and nothing
+// casts a shadow. Inline code is `0.9em` of the text around it, like the code in a Tool or a Terminal.
+//
+// Its own token, declared once here and listed in the API table of the docs page:
+//   --ok-markdown-row   the height of a table row: a step of the row ladder (28px, or 32px at `default`)
 
 type MarkdownSize = "sm" | "default";
 
 const SIZE: Record<MarkdownSize, string> = {
-  sm: "text-sm leading-6",
-  default: "text-base leading-7",
+  sm: "text-sm leading-6 [--ok-markdown-row:var(--ok-row-sm)]",
+  default: "text-base leading-7 [--ok-markdown-row:var(--ok-row-md)]",
 };
 
 const HEADING: Record<number, string> = {
@@ -42,6 +50,10 @@ const ALIGN: Record<NonNullable<MarkdownAlign>, string> = {
   center: "text-center",
   end: "text-end",
 };
+
+// A cell is as high as the row (a height on a cell is its least), with its text in the middle; a cell
+// that wraps keeps a little air above and below.
+const CELL = "h-(--ok-markdown-row) px-(--ok-space-inset-sm) py-1 align-middle";
 
 type Context = {
   streaming: boolean;
@@ -73,7 +85,7 @@ function renderInline(nodes: MarkdownInline[], context: Context): React.ReactNod
           <code
             key={index}
             dir="ltr"
-            className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.875em] [unicode-bidi:isolate]"
+            className="rounded-inner bg-(--ok-fill-2) px-1.5 py-0.5 font-mono text-[0.9em] [unicode-bidi:isolate] in-[blockquote]:bg-transparent"
           >
             {node.value}
           </code>
@@ -174,13 +186,13 @@ function Block({
       return (
         <blockquote
           dir="auto"
-          className="m-0 flex flex-col gap-2 rounded-(--ok-radius-surface) bg-muted/60 px-4 py-3 text-start text-muted-foreground"
+          className="m-0 flex flex-col gap-2 rounded-(--ok-radius-surface) bg-(--ok-fill-1) px-4 py-3 text-start text-muted-foreground"
         >
           {renderBlocks(block.children, context, live)}
         </blockquote>
       );
     case "rule":
-      return <hr className="my-1 h-px border-0 bg-foreground/10" />;
+      return <hr className="my-1 h-px border-0 bg-(--ok-fill-2)" />;
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
@@ -220,7 +232,7 @@ function Block({
                       ? context.messages.markdown.taskDone
                       : context.messages.markdown.taskTodo
                   }
-                  className="mt-[0.45em] size-4 shrink-0 accent-current"
+                  className="mt-1 size-4 shrink-0 accent-current group-data-[size=default]/markdown:mt-1.5"
                 />
                 <div className="flex min-w-0 flex-col gap-1.5">
                   {renderBlocks(item.children, context, last, true)}
@@ -241,13 +253,13 @@ function Block({
         >
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="bg-muted">
+              <tr className="bg-(--ok-fill-1)">
                 {block.header.map((cell, index) => (
                   <th
                     key={index}
                     scope="col"
                     dir="auto"
-                    className={cn("px-3 py-2 font-semibold", ALIGN[block.align[index] ?? "start"])}
+                    className={cn(CELL, "font-semibold", ALIGN[block.align[index] ?? "start"])}
                   >
                     {renderInline(cell, context)}
                   </th>
@@ -256,12 +268,12 @@ function Block({
             </thead>
             <tbody>
               {block.rows.map((row, rowIndex) => (
-                <tr key={rowIndex} className="even:bg-muted/40">
+                <tr key={rowIndex} className="even:bg-(--ok-fill-1)">
                   {row.map((cell, index) => (
                     <td
                       key={index}
                       dir="auto"
-                      className={cn("px-3 py-2", ALIGN[block.align[index] ?? "start"])}
+                      className={cn(CELL, ALIGN[block.align[index] ?? "start"])}
                     >
                       {renderInline(cell, context)}
                     </td>
@@ -328,8 +340,13 @@ function Markdown({
   return (
     <div
       data-slot="markdown"
+      data-size={size}
       data-streaming={streaming ? "" : undefined}
-      className={cn("ok-text flex min-w-0 flex-col gap-3 text-foreground", SIZE[size], className)}
+      className={cn(
+        "ok-text group/markdown flex min-w-0 flex-col gap-3 text-foreground",
+        SIZE[size],
+        className,
+      )}
       {...props}
     >
       {renderBlocks(blocks, context, streaming)}

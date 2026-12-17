@@ -167,3 +167,15 @@ describe("ConfirmationGrants", () => {
     expect(ar.confirmation.revokedAll).toMatch(/[؀-ۿ]/);
   });
 });
+
+describe("Confirmation, variant", () => {
+  test("soft takes one fill step and bare takes none", () => {
+    const soft = html(<Confirmation name="a" />);
+    const bare = html(<Confirmation name="a" variant="bare" />);
+    expect(soft).toContain('data-variant="soft"');
+    expect(soft).toContain("bg-(--ok-fill-1)");
+    expect(soft).not.toContain("bg-muted");
+    expect(bare).toContain('data-variant="bare"');
+    expect(bare).not.toContain("bg-(--ok-fill-1)");
+  });
+});

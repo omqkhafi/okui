@@ -48,6 +48,9 @@ import { NumberInput } from "@/components/okui/number-input";
 import { PasswordInput } from "@/components/okui/password-input";
 import { PhoneInput } from "@/components/okui/phone-input";
 import { Line, LineChart } from "@/components/okui/line-chart";
+import { Code } from "@/components/okui/code";
+import { Confirmation } from "@/components/okui/confirmation";
+import { Markdown } from "@/components/okui/markdown";
 import { Message, MessageContent } from "@/components/okui/message";
 import { Pagination } from "@/components/okui/pagination";
 import {
@@ -709,6 +712,71 @@ function Conversation({ lang }: { lang: Lang }) {
   );
 }
 
+// The blocks of an AI reply, for the spec that reads their rows, their middles and how many boxes are
+// stacked in them. A code block, a question that asks for a person's say and a table, each on the page
+// (the lab's own surface) and the first two again inside a card, where they are `bare`. The Arabic
+// section draws the same blocks with Arabic words; code stays left to right whatever the page does.
+const BLOCK_CODE = `const total = items.length;
+const done = items.filter(Boolean).length;
+return done / total;`;
+
+const BLOCK_TABLE: Record<Lang, string> = {
+  en: "| Name | Total | Status |\n| --- | ---: | :---: |\n| Alpha | 12 | Done |\n| Beta | 34 | Open |\n| Gamma | 56 | Done |\n| Delta | 78 | Open |",
+  ar: "| الاسم | المجموع | الحالة |\n| --- | ---: | :---: |\n| ألفا | 12 | تم |\n| بيتا | 34 | مفتوح |\n| غاما | 56 | تم |\n| دلتا | 78 | مفتوح |",
+};
+
+function AiBlocks({ lang }: { lang: Lang }) {
+  const words = WORDS[lang];
+  return (
+    <div lang={lang} data-blocks={lang} className="flex max-w-lg flex-col gap-4">
+      <div data-block="code">
+        <Code
+          code={BLOCK_CODE}
+          filename="total.ts"
+          language="ts"
+          lineNumbers
+          diff={{ added: [3] }}
+        />
+      </div>
+      <div data-block="code-sm">
+        <Code code={BLOCK_CODE} filename="total.ts" language="ts" size="sm" />
+      </div>
+      <div data-block="confirmation">
+        <Confirmation
+          name="delete_files"
+          title={words.value}
+          description={words.option}
+          destructive
+        />
+      </div>
+      <Card>
+        <CardContent data-block="confirmation-card" className="flex flex-col gap-3">
+          <Confirmation
+            variant="bare"
+            name="delete_files"
+            title={words.value}
+            description={words.option}
+          >
+            <Code
+              variant="bare"
+              code={BLOCK_CODE}
+              filename="total.ts"
+              language="ts"
+              diff={{ added: [3] }}
+            />
+          </Confirmation>
+        </CardContent>
+      </Card>
+      <div data-block="markdown">
+        <Markdown>{BLOCK_TABLE[lang]}</Markdown>
+      </div>
+      <div data-block="markdown-sm">
+        <Markdown size="sm">{BLOCK_TABLE[lang]}</Markdown>
+      </div>
+    </div>
+  );
+}
+
 // Every size of every control that takes one, side by side, in English and in Arabic. This is a lab
 // page: the geometry spec reads it in light and dark, left to right and right to left, and the
 // measured numbers are the review. Change the color mode and the direction in Preview settings.
@@ -747,6 +815,10 @@ export function Fixtures() {
           <div className="flex flex-col gap-3">
             <h3 className="text-sm text-muted-foreground">Messages and a question</h3>
             <Conversation lang={lang} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-sm text-muted-foreground">AI blocks</h3>
+            <AiBlocks lang={lang} />
           </div>
         </section>
       ))}

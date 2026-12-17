@@ -10,8 +10,9 @@ export default function ConfirmationStatesExample() {
         <CardDescription>السؤال، والسؤال عن شيء لا يُتراجع عنه، والأجوبة محفوظة سطرًا.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <Confirmation name="read_file" description="يقرأ الملف notes.md." always />
+        <Confirmation variant="bare" name="read_file" description="يقرأ الملف notes.md." always />
         <Confirmation
+          variant="bare"
           name="delete_files"
           description="يزيل كل ملف في dist/. ولا يمكن التراجع عن ذلك."
           destructive
