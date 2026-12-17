@@ -155,7 +155,7 @@ function ModelPicker({
           <Icon icon={ChevronsUpDownIcon} aria-hidden className="shrink-0" />
         </PopoverTrigger>
         <PopoverContent className="w-80 gap-0 p-0" align={align}>
-          <Command variant="bare" onAction={(action) => choose(String(action))}>
+          <Command surface="bare" onAction={(action) => choose(String(action))}>
             <CommandInput
               aria-label={messages.modelPicker.search}
               placeholder={messages.modelPicker.search}

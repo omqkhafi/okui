@@ -35,7 +35,6 @@ import {
   NavigationMenuTrigger,
   type MenuData,
 } from "../../registry/okui/components/menu";
-import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { ar, en } from "../../registry/okui/lib/messages";
 import { root } from "./helpers/files";
@@ -98,42 +97,111 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(tag(kept, "menu-content")).toContain('hidden=""');
   });
 
-  test("the popup is Foundation's popup surface with the nested radius of its rows", () => {
+  test("the popup is the overlay level: the float surface, one shadow, the overlay edge, the popup layer", () => {
     const classes = classesOf(tag(server(basic), "menu-content"));
     for (const name of [
       "ok-popup",
       "ok-text",
-      "bg-popover",
+      "ok-edge-contrast",
+      "z-(--ok-z-popup)",
+      "bg-(--ok-surface-float)",
+      "border-(--ok-edge-overlay)",
       "text-popover-foreground",
-      "border-transparent",
       "shadow-lg",
       "rounded-(--ok-radius-surface)",
       "max-h-(--available-height)",
       "p-(--ok-menu-pad)",
-      "[--ok-menu-pad:0.25rem]",
+      "[--ok-menu-pad:var(--ok-space-stack-xs)]",
+      "[--ok-radius-outer:var(--ok-radius-surface)]",
+      "[--ok-inset:var(--ok-menu-pad)]",
       "[--ok-popup-duration:var(--ok-dur-menu)]",
     ]) {
       expect(classes).toContain(name);
     }
-    const row = classesOf(/<div[^>]*role="menuitem"[^>]*>/.exec(server(basic))![0]);
-    expect(row).toContain("rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))]");
+    // No look, no depth and no swap of the surface.
+    expect(classes).not.toContain("bg-popover");
+    expect(classes).not.toContain("border-transparent");
+    expect(attr(tag(server(basic), "menu-content"), "data-variant")).toBeUndefined();
   });
 
-  test("a sheet fills the width, loses its lower corners and shadow, shows a handle and taller rows", () => {
+  test("a row is on the row ladder, takes its padding and gap from the tokens and the nested radius", () => {
+    const row = classesOf(/<div[^>]*role="menuitem"[^>]*>/.exec(server(basic))![0]);
+    for (const name of [
+      "min-h-(--ok-menu-row)",
+      "px-(--ok-menu-px)",
+      "gap-(--ok-menu-gap)",
+      "rounded-inner",
+    ]) {
+      expect(row).toContain(name);
+    }
+    expect(row.some((name) => name.startsWith("rounded-["))).toBe(false);
+    // Three sizes, the row ladder: 28, 32 and 36.
+    const rows = (size?: "sm" | "default" | "lg") =>
+      classesOf(
+        tag(
+          server(
+            <Menu defaultOpen size={size}>
+              <MenuTrigger>x</MenuTrigger>
+              <MenuContent>
+                <MenuItem>a</MenuItem>
+              </MenuContent>
+            </Menu>,
+          ),
+          "menu-content",
+        ),
+      );
+    expect(rows()).toContain("[--ok-menu-row:var(--ok-row-md)]");
+    expect(rows("sm")).toContain("[--ok-menu-row:var(--ok-row-sm)]");
+    expect(rows("lg")).toContain("[--ok-menu-row:var(--ok-row-lg)]");
+    expect(rows("sm")).toContain("ok-step-xs");
+    expect(rows("lg")).toContain("ok-step-base");
+  });
+
+  test("the highlight is one fill step in every row, and a checked row is told by its mark first", () => {
+    const html = server(
+      <Menu defaultOpen>
+        <MenuTrigger>x</MenuTrigger>
+        <MenuContent>
+          <MenuItem>a</MenuItem>
+          <MenuCheckboxItem value="b" defaultChecked>
+            b
+          </MenuCheckboxItem>
+          <MenuSub>
+            <MenuSubTrigger>c</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuItem>d</MenuItem>
+            </MenuSubContent>
+          </MenuSub>
+        </MenuContent>
+      </Menu>,
+    );
+    for (const row of html.match(/<div[^>]*role="menuitem[^"]*"[^>]*>/g)!) {
+      const classes = classesOf(row);
+      expect(classes).toContain("data-highlighted:bg-(--ok-fill-2)");
+      expect(classes).not.toContain("data-highlighted:bg-accent");
+      expect(classes).not.toContain("focus:bg-accent");
+    }
+    expect(classesOf(/<div[^>]*role="menuitemcheckbox"[^>]*>/.exec(html)![0])).toContain(
+      "data-checked:font-medium",
+    );
+    expect(source).not.toMatch(/bg-accent/);
+  });
+
+  test("a sheet fills the width, loses its lower corners, shows a handle and rows as tall as a finger", () => {
     const html = server(basic);
     const classes = classesOf(tag(html, "menu-content"));
     for (const name of [
       "data-[presentation=sheet]:w-full",
       "data-[presentation=sheet]:max-w-none",
       "data-[presentation=sheet]:rounded-b-none",
-      "data-[presentation=sheet]:shadow-none",
-      "data-[presentation=sheet]:before:bg-(--ok-edge)",
-      "data-[presentation=sheet]:[--ok-menu-pad:0.5rem]",
+      "data-[presentation=sheet]:before:bg-(--ok-fill-4)",
+      "data-[presentation=sheet]:[--ok-menu-pad:var(--ok-space-inset-xs)]",
     ]) {
       expect(classes).toContain(name);
     }
+    expect(classes).not.toContain("data-[presentation=sheet]:shadow-none");
     expect(classesOf(/<div[^>]*role="menuitem"[^>]*>/.exec(html)![0])).toContain(
-      "group-data-[presentation=sheet]/popup:min-h-11",
+      "group-data-[presentation=sheet]/popup:min-h-(--ok-hit-min)",
     );
   });
 
@@ -157,16 +225,20 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(classes).toContain("min-w-72");
   });
 
-  test("a shortcut shows the keys for the platform, sets aria-keyshortcuts and stays left to right", () => {
+  test("a shortcut is the Kbd caps of its keys at the end of the row, and sets aria-keyshortcuts", () => {
     const html = server(basic);
     const item = /<div[^>]*role="menuitem"[^>]*aria-keyshortcuts="Control\+S"[^>]*>/.exec(html);
     expect(item).not.toBeNull();
-    const keys = tag(html, "menu-shortcut");
-    expect(keys).toContain('aria-hidden="true"');
-    expect(classesOf(item![0])).toContain("[&_[data-slot=menu-shortcut]]:[direction:ltr]");
-    expect(classesOf(item![0])).toContain("[&_[data-slot=menu-shortcut]]:[unicode-bidi:isolate]");
+    // The SDK's own text for the keys is left out of sight, and the caps stand in for it.
+    expect(classesOf(item![0])).toContain("[&_[data-slot=menu-shortcut]]:hidden");
+    const keys = tag(html, "menu-shortcut-keys");
+    expect(keys).toContain('data-slot="menu-shortcut-keys"');
+    expect(classesOf(keys)).toContain("ms-auto");
+    expect(html).toContain("<kbd");
     // The label takes the rest of the row, so the keys are at its end whatever else is in it.
-    expect(html).toContain('<span class="flex min-w-0 flex-1 items-center gap-2">Save</span>');
+    expect(html).toContain(
+      '<span class="flex min-w-0 flex-1 items-center gap-(--ok-menu-gap)">Save</span>',
+    );
     expect(html).not.toMatch(/[٠-٩۰-۹]/);
   });
 
@@ -204,7 +276,8 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(html).toContain('role="menuitemradio"');
     expect(html).toContain('role="group"');
     const mark = tag(html, "menu-item-indicator");
-    expect(classesOf(mark)).toContain("start-2.5");
+    expect(classesOf(mark)).toContain("start-(--ok-menu-px)");
+    expect(classesOf(mark)).toContain("size-(--ok-menu-icon)");
     expect(classesOf(mark)).toContain("absolute");
     // The row leaves room at the start for the mark.
     const row = /<div[^>]*role="menuitemcheckbox"[^>]*>/.exec(html)![0];
@@ -302,7 +375,7 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(html).toContain('role="menuitemradio"');
     expect(html).toContain("Share");
     // They are the styled parts, not the bare ones of the SDK.
-    expect(html).toContain("rounded-[calc(var(--ok-radius-surface)-var(--ok-menu-pad))]");
+    expect(html).toContain("rounded-inner");
   });
 
   test("the arrow is there only when asked for, and a panel with one cannot clip it", () => {
@@ -331,26 +404,29 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(html).toContain("overflow-y-auto overscroll-contain");
   });
 
-  test("the popup follows the look of the fields, from the Menu, the content or a provider", () => {
-    const look = (element: React.ReactElement) =>
-      attr(tag(server(element), "menu-content"), "data-variant");
-    const menu = (props: object, content: object = {}) => (
+  test("the popup has no look to choose: the size is the menu's, and the content reads it", () => {
+    const rowOf = (element: React.ReactElement) =>
+      classesOf(tag(server(element), "menu-content")).find((name) =>
+        name.startsWith("[--ok-menu-row"),
+      );
+    const menu = (props: object) => (
       <Menu defaultOpen {...props}>
         <MenuTrigger>x</MenuTrigger>
-        <MenuContent {...content}>
+        <MenuContent>
           <MenuItem>a</MenuItem>
+          <MenuSub>
+            <MenuSubTrigger>More</MenuSubTrigger>
+            <MenuSubContent>
+              <MenuItem>b</MenuItem>
+            </MenuSubContent>
+          </MenuSub>
         </MenuContent>
       </Menu>
     );
-    expect(look(menu({}))).toBe("soft");
-    expect(look(menu({ variant: "soft" }))).toBe("soft");
-    expect(look(menu({ variant: "soft" }, { variant: "bare" }))).toBe("bare");
-    expect(look(<FieldLookProvider variant="soft">{menu({})}</FieldLookProvider>)).toBe("soft");
-    const soft = classesOf(tag(server(menu({ variant: "soft" })), "menu-content"));
-    expect(soft).toContain("bg-popover");
-    expect(soft).toContain("border-transparent");
-    const bare = classesOf(tag(server(menu({ variant: "bare" })), "menu-content"));
-    expect(bare).toContain("shadow-none");
+    expect(rowOf(menu({}))).toBe("[--ok-menu-row:var(--ok-row-md)]");
+    expect(rowOf(menu({ size: "lg" }))).toBe("[--ok-menu-row:var(--ok-row-lg)]");
+    expect(source).not.toMatch(/useFieldLook|POPUP_LOOK|SECONDARY_LOOK|LIT_EDGE|FieldLookProvider/);
+    expect(source).not.toContain("data-variant");
   });
 
   test("a context trigger is an area that opens the menu, and keeps its own props", () => {
@@ -442,34 +518,55 @@ describe("Menubar on the server (the real UI SDK)", () => {
     expect(triggers[1]).toContain('tabindex="-1"');
   });
 
-  test("a trigger in the bar is flat and fills while its menu is open, with the corner of the bar minus its padding", () => {
+  test("a trigger in the bar is a control of the ladder, and fills one step while its menu is open", () => {
     const html = server(bar());
     const trigger = classesOf(/<button[^>]*data-slot="menu-trigger"[^>]*>/.exec(html)![0]);
-    expect(trigger).toContain("data-open:bg-accent");
-    expect(trigger).toContain("rounded-[calc(var(--ok-radius-surface)-0.25rem)]");
+    expect(trigger).toContain("data-open:bg-(--ok-fill-2)");
+    expect(trigger).toContain("rounded-inner");
+    expect(trigger).toContain("h-(--ok-control-md)");
+    expect(trigger).toContain("px-(--ok-control-md-px)");
+    expect(trigger).toContain("gap-(--ok-control-md-gap)");
     expect(trigger).toContain("focus-visible:outline-(--ok-mark)");
+    expect(trigger).not.toContain("data-open:bg-accent");
     const el = classesOf(tag(html, "menubar"));
     expect(el).toContain("rounded-(--ok-radius-surface)");
-    expect(el).toContain("p-1");
+    expect(el).toContain("p-(--ok-menu-bar-pad)");
+    expect(el).toContain("[--ok-inset:var(--ok-menu-bar-pad)]");
     expect(el).toContain("data-[orientation=vertical]:flex-col");
     // Outside a bar a trigger has no look of its own: a Button brings it.
     const alone = classesOf(tag(server(basic), "menu-trigger"));
-    expect(alone).not.toContain("h-8");
+    expect(alone).not.toContain("h-(--ok-control-md)");
   });
 
-  test("orientation, disabled and the bar's look reach the element", () => {
-    const html = server(bar({ orientation: "vertical", disabled: true, variant: "soft" }));
+  test("a bar has the six sizes of the control ladder, and a soft or a bare box", () => {
+    const height = (size: string) =>
+      classesOf(/<button[^>]*data-slot="menu-trigger"[^>]*>/.exec(server(bar({ size })))![0]);
+    expect(height("xs")).toContain("h-(--ok-control-xs)");
+    expect(height("sm")).toContain("h-(--ok-control-sm)");
+    expect(height("lg")).toContain("h-(--ok-control-lg)");
+    expect(height("xl")).toContain("h-(--ok-control-xl)");
+    expect(height("2xl")).toContain("h-(--ok-control-2xl)");
+    const soft = classesOf(tag(server(bar()), "menubar"));
+    expect(soft).toContain("bg-secondary");
+    expect(soft).toContain("[--ok-menu-bar-pad:var(--ok-space-stack-xs)]");
+    const bare = classesOf(tag(server(bar({ surface: "bare" })), "menubar"));
+    expect(bare).toContain("bg-transparent");
+    expect(bare).toContain("[--ok-menu-bar-pad:0px]");
+    expect(bare).not.toContain("bg-secondary");
+  });
+
+  test("orientation and disabled reach the element", () => {
+    const html = server(bar({ orientation: "vertical", disabled: true }));
     const el = tag(html, "menubar");
     expect(attr(el, "data-orientation")).toBe("vertical");
     expect(el).toContain('data-disabled=""');
-    expect(attr(el, "data-variant")).toBe("soft");
-    expect(classesOf(el)).toContain("bg-secondary");
+    expect(attr(el, "data-variant")).toBeUndefined();
   });
 
-  test("a menu in the bar takes the bar's look, unless it chooses its own", () => {
-    const element = (variant?: "bare") => (
-      <Menubar variant="soft">
-        <Menu defaultOpen variant={variant}>
+  test("a menu in the bar is the overlay level like any other, whatever the bar's box is", () => {
+    const element = (surface: "soft" | "bare") => (
+      <Menubar surface={surface}>
+        <Menu defaultOpen>
           <MenuTrigger>File</MenuTrigger>
           <MenuContent>
             <MenuItem>a</MenuItem>
@@ -477,8 +574,11 @@ describe("Menubar on the server (the real UI SDK)", () => {
         </Menu>
       </Menubar>
     );
-    expect(attr(tag(server(element()), "menu-content"), "data-variant")).toBe("soft");
-    expect(attr(tag(server(element("bare")), "menu-content"), "data-variant")).toBe("bare");
+    for (const surface of ["soft", "bare"] as const) {
+      const classes = classesOf(tag(server(element(surface)), "menu-content"));
+      expect(classes).toContain("bg-(--ok-surface-float)");
+      expect(classes).toContain("shadow-lg");
+    }
   });
 });
 
@@ -534,8 +634,10 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
 
   test("a trigger is a flat button with an arrow that follows the orientation", () => {
     const classes = classesOf(tag(server(nav()), "navigation-menu-trigger"));
-    expect(classes).toContain("hover:bg-accent");
-    expect(classes).toContain("data-open:bg-accent");
+    expect(classes).toContain("ok-hover");
+    expect(classes).toContain("ok-press");
+    expect(classes).toContain("data-open:bg-(--ok-fill-2)");
+    expect(classes).toContain("h-(--ok-control-md)");
     expect(classes).toContain("focus-visible:outline-(--ok-mark)");
     expect(server(nav())).toContain("data-ok-icon");
     const bare = server(
@@ -555,7 +657,8 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     const open = server(nav({ defaultValue: "guides", viewport: false }));
     const html = server(nav());
     const top = html.match(/<a[^>]*href="\/docs\/components"[^>]*>/)![0];
-    expect(top).toContain("hover:bg-accent");
+    expect(top).toContain("ok-hover");
+    expect(top).toContain("data-current:bg-(--ok-fill-2)");
     expect(top).not.toContain("aria-current");
     const current = open.match(/<a[^>]*href="\/docs"[^>]*>/)![0];
     expect(current).toContain('aria-current="page"');
@@ -574,19 +677,19 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     expect(classes).toContain("overflow-hidden");
   });
 
-  test("viewport={false} gives each panel a popup of its own, and the look follows the variant", () => {
-    const html = server(nav({ defaultValue: "guides", viewport: false, variant: "soft" }));
+  test("viewport={false} gives each panel a popup of its own, on the overlay surface", () => {
+    const html = server(nav({ defaultValue: "guides", viewport: false }));
     expect(html).not.toContain('data-slot="navigation-menu-viewport"');
     const content = tag(html, "navigation-menu-content");
     const classes = classesOf(content);
-    expect(classes).toContain("ok-popup");
-    expect(classes).toContain("bg-popover");
-    expect(attr(content, "data-variant")).toBe("soft");
+    expect(classes).toContain("group/panel");
+    expect(classes).toContain("[--ok-menu-row:var(--ok-row-md)]");
+    expect(attr(content, "data-variant")).toBeUndefined();
   });
 
-  test("a menu inside a panel is nested: no second landmark, no viewport, and the look is inherited", () => {
+  test("a menu inside a panel is nested: no second landmark and no viewport", () => {
     const html = server(
-      <FieldLookProvider variant="bare">
+      <>
         <NavigationMenu aria-label="Main" defaultValue="outer">
           <NavigationMenuList>
             <NavigationMenuItem value="outer">
@@ -604,7 +707,7 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
-      </FieldLookProvider>,
+      </>,
     );
     expect(html.match(/<nav/g)).toHaveLength(1);
     expect(html.match(/data-slot="navigation-menu-viewport"/g)).toHaveLength(1);
@@ -647,38 +750,38 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     const host = tag(html, "navigation-menu-glide");
     const hostClasses = classesOf(host);
     expect(hostClasses).toContain("relative");
-    expect(hostClasses).toContain("motion-safe:[--nav-row-hover:transparent]");
+    expect(hostClasses).toContain("motion-safe:[--ok-menu-nav-hover:transparent]");
     const bar = tag(html, "navigation-menu-glide-bar");
     expect(bar).toContain('aria-hidden="true"');
     expect(bar).not.toContain("data-on=");
     const barClasses = classesOf(bar);
     expect(barClasses).toContain("start-0");
-    expect(barClasses).toContain("bg-(--nav-hl)");
+    expect(barClasses).toContain("bg-(--ok-menu-nav-hl)");
+    expect(barClasses).toContain("rounded-inner");
     expect(barClasses).toContain("motion-reduce:hidden");
     expect(barClasses).toContain("transition-[translate,width,height,opacity]");
     expect(barClasses).toContain("duration-(--ok-dur-menu)");
     const link = html.match(/<a[^>]*href="\/docs"[^>]*>/)![0];
     expect(link).toContain("data-glide-row");
     // The link's own highlight goes through the variable the glide turns off, and is not `accent`.
-    expect(link).toContain("hover:bg-[var(--nav-row-hover,var(--nav-hl))]");
+    expect(link).toContain("hover:bg-(--ok-menu-nav-hover,var(--ok-menu-nav-hl))");
     expect(link).not.toContain("hover:bg-accent");
     expect(link).toContain("data-current");
   });
 
-  test("the highlight is the text color at a low strength, on the bar, the panels and the viewport", () => {
-    for (const variant of ["outline", "soft", "bare"] as const) {
-      const html = server(nav({ defaultValue: "guides", variant }));
-      const color = "[--nav-hl:color-mix(in_oklab,var(--foreground)_9%,transparent)]";
-      expect(classesOf(tag(html, "navigation-menu-viewport"))).toContain(color);
-      expect(classesOf(tag(html, "navigation-menu"))).toContain(color);
-      expect(classesOf(tag(html, "navigation-menu-glide"))).toContain(color);
-    }
+  test("the highlight is one fill step, the same on the bar, the panels and the viewport", () => {
+    const html = server(nav({ defaultValue: "guides" }));
+    const hl = "[--ok-menu-nav-hl:var(--ok-fill-2)]";
+    expect(classesOf(tag(html, "navigation-menu"))).toContain(hl);
+    expect(classesOf(tag(html, "navigation-menu-glide"))).toContain(hl);
+    expect(classesOf(tag(html, "navigation-menu-viewport"))).toContain(hl);
+    expect(source).not.toMatch(/color-mix\(in_oklab,var\(--foreground\)/);
   });
 
   test("glide={false} draws no bar and leaves each link its own background", () => {
     const html = server(nav({ defaultValue: "guides", glide: false }));
     expect(html).not.toContain("navigation-menu-glide-bar");
-    expect(html).toContain("hover:bg-[var(--nav-row-hover,var(--nav-hl))]");
+    expect(html).toContain("hover:bg-(--ok-menu-nav-hover,var(--ok-menu-nav-hl))");
   });
 
   test("keyboard focus is always drawn in the text color, and the arrow follows the trigger's state", () => {
@@ -696,24 +799,19 @@ describe("NavigationMenu on the server (the real UI SDK)", () => {
     expect(arrow).toContain("transition-[transform,color]");
   });
 
-  test("the corners inside a panel are the panel's minus the gap, on every side, and never below zero", () => {
+  test("the corners inside a panel are the panel's minus its padding, from the two tokens of rounded-inner", () => {
     const html = server(nav({ defaultValue: "guides" }));
     const viewport = classesOf(tag(html, "navigation-menu-viewport"));
-    expect(viewport).toContain("rounded-(--ok-panel-radius)");
-    expect(viewport).toContain("[--ok-panel-radius:var(--ok-radius-surface)]");
-    expect(viewport).toContain(
-      "[--ok-row-radius:max(calc(var(--ok-panel-radius)_-_var(--ok-menu-pad)),0px)]",
-    );
-    expect(viewport).toContain("[--ok-menu-pad:0.25rem]");
-    // The bar, a link and a nested trigger take the one variable, not a radius of their own.
-    expect(classesOf(tag(html, "navigation-menu-glide-bar"))).toContain(
-      "rounded-(--ok-row-radius)",
-    );
-    expect(html.match(/<a[^>]*href="\/docs"[^>]*>/)![0]).toContain("rounded-(--ok-row-radius)");
-    const navSource = source.slice(source.indexOf("// A NavigationMenu is the other kind of menu"));
-    expect(navSource).not.toMatch(
-      /rounded-\[calc\(var\(--ok-radius-surface\)-var\(--ok-menu-pad\)\)\]/,
-    );
+    expect(viewport).toContain("rounded-(--ok-radius-surface)");
+    expect(viewport).toContain("[--ok-radius-outer:var(--ok-radius-surface)]");
+    expect(viewport).toContain("[--ok-inset:var(--ok-menu-pad)]");
+    expect(viewport).toContain("z-(--ok-z-popup)");
+    expect(viewport).toContain("bg-(--ok-surface-float)");
+    expect(viewport).toContain("shadow-lg");
+    // The bar, a link and a nested trigger take the one utility, not a radius of their own.
+    expect(classesOf(tag(html, "navigation-menu-glide-bar"))).toContain("rounded-inner");
+    expect(html.match(/<a[^>]*href="\/docs"[^>]*>/)![0]).toContain("rounded-inner");
+    expect(source).not.toMatch(/--ok-row-radius|--ok-panel-radius/);
   });
 
   test("a link at the top of the bar is not a row of a panel", () => {

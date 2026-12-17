@@ -39,7 +39,7 @@ const guides = [
 // item with the `find-in-page` reason. Try searching this page for "Installation".
 export default function NavigationMenuKeepMountedExample() {
   return (
-    <NavigationMenu aria-label="Main">
+    <NavigationMenu aria-label="Kept mounted">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>

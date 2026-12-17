@@ -405,10 +405,11 @@ describe("registry items", () => {
     ]);
   });
 
-  test("menu, with its Menubar, depends on the foundation and icon, and installs one file", () => {
+  test("menu, with its Menubar, depends on the foundation, icon and kbd, and installs one file", () => {
     expect(byName["menu"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/icon",
+      "@okui/kbd",
       "@okui/feedback",
     ]);
     expect(byName["menu"]?.dependencies).toEqual([
@@ -421,10 +422,11 @@ describe("registry items", () => {
     expect(byName["navigation-menu"]).toBeUndefined();
   });
 
-  test("command, with its CommandDialog, depends on the foundation, icon, loader and dialog, and installs one file", () => {
+  test("command, with its CommandDialog, depends on the foundation, icon, kbd, loader and dialog, and installs one file", () => {
     expect(byName["command"]?.registryDependencies).toEqual([
       "@okui/foundation",
       "@okui/icon",
+      "@okui/kbd",
       "@okui/loader",
       "@okui/dialog",
     ]);

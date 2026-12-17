@@ -47,7 +47,7 @@ export default function NavigationMenuLinkComponentExample() {
     outcome({ route: href }); // @outcome
   };
   return (
-    <NavigationMenu aria-label="التوثيق">
+    <NavigationMenu aria-label="روابط المستندات">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>البدء</NavigationMenuTrigger>

@@ -19,19 +19,21 @@ export type LayerFinding = {
 
 /**
  * What is a mark of a control and not a surface of its own: the box of a check or a radio, the track
- * and thumb of a switch or a slider, the bar of a progress. They have a fill by design (`--ok-fill-strong`)
- * and nothing is drawn on them but their own glyph, so they do not make a box in a box.
+ * and thumb of a switch or a slider, the bar of a progress, and the cap of a Kbd. They have a fill by
+ * design (`--ok-fill-strong`, or the wash of a cap) and nothing is drawn on them but their own glyph,
+ * so they do not make a box in a box: a cap in the highlighted row of a menu or a command is a glyph
+ * on the row, not a third surface.
  */
 export const MARKS =
-  "[data-slot=checkbox],[data-slot=radio],[data-slot=switch],[data-slot=switch-thumb],[data-slot=slider-track],[data-slot=slider-range],[data-slot=slider-thumb],[data-slot=progress-track],[data-slot=progress-indicator],[data-slot=attachment-progress],[data-slot=attachment-progress-bar]";
+  "[data-slot=kbd],[data-slot=checkbox],[data-slot=radio],[data-slot=switch],[data-slot=switch-thumb],[data-slot=slider-track],[data-slot=slider-range],[data-slot=slider-thumb],[data-slot=progress-track],[data-slot=progress-indicator],[data-slot=attachment-progress],[data-slot=attachment-progress-bar]";
 
 /**
- * What is a band of its surface and not a box of its own: a card's footer is a step off the card's
- * fill (AGENTS.md), one region of the surface, so a button in it sits in the card and not in a box in
+ * What is a band of its surface and not a box of its own: a card's footer and a command's are a step
+ * off the surface's fill (AGENTS.md), one region of the surface, so a button in it sits in the card and not in a box in
  * the card. A band is not counted as an ancestor, and it may itself sit in the surface.
  */
 export const BANDS =
-  "[data-slot=card-footer],[data-slot=rich-text-editor-toolbar],[data-slot=rich-text-editor-footer]";
+  "[data-slot=card-footer],[data-slot=command-footer],[data-slot=rich-text-editor-toolbar],[data-slot=rich-text-editor-footer]";
 
 /** The selectors the reader skips: what the spec passes in, so the page function uses nothing outside itself. */
 export type LayerSelectors = { marks: string; bands: string };

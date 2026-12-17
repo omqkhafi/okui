@@ -81,7 +81,7 @@ export function CommandsScene({ lang }: SceneProps) {
   const t = COPY[lang];
   return (
     <Card className="py-2">
-      <Command variant="bare" aria-label={t.name}>
+      <Command surface="bare" aria-label={t.name}>
         <CommandInput placeholder={t.search} />
         <CommandList className="max-h-80">
           <CommandEmpty>{t.empty}</CommandEmpty>

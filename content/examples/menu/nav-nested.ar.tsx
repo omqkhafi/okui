@@ -32,7 +32,7 @@ const groups = [
 // link closes every menu.
 export default function NavigationMenuNestedExample() {
   return (
-    <NavigationMenu aria-label="الرئيسية">
+    <NavigationMenu aria-label="متداخلة">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>البدء</NavigationMenuTrigger>

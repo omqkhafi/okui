@@ -41,6 +41,16 @@ export type SampleGeometry = {
   /** The chip in the box, for a sample that holds one: its height, and the space above and below it. */
   chip: { height: number; expectedHeight: number; above: number; below: number } | null;
 };
+export type MarkGeometry = {
+  /** How far the middle of the check or the dot is from the middle of its row, in px. */
+  offCenter: number;
+  /** The distance from the row's start edge to the mark, and what it is meant to be. */
+  edge: number;
+  /** The space between the mark and the row's text, and what the row's gap is. */
+  gap: number;
+  /** The mark's box: it is a whole number of pixels, on a whole pixel. */
+  box: { width: number; height: number; top: number };
+};
 export type RowGeometry = {
   mode: string;
   lang: string;
@@ -49,6 +59,10 @@ export type RowGeometry = {
   size: string;
   heights: number[];
   expectedHeight: number;
+  /** What the rows of a Menu with checks and dots say about them; empty for every other list. */
+  marks: MarkGeometry[];
+  expectedEdge: number;
+  expectedGap: number;
 };
 
 /** Runs in the page: reads every sample. It uses nothing outside itself. */
@@ -225,13 +239,34 @@ export function readSamples(mode: string): SampleGeometry[] {
 }
 
 /**
- * Opens the list of one field. Most open with a press on their button; a field you type in opens by
- * a key: a tag field with ArrowDown, a mention field with its trigger character.
+ * Which rows a list draws, as the page sees them once it is open. A popup is in the top layer, so a
+ * Menu's items and a Trigger menu's are found there, and a Command, which is in the page, by its own
+ * list: its rows are not the options of the others, though they carry the same role. A field not named
+ * here draws options.
+ */
+const ROW_SELECTORS: Record<string, string> = {
+  menu: "[data-slot=menu-content] [role^=menuitem]",
+  command: "[data-slot=command-item]",
+  "trigger-menu": "[popover] [data-slot=trigger-menu-item]",
+};
+
+/**
+ * Opens the list of one field and returns its rows. A Command is always open. Most fields open with
+ * a press on their button; a field you type in opens by a key: a tag field with ArrowDown, a mention
+ * or Trigger menu field with its trigger character.
  */
 async function openList(page: Page, list: Locator, component: string) {
-  const options = page.getByRole("option").filter({ visible: true });
-  if (component === "mention-input") {
+  const own = ROW_SELECTORS[component];
+  const rowsOf = (component === "command" ? list : page)
+    .locator(own ?? "[role=option]:not([data-slot=command-item])")
+    .filter({ visible: true });
+  if (component === "command") {
+    // Open from the start.
+  } else if (component === "mention-input") {
     await list.locator("[data-slot=token-input-editor]").click();
+    await page.keyboard.type("@");
+  } else if (component === "trigger-menu") {
+    await list.locator("textarea, input").first().click();
     await page.keyboard.type("@");
   } else if (component === "tag-input" || component === "select-combobox") {
     await list.locator("input").first().click();
@@ -239,8 +274,8 @@ async function openList(page: Page, list: Locator, component: string) {
   } else {
     await list.locator("[data-slot=select-trigger], button").first().click();
   }
-  await options.first().waitFor({ state: "visible", timeout: 5000 });
-  return options;
+  await rowsOf.first().waitFor({ state: "visible", timeout: 5000 });
+  return rowsOf;
 }
 
 /** Opens each list of rows and reads the height of its rows. */
@@ -254,24 +289,66 @@ async function readRows(page: Page, mode: string): Promise<RowGeometry[]> {
     const component = (await list.getAttribute("data-rows-of")) ?? "select";
     const token = ROW_TOKENS[size];
     if (!token) continue;
-    const options = await openList(page, list, component);
+    const rowsOf = await openList(page, list, component);
     // The popup grows into place; measure it settled.
     await page.waitForTimeout(350);
-    const measured = await options.evaluateAll((nodes, rowToken) => {
-      const probe = document.createElement("div");
-      probe.style.cssText = "position:absolute;visibility:hidden";
-      probe.style.height = `var(${rowToken})`;
-      document.body.append(probe);
-      const expectedHeight = probe.getBoundingClientRect().height;
-      probe.remove();
-      return { heights: nodes.map((node) => node.getBoundingClientRect().height), expectedHeight };
+    const measured = await rowsOf.evaluateAll((nodes, rowToken) => {
+      const probe = (property: "height", value: string) => {
+        const node = document.createElement("div");
+        node.style.cssText = "position:absolute;visibility:hidden";
+        node.style[property] = value;
+        document.body.append(node);
+        const result = node.getBoundingClientRect().height;
+        node.remove();
+        return result;
+      };
+      // A check or a dot: its place in its row, from the row's start edge.
+      const marks = nodes.flatMap((row) => {
+        const mark = row.querySelector("[data-slot=menu-item-indicator]");
+        if (!mark) return [];
+        const at = mark.getBoundingClientRect();
+        const box = row.getBoundingClientRect();
+        const rtl = getComputedStyle(row).direction === "rtl";
+        const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+        let textEdge: number | null = null;
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+          if (
+            !text.textContent?.trim() ||
+            text.parentElement?.closest("[data-slot=menu-item-indicator]")
+          )
+            continue;
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const rect = range.getBoundingClientRect();
+          textEdge = rtl ? rect.right : rect.left;
+          break;
+        }
+        return [
+          {
+            offCenter: Math.abs(at.top + at.height / 2 - (box.top + box.height / 2)),
+            edge: rtl ? box.right - at.right : at.left - box.left,
+            gap: textEdge === null ? NaN : rtl ? at.left - textEdge : textEdge - at.right,
+            box: { width: at.width, height: at.height, top: at.top - box.top },
+          },
+        ];
+      });
+      return {
+        heights: nodes.map((node) => node.getBoundingClientRect().height),
+        expectedHeight: probe("height", `var(${rowToken})`),
+        marks,
+        expectedEdge: probe("height", "var(--ok-space-inset-xs)"),
+        expectedGap: probe("height", "var(--ok-space-stack-sm)"),
+      };
     }, token);
     rows.push({ mode, lang, component, size, ...measured });
-    await page.keyboard.press("Escape");
-    await options
-      .first()
-      .waitFor({ state: "hidden", timeout: 3000 })
-      .catch(() => {});
+    // A Command stays on the page: there is no popup to wait for.
+    if (component !== "command") {
+      await page.keyboard.press("Escape");
+      await rowsOf
+        .first()
+        .waitFor({ state: "hidden", timeout: 3000 })
+        .catch(() => {});
+    }
     await page.mouse.move(0, 0);
   }
   return rows;

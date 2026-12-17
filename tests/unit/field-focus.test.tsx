@@ -369,8 +369,8 @@ describe("every control that takes the keyboard focus wears the mark of its look
       expect(card).not.toContain("--ok-ring-width");
     }
   });
-  for (const look of LOOKS) {
-    test(`Menubar trigger / ${look}`, () => {
+  test("Menubar trigger draws the one inset mark, whatever the page look is", () => {
+    for (const look of LOOKS) {
       const markup = html(
         <FieldLookProvider variant={look}>
           <Menubar aria-label="x">
@@ -380,9 +380,9 @@ describe("every control that takes the keyboard focus wears the mark of its look
           </Menubar>
         </FieldLookProvider>,
       );
-      expect(markup).toContain(CONTROL_FOCUS_INSET[look]);
-    });
-  }
+      expect(markup).toContain(CONTROL_FOCUS_INSET.soft);
+    }
+  });
 });
 
 // ---- The color --------------------------------------------------------------------------------

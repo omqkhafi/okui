@@ -4,23 +4,27 @@ import { Button } from "@/components/okui/button";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/okui/menu";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const variants = ["outline", "soft", "bare"] as const;
+const sizes = [
+  ["sm", "صغير"],
+  ["default", "افتراضي"],
+  ["lg", "كبير"],
+] as const;
 
-// The popup looks like a field does: `outline` has the edge, `soft` a fill and no edge, `bare` no
-// box and no shadow. Set `variant` on the Menu, or on one `MenuContent`.
-export default function MenuVariantsExample() {
+// الصف درجة من سلّم الصفوف: `sm` بارتفاع 28 بكسل، و`default` 32، و`lg` 36، بنصّه وأيقونته. اضبط
+// `size` على القائمة وتتبعه القوائم الفرعية.
+export default function MenuSizesExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      {variants.map((variant) => (
+      {sizes.map(([size, label]) => (
         <Menu
-          key={variant}
-          variant={variant}
+          key={size}
+          size={size}
           onAction={outcome} // @outcome
         >
-          <MenuTrigger render={<Button variant="secondary" />}>{variant}</MenuTrigger>
+          <MenuTrigger render={<Button variant="secondary" />}>{label}</MenuTrigger>
           <MenuContent>
-            <MenuItem value="rename">إعادة التسمية</MenuItem>
+            <MenuItem value="rename">إعادة تسمية</MenuItem>
             <MenuItem value="duplicate">تكرار</MenuItem>
             <MenuSeparator />
             <MenuItem value="delete" destructive>

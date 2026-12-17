@@ -91,7 +91,6 @@ const ALLOWED = [
     "components/float-button.tsx": 3,
     "components/float.tsx": 3,
     "components/image-cropper.tsx": 2,
-    "components/menu.tsx": 1,
     "components/morph-select.tsx": 3,
     "components/resizable.tsx": 2,
     "components/scroll-area.tsx": 4,
@@ -104,15 +103,12 @@ const ALLOWED = [
   ...listed("control-height", REASON.controlHeight, {
     "components/activity.tsx": 1,
     "components/carousel.tsx": 1,
-    "components/command.tsx": 3,
     "components/diff-review.tsx": 3,
-    "components/menu.tsx": 2,
     "components/resizable.tsx": 1,
     "components/waterfall.tsx": 1,
   }),
   ...listed("ease", REASON.ease, {
     "components/confirm-button.tsx": 1,
-    "components/menu.tsx": 3,
     "components/slider-styles.tsx": 1,
   }),
   ...listed("duration", REASON.duration, {
@@ -133,7 +129,6 @@ const ALLOWED = [
   }),
   ...listed("opacity", REASON.opacity, {
     "components/code.tsx": 1,
-    "components/menu.tsx": 1,
     "components/trace.tsx": 1,
     "components/trigger-menu.tsx": 1,
   }),

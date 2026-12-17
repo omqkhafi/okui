@@ -17,33 +17,21 @@ function stay(event: MouseEvent) {
 }
 
 const guides = [
-  {
-    title: "Introduction",
-    href: "#introduction",
-    description: "What the library is and how it is built.",
-  },
-  {
-    title: "Installation",
-    href: "#installation",
-    description: "Add a component to your project with one command.",
-  },
-  {
-    title: "Styling",
-    href: "#styling",
-    description: "Change the theme, the radius and the colors.",
-  },
+  { title: "المقدمة", href: "#introduction", description: "ما هي المكتبة وكيف بُنيت." },
+  { title: "التثبيت", href: "#installation", description: "أضف مكوّنًا إلى مشروعك بأمر واحد." },
+  { title: "التنسيق", href: "#styling", description: "غيّر السمة والحواف والألوان." },
 ];
 
-// The panels follow the field `variant`, as the popup of a Menu does: `soft` is the default: it
-// has a light fill and no edge, and `bare` has no box.
-export default function NavigationMenuVariantsExample() {
+// المشغّلات والروابط العليا على سلّم عناصر التحكم: كلٌّ منها بارتفاع زرّ من الحجم نفسه `size` (من
+// `xs` إلى `2xl`). واللوحات هي سطح الطبقة العلوية، وصفوفها بارتفاع 32 بكسل.
+export default function NavigationMenuSizesExample() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-6">
-      {(["outline", "soft", "bare"] as const).map((variant) => (
-        <NavigationMenu key={variant} aria-label={variant} variant={variant}>
+      {(["sm", "default", "lg"] as const).map((size) => (
+        <NavigationMenu key={size} aria-label={size} size={size}>
           <NavigationMenuList>
             <NavigationMenuItem value="guides">
-              <NavigationMenuTrigger>{variant}</NavigationMenuTrigger>
+              <NavigationMenuTrigger>{size}</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[22rem] max-w-full gap-1">
                   {guides.map((page) => (

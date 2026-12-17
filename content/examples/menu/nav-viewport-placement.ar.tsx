@@ -43,7 +43,7 @@ export default function NavigationMenuViewportPlacementExample() {
     <div className="w-full max-w-xl">
       <NavigationMenu
         id="nav-placement"
-        aria-label="الرئيسية"
+        aria-label="موضع الإطار"
         className="w-full"
         viewport={{ anchor: "#nav-placement", align: "center", sideOffset: 10 }}
       >

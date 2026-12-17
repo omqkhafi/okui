@@ -75,7 +75,7 @@ export default function NavigationMenuExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <NavigationMenu
-      aria-label="Main"
+      aria-label="Sections"
       onValueChange={(value, details) => outcome({ value, reason: details.reason })} // @outcome
     >
       <NavigationMenuList>

@@ -23,7 +23,7 @@ A Command is a search field over a list that is always open: typing narrows the 
 - **It is always open.** Put it on the page like a panel, or in a `CommandDialog` for a command palette that opens from anywhere with a shortcut such as `mod+k`.
 - **It searches Arabic the way people type it.** The default filter ignores diacritics and tatweel, treats every alef and hamza as one letter, ta marbuta as heh, alef maqsura as yeh, and Arabic, Persian and Western digits as the same digit, so a search typed without the hamza finds the name written with it. It ignores case and Latin accents too, so English is unchanged.
 
-Installing Command also installs Foundation, Icon, Loader and Dialog, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the dialog moves with CSS, and only as a fade under reduced motion. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `command.tsx`.
+Installing Command also installs Foundation, Icon, Kbd, Loader and Dialog, and adds `@ui-sdk/react` and `@ui-sdk/core`. It adds no motion library: the dialog moves with CSS, and only as a fade under reduced motion. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `command.tsx`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, as the installation page shows.
@@ -49,106 +49,6 @@ import {
 ```
 
 Command is built on the UI SDK Command. The exports are `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandStatus`, `CommandGroup`, `CommandGroupLabel`, `CommandSeparator`, `CommandItem`, `CommandItemIcon`, `CommandItemText`, `CommandShortcut`, `CommandPage`, `CommandBreadcrumb`, `CommandItems`, `CommandDialog`, `createCommandController`, and the search helpers `commandFilter` and `matchCommandText`.
-
-## API reference {/* #api */}
-
-### Command {/* #api-command */}
-
-<PropsTable>
-
-| Prop                  | Type                                                         | Default         | Description                                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `onAction`            | `(value, details) => unknown`                                | none            | Runs when a command runs, with its `value`: Enter, a click or its shortcut. Return a promise to keep it [pending](#pending).                                                       |
-| `items`               | `CommandListData`                                            | none            | The commands as data: commands, strings, groups, separators, and pages for a command with its own `items`.                                                                         |
-| `emptyItems`          | `CommandListData`                                            | none            | Commands shown on the first page while the search is empty, such as recent ones. Needs `items`.                                                                                    |
-| `filter`              | `"fuzzy" \| "contains" \| "startsWith" \| false \| function` | `commandFilter` | How typing narrows the list. A function returns a score (0 hides) or a boolean; `false` keeps every command.                                                                       |
-| `value`               | `string \| null`                                             | none            | The highlighted command. `defaultValue` starts it, and `onValueChange(value, details)` hears it move.                                                                              |
-| `query`               | `string`                                                     | none            | The search text. `defaultQuery` starts it, and `onQueryChange(query, details)` hears it change.                                                                                    |
-| `pages`               | `string[]`                                                   | none            | The stack of open pages. `defaultPages` starts it, and `onPagesChange(pages, details)` hears it change.                                                                            |
-| `autoHighlight`       | `boolean`                                                    | `true`          | Highlights the first command, and the best match as the user types, so Enter runs it.                                                                                              |
-| `loop`                | `boolean`                                                    | `true`          | Whether the arrow keys wrap from the last command to the first.                                                                                                                    |
-| `status`              | `"idle" \| "loading" \| "error"`                             | none            | Marks the results as loading or failed. The list is `aria-busy` and the field shows a spinner while it loads.                                                                      |
-| `onLoadMore`          | `() => void`                                                 | none            | Runs when the highlight or the scroll reaches the last command, so the next page can load.                                                                                         |
-| `announcement`        | `(change) => string \| null`                                 | built in        | What screen readers hear after typing pauses, in the page's language. Not used when a `CommandStatus` is shown.                                                                    |
-| `pendingAnnouncement` | `string`                                                     | built in        | What a screen reader hears once a command has been pending for a second.                                                                                                           |
-| `controller`          | `CommandController`                                          | none            | Reads and drives the Command from anywhere. Create one with `createCommandController()`.                                                                                           |
-| `variant`             | `"outline" \| "soft" \| "bare"`                              | `"soft"`        | The look, the same three as a field. A `FieldLookProvider` sets it for a whole tree.                                                                                               |
-| `focusRing`           | `boolean`                                                    | `false`         | Draws the soft halo while the field has the keyboard focus. A `FieldLookProvider` sets it too.                                                                                     |
-| `focusLine`           | `boolean`                                                    | `false`         | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`. |
-| `className`           | `string`                                                     | none            | Merged after the defaults.                                                                                                                                                         |
-
-</PropsTable>
-
-The Command is a `div` with `data-slot="command"` and `data-loading` while it loads. It is a box with the surface radius and the strong border; every row inside rounds to that radius minus the list's padding.
-
-### The other parts {/* #api-parts */}
-
-- **CommandInput** is the search field, in a row with a search icon and, while results load, a spinner. It is a combobox that keeps focus while the arrow keys move the highlight. It takes `icon` (another icon, or `false` for none), `placeholder` and every input prop. It is named by `aria-label`, which defaults to "Search commands" in the page's language, and its `placeholder` defaults to "Type a command or search". Backspace in an empty field goes back a page and Escape clears the field, then goes back.
-- **CommandList** is the listbox, always shown, and the part that scrolls: its height is `--ok-command-list-height`. Without children it draws the Command's `items`. A function child receives the state, whose `items` are the visible data commands, ranked, for a list you lay out yourself. A press on a row does not take the focus from the field.
-- **CommandEmpty** shows while no command matches, and screen readers hear it appear. Without children it says "No results", or "Loading" while results are on their way. A function child receives `empty`, `loading` and `query`. Place it outside the list.
-- **CommandFooter** is a band under the list for the keys that help, drawn with `Kbd`. It is a step off the fill with no line, and a line returns under more contrast. Place it last, outside the list.
-- **CommandStatus** is a polite line for loading, failure and the result count. Without children it says "Loading", the error, or "`{n}` results". A function child receives `status`, `loading` and `count`.
-- **CommandGroup** and **CommandGroupLabel** group commands under a heading. A group hides while none of its commands matches, and the label is not a stop for the arrow keys.
-- **CommandSeparator** is a line between groups. Composed separators hide while the list is filtered.
-- **CommandItemIcon** holds an icon. Screen readers, typeahead and the search skip it, `mirror` flips it in right-to-left text, and a list with icons in some commands lines the others up.
-- **CommandItemText** is the command's text with what the search matched in bold. Text beside an icon or a shortcut is wrapped in one for you. Without content it shows the command's label.
-- **CommandShortcut** shows the keys of the command's `shortcut` for the platform, such as `⌘P` or `Ctrl+P`, at the end of the row.
-- **CommandPage** holds the commands of one page. **CommandBreadcrumb** shows the open pages as crumbs.
-- **CommandItems** draws a data list with these parts; a `CommandList` with no children does it for you.
-- **createCommandController** is the UI SDK's, re-exported.
-
-### CommandItem {/* #api-item */}
-
-<PropsTable>
-
-| Prop          | Type                 | Default   | Description                                                                                                                      |
-| ------------- | -------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `value`       | `string`             | generated | Identifies the command and is what `onAction` and `onValueChange` report. Give each a unique one.                                |
-| `label`       | `string`             | its text  | The text the search matches, when the content is more than text. It is not the accessible name: use `aria-label` for that.       |
-| `keywords`    | `string[]`           | none      | More words the search matches, a little below the label. Use it for synonyms.                                                    |
-| `disabled`    | `boolean`            | `false`   | Keeps it from running. The arrow keys and the pointer skip it. Sets `data-disabled` and `aria-disabled`.                         |
-| `shortcut`    | `string`             | none      | Keys that run it while the Command is mounted, such as `"mod+p"`, even when the search hides it. Sets `aria-keyshortcuts`.       |
-| `page`        | `string`             | none      | The `CommandPage` that choosing it opens.                                                                                        |
-| `onSelect`    | `(event) => unknown` | none      | Runs before `onAction`. `event.preventDefault()` skips the action and the page. A promise marks the command pending.             |
-| `destructive` | `boolean`            | `false`   | Colors it red and marks it `data-agent-confirm`, so an agent asks a person before it presses it.                                 |
-| `inset`       | `boolean`            | `false`   | Lines a row with no icon up with the ones that have one.                                                                         |
-| `index`       | `number`             | none      | The command's place among all visible commands, for a [virtualized](#virtualized) list. Sets `aria-posinset` and `aria-setsize`. |
-| `render`      | element              | `div`     | The element to use, such as an anchor. Its props merge with the command's.                                                       |
-
-</PropsTable>
-
-A command has `data-highlighted` while it is the highlighted one, `data-disabled`, `data-pending` while its promise runs, and `data-has-icon` while it holds an icon. A function child receives `highlighted`, `disabled`, `pending` and `error`.
-
-### CommandDialog {/* #api-dialog */}
-
-<PropsTable>
-
-| Prop               | Type                                  | Default     | Description                                                                                                                   |
-| ------------------ | ------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `open`             | `boolean`                             | none        | Controls it. `defaultOpen` starts it, and `onOpenChange(open, details)` hears it.                                             |
-| `shortcut`         | `string`                              | none        | Opens it from anywhere on the page, such as `"mod+j"`: Command on Apple platforms, Control elsewhere. The same keys close it. |
-| `dialogController` | `DialogController`                    | none        | Opens, closes and inspects it from anywhere. Create one with `createDialogController()`.                                      |
-| `title`            | `string`                              | built in    | The dialog's name, read by screen readers and not drawn. "Command palette" in the page's language by default.                 |
-| `description`      | `string`                              | none        | What the dialog is for, read by screen readers and not drawn.                                                                 |
-| `closeOnAction`    | `boolean`                             | `true`      | Closes it when a command runs, once the promise it returned has settled.                                                      |
-| `presentation`     | `"auto" \| "sheet" \| "dialog"`       | `"auto"`    | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                                            |
-| `size`             | `"sm" \| "default" \| "lg" \| "full"` | `"default"` | How wide the panel may be.                                                                                                    |
-| `modal`            | `boolean \| "trap-focus"`             | `true`      | Whether the page behind is dimmed and inert.                                                                                  |
-| `variant`          | `"outline" \| "soft" \| "bare"`       | `"soft"`    | The look of the panel. The Command inside has no box of its own.                                                              |
-| `className`        | `string`                              | none        | Merged onto the panel.                                                                                                        |
-
-</PropsTable>
-
-It also takes every prop of a `Command`, which it passes to the Command inside, and `children` is what goes in the Command. It has no trigger part: put your own button beside it.
-
-### Styling tokens {/* #api-tokens */}
-
-| Token                      | Default   | What it is                                                                         |
-| -------------------------- | --------- | ---------------------------------------------------------------------------------- |
-| `--ok-command-list-height` | `18rem`   | How tall the list may be before it scrolls. In a dialog it is `min(24rem, 60dvh)`. |
-| `--ok-command-pad`         | `0.25rem` | The padding of the list, which the row corners subtract from the box's radius.     |
-| `--ok-dur-modal`           | `300ms`   | The dialog's enter and exit, from the Dialog.                                      |
-| `--ok-popup-fade`          | `100ms`   | The fade the dialog keeps under reduced motion.                                    |
 
 ## Anatomy {/* #anatomy */}
 
@@ -268,11 +168,17 @@ The highlighted command, the search text and the stack of pages are separate. Pa
 
 <ComponentPreview name="command/options" />
 
-## Looks {/* #looks */}
+## Sizes {/* #sizes */}
 
-`variant` has the three looks every field has: `outline` with the edge, `soft` with a fill and no edge, and `bare` with no box, for a container that draws its own. `focusRing` adds the soft halo while the field has the keyboard, off by default. A `FieldLookProvider` sets both for a whole tree, and a `CommandDialog` takes `variant` for its panel.
+A row is a step of the row ladder: `sm` is 28px, `default` 32px and `lg` 36px, each with the text and the icon of its size. The box is the overlay level, the float fill under one large shadow, and the search is a bare field with a divider under it: a caret and no box. `focusLine` colors the divider while the field has the keyboard focus.
 
-<ComponentPreview name="command/variants" />
+<ComponentPreview name="command/sizes" />
+
+## Inside another surface {/* #surface */}
+
+A Command is its own surface by default. Set into a popover, a card or a sheet, that would be a surface in a surface, so give it `surface="bare"`: no fill, no edge and no shadow, and the container's is the only one. A `CommandDialog` does this for you, and its panel is the dialog's.
+
+<ComponentPreview name="command/bare" />
 
 ## Command palette {/* #dialog */}
 
@@ -313,11 +219,119 @@ The Command follows the WAI-ARIA combobox pattern with a listbox that is always 
 - **Pending** commands are `aria-busy` and `aria-disabled`, with a spoken message after a second.
 - **Destructive** commands carry `data-agent-confirm`.
 - A command with a shortcut has `aria-keyshortcuts`, and the keys drawn are hidden from screen readers so they are not read twice.
-- The box is `text-popover-foreground` on `bg-popover` with the strong border edge, the same pair the popups use, in light and in dark.
+- The box is the overlay level, the same fill, edge and shadow as a menu and a popover, and the text on it is `text-popover-foreground`. The highlighted row is told by one step of fill, and under more contrast the divider under the field has an edge in the strong border color.
 
 ## RTL {/* #rtl */}
 
 Everything follows the page direction and nothing is mirrored by hand. The search icon, the field, the icons and the text start at the start edge, and the shortcut is at the end. The keys keep their own left-to-right direction and Western digits, isolated from the Arabic text around them. Directional icons, such as the arrow of a back command, flip with `mirror`. Arabic text in the list has no letter spacing and a taller line height, as in the other components. The dialog is centered, and a sheet fills the width.
+
+## API reference {/* #api */}
+
+### Command {/* #api-command */}
+
+<PropsTable>
+
+| Prop                  | Type                                                         | Default         | Description                                                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onAction`            | `(value, details) => unknown`                                | none            | Runs when a command runs, with its `value`: Enter, a click or its shortcut. Return a promise to keep it [pending](#pending).                                                             |
+| `items`               | `CommandListData`                                            | none            | The commands as data: commands, strings, groups, separators, and pages for a command with its own `items`.                                                                               |
+| `emptyItems`          | `CommandListData`                                            | none            | Commands shown on the first page while the search is empty, such as recent ones. Needs `items`.                                                                                          |
+| `filter`              | `"fuzzy" \| "contains" \| "startsWith" \| false \| function` | `commandFilter` | How typing narrows the list. A function returns a score (0 hides) or a boolean; `false` keeps every command.                                                                             |
+| `value`               | `string \| null`                                             | none            | The highlighted command. `defaultValue` starts it, and `onValueChange(value, details)` hears it move.                                                                                    |
+| `query`               | `string`                                                     | none            | The search text. `defaultQuery` starts it, and `onQueryChange(query, details)` hears it change.                                                                                          |
+| `pages`               | `string[]`                                                   | none            | The stack of open pages. `defaultPages` starts it, and `onPagesChange(pages, details)` hears it change.                                                                                  |
+| `autoHighlight`       | `boolean`                                                    | `true`          | Highlights the first command, and the best match as the user types, so Enter runs it.                                                                                                    |
+| `loop`                | `boolean`                                                    | `true`          | Whether the arrow keys wrap from the last command to the first.                                                                                                                          |
+| `status`              | `"idle" \| "loading" \| "error"`                             | none            | Marks the results as loading or failed. The list is `aria-busy` and the field shows a spinner while it loads.                                                                            |
+| `onLoadMore`          | `() => void`                                                 | none            | Runs when the highlight or the scroll reaches the last command, so the next page can load.                                                                                               |
+| `announcement`        | `(change) => string \| null`                                 | built in        | What screen readers hear after typing pauses, in the page's language. Not used when a `CommandStatus` is shown.                                                                          |
+| `pendingAnnouncement` | `string`                                                     | built in        | What a screen reader hears once a command has been pending for a second.                                                                                                                 |
+| `controller`          | `CommandController`                                          | none            | Reads and drives the Command from anywhere. Create one with `createCommandController()`.                                                                                                 |
+| `size`                | `"sm" \| "default" \| "lg"`                                  | `"default"`     | The height of a row, on the row ladder: 28, 32 or 36px, with the text and the icon of the size. A [CommandDialog](#api-dialog) takes it as `rowSize`.                                    |
+| `surface`             | `"soft" \| "bare"`                                           | `"soft"`        | `soft` is the box of the overlay level: the float fill, an edge in dark, one large shadow. `bare` has none, for a Command set into a popover, a card or a sheet that is already one.     |
+| `focusLine`           | `boolean`                                                    | `false`         | The divider under the field takes the mark color while the field has the keyboard focus: 1px, 2px under more contrast. Without it the field shows the caret alone, as a bare field does. |
+| `className`           | `string`                                                     | none            | Merged after the defaults.                                                                                                                                                               |
+
+</PropsTable>
+
+The Command is a `div` with `data-slot="command"` and `data-loading` while it loads. It is the overlay level: a float fill with the surface radius, one large shadow and, in dark, a light edge. The field is a bare one with a divider under it, not a box in a box, and every row rounds to the box's radius minus the list's padding.
+
+### The other parts {/* #api-parts */}
+
+- **CommandInput** is the search field, in a row with a search icon and, while results load, a spinner. It is a combobox that keeps focus while the arrow keys move the highlight. It takes `icon` (another icon, or `false` for none), `placeholder` and every input prop. It is named by `aria-label`, which defaults to "Search commands" in the page's language, and its `placeholder` defaults to "Type a command or search". Backspace in an empty field goes back a page and Escape clears the field, then goes back.
+- **CommandList** is the listbox, always shown, and the part that scrolls: its height is `--ok-command-list-height`. Without children it draws the Command's `items`. A function child receives the state, whose `items` are the visible data commands, ranked, for a list you lay out yourself. A press on a row does not take the focus from the field.
+- **CommandEmpty** shows while no command matches, and screen readers hear it appear. Without children it says "No results", or "Loading" while results are on their way. A function child receives `empty`, `loading` and `query`. Place it outside the list.
+- **CommandFooter** is a band under the list for the keys that help, drawn with `Kbd`. It is a step of fill with no line, and a line returns under more contrast. Place it last, outside the list.
+- **CommandStatus** is a polite line for loading, failure and the result count. Without children it says "Loading", the error, or "`{n}` results". A function child receives `status`, `loading` and `count`.
+- **CommandGroup** and **CommandGroupLabel** group commands under a heading. A group hides while none of its commands matches, and the label is not a stop for the arrow keys.
+- **CommandSeparator** is a line between groups. Composed separators hide while the list is filtered.
+- **CommandItemIcon** holds an icon. Screen readers, typeahead and the search skip it, `mirror` flips it in right-to-left text, and a list with icons in some commands lines the others up.
+- **CommandItemText** is the command's text with what the search matched in bold. Text beside an icon or a shortcut is wrapped in one for you. Without content it shows the command's label.
+- **CommandShortcut** shows the keys of the command's `shortcut` for the platform as [Kbd](/docs/components/kbd) caps, such as `⌘P` or `Ctrl+P`, at the end of the row, in the row's own color.
+- **CommandPage** holds the commands of one page. **CommandBreadcrumb** shows the open pages as crumbs.
+- **CommandItems** draws a data list with these parts; a `CommandList` with no children does it for you.
+- **createCommandController** is the UI SDK's, re-exported.
+
+### CommandItem {/* #api-item */}
+
+<PropsTable>
+
+| Prop          | Type                 | Default   | Description                                                                                                                      |
+| ------------- | -------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `value`       | `string`             | generated | Identifies the command and is what `onAction` and `onValueChange` report. Give each a unique one.                                |
+| `label`       | `string`             | its text  | The text the search matches, when the content is more than text. It is not the accessible name: use `aria-label` for that.       |
+| `keywords`    | `string[]`           | none      | More words the search matches, a little below the label. Use it for synonyms.                                                    |
+| `disabled`    | `boolean`            | `false`   | Keeps it from running. The arrow keys and the pointer skip it. Sets `data-disabled` and `aria-disabled`.                         |
+| `shortcut`    | `string`             | none      | Keys that run it while the Command is mounted, such as `"mod+p"`, even when the search hides it. Sets `aria-keyshortcuts`.       |
+| `page`        | `string`             | none      | The `CommandPage` that choosing it opens.                                                                                        |
+| `onSelect`    | `(event) => unknown` | none      | Runs before `onAction`. `event.preventDefault()` skips the action and the page. A promise marks the command pending.             |
+| `destructive` | `boolean`            | `false`   | Colors it red and marks it `data-agent-confirm`, so an agent asks a person before it presses it.                                 |
+| `inset`       | `boolean`            | `false`   | Lines a row with no icon up with the ones that have one.                                                                         |
+| `index`       | `number`             | none      | The command's place among all visible commands, for a [virtualized](#virtualized) list. Sets `aria-posinset` and `aria-setsize`. |
+| `render`      | element              | `div`     | The element to use, such as an anchor. Its props merge with the command's.                                                       |
+
+</PropsTable>
+
+A command has `data-highlighted` while it is the highlighted one, `data-disabled`, `data-pending` while its promise runs, and `data-has-icon` while it holds an icon. A function child receives `highlighted`, `disabled`, `pending` and `error`.
+
+### CommandDialog {/* #api-dialog */}
+
+<PropsTable>
+
+| Prop               | Type                                  | Default     | Description                                                                                                                   |
+| ------------------ | ------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `open`             | `boolean`                             | none        | Controls it. `defaultOpen` starts it, and `onOpenChange(open, details)` hears it.                                             |
+| `shortcut`         | `string`                              | none        | Opens it from anywhere on the page, such as `"mod+j"`: Command on Apple platforms, Control elsewhere. The same keys close it. |
+| `dialogController` | `DialogController`                    | none        | Opens, closes and inspects it from anywhere. Create one with `createDialogController()`.                                      |
+| `title`            | `string`                              | built in    | The dialog's name, read by screen readers and not drawn. "Command palette" in the page's language by default.                 |
+| `description`      | `string`                              | none        | What the dialog is for, read by screen readers and not drawn.                                                                 |
+| `closeOnAction`    | `boolean`                             | `true`      | Closes it when a command runs, once the promise it returned has settled.                                                      |
+| `presentation`     | `"auto" \| "sheet" \| "dialog"`       | `"auto"`    | `"sheet"` slides it up from the bottom; `"auto"` does that on small touch screens.                                            |
+| `size`             | `"sm" \| "default" \| "lg" \| "full"` | `"default"` | How wide the panel may be. The rows' height is `rowSize`.                                                                     |
+| `modal`            | `boolean \| "trap-focus"`             | `true`      | Whether the page behind is dimmed and inert.                                                                                  |
+| `rowSize`          | `"sm" \| "default" \| "lg"`           | `"default"` | The height of the rows inside, the `size` of the Command: 28, 32 or 36px.                                                     |
+| `className`        | `string`                              | none        | Merged onto the panel.                                                                                                        |
+
+</PropsTable>
+
+It also takes every prop of a `Command`, which it passes to the Command inside, and `children` is what goes in the Command. It has no trigger part: put your own button beside it.
+
+### Styling tokens {/* #api-tokens */}
+
+| Token                      | Default                     | What it is                                                                                 |
+| -------------------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
+| `--ok-command-row`         | `var(--ok-row-md)`          | The least height of a row, from `size`: `--ok-row-sm`, `--ok-row-md` or `--ok-row-lg`.     |
+| `--ok-command-icon`        | `var(--ok-control-md-icon)` | The size of a row's icon, from the control size that has the same text.                    |
+| `--ok-command-pad`         | `var(--ok-space-stack-xs)`  | The padding of the list, which the row corners subtract from the box's radius.             |
+| `--ok-command-px`          | `var(--ok-space-inset-xs)`  | The room at each side of a row.                                                            |
+| `--ok-command-gap`         | `var(--ok-space-stack-sm)`  | The gap between the parts of a row.                                                        |
+| `--ok-command-inset`       | icon, gap and room          | Where the text starts when another row has an icon.                                        |
+| `--ok-command-gutter`      | pad and room                | The room at the sides of the field's row, so its icon lines up with the icons of the rows. |
+| `--ok-command-input`       | `var(--ok-control-xl)`      | The height of the field's row. A sheet takes `--ok-control-2xl`.                           |
+| `--ok-command-list-height` | `18rem`                     | How tall the list may be before it scrolls. In a dialog it is `min(24rem, 60dvh)`.         |
+| `--ok-command-mark`        | `var(--ok-ring-color)`      | The color the divider takes with `focusLine` while the field has the keyboard focus.       |
+| `--ok-dur-modal`           | `300ms`                     | The dialog's enter and exit, from the Dialog.                                              |
+| `--ok-popup-fade`          | `100ms`                     | The fade the dialog keeps under reduced motion.                                            |
 
 ## FAQ {/* #faq */}
 

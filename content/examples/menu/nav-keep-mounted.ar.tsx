@@ -27,7 +27,7 @@ const guides = [
 // item with the `find-in-page` reason. Try searching this page for "التثبيت".
 export default function NavigationMenuKeepMountedExample() {
   return (
-    <NavigationMenu aria-label="الرئيسية">
+    <NavigationMenu aria-label="تبقى مركّبة">
       <NavigationMenuList>
         <NavigationMenuItem value="guides">
           <NavigationMenuTrigger>البدء</NavigationMenuTrigger>

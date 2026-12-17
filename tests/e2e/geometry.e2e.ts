@@ -106,11 +106,15 @@ const CONTROLS = [
   "phone-input",
   "pagination",
   "expanding-search",
+  "menubar-trigger",
+  "nav-trigger",
   "prompt-input",
   "prompt-input-bare",
 ];
 /** The fields whose open list the page measures. */
 const ROW_FIELDS = ["select", "select-combobox", "morph-select", "tag-input", "mention-input"];
+/** The lists on the row ladder that are not fields, each measured at its three rungs. */
+const ROW_LISTS = ["menu", "trigger-menu", "command"];
 /** The samples that hold a chip, which is measured against `--ok-chip-<size>`. */
 const CHIPS = ["tag-input", "select-multiple"];
 /** Within this a height or a position is the same one. */
@@ -161,7 +165,7 @@ test.describe("size geometry", () => {
   let rows: RowGeometry[];
 
   test.beforeAll(async ({ browser }) => {
-    test.setTimeout(900_000);
+    test.setTimeout(1_800_000);
     const page = await browser.newPage();
     ({ samples, rows } = await measureGeometry(page));
     await page.close();
@@ -183,9 +187,12 @@ test.describe("size geometry", () => {
       const drawn = samples.filter((sample) => view(sample) === one);
       expect(drawn.map((s) => `${s.component}/${s.size}`).sort(), one).toEqual(wanted);
     }
-    // Five fields that open a list, at six sizes, in two languages, in four modes.
-    expect(rows).toHaveLength(ROW_FIELDS.length * SIZES.length * 2 * 4);
-    expect([...new Set(rows.map((r) => r.component))].sort()).toEqual([...ROW_FIELDS].sort());
+    // Five fields that open a list, at six sizes, and three lists on the row ladder (a Menu, a Trigger
+    // menu and a Command) at its three rungs, in two languages, in four modes.
+    expect(rows).toHaveLength((ROW_FIELDS.length * SIZES.length + ROW_LISTS.length * 3) * 2 * 4);
+    expect([...new Set(rows.map((r) => r.component))].sort()).toEqual(
+      [...ROW_FIELDS, ...ROW_LISTS].sort(),
+    );
     // A reader that finds no words proves nothing about them.
     expect(
       samples
@@ -273,6 +280,34 @@ test.describe("size geometry", () => {
         },
       ),
     );
+  });
+
+  test("a check and a dot sit at the start of their row, in the middle of its height, a gap before the text", () => {
+    const marked = rows.filter((r) => r.component === "menu");
+    // Every size of a Menu, in two languages and four modes, shows a check and a dot: only a checked
+    // row draws its mark.
+    expect(marked).toHaveLength(3 * 2 * 4);
+    const faults: string[] = [];
+    for (const r of marked) {
+      expect(r.marks, `${r.size} ${r.lang} ${r.mode}`).toHaveLength(2);
+      for (const mark of r.marks) {
+        const where = `menu/${r.size} (${r.mode}, ${r.lang})`;
+        if (mark.offCenter > BASELINE_TOLERANCE)
+          faults.push(`${where}: ${mark.offCenter}px off the middle`);
+        if (Math.abs(mark.edge - r.expectedEdge) > HEIGHT_TOLERANCE) {
+          faults.push(`${where}: ${mark.edge}px from the start, the token is ${r.expectedEdge}px`);
+        }
+        if (Math.abs(mark.gap - r.expectedGap) > HEIGHT_TOLERANCE) {
+          faults.push(`${where}: ${mark.gap}px before the text, the token is ${r.expectedGap}px`);
+        }
+        if (![mark.box.width, mark.box.height, mark.box.top].every(whole)) {
+          faults.push(
+            `${where}: a mark of ${mark.box.width}x${mark.box.height}px at ${mark.box.top}px`,
+          );
+        }
+      }
+    }
+    expect(faults).toEqual([]);
   });
 
   test("a chip is as high as its token and sits in the middle of its field", () => {
@@ -700,8 +735,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "code/use-tabs.ar",
     "code/use-terminal",
     "code/use-terminal.ar",
-    "command/footer",
-    "command/footer.ar",
     "confirmation/always",
     "confirmation/always.ar",
     "confirmation/overview",
@@ -890,6 +923,25 @@ type PopupMeasure = {
   inner: string[];
 };
 
+// The element is what is drawn at its own middle and, where it overlaps the one it opened from, at the
+// middle of the overlap: nothing of its parent is over it.
+const onTop = (locator: Locator) =>
+  locator.evaluate((node) => {
+    const hit = (x: number, y: number) => node.contains(document.elementFromPoint(x, y));
+    const rect = node.getBoundingClientRect();
+    const parent = node.parentElement?.closest("[data-slot=menu-content]");
+    const inside = hit(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    if (!parent) return inside;
+    const over = parent.getBoundingClientRect();
+    const left = Math.max(rect.left, over.left);
+    const right = Math.min(rect.right, over.right);
+    const top = Math.max(rect.top, over.top);
+    const bottom = Math.min(rect.bottom, over.bottom);
+    return (
+      inside && (right <= left || bottom <= top || hit((left + right) / 2, (top + bottom) / 2))
+    );
+  });
+
 // What a probe says `shadow-lg`, `shadow-xl` and the surfaces are, then one surface read against them.
 async function readPopups(page: Page) {
   return page.evaluate(() => {
@@ -959,12 +1011,36 @@ test.describe("the popup surfaces", () => {
         expect(one.inner, `${name} inner shadows`).toEqual([]);
       }
       expect(scale.lg).not.toBe("none");
+
       const tipText = await tooltip.evaluate((node) => {
         const style = getComputedStyle(node);
         return { size: style.fontSize, padding: `${style.paddingTop}/${style.paddingLeft}` };
       });
       expect(tipText.size).toBe("12px");
       expect(tipText.padding).toBe("8px/12px");
+
+      // A menu is the overlay level too, and its submenu opens on the same layer, above it.
+      const menu = page.locator("[data-slot=menu-content]:not([data-nested])").first();
+      await expect(menu).toBeVisible();
+      const men = await surface(menu);
+      expect(men.shadow, "menu shadow").toBe(scale.lg);
+      expect(men.fill, "menu fill").toBe(scale.float);
+      expect(men.zIndex, "menu layer").toBe(scale.z.popup);
+      expect(men.inner, "menu inner shadows").toEqual([]);
+      await page.getByTestId("open-submenu").click();
+      const submenu = page.locator("[data-slot=menu-content][data-nested]").first();
+      await expect(submenu).toBeVisible();
+      await page.waitForTimeout(300);
+      const sub = await surface(submenu);
+      expect(sub.shadow, "submenu shadow").toBe(scale.lg);
+      expect(sub.fill, "submenu fill").toBe(scale.float);
+      expect(sub.zIndex, "submenu layer").toBe(scale.z.popup);
+      expect(sub.inner, "submenu inner shadows").toEqual([]);
+      expect(await onTop(submenu), "a submenu sits above its parent").toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(submenu).toBeHidden();
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
       console.log(
         `popups ${theme}/${dir} popover ${pop.width}x${pop.height} pad ${pop.padding}; tooltip ${tip.width}x${tip.height} pad ${tipText.padding}`,
       );
@@ -1012,6 +1088,22 @@ test.describe("the popup surfaces", () => {
       expect(above, "a popover from a dialog sits above it").toBe(true);
       await page.keyboard.press("Escape");
       await expect(nested).toBeHidden();
+
+      // A menu from the dialog is above it, and so is its submenu.
+      await page.getByTestId("open-nested-menu").click();
+      const nestedMenu = page.locator("[data-slot=menu-content]:not([data-nested])").last();
+      await expect(nestedMenu).toBeVisible();
+      await page.waitForTimeout(300);
+      expect(await onTop(nestedMenu), "a menu from a dialog sits above it").toBe(true);
+      await page.getByTestId("open-nested-submenu").click();
+      const nestedSub = page.locator("[data-slot=menu-content][data-nested]").last();
+      await expect(nestedSub).toBeVisible();
+      await page.waitForTimeout(300);
+      expect(await onTop(nestedSub), "a submenu from a dialog sits above it").toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(nestedSub).toBeHidden();
+      await page.keyboard.press("Escape");
+      await expect(nestedMenu).toBeHidden();
 
       await page.getByTestId("open-nested-tooltip").hover();
       const nestedTip = page.getByRole("tooltip").filter({ hasText: "Shown above the dialog" });

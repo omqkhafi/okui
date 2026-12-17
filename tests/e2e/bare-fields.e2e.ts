@@ -12,7 +12,7 @@ import { open } from "./helpers";
 // What the audit found on the way, and this holds shut (see the PR for the table):
 //   - the browser's own focus outline (`outline-style: auto`), drawn as a rounded white and dark ring
 //     on a bare Input while it had the focus, because `outline-transparent` only sets its color;
-//   - a transparent border that still had a width (Select, Tag input, Command);
+//   - a transparent border that still had a width (Select, Tag input);
 //   - a fill and a radius (Expanding search), padding at the end edge (Input group, Scrub input), a
 //     fill on hover (Inline edit's text);
 //   - the line under the text, which was the default mark of every bare field.
@@ -41,7 +41,6 @@ const FIELDS = [
   "select",
   "combobox",
   "scrub-input",
-  "command",
   "rich-text-editor",
   "color-picker",
 ] as const;
