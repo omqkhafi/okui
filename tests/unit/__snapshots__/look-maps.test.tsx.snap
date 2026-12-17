@@ -5615,35 +5615,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "bare/flat": {
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "bare/raised": {
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "outline/flat": {
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "outline/raised": {
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "soft/flat": {
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
   "soft/raised": {
-    "hash": "adc5e902b3526fac",
+    "hash": "b06427b5b6c9d49e",
   },
 }
 `;
@@ -5653,35 +5653,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "bare/flat": {
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "bare/raised": {
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "outline/flat": {
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "outline/raised": {
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "soft/flat": {
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
   "soft/raised": {
-    "hash": "f240ba889931d745",
+    "hash": "eca85561927267fd",
   },
 }
 `;
@@ -5691,35 +5691,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "bare/flat": {
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "bare/raised": {
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "outline/flat": {
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "outline/raised": {
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "soft/flat": {
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
   "soft/raised": {
-    "hash": "7b2e4ad3a1f07691",
+    "hash": "508bc67f3bbeafe7",
   },
 }
 `;
@@ -5729,35 +5729,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "bare/flat": {
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "bare/raised": {
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "outline/flat": {
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "outline/raised": {
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "soft/flat": {
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
   "soft/raised": {
-    "hash": "1714e92c48baabf7",
+    "hash": "c90410b26d098ce3",
   },
 }
 `;
@@ -5767,35 +5767,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "bare/flat": {
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "bare/raised": {
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "outline/flat": {
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "outline/raised": {
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "soft/flat": {
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
   "soft/raised": {
-    "hash": "92ab2c14224e78db",
+    "hash": "e55322ebbd07e4a5",
   },
 }
 `;
@@ -5805,35 +5805,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "bare/flat": {
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "bare/raised": {
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "outline/flat": {
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "outline/raised": {
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "soft/flat": {
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
   "soft/raised": {
-    "hash": "4bd8b8321d9027ab",
+    "hash": "4905b4890fe553f5",
   },
 }
 `;
@@ -5843,35 +5843,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "bare/flat": {
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "bare/raised": {
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "outline/flat": {
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "outline/raised": {
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "soft/flat": {
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
   "soft/raised": {
-    "hash": "d8687916b369ab6a",
+    "hash": "4980b601081f5dbb",
   },
 }
 `;
@@ -5881,35 +5881,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "bare/flat": {
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "bare/raised": {
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "outline/flat": {
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "outline/raised": {
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "soft/flat": {
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
   "soft/raised": {
-    "hash": "7ccaacdb95a74b1d",
+    "hash": "dc15e4a3db5f3aaf",
   },
 }
 `;
@@ -5919,35 +5919,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "bare/flat": {
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "bare/raised": {
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "outline/flat": {
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "outline/raised": {
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "soft/flat": {
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
   "soft/raised": {
-    "hash": "22ba9ff0c0f0baac",
+    "hash": "26e387963900fa10",
   },
 }
 `;
@@ -5957,35 +5957,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "bare/flat": {
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "bare/raised": {
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "outline/flat": {
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "outline/raised": {
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "soft/flat": {
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
   "soft/raised": {
-    "hash": "3b38876933fc5454",
+    "hash": "03177a24bf49aebf",
   },
 }
 `;
@@ -5995,35 +5995,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "bare/flat": {
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "bare/raised": {
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "outline/flat": {
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "outline/raised": {
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "soft/flat": {
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
   "soft/raised": {
-    "hash": "2b9953e5bf5c38cc",
+    "hash": "6dff562b891bd4c3",
   },
 }
 `;
@@ -6033,35 +6033,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "bare/flat": {
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "bare/raised": {
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "outline/flat": {
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "outline/raised": {
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 7,
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "soft/flat": {
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
   "soft/raised": {
-    "hash": "256ca2838e5ad6d5",
+    "hash": "1e86916f8c674232",
   },
 }
 `;
@@ -6071,35 +6071,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "bare/flat": {
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "bare/raised": {
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "outline/flat": {
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "outline/raised": {
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "soft/flat": {
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
   "soft/raised": {
-    "hash": "bf45fd1ec0ec1b3f",
+    "hash": "1d8d367a70f7f9fc",
   },
 }
 `;
@@ -6109,35 +6109,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "bare/flat": {
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "bare/raised": {
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "outline/flat": {
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "outline/raised": {
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "soft/flat": {
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
   "soft/raised": {
-    "hash": "c6df8f2f5299957b",
+    "hash": "83fffb0ea95f0ae3",
   },
 }
 `;
@@ -6147,35 +6147,35 @@ exports[`every look map renders the same classes in each look, size and depth co
   "bare/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "bare/flat": {
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "bare/raised": {
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "outline/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "outline/flat": {
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "outline/raised": {
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "soft/default": {
     "box": "relative max-w-full align-middle outline-none inline-flex",
     "classes": 13,
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "soft/flat": {
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
   "soft/raised": {
-    "hash": "4df9e0f60af2ef3a",
+    "hash": "cad7985c40d85ec0",
   },
 }
 `;

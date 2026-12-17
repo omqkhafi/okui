@@ -15,14 +15,14 @@ related:
   - /docs/components/switch
 ---
 
-A reaction is the answer a control gives in the moment after a hand has touched it: it sank, it ticked, it turned, it said that it worked. It is small and it is quick, and a person who has it does not notice it. A person who does not have it notices that something is off. [Motion principles](/docs/foundation/motion) says why OKUI moves and how long. This page is the vocabulary: fourteen names, so that a component says "this has a `press`" and not "scale it to 0.97 over 120 ms", and every control that has one feels like the others.
+A reaction is the answer a control gives in the moment after a hand has touched it: it sank, it ticked, it turned, it said that it worked. It is small and it is quick, and a person who has it does not notice it. A person who does not have it notices that something is off. [Motion principles](/docs/foundation/motion) says why OKUI moves and how long. This page is the vocabulary: fourteen names, so that a component says "this has a `press`" and not "scale it to 0.97 over 80 ms", and every control that has one feels like the others.
 
 ## What counts {/* #principle */}
 
 A reaction answers one action, plays once, and is over before a person would wait for it. Four rules decide whether something is one.
 
 - **It follows the action.** It starts on the press, the change or the result, never on its own, and it is never on the first paint.
-- **It is between `100` and `300ms`.** A response under a tenth of a second is felt as part of the touch. Over a third it is watched. The only exceptions are two effects that play once and carry no choice: the shake of an error and the ripple.
+- **It is between `80` and `300ms`.** A response of `80ms`, the instant base, is felt as part of the touch. Over a third of a second it is watched. The only exceptions are two effects that play once and carry no choice: the shake of an error and the ripple.
 - **It moves one thing.** A press moves the control, a check draws a mark, a flash washes a color. Never two of them on the same property, which is how interactions end up fighting.
 - **It is never the only signal.** What happened is also in a label, an icon or a color. The motion is what makes it feel connected, not what makes it understood.
 
@@ -97,7 +97,7 @@ The dictionary ships with the foundation: the classes and tokens are in your glo
 ```ts
 import { MICRO, micro, staggerDelay, swapMotion } from "@/lib/okui/micro";
 
-micro("press"); // { name: "press", band: "response", token: "--ok-dur-press", ms: 120, ... }
+micro("press"); // { name: "press", band: "response", token: "--ok-dur-press", ms: 80, ... }
 staggerDelay(3); // 90, in milliseconds
 ```
 

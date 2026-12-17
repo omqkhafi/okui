@@ -28,6 +28,7 @@ import {
 } from "../../registry/okui/lib/morph";
 import { DURATION_MS, STAGGER_MAX_MS, STAGGER_STEP_MS } from "../../registry/okui/lib/motion";
 import { readStyle, root } from "./helpers/files";
+import { resolveMs } from "./helpers/motion";
 
 const nodes = await readStyle("foundation.css");
 const layer = findRule(nodes, "@layer ok");
@@ -63,7 +64,7 @@ describe("the micro interaction dictionary", () => {
     expect(() => micro("nope" as MicroName)).toThrow();
   });
 
-  test("a response is between 100 and 300 ms, and an effect that plays once may be longer", () => {
+  test("a response is between the instant and the slow base, 80 and 300 ms, and an effect that plays once may be longer", () => {
     for (const entry of MICRO) {
       if (entry.band === "response") {
         expect(entry.ms).toBeGreaterThanOrEqual(MICRO_RANGE_MS.min);
@@ -86,7 +87,7 @@ describe("the micro interaction dictionary", () => {
       if (entry.token === "none") continue;
       const value = tokens[entry.token];
       expect(value, `${entry.name}: ${entry.token}`).toBeDefined();
-      expect(Number.parseInt(value ?? "", 10), entry.name).toBe(entry.ms);
+      expect(resolveMs(tokens, entry.token), entry.name).toBe(entry.ms);
     }
   });
 
@@ -131,7 +132,7 @@ describe("the micro interaction dictionary", () => {
 describe("the new tokens", () => {
   test("the flash, the check and the morph are declared once, and reduced motion flattens them", () => {
     for (const name of ["check", "flash", "morph", "morph-out", "morph-delay"]) {
-      expect(tokens[`--ok-dur-${name}`]).toMatch(/^\d+ms$/);
+      expect(resolveMs(tokens, `--ok-dur-${name}`)).toBeGreaterThan(0);
       expect(reducedTokens[`--ok-dur-${name}`]).toBe("1ms !important");
     }
     expect(tokens["--ok-morph-blur"]).toBe(`${MORPH.blur}px`);

@@ -72,7 +72,7 @@ const FILL: Record<HoldButtonVariant, string> = {
 const SWEEP = [
   "pointer-events-none absolute inset-0 inline-flex items-center justify-center gap-[inherit] rounded-[var(--ok-radius-self,var(--ok-radius-control))]",
   "[clip-path:inset(0_100%_0_0)] rtl:[clip-path:inset(0_0_0_100%)] data-full:[clip-path:inset(0)]",
-  "transition-[clip-path] duration-200 motion-reduce:not-data-full:duration-0",
+  "transition-[clip-path] duration-(--ok-dur-base) ease-(--ok-ease-out) motion-reduce:not-data-full:duration-0",
   "data-full:duration-(--ok-hold-ms) data-full:ease-linear",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-color-adjust-none",
 ].join(" ");

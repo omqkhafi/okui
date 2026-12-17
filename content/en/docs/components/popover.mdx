@@ -296,7 +296,7 @@ An icon-only bell that opens a short list. The trigger has an `aria-label`, the 
 
 ## Motion {/* #motion */}
 
-The panel grows out of its trigger: it scales from 0.96 to 1, slides 4px in from the side it landed on, and fades, over `--ok-dur-popover` (180 ms). It leaves faster, in 65% of that time. `transform-origin` is the point of the trigger it came from. These are the `ok-popup` utility from Foundation, which the Tooltip and the other popups use as well; a sheet keeps its own movement.
+The panel grows out of its trigger: it scales from 0.96 to 1, slides 4px in from the side it landed on, and fades, over `--ok-dur-popover` (150 ms). It leaves faster, in 65% of that time. `transform-origin` is the point of the trigger it came from. These are the `ok-popup` utility from Foundation, which the Tooltip and the other popups use as well; a sheet keeps its own movement.
 
 Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade stays, for `--ok-popup-fade` (100 ms): Foundation sets every duration, `--ok-dur-popover` included, to 1 ms under reduced motion, which would be no fade at all, so the fade has a value of its own.
 

@@ -146,28 +146,28 @@
             "--ok-ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
             "--ok-ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
             "--ok-ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
-            "--ok-dur-press": "120ms",
-            "--ok-dur-hover": "150ms",
-            "--ok-dur-popover": "180ms",
-            "--ok-dur-menu": "200ms",
-            "--ok-dur-modal": "300ms",
-            "--ok-dur-ripple": "800ms",
-            "--ok-dur-swap-in": "180ms",
-            "--ok-dur-swap-out": "120ms",
-            "--ok-dur-shake": "450ms",
-            "--ok-dur-draw": "350ms",
-            "--ok-dur-nudge": "200ms",
-            "--ok-dur-switch": "200ms",
-            "--ok-dur-check": "200ms",
-            "--ok-dur-flash": "300ms",
-            "--ok-dur-morph": "280ms",
-            "--ok-dur-morph-out": "100ms",
-            "--ok-dur-morph-delay": "30ms",
             "--ok-dur-instant": "80ms",
             "--ok-dur-fast": "150ms",
             "--ok-dur-base": "200ms",
             "--ok-dur-slow": "300ms",
             "--ok-dur-slower": "500ms",
+            "--ok-dur-press": "var(--ok-dur-instant)",
+            "--ok-dur-hover": "var(--ok-dur-fast)",
+            "--ok-dur-popover": "var(--ok-dur-fast)",
+            "--ok-dur-menu": "var(--ok-dur-base)",
+            "--ok-dur-modal": "var(--ok-dur-slow)",
+            "--ok-dur-swap-in": "var(--ok-dur-base)",
+            "--ok-dur-swap-out": "var(--ok-dur-fast)",
+            "--ok-dur-nudge": "var(--ok-dur-base)",
+            "--ok-dur-switch": "var(--ok-dur-base)",
+            "--ok-dur-check": "var(--ok-dur-base)",
+            "--ok-dur-flash": "var(--ok-dur-slow)",
+            "--ok-dur-morph": "var(--ok-dur-slow)",
+            "--ok-dur-morph-out": "var(--ok-dur-instant)",
+            "--ok-dur-morph-delay": "var(--ok-stagger-step)",
+            "--ok-dur-ripple": "800ms",
+            "--ok-dur-shake": "450ms",
+            "--ok-dur-draw": "350ms",
             "--ok-morph-blur": "2px",
             "--ok-flash-opacity": "0.18",
             "--ok-stagger-step": "30ms",
@@ -1016,7 +1016,7 @@
           },
           ".ok-grow[data-enter]": {
             "animation": "ok-bar-grow var(--ok-dur-draw) var(--ok-ease-out) backwards",
-            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-stagger-step) + 120ms)"
+            "animation-delay": "calc(var(--ok-i, 0) * var(--ok-stagger-step) + var(--ok-dur-fast))"
           },
           ".ok-skeleton[data-animation=\"shimmer\"]": {
             "animation": "none"
@@ -1111,7 +1111,7 @@
             "inline-size": "60cqw",
             "background": "linear-gradient(90deg, transparent, var(--ok-beam-2), transparent)",
             "opacity": "1",
-            "animation": "ok-beam-wave var(--ok-beam-speed) ease-out both"
+            "animation": "ok-beam-wave var(--ok-beam-speed) var(--ok-ease-out) both"
           },
           ".ok-beam[data-finish=\"fall\"]::before": {
             "background": "linear-gradient(transparent, var(--ok-beam-2), transparent)",
@@ -1252,10 +1252,10 @@
             "inset-inline": "0",
             "inset-block-start": "0",
             "pointer-events": "none",
-            "animation": "ok-reveal var(--ok-skeleton-swap) ease-out reverse both"
+            "animation": "ok-reveal var(--ok-skeleton-swap) var(--ok-ease-out) reverse both"
           },
           "& > [data-slot=\"skeleton-region-content\"][data-entering]": {
-            "animation": "ok-reveal var(--ok-skeleton-swap) ease-out both"
+            "animation": "ok-reveal var(--ok-skeleton-swap) var(--ok-ease-out) both"
           },
           "& > [data-slot=\"skeleton-region-placeholder\"][data-delayed]": {
             "animation": "ok-reveal 1ms linear var(--ok-skeleton-delay) both"

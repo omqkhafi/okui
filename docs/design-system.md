@@ -124,15 +124,58 @@ A `bare` text field (an Input, a Textarea, an Input group and the fields built t
 
 ## Motion
 
-Durations and easings are tokens, and a class reads them: `duration-(--ok-dur-hover) ease-(--ok-ease-out)`.
+One motion system: five base durations, three curves, and use-names that point at a base. A class reads a use-name and a curve: `duration-(--ok-dur-hover) ease-(--ok-ease-out)`. Shipped code writes no millisecond, no `duration-200`, no `ease-out`, `ease-in` or `ease-in-out` of Tailwind (a different, gentler curve than ours) and no `cubic-bezier()` in a class; `ease-linear` is for constant motion only (the fill of a hold, a timer, a marquee).
 
-| Group  | Tokens                                                                                                                                                                                                                                                               |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Base   | `--ok-dur-instant` 80ms, `-fast` 150ms, `-base` 200ms, `-slow` 300ms, `-slower` 500ms                                                                                                                                                                                |
-| By use | `--ok-dur-press` 120, `-hover` 150, `-popover` 180, `-menu` 200, `-modal` 300, `-ripple` 800, `-swap-in` 180, `-swap-out` 120, `-shake` 450, `-draw` 350, `-nudge` 200, `-switch` 200, `-check` 200, `-flash` 300, `-morph` 280, `-morph-out` 100, `-morph-delay` 30 |
-| Easing | `--ok-ease-out` `cubic-bezier(0.16, 1, 0.3, 1)`, `--ok-ease-in-out` `cubic-bezier(0.77, 0, 0.175, 1)`, `--ok-ease-drawer` `cubic-bezier(0.32, 0.72, 0, 1)`                                                                                                           |
+**The bases.** The only milliseconds a transition is measured in.
 
-`lib/motion.ts` mirrors the durations for JavaScript motion, and `tests/unit/tokens.test.ts` holds the two equal. Under reduced motion the durations collapse and only a fade is left.
+| Base               | ms  | What it is                                                         |
+| ------------------ | --- | ------------------------------------------------------------------ |
+| `--ok-dur-instant` | 80  | A press: felt as part of the touch.                                |
+| `--ok-dur-fast`    | 150 | A response: hover, a small popup, content leaving.                 |
+| `--ok-dur-base`    | 200 | A small surface or content arriving in place.                      |
+| `--ok-dur-slow`    | 300 | A surface that fills part of the screen. The longest transition.   |
+| `--ok-dur-slower`  | 500 | Reserved for a move of the whole screen. No use-name points at it. |
+
+**The use-names.** Each one points at a base in `foundation.css` (`--ok-dur-hover: var(--ok-dur-fast)`), and `lib/motion.ts` builds `DURATION_MS` from `DURATION_BASE_MS` the same way. An exit is never longer than its enter.
+
+| Use-name               | Base                | ms  | When to use it                                                                                   |
+| ---------------------- | ------------------- | --- | ------------------------------------------------------------------------------------------------ |
+| `--ok-dur-press`       | `instant`           | 80  | The press scale of `ok-press`, a switch thumb's width, a press in Inline Edit.                   |
+| `--ok-dur-hover`       | `fast`              | 150 | Colors and edges on hover and focus, the turn of a chevron.                                      |
+| `--ok-dur-popover`     | `fast`              | 150 | A popup that opens from its trigger: Tooltip, Popover, the Select list. Its exit is 65% of this. |
+| `--ok-dur-menu`        | `base`              | 200 | Menu and its submenus, accordion and tree indicators, Alert and Announcement Bar closing.        |
+| `--ok-dur-modal`       | `slow`              | 300 | Dialog and its dim, Toast, the height of a Skeleton Region, Timeline and Waterfall.              |
+| `--ok-dur-swap-in`     | `base`              | 200 | New content arriving in place: a label, a message, a Carousel's controls, `ok-rise`.             |
+| `--ok-dur-swap-out`    | `fast`              | 150 | The same content leaving.                                                                        |
+| `--ok-dur-switch`      | `base`              | 200 | The track color of a Switch.                                                                     |
+| `--ok-dur-nudge`       | `base`              | 200 | The light shake of a press that is blocked.                                                      |
+| `--ok-dur-check`       | `base`              | 200 | The mark of a Checkbox drawing itself.                                                           |
+| `--ok-dur-flash`       | `slow`              | 300 | The wash of `ok-flash` that confirms a result.                                                   |
+| `--ok-dur-morph`       | `slow`              | 300 | A surface growing into its next face. Shrinking takes `base`.                                    |
+| `--ok-dur-morph-out`   | `instant`           | 80  | The content of a morph that is leaving.                                                          |
+| `--ok-dur-morph-delay` | `--ok-stagger-step` | 30  | How long the content that arrives waits for its frame. Equal to the stagger step by definition.  |
+
+**The named exceptions.** Effects that are not a transition between two states, so no base fits them. Each keeps a length of its own, declared once in `foundation.css` and in `DURATION_MS`, and the tests list them so a new one cannot slip in.
+
+| Use-name          | ms  | Why it is not a base                                               |
+| ----------------- | --- | ------------------------------------------------------------------ |
+| `--ok-dur-ripple` | 800 | The fade of a ripple that spreads over the whole control.          |
+| `--ok-dur-shake`  | 450 | A decaying oscillation of an invalid control, tuned to its cycles. |
+| `--ok-dur-draw`   | 350 | A stroke tracing its path, and a bar growing to its width.         |
+
+**The curves.**
+
+| Curve              | Value                             | What it is for                                                                                                              |
+| ------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `--ok-ease-out`    | `cubic-bezier(0.16, 1, 0.3, 1)`   | The default, for enters and exits alike: starts fast and settles slowly, so the answer is immediate and the arrival gentle. |
+| `--ok-ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Something that moves from one place on screen to another and is visible the whole trip.                                     |
+| `--ok-ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)`  | A sheet or drawer that follows a hand and is released at speed.                                                             |
+
+Not transitions, and so outside the three curves: the ambient loops (shimmer, pulse, beam, loader) keep the CSS `ease-in-out`, whose sine-like turn reads as breathing where `--ok-ease-in-out` holds still for most of a cycle; `ease-linear` is for constant motion, each use listed in `scale.test.ts` with its reason. The only other curve in a class is the overshoot of a stepped Slider thumb's bar, also listed there.
+
+**Reduced motion.** One block in `foundation.css` sets every base and every use-name to `1ms !important` (and the stagger step to `0ms`); `tokens.test.ts` fails when a `--ok-dur-*` token is missing from it. A meaningful fade keeps its own length: `--ok-popup-fade` (100ms) for popups and `--ok-skeleton-swap` (240ms) for a Skeleton Region. Both are deliberately not `--ok-dur-*` tokens. `motion-reduce:duration-0` in a class stays.
+
+`lib/motion.ts` mirrors the durations for JavaScript motion, and `tests/unit/tokens.test.ts` holds the two equal, resolving each use-name to the base it points at.
 
 ## Stacking order (z-index)
 
@@ -271,7 +314,7 @@ These are the rules of the system. A reviewer cites them by number.
 6. Raised = `shadow-md`, floating = `shadow-lg`, modal = `shadow-xl`. No other shadow on a component.
 7. Hover and press are overlays (`ok-hover`), press deeper than hover. Never change the fill color itself on hover.
 8. Disabled = `--ok-disabled-opacity`. Never 40 or 60.
-9. Motion through `--ok-dur-*` and `--ok-ease-*`. No `duration-200` or `ease-out`.
+9. Motion through `--ok-dur-*` and `--ok-ease-*`. No `duration-200`, `ease-out`, `ease-in`, `ease-in-out` or `cubic-bezier()` in a class, and no use-name with a length of its own except the named exceptions.
 10. z-index through `--ok-z-*`.
 11. Nested radius through `rounded-inner`. No hand-written `calc(radius - pad)`.
 12. Text through the type scale; Arabic leading comes with `ok-text`. No `text-[13px]` or `leading-[1.4]`.
@@ -299,12 +342,12 @@ Four ratchet tests read every shipped TypeScript file (`registry/okui/**/*.ts{,x
 - an entry whose file now has fewer than it lists fails until the count is lowered, so the list can only shrink;
 - an entry names an existing file, once, with a reason.
 
-| Test                                  | Rules held                                                                                                                                                                                                                       |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/unit/arbitrary-values.test.ts` | 1. Bracket values in class strings, by kind: `component-var`, `css-property`, `size`, `shape`, `color`, `type`, `content`.                                                                                                       |
-| `tests/unit/scale.test.ts`            | 2 (raw `h-6` to `h-12`), 6 (a shadow other than `md`, `lg`, `xl`), 8 (`opacity-40`, `-60`), 9 (`duration-*`, `ease-out`, `ease-in-out`), 10 (raw `z-*`), 11 (`rounded`, `-sm`, `-md`, `-lg`), 12 (`text-[...]`, `leading-[...]`) |
-| `tests/unit/token-coverage.test.ts`   | 13 in part: every `var(--ok-*)` read is declared in a style file or by the same file, and every foundation token is read or listed as public API or unused.                                                                      |
-| `tests/unit/component-tokens.test.ts` | 13 in part: a var a component sets starts with a registered component name (the table `COMPONENTS` in the test).                                                                                                                 |
+| Test                                  | Rules held                                                                                                                                                                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/unit/arbitrary-values.test.ts` | 1. Bracket values in class strings, by kind: `component-var`, `css-property`, `size`, `shape`, `color`, `type`, `content`.                                                                                                                                 |
+| `tests/unit/scale.test.ts`            | 2 (raw `h-6` to `h-12`), 6 (a shadow other than `md`, `lg`, `xl`), 8 (`opacity-40`, `-60`), 9 (`duration-*`, `ease-out`, `ease-in`, `ease-in-out`, `ease-linear`), 10 (raw `z-*`), 11 (`rounded`, `-sm`, `-md`, `-lg`), 12 (`text-[...]`, `leading-[...]`) |
+| `tests/unit/token-coverage.test.ts`   | 13 in part: every `var(--ok-*)` read is declared in a style file or by the same file, and every foundation token is read or listed as public API or unused.                                                                                                |
+| `tests/unit/component-tokens.test.ts` | 13 in part: a var a component sets starts with a registered component name (the table `COMPONENTS` in the test).                                                                                                                                           |
 
 Rule 14 is held in part: `tests/unit/shipped.test.ts` holds logical CSS, `messages.test.tsx` holds that `ar` and `en` have the same keys, and `icon-modules.test.ts` holds that the icon modules are generated. The agent-operability rules of `AGENTS.md` are held by `tests/unit/agent-contract.test.ts`.
 

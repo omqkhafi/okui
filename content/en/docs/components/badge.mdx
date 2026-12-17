@@ -180,7 +180,7 @@ A role is a short label at the end of a row, and an invitation that is still ope
 
 `motion` is not in a static badge. `badge.tsx` imports the animated content only when a badge has `animated`, and until it arrives the content is shown as it is. A page of static badges downloads none of it.
 
-- The old content leaves in 120 ms, blurred and moving up, and is hidden from assistive technology at once. The new content arrives in 180 ms. The width moves on the spring of Button's result states.
+- The old content leaves in 150 ms, blurred and moving up, and is hidden from assistive technology at once. The new content arrives in 200 ms. The width moves on the spring of Button's result states.
 - The announcement is a separate polite region, set once for each change of `contentKey` and cleared a second later. A change back to the previous status is still said, and a rerender with the same key says nothing. A static badge has no live region.
 - Under reduced motion the content is swapped in place and the width is set at once. It is still announced: reduced motion is about movement, not about what a screen reader says. The spinner slows down and keeps turning.
 - It has been tested as a live region. A test with real screen readers is still to do.

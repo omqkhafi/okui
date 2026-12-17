@@ -1,18 +1,27 @@
 // SPDX-License-Identifier: Apache-2.0
-import { DURATION_MS, EASE_OUT, STAGGER_MAX_MS, STAGGER_STEP_MS } from "@/lib/okui/motion";
+import {
+  DURATION_BASE_MS,
+  DURATION_MS,
+  EASE_OUT,
+  STAGGER_MAX_MS,
+  STAGGER_STEP_MS,
+} from "@/lib/okui/motion";
 
 /**
  * The dictionary of micro interactions: the small answers an interface gives to what a person just
  * did, each with one name, one duration, one curve, and one way to turn it on. A component says
- * "this control has a `press`" and not "scale it to 0.97 over 120 ms", so every control that has one
+ * "this control has a `press`" and not "scale it to 0.97 over 80 ms", so every control that has one
  * feels the same, and a change to a token retimes all of them.
  *
  * The page for it is Foundation, Reactions. This file is the data behind that page and
  * behind the tests, so what is written there is what ships.
  */
 
-/** A response has to be felt as instant: it is within this range. */
-export const MICRO_RANGE_MS = { min: 100, max: 300 } as const;
+/** A response has to be felt as instant: it is within this range, the instant base to the slow one. */
+export const MICRO_RANGE_MS = {
+  min: DURATION_BASE_MS.instant,
+  max: DURATION_BASE_MS.slow,
+} as const;
 
 export type MicroName =
   | "hover"

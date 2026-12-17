@@ -14,8 +14,10 @@ import {
   PRESS_SCALE_SURFACE,
   SPRING_PRESS,
   SPRING_SWAP,
+  STAGGER_STEP_MS,
 } from "../../registry/okui/lib/motion";
 import { readStyle } from "./helpers/files";
+import { pointsAt, resolveMs } from "./helpers/motion";
 
 const nodes = await readStyle("foundation.css");
 const layer = findRule(nodes, "@layer ok");
@@ -27,11 +29,7 @@ function bezier(value: string | undefined): number[] {
   return match[1].split(",").map(Number);
 }
 
-const ms = (name: string) => {
-  const value = tokens[`--ok-dur-${name}`] ?? "";
-  expect(value).toMatch(/^\d+ms$/);
-  return Number.parseInt(value, 10);
-};
+const ms = (name: string) => resolveMs(tokens, `--ok-dur-${name}`);
 
 describe("motion parity: CSS tokens equal motion.ts", () => {
   test("easings", () => {
@@ -49,6 +47,7 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("ripple")).toBe(DURATION_MS.ripple);
     expect(ms("swap-in")).toBe(DURATION_MS.swapIn);
     expect(ms("swap-out")).toBe(DURATION_MS.swapOut);
+    expect(ms("shake")).toBe(DURATION_MS.shake);
     expect(ms("draw")).toBe(DURATION_MS.draw);
     expect(ms("nudge")).toBe(DURATION_MS.nudge);
     expect(ms("switch")).toBe(DURATION_MS.switch);
@@ -57,6 +56,37 @@ describe("motion parity: CSS tokens equal motion.ts", () => {
     expect(ms("morph")).toBe(DURATION_MS.morph);
     expect(ms("morph-out")).toBe(DURATION_MS.morphOut);
     expect(ms("morph-delay")).toBe(DURATION_MS.morphDelay);
+  });
+
+  test("the named exceptions are the only use-names with a length of their own", () => {
+    const own = Object.keys(tokens)
+      .filter((name) => name.startsWith("--ok-dur-") && pointsAt(tokens, name) === undefined)
+      .sort();
+    expect(own).toEqual(
+      [
+        ...Object.keys(DURATION_BASE_MS).map((name) => `--ok-dur-${name}`),
+        "--ok-dur-ripple",
+        "--ok-dur-shake",
+        "--ok-dur-draw",
+      ].sort(),
+    );
+  });
+
+  test("a use-name points at a base, and the morph beat at the stagger step", () => {
+    const bases = Object.keys(DURATION_BASE_MS).map((name) => `--ok-dur-${name}`);
+    for (const name of Object.keys(tokens).filter((key) => key.startsWith("--ok-dur-"))) {
+      const target = pointsAt(tokens, name);
+      if (target === undefined) continue;
+      if (name === "--ok-dur-morph-delay") expect(target).toBe("--ok-stagger-step");
+      else expect(bases, name).toContain(target);
+    }
+    expect(ms("morph-delay")).toBe(STAGGER_STEP_MS);
+  });
+
+  test("an exit is never longer than its enter", () => {
+    expect(ms("swap-out")).toBeLessThan(ms("swap-in"));
+    expect(ms("morph-out")).toBeLessThan(ms("morph"));
+    expect(ms("press")).toBeLessThanOrEqual(ms("hover"));
   });
 
   test("every duration is exported in both milliseconds and seconds", () => {

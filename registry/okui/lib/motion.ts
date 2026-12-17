@@ -4,30 +4,8 @@ export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 export const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
 export const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
 
-export const DURATION_MS = {
-  press: 120,
-  hover: 150,
-  popover: 180,
-  menu: 200,
-  modal: 300,
-  ripple: 800,
-  swapIn: 180,
-  swapOut: 120,
-  shake: 450,
-  draw: 350,
-  nudge: 200,
-  switch: 200,
-  // The micro interaction dictionary and the morph: a mark that draws itself, the flash of a
-  // result, how long a surface takes to grow, how fast its content leaves, and how long the content
-  // waits for the frame (see lib/okui/micro.ts and lib/okui/morph.ts).
-  check: 200,
-  flash: 300,
-  morph: 280,
-  morphOut: 100,
-  morphDelay: 30,
-} as const;
-
-// The base durations (`--ok-dur-instant` to `--ok-dur-slower`) the use-names above are measured against.
+// The base durations (`--ok-dur-instant` to `--ok-dur-slower`): the only milliseconds a transition is
+// measured in. foundation.css declares the same five, and tests/unit/tokens.test.ts holds them equal.
 export const DURATION_BASE_MS = {
   instant: 80,
   fast: 150,
@@ -39,6 +17,34 @@ export const DURATION_BASE_MS = {
 // The beat between the members of a group that arrives together, and the longest a whole run may take.
 export const STAGGER_STEP_MS = 30;
 export const STAGGER_MAX_MS = 300;
+
+// Every use-name points at a base, as it does in foundation.css; an exit is never longer than its
+// enter. The three named exceptions are effects that are not a transition between two states: a
+// ripple spreads over the whole control, a shake is a decaying oscillation and a drawn mark traces
+// its path, so no base fits them.
+export const DURATION_MS = {
+  press: DURATION_BASE_MS.instant,
+  hover: DURATION_BASE_MS.fast,
+  popover: DURATION_BASE_MS.fast,
+  menu: DURATION_BASE_MS.base,
+  modal: DURATION_BASE_MS.slow,
+  swapIn: DURATION_BASE_MS.base,
+  swapOut: DURATION_BASE_MS.fast,
+  nudge: DURATION_BASE_MS.base,
+  switch: DURATION_BASE_MS.base,
+  // The micro interaction dictionary and the morph: a mark that draws itself, the flash of a
+  // result, how long a surface takes to grow, how fast its content leaves, and how long the content
+  // waits for the frame (see lib/okui/micro.ts and lib/okui/morph.ts).
+  check: DURATION_BASE_MS.base,
+  flash: DURATION_BASE_MS.slow,
+  morph: DURATION_BASE_MS.slow,
+  morphOut: DURATION_BASE_MS.instant,
+  morphDelay: STAGGER_STEP_MS,
+  // The named exceptions.
+  ripple: 800,
+  shake: 450,
+  draw: 350,
+} as const;
 
 export const DURATION = Object.fromEntries(
   Object.entries(DURATION_MS).map(([name, ms]) => [name, ms / 1000]),

@@ -102,7 +102,7 @@ function foldable(children: React.ReactNode, collapsed: boolean | undefined) {
       <span
         data-slot="float-button-label"
         data-collapsed={collapsed ? "" : undefined}
-        className="grid grid-cols-[1fr] transition-[grid-template-columns] duration-200 ease-(--ok-ease-out) data-collapsed:grid-cols-[0fr] motion-reduce:transition-none"
+        className="grid grid-cols-[1fr] transition-[grid-template-columns] duration-(--ok-dur-base) ease-(--ok-ease-out) data-collapsed:grid-cols-[0fr] motion-reduce:transition-none"
       >
         <span className="min-w-0 overflow-hidden">{child}</span>
       </span>
@@ -272,7 +272,7 @@ function Dial({
             className={cn(
               anchor === "viewport" ? "fixed" : "absolute",
               VEIL[layer],
-              "inset-0 bg-background/70 transition-opacity duration-200 not-data-open:pointer-events-none not-data-open:opacity-0 motion-reduce:duration-0",
+              "inset-0 bg-background/70 transition-opacity duration-(--ok-dur-base) ease-(--ok-ease-out) not-data-open:pointer-events-none not-data-open:opacity-0 motion-reduce:duration-0",
             )}
           />
         ) : null}
