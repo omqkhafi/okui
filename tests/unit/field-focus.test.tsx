@@ -25,6 +25,7 @@ import { DateInput, TimeInput } from "../../registry/okui/components/date-input"
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
 import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
+import { PromptInput, PromptInputTextarea } from "../../registry/okui/components/prompt-input";
 import { Menu, Menubar, MenuTrigger } from "../../registry/okui/components/menu";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { PhoneInput } from "../../registry/okui/components/phone-input";
@@ -209,6 +210,11 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   "Input type=time": (p) => <Input type="time" aria-label="x" {...p} />,
   "Input type=email": (p) => <Input type="email" aria-label="x" {...p} />,
   Textarea: (p) => <Textarea aria-label="x" {...p} />,
+  PromptInput: (p) => (
+    <PromptInput {...p}>
+      <PromptInputTextarea />
+    </PromptInput>
+  ),
   InputGroup: (p) => (
     <InputGroup {...p}>
       <InputGroupInput aria-label="x" />
@@ -242,6 +248,7 @@ const FLAT = new Set([
   "Input type=email",
   "Textarea",
   "InputGroup",
+  "PromptInput",
   "PhoneInput",
   "DateInput",
   "TimeInput",

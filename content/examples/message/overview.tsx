@@ -1,4 +1,3 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Markdown } from "@/components/okui/markdown";
 import { Message, MessageAvatar, MessageContent, MessageHeader } from "@/components/okui/message";
 
@@ -6,12 +5,9 @@ import { Message, MessageAvatar, MessageContent, MessageHeader } from "@/compone
 // whole width. Each takes the direction of its own text.
 export default function MessageOverviewExample() {
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>A conversation</CardTitle>
-        <CardDescription>Two turns, each named for a screen reader.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">Two turns, each named for a screen reader.</p>
+      <div className="flex flex-col gap-6">
         <Message from="user">
           <MessageContent>Why does my build fail on the total?</MessageContent>
         </Message>
@@ -28,7 +24,7 @@ export default function MessageOverviewExample() {
             </Markdown>
           </MessageContent>
         </Message>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

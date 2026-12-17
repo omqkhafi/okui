@@ -766,7 +766,7 @@ describe("the source", () => {
   });
 
   test("the countdown is written as a property, not as a render per frame", () => {
-    expect(source).toContain('"--ok-undo-remaining"');
+    expect(source).toContain('"--ok-undo-toast-remaining"');
     expect(source).toContain("requestAnimationFrame");
   });
 

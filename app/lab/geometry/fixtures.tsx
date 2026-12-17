@@ -20,12 +20,24 @@ import { NumberInput } from "@/components/okui/number-input";
 import { PasswordInput } from "@/components/okui/password-input";
 import { PhoneInput } from "@/components/okui/phone-input";
 import { Line, LineChart } from "@/components/okui/line-chart";
+import { Message, MessageContent } from "@/components/okui/message";
 import { Pagination } from "@/components/okui/pagination";
+import {
+  PromptInput,
+  PromptInputAction,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputTools,
+} from "@/components/okui/prompt-input";
+import { Card, CardContent } from "@/components/okui/card";
+import { Question } from "@/components/okui/question";
 import { ScrubInput } from "@/components/okui/scrub-input";
 import { Segmented } from "@/components/okui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { SplitButton } from "@/components/okui/split-button";
 import { TagInput } from "@/components/okui/tag-input";
+import { AttachmentIcon } from "@/lib/okui/icons/attachment";
 import { DownloadIcon } from "@/lib/okui/icons/download";
 import { SearchIcon } from "@/lib/okui/icons/search";
 
@@ -76,11 +88,23 @@ type SampleProps = {
   baseline?: boolean;
   /** Where a chip is in the box. The chip is as high as `--ok-chip-<size>` and sits in the middle of it. */
   chip?: string;
+  /** Takes a width of its own, for a field that fills its container. */
+  wide?: boolean;
   children: ReactNode;
 };
 
 // The measuring script reads these attributes, so what a sample expects is written once, here.
-function Sample({ component, size, lang, token, box, baseline, chip, children }: SampleProps) {
+function Sample({
+  component,
+  size,
+  lang,
+  token,
+  box,
+  baseline,
+  chip,
+  wide,
+  children,
+}: SampleProps) {
   return (
     <div
       lang={lang}
@@ -93,7 +117,7 @@ function Sample({ component, size, lang, token, box, baseline, chip, children }:
       data-chip={chip}
       data-chip-token={chip ? token.replace("--ok-control-", "--ok-chip-") : undefined}
       data-baseline={baseline ? "" : undefined}
-      className="flex"
+      className={wide ? "flex w-96 max-w-full" : "flex"}
     >
       {children}
     </div>
@@ -307,6 +331,35 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
           <ExpandingSearch label={name(words.label)} size={size.field} />
         </Sample>
       </div>
+
+      {/* A prompt input is measured by its send button, the one primary control in it: it is an icon
+          Button of the field's own rung. The box and the words around it are the field's, checked
+          by the unit tests. */}
+      <div className="flex flex-wrap items-start gap-3">
+        {(["soft", "bare"] as const).map((variant) => (
+          <Sample
+            key={variant}
+            component={variant === "soft" ? "prompt-input" : "prompt-input-bare"}
+            size={size.name}
+            lang={lang}
+            token={token}
+            box="button[data-status]"
+            wide
+          >
+            <PromptInput size={size.field} variant={variant} onSubmit={() => {}}>
+              <PromptInputTextarea aria-label={name("Message")} placeholder={words.value} />
+              <PromptInputFooter>
+                <PromptInputTools>
+                  <PromptInputAction label={name("Attach")}>
+                    <Icon icon={AttachmentIcon} />
+                  </PromptInputAction>
+                </PromptInputTools>
+                <PromptInputSubmit />
+              </PromptInputFooter>
+            </PromptInput>
+          </Sample>
+        ))}
+      </div>
     </>
   );
 }
@@ -449,6 +502,43 @@ function ChartFrame() {
   );
 }
 
+// A message pair and a question, for the spec that reads their fills and shadows. Not measured
+// against a ladder: a turn has no height of its own. The question sits in a card, so it is bare.
+function Conversation({ lang }: { lang: Lang }) {
+  const words = WORDS[lang];
+  return (
+    <div
+      lang={lang}
+      data-conversation={lang}
+      className="flex max-w-lg flex-col gap-4"
+      aria-label="Conversation"
+    >
+      <div data-conversation-pair className="flex flex-col gap-4">
+        <Message from="user">
+          <MessageContent>{words.value}</MessageContent>
+        </Message>
+        <Message from="assistant">
+          <MessageContent>{words.option}</MessageContent>
+        </Message>
+      </div>
+      <Card>
+        <CardContent data-conversation-question>
+          <Question
+            variant="bare"
+            title={words.value}
+            options={[
+              { value: "one", label: words.tag },
+              { value: "two", label: words.label },
+            ]}
+            state="asking"
+            onSubmit={() => {}}
+          />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 // Every size of every control that takes one, side by side, in English and in Arabic. This is a lab
 // page: the geometry spec reads it in light and dark, left to right and right to left, and the
 // measured numbers are the review. Change the color mode and the direction in Preview settings.
@@ -482,6 +572,10 @@ export function Fixtures() {
           <div className="flex flex-col gap-3">
             <h3 className="text-sm text-muted-foreground">List rows</h3>
             <Rows lang={lang} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-sm text-muted-foreground">Messages and a question</h3>
+            <Conversation lang={lang} />
           </div>
         </section>
       ))}

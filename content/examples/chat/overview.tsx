@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { AttachmentFile, Attachments } from "@/components/okui/attachment";
 import { Button } from "@/components/okui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
 import { Markdown } from "@/components/okui/markdown";
 import {
@@ -128,14 +127,11 @@ export default function ChatExample() {
   const busy = status === "submitted" || status === "streaming";
 
   return (
-    <Card className="w-full max-w-2xl">
-      <CardHeader>
-        <CardTitle>Chat</CardTitle>
-        <CardDescription>
-          Ask something, send a file, stop the reply, or type “error” to see a failure.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 w-full max-w-2xl">
+      <p className="text-sm text-muted-foreground">
+        Ask something, send a file, stop the reply, or type “error” to see a failure.
+      </p>
+      <div className="flex flex-col gap-4">
         <MessageScroller className="h-96" label="Conversation" busy={busy}>
           {turns.map((turn) => (
             <MessageScrollerItem key={turn.id} id={turn.id} anchor={turn.from === "user"}>
@@ -244,7 +240,7 @@ export default function ChatExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

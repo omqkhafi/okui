@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
 import {
   PromptInput,
@@ -37,12 +36,9 @@ export default function PromptInputOverviewExample() {
   }
 
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>Ask</CardTitle>
-        <CardDescription>Send a message, then stop the reply.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">Send a message, then stop the reply.</p>
+      <div className="flex flex-col gap-3">
         <PromptInput status={status} onSubmit={send} onStop={stop}>
           <PromptInputTextarea placeholder="Ask anything" />
           <PromptInputFooter>
@@ -54,7 +50,7 @@ export default function PromptInputOverviewExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

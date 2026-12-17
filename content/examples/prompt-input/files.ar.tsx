@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { AttachmentFile, Attachments } from "@/components/okui/attachment";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/okui/card";
 import {
   PromptInput,
   PromptInputFooter,
@@ -19,12 +18,9 @@ export default function PromptInputFilesExample() {
   const [files, setFiles] = useState<File[]>([]);
 
   return (
-    <Card className="w-full max-w-lg">
-      <CardHeader>
-        <CardTitle>الملفات</CardTitle>
-        <CardDescription>الصق صورة أو أسقط ملفات على الحقل.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 w-full max-w-lg">
+      <p className="text-sm text-muted-foreground">الصق صورة أو أسقط ملفات على الحقل.</p>
+      <div className="flex flex-col gap-3">
         <PromptInput
           allowEmpty={files.length > 0}
           onFiles={(added) => setFiles((all) => [...all, ...added])}
@@ -54,7 +50,7 @@ export default function PromptInputFilesExample() {
             <PromptInputSubmit />
           </PromptInputFooter>
         </PromptInput>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

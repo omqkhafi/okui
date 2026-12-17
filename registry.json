@@ -74,6 +74,11 @@
           "target": "hooks/okui/use-field-look.tsx"
         },
         {
+          "path": "registry/okui/hooks/use-field-size.tsx",
+          "type": "registry:hook",
+          "target": "hooks/okui/use-field-size.tsx"
+        },
+        {
           "path": "registry/okui/lib/control.ts",
           "type": "registry:lib",
           "target": "lib/okui/control.ts"
@@ -334,6 +339,9 @@
             "--ok-popup-exit-ratio": "0.65",
             "--ok-popup-fade": "100ms",
             "--ok-popup-max-width": "calc(100vw - 1rem)",
+            "--ok-toast-width": "min(24rem, calc(100vw - var(--ok-space-inset-xl)))",
+            "--ok-toast-slide": "100%",
+            "--ok-toast-swipe": "120%",
             "--ok-dir": "1",
             "--ok-shadow-ink-fallback": "oklch(0.21 0.015 260)",
             "--ok-shadow-k": "1",

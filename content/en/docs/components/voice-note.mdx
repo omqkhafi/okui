@@ -102,7 +102,20 @@ It takes the props of `div`, and these.
 | `onDiscard`         | `(details: { duration }) => void`                               | none      | Called on the trash button and the Escape key, with the length in seconds.                           |
 | `disabled`          | `boolean`                                                       | `false`   | Stops a new recording from starting.                                                                 |
 | `numerals`          | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `"latin"` | The digits of the timer.                                                                             |
+| `size`              | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                 | `"lg"`    | The rung of the bar. The mic is a Button of it, and discard and send two rungs below.                |
 | `labels`            | `{ record?; recording?; discard?; send? }`                      | none      | Your own words for the four names.                                                                   |
+
+</PropsTable>
+
+### Tokens {/* #api-tokens */}
+
+The component sets these; the parts read them. Set one with a class on the root.
+
+<PropsTable>
+
+| Token                 | Set by | Description                                               |
+| --------------------- | ------ | --------------------------------------------------------- |
+| `--ok-voice-note-bar` | `size` | The height of the waveform, a step of the control ladder. |
 
 </PropsTable>
 

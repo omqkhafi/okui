@@ -209,6 +209,19 @@ export function controlSize(size: ControlSize) {
   return CONTROL_SIZE[size];
 }
 
+/**
+ * The `size` a Button takes for each rung of the ladder: the one with text, and the square one with
+ * an icon alone. A part built on a Button reads its rung's pair here, so the two never drift.
+ */
+export const BUTTON_SIZE = {
+  xs: { text: "xs", icon: "icon-xs" },
+  sm: { text: "sm", icon: "icon-sm" },
+  md: { text: "default", icon: "icon" },
+  lg: { text: "lg", icon: "icon-lg" },
+  xl: { text: "xl", icon: "icon-xl" },
+  "2xl": { text: "2xl", icon: "icon-2xl" },
+} as const satisfies Record<ControlSize, { text: string; icon: string }>;
+
 const LADDER: readonly ControlSize[] = ["xs", "sm", "md", "lg", "xl", "2xl"];
 
 /** The control size of a field's `size` prop, where `default` is `md`. */

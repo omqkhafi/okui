@@ -3,8 +3,8 @@
 import { Button } from "@/components/okui/button";
 import { Toaster, useToaster } from "@/components/okui/toast";
 
-// `variant="tinted"` lays a little of the type's color over the surface. The text keeps its own
-// color, so it is as readable as on the plain one.
+// `variant="tinted"` lays the wash step of the status recipe over the surface, as an Alert does. The
+// text keeps its own color, and the type is told by the icon.
 export default function ToastTintedExample() {
   const toast = useToaster();
 
