@@ -41,8 +41,8 @@ describe("Message", () => {
     );
     expect(user).toContain("items-end");
     expect(user).toContain('dir="auto"');
-    expect(user).toContain("max-w-[80%]");
-    expect(user).toContain("bg-muted");
+    expect(user).toContain("max-w-4/5");
+    expect(user).toContain("bg-(--ok-fill-2)");
   });
 
   test("a reply is flat and takes the whole width", () => {
@@ -53,8 +53,8 @@ describe("Message", () => {
     );
     expect(reply).toContain("items-stretch");
     expect(reply).toContain("w-full");
-    expect(reply).not.toContain("bg-muted");
-    expect(reply).not.toContain("max-w-[80%]");
+    expect(reply).not.toContain("bg-(--ok-fill-2)");
+    expect(reply).not.toContain("max-w-4/5");
   });
 
   test("uses logical classes only", () => {

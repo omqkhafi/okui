@@ -34,6 +34,12 @@ import { cn } from "@/lib/utils";
 //  7. Scrolling never renders React: the work is on the element, and a state changes only when the
 //     jump button must show or hide. Items far from the end skip layout until they are near.
 //  8. It is a `log`, busy while a reply arrives, reachable by keyboard.
+//
+// Flat: nothing in it draws a shadow, the button back to the latest included (a secondary Button on the
+// control ladder, one rung of `icon-sm`).
+//
+// Component tokens (rule 13):
+//   --ok-message-scroller-gap   the space between turns, set from the `gap` prop
 
 const THRESHOLD = 24;
 
@@ -348,7 +354,7 @@ function MessageScroller({
     <div
       data-slot="message-scroller"
       className={cn("relative min-h-0", className)}
-      style={{ ...style, "--ok-scroller-gap": gap } as React.CSSProperties}
+      style={{ ...style, "--ok-message-scroller-gap": gap } as React.CSSProperties}
       {...props}
     >
       <ScrollArea
@@ -372,14 +378,13 @@ function MessageScroller({
           data-slot="message-scroller-jump"
           data-visible={away ? "" : undefined}
           inert={!away}
-          className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center opacity-0 transition-opacity data-visible:pointer-events-auto data-visible:opacity-100 motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center opacity-0 transition-opacity duration-(--ok-dur-hover) ease-(--ok-ease-out) data-visible:pointer-events-auto data-visible:opacity-100 motion-reduce:transition-none"
         >
           <Button
             variant="secondary"
             size="icon-sm"
             agentConfirm={false}
             aria-label={messages.messageScroller.jumpToLatest}
-            className="shadow-md"
             onClick={() => handle.scrollToEnd()}
           >
             <Icon icon={ChevronDownIcon} />
@@ -408,7 +413,7 @@ function MessageScrollerItem({ anchor, className, ...props }: MessageScrollerIte
       data-slot="message-scroller-item"
       data-anchor={anchor ? "" : undefined}
       className={cn(
-        "not-first:mt-(--ok-scroller-gap) nth-last-[n+5]:[contain-intrinsic-size:auto_8rem] nth-last-[n+5]:[content-visibility:auto]",
+        "not-first:mt-(--ok-message-scroller-gap) nth-last-[n+5]:[contain-intrinsic-size:auto_8rem] nth-last-[n+5]:[content-visibility:auto]",
         className,
       )}
       {...props}

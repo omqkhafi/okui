@@ -7,6 +7,7 @@ import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
+import { BUTTON_SIZE, controlBelow, controlSize, type ControlSize } from "@/lib/okui/control";
 import { AlertCircleIcon } from "@/lib/okui/icons/alert-circle";
 import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
 import { CircleDashedIcon } from "@/lib/okui/icons/circle-dashed";
@@ -14,11 +15,21 @@ import { MessageDotsIcon } from "@/lib/okui/icons/message-dots";
 import { PauseIcon } from "@/lib/okui/icons/pause";
 import { PlayIcon } from "@/lib/okui/icons/play";
 import { StopIcon } from "@/lib/okui/icons/stop";
+import { TONE, type Tone } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // One pill that says what an agent is doing and whose move it is: the phase, a line about the work,
 // how long it has run, what it has cost, and the way to stop or resume it. It draws a status and
 // nothing else. The agent, the clock of the run and the price are yours; it reads them.
+//
+// Flat, and a control of the ladder: the pill is as high as the rung `size` says and takes its side
+// padding, gap, icon and text from it, with the control radius. What it says about the run is one
+// recipe of `lib/tone.ts`: a soft fill (one step) with the ink of the tone of the phase, `neutral` while
+// it works, `info` when it needs you, `success` when it is done and `destructive` on an error. The
+// stop and resume buttons are ghost icon Buttons two rungs below the pill. No border, no shadow.
+//
+// Component tokens (rule 13):
+//   --ok-agent-status-icon   the box of the phase icon, the icon size of the rung
 
 type AgentPhase = "idle" | "thinking" | "working" | "waiting" | "paused" | "done" | "error";
 type AgentTurn = "agent" | "you";
@@ -51,18 +62,30 @@ type AgentStatusProps = Omit<React.ComponentProps<"div">, "children"> & {
   onStop?: () => void;
   /** Shows a resume button while it is `paused`. */
   onResume?: () => void;
-  /** `sm` is a quieter, smaller pill. */
-  size?: "sm" | "default";
+  /** The rung of the control ladder the pill is drawn at, from `xs` to `2xl`. Default `md`. */
+  size?: ControlSize;
 };
 
-const TONE: Record<AgentPhase, string> = {
-  idle: "text-muted-foreground",
-  thinking: "text-foreground",
-  working: "text-foreground",
-  waiting: "text-foreground",
-  paused: "text-muted-foreground",
-  done: "text-foreground",
-  error: "text-destructive",
+// The tone of each phase. `idle` and `paused` are neutral with muted ink: nothing is happening.
+const PHASE_TONE: Record<AgentPhase, Tone> = {
+  idle: "neutral",
+  thinking: "neutral",
+  working: "neutral",
+  waiting: "info",
+  paused: "neutral",
+  done: "success",
+  error: "destructive",
+};
+const QUIET: readonly AgentPhase[] = ["idle", "paused"];
+
+// The box of the phase icon at each rung, written in full so Tailwind finds each class.
+const ICON: Record<ControlSize, string> = {
+  xs: "[--ok-agent-status-icon:var(--ok-control-xs-icon)]",
+  sm: "[--ok-agent-status-icon:var(--ok-control-sm-icon)]",
+  md: "[--ok-agent-status-icon:var(--ok-control-md-icon)]",
+  lg: "[--ok-agent-status-icon:var(--ok-control-lg-icon)]",
+  xl: "[--ok-agent-status-icon:var(--ok-control-xl-icon)]",
+  "2xl": "[--ok-agent-status-icon:var(--ok-control-2xl-icon)]",
 };
 
 const toMs = (value: Date | number | undefined) =>
@@ -95,7 +118,10 @@ function formatCost(value: number, currency: string, locale: string): string {
 function PhaseIcon({ phase }: { phase: AgentPhase }) {
   if (phase === "thinking" || phase === "working") {
     return (
-      <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
+      <span
+        aria-hidden
+        className="flex size-(--ok-agent-status-icon) shrink-0 items-center justify-center"
+      >
         <Loader aria-hidden size="sm" />
       </span>
     );
@@ -107,7 +133,7 @@ function PhaseIcon({ phase }: { phase: AgentPhase }) {
     done: CheckCircleIcon,
     error: AlertCircleIcon,
   }[phase];
-  return <Icon icon={icon} aria-hidden className="size-4 shrink-0" />;
+  return <Icon icon={icon} aria-hidden className="size-(--ok-agent-status-icon) shrink-0" />;
 }
 
 /**
@@ -128,7 +154,7 @@ function AgentStatus({
   tokens,
   onStop,
   onResume,
-  size = "default",
+  size = "md",
   className,
   ...props
 }: AgentStatusProps) {
@@ -163,18 +189,26 @@ function AgentStatus({
     (phase === "done" || phase === "error") && seconds !== undefined
       ? copy.tookSeconds(Math.round(seconds))
       : undefined;
-  const small = size === "sm";
+  const bundle = controlSize(size);
+  const part = BUTTON_SIZE[controlBelow(size)].icon;
+  const action = running && onStop ? "stop" : phase === "paused" && onResume ? "resume" : undefined;
   return (
     <div
       data-slot="agent-status"
       data-phase={phase}
       data-turn={showMove ? move : undefined}
       data-budget={budgetState}
+      data-action={action}
       role="status"
       className={cn(
-        "ok-text inline-flex max-w-full min-w-0 items-center gap-2 rounded-full bg-secondary text-sm",
-        small ? "min-h-6 px-2.5 py-0.5 text-xs" : "min-h-8 px-3 py-1",
-        TONE[phase],
+        "ok-text inline-flex max-w-full min-w-0 items-center rounded-(--ok-radius-control) data-action:pe-(--ok-space-stack-xs)",
+        bundle.height,
+        bundle.px,
+        bundle.gap,
+        bundle.text,
+        ICON[size],
+        TONE[PHASE_TONE[phase]].soft,
+        QUIET.includes(phase) && "text-muted-foreground",
         className,
       )}
       {...props}
@@ -195,7 +229,7 @@ function AgentStatus({
         </span>
       ) : null}
       {showMove ? (
-        <span aria-hidden className="shrink-0 text-xs text-muted-foreground">
+        <span aria-hidden className="shrink-0 text-muted-foreground">
           {copy.turn[move]}
         </span>
       ) : null}
@@ -214,8 +248,8 @@ function AgentStatus({
           aria-hidden
           className={cn(
             "shrink-0 tabular-nums text-muted-foreground",
-            budgetState === "near" && "text-warning",
-            budgetState === "over" && "text-destructive",
+            budgetState === "near" && TONE.warning.ink,
+            budgetState === "over" && TONE.destructive.ink,
           )}
         >
           <bdi dir="ltr">
@@ -225,30 +259,28 @@ function AgentStatus({
           </bdi>
         </span>
       ) : null}
-      {running && onStop ? (
+      {action === "stop" ? (
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size={part}
           agentConfirm={false}
-          className="-me-1.5 size-6 rounded-full"
           aria-label={copy.stop}
           onClick={onStop}
         >
-          <Icon icon={StopIcon} aria-hidden className="size-3.5" />
+          <Icon icon={StopIcon} aria-hidden />
         </Button>
       ) : null}
-      {phase === "paused" && onResume ? (
+      {action === "resume" ? (
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size={part}
           agentConfirm={false}
-          className="-me-1.5 size-6 rounded-full"
           aria-label={copy.resume}
           onClick={onResume}
         >
-          <Icon icon={PlayIcon} aria-hidden className="size-3.5" />
+          <Icon icon={PlayIcon} aria-hidden />
         </Button>
       ) : null}
     </div>

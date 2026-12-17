@@ -16,6 +16,7 @@ import { CheckIcon } from "@/lib/okui/icons/check";
 import { HelpCircleIcon } from "@/lib/okui/icons/help-circle";
 import { ShieldCheckIcon } from "@/lib/okui/icons/shield-check";
 import { UndoIcon } from "@/lib/okui/icons/undo";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // A question the model asks a person in the middle of its work, with choices to pick from and, if
@@ -26,6 +27,13 @@ import { cn } from "@/lib/utils";
 // It also covers a decision that is not a yes or a no: each choice can carry a risk and a
 // recommendation, `instant` makes a press (or its number key) the answer, and the line that keeps
 // the answer can offer Undo for a few seconds.
+//
+// Flat, and by where it sits (layer rules 4 to 6 of docs/design-system.md): on the page it is `soft`,
+// one panel of a fill step; inside a card, a popover or any surface it is `bare`, with no panel at all,
+// so the choices sit straight on that surface and nothing is a box in a box in a box. A choice is a
+// mark first, a filled radio dot or a check at 3:1 or more; the row then steps one fill deeper and sets
+// its label at weight 500. It never turns into an inverted block. A risk is said in words and drawn in
+// the ink of its tone, never by color alone.
 
 /** How risky a choice is. Said in words and drawn with an icon, never by color alone. */
 type QuestionRisk = "low" | "medium" | "high";
@@ -96,8 +104,8 @@ type QuestionProps = Omit<React.ComponentProps<"div">, "title" | "children" | "o
 const RISK_ICON = { low: ShieldCheckIcon, medium: AlertIcon, high: AlertCircleIcon } as const;
 const RISK_TONE = {
   low: "text-muted-foreground",
-  medium: "text-warning",
-  high: "text-destructive",
+  medium: TONE.warning.ink,
+  high: TONE.destructive.ink,
 } as const;
 const RISK_RANK = { low: 1, medium: 2, high: 3 } as const;
 
@@ -255,7 +263,7 @@ function Question({
               size="sm"
               agentConfirm={false}
               disabled={disabled}
-              className="-my-1 h-7"
+              className="-my-1"
               onClick={() => {
                 setAnnounce(copy.undone);
                 onUndo?.(answer ?? { values: [] });
@@ -303,7 +311,7 @@ function Question({
           aria-keyshortcuts={index < 9 ? String(index + 1) : undefined}
           data-agent-confirm={messages.confirmByPerson}
           data-recommended={option.recommended ? "" : undefined}
-          className="h-auto min-h-9 w-full min-w-0 justify-start gap-3 py-2 text-start font-normal *:data-[slot=button-content]:w-full *:data-[slot=button-content]:justify-start *:data-[slot=button-content]:gap-3"
+          className="h-auto min-h-(--ok-row-lg) w-full min-w-0 justify-start gap-3 py-2 text-start font-normal *:data-[slot=button-content]:w-full *:data-[slot=button-content]:justify-start *:data-[slot=button-content]:gap-3"
           onClick={() => choose(option)}
         >
           {/* The number is plain ink, not a chip: a chip in a button in a card is a box in a box in a box. */}

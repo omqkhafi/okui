@@ -56,7 +56,7 @@ const REASON = {
 const ALLOWED = [
   ...listed("text-size", REASON.textSize, {
     "components/activity.tsx": 1,
-    "components/attachment.tsx": 2,
+    "components/attachment.tsx": 1,
     "components/code.tsx": 2,
     "components/color-picker.tsx": 4,
     "components/confirmation.tsx": 2,
@@ -69,7 +69,6 @@ const ALLOWED = [
     "components/tag-input.tsx": 1,
     "components/terminal.tsx": 1,
     "components/tool.tsx": 1,
-    "components/undo-toast.tsx": 1,
     "components/waterfall.tsx": 2,
   }),
   ...listed(
@@ -103,31 +102,25 @@ const ALLOWED = [
     "components/tag-input.tsx": 1,
     "components/toggle.tsx": 1,
     "components/toolbar.tsx": 1,
-    "components/voice.tsx": 2,
     "components/waterfall.tsx": 2,
   }),
   ...listed("control-height", REASON.controlHeight, {
     "components/activity.tsx": 1,
-    "components/attachment.tsx": 1,
     "components/carousel.tsx": 1,
     "components/diff-review.tsx": 3,
     "components/mention-input.tsx": 4,
-    "components/question.tsx": 1,
     "components/resizable.tsx": 1,
     "components/select.tsx": 4,
     "components/tag-input.tsx": 8,
-    "components/voice-note.tsx": 1,
     "components/waterfall.tsx": 1,
   }),
   ...listed("ease", REASON.ease, {
     "components/confirm-button.tsx": 1,
     "components/slider-styles.tsx": 1,
-    "components/voice-note.tsx": 1,
   }),
   ...listed("duration", REASON.duration, {
     "components/code.tsx": 1,
     "components/confirm-button.tsx": 1,
-    "components/context.tsx": 2,
     "components/doubt-button.tsx": 1,
     "components/float-button.tsx": 2,
     "components/float.tsx": 2,
@@ -135,8 +128,6 @@ const ALLOWED = [
     "components/reveal-button.tsx": 1,
     "components/scroll-area.tsx": 3,
     "components/slide-button.tsx": 2,
-    "components/undo-toast.tsx": 1,
-    "components/voice-note.tsx": 1,
   }),
   ...listed("leading", REASON.leading, {
     "components/code.tsx": 1,

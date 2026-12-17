@@ -25,7 +25,7 @@ export type LayerFinding = {
  * on the row, not a third surface.
  */
 export const MARKS =
-  "[data-slot=kbd],[data-slot=checkbox],[data-slot=radio],[data-slot=switch],[data-slot=switch-thumb],[data-slot=slider-track],[data-slot=slider-range],[data-slot=slider-thumb],[data-slot=progress-track],[data-slot=progress-indicator]";
+  "[data-slot=kbd],[data-slot=checkbox],[data-slot=radio],[data-slot=switch],[data-slot=switch-thumb],[data-slot=slider-track],[data-slot=slider-range],[data-slot=slider-thumb],[data-slot=progress-track],[data-slot=progress-indicator],[data-slot=attachment-progress],[data-slot=attachment-progress-bar]";
 
 /**
  * What is a band of its surface and not a box of its own: a card's footer and a command's are a step

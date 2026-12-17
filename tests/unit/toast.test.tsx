@@ -89,12 +89,14 @@ describe("ToastRegion on the server (the real UI SDK)", () => {
       "bg-transparent",
       "p-0",
       "overflow-visible",
-      "w-[min(24rem,calc(100vw-2rem))]",
+      "w-(--ok-toast-width)",
       "h-(--toast-front-height)",
-      "data-[align=start]:start-4",
-      "data-[align=end]:end-4",
+      "data-[align=start]:start-(--ok-space-inset-md)",
+      "data-[align=end]:end-(--ok-space-inset-md)",
       "data-[align=center]:inset-x-0",
       "data-[align=center]:mx-auto",
+      // UI SDK centers with left: 50% and translate: -50%; the auto margins do it, so the translate goes.
+      "data-[align=center]:translate-none",
     ]) {
       expect(classes).toContain(name);
     }
@@ -106,16 +108,17 @@ describe("ToastRegion on the server (the real UI SDK)", () => {
       "data-expanded:h-[calc(var(--toast-stack-height)_+_(var(--toast-count)_-_1)_*_var(--ok-toast-peek))]",
     );
     expect(classes).toContain(
-      "data-[side=bottom]:bottom-[calc(max(1rem,env(safe-area-inset-bottom))_+_var(--keyboard-inset,0px))]",
+      "data-[side=bottom]:bottom-[calc(max(var(--ok-space-inset-md),env(safe-area-inset-bottom))_+_var(--keyboard-inset,0px))]",
     );
   });
 
   test("a className after the defaults replaces a conflicting default", () => {
     const classes = classesOf(
-      region(server(<Toaster toaster={createToaster()} className="w-96 start-8" />)),
+      region(server(<Toaster toaster={createToaster()} className="w-80 z-10" />)),
     );
-    expect(classes).toContain("w-96");
-    expect(classes).not.toContain("w-[min(24rem,calc(100vw-2rem))]");
+    expect(classes).toContain("w-80");
+    expect(classes).not.toContain("w-(--ok-toast-width)");
+    expect(classes).not.toContain("z-(--ok-z-toast)");
   });
 
   test("a toaster of its own keeps its toasts out of the shared one", () => {
@@ -288,10 +291,12 @@ describe("with a recording UI SDK", () => {
     const html = render(<Toaster />, toastsOf("success", "info", "warning", "error"));
     const icons = [...html.matchAll(/<span[^>]*data-slot="toast-icon"[^>]*>/g)].map((m) => m[0]);
     expect(icons).toHaveLength(4);
-    for (const icon of icons) {
+    // The ink of each is the status recipe's (lib/tone.ts), by type.
+    const inks = ["text-success", "text-info", "text-warning", "text-danger"];
+    icons.forEach((icon, at) => {
       expect(icon).toContain('aria-hidden="true"');
-      expect(classesOf(icon)).toContain("text-(--ok-toast-tone)");
-    }
+      expect(classesOf(icon)).toContain(inks[at]!);
+    });
     expect(html.match(/<svg/g)).toHaveLength(4);
   });
 
@@ -440,21 +445,66 @@ describe("the toast's look", () => {
     return [...match[1]!.matchAll(/"([^"]*)"/g)].flatMap((m) => m[1]!.split(" "));
   };
 
-  test("the surface is flat: the theme's radius, a shadow and no edge of its own", () => {
+  test("the surface is the overlay level: the float surface, exactly shadow-lg and the overlay edge", () => {
     const toast = classes("TOAST");
     for (const name of [
       "rounded-(--ok-radius-surface)",
       "shadow-lg",
-      "bg-popover",
+      "bg-(--ok-surface-float)",
+      "border",
+      "border-(--ok-edge-overlay)",
+      "ok-edge-contrast",
       "text-popover-foreground",
       "ok-text",
       "ok-focus-ring",
-      "forced-colors:border",
-      "contrast-more:border",
     ]) {
       expect(toast).toContain(name);
     }
-    expect(toast).not.toContain("border");
+    // One shadow, and no other fill or edge of its own: the dark fill and the high contrast edge come
+    // from the surface token and from ok-edge-contrast.
+    expect(toast.filter((name) => name.includes("shadow"))).toEqual(["shadow-lg"]);
+    expect(toast.some((name) => name.includes("color-mix") || name.startsWith("dark:"))).toBe(
+      false,
+    );
+  });
+
+  test("a toast is on the toast layer, less its place in the stack, and never on a number", () => {
+    expect(classes("TOAST")).toContain("z-[calc(var(--ok-z-toast)_-_var(--toast-index,0))]");
+    expect(classes("REGION")).toContain("z-(--ok-z-toast)");
+    expect(source).not.toMatch(/\bz-(\d+|\[\d+)/);
+  });
+
+  test("its padding, gap, icon and peek are tokens of the system, declared once", () => {
+    const toast = classes("TOAST");
+    for (const name of [
+      "p-(--ok-toast-pad)",
+      "gap-(--ok-toast-gap)",
+      "[--ok-toast-pad:var(--ok-space-inset-sm)]",
+      "[--ok-toast-gap:var(--ok-space-stack-md)]",
+      "[--ok-toast-icon:var(--ok-control-2xl-icon)]",
+      "[--ok-radius-outer:var(--ok-radius-surface)]",
+      "[--ok-inset:var(--ok-toast-pad)]",
+    ]) {
+      expect(toast).toContain(name);
+    }
+    expect(classes("REGION")).toContain("[--ok-toast-peek:var(--ok-space-stack-md)]");
+    for (const name of ["pad", "gap", "icon", "peek"]) {
+      expect(source.match(new RegExp(`\\[--ok-toast-${name}:`, "g"))).toHaveLength(1);
+    }
+  });
+
+  test("the text is the sm step of the type scale, with the Arabic line height, set once on the toast", () => {
+    expect(classes("TOAST")).toContain("ok-step-sm");
+    expect(classes("TOAST")).toContain("ok-text");
+    // The parts inherit the step, so none of them sets a size or a line height of its own.
+    expect(source).not.toMatch(/\btext-(xs|sm|base|lg)\b/);
+    expect(source).not.toMatch(/\bleading-/);
+  });
+
+  test("the buttons are on the control ladder: sm for an action, and a ghost icon for the close", () => {
+    expect(source).toContain('size = "sm"');
+    expect(source).toContain('buttonVariants({ variant: "ghost", size: bare ? "icon-sm" : "sm" })');
+    expect(source).not.toContain("icon-xs");
   });
 
   test("the radius is never a fixed one", () => {
@@ -463,24 +513,17 @@ describe("the toast's look", () => {
     expect(source).not.toMatch(/border-radius/);
   });
 
-  test("the type colors are the theme's tokens", () => {
-    const toast = classes("TOAST");
-    for (const name of [
-      "[--ok-toast-tone:var(--muted-foreground)]",
-      "data-[type=success]:[--ok-toast-tone:var(--success)]",
-      "data-[type=warning]:[--ok-toast-tone:var(--warning)]",
-      "data-[type=info]:[--ok-toast-tone:var(--info)]",
-      "data-[type=error]:[--ok-toast-tone:var(--destructive)]",
-    ]) {
-      expect(toast).toContain(name);
-    }
-    expect(source).not.toMatch(/#[0-9a-f]{3,8}\b|oklch\(|rgb\(|hsl\(/i);
+  test("the type colors come from the status recipe, not from colors of the toast's own", () => {
+    expect(source).toContain('from "@/lib/okui/tone"');
+    expect(source).toContain("TONE[TONES[");
+    expect(source).not.toContain("--ok-toast-tone");
+    expect(source).not.toMatch(/#[0-9a-f]{3,8}\b|oklch\(|rgb\(|hsl\(|color-mix/i);
   });
 
-  test("a tinted region mixes the type color into the surface", () => {
-    expect(classes("TOAST")).toContain(
-      "group-data-[variant=tinted]/toast-region:bg-[color-mix(in_oklab,var(--ok-toast-tone)_8%,var(--popover))]",
-    );
+  test("a tinted region lays the wash step of the recipe, and a toast behind steps back by a fill", () => {
+    const toast = classes("TOAST");
+    expect(toast).toContain("group-data-[variant=tinted]/toast-region:before:bg-(--ok-fill-1)");
+    expect(toast).toContain("not-data-front:not-data-expanded:after:bg-(--ok-fill-2)");
   });
 
   test("the stack is laid out from the SDK's variables and grows from the edge the region is on", () => {
@@ -508,10 +551,10 @@ describe("the toast's look", () => {
       "data-starting-style:transition-none",
       "data-ending-style:opacity-0",
       "data-swiping:transition-none",
-      "motion-safe:data-[swipe-direction=left]:[--ok-toast-out-x:-120%]",
-      "motion-safe:data-[swipe-direction=right]:[--ok-toast-out-x:120%]",
-      "motion-safe:data-[swipe-direction=up]:[--ok-toast-out-y:-120%]",
-      "motion-safe:data-[swipe-direction=down]:[--ok-toast-out-y:120%]",
+      "motion-safe:data-[swipe-direction=left]:[--ok-toast-out-x:calc(var(--ok-toast-swipe)_*_-1)]",
+      "motion-safe:data-[swipe-direction=right]:[--ok-toast-out-x:var(--ok-toast-swipe)]",
+      "motion-safe:data-[swipe-direction=up]:[--ok-toast-out-y:calc(var(--ok-toast-swipe)_*_-1)]",
+      "motion-safe:data-[swipe-direction=down]:[--ok-toast-out-y:var(--ok-toast-swipe)]",
     ]) {
       expect(toast).toContain(name);
     }

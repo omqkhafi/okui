@@ -16,7 +16,7 @@ related:
 
 ## Usage {/* #usage */}
 
-Prompt Input is the box a person writes to a model in. It is an Input Group with a Textarea, so it has the three looks, the keyboard focus mark and the sizes of every field, and the parts around the text are the group's own block addons: a header for attachments, and a footer for tools and the send button.
+Prompt Input is the box a person writes to a model in. It is an Input Group with a Textarea, so it is a flat field, `soft` or `bare`, with the keyboard focus mark and the sizes of every field, and the parts around the text are the group's own block addons: a header for attachments, and a footer for tools and the send button.
 
 The send button does two jobs. It sends, and while a request is on its way it becomes Stop: an arrow up becomes a spinner while the request waits for its first words, then a square while the reply arrives. The field stays writable the whole time, so a person can write the next message while the answer streams; Enter just does not send a second request until the first ends.
 
@@ -44,43 +44,6 @@ import {
   </PromptInputFooter>
 </PromptInput>;
 ```
-
-## API reference {/* #api */}
-
-### PromptInput {/* #api-prompt-input */}
-
-The form and the group around the parts. It also takes the props of Input Group, and `variant` and `focusRing` are the same as on every field.
-
-<PropsTable>
-
-| Prop            | Type                                                | Default   | Description                                                                                                                        |
-| --------------- | --------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `onSubmit`      | `(text: string) => void \| boolean \| Promise<...>` | none      | Called with the trimmed text when the person sends. The field is cleared after, unless this returns `false`, which keeps the text. |
-| `status`        | `"ready" \| "submitted" \| "streaming" \| "error"`  | `"ready"` | Where the request stands. `submitted` and `streaming` make the button Stop and keep Enter from sending again. `error` sends again. |
-| `onStop`        | `() => void`                                        | none      | Called when the person presses Stop. Without it the Stop button is disabled.                                                       |
-| `value`         | `string`                                            | none      | The text. Makes the field controlled; pair it with `onValueChange`.                                                                |
-| `defaultValue`  | `string`                                            | `""`      | The starting text when it is not controlled.                                                                                       |
-| `onValueChange` | `(value: string) => void`                           | none      | Called on every change, and with `""` when the message goes.                                                                       |
-| `submitOn`      | `"enter" \| "mod-enter"`                            | `"enter"` | Enter sends and Shift+Enter makes a line, or Enter makes a line and Cmd or Ctrl+Enter sends.                                       |
-| `allowEmpty`    | `boolean`                                           | `false`   | Lets an empty field send, for a message that is only attachments.                                                                  |
-| `onFiles`       | `(files: File[]) => void`                           | none      | Called with files pasted into the field or dropped on it. The field takes a fill while files are over it.                          |
-| `disabled`      | `boolean`                                           | `false`   | Turns the field, its tools and the send button off.                                                                                |
-| `variant`       | `"outline" \| "soft" \| "bare"`                     | `"soft"`  | The look of the field, as on every field.                                                                                          |
-| `focusRing`     | `boolean`                                           | `false`   | Shows the soft focus halo, as on every field.                                                                                      |
-
-</PropsTable>
-
-### The parts {/* #api-parts */}
-
-| Part                  | What it is                                                                                                                                                                                                                                               |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PromptInputTextarea` | The text. It grows with what is written, takes the direction of its own letters, and is named "Message" with a placeholder unless you give them. It takes the props of Textarea, and `triggers` and `onSelect` for suggestions (see Commands and files). |
-| `PromptInputHeader`   | A row above the text, for attachment chips. It wraps.                                                                                                                                                                                                    |
-| `PromptInputFooter`   | A row under the text with the tools at one end and the send button at the other.                                                                                                                                                                         |
-| `PromptInputTools`    | A group of tools at the start of the footer.                                                                                                                                                                                                             |
-| `PromptInputAction`   | One icon button in the footer. `label` (required) is its tooltip and its name; the child is an `Icon`. It takes the props of Button, and `render` for a trigger.                                                                                         |
-| `PromptInputSubmit`   | Sends, and while a request is on its way stops it. Disabled when there is nothing to send. `sendLabel` and `stopLabel` replace the names.                                                                                                                |
-| `usePromptInput()`    | The state for a part of your own: `value`, `setValue`, `status`, `submit()`, `stop()`, `canSend`.                                                                                                                                                        |
 
 ## Overview {/* #overview */}
 
@@ -119,6 +82,57 @@ Pass `triggers` to `PromptInputTextarea` and typing a trigger opens a list at th
 ## RTL {/* #rtl */}
 
 The text takes the direction of its own first letter, so an Arabic message and an English one each start on their own side of the same field. The footer's tools sit at the start and the send button at the end, and flip with the page. Names of attached files should be wrapped in `<bdi>` so a Latin name inside an Arabic chip keeps its order.
+
+## API reference {/* #api */}
+
+### PromptInput {/* #api-prompt-input */}
+
+The form and the group around the parts. It also takes the props of Input Group, and `variant`, `focusRing` and `size` are the same as on every field.
+
+<PropsTable>
+
+| Prop            | Type                                                 | Default     | Description                                                                                                                        |
+| --------------- | ---------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `onSubmit`      | `(text: string) => void \| boolean \| Promise<...>`  | none        | Called with the trimmed text when the person sends. The field is cleared after, unless this returns `false`, which keeps the text. |
+| `status`        | `"ready" \| "submitted" \| "streaming" \| "error"`   | `"ready"`   | Where the request stands. `submitted` and `streaming` make the button Stop and keep Enter from sending again. `error` sends again. |
+| `onStop`        | `() => void`                                         | none        | Called when the person presses Stop. Without it the Stop button is disabled.                                                       |
+| `value`         | `string`                                             | none        | The text. Makes the field controlled; pair it with `onValueChange`.                                                                |
+| `defaultValue`  | `string`                                             | `""`        | The starting text when it is not controlled.                                                                                       |
+| `onValueChange` | `(value: string) => void`                            | none        | Called on every change, and with `""` when the message goes.                                                                       |
+| `submitOn`      | `"enter" \| "mod-enter"`                             | `"enter"`   | Enter sends and Shift+Enter makes a line, or Enter makes a line and Cmd or Ctrl+Enter sends.                                       |
+| `allowEmpty`    | `boolean`                                            | `false`     | Lets an empty field send, for a message that is only attachments.                                                                  |
+| `onFiles`       | `(files: File[]) => void`                            | none        | Called with files pasted into the field or dropped on it. The field takes a fill while files are over it.                          |
+| `disabled`      | `boolean`                                            | `false`     | Turns the field, its tools and the send button off.                                                                                |
+| `variant`       | `"soft" \| "bare"`                                   | `"soft"`    | A soft fill, or no box at all. A bare field shows the caret alone while it has the focus.                                          |
+| `focusLine`     | `boolean`                                            | `false`     | Bare only: a line under the text while it has the focus, where the place does not show that the text can be written.               |
+| `size`          | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The rung of the control ladder. The tools and the send button are Buttons of the same rung, and chips sit two rungs below.         |
+| `focusRing`     | `boolean`                                            | `false`     | Shows the soft focus halo, as on every field.                                                                                      |
+
+</PropsTable>
+
+### The parts {/* #api-parts */}
+
+| Part                  | What it is                                                                                                                                                                                                                                               |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PromptInputTextarea` | The text. It grows with what is written, takes the direction of its own letters, and is named "Message" with a placeholder unless you give them. It takes the props of Textarea, and `triggers` and `onSelect` for suggestions (see Commands and files). |
+| `PromptInputHeader`   | A row above the text, for attachment chips. It wraps.                                                                                                                                                                                                    |
+| `PromptInputFooter`   | A row under the text with the tools at one end and the send button at the other.                                                                                                                                                                         |
+| `PromptInputTools`    | A group of tools at the start of the footer.                                                                                                                                                                                                             |
+| `PromptInputAction`   | One ghost icon button in the footer, at the field's rung. `label` (required) is its tooltip and its name; the child is an `Icon`. It takes the props of Button, except `variant` and `size`, and `render` for a trigger.                                 |
+| `PromptInputSubmit`   | Sends, and while a request is on its way stops it. It is the one primary Button of the field. Disabled when there is nothing to send. `sendLabel` and `stopLabel` replace the names.                                                                     |
+| `usePromptInput()`    | The state for a part of your own: `value`, `setValue`, `status`, `submit()`, `stop()`, `canSend`.                                                                                                                                                        |
+
+### Tokens {/* #api-tokens */}
+
+The component sets these; the parts read them. Set one with a class on the root.
+
+<PropsTable>
+
+| Token                   | Set by | Description                                                                |
+| ----------------------- | ------ | -------------------------------------------------------------------------- |
+| `--ok-prompt-input-min` | `size` | The least height of the text: one and a half controls of the field's rung. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

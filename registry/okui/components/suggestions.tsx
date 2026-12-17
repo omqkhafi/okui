@@ -6,19 +6,31 @@ import * as React from "react";
 import { Button, type ButtonProps } from "@/components/okui/button";
 import { ScrollArea } from "@/components/okui/scroll-area";
 import { useMessages } from "@/hooks/okui/use-messages";
+import { BUTTON_SIZE, type ControlSize } from "@/lib/okui/control";
 import { cn } from "@/lib/utils";
 
 // Ready-made prompts as a row of buttons, for an empty chat or under an answer. Pressing one hands
 // its text to you: the text on the button is the message, unless you give the button a shorter label.
 // A row scrolls sideways with a fade at the edge that continues, or wraps onto lines. It sends
 // nothing itself.
+//
+// Each suggestion is a Button on the control ladder: `soft` (a fill, the secondary Button) or `ghost`
+// (the text alone, with a wash under the pointer), at the rung `size` says. There is no border and no
+// shadow.
+
+type SuggestionsVariant = "soft" | "ghost";
 
 type SuggestionsContextValue = {
   onSelect?: (suggestion: string) => void;
   disabled?: boolean;
+  variant: SuggestionsVariant;
+  size: ControlSize;
 };
 
-const SuggestionsContext = React.createContext<SuggestionsContextValue>({});
+const SuggestionsContext = React.createContext<SuggestionsContextValue>({
+  variant: "soft",
+  size: "sm",
+});
 
 type SuggestionsProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
   /** Called with the text of the suggestion pressed. A `Suggestion` can have its own. */
@@ -27,6 +39,10 @@ type SuggestionsProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
   disabled?: boolean;
   /** `scroll` (default) is one row that scrolls sideways; `wrap` breaks onto as many lines as it needs. */
   layout?: "scroll" | "wrap";
+  /** `soft` (default) is a filled button; `ghost` is the text alone, with a wash under the pointer. */
+  variant?: SuggestionsVariant;
+  /** The rung of the control ladder every suggestion is drawn at. Default `sm`. */
+  size?: ControlSize;
   /** Names the group for a screen reader. Defaults to "Suggested prompts" in the page's language. */
   label?: string;
 };
@@ -40,13 +56,18 @@ function Suggestions({
   onSelect,
   disabled,
   layout = "scroll",
+  variant = "soft",
+  size = "sm",
   label,
   className,
   children,
   ...props
 }: SuggestionsProps) {
   const messages = useMessages();
-  const value = React.useMemo(() => ({ onSelect, disabled }), [onSelect, disabled]);
+  const value = React.useMemo(
+    () => ({ onSelect, disabled, variant, size }),
+    [onSelect, disabled, variant, size],
+  );
   const group = (
     <div
       role="group"
@@ -54,7 +75,9 @@ function Suggestions({
       data-slot="suggestions"
       data-layout={layout}
       className={cn(
-        layout === "wrap" ? "flex flex-wrap gap-2" : "flex w-max min-w-full gap-2",
+        layout === "wrap"
+          ? "flex flex-wrap gap-(--ok-space-stack-sm)"
+          : "flex w-max min-w-full gap-(--ok-space-stack-sm)",
         className,
       )}
       {...props}
@@ -99,8 +122,8 @@ function Suggestion({
   return (
     <Button
       type="button"
-      variant="secondary"
-      size="sm"
+      variant={group.variant === "soft" ? "secondary" : "ghost"}
+      size={BUTTON_SIZE[group.size].text}
       agentConfirm={false}
       data-slot="suggestion"
       disabled={disabled ?? group.disabled}
@@ -120,4 +143,4 @@ function Suggestion({
 }
 
 export { Suggestion, Suggestions };
-export type { SuggestionProps, SuggestionsProps };
+export type { SuggestionProps, SuggestionsProps, SuggestionsVariant };

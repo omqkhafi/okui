@@ -102,7 +102,20 @@ import { VoiceNote } from "@/components/okui/voice-note";
 | `onDiscard`         | `(details: { duration }) => void`                               | لا شيء    | يُستدعى عند زر السلة ومفتاح Escape، بالمدة بالثواني.                           |
 | `disabled`          | `boolean`                                                       | `false`   | يمنع بدء تسجيل جديد.                                                          |
 | `numerals`          | `"latin" \| "arabic" \| "persian" \| "devanagari" \| "bengali"` | `"latin"` | أرقام المؤقت.                                                                 |
+| `size`              | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"`                 | `"lg"`    | درجة الشريط. الميكروفون زر منها، والتجاهل والإرسال درجتين أدنى.               |
 | `labels`            | `{ record?; recording?; discard?; send? }`                      | لا شيء    | كلماتك للأسماء الأربعة.                                                       |
+
+</PropsTable>
+
+### المتغيرات {/* #api-tokens */}
+
+يضبط المكوّن هذه، وتقرؤها أجزاؤه. اضبط أحدها بصنف على الجذر.
+
+<PropsTable>
+
+| المتغير               | يضبطه  | الوصف                              |
+| --------------------- | ------ | ---------------------------------- |
+| `--ok-voice-note-bar` | `size` | ارتفاع الموجة، درجة من سلّم التحكم. |
 
 </PropsTable>
 

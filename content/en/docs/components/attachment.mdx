@@ -38,47 +38,6 @@ import { AttachmentFile, Attachments } from "@/components/okui/attachment";
 </Attachments>;
 ```
 
-## API reference {/* #api */}
-
-### Attachments {/* #api-attachments */}
-
-The list. It is a `ul`, and also takes the props of `ul`.
-
-<PropsTable>
-
-| Prop      | Type                           | Default       | Description                                                                        |
-| --------- | ------------------------------ | ------------- | ---------------------------------------------------------------------------------- |
-| `variant` | `"inline" \| "list" \| "grid"` | `"list"`      | Chips that wrap, a column of rows, or tiles that wrap. Each `Attachment` reads it. |
-| `label`   | `string`                       | "Attachments" | The name of the list, in the page's language.                                      |
-
-</PropsTable>
-
-### Attachment {/* #api-attachment */}
-
-One file. It is a `li`, and also takes the props of `li`.
-
-<PropsTable>
-
-| Prop       | Type                                | Default   | Description                                                                                    |
-| ---------- | ----------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
-| `name`     | `string`                            | required  | The file's name, shown as it is and never translated.                                          |
-| `type`     | `string`                            | none      | The media type (`image/png`). With the extension it chooses the icon and tells a picture.      |
-| `size`     | `number`                            | none      | The size in bytes, written in the unit that fits, in the page's language.                      |
-| `src`      | `string`                            | none      | The address of a picture, for the thumbnail. Without one a picture shows the icon of its kind. |
-| `status`   | `"ready" \| "uploading" \| "error"` | `"ready"` | `uploading` shows progress; `error` shows why.                                                 |
-| `progress` | `number`                            | none      | How far an upload is, 0 to 100, as a bar. Without it an upload is a spinner.                   |
-| `error`    | `string`                            | none      | Says why it failed, in place of "Upload failed".                                               |
-| `href`     | `string`                            | none      | Makes the name a link, for a file that can be opened or downloaded.                            |
-| `onRemove` | `() => void`                        | none      | Called when the person removes it. Without it there is no remove button.                       |
-| `meta`     | `ReactNode`                         | none      | Replaces the type and size.                                                                    |
-| `variant`  | `"inline" \| "list" \| "grid"`      | from list | Overrides the list's variant for this file.                                                    |
-
-</PropsTable>
-
-### AttachmentFile {/* #api-file */}
-
-An `Attachment` of a `File`: it takes `file` and the same props, except those it reads from the file. `useFilePreview(file)` is the hook it uses, and returns a local address for a picture that it lets go of when the file changes or the component leaves.
-
 ## Overview {/* #overview */}
 
 A picture shows itself and every other file shows the icon of its kind. The name keeps its own direction inside an Arabic line, and the size is written in the unit that fits.
@@ -115,6 +74,60 @@ Put chips in the header of a Prompt Input and keep the files in your state: past
 ## RTL {/* #rtl */}
 
 The name is wrapped in `<bdi>`, so a Latin name inside an Arabic chip, or an Arabic one inside an English page, keeps its own order. The type and the size are also isolated and written with Western digits, with the unit in the page's language. Chips and rows put the remove button at the end, tiles put it in the end corner, and all of it flips with the page.
+
+## API reference {/* #api */}
+
+### Attachments {/* #api-attachments */}
+
+The list. It is a `ul`, and also takes the props of `ul`.
+
+<PropsTable>
+
+| Prop       | Type                                            | Default                              | Description                                                                        |
+| ---------- | ----------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------- |
+| `variant`  | `"inline" \| "list" \| "grid"`                  | `"list"`                             | Chips that wrap, a column of rows, or tiles that wrap. Each `Attachment` reads it. |
+| `label`    | `string`                                        | "Attachments"                        | The name of the list, in the page's language.                                      |
+| `chipSize` | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl"` | two rungs below the field, or `"sm"` | The rung of an `inline` chip. In a Prompt Input it follows the field.              |
+
+</PropsTable>
+
+### Attachment {/* #api-attachment */}
+
+One file. It is a `li`, and also takes the props of `li`.
+
+<PropsTable>
+
+| Prop       | Type                                | Default   | Description                                                                                    |
+| ---------- | ----------------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| `name`     | `string`                            | required  | The file's name, shown as it is and never translated.                                          |
+| `type`     | `string`                            | none      | The media type (`image/png`). With the extension it chooses the icon and tells a picture.      |
+| `size`     | `number`                            | none      | The size in bytes, written in the unit that fits, in the page's language.                      |
+| `src`      | `string`                            | none      | The address of a picture, for the thumbnail. Without one a picture shows the icon of its kind. |
+| `status`   | `"ready" \| "uploading" \| "error"` | `"ready"` | `uploading` shows progress; `error` shows why.                                                 |
+| `progress` | `number`                            | none      | How far an upload is, 0 to 100, as a bar. Without it an upload is a spinner.                   |
+| `error`    | `string`                            | none      | Says why it failed, in place of "Upload failed".                                               |
+| `href`     | `string`                            | none      | Makes the name a link, for a file that can be opened or downloaded.                            |
+| `onRemove` | `() => void`                        | none      | Called when the person removes it. Without it there is no remove button.                       |
+| `meta`     | `ReactNode`                         | none      | Replaces the type and size.                                                                    |
+| `variant`  | `"inline" \| "list" \| "grid"`      | from list | Overrides the list's variant for this file.                                                    |
+
+</PropsTable>
+
+### AttachmentFile {/* #api-file */}
+
+An `Attachment` of a `File`: it takes `file` and the same props, except those it reads from the file. `useFilePreview(file)` is the hook it uses, and returns a local address for a picture that it lets go of when the file changes or the component leaves.
+
+### Tokens {/* #api-tokens */}
+
+The component sets these; the parts read them. Set one with a class on the root.
+
+<PropsTable>
+
+| Token                  | Set by     | Description                                                   |
+| ---------------------- | ---------- | ------------------------------------------------------------- |
+| `--ok-attachment-chip` | `chipSize` | The height of an inline chip; its thumbnail is sized from it. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

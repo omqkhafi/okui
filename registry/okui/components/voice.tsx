@@ -68,6 +68,11 @@ import { cn } from "@/lib/utils";
 // The picture of a voice conversation: a liquid orb, a ring of light, or the same ring in one ink,
 // moving with a voice level you give it. It draws, and nothing else: it never opens a microphone and
 // never plays a sound. Where WebGL is missing it draws a flat version in the theme's ink.
+//
+// A picture is not a control, so its three sizes (64, 128 and 256px) are the Tailwind scale's and not
+// rungs of the ladder. It has no box, no border and no shadow; the flat version is the primary role
+// with no layering of its own (the glow is two more discs of the same color, behind the core by their
+// order in the page and not by a z-index). Its motion is the spring of `SPRING_GLIDE` in `lib/motion.ts`.
 
 type VoiceProps = Omit<React.ComponentProps<"div">, "children" | "onError"> & {
   /** `orb` is a liquid sphere, `ring` strands of light, `mono` the ring in the text color with no glow. Default `orb`. */
@@ -308,17 +313,17 @@ function FlatSurface({
       <>
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-primary forced-colors:hidden"
+          className="pointer-events-none absolute inset-0 rounded-full bg-primary forced-colors:hidden"
           style={{ scale: reduced ? 1 : outer, opacity: outerOpacity }}
         />
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-primary forced-colors:hidden"
+          className="pointer-events-none absolute inset-0 rounded-full bg-primary forced-colors:hidden"
           style={{ scale: reduced ? 1 : inner, opacity: innerOpacity }}
         />
         <motion.span
           aria-hidden
-          className="size-full rounded-full bg-primary forced-colors:bg-[CanvasText]"
+          className="relative size-full rounded-full bg-primary forced-colors:bg-[CanvasText]"
           style={{ scale: reduced ? 1 : core }}
         />
       </>

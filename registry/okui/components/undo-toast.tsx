@@ -34,6 +34,7 @@ import {
   type UndoState,
   type UndoToastController,
 } from "@/lib/okui/undo-toast";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // The shared controller, for removals that are made away from a component: a store, a fetch helper.
@@ -64,6 +65,18 @@ function useUndoToast<T = unknown>(options?: UndoOptions<T>): UndoToastControlle
 function useUndoToastState<T = unknown>(controller: UndoToastController<T>): UndoState<T> {
   return React.useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
 }
+
+// Component tokens (rule 13), written once here, in full, so Tailwind finds each class. The countdown
+// is drawn as a Meter is (a track of `--ok-fill-2` and the primary color as the fill), and its sizes
+// are steps of the system's own scales.
+//   --ok-undo-toast-face       the box of the countdown ring, and of the icon that replaces it
+//                              (--ok-control-sm, the height of the buttons beside it).
+//   --ok-undo-toast-bar        how thick the bar along the foot of the toast is (--ok-space-stack-xs,
+//                              a Meter's thin track).
+//   --ok-undo-toast-remaining  how much of the window is left, from 1 to 0. Written to the toast on every
+//                              frame, so the ring and the bar follow it without a render.
+const TOKENS =
+  "[--ok-undo-toast-face:var(--ok-control-sm)] [--ok-undo-toast-bar:var(--ok-space-stack-xs)]";
 
 type Indicator = "ring" | "bar" | "none";
 
@@ -140,7 +153,7 @@ function useCountdown<T>(
     const draw = () => {
       const rest = controller.remaining();
       target.current?.style.setProperty(
-        "--ok-undo-remaining",
+        "--ok-undo-toast-remaining",
         String(progressRemaining(rest, state.duration)),
       );
       setSeconds(secondsRemaining(rest));
@@ -170,15 +183,26 @@ function Face({
   finite: boolean;
 }) {
   if (phase === "undoing") {
-    return <span className="ok-spinner [--ok-spinner-size:1.25rem]" />;
+    return <span className="ok-spinner [--ok-spinner-size:var(--ok-control-2xl-icon)]" />;
   }
-  if (phase === "undone") return <Icon icon={CheckCircleIcon} className="size-5 text-success" />;
-  if (phase === "failed") return <Icon icon={AlertIcon} className="size-5 text-destructive" />;
+  if (phase === "undone") {
+    return (
+      <Icon
+        icon={CheckCircleIcon}
+        className={cn("size-(--ok-control-2xl-icon)", TONE.success.ink)}
+      />
+    );
+  }
+  if (phase === "failed") {
+    return (
+      <Icon icon={AlertIcon} className={cn("size-(--ok-control-2xl-icon)", TONE.destructive.ink)} />
+    );
+  }
   return (
     <span
       data-slot="undo-toast-ring"
       className={cn(
-        "relative flex size-7 items-center justify-center text-foreground transition-transform duration-150 ease-(--ok-ease-out) motion-reduce:transition-none",
+        "relative flex size-(--ok-undo-toast-face) items-center justify-center text-foreground transition-transform duration-(--ok-dur-fast) ease-(--ok-ease-out) motion-reduce:transition-none",
         nudged && "scale-110 motion-reduce:scale-100",
       )}
     >
@@ -188,21 +212,21 @@ function Face({
         fill="none"
         strokeWidth="2.5"
       >
-        <circle cx="14" cy="14" r={RING} className="stroke-(--border-strong,var(--border))" />
+        <circle cx="14" cy="14" r={RING} className="stroke-(--ok-fill-2)" />
         <circle
           cx="14"
           cy="14"
           r={RING}
           strokeLinecap="round"
-          className="stroke-current"
+          className="stroke-primary"
           strokeDasharray={CIRCUMFERENCE}
-          style={{ strokeDashoffset: `calc(${CIRCUMFERENCE} * (1 - var(--ok-undo-remaining, 1)))` }}
+          style={{
+            strokeDashoffset: `calc(${CIRCUMFERENCE} * (1 - var(--ok-undo-toast-remaining, 1)))`,
+          }}
         />
       </svg>
       {finite ? (
-        <span className="relative text-[0.6875rem] leading-none font-medium tabular-nums">
-          {seconds}
-        </span>
+        <span className="relative text-2xs leading-none font-medium tabular-nums">{seconds}</span>
       ) : null}
     </span>
   );
@@ -271,30 +295,30 @@ function UndoContent<T>({
       data-slot="undo-toast"
       data-phase={state.phase}
       data-paused={state.paused ? "" : undefined}
-      className="contents"
+      className={cn("contents", TOKENS)}
     >
       {indicator === "ring" || !counting ? (
         <span
           data-slot="toast-icon"
           aria-hidden="true"
-          className="flex size-7 shrink-0 items-center justify-center"
+          className="flex size-(--ok-undo-toast-face) shrink-0 items-center justify-center"
         >
           <Face phase={state.phase} seconds={seconds} nudged={nudged} finite={finite} />
         </span>
       ) : null}
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-(--ok-space-stack-xs)">
         <ToastTitle>{words.title}</ToastTitle>
         {counting ? (
           <ToastDescription className="sr-only">{words.description}</ToastDescription>
         ) : null}
         {note ? (
-          <p aria-hidden="true" className="m-0 text-sm leading-5 text-pretty text-muted-foreground">
+          <p aria-hidden="true" className="m-0 text-pretty text-muted-foreground">
             {note}
           </p>
         ) : null}
       </div>
       {counting || failed || closeButton ? (
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-(--ok-space-stack-sm)">
           {counting || failed ? (
             <ToastAction
               dismiss={false}
@@ -332,11 +356,11 @@ function UndoContent<T>({
         <span
           aria-hidden="true"
           data-slot="undo-toast-bar"
-          className="absolute inset-x-0 bottom-0 h-[3px] bg-(--border-strong,var(--border))"
+          className="absolute inset-x-0 bottom-0 h-(--ok-undo-toast-bar) bg-(--ok-fill-2)"
         >
           <span
-            className="absolute inset-y-0 end-0 bg-foreground"
-            style={{ width: "calc(var(--ok-undo-remaining, 1) * 100%)" }}
+            className="absolute inset-y-0 end-0 bg-primary"
+            style={{ width: "calc(var(--ok-undo-toast-remaining, 1) * 100%)" }}
           />
         </span>
       ) : null}
