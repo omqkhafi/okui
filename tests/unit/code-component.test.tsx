@@ -161,7 +161,9 @@ describe("Code", () => {
     const html = renderToStaticMarkup(<Code code={code} maxLines={2} />);
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain("Show all 3 lines");
-    expect(html).toContain("height:calc(3.4em + 1.5rem)");
+    expect(html).toContain(
+      "height:calc(2 * var(--ok-leading-sm) * 1em + var(--ok-space-inset-md))",
+    );
   });
 
   test("tabs of a caller take the place of the name, and the copy button can say what it copies", () => {
@@ -178,7 +180,7 @@ describe("Code", () => {
       <Code code={code} lineNumbers startLine={9} highlightLines={[10, "11-12"]} />,
     );
     expect(html).toContain("counter-reset:line 8");
-    expect(html).toContain("--ok-gutter:2ch");
+    expect(html).toContain("--ok-code-gutter:2ch");
     expect(html).toContain("before:content-[counter(line)]");
     expect(html).toContain('data-kind="marked"');
     // The numbers are CSS, so none of them is in the text.
@@ -359,5 +361,21 @@ describe("CodeCommand", () => {
     expect(html).toContain(">Hide code</div>");
     expect(html).toMatch(/aria-expanded="true"[^>]*aria-controls="/);
     expect(renderToStaticMarkup(<Code code="a" />)).not.toContain("Hide code");
+  });
+});
+
+describe("Code, layers", () => {
+  test("soft draws one fill step, bare draws none, and there is no panel", () => {
+    const soft = renderToStaticMarkup(<Code code="a" />);
+    const bare = renderToStaticMarkup(<Code code="a" variant="bare" />);
+    expect(soft).toContain('data-variant="soft"');
+    expect(soft).toContain("bg-(--ok-fill-1)");
+    expect(bare).toContain('data-variant="bare"');
+    expect(bare).not.toContain("bg-(--ok-fill-1)");
+    expect(soft).not.toContain("bg-muted");
+    expect(soft).not.toContain("bg-background");
+    // The only shadow in the markup is the copy button's tooltip, never the block.
+    expect(soft.match(/<section[^>]*>/)?.[0]).not.toContain("shadow");
+    expect(soft).not.toContain("text-[0.8125rem]");
   });
 });

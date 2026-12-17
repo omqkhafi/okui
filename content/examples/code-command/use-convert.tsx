@@ -13,11 +13,13 @@ export default function CodeCommandUseConvertExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <CodeCommand
+          variant="bare"
           aria-label="Install TypeScript"
           command="npm install -D typescript @types/node"
           storageKey={false}
         />
         <CodeCommand
+          variant="bare"
           aria-label="Start the dev server"
           command="npm run dev -- --port 3000"
           pnpm="pnpm dev --port 3000"

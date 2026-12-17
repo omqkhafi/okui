@@ -8,11 +8,17 @@ import { Icon } from "@/components/okui/icon";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import { TONE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 // The changes an agent proposes, reviewed one by one: each change (a hunk) is kept or rejected by a
 // person, with the keyboard or the mouse, and the ones that were kept are handed back to be applied.
 // It draws the changes and records the decisions. It never touches a file: you apply what it gives you.
+//
+// Flat, and by where it sits (layer rules 4 and 5 of docs/design-system.md): on the page or in a reply
+// each change is a panel of a fill step (`soft`); inside a card or any surface the changes are `bare`,
+// with no panel, so the lines that were added or removed and the buttons are never a box in a box in a
+// box. It casts no shadow.
 
 type DiffLine = {
   type: "context" | "add" | "remove";
@@ -136,17 +142,30 @@ type DiffReviewProps = Omit<React.ComponentProps<"div">, "children" | "onChange"
   onApply?: (result: DiffReviewResult) => void;
   /** Turns the buttons off, such as while the changes are being applied. */
   disabled?: boolean;
+  /**
+   * `soft` (the default) draws each change on a panel of a fill step. `bare` draws none, for a review
+   * inside a card or any surface: a panel in a card would be a box in a box.
+   */
+  variant?: DiffReviewVariant;
+};
+
+/** What each change draws around itself. `bare` is no box at all. */
+type DiffReviewVariant = "soft" | "bare";
+
+const PANEL: Record<DiffReviewVariant, string> = {
+  soft: "bg-(--ok-fill-1)",
+  bare: "",
 };
 
 const MARK = { add: "+", remove: "−", context: "" } as const;
 const FILL = {
-  add: "bg-emerald-500/10",
-  remove: "bg-rose-500/10",
+  add: "bg-success/10",
+  remove: "bg-destructive/10",
   context: "",
 } as const;
 const SIGN = {
-  add: "text-emerald-800 dark:text-emerald-300",
-  remove: "text-rose-800 dark:text-rose-300",
+  add: TONE.success.ink,
+  remove: TONE.destructive.ink,
   context: "",
 } as const;
 
@@ -214,6 +233,7 @@ function DiffReview({
   onDecisionsChange,
   onApply,
   disabled,
+  variant = "soft",
   className,
   "aria-label": ariaLabel,
   ...props
@@ -268,6 +288,7 @@ function DiffReview({
       role="region"
       aria-label={ariaLabel ?? copy.label}
       data-slot="diff-review"
+      data-variant={variant}
       className={cn("ok-text flex min-w-0 flex-col gap-3 text-sm", className)}
       {...props}
     >
@@ -281,10 +302,8 @@ function DiffReview({
           <span>{` · ${copy.rejectedCount(count.format(rejected.length))}`}</span>
           <bdi dir="ltr">
             {" · "}
-            <span className="text-emerald-800 dark:text-emerald-300">
-              +{count.format(total.added)}
-            </span>{" "}
-            <span className="text-rose-800 dark:text-rose-300">−{count.format(total.removed)}</span>
+            <span className={TONE.success.ink}>+{count.format(total.added)}</span>{" "}
+            <span className={TONE.destructive.ink}>−{count.format(total.removed)}</span>
           </bdi>
         </p>
         <Button
@@ -334,12 +353,8 @@ function DiffReview({
                 {file.path}
               </bdi>
               <bdi dir="ltr" className="shrink-0 text-xs tabular-nums">
-                <span className="text-emerald-800 dark:text-emerald-300">
-                  +{count.format(stats.added)}
-                </span>{" "}
-                <span className="text-rose-800 dark:text-rose-300">
-                  −{count.format(stats.removed)}
-                </span>
+                <span className={TONE.success.ink}>+{count.format(stats.added)}</span>{" "}
+                <span className={TONE.destructive.ink}>−{count.format(stats.removed)}</span>
               </bdi>
               {mine.length > 1 ? (
                 <Button
@@ -348,7 +363,7 @@ function DiffReview({
                   size="sm"
                   agentConfirm={false}
                   disabled={disabled}
-                  className="ms-auto h-7"
+                  className="ms-auto"
                   onClick={() => decide(mine, "keep")}
                 >
                   {copy.keepFile}
@@ -371,7 +386,10 @@ function DiffReview({
                   aria-keyshortcuts="y n j k"
                   data-slot="diff-review-hunk"
                   data-decision={decision}
-                  className="ok-focus-ring flex min-w-0 flex-col rounded-(--ok-radius-surface) bg-muted"
+                  className={cn(
+                    "ok-focus-ring flex min-w-0 flex-col rounded-(--ok-radius-surface)",
+                    PANEL[variant],
+                  )}
                   onKeyDown={(event) => {
                     if (event.target !== event.currentTarget || disabled) return;
                     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -384,7 +402,7 @@ function DiffReview({
                     event.preventDefault();
                   }}
                 >
-                  <div className="flex min-w-0 items-center gap-2 px-3 pt-2">
+                  <div className="flex min-w-0 items-center gap-2 px-(--ok-space-inset-sm) pt-(--ok-space-inset-xs)">
                     {hunk.title ? (
                       <bdi
                         dir="ltr"
@@ -408,7 +426,6 @@ function DiffReview({
                         agentConfirm={false}
                         disabled={disabled}
                         aria-pressed={decision === "keep"}
-                        className="h-7"
                         onClick={() =>
                           decide(
                             [{ file: file.path, hunk }],
@@ -426,7 +443,6 @@ function DiffReview({
                         agentConfirm={false}
                         disabled={disabled}
                         aria-pressed={decision === "reject"}
-                        className="h-7"
                         onClick={() =>
                           decide(
                             [{ file: file.path, hunk }],
@@ -439,7 +455,7 @@ function DiffReview({
                       </Button>
                     </span>
                   </div>
-                  <div className={cn(decision === "reject" && "opacity-50")}>
+                  <div className={cn(decision === "reject" && "opacity-(--ok-disabled-opacity)")}>
                     <HunkLines hunk={hunk} label={{ add: copy.added, remove: copy.removed }} />
                   </div>
                 </div>
@@ -454,6 +470,7 @@ function DiffReview({
 
 export { DiffReview, diffStats, parseDiff };
 export type {
+  DiffReviewVariant,
   DiffDecision,
   DiffDecisions,
   DiffFile,

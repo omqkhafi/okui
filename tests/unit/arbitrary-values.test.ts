@@ -54,7 +54,6 @@ const REASON = {
 const ALLOWED = [
   ...listed("shape", REASON.shape, {
     "components/button.tsx": 4,
-    "components/code.tsx": 1,
     "components/color-picker.tsx": 2,
     "components/confirm-button.tsx": 3,
     "components/hold-button.tsx": 1,
@@ -113,7 +112,6 @@ const ALLOWED = [
     "components/toggle.tsx": 2,
     "components/toolbar.tsx": 5,
     "components/tooltip.tsx": 1,
-    "components/trace.tsx": 2,
     "components/waterfall.tsx": 10,
     "lib/choice.ts": 4,
     "lib/control.ts": 2,
@@ -162,10 +160,16 @@ const ALLOWED = [
     "components/tree.tsx": 5,
     "lib/look-maps.ts": 8,
   }),
+  ...listed(
+    "content",
+    "A glyph or a counter that CSS draws in a line's margin (`+`, `−`, `$`, the line number), so a selection never copies it. Nothing in a class can say it.",
+    {
+      "components/code.tsx": 4,
+    },
+  ),
   ...listed("content", REASON.content, {
     "components/button.tsx": 1,
     "components/carousel.tsx": 1,
-    "components/code.tsx": 4,
     "components/image-cropper.tsx": 1,
     "components/input.tsx": 1,
     "components/label.tsx": 1,
@@ -179,7 +183,7 @@ const ALLOWED = [
     "components/button.tsx": 1,
     "components/card.tsx": 1,
     "components/carousel.tsx": 2,
-    "components/code.tsx": 3,
+    "components/code.tsx": 1,
     "components/color-picker.tsx": 1,
     "components/command.tsx": 1,
     "components/confirm-button.tsx": 1,
@@ -195,7 +199,6 @@ const ALLOWED = [
     "components/float-button.tsx": 2,
     "components/hold-button.tsx": 1,
     "components/inline-edit.tsx": 1,
-    "components/markdown.tsx": 1,
     "components/menu.tsx": 9,
     "components/popover.tsx": 1,
     "components/rating.tsx": 2,
@@ -210,7 +213,6 @@ const ALLOWED = [
     "components/switch.tsx": 1,
     "components/timeline.tsx": 10,
     "components/toolbar.tsx": 2,
-    "components/trace.tsx": 1,
     "components/waterfall.tsx": 5,
     "lib/choice.ts": 1,
   }),
@@ -222,7 +224,6 @@ const ALLOWED = [
     },
   ),
   ...listed("color", REASON.color, {
-    "components/code.tsx": 1,
     "components/float-button.tsx": 5,
     "components/hold-button.tsx": 1,
     "components/scroll-area.tsx": 1,

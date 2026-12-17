@@ -65,21 +65,12 @@ const ALLOWED: Allowed[] = [
     "components/confirm-button.tsx": 1,
   }),
   ...listed("gantt", SHORT, {}),
-  ...listed("gutter", SHORT, {
-    "components/code.tsx": 1,
-  }),
   ...listed("hold", SHORT, {
     "components/hold-button.tsx": 1,
   }),
   ...listed("inactive", SHORT, {}),
   ...listed("ink", SHORT, {
     "components/signature-pad.tsx": 4,
-  }),
-  ...listed("lead", SHORT, {
-    "components/code.tsx": 1,
-  }),
-  ...listed("margin", SHORT, {
-    "components/code.tsx": 1,
   }),
   ...listed("panel", SHORT, {}),
   ...listed("ring", SHORT, {}),

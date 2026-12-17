@@ -42,40 +42,6 @@ import { Plan } from "@/components/okui/plan";
 />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop                                  | Type              | Default  | Description                                                                                  |
-| ------------------------------------- | ----------------- | -------- | -------------------------------------------------------------------------------------------- |
-| `steps`                               | `PlanStep[]`      | required | The steps, in order.                                                                         |
-| `title`                               | `ReactNode`       | "Plan"   | The title of the plan, in the page's language by default.                                    |
-| `description`                         | `ReactNode`       | none     | What the plan is for, above the steps.                                                       |
-| `grouped`                             | `boolean`         | `false`  | Splits the steps into "To do" and "Completed". The step being worked on is among the first.  |
-| `editable`                            | `boolean`         | `false`  | Lets a person move and remove the steps that have not started. Needs `onStepsChange`.        |
-| `onStepsChange`                       | `(steps) => void` | none     | Called with the whole list after a step was moved or removed. Send it back as `steps`.       |
-| `onRun`                               | `(step) => void`  | none     | Shows Run on the next step that has not started, while nothing runs, and calls this with it. |
-| `progress`                            | `boolean`         | `false`  | Draws a thin bar under the title that fills as the steps are done.                           |
-| `open`, `defaultOpen`, `onOpenChange` |                   |          | The open state, as on Collapsible. Without them it follows the work.                         |
-
-</PropsTable>
-
-Each step:
-
-<PropsTable>
-
-| Field         | Type                                          | Description                                                                        |
-| ------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `id`          | `string`                                      | A stable id. A step sent again while it streams is the same step.                  |
-| `title`       | `ReactNode`                                   | What the step is.                                                                  |
-| `description` | `ReactNode`                                   | After the title: a count, a duration, a file.                                      |
-| `status`      | `"pending" \| "running" \| "done" \| "error"` | Where the step is.                                                                 |
-| `details`     | `ReactNode`                                   | More about the step. A step that has it opens, and follows the work while it runs. |
-
-</PropsTable>
-
 ## Overview {/* #overview */}
 
 The plan is shown with every step waiting, each takes its turn, and the plan folds when they are all done. Open it again at any time and your choice stays.
@@ -112,6 +78,40 @@ With `editable` and `onStepsChange`, each step that has not started can move up 
 ## RTL {/* #rtl */}
 
 The lines and their chevron flip with the page, and the progress is written in the page's language. The step titles take the direction of their own text.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type              | Default  | Description                                                                                  |
+| ------------------------------------- | ----------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `steps`                               | `PlanStep[]`      | required | The steps, in order.                                                                         |
+| `title`                               | `ReactNode`       | "Plan"   | The title of the plan, in the page's language by default.                                    |
+| `description`                         | `ReactNode`       | none     | What the plan is for, above the steps.                                                       |
+| `grouped`                             | `boolean`         | `false`  | Splits the steps into "To do" and "Completed". The step being worked on is among the first.  |
+| `editable`                            | `boolean`         | `false`  | Lets a person move and remove the steps that have not started. Needs `onStepsChange`.        |
+| `onStepsChange`                       | `(steps) => void` | none     | Called with the whole list after a step was moved or removed. Send it back as `steps`.       |
+| `onRun`                               | `(step) => void`  | none     | Shows Run on the next step that has not started, while nothing runs, and calls this with it. |
+| `progress`                            | `boolean`         | `false`  | Draws a thin bar under the title that fills as the steps are done.                           |
+| `open`, `defaultOpen`, `onOpenChange` |                   |          | The open state, as on Collapsible. Without them it follows the work.                         |
+
+</PropsTable>
+
+Each step:
+
+<PropsTable>
+
+| Field         | Type                                          | Description                                                                        |
+| ------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `id`          | `string`                                      | A stable id. A step sent again while it streams is the same step.                  |
+| `title`       | `ReactNode`                                   | What the step is.                                                                  |
+| `description` | `ReactNode`                                   | After the title: a count, a duration, a file.                                      |
+| `status`      | `"pending" \| "running" \| "done" \| "error"` | Where the step is.                                                                 |
+| `details`     | `ReactNode`                                   | More about the step. A step that has it opens, and follows the work while it runs. |
+
+</PropsTable>
 
 ## FAQ {/* #faq */}
 

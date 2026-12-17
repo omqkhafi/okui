@@ -49,25 +49,6 @@ const { name, message, frames } = parseStack(error.stack ?? "");
 // frames[0]: { fn: "getUser", file: "/app/src/users.ts", line: 42, column: 17, internal: false }
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop                                  | Type                                    | Default  | Description                                                                               |
-| ------------------------------------- | --------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `error`                               | `string \| { name?, message?, stack? }` | required | The `stack` text, with its first line, or the error. A given `name` or `message` wins.    |
-| `frameHref`                           | `(frame) => string \| undefined`        | none     | The address a frame of yours leads to, such as an editor link. A frame with none is text. |
-| `onFrameClick`                        | `(frame) => void`                       | none     | Called when a frame of yours is pressed, if `frameHref` gave no address for it.           |
-| `internal`                            | `(frame) => boolean`                    | built in | Which frames are not yours. Replaces the default rule.                                    |
-| `foldInternal`                        | `boolean`                               | `true`   | Folds each run of frames that are not yours. Off lists every frame.                       |
-| `open`, `defaultOpen`, `onOpenChange` |                                         |          | The open state, as on Collapsible. It starts closed.                                      |
-
-</PropsTable>
-
-A frame is `{ raw, fn?, file?, line?, column?, native, internal }`. `parseStack(text, internal?)` returns `{ name, message, frames }` and `isInternalFrame(frame)` is the default rule.
-
 ## Overview {/* #overview */}
 
 The error is the line, with how many frames there are. Open it: the frames of your own code are in full, the libraries' are folded, and there is a button that copies the whole stack.
@@ -102,6 +83,25 @@ Firefox and Safari write `name@file:line:column` where V8 writes `at name (file:
 ## RTL {/* #rtl */}
 
 The line and its chevron flip with the page, and the message follows the direction of its own text. Frames are always left to right, with their paths, even in an Arabic page.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type                                    | Default  | Description                                                                               |
+| ------------------------------------- | --------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `error`                               | `string \| { name?, message?, stack? }` | required | The `stack` text, with its first line, or the error. A given `name` or `message` wins.    |
+| `frameHref`                           | `(frame) => string \| undefined`        | none     | The address a frame of yours leads to, such as an editor link. A frame with none is text. |
+| `onFrameClick`                        | `(frame) => void`                       | none     | Called when a frame of yours is pressed, if `frameHref` gave no address for it.           |
+| `internal`                            | `(frame) => boolean`                    | built in | Which frames are not yours. Replaces the default rule.                                    |
+| `foldInternal`                        | `boolean`                               | `true`   | Folds each run of frames that are not yours. Off lists every frame.                       |
+| `open`, `defaultOpen`, `onOpenChange` |                                         |          | The open state, as on Collapsible. It starts closed.                                      |
+
+</PropsTable>
+
+A frame is `{ raw, fn?, file?, line?, column?, native, internal }`. `parseStack(text, internal?)` returns `{ name, message, frames }` and `isInternalFrame(frame)` is the default rule.
 
 ## FAQ {/* #faq */}
 

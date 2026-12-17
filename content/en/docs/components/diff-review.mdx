@@ -41,26 +41,6 @@ import { DiffReview } from "@/components/okui/diff-review";
 <DiffReview patch={proposal.patch} onApply={({ kept }) => applyHunks(kept)} />;
 ```
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop                | Type                                 | Default | Description                                                                   |
-| ------------------- | ------------------------------------ | ------- | ----------------------------------------------------------------------------- |
-| `files`             | `DiffFile[]`                         | none    | The changes by file. Each has a `path` and its `hunks`.                       |
-| `patch`             | `string`                             | none    | A unified diff, read with `parseDiff`. Used when there are no `files`.        |
-| `decisions`         | `Record<string, "keep" \| "reject">` | none    | What has been decided, by hunk id. Controlled.                                |
-| `defaultDecisions`  | `Record<string, "keep" \| "reject">` | `{}`    | What has been decided, when you do not control it.                            |
-| `onDecisionsChange` | `(decisions) => void`                | none    | Called with all the decisions each time one changes.                          |
-| `onApply`           | `(result) => void`                   | none    | Shows Apply, and calls this with the `kept`, `rejected` and `undecided` ones. |
-| `disabled`          | `boolean`                            | `false` | Turns the buttons off, such as while the changes are being applied.           |
-
-</PropsTable>
-
-`parseDiff(patch)` returns the files, and `diffStats(source)` how many lines a hunk, a file or a list of files adds and removes.
-
 ## Overview {/* #overview */}
 
 A patch read into files and hunks. Keep or reject each change, then apply the ones that were kept.
@@ -84,6 +64,27 @@ With `files` and `decisions` the page owns both. Here the first change starts ke
 ## RTL {/* #rtl */}
 
 The page's direction governs the buttons and the counts. Code, paths and line numbers stay left to right, since code reads that way in every language, and a long line scrolls sideways inside its change.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                | Type                                 | Default  | Description                                                                          |
+| ------------------- | ------------------------------------ | -------- | ------------------------------------------------------------------------------------ |
+| `files`             | `DiffFile[]`                         | none     | The changes by file. Each has a `path` and its `hunks`.                              |
+| `patch`             | `string`                             | none     | A unified diff, read with `parseDiff`. Used when there are no `files`.               |
+| `decisions`         | `Record<string, "keep" \| "reject">` | none     | What has been decided, by hunk id. Controlled.                                       |
+| `defaultDecisions`  | `Record<string, "keep" \| "reject">` | `{}`     | What has been decided, when you do not control it.                                   |
+| `onDecisionsChange` | `(decisions) => void`                | none     | Called with all the decisions each time one changes.                                 |
+| `onApply`           | `(result) => void`                   | none     | Shows Apply, and calls this with the `kept`, `rejected` and `undecided` ones.        |
+| `disabled`          | `boolean`                            | `false`  | Turns the buttons off, such as while the changes are being applied.                  |
+| `variant`           | `"soft" \| "bare"`                   | `"soft"` | `soft` draws one fill step under each hunk. `bare` draws none: use it inside a card. |
+
+</PropsTable>
+
+`parseDiff(patch)` returns the files, and `diffStats(source)` how many lines a hunk, a file or a list of files adds and removes.
 
 ## FAQ {/* #faq */}
 

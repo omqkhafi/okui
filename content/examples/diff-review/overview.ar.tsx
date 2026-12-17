@@ -42,6 +42,7 @@ export default function DiffReviewOverviewExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <DiffReview
+          variant="bare"
           patch={PATCH}
           onApply={(r) => outcome({ kept: r.kept.length, rejected: r.rejected.length })} // @outcome
         />

@@ -12,8 +12,14 @@ export default function ConfirmationStatesExample() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <Confirmation name="read_file" description="Reads the file notes.md." always />
         <Confirmation
+          variant="bare"
+          name="read_file"
+          description="Reads the file notes.md."
+          always
+        />
+        <Confirmation
+          variant="bare"
           name="delete_files"
           description="Removes every file in dist/. This cannot be undone."
           destructive

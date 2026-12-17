@@ -28,11 +28,12 @@ export default function CodeUseTabsExample() {
           code={FILES[file]}
           filename={file}
           wrap
-          variant="soft"
+          variant="bare"
           header={
             <Segmented
               aria-label="File"
               size="sm"
+              className="bg-transparent"
               value={file}
               onValueChange={(value) => value && setFile(value as keyof typeof FILES)}
             >

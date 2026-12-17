@@ -29,6 +29,7 @@ export default function ConfirmationOverviewExample() {
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         <Confirmation
+          variant="bare"
           name="delete_files"
           state={answer === "asking" ? "requested" : answer}
           title="حذف 14 ملفًا من المشروع؟"

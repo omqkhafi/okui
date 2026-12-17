@@ -54,29 +54,6 @@ The state is said in the title, in words, and never by the color or the shimmer 
 
 An answer the model waits for on the page itself, such as a tool that runs in the browser, is `pending`, not `error`: it is a wait and not a failure.
 
-## API reference {/* #api */}
-
-It takes the props of `div`, and these.
-
-<PropsTable>
-
-| Prop                                  | Type                                                                    | Default  | Description                                                                                 |
-| ------------------------------------- | ----------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
-| `name`                                | `string`                                                                | required | The tool's own name, such as `search_files`. Shown as written, always left to right.        |
-| `state`                               | `"pending" \| "approval" \| "running" \| "done" \| "error" \| "denied"` | required | Where the call stands. The title says it in words.                                          |
-| `title`                               | `ReactNode`                                                             | none     | Replaces the whole title, for a sentence of your own such as "Searched 12 files".           |
-| `description`                         | `ReactNode`                                                             | none     | After the title: how long it took, how many results.                                        |
-| `icon`                                | OKUI icon                                                               | wrench   | The icon of a finished call. The other states have their own.                               |
-| `input`                               | `unknown`                                                               | none     | What the model sent. Text shows as it is, any other value as indented JSON.                 |
-| `output`                              | `unknown`                                                               | none     | What came back. Text shows as it is, an element is drawn as it is, any other value as JSON. |
-| `error`                               | `string`                                                                | none     | Why it failed.                                                                              |
-| `children`                            | `ReactNode`                                                             | none     | More detail under the output.                                                               |
-| `open`, `defaultOpen`, `onOpenChange` |                                                                         |          | The open state, as on Collapsible. Without them it follows the work.                        |
-
-</PropsTable>
-
-With none of `input`, `output`, `error` or `children` it is a plain line and not a button, so nothing opens on nothing.
-
 ## Overview {/* #overview */}
 
 Run the call: it is prepared, runs, and is done. The line opens while it works and folds after. Open it again to read the input and the output.
@@ -103,6 +80,29 @@ The written title is the state and the tool's name. When you would rather say it
 ## RTL {/* #rtl */}
 
 The line and its chevron flip with the page. The tool's name is code and keeps its own order in an Arabic line, and the input and output are always left to right.
+
+## API reference {/* #api */}
+
+It takes the props of `div`, and these.
+
+<PropsTable>
+
+| Prop                                  | Type                                                                    | Default  | Description                                                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `name`                                | `string`                                                                | required | The tool's own name, such as `search_files`. Shown as written, always left to right.        |
+| `state`                               | `"pending" \| "approval" \| "running" \| "done" \| "error" \| "denied"` | required | Where the call stands. The title says it in words.                                          |
+| `title`                               | `ReactNode`                                                             | none     | Replaces the whole title, for a sentence of your own such as "Searched 12 files".           |
+| `description`                         | `ReactNode`                                                             | none     | After the title: how long it took, how many results.                                        |
+| `icon`                                | OKUI icon                                                               | wrench   | The icon of a finished call. The other states have their own.                               |
+| `input`                               | `unknown`                                                               | none     | What the model sent. Text shows as it is, any other value as indented JSON.                 |
+| `output`                              | `unknown`                                                               | none     | What came back. Text shows as it is, an element is drawn as it is, any other value as JSON. |
+| `error`                               | `string`                                                                | none     | Why it failed.                                                                              |
+| `children`                            | `ReactNode`                                                             | none     | More detail under the output.                                                               |
+| `open`, `defaultOpen`, `onOpenChange` |                                                                         |          | The open state, as on Collapsible. Without them it follows the work.                        |
+
+</PropsTable>
+
+With none of `input`, `output`, `error` or `children` it is a plain line and not a button, so nothing opens on nothing.
 
 ## FAQ {/* #faq */}
 

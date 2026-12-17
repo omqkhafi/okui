@@ -12,6 +12,7 @@ import {
   TraceItem,
   TraceLine,
   TraceLink,
+  TraceStatic,
   TraceTitle,
 } from "../../registry/okui/components/trace";
 import { ar, en } from "../../registry/okui/lib/messages";
@@ -131,5 +132,15 @@ describe("messages", () => {
   test("both languages say the link opens in a new tab", () => {
     expect(en.trace.opensInNewTab.length).toBeGreaterThan(0);
     expect(ar.trace.opensInNewTab).toMatch(/[؀-ۿ]/);
+  });
+});
+
+describe("TraceStatic", () => {
+  test("is a span on the row ladder, so a plain line is as tall as a TraceLine", () => {
+    const out = renderToStaticMarkup(<TraceStatic>Thought for 3s</TraceStatic>);
+    expect(out).toContain('data-slot="trace-static"');
+    expect(out).toContain("<span");
+    expect(out).toContain("min-h-(--ok-row-sm)");
+    expect(out).toContain("Thought for 3s");
   });
 });

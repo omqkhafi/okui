@@ -22,7 +22,7 @@ export default function CodeUsePatchExample() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Code code={PATCH} filename="save.patch" language="diff" copyAdded />
+        <Code variant="bare" code={PATCH} filename="save.patch" language="diff" copyAdded />
       </CardContent>
     </Card>
   );

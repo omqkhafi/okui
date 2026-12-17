@@ -12,6 +12,7 @@ import {
   TraceIcon,
   TraceItem,
   TraceLine,
+  TraceStatic,
   TraceTitle,
 } from "@/components/okui/trace";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
@@ -103,7 +104,7 @@ function Reasoning({
     <div
       data-slot="reasoning"
       data-status={running ? "running" : "done"}
-      className={cn("flex min-w-0 items-start gap-1", className)}
+      className={cn("flex min-w-0 items-center gap-1", className)}
       {...props}
     >
       <Trace className="min-w-0 flex-1">
@@ -118,7 +119,7 @@ function Reasoning({
               </TraceCollapsibleContent>
             </TraceCollapsible>
           ) : (
-            <span className="inline-flex px-2 py-0.5">{line}</span>
+            <TraceStatic>{line}</TraceStatic>
           )}
         </TraceItem>
       </Trace>

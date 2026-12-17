@@ -79,3 +79,23 @@ describe("messages", () => {
     }
   });
 });
+
+describe("Markdown, tables and inline code", () => {
+  const table = "| a | b |\n| - | - |\n| 1 | 2 |\n| 3 | 4 |";
+  test("table cells sit on the row ladder and rows take fill steps", () => {
+    const out = html(table);
+    expect(out).toContain("h-(--ok-markdown-row)");
+    expect(out).toContain("--ok-row-md");
+    expect(out).toContain("even:bg-(--ok-fill-1)");
+    expect(out).not.toContain("bg-muted");
+    const sm = renderToStaticMarkup(<Markdown size="sm">{table}</Markdown>);
+    expect(sm).toContain("--ok-row-sm");
+  });
+
+  test("inline code is 0.9em, like the other blocks", () => {
+    const out = html("a `b` c");
+    expect(out).toContain("text-[0.9em]");
+    expect(out).not.toContain("0.875em");
+    expect(out).toContain("rounded-inner");
+  });
+});

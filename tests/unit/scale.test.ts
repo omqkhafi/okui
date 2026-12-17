@@ -57,16 +57,23 @@ const ALLOWED = [
   ...listed("text-size", REASON.textSize, {
     "components/activity.tsx": 1,
     "components/attachment.tsx": 1,
-    "components/code.tsx": 2,
-    "components/confirmation.tsx": 2,
-    "components/diff-review.tsx": 1,
     "components/inline-edit.tsx": 2,
-    "components/markdown.tsx": 2,
     "components/rich-text-editor.tsx": 3,
-    "components/terminal.tsx": 1,
-    "components/tool.tsx": 1,
     "components/waterfall.tsx": 2,
   }),
+  // Inline code is `0.9em` of the text around it, wherever it stands: a tool's name, a command, a path
+  // in a review, a span in a reply. One size for all of them, and it has to be relative to the line.
+  ...listed(
+    "text-size",
+    "Inline code is `0.9em` of the text around it, in a title, a line or a paragraph, and a link takes the size of its sentence (`inherit`); the type scale has no relative step.",
+    {
+      "components/confirmation.tsx": 2,
+      "components/diff-review.tsx": 1,
+      "components/markdown.tsx": 2,
+      "components/terminal.tsx": 1,
+      "components/tool.tsx": 1,
+    },
+  ),
   ...listed(
     "text-size",
     "The `inherit` size of a cap sets its text to `0.8em` of the text around it, so one cap suits a button, a menu and a paragraph; the type scale has no relative step.",
@@ -86,7 +93,6 @@ const ALLOWED = [
   ...listed("z-index", REASON.zIndex, {
     "components/button.tsx": 2,
     "components/carousel.tsx": 1,
-    "components/code.tsx": 1,
     "components/date-picker.tsx": 2,
     "components/float-button.tsx": 3,
     "components/float.tsx": 3,
@@ -103,7 +109,6 @@ const ALLOWED = [
   ...listed("control-height", REASON.controlHeight, {
     "components/activity.tsx": 1,
     "components/carousel.tsx": 1,
-    "components/diff-review.tsx": 3,
     "components/resizable.tsx": 1,
     "components/waterfall.tsx": 1,
   }),
@@ -112,7 +117,6 @@ const ALLOWED = [
     "components/slider-styles.tsx": 1,
   }),
   ...listed("duration", REASON.duration, {
-    "components/code.tsx": 1,
     "components/confirm-button.tsx": 1,
     "components/doubt-button.tsx": 1,
     "components/float-button.tsx": 2,
@@ -123,17 +127,17 @@ const ALLOWED = [
     "components/slide-button.tsx": 2,
   }),
   ...listed("leading", REASON.leading, {
-    "components/code.tsx": 1,
     "components/inline-edit.tsx": 1,
-    "components/markdown.tsx": 1,
   }),
+  ...listed(
+    "leading",
+    "A link inside a sentence takes the line height of the sentence (`inherit`), so it never makes the line taller.",
+    {
+      "components/markdown.tsx": 1,
+    },
+  ),
   ...listed("opacity", REASON.opacity, {
-    "components/code.tsx": 1,
-    "components/trace.tsx": 1,
     "components/trigger-menu.tsx": 1,
-  }),
-  ...listed("radius", REASON.radius, {
-    "components/markdown.tsx": 1,
   }),
   ...listed(
     "shadow",

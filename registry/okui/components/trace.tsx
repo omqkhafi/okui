@@ -24,6 +24,15 @@ import { cn } from "@/lib/utils";
 // has the same shape, so a thought, a tool call, a source, a plan and a command read alike. A line
 // can open to show more, lead to a page or open a dialog; the lines inside one are a Trace of their
 // own. Nothing here knows what a step is: the title says it, in a sentence.
+//
+// Every line is one step of the row ladder (`--ok-row-sm`, 28px), its text in the middle, whether it
+// opens, leads somewhere or only reads. Flat: no fill, no box and no shadow of its own, so a Trace
+// sits in a reply, a card or a popup without adding a layer. What it opens to may hold a Code block,
+// which is a fill step of its own (layer rule 4).
+//
+// Its own token, declared once here and listed in the API table of the docs page:
+//   --ok-trace-indent   how far the detail of a line sits in from the line's icon: the icon and its gap
+const INDENT = "[--ok-trace-indent:calc(var(--ok-space-inset-md)+var(--ok-space-inset-xs))]";
 
 /** What the work of a line is doing. No status is work that is done. */
 type TraceStatus = "running" | "error" | "pending";
@@ -38,7 +47,7 @@ const LINE =
 // wash, and the keyboard with the focus mark of every control. It hugs its content, so the chevron
 // stays next to the text instead of at the far edge of the page.
 const ACTION =
-  "w-auto max-w-full min-w-0 justify-start rounded-(--ok-radius-control) px-2 py-0.5 font-normal text-muted-foreground hover:bg-(--ok-hover-quiet) hover:text-foreground";
+  "min-h-(--ok-row-sm) w-auto max-w-full min-w-0 justify-start rounded-(--ok-radius-control) px-(--ok-space-inset-xs) py-0 font-normal text-muted-foreground hover:bg-(--ok-hover-quiet) hover:text-foreground";
 
 type TraceProps = React.ComponentProps<"ul">;
 
@@ -59,6 +68,23 @@ function Trace({ className, ...props }: TraceProps) {
 /** One step of a Trace: a line, or a collapsible that holds a line. */
 function TraceItem({ className, ...props }: React.ComponentProps<"li">) {
   return <li data-slot="trace-item" className={cn("min-w-0", className)} {...props} />;
+}
+
+/**
+ * A line with nothing to open: put a `TraceLine` in it. It is the same row as the trigger of a
+ * collapsible line (28px, the same inset), so a plain line and one that opens line up.
+ */
+function TraceStatic({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="trace-static"
+      className={cn(
+        "inline-flex min-h-(--ok-row-sm) max-w-full min-w-0 items-center px-(--ok-space-inset-xs)",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 type TraceLineProps = React.ComponentProps<"span"> & {
@@ -138,7 +164,7 @@ function TraceIcon({ icon, className, ...props }: TraceIconProps) {
         icon={CircleDashedIcon}
         aria-hidden
         data-slot="trace-icon"
-        className={cn("size-4 shrink-0 text-muted-foreground/70", className)}
+        className={cn("size-4 shrink-0 text-muted-foreground", className)}
         {...props}
       />
     );
@@ -149,7 +175,7 @@ function TraceIcon({ icon, className, ...props }: TraceIconProps) {
       data-slot="trace-icon"
       className={cn("flex size-4 shrink-0 items-center justify-center", className)}
     >
-      <span className="size-1.5 rounded-full bg-current opacity-40" />
+      <span className="size-1.5 rounded-full bg-(--ok-fill-strong)" />
     </span>
   );
 }
@@ -226,7 +252,7 @@ function TraceCollapsible({
       variant="default"
       size="default"
       motion={motion}
-      className={cn("[--ok-collapsible-x:0.5rem] [--ok-collapsible-pad:0.125rem]", className)}
+      className={cn("[--ok-collapsible-x:var(--ok-space-inset-xs)]", INDENT, className)}
       controller={controller}
       onOpenChange={handleOpenChange}
       {...(driven ? { open } : { open: followed })}
@@ -258,7 +284,7 @@ function TraceCollapsibleContent({ className, ...props }: CollapsiblePanelProps)
     <CollapsiblePanel
       data-slot="trace-collapsible-content"
       className={cn(
-        "ps-[calc(var(--ok-collapsible-x)+1.5rem)] pe-(--ok-collapsible-x) pt-1 pb-1",
+        "ps-[calc(var(--ok-collapsible-x)+var(--ok-trace-indent))] pe-(--ok-collapsible-x) py-1",
         className,
       )}
       {...props}
@@ -335,6 +361,7 @@ export {
   TraceItem,
   TraceLine,
   TraceLink,
+  TraceStatic,
   TraceTitle,
 };
 export type {

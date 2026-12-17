@@ -610,6 +610,201 @@ test.describe("the conversation", () => {
   }
 });
 
+// The blocks of an AI reply: a code block, a question that asks for a person's say and a table, as the
+// lab draws them in English and in Arabic. What is read is where they sit on the system, not a size of
+// their own: the code block is one fill step (`--ok-fill-1`, never sunken) with a header one rung of
+// the control ladder high and its buttons in the middle of it, its text on the type scale; the
+// question is one panel of a fill step with buttons of the `sm` rung; the table's header and body rows
+// are a step of the row ladder (32px, or 28px at `sm`) with their text in the middle, and every other
+// row a fill step. None casts a shadow, and inside a card (where they are `bare`) no element is
+// painted inside two painted ancestors: the card and one more.
+test.describe("the AI blocks", () => {
+  for (const { theme, dir } of MODES) {
+    test(`${theme}, ${dir}`, async ({ page }) => {
+      await openPage(page, GEOMETRY_PATH, theme, dir);
+      const read = await page.evaluate(() => {
+        const style = (node: Element) => getComputedStyle(node);
+        const clear = "rgba(0, 0, 0, 0)";
+        const fillOf = (token: string) => {
+          const probe = document.createElement("div");
+          probe.style.backgroundColor = `var(${token})`;
+          document.body.append(probe);
+          const value = style(probe).backgroundColor;
+          probe.remove();
+          return value;
+        };
+        const lengthOf = (token: string) => {
+          const probe = document.createElement("div");
+          probe.style.cssText = `position:absolute;visibility:hidden;height:var(${token})`;
+          document.body.append(probe);
+          const value = probe.getBoundingClientRect().height;
+          probe.remove();
+          return value;
+        };
+        const casts = (value: string) =>
+          value !== "none" && !/^(rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?)+$/.test(value);
+        // What the reader sees: a tooltip that has not opened, or a button that appears on hover, is not.
+        const visible = (node: Element) => {
+          const box = node.getBoundingClientRect();
+          return (
+            box.width > 0 &&
+            box.height > 0 &&
+            style(node).visibility !== "hidden" &&
+            style(node).opacity !== "0"
+          );
+        };
+        const painted = (node: Element) =>
+          style(node).backgroundColor !== clear ||
+          style(node).backgroundImage !== "none" ||
+          casts(style(node).boxShadow);
+        // How many painted ancestors the deepest painted element of a block has, up to its root.
+        const depth = (root: Element) => {
+          let deepest = 0;
+          for (const node of root.querySelectorAll("*")) {
+            if (node instanceof SVGElement || !visible(node) || !painted(node)) continue;
+            let count = 0;
+            for (
+              let at = node.parentElement;
+              at && at !== root.parentElement;
+              at = at.parentElement
+            ) {
+              if (painted(at)) count++;
+            }
+            deepest = Math.max(deepest, count);
+          }
+          return deepest;
+        };
+        const shadows = (root: Element) =>
+          [root, ...root.querySelectorAll("*")].filter(
+            (node) => visible(node) && casts(style(node).boxShadow),
+          ).length;
+        const middle = (box: Element, inner: Element) => {
+          const a = box.getBoundingClientRect();
+          const b = inner.getBoundingClientRect();
+          return Math.abs(a.top + a.height / 2 - (b.top + b.height / 2));
+        };
+        const textMiddle = (cell: Element) => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return middle(cell, {
+            getBoundingClientRect: () => range.getBoundingClientRect(),
+          } as Element);
+        };
+        const rect = (node: Element) => node.getBoundingClientRect();
+        const tokens = {
+          fill1: fillOf("--ok-fill-1"),
+          controlLg: lengthOf("--ok-control-lg"),
+          controlSm: lengthOf("--ok-control-sm"),
+          rowSm: lengthOf("--ok-row-sm"),
+          rowMd: lengthOf("--ok-row-md"),
+          sunken: fillOf("--ok-surface-sunken"),
+        };
+        const blocks = [...document.querySelectorAll("[data-blocks]")].map((root) => {
+          const at = (name: string) => root.querySelector(`[data-block=${name}]`)!;
+          const code = at("code").querySelector("[data-slot=code]")!;
+          const header = code.querySelector("[data-slot=code-header]")!;
+          const source = code.querySelector("[data-slot=code-source]")!;
+          const small = at("code-sm").querySelector("[data-slot=code-source]")!;
+          const ask = at("confirmation").querySelector("[data-slot=confirmation]")!;
+          const card = at("confirmation-card");
+          const table = (name: string) => {
+            const cells = [...at(name).querySelectorAll("th, td")];
+            const rows = [...at(name).querySelectorAll("tr")];
+            return {
+              heights: rows.map((row) => rect(row).height),
+              text: Math.max(...cells.map(textMiddle)),
+              fills: rows.map((row) => style(row).backgroundColor),
+            };
+          };
+          return {
+            lang: root.getAttribute("data-blocks"),
+            code: {
+              fill: style(code).backgroundColor,
+              shadows: shadows(at("code")),
+              header: rect(header).height,
+              buttons: [...header.querySelectorAll("button")].map((button) =>
+                middle(header, button),
+              ),
+              size: style(source).fontSize,
+              line: parseFloat(style(source).lineHeight),
+              smallSize: style(small).fontSize,
+              smallLine: parseFloat(style(small).lineHeight),
+              depth: depth(at("code")),
+            },
+            ask: {
+              fill: style(ask).backgroundColor,
+              shadows: shadows(at("confirmation")),
+              buttons: [...ask.querySelectorAll("button")].map((button) => rect(button).height),
+              depth: depth(at("confirmation")),
+            },
+            card: {
+              shadowsBelowCard: shadows(card),
+              depth: depth(card.closest("[data-slot=card]")!),
+              panel: style(card.querySelector("[data-slot=confirmation]")!).backgroundColor,
+              code: style(card.querySelector("[data-slot=code]")!).backgroundColor,
+            },
+            table: table("markdown"),
+            tableSm: table("markdown-sm"),
+          };
+        });
+        return { tokens, blocks };
+      });
+      const { tokens } = read;
+      expect(read.blocks.map((block) => block.lang)).toEqual(["en", "ar"]);
+      for (const block of read.blocks) {
+        const view = `${theme}/${dir}/${block.lang}`;
+        // A code block is one fill step, not sunken, with no shadow and one box deep.
+        expect(block.code.fill, view).toBe(tokens.fill1);
+        expect(block.code.fill, view).not.toBe(tokens.sunken);
+        expect(block.code.shadows, `${view}: the code block casts a shadow`).toBe(0);
+        expect(block.code.depth, `${view}: a box in a box in the code block`).toBeLessThanOrEqual(
+          1,
+        );
+        // The header is a rung of the control ladder and its buttons are in the middle of it.
+        expect(block.code.header, view).toBeCloseTo(tokens.controlLg, 1);
+        expect(block.code.buttons.length, view).toBeGreaterThan(0);
+        for (const off of block.code.buttons)
+          expect(off, `${view}: a header button is off the middle`).toBeLessThan(0.5);
+        // The text is on the type scale: sm is 14px on 20px, and the small block 12px on 16px.
+        expect(block.code.size, view).toBe("14px");
+        expect(block.code.line, view).toBeCloseTo(20, 1);
+        expect(block.code.smallSize, view).toBe("12px");
+        expect(block.code.smallLine, view).toBeCloseTo(16, 1);
+        // The question on the page is one fill step; its buttons are `sm`.
+        expect(block.ask.fill, view).toBe(tokens.fill1);
+        expect(block.ask.shadows, `${view}: the question casts a shadow`).toBe(0);
+        expect(block.ask.depth, `${view}: a box in a box in the question`).toBeLessThanOrEqual(1);
+        expect(block.ask.buttons.length, view).toBeGreaterThan(0);
+        for (const height of block.ask.buttons)
+          expect(height, view).toBeCloseTo(tokens.controlSm, 1);
+        // Inside a card they are bare, and nothing is painted inside more than the card and one box.
+        expect(block.card.panel, view).toBe("rgba(0, 0, 0, 0)");
+        expect(block.card.code, view).toBe("rgba(0, 0, 0, 0)");
+        expect(block.card.shadowsBelowCard, `${view}: a shadow inside the card`).toBe(0);
+        expect(
+          block.card.depth,
+          `${view}: a box in a box in a box in the card`,
+        ).toBeLessThanOrEqual(1);
+        // A table: every row is a step of the row ladder, its text in the middle, every other row a fill.
+        for (const [name, table, row] of [
+          ["table", block.table, tokens.rowMd],
+          ["small table", block.tableSm, tokens.rowSm],
+        ] as const) {
+          expect(table.heights.length, `${view}: ${name}`).toBe(5);
+          for (const height of table.heights)
+            expect(height, `${view}: ${name} row`).toBeCloseTo(row, 1);
+          expect(table.text, `${view}: ${name} text is off the middle`).toBeLessThan(1);
+          // Header, then the rows: the header and every second body row carry the fill.
+          expect(
+            table.fills.map((fill) => fill === tokens.fill1),
+            `${view}: ${name} fills`,
+          ).toEqual([true, false, true, false, true]);
+        }
+      }
+    });
+  }
+});
+
 // The checks above are only as good as what reads the page. This puts a fault in front of the reader
 // and expects to see it.
 test("the readers see a fault when there is one", async ({ page }) => {
@@ -705,46 +900,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "calendar/context-time-off.ar",
     "card/profile",
     "card/profile.ar",
-    "code-command/use-command",
-    "code-command/use-command.ar",
-    "code-command/use-convert",
-    "code-command/use-convert.ar",
-    "code-command/use-prompt",
-    "code-command/use-prompt.ar",
-    "code/use-actions",
-    "code/use-actions.ar",
-    "code/use-ansi",
-    "code/use-ansi.ar",
-    "code/use-collapse",
-    "code/use-collapse.ar",
-    "code/use-diff",
-    "code/use-diff.ar",
-    "code/use-file",
-    "code/use-file.ar",
-    "code/use-focus",
-    "code/use-focus.ar",
-    "code/use-lines",
-    "code/use-lines.ar",
-    "code/use-patch",
-    "code/use-patch.ar",
-    "code/use-sql",
-    "code/use-sql.ar",
-    "code/use-streaming",
-    "code/use-streaming.ar",
-    "code/use-tabs",
-    "code/use-tabs.ar",
-    "code/use-terminal",
-    "code/use-terminal.ar",
-    "confirmation/always",
-    "confirmation/always.ar",
-    "confirmation/overview",
-    "confirmation/overview.ar",
-    "confirmation/states",
-    "confirmation/states.ar",
-    "diff-review/controlled",
-    "diff-review/controlled.ar",
-    "diff-review/overview",
-    "diff-review/overview.ar",
     "field/context-profile",
     "field/context-profile.ar",
     "gantt-chart/in-card",
@@ -769,8 +924,6 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "image-cropper/states.ar",
     "input/context-profile",
     "input/context-profile.ar",
-    "markdown/overview",
-    "markdown/overview.ar",
     "meter/context-usage",
     "meter/context-usage.ar",
     "segmented/context-pricing",

@@ -139,3 +139,14 @@ describe("DiffReview", () => {
     expect(html(<DiffReview patch="" />)).toContain("No changes to review.");
   });
 });
+
+describe("DiffReview, variant", () => {
+  test("soft fills each hunk with one step and bare does not", () => {
+    const soft = html(<DiffReview patch={PATCH} />);
+    const bare = html(<DiffReview patch={PATCH} variant="bare" />);
+    expect(soft).toContain('data-variant="soft"');
+    expect(soft).toContain("bg-(--ok-fill-1)");
+    expect(bare).toContain('data-variant="bare"');
+    expect(bare).not.toContain("bg-(--ok-fill-1)");
+  });
+});

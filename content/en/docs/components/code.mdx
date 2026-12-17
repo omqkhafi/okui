@@ -32,7 +32,7 @@ Installing Code also installs Foundation, Button, Toggle, [Tooltip](/docs/compon
 
 ## Share a file {/* #file */}
 
-The header holds the file name and the copy button, and the code sits on a panel under it. Press Copy link: the line under the code says what happened, tints for a moment and settles.
+The header holds the file name and the copy button, and the code sits under it on the same fill. Press Copy link: the line under the code says what happened, tints for a moment and settles.
 
 <ComponentPreview name="code/use-file" />
 
@@ -120,7 +120,7 @@ With `maxLines` a longer source is cut to that many lines, its last line fades o
 
 ## Variants {/* #variants */}
 
-`panel` is a muted card: the header sits on the card and the code on a panel of the page's fill, set in a rounded frame. `soft` is one muted surface with the header and the code together, for a block that already sits on a card of its own. Neither draws a line.
+`soft` (the default) is one fill step (`--ok-fill-1`) with the header and the code together, for a block on the page or in a reply. `bare` has no fill at all: use it inside a card or any other surface, where a fill would make the lines it marks and its buttons a box in a box in a box. Neither is sunken, draws a line or casts a shadow.
 
 <ComponentPreview name="code/use-variants" />
 
@@ -177,42 +177,58 @@ The header and the tabs follow the direction of the page. The source, its number
 
 <PropsTable>
 
-| Prop             | Type                                                     | Default     | Description                                                                                 |
-| ---------------- | -------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
-| `code`           | `string`                                                 | none        | Shown, and copied by the button.                                                            |
-| `filename`       | `string`                                                 | none        | The name in the header. Without one the header says "Source code".                          |
-| `language`       | `string`                                                 | `"tsx"`     | Named in the header and used to color the source. See the languages below. `text` is plain. |
-| `icon`           | `IconSource \| false`                                    | by file     | The icon before the name: an OKUI icon or an element of your own. `false` leaves it out.    |
-| `lineNumbers`    | `boolean`                                                | `false`     | Numbers the lines in a gutter that is not text, so a copy never has the numbers.            |
-| `startLine`      | `number`                                                 | `1`         | The number of the first line.                                                               |
-| `highlightLines` | `(number \| "3-5")[]`                                    | none        | Marks lines by the number in the gutter.                                                    |
-| `diff`           | `{ added?: CodeLineRange[]; removed?: CodeLineRange[] }` | none        | Marks lines as added or removed, with a `+` or a `−` in the margin that is not copied.      |
-| `copyAdded`      | `boolean`                                                | `false`     | Adds a button that copies only the added lines, without their signs.                        |
-| `focusLines`     | `CodeLineRange[]`                                        | none        | Dims and blurs every other line until the pointer is over the block or it has the focus.    |
-| `prompt`         | `boolean`                                                | `false`     | Puts `$` before each command of a shell source, not before a comment or a continued line.   |
-| `maxLines`       | `number`                                                 | none        | Cuts a longer source to this many lines, with a button that shows the rest.                 |
-| `foldable`       | `boolean`                                                | `false`     | A button at the end of the header that folds the block to its header and opens it again.    |
-| `maxHeight`      | `number \| string`                                       | none        | Stops the block at this height and scrolls the rest.                                        |
-| `status`         | `"streaming" \| "complete"`                              | none        | `streaming` while the code is being written: the header says so and the end is followed.    |
-| `wrap`           | `boolean`                                                | `false`     | Wraps long lines instead of scrolling them.                                                 |
-| `wrapToggle`     | `boolean`                                                | `false`     | Adds a button that turns wrapping on and off, starting from `wrap`.                         |
-| `scrollbar`      | `boolean`                                                | `false`     | Draws a thin scrollbar on the code. Off by default, as everywhere in OKUI.                  |
-| `download`       | `boolean \| string`                                      | `false`     | Adds a button that saves the code as a file. A string is the name of the file.              |
-| `header`         | `ReactNode \| false`                                     | none        | Takes the place of the file name, for tabs of your own. `false` leaves the header out.      |
-| `toolbar`        | `ReactNode`                                              | none        | A row between the header and the source.                                                    |
-| `footer`         | `ReactNode`                                              | none        | A row under the source.                                                                     |
-| `actions`        | `ReactNode`                                              | none        | Controls before the copy button.                                                            |
-| `copyLabel`      | `string`                                                 | "Copy code" | The name of the icon-only copy button, such as what it copies.                              |
-| `variant`        | `"panel" \| "soft"`                                      | `"panel"`   | A muted card with the code on a panel of the page's fill, or one muted surface.             |
-| `size`           | `"default" \| "sm"`                                      | `"default"` | `sm` is for a block inside a card or a message.                                             |
-| `onCopy`         | `(code: string) => void`                                 | none        | Called after the code has been copied.                                                      |
-| `className`      | `string`                                                 | none        | Merged last.                                                                                |
+| Prop             | Type                                                     | Default     | Description                                                                                      |
+| ---------------- | -------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------ |
+| `code`           | `string`                                                 | none        | Shown, and copied by the button.                                                                 |
+| `filename`       | `string`                                                 | none        | The name in the header. Without one the header says "Source code".                               |
+| `language`       | `string`                                                 | `"tsx"`     | Named in the header and used to color the source. See the languages below. `text` is plain.      |
+| `icon`           | `IconSource \| false`                                    | by file     | The icon before the name: an OKUI icon or an element of your own. `false` leaves it out.         |
+| `lineNumbers`    | `boolean`                                                | `false`     | Numbers the lines in a gutter that is not text, so a copy never has the numbers.                 |
+| `startLine`      | `number`                                                 | `1`         | The number of the first line.                                                                    |
+| `highlightLines` | `(number \| "3-5")[]`                                    | none        | Marks lines by the number in the gutter.                                                         |
+| `diff`           | `{ added?: CodeLineRange[]; removed?: CodeLineRange[] }` | none        | Marks lines as added or removed, with a `+` or a `−` in the margin that is not copied.           |
+| `copyAdded`      | `boolean`                                                | `false`     | Adds a button that copies only the added lines, without their signs.                             |
+| `focusLines`     | `CodeLineRange[]`                                        | none        | Dims and blurs every other line until the pointer is over the block or it has the focus.         |
+| `prompt`         | `boolean`                                                | `false`     | Puts `$` before each command of a shell source, not before a comment or a continued line.        |
+| `maxLines`       | `number`                                                 | none        | Cuts a longer source to this many lines, with a button that shows the rest.                      |
+| `foldable`       | `boolean`                                                | `false`     | A button at the end of the header that folds the block to its header and opens it again.         |
+| `maxHeight`      | `number \| string`                                       | none        | Stops the block at this height and scrolls the rest.                                             |
+| `status`         | `"streaming" \| "complete"`                              | none        | `streaming` while the code is being written: the header says so and the end is followed.         |
+| `wrap`           | `boolean`                                                | `false`     | Wraps long lines instead of scrolling them.                                                      |
+| `wrapToggle`     | `boolean`                                                | `false`     | Adds a button that turns wrapping on and off, starting from `wrap`.                              |
+| `scrollbar`      | `boolean`                                                | `false`     | Draws a thin scrollbar on the code. Off by default, as everywhere in OKUI.                       |
+| `download`       | `boolean \| string`                                      | `false`     | Adds a button that saves the code as a file. A string is the name of the file.                   |
+| `header`         | `ReactNode \| false`                                     | none        | Takes the place of the file name, for tabs of your own. `false` leaves the header out.           |
+| `toolbar`        | `ReactNode`                                              | none        | A row between the header and the source.                                                         |
+| `footer`         | `ReactNode`                                              | none        | A row under the source.                                                                          |
+| `actions`        | `ReactNode`                                              | none        | Controls before the copy button.                                                                 |
+| `copyLabel`      | `string`                                                 | "Copy code" | The name of the icon-only copy button, such as what it copies.                                   |
+| `variant`        | `"soft" \| "bare"`                                       | `"soft"`    | One fill step with the header and the code together, or no fill, for a block inside a card.      |
+| `size`           | `"default" \| "sm"`                                      | `"default"` | The text: 14px on a 20px line, or `sm`, 12px on a 16px line, for a block in a card or a message. |
+| `onCopy`         | `(code: string) => void`                                 | none        | Called after the code has been copied.                                                           |
+| `className`      | `string`                                                 | none        | Merged last.                                                                                     |
 
 </PropsTable>
 
 Other props of a `section` pass through. `CodeLineRange` is a number or a run written `"3-5"`, counted as the gutter counts, so with `startLine={12}` the first line is `12`.
 
 The colors cover JavaScript and TypeScript (`ts`, `tsx`, `js`, `jsx`), JSON, CSS, markup (`html`, `svg`, `xml`), shell (`bash`, `sh`), Python (`py`), Go, Rust, SQL, YAML (`yml`), TOML, INI, `.env`, Dockerfile, Markdown (`md`), patches (`diff`), terminal output (`terminal`, `console`, `log`) and ANSI output (`ansi`). Any other language is shown, with fewer colors.
+
+### Tokens {/* #api-tokens */}
+
+The block declares these on its root. Set one with a class on the block, `className="[--ok-code-pad:var(--ok-space-inset-md)]"`.
+
+<PropsTable>
+
+| Token              | Set by                     | Description                                                                        |
+| ------------------ | -------------------------- | ---------------------------------------------------------------------------------- |
+| `--ok-code-header` | the block                  | The height of the header row: `--ok-control-lg`, so its buttons sit in the middle. |
+| `--ok-code-pad`    | the block                  | The room between the edge of the block and its text: `--ok-space-inset-sm`.        |
+| `--ok-code-gutter` | `lineNumbers`, `startLine` | The width of the line numbers, from the digits of the last line.                   |
+| `--ok-code-lead`   | `lineNumbers`              | The room between the numbers and the code.                                         |
+| `--ok-code-margin` | `diff`, `prompt`, a patch  | The room of the `+`, `−` and `$` signs, when a line has one.                       |
+
+</PropsTable>
 
 ### Code Command {/* #api-command */}
 
