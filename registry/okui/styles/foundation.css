@@ -221,6 +221,13 @@
     --ok-popup-slide: 4px;
     --ok-popup-exit-ratio: 0.65;
     --ok-popup-fade: 100ms;
+    /* The width of a toast region (Toast, UndoToast): one toast, or the page less --ok-space-inset-xl on a
+       screen narrower than that. */
+    --ok-toast-width: min(24rem, calc(100vw - var(--ok-space-inset-xl)));
+    /* The travel of a toast, as a share of its own size: how far the newest slides in from its edge and
+       out again, and how far a swiped one goes on along the swipe that dismissed it. */
+    --ok-toast-slide: 100%;
+    --ok-toast-swipe: 120%;
 
     --ok-dir: 1;
 

@@ -102,9 +102,6 @@ const ALLOWED: Allowed[] = [
   ...listed("tm", SHORT, {
     "components/trigger-menu.tsx": 2,
   }),
-  ...listed("undo", SHORT, {
-    "components/undo-toast.tsx": 1,
-  }),
   ...listed("zoom", SHORT, {
     "components/image-cropper.tsx": 1,
   }),
