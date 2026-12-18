@@ -2,7 +2,11 @@
   "name": "coupon",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["coupon"], "ar": ["قسيمة", "كوبون"] },
+  "aliases": ["voucher", "promo-code"],
+  "tags": {
+    "en": ["coupon", "voucher", "promo", "code"],
+    "ar": ["قسيمة", "كوبون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

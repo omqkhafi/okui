@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "fitness-gym",
   "tags": {
-    "en": ["weight", "bench", "press"],
-    "ar": ["مقعد الأثقال", "بنش"]
+    "en": ["weight", "bench", "press", "scale", "mass", "kg", "body"],
+    "ar": ["مقعد الأثقال", "بنش", "وزن", "ميزان", "كتلة", "جسم"]
   },
   "families": {
     "rounded": {

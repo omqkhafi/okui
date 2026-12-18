@@ -2,7 +2,10 @@
   "name": "beehive",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["beehive"], "ar": ["خلية نحل"] },
+  "tags": {
+    "en": ["beehive"],
+    "ar": ["خلية نحل"]
+  },
   "families": {
     "rounded": {
       "layers": [

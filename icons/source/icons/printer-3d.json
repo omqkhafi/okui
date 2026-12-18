@@ -2,7 +2,10 @@
   "name": "printer-3d",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["printer", "3d"], "ar": ["طابعة", "ثلاثي الأبعاد"] },
+  "tags": {
+    "en": ["printer", "3d", "print", "paper", "output"],
+    "ar": ["طابعة", "ثلاثي الأبعاد", "طباعة", "ورق"]
+  },
   "families": {
     "rounded": {
       "layers": [

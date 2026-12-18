@@ -2,7 +2,21 @@
   "name": "truck-settings",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "settings"], "ar": ["شاحنة", "إعدادات"] },
+  "tags": {
+    "en": [
+      "truck",
+      "settings",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["شاحنة", "إعدادات", "توصيل", "شحن", "نقل", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "truck",
   "modifier": "settings",
   "adapted": "hugeicons",

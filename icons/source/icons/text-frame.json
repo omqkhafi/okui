@@ -2,7 +2,10 @@
   "name": "text-frame",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["text", "frame"], "ar": ["نص", "إطار"] },
+  "tags": {
+    "en": ["text", "frame", "type", "font", "words", "writing"],
+    "ar": ["نص", "إطار", "كتابة", "خط", "كلمات"]
+  },
   "families": {
     "rounded": {
       "layers": [

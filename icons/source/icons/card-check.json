@@ -2,7 +2,23 @@
   "name": "card-check",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "check"], "ar": ["بطاقة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "card",
+      "check",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["بطاقة", "صح", "تحقق", "دفع", "ائتمان", "مصرفية", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "families": {
     "rounded": {
       "layers": [

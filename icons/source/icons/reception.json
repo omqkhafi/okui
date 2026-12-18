@@ -2,7 +2,10 @@
   "name": "reception",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["reception"], "ar": ["استقبال"] },
+  "tags": {
+    "en": ["reception"],
+    "ar": ["استقبال"]
+  },
   "families": {
     "rounded": {
       "layers": [

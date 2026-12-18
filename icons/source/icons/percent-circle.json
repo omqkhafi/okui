@@ -2,7 +2,10 @@
   "name": "percent-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["percent", "circle"], "ar": ["نسبة مئوية", "دائرة"] },
+  "tags": {
+    "en": ["percent", "circle", "round", "ring", "dot"],
+    "ar": ["نسبة مئوية", "دائرة", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "percent",
   "adapted": "hugeicons",

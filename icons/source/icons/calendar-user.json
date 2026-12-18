@@ -2,7 +2,23 @@
   "name": "calendar-user",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "user"], "ar": ["تقويم", "مستخدم"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "user",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "person",
+      "account",
+      "profile",
+      "member"
+    ],
+    "ar": ["تقويم", "مستخدم", "تاريخ", "يوم", "موعد", "جدول", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "calendar",
   "modifier": "user",
   "adapted": "hugeicons",

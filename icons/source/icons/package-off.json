@@ -2,7 +2,22 @@
   "name": "package-off",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "off"], "ar": ["طرد", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "package",
+      "off",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["طرد", "إيقاف", "معطل", "صندوق", "شحنة", "توصيل", "طلب", "مغلق", "بدون"]
+  },
   "base": "package",
   "modifier": "off",
   "adapted": "hugeicons",

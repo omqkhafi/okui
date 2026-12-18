@@ -2,7 +2,20 @@
   "name": "settings-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["settings", "square"], "ar": ["إعدادات", "مربع"] },
+  "tags": {
+    "en": [
+      "settings",
+      "square",
+      "preferences",
+      "options",
+      "configuration",
+      "gear",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["إعدادات", "مربع", "خيارات", "ضبط", "تهيئة", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "settings",
   "adapted": "hugeicons",

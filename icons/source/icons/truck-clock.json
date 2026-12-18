@@ -2,7 +2,21 @@
   "name": "truck-clock",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "clock"], "ar": ["شاحنة", "ساعة"] },
+  "tags": {
+    "en": [
+      "truck",
+      "clock",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["شاحنة", "ساعة", "توصيل", "شحن", "نقل", "وقت", "زمن", "موعد"]
+  },
   "base": "truck",
   "modifier": "clock",
   "adapted": "hugeicons",

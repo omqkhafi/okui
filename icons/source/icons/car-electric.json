@@ -2,7 +2,10 @@
   "name": "car-electric",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["car", "electric"], "ar": ["سيارة", "كهربائي"] },
+  "tags": {
+    "en": ["car", "electric", "vehicle", "auto", "drive", "automobile"],
+    "ar": ["سيارة", "كهربائي", "مركبة", "قيادة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "voice-assistant",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["voice", "assistant"], "ar": ["صوت", "مساعد"] },
+  "tags": {
+    "en": ["voice", "assistant"],
+    "ar": ["صوت", "مساعد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

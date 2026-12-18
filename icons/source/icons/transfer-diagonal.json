@@ -2,7 +2,10 @@
   "name": "transfer-diagonal",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["transfer", "diagonal"], "ar": ["تحويل", "قطري"] },
+  "tags": {
+    "en": ["transfer", "diagonal"],
+    "ar": ["تحويل", "قطري"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,23 @@
   "name": "location-edit",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "edit"], "ar": ["موقع", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "location",
+      "edit",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "modify",
+      "change",
+      "update",
+      "write"
+    ],
+    "ar": ["موقع", "تعديل", "تحرير", "مكان", "عنوان", "خريطة", "دبوس", "تغيير", "تحديث"]
+  },
   "base": "location",
   "modifier": "edit",
   "adapted": "hugeicons",

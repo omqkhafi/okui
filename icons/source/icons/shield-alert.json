@@ -2,7 +2,22 @@
   "name": "shield-alert",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "alert"], "ar": ["درع", "حماية", "تنبيه"] },
+  "tags": {
+    "en": [
+      "shield",
+      "alert",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["درع", "حماية", "تنبيه", "أمان", "وقاية", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

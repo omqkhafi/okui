@@ -2,7 +2,10 @@
   "name": "charging-station",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["charging", "station"], "ar": ["شحن", "محطة"] },
+  "tags": {
+    "en": ["charging", "station"],
+    "ar": ["شحن", "محطة"]
+  },
   "families": {
     "rounded": {
       "layers": [

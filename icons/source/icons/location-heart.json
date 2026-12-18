@@ -2,7 +2,23 @@
   "name": "location-heart",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "heart"], "ar": ["موقع", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "location",
+      "heart",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["موقع", "قلب", "مفضلة", "مكان", "عنوان", "خريطة", "دبوس", "إعجاب", "حب"]
+  },
   "base": "location",
   "modifier": "heart",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "divide-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["divide", "square"], "ar": ["قسمة", "مربع"] },
+  "tags": {
+    "en": ["divide", "square", "box", "rectangle", "block"],
+    "ar": ["قسمة", "مربع", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "divide",
   "adapted": "hugeicons",

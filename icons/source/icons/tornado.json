@@ -2,7 +2,10 @@
   "name": "tornado",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["tornado"], "ar": ["إعصار"] },
+  "tags": {
+    "en": ["tornado"],
+    "ar": ["إعصار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

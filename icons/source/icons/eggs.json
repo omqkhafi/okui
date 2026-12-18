@@ -2,7 +2,10 @@
   "name": "eggs",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["eggs"], "ar": ["بيض"] },
+  "tags": {
+    "en": ["eggs"],
+    "ar": ["بيض"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

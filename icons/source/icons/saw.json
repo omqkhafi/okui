@@ -2,7 +2,10 @@
   "name": "saw",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["saw"], "ar": ["منشار"] },
+  "tags": {
+    "en": ["saw"],
+    "ar": ["منشار"]
+  },
   "families": {
     "rounded": {
       "layers": [

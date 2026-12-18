@@ -2,7 +2,10 @@
   "name": "petri-dish",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["petri", "dish"], "ar": ["طبق بتري", "طبق"] },
+  "tags": {
+    "en": ["petri", "dish"],
+    "ar": ["طبق بتري", "طبق"]
+  },
   "families": {
     "rounded": {
       "layers": [

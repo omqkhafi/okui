@@ -2,7 +2,10 @@
   "name": "oud",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["oud"], "ar": ["عود"] },
+  "tags": {
+    "en": ["oud"],
+    "ar": ["عود"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,20 @@
   "name": "folder-question",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "question"], "ar": ["مجلد", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "folder",
+      "question",
+      "directory",
+      "collection",
+      "archive",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["مجلد", "سؤال", "استفهام", "حافظة", "تصنيف", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "folder",
   "modifier": "question",
   "adapted": "hugeicons",

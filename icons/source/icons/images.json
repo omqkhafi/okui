@@ -2,7 +2,11 @@
   "name": "images",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["images"], "ar": ["صور"] },
+  "aliases": ["gallery", "photos", "pictures"],
+  "tags": {
+    "en": ["images", "gallery", "photos", "pictures"],
+    "ar": ["صور"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

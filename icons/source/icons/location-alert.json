@@ -2,7 +2,23 @@
   "name": "location-alert",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "alert"], "ar": ["موقع", "تنبيه"] },
+  "tags": {
+    "en": [
+      "location",
+      "alert",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "warning",
+      "attention",
+      "caution",
+      "error"
+    ],
+    "ar": ["موقع", "تنبيه", "مكان", "عنوان", "خريطة", "دبوس", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "location",
   "modifier": "alert",
   "adapted": "hugeicons",

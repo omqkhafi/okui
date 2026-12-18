@@ -2,7 +2,10 @@
   "name": "meter",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["meter"], "ar": ["عداد"] },
+  "tags": {
+    "en": ["meter"],
+    "ar": ["عداد"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "brackets-square",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["brackets", "square"], "ar": ["أقواس", "مربع"] },
+  "tags": {
+    "en": ["brackets", "square", "box", "rectangle", "block"],
+    "ar": ["أقواس", "مربع", "صندوق", "مستطيل"]
+  },
   "families": {
     "rounded": {
       "layers": [

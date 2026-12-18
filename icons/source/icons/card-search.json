@@ -2,7 +2,21 @@
   "name": "card-search",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "search"], "ar": ["بطاقة", "بحث"] },
+  "tags": {
+    "en": [
+      "card",
+      "search",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["بطاقة", "بحث", "دفع", "ائتمان", "مصرفية", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "card",
   "modifier": "search",
   "adapted": "hugeicons",

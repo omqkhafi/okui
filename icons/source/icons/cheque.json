@@ -2,7 +2,10 @@
   "name": "cheque",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["cheque"], "ar": ["شيك"] },
+  "tags": {
+    "en": ["cheque"],
+    "ar": ["شيك"]
+  },
   "families": {
     "rounded": {
       "layers": [

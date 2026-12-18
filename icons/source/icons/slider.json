@@ -2,7 +2,11 @@
   "name": "slider",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["slider"], "ar": ["شريط تمرير"] },
+  "aliases": ["sliders", "adjustments", "tune"],
+  "tags": {
+    "en": ["slider", "sliders", "adjustments", "tune"],
+    "ar": ["شريط تمرير"]
+  },
   "families": {
     "rounded": {
       "layers": [

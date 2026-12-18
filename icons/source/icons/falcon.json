@@ -2,7 +2,10 @@
   "name": "falcon",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["falcon"], "ar": ["صقر"] },
+  "tags": {
+    "en": ["falcon"],
+    "ar": ["صقر"]
+  },
   "families": {
     "rounded": {
       "layers": [

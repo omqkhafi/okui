@@ -2,7 +2,22 @@
   "name": "bell-user",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "user"], "ar": ["جرس", "إشعار", "مستخدم"] },
+  "tags": {
+    "en": [
+      "bell",
+      "user",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["جرس", "إشعار", "مستخدم", "تنبيه", "تذكير", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "bell",
   "modifier": "user",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "clipboard-search",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "search"], "ar": ["حافظة", "بحث"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "search",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["حافظة", "بحث", "لوحة", "نسخ", "مهام", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "clipboard",
   "modifier": "search",
   "adapted": "hugeicons",

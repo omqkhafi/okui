@@ -2,7 +2,21 @@
   "name": "database-clock",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "clock"], "ar": ["قاعدة بيانات", "ساعة"] },
+  "tags": {
+    "en": [
+      "database",
+      "clock",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["قاعدة بيانات", "ساعة", "تخزين", "سجلات", "وقت", "زمن", "موعد"]
+  },
   "base": "database",
   "modifier": "clock",
   "adapted": "hugeicons",
@@ -35,7 +49,8 @@
           "d": "M15.25 17.5a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0-6.5 0Z",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
           "d": "M18.5 15.9v1.6l1.1.9",

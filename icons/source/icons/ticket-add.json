@@ -2,7 +2,22 @@
   "name": "ticket-add",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "add"], "ar": ["تذكرة", "إضافة"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "add",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["تذكرة", "إضافة", "دخول", "قسيمة", "حجز", "فعالية", "جديد", "إنشاء", "زائد"]
+  },
   "base": "ticket",
   "modifier": "add",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "steering-wheel",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["steering", "wheel"], "ar": ["مقود", "عجلة"] },
+  "tags": {
+    "en": ["steering", "wheel"],
+    "ar": ["مقود", "عجلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

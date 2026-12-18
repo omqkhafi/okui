@@ -2,7 +2,10 @@
   "name": "bank-transfer",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["bank", "transfer"], "ar": ["بنك", "مصرف", "تحويل"] },
+  "tags": {
+    "en": ["bank", "transfer", "finance", "banking", "account", "deposit"],
+    "ar": ["بنك", "مصرف", "تحويل", "مالية", "حساب"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "prayer-times",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["prayer", "times"], "ar": ["صلاة", "أوقات"] },
+  "tags": {
+    "en": ["prayer", "times", "salah", "worship", "islam"],
+    "ar": ["صلاة", "أوقات", "عبادة", "دعاء"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,22 @@
   "name": "calendar-minus",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "minus"], "ar": ["تقويم", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "minus",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["تقويم", "ناقص", "طرح", "تاريخ", "يوم", "موعد", "جدول", "إنقاص"]
+  },
   "base": "calendar",
   "modifier": "minus",
   "adapted": "hugeicons",

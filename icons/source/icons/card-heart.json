@@ -2,7 +2,21 @@
   "name": "card-heart",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "heart"], "ar": ["بطاقة", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "card",
+      "heart",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["بطاقة", "قلب", "مفضلة", "دفع", "ائتمان", "مصرفية", "إعجاب", "حب"]
+  },
   "base": "card",
   "modifier": "heart",
   "adapted": "hugeicons",

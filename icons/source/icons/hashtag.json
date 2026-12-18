@@ -2,7 +2,10 @@
   "name": "hashtag",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["hashtag"], "ar": ["وسم", "هاشتاق"] },
+  "tags": {
+    "en": ["hashtag"],
+    "ar": ["وسم", "هاشتاق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "license",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["license"], "ar": ["رخصة"] },
+  "tags": {
+    "en": ["license"],
+    "ar": ["رخصة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

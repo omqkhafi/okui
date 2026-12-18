@@ -2,7 +2,10 @@
   "name": "earth-leaf",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["earth", "leaf"], "ar": ["الأرض", "ورقة شجر"] },
+  "tags": {
+    "en": ["earth", "leaf", "nature", "plant", "eco", "green"],
+    "ar": ["الأرض", "ورقة شجر", "ورقة", "طبيعة", "نبات", "بيئة", "أخضر"]
+  },
   "families": {
     "rounded": {
       "layers": [

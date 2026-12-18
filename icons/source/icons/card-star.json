@@ -2,7 +2,21 @@
   "name": "card-star",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "star"], "ar": ["بطاقة", "نجمة"] },
+  "tags": {
+    "en": [
+      "card",
+      "star",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["بطاقة", "نجمة", "دفع", "ائتمان", "مصرفية", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "card",
   "modifier": "star",
   "adapted": "hugeicons",

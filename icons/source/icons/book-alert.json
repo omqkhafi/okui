@@ -2,7 +2,22 @@
   "name": "book-alert",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "alert"], "ar": ["كتاب", "تنبيه"] },
+  "tags": {
+    "en": [
+      "book",
+      "alert",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["كتاب", "تنبيه", "قراءة", "مكتبة", "دراسة", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "book",
   "modifier": "alert",
   "adapted": "hugeicons",

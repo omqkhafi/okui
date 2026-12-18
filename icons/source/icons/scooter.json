@@ -2,14 +2,18 @@
   "name": "scooter",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["scooter"], "ar": ["سكوتر"] },
+  "tags": {
+    "en": ["scooter"],
+    "ar": ["سكوتر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M2 18A2 2 0 0 0 6 18A2 2 0 0 0 2 18Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M18 18A2 2 0 0 0 22 18A2 2 0 0 0 18 18Z",
@@ -31,7 +35,8 @@
       "layers": [
         {
           "d": "M2 18A2 2 0 0 0 6 18A2 2 0 0 0 2 18Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M18 18A2 2 0 0 0 22 18A2 2 0 0 0 18 18Z",

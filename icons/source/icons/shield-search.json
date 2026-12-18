@@ -2,7 +2,21 @@
   "name": "shield-search",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "search"], "ar": ["درع", "حماية", "بحث"] },
+  "tags": {
+    "en": [
+      "shield",
+      "search",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["درع", "حماية", "بحث", "أمان", "وقاية", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "shield",
   "modifier": "search",
   "adapted": "hugeicons",

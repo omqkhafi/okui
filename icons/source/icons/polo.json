@@ -2,7 +2,10 @@
   "name": "polo",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["polo"], "ar": ["بولو"] },
+  "tags": {
+    "en": ["polo"],
+    "ar": ["بولو"]
+  },
   "families": {
     "rounded": {
       "layers": [

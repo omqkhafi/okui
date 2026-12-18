@@ -2,7 +2,21 @@
   "name": "clipboard-question",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "question"], "ar": ["حافظة", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "question",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["حافظة", "سؤال", "استفهام", "لوحة", "نسخ", "مهام", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "clipboard",
   "modifier": "question",
   "adapted": "hugeicons",

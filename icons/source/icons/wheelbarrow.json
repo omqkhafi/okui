@@ -2,7 +2,10 @@
   "name": "wheelbarrow",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["wheelbarrow"], "ar": ["عربة يد"] },
+  "tags": {
+    "en": ["wheelbarrow"],
+    "ar": ["عربة يد"]
+  },
   "families": {
     "rounded": {
       "layers": [

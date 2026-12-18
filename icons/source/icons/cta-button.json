@@ -2,7 +2,10 @@
   "name": "cta-button",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["cta", "button"], "ar": ["دعوة لإجراء", "زر"] },
+  "tags": {
+    "en": ["cta", "button"],
+    "ar": ["دعوة لإجراء", "زر"]
+  },
   "families": {
     "rounded": {
       "layers": [

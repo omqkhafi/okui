@@ -2,7 +2,11 @@
   "name": "git-commit",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["git", "commit"], "ar": ["جيت", "إيداع"] },
+  "aliases": ["commit"],
+  "tags": {
+    "en": ["git", "commit", "version", "control", "repository"],
+    "ar": ["جيت", "إيداع", "جت", "مستودع", "إدارة النسخ"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

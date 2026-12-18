@@ -2,7 +2,10 @@
   "name": "remote-work",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["remote", "work"], "ar": ["ريموت", "تحكم عن بعد", "عمل"] },
+  "tags": {
+    "en": ["remote", "work"],
+    "ar": ["ريموت", "تحكم عن بعد", "عمل"]
+  },
   "families": {
     "rounded": {
       "layers": [

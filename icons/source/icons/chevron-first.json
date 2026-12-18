@@ -2,7 +2,10 @@
   "name": "chevron-first",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevron", "first"], "ar": ["سهم زاوية", "أولي"] },
+  "tags": {
+    "en": ["chevron", "first", "caret", "angle", "direction"],
+    "ar": ["سهم زاوية", "أولي", "سهم", "زاوية", "اتجاه"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

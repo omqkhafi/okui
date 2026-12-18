@@ -2,7 +2,10 @@
   "name": "kiosk",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["kiosk"], "ar": ["كشك"] },
+  "tags": {
+    "en": ["kiosk"],
+    "ar": ["كشك"]
+  },
   "families": {
     "rounded": {
       "layers": [

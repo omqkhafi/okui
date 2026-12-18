@@ -2,7 +2,10 @@
   "name": "van",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["van"], "ar": ["فان"] },
+  "tags": {
+    "en": ["van"],
+    "ar": ["فان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -31,14 +34,15 @@
         },
         {
           "d": "M5 17A2 2 0 0 0 9 17A2 2 0 0 0 5 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },
     "sharp": {
       "layers": [
         {
-          "d": "M12 6L12.954 9.86C13.119 10.53 13.72 11 14.41 11L20 11",
+          "d": "M12 6L13.236 11L20 11",
           "role": "out"
         },
         {
@@ -61,7 +65,8 @@
         },
         {
           "d": "M5 17A2 2 0 0 0 9 17A2 2 0 0 0 5 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     }

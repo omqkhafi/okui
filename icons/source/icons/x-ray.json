@@ -2,7 +2,10 @@
   "name": "x-ray",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["ray"], "ar": ["أشعة"] },
+  "tags": {
+    "en": ["ray"],
+    "ar": ["أشعة"]
+  },
   "families": {
     "rounded": {
       "layers": [

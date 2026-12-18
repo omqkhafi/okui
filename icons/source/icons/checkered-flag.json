@@ -2,7 +2,10 @@
   "name": "checkered-flag",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["checkered", "flag"], "ar": ["مربعات", "علم"] },
+  "tags": {
+    "en": ["checkered", "flag", "report", "mark", "country", "milestone"],
+    "ar": ["مربعات", "علم", "راية", "بلاغ", "علامة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

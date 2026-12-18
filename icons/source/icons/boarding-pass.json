@@ -2,7 +2,10 @@
   "name": "boarding-pass",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["boarding", "pass"], "ar": ["صعود", "تصريح"] },
+  "tags": {
+    "en": ["boarding", "pass"],
+    "ar": ["صعود", "تصريح"]
+  },
   "families": {
     "rounded": {
       "layers": [

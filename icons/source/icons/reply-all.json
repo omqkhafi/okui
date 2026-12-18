@@ -2,7 +2,10 @@
   "name": "reply-all",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["reply", "all"], "ar": ["رد", "الكل"] },
+  "tags": {
+    "en": ["reply", "all"],
+    "ar": ["رد", "الكل"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

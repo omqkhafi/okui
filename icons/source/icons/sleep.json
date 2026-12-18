@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "mind-rest",
   "tags": {
-    "en": ["sleep", "rest"],
-    "ar": ["نوم", "راحة"]
+    "en": ["sleep", "rest", "night", "bed", "nap"],
+    "ar": ["نوم", "راحة", "ليل", "قيلولة"]
   },
   "families": {
     "rounded": {

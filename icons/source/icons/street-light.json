@@ -2,7 +2,10 @@
   "name": "street-light",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["street", "light"], "ar": ["شارع", "ضوء"] },
+  "tags": {
+    "en": ["street", "light"],
+    "ar": ["شارع", "ضوء"]
+  },
   "families": {
     "rounded": {
       "layers": [

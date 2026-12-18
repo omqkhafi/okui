@@ -2,7 +2,23 @@
   "name": "briefcase-check",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "check"], "ar": ["حقيبة عمل", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "check",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["حقيبة عمل", "صح", "تحقق", "حقيبة", "عمل", "وظيفة", "أعمال", "تم", "تأكيد", "نجاح"]
+  },
   "base": "briefcase",
   "modifier": "check",
   "adapted": "hugeicons",

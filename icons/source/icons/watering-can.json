@@ -2,7 +2,10 @@
   "name": "watering-can",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["watering", "can"], "ar": ["سقي", "علبة"] },
+  "tags": {
+    "en": ["watering", "can"],
+    "ar": ["سقي", "علبة"]
+  },
   "families": {
     "rounded": {
       "layers": [

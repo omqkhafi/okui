@@ -2,7 +2,11 @@
   "name": "align-justify",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["align", "justify"], "ar": ["محاذاة", "ضبط"] },
+  "aliases": ["justify"],
+  "tags": {
+    "en": ["align", "justify", "alignment", "position"],
+    "ar": ["محاذاة", "ضبط", "تسوية", "موضع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

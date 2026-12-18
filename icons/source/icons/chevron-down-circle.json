@@ -2,7 +2,23 @@
   "name": "chevron-down-circle",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["chevron", "down", "circle"], "ar": ["سهم زاوية", "أسفل", "دائرة"] },
+  "tags": {
+    "en": [
+      "chevron",
+      "down",
+      "circle",
+      "caret",
+      "angle",
+      "direction",
+      "lower",
+      "descend",
+      "below",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["سهم زاوية", "أسفل", "دائرة", "سهم", "زاوية", "اتجاه", "تحت", "نزول", "هبوط", "مستدير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

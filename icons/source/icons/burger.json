@@ -2,7 +2,10 @@
   "name": "burger",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["burger"], "ar": ["برجر"] },
+  "tags": {
+    "en": ["burger"],
+    "ar": ["برجر"]
+  },
   "families": {
     "rounded": {
       "layers": [

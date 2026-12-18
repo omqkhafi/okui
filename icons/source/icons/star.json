@@ -2,7 +2,11 @@
   "name": "star",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["star"], "ar": ["نجمة"] },
+  "aliases": ["favorite", "favourite", "rating-star"],
+  "tags": {
+    "en": ["star", "favorite", "rating", "featured", "best", "favourite"],
+    "ar": ["نجمة", "مفضلة", "تقييم", "مميز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

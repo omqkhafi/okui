@@ -2,7 +2,10 @@
   "name": "dialog",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["dialog"], "ar": ["حوار"] },
+  "tags": {
+    "en": ["dialog"],
+    "ar": ["حوار"]
+  },
   "families": {
     "rounded": {
       "layers": [

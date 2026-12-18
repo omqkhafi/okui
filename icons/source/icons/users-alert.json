@@ -2,7 +2,23 @@
   "name": "users-alert",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "alert"], "ar": ["مستخدمون", "تنبيه"] },
+  "tags": {
+    "en": [
+      "users",
+      "alert",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["مستخدمون", "تنبيه", "فريق", "مجموعة", "أعضاء", "ناس", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "users",
   "modifier": "alert",
   "adapted": "hugeicons",
@@ -25,14 +41,16 @@
           "d": "M18.5 14.5v3.75",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         },
         {
           "d": "M18.5 20.6h.01",
           "role": "out",
           "dot": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -54,14 +72,16 @@
           "d": "M18.5 14.5L18.5 18.25",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         },
         {
           "d": "M18.5 20.6h.01",
           "role": "out",
           "dot": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

@@ -2,7 +2,10 @@
   "name": "level",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["level"], "ar": ["مستوى"] },
+  "tags": {
+    "en": ["level"],
+    "ar": ["مستوى"]
+  },
   "families": {
     "rounded": {
       "layers": [

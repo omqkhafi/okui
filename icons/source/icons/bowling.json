@@ -2,7 +2,10 @@
   "name": "bowling",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["bowling"], "ar": ["بولينج"] },
+  "tags": {
+    "en": ["bowling"],
+    "ar": ["بولينج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

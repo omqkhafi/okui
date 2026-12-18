@@ -2,7 +2,10 @@
   "name": "robot-arm",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["robot", "arm"], "ar": ["روبوت", "ذراع"] },
+  "tags": {
+    "en": ["robot", "arm", "bot", "automation", "machine", "android"],
+    "ar": ["روبوت", "ذراع", "آلي", "أتمتة", "بوت"]
+  },
   "families": {
     "rounded": {
       "layers": [

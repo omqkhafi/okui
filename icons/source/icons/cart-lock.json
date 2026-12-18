@@ -2,7 +2,22 @@
   "name": "cart-lock",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "lock"], "ar": ["عربة", "سلة تسوق", "قفل"] },
+  "tags": {
+    "en": [
+      "cart",
+      "lock",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["عربة", "سلة تسوق", "قفل", "سلة", "تسوق", "شراء", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "cart",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -21,7 +36,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -36,7 +52,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
           "d": "M17 17.5v-1.25a1.5 1.5 0 0 1 3 0v1.25",
@@ -60,7 +77,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -75,10 +93,11 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

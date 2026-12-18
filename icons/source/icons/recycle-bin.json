@@ -2,7 +2,10 @@
   "name": "recycle-bin",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["recycle", "bin"], "ar": ["إعادة تدوير", "سلة مهملات"] },
+  "tags": {
+    "en": ["recycle", "bin"],
+    "ar": ["إعادة تدوير", "سلة مهملات"]
+  },
   "families": {
     "rounded": {
       "layers": [

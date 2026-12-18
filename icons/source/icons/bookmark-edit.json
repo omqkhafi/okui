@@ -2,7 +2,22 @@
   "name": "bookmark-edit",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "edit"], "ar": ["إشارة مرجعية", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "bookmark",
+      "edit",
+      "save",
+      "favorite",
+      "mark",
+      "ribbon",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["إشارة مرجعية", "تعديل", "تحرير", "حفظ", "علامة", "تغيير", "تحديث"]
+  },
   "base": "bookmark",
   "modifier": "edit",
   "adapted": "hugeicons",

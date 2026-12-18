@@ -2,7 +2,20 @@
   "name": "folder-add",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "add"], "ar": ["مجلد", "إضافة"] },
+  "tags": {
+    "en": [
+      "folder",
+      "add",
+      "directory",
+      "collection",
+      "archive",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["مجلد", "إضافة", "حافظة", "تصنيف", "جديد", "إنشاء", "زائد"]
+  },
   "base": "folder",
   "modifier": "add",
   "adapted": "hugeicons",

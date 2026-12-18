@@ -2,7 +2,22 @@
   "name": "mail-user",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "user"], "ar": ["بريد", "مستخدم"] },
+  "tags": {
+    "en": [
+      "mail",
+      "user",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["بريد", "مستخدم", "إيميل", "رسالة", "مظروف", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "mail",
   "modifier": "user",
   "adapted": "hugeicons",

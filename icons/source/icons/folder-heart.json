@@ -2,7 +2,20 @@
   "name": "folder-heart",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "heart"], "ar": ["مجلد", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "folder",
+      "heart",
+      "directory",
+      "collection",
+      "archive",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["مجلد", "قلب", "مفضلة", "حافظة", "تصنيف", "إعجاب", "حب"]
+  },
   "base": "folder",
   "modifier": "heart",
   "adapted": "hugeicons",

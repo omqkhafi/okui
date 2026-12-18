@@ -2,7 +2,21 @@
   "name": "briefcase-clock",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "clock"], "ar": ["حقيبة عمل", "ساعة"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "clock",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["حقيبة عمل", "ساعة", "حقيبة", "عمل", "وظيفة", "أعمال", "وقت", "زمن", "موعد"]
+  },
   "base": "briefcase",
   "modifier": "clock",
   "adapted": "hugeicons",

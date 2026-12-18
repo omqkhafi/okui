@@ -2,7 +2,22 @@
   "name": "cart-search",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "search"], "ar": ["عربة", "سلة تسوق", "بحث"] },
+  "tags": {
+    "en": [
+      "cart",
+      "search",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["عربة", "سلة تسوق", "بحث", "سلة", "تسوق", "شراء", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "cart",
   "modifier": "search",
   "adapted": "hugeicons",
@@ -21,7 +36,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -35,7 +51,8 @@
           "d": "M15.25 17a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0-5.5 0Z",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
           "d": "M20 19l1.75 1.75",
@@ -59,7 +76,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",

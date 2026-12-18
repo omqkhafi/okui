@@ -2,7 +2,11 @@
   "name": "webhook",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["webhook"], "ar": ["ويب هوك"] },
+  "aliases": ["hook-web", "callback"],
+  "tags": {
+    "en": ["webhook", "hook", "web", "callback"],
+    "ar": ["ويب هوك"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -13,7 +17,9 @@
         },
         {
           "d": "M12 7.5L15.057 13.003C15.632 12.682 16.295 12.5 17 12.5C19.209 12.5 21 14.291 21 16.5C21 18.709 19.209 20.5 17 20.5C16.054 20.5 15.185 20.172 14.5 19.623",
-          "role": "out"
+          "role": "out",
+          "sec": true,
+          "fade": true
         },
         {
           "d": "M12 6.5C12.552 6.5 13 6.948 13 7.5C13 8.052 12.552 8.5 12 8.5C11.448 8.5 11 8.052 11 7.5C11 6.948 11.448 6.5 12 6.5Z",

@@ -2,7 +2,10 @@
   "name": "folder-up",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "up"], "ar": ["مجلد", "أعلى"] },
+  "tags": {
+    "en": ["folder", "up", "directory", "collection", "archive", "higher", "ascend", "above"],
+    "ar": ["مجلد", "أعلى", "حافظة", "تصنيف", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "folder",
   "modifier": "up",
   "adapted": "hugeicons",

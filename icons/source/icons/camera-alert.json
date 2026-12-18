@@ -2,7 +2,22 @@
   "name": "camera-alert",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "alert"], "ar": ["كاميرا", "تنبيه"] },
+  "tags": {
+    "en": [
+      "camera",
+      "alert",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["كاميرا", "تنبيه", "تصوير", "صورة", "عدسة", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "camera",
   "modifier": "alert",
   "adapted": "hugeicons",

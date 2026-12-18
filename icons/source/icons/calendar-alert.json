@@ -2,7 +2,23 @@
   "name": "calendar-alert",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "alert"], "ar": ["تقويم", "تنبيه"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "alert",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "warning",
+      "attention",
+      "caution",
+      "error"
+    ],
+    "ar": ["تقويم", "تنبيه", "تاريخ", "يوم", "موعد", "جدول", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "calendar",
   "modifier": "alert",
   "adapted": "hugeicons",

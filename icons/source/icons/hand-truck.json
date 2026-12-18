@@ -2,7 +2,10 @@
   "name": "hand-truck",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["hand", "truck"], "ar": ["يد", "شاحنة"] },
+  "tags": {
+    "en": ["hand", "truck", "delivery", "shipping", "lorry", "transport"],
+    "ar": ["يد", "شاحنة", "توصيل", "شحن", "نقل"]
+  },
   "families": {
     "rounded": {
       "layers": [

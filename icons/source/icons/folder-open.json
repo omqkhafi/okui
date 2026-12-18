@@ -2,7 +2,11 @@
   "name": "folder-open",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "open"], "ar": ["مجلد", "فتح"] },
+  "aliases": ["directory-open"],
+  "tags": {
+    "en": ["folder", "open", "directory", "collection", "archive"],
+    "ar": ["مجلد", "فتح", "حافظة", "تصنيف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

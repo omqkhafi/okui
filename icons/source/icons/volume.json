@@ -2,7 +2,11 @@
   "name": "volume",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["volume"], "ar": ["مستوى الصوت"] },
+  "aliases": ["volume-low", "sound", "audio"],
+  "tags": {
+    "en": ["volume", "sound", "audio", "speaker", "loudness", "low"],
+    "ar": ["مستوى الصوت", "صوت", "سماعة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

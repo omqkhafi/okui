@@ -2,7 +2,22 @@
   "name": "calendar-down",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "down"], "ar": ["تقويم", "أسفل"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "down",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["تقويم", "أسفل", "تاريخ", "يوم", "موعد", "جدول", "تحت", "نزول", "هبوط"]
+  },
   "base": "calendar",
   "modifier": "down",
   "adapted": "hugeicons",

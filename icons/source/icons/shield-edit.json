@@ -2,7 +2,22 @@
   "name": "shield-edit",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "edit"], "ar": ["درع", "حماية", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "shield",
+      "edit",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["درع", "حماية", "تعديل", "تحرير", "أمان", "وقاية", "تغيير", "تحديث"]
+  },
   "base": "shield",
   "modifier": "edit",
   "adapted": "hugeicons",

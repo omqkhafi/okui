@@ -2,7 +2,10 @@
   "name": "generator",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["generator"], "ar": ["مولد"] },
+  "tags": {
+    "en": ["generator"],
+    "ar": ["مولد"]
+  },
   "families": {
     "rounded": {
       "layers": [

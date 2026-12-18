@@ -2,7 +2,33 @@
   "name": "user-question",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "question"], "ar": ["مستخدم", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "user",
+      "question",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": [
+      "مستخدم",
+      "سؤال",
+      "استفهام",
+      "شخص",
+      "حساب",
+      "عضو",
+      "ملف شخصي",
+      "مساعدة",
+      "استفسار",
+      "دعم"
+    ]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

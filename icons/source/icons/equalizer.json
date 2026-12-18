@@ -2,7 +2,10 @@
   "name": "equalizer",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["equalizer"], "ar": ["موازن صوت"] },
+  "tags": {
+    "en": ["equalizer"],
+    "ar": ["موازن صوت"]
+  },
   "families": {
     "rounded": {
       "layers": [

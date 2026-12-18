@@ -2,7 +2,10 @@
   "name": "abacus",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["abacus"], "ar": ["معداد"] },
+  "tags": {
+    "en": ["abacus"],
+    "ar": ["معداد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

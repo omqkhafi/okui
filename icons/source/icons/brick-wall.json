@@ -2,7 +2,10 @@
   "name": "brick-wall",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["brick", "wall"], "ar": ["طوب", "جدار"] },
+  "tags": {
+    "en": ["brick", "wall"],
+    "ar": ["طوب", "جدار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

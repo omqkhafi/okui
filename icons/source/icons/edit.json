@@ -2,7 +2,11 @@
   "name": "edit",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["edit"], "ar": ["تعديل", "تحرير"] },
+  "aliases": ["pencil-line", "modify"],
+  "tags": {
+    "en": ["edit", "modify", "change", "update", "write", "pencil", "line"],
+    "ar": ["تعديل", "تحرير", "تغيير", "تحديث"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

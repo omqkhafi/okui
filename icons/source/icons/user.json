@@ -2,7 +2,11 @@
   "name": "user",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user"], "ar": ["مستخدم"] },
+  "aliases": ["person", "profile-user", "member"],
+  "tags": {
+    "en": ["user", "person", "account", "profile", "member", "people"],
+    "ar": ["مستخدم", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

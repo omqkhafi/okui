@@ -2,7 +2,10 @@
   "name": "sunrise",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["sunrise"], "ar": ["شروق"] },
+  "tags": {
+    "en": ["sunrise"],
+    "ar": ["شروق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,23 @@
   "name": "image-check",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "check"], "ar": ["صورة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "image",
+      "check",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["صورة", "صح", "تحقق", "صور", "معرض", "وسائط", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "image",
   "modifier": "check",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "fragile",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["fragile"], "ar": ["قابل للكسر"] },
+  "tags": {
+    "en": ["fragile"],
+    "ar": ["قابل للكسر"]
+  },
   "families": {
     "rounded": {
       "layers": [

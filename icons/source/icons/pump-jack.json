@@ -2,7 +2,10 @@
   "name": "pump-jack",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["pump", "jack"], "ar": ["مضخة", "رافعة"] },
+  "tags": {
+    "en": ["pump", "jack"],
+    "ar": ["مضخة", "رافعة"]
+  },
   "families": {
     "rounded": {
       "layers": [

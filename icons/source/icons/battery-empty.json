@@ -2,7 +2,10 @@
   "name": "battery-empty",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["battery", "empty"], "ar": ["بطارية", "فارغ"] },
+  "tags": {
+    "en": ["battery", "empty", "power", "charge", "energy", "level"],
+    "ar": ["بطارية", "فارغ", "شحن", "طاقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

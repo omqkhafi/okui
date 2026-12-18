@@ -2,7 +2,22 @@
   "name": "home-edit",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "edit"], "ar": ["الرئيسية", "منزل", "بيت", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "home",
+      "edit",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "تعديل", "تحرير", "البداية", "تغيير", "تحديث"]
+  },
   "base": "home",
   "modifier": "edit",
   "adapted": "hugeicons",

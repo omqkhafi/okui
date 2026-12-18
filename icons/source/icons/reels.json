@@ -2,7 +2,10 @@
   "name": "reels",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["reels"], "ar": ["مقاطع قصيرة"] },
+  "tags": {
+    "en": ["reels"],
+    "ar": ["مقاطع قصيرة"]
+  },
   "families": {
     "rounded": {
       "layers": [

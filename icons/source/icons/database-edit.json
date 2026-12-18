@@ -2,7 +2,22 @@
   "name": "database-edit",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "edit"], "ar": ["قاعدة بيانات", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "database",
+      "edit",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["قاعدة بيانات", "تعديل", "تحرير", "تخزين", "سجلات", "تغيير", "تحديث"]
+  },
   "base": "database",
   "modifier": "edit",
   "adapted": "hugeicons",
@@ -36,7 +51,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     },
@@ -69,7 +85,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     }

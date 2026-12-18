@@ -2,7 +2,11 @@
   "name": "discount",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["discount"], "ar": ["خصم"] },
+  "aliases": ["sale-percent", "offer"],
+  "tags": {
+    "en": ["discount", "sale", "offer", "percent", "promo"],
+    "ar": ["خصم", "تخفيض", "عرض", "تنزيلات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

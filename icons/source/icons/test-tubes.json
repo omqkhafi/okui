@@ -2,14 +2,18 @@
   "name": "test-tubes",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["test", "tubes"], "ar": ["اختبار", "أنابيب"] },
+  "tags": {
+    "en": ["test", "tubes"],
+    "ar": ["اختبار", "أنابيب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M4 18.5L4 3L9 3L9 18.5C9 19.881 7.881 21 6.5 21C5.119 21 4 19.881 4 18.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M4 12L9 12",
@@ -27,7 +31,8 @@
         },
         {
           "d": "M15 18.5L15 3L20 3L20 18.5C20 19.881 18.881 21 17.5 21C16.119 21 15 19.881 15 18.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 12L20 12",
@@ -39,7 +44,8 @@
       "layers": [
         {
           "d": "M4 3L9 3L9 21L4 21L4 3Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M4 12L9 12",
@@ -57,7 +63,8 @@
         },
         {
           "d": "M15 3L20 3L20 21L15 21L15 3Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 12L20 12",

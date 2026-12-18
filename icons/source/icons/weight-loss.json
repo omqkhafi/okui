@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "body-metrics",
   "tags": {
-    "en": ["weight", "loss", "slimming"],
-    "ar": ["إنقاص الوزن", "خسارة الوزن"]
+    "en": ["weight", "loss", "slimming", "scale", "mass", "kg", "body"],
+    "ar": ["إنقاص الوزن", "خسارة الوزن", "وزن", "ميزان", "كتلة", "جسم"]
   },
   "families": {
     "rounded": {

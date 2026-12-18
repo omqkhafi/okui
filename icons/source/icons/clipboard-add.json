@@ -2,7 +2,10 @@
   "name": "clipboard-add",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "add"], "ar": ["حافظة", "إضافة"] },
+  "tags": {
+    "en": ["clipboard", "add", "copy", "paste", "board", "task", "new", "create", "plus", "insert"],
+    "ar": ["حافظة", "إضافة", "لوحة", "نسخ", "مهام", "جديد", "إنشاء", "زائد"]
+  },
   "base": "clipboard",
   "modifier": "add",
   "adapted": "hugeicons",

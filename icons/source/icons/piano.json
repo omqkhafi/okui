@@ -2,7 +2,10 @@
   "name": "piano",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["piano"], "ar": ["بيانو"] },
+  "tags": {
+    "en": ["piano"],
+    "ar": ["بيانو"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "arrow-diagonal-alt",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "diagonal", "alt"], "ar": ["سهم", "قطري", "بديل"] },
+  "tags": {
+    "en": ["arrow", "diagonal", "alt", "direction", "pointer", "move"],
+    "ar": ["سهم", "قطري", "بديل", "اتجاه", "مؤشر"]
+  },
   "families": {
     "rounded": {
       "layers": [

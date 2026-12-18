@@ -2,7 +2,11 @@
   "name": "notebook",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["notebook"], "ar": ["دفتر"] },
+  "aliases": ["journal", "diary"],
+  "tags": {
+    "en": ["notebook", "journal", "diary", "notes"],
+    "ar": ["دفتر", "مذكرات", "يوميات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

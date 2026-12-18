@@ -2,7 +2,21 @@
   "name": "home-settings",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "settings"], "ar": ["الرئيسية", "منزل", "بيت", "إعدادات"] },
+  "tags": {
+    "en": [
+      "home",
+      "settings",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "إعدادات", "البداية", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "home",
   "modifier": "settings",
   "adapted": "hugeicons",

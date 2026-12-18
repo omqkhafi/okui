@@ -2,7 +2,11 @@
   "name": "eyedropper",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["eyedropper"], "ar": ["قطارة ألوان"] },
+  "aliases": ["color-picker", "pipette"],
+  "tags": {
+    "en": ["eyedropper", "color", "picker", "pipette"],
+    "ar": ["قطارة ألوان"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "send",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["send"], "ar": ["إرسال"] },
+  "aliases": ["paper-plane", "submit"],
+  "tags": {
+    "en": ["send", "submit", "deliver", "message", "paper", "plane"],
+    "ar": ["إرسال", "تسليم", "بعث"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

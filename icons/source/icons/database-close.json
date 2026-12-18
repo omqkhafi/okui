@@ -2,7 +2,21 @@
   "name": "database-close",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "close"], "ar": ["قاعدة بيانات", "إغلاق"] },
+  "tags": {
+    "en": [
+      "database",
+      "close",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["قاعدة بيانات", "إغلاق", "تخزين", "سجلات", "إلغاء", "خروج"]
+  },
   "base": "database",
   "modifier": "close",
   "adapted": "hugeicons",

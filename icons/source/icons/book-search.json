@@ -2,7 +2,21 @@
   "name": "book-search",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "search"], "ar": ["كتاب", "بحث"] },
+  "tags": {
+    "en": [
+      "book",
+      "search",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["كتاب", "بحث", "قراءة", "مكتبة", "دراسة", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "book",
   "modifier": "search",
   "adapted": "hugeicons",

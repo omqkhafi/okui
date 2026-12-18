@@ -2,7 +2,21 @@
   "name": "crescent-star",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["crescent", "star"], "ar": ["هلال", "نجمة"] },
+  "tags": {
+    "en": [
+      "crescent",
+      "star",
+      "islam",
+      "hilal",
+      "ramadan",
+      "moon",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["هلال", "نجمة", "إسلام", "رمضان", "قمر", "مفضلة", "تقييم", "مميز"]
+  },
   "families": {
     "rounded": {
       "layers": [

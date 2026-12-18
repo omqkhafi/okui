@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "fitness-gym",
   "tags": {
-    "en": ["yoga", "mat"],
-    "ar": ["بساط اليوغا", "سجادة رياضية"]
+    "en": ["yoga", "mat", "stretch", "meditation", "wellness", "pose"],
+    "ar": ["بساط اليوغا", "سجادة رياضية", "يوغا", "تمدد", "تأمل", "استرخاء"]
   },
   "families": {
     "rounded": {

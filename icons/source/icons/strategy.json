@@ -2,7 +2,10 @@
   "name": "strategy",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["strategy"], "ar": ["استراتيجية"] },
+  "tags": {
+    "en": ["strategy"],
+    "ar": ["استراتيجية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "drafting-compass",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["drafting", "compass"], "ar": ["رسم هندسي", "بوصلة"] },
+  "tags": {
+    "en": ["drafting", "compass"],
+    "ar": ["رسم هندسي", "بوصلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

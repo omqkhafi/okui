@@ -2,7 +2,10 @@
   "name": "clear-formatting",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["clear", "formatting"], "ar": ["مسح", "تنسيق"] },
+  "tags": {
+    "en": ["clear", "formatting"],
+    "ar": ["مسح", "تنسيق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

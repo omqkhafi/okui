@@ -2,7 +2,21 @@
   "name": "truck-search",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "search"], "ar": ["شاحنة", "بحث"] },
+  "tags": {
+    "en": [
+      "truck",
+      "search",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["شاحنة", "بحث", "توصيل", "شحن", "نقل", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "truck",
   "modifier": "search",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "safety-goggles",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["safety", "goggles"], "ar": ["سلامة", "نظارة واقية"] },
+  "tags": {
+    "en": ["safety", "goggles"],
+    "ar": ["سلامة", "نظارة واقية"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "arrow-big-up",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "big", "up"], "ar": ["سهم", "كبير", "أعلى"] },
+  "tags": {
+    "en": ["arrow", "big", "up", "direction", "pointer", "move", "higher", "ascend", "above"],
+    "ar": ["سهم", "كبير", "أعلى", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

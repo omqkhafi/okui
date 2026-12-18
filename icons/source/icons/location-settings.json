@@ -2,7 +2,23 @@
   "name": "location-settings",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "settings"], "ar": ["موقع", "إعدادات"] },
+  "tags": {
+    "en": [
+      "location",
+      "settings",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["موقع", "إعدادات", "مكان", "عنوان", "خريطة", "دبوس", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "location",
   "modifier": "settings",
   "adapted": "hugeicons",

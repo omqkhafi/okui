@@ -2,7 +2,11 @@
   "name": "dates",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["dates"], "ar": ["تمر"] },
+  "aliases": ["tamr"],
+  "tags": {
+    "en": ["dates", "tamr"],
+    "ar": ["تمر"]
+  },
   "families": {
     "rounded": {
       "layers": [

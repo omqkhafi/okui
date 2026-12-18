@@ -2,7 +2,10 @@
   "name": "sd-card",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["sd", "card"], "ar": ["بطاقة ذاكرة", "بطاقة"] },
+  "tags": {
+    "en": ["sd", "card", "credit", "debit", "payment", "bank"],
+    "ar": ["بطاقة ذاكرة", "بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

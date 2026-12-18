@@ -2,7 +2,10 @@
   "name": "text-wrap",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "wrap"], "ar": ["نص", "التفاف"] },
+  "tags": {
+    "en": ["text", "wrap", "type", "font", "words", "writing"],
+    "ar": ["نص", "التفاف", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "takeaway-bag",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["takeaway", "bag"], "ar": ["طلبات خارجية", "حقيبة", "كيس"] },
+  "tags": {
+    "en": ["takeaway", "bag", "shopping", "purchase", "tote"],
+    "ar": ["طلبات خارجية", "حقيبة", "كيس", "تسوق", "مشتريات"]
+  },
   "families": {
     "rounded": {
       "layers": [

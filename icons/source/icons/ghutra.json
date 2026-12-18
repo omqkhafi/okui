@@ -2,7 +2,10 @@
   "name": "ghutra",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["ghutra"], "ar": ["غترة"] },
+  "tags": {
+    "en": ["ghutra"],
+    "ar": ["غترة"]
+  },
   "families": {
     "rounded": {
       "layers": [

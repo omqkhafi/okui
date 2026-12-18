@@ -2,7 +2,10 @@
   "name": "list-tree",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["list", "tree"], "ar": ["قائمة", "شجرة"] },
+  "tags": {
+    "en": ["list", "tree", "items", "menu", "bullets", "nature", "forest", "wood", "plant"],
+    "ar": ["قائمة", "شجرة", "عناصر", "بنود", "طبيعة", "غابة", "نبات"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

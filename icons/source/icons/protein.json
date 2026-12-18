@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "nutrients-diets",
   "tags": {
-    "en": ["protein"],
-    "ar": ["بروتين"]
+    "en": ["protein", "meat", "nutrient", "macro"],
+    "ar": ["بروتين", "مغذيات", "لحم"]
   },
   "families": {
     "rounded": {

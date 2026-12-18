@@ -2,7 +2,11 @@
   "name": "camera",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera"], "ar": ["كاميرا"] },
+  "aliases": ["photo-camera"],
+  "tags": {
+    "en": ["camera", "photo", "picture", "shoot", "lens"],
+    "ar": ["كاميرا", "تصوير", "صورة", "عدسة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "align-left",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["align", "left"], "ar": ["محاذاة", "يسار"] },
+  "aliases": ["text-left"],
+  "tags": {
+    "en": ["align", "left", "alignment", "justify", "position", "back", "previous", "west", "text"],
+    "ar": ["محاذاة", "يسار", "تسوية", "موضع", "رجوع", "السابق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

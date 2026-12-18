@@ -2,7 +2,10 @@
   "name": "heading-3",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["heading", "3"], "ar": ["عنوان"] },
+  "tags": {
+    "en": ["heading", "3", "title", "header", "h1"],
+    "ar": ["عنوان", "ترويسة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "winners-podium",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["winners", "podium"], "ar": ["فائزون", "منصة تتويج"] },
+  "tags": {
+    "en": ["winners", "podium"],
+    "ar": ["فائزون", "منصة تتويج"]
+  },
   "families": {
     "rounded": {
       "layers": [

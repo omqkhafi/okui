@@ -2,7 +2,10 @@
   "name": "file-close",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "close"], "ar": ["ملف", "إغلاق"] },
+  "tags": {
+    "en": ["file", "close", "document", "page", "paper", "doc", "cancel", "dismiss", "exit", "x"],
+    "ar": ["ملف", "إغلاق", "مستند", "وثيقة", "ورقة", "صفحة", "إلغاء", "خروج"]
+  },
   "base": "file",
   "modifier": "close",
   "adapted": "hugeicons",

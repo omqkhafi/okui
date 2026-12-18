@@ -2,7 +2,24 @@
   "name": "list-check",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["list", "check"], "ar": ["قائمة", "صح", "تحقق"] },
+  "aliases": ["checklist", "todo-list", "task-list"],
+  "tags": {
+    "en": [
+      "list",
+      "check",
+      "items",
+      "menu",
+      "bullets",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified",
+      "checklist"
+    ],
+    "ar": ["قائمة", "صح", "تحقق", "عناصر", "بنود", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

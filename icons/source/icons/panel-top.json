@@ -2,7 +2,10 @@
   "name": "panel-top",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["panel", "top"], "ar": ["لوحة", "أعلى"] },
+  "tags": {
+    "en": ["panel", "top", "pane", "section", "area"],
+    "ar": ["لوحة", "أعلى", "قسم", "جزء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

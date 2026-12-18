@@ -2,7 +2,11 @@
   "name": "message",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message"], "ar": ["رسالة"] },
+  "aliases": ["chat", "comment", "speech-bubble", "chat-bubble"],
+  "tags": {
+    "en": ["message", "chat", "comment", "conversation", "sms", "talk", "speech", "bubble"],
+    "ar": ["رسالة", "محادثة", "تعليق", "دردشة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

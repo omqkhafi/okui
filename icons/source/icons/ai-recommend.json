@@ -2,7 +2,19 @@
   "name": "ai-recommend",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ai", "recommend"], "ar": ["ذكاء اصطناعي", "توصية"] },
+  "tags": {
+    "en": [
+      "ai",
+      "recommend",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate"
+    ],
+    "ar": ["ذكاء اصطناعي", "توصية", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

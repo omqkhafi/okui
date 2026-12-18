@@ -2,7 +2,10 @@
   "name": "claim",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["claim"], "ar": ["مطالبة"] },
+  "tags": {
+    "en": ["claim"],
+    "ar": ["مطالبة"]
+  },
   "families": {
     "rounded": {
       "layers": [

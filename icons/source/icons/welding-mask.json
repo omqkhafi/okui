@@ -2,7 +2,10 @@
   "name": "welding-mask",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["welding", "mask"], "ar": ["لحام", "كمامة", "قناع"] },
+  "tags": {
+    "en": ["welding", "mask"],
+    "ar": ["لحام", "كمامة", "قناع"]
+  },
   "families": {
     "rounded": {
       "layers": [

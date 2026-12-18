@@ -2,7 +2,10 @@
   "name": "post",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["post"], "ar": ["منشور"] },
+  "tags": {
+    "en": ["post"],
+    "ar": ["منشور"]
+  },
   "families": {
     "rounded": {
       "layers": [

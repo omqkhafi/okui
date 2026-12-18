@@ -2,7 +2,10 @@
   "name": "prototype",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["prototype"], "ar": ["نموذج أولي"] },
+  "tags": {
+    "en": ["prototype"],
+    "ar": ["نموذج أولي"]
+  },
   "families": {
     "rounded": {
       "layers": [

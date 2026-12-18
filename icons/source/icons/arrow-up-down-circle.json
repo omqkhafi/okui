@@ -2,7 +2,23 @@
   "name": "arrow-up-down-circle",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["arrow", "up", "down", "circle"], "ar": ["سهم", "أعلى", "أسفل", "دائرة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "up",
+      "down",
+      "circle",
+      "direction",
+      "pointer",
+      "move",
+      "higher",
+      "ascend",
+      "above",
+      "lower",
+      "descend"
+    ],
+    "ar": ["سهم", "أعلى", "أسفل", "دائرة", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع", "تحت"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

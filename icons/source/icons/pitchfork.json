@@ -2,7 +2,10 @@
   "name": "pitchfork",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["pitchfork"], "ar": ["مذراة"] },
+  "tags": {
+    "en": ["pitchfork"],
+    "ar": ["مذراة"]
+  },
   "families": {
     "rounded": {
       "layers": [

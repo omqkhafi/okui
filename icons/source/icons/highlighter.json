@@ -2,7 +2,10 @@
   "name": "highlighter",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["highlighter"], "ar": ["قلم تظليل"] },
+  "tags": {
+    "en": ["highlighter"],
+    "ar": ["قلم تظليل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

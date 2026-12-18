@@ -2,7 +2,21 @@
   "name": "edit-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["edit", "circle"], "ar": ["تعديل", "تحرير", "دائرة"] },
+  "tags": {
+    "en": [
+      "edit",
+      "circle",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["تعديل", "تحرير", "دائرة", "تغيير", "تحديث", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "edit",
   "adapted": "hugeicons",

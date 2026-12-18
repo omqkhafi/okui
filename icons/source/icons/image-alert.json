@@ -2,7 +2,22 @@
   "name": "image-alert",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "alert"], "ar": ["صورة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "image",
+      "alert",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["صورة", "تنبيه", "صور", "معرض", "وسائط", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "image",
   "modifier": "alert",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "barrel",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["barrel"], "ar": ["برميل"] },
+  "tags": {
+    "en": ["barrel"],
+    "ar": ["برميل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

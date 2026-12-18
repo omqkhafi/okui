@@ -2,7 +2,10 @@
   "name": "ai-write",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["ai", "write"], "ar": ["ذكاء اصطناعي", "كتابة"] },
+  "tags": {
+    "en": ["ai", "write", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "كتابة", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,23 @@
   "name": "location-search",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "search"], "ar": ["موقع", "بحث"] },
+  "tags": {
+    "en": [
+      "location",
+      "search",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["موقع", "بحث", "مكان", "عنوان", "خريطة", "دبوس", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "location",
   "modifier": "search",
   "adapted": "hugeicons",

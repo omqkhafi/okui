@@ -2,7 +2,22 @@
   "name": "file-edit",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "edit"], "ar": ["ملف", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "file",
+      "edit",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["ملف", "تعديل", "تحرير", "مستند", "وثيقة", "ورقة", "صفحة", "تغيير", "تحديث"]
+  },
   "base": "file",
   "modifier": "edit",
   "adapted": "hugeicons",

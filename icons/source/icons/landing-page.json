@@ -2,7 +2,10 @@
   "name": "landing-page",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["landing", "page"], "ar": ["هبوط", "صفحة"] },
+  "tags": {
+    "en": ["landing", "page"],
+    "ar": ["هبوط", "صفحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

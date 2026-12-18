@@ -2,7 +2,11 @@
   "name": "spinner",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["spinner"], "ar": ["مؤشر تحميل"] },
+  "aliases": ["loader", "loading-spinner"],
+  "tags": {
+    "en": ["spinner", "loading", "wait", "progress", "busy", "loader"],
+    "ar": ["مؤشر تحميل", "تحميل", "انتظار", "مؤشر", "دوران"]
+  },
   "families": {
     "rounded": {
       "layers": [

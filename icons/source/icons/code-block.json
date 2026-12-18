@@ -2,7 +2,10 @@
   "name": "code-block",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["code", "block"], "ar": ["كود", "برمجة", "حظر"] },
+  "tags": {
+    "en": ["code", "block", "programming", "developer", "source", "script"],
+    "ar": ["كود", "برمجة", "حظر", "مطور", "شيفرة"]
+  },
   "families": {
     "rounded": {
       "layers": [

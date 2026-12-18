@@ -2,7 +2,22 @@
   "name": "file-alert",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "alert"], "ar": ["ملف", "تنبيه"] },
+  "tags": {
+    "en": [
+      "file",
+      "alert",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["ملف", "تنبيه", "مستند", "وثيقة", "ورقة", "صفحة", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "file",
   "modifier": "alert",
   "adapted": "hugeicons",

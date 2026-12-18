@@ -2,7 +2,11 @@
   "name": "fullscreen",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["fullscreen"], "ar": ["ملء الشاشة"] },
+  "aliases": ["expand-screen", "enter-fullscreen"],
+  "tags": {
+    "en": ["fullscreen", "expand", "screen", "enter"],
+    "ar": ["ملء الشاشة"]
+  },
   "families": {
     "rounded": {
       "layers": [

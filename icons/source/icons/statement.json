@@ -2,7 +2,10 @@
   "name": "statement",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["statement"], "ar": ["كشف حساب"] },
+  "tags": {
+    "en": ["statement"],
+    "ar": ["كشف حساب"]
+  },
   "families": {
     "rounded": {
       "layers": [

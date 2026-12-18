@@ -2,7 +2,23 @@
   "name": "ai-terminal",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["ai", "terminal"], "ar": ["ذكاء اصطناعي", "طرفية"] },
+  "tags": {
+    "en": [
+      "ai",
+      "terminal",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "console",
+      "command",
+      "shell",
+      "cli"
+    ],
+    "ar": ["ذكاء اصطناعي", "طرفية", "ذكي", "مساعد", "توليد", "كونسول", "سطر الأوامر"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -14,7 +30,9 @@
         },
         {
           "d": "M12 19L20 19",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.5 2.25c.45 2.2 1.05 2.8 3.25 3.25c-2.2.45-2.8 1.05-3.25 3.25c-.45-2.2-1.05-2.8-3.25-3.25c2.2-.45 2.8-1.05 3.25-3.25Z",
@@ -33,7 +51,9 @@
         },
         {
           "d": "M12 19L20 19",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.5 2.9L19.4 4.6L21.1 5.5L19.4 6.4L18.5 8.1L17.6 6.4L15.9 5.5L17.6 4.6L18.5 2.9Z",

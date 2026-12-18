@@ -2,7 +2,24 @@
   "name": "eye-off",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["eye", "off"], "ar": ["عين", "إظهار", "إيقاف", "معطل"] },
+  "aliases": ["hide", "hidden", "invisible", "eye-slash"],
+  "tags": {
+    "en": [
+      "eye",
+      "off",
+      "view",
+      "visible",
+      "show",
+      "watch",
+      "preview",
+      "disabled",
+      "muted",
+      "hidden",
+      "none",
+      "hide"
+    ],
+    "ar": ["عين", "إظهار", "إيقاف", "معطل", "عرض", "معاينة", "رؤية", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

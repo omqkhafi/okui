@@ -2,7 +2,21 @@
   "name": "cart-minus",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "minus"], "ar": ["عربة", "سلة تسوق", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "cart",
+      "minus",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["عربة", "سلة تسوق", "ناقص", "طرح", "سلة", "تسوق", "شراء", "إنقاص"]
+  },
   "base": "cart",
   "modifier": "minus",
   "adapted": "hugeicons",
@@ -21,7 +35,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -53,7 +68,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",

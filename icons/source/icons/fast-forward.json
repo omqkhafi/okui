@@ -2,7 +2,11 @@
   "name": "fast-forward",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["fast", "forward"], "ar": ["سريع", "إعادة توجيه", "تقديم"] },
+  "aliases": ["forward-media", "skip-ahead"],
+  "tags": {
+    "en": ["fast", "forward", "media", "skip", "ahead"],
+    "ar": ["سريع", "إعادة توجيه", "تقديم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

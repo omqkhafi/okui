@@ -2,7 +2,10 @@
   "name": "transfer-horizontal",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["transfer", "horizontal"], "ar": ["تحويل", "أفقي"] },
+  "tags": {
+    "en": ["transfer", "horizontal"],
+    "ar": ["تحويل", "أفقي"]
+  },
   "families": {
     "rounded": {
       "layers": [

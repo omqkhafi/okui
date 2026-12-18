@@ -2,7 +2,21 @@
   "name": "cloud-settings",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "settings"], "ar": ["سحابة", "إعدادات"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "settings",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["سحابة", "إعدادات", "مزامنة", "تخزين سحابي", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "cloud",
   "modifier": "settings",
   "adapted": "hugeicons",

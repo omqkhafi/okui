@@ -2,7 +2,10 @@
   "name": "battery-half",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["battery", "half"], "ar": ["بطارية", "نصف"] },
+  "tags": {
+    "en": ["battery", "half", "power", "charge", "energy", "level"],
+    "ar": ["بطارية", "نصف", "شحن", "طاقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "comb",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["comb"], "ar": ["مشط"] },
+  "tags": {
+    "en": ["comb"],
+    "ar": ["مشط"]
+  },
   "families": {
     "rounded": {
       "layers": [

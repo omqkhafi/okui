@@ -2,7 +2,21 @@
   "name": "menu-card",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["menu", "card"], "ar": ["قائمة", "بطاقة"] },
+  "tags": {
+    "en": [
+      "menu",
+      "card",
+      "navigation",
+      "hamburger",
+      "list",
+      "bars",
+      "credit",
+      "debit",
+      "payment",
+      "bank"
+    ],
+    "ar": ["قائمة", "بطاقة", "تنقل", "خيارات", "دفع", "ائتمان", "مصرفية"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "brush",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["brush"], "ar": ["فرشاة"] },
+  "aliases": ["paintbrush"],
+  "tags": {
+    "en": ["brush", "paint", "art", "draw", "paintbrush"],
+    "ar": ["فرشاة", "رسم", "طلاء", "فن"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

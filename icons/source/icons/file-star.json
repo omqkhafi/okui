@@ -2,7 +2,21 @@
   "name": "file-star",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "star"], "ar": ["ملف", "نجمة"] },
+  "tags": {
+    "en": [
+      "file",
+      "star",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["ملف", "نجمة", "مستند", "وثيقة", "ورقة", "صفحة", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "file",
   "modifier": "star",
   "adapted": "hugeicons",

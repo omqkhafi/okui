@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "mind-rest",
   "tags": {
-    "en": ["stress", "tension"],
-    "ar": ["توتر", "ضغط نفسي"]
+    "en": ["stress", "tension", "anxiety", "pressure"],
+    "ar": ["توتر", "ضغط نفسي", "ضغط", "قلق", "إجهاد"]
   },
   "families": {
     "rounded": {

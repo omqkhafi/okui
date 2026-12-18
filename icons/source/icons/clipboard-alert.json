@@ -2,7 +2,22 @@
   "name": "clipboard-alert",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "alert"], "ar": ["حافظة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "alert",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["حافظة", "تنبيه", "لوحة", "نسخ", "مهام", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "clipboard",
   "modifier": "alert",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "virus",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["virus"], "ar": ["فيروس"] },
+  "tags": {
+    "en": ["virus"],
+    "ar": ["فيروس"]
+  },
   "families": {
     "rounded": {
       "layers": [

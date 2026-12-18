@@ -2,7 +2,23 @@
   "name": "log-in-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["log", "in", "circle"], "ar": ["تسجيل", "دائرة"] },
+  "tags": {
+    "en": [
+      "log",
+      "in",
+      "circle",
+      "sign",
+      "session",
+      "auth",
+      "enter",
+      "inside",
+      "login",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["تسجيل", "دائرة", "جلسة", "تسجيل دخول", "دخول", "داخل", "مستدير", "حلقة"]
+  },
   "rtl": "mirror",
   "families": {
     "rounded": {

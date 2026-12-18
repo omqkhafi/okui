@@ -2,7 +2,11 @@
   "name": "sort",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["sort"], "ar": ["ترتيب", "فرز"] },
+  "aliases": ["order", "arrange"],
+  "tags": {
+    "en": ["sort", "order", "arrange", "rank", "organize"],
+    "ar": ["ترتيب", "فرز", "تنظيم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "timesheet",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["timesheet"], "ar": ["سجل دوام"] },
+  "tags": {
+    "en": ["timesheet"],
+    "ar": ["سجل دوام"]
+  },
   "families": {
     "rounded": {
       "layers": [

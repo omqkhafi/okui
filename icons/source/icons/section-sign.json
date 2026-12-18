@@ -2,7 +2,10 @@
   "name": "section-sign",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["section", "sign"], "ar": ["قسم", "لافتة"] },
+  "tags": {
+    "en": ["section", "sign"],
+    "ar": ["قسم", "لافتة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

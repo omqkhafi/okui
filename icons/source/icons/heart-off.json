@@ -2,7 +2,21 @@
   "name": "heart-off",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart", "off"], "ar": ["قلب", "مفضلة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "heart",
+      "off",
+      "like",
+      "love",
+      "favorite",
+      "care",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["قلب", "مفضلة", "إيقاف", "معطل", "إعجاب", "حب", "مغلق", "بدون"]
+  },
   "base": "heart",
   "modifier": "off",
   "adapted": "hugeicons",

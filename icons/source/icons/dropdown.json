@@ -2,7 +2,10 @@
   "name": "dropdown",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["dropdown"], "ar": ["قائمة منسدلة"] },
+  "tags": {
+    "en": ["dropdown"],
+    "ar": ["قائمة منسدلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

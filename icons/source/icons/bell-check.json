@@ -2,7 +2,23 @@
   "name": "bell-check",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "check"], "ar": ["جرس", "إشعار", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "bell",
+      "check",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["جرس", "إشعار", "صح", "تحقق", "تنبيه", "تذكير", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "bell",
   "modifier": "check",
   "adapted": "hugeicons",

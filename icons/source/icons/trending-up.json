@@ -2,7 +2,11 @@
   "name": "trending-up",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["trending", "up"], "ar": ["رائج", "أعلى"] },
+  "aliases": ["growth", "increase-trend", "uptrend"],
+  "tags": {
+    "en": ["trending", "up", "higher", "ascend", "above", "growth", "increase", "trend", "uptrend"],
+    "ar": ["رائج", "أعلى", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -22,7 +26,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M3 17L7 13C7.883 12.117 8.324 11.676 8.865 11.627L9.25 11.75L12.75 14.25L13.25 14.25C13.676 14.324 14.117 13.883 15 13L20 8",
+          "d": "M3 17L8.492 11.508L9.25 11.75L12.75 14.25L13.75 14.25L20 8",
           "role": "out"
         },
         {

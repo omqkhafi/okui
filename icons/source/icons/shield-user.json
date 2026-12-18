@@ -2,7 +2,22 @@
   "name": "shield-user",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "user"], "ar": ["درع", "حماية", "مستخدم"] },
+  "tags": {
+    "en": [
+      "shield",
+      "user",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["درع", "حماية", "مستخدم", "أمان", "وقاية", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "shield",
   "modifier": "user",
   "adapted": "hugeicons",

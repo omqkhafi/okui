@@ -2,7 +2,21 @@
   "name": "database-search",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "search"], "ar": ["قاعدة بيانات", "بحث"] },
+  "tags": {
+    "en": [
+      "database",
+      "search",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["قاعدة بيانات", "بحث", "تخزين", "سجلات", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "database",
   "modifier": "search",
   "adapted": "hugeicons",
@@ -15,7 +29,8 @@
         },
         {
           "d": "M21 17C21 18.657 19.657 20 18 20C16.343 20 15 18.657 15 17C15 15.343 16.343 14 18 14C19.657 14 21 15.343 21 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M4 5A8 3 0 0 0 20 5A8 3 0 0 0 4 5Z",
@@ -45,7 +60,8 @@
         },
         {
           "d": "M21 17C21 18.657 19.657 20 18 20C16.343 20 15 18.657 15 17C15 15.343 16.343 14 18 14C19.657 14 21 15.343 21 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M4 5A8 3 0 0 0 20 5A8 3 0 0 0 4 5Z",

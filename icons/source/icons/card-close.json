@@ -2,7 +2,10 @@
   "name": "card-close",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "close"], "ar": ["بطاقة", "إغلاق"] },
+  "tags": {
+    "en": ["card", "close", "credit", "debit", "payment", "bank", "cancel", "dismiss", "exit", "x"],
+    "ar": ["بطاقة", "إغلاق", "دفع", "ائتمان", "مصرفية", "إلغاء", "خروج"]
+  },
   "base": "card",
   "modifier": "close",
   "adapted": "hugeicons",

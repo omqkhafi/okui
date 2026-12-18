@@ -2,7 +2,21 @@
   "name": "file-settings",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "settings"], "ar": ["ملف", "إعدادات"] },
+  "tags": {
+    "en": [
+      "file",
+      "settings",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["ملف", "إعدادات", "مستند", "وثيقة", "ورقة", "صفحة", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "file",
   "modifier": "settings",
   "adapted": "hugeicons",

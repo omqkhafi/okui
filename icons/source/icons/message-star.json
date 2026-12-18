@@ -2,7 +2,22 @@
   "name": "message-star",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "star"], "ar": ["رسالة", "نجمة"] },
+  "tags": {
+    "en": [
+      "message",
+      "star",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["رسالة", "نجمة", "محادثة", "تعليق", "دردشة", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "message",
   "modifier": "star",
   "adapted": "hugeicons",

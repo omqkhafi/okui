@@ -2,7 +2,10 @@
   "name": "captions",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["captions"], "ar": ["ترجمة نصية"] },
+  "tags": {
+    "en": ["captions"],
+    "ar": ["ترجمة نصية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

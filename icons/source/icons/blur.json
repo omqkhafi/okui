@@ -2,7 +2,10 @@
   "name": "blur",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["blur"], "ar": ["تمويه"] },
+  "tags": {
+    "en": ["blur"],
+    "ar": ["تمويه"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

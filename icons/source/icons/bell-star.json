@@ -2,7 +2,21 @@
   "name": "bell-star",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "star"], "ar": ["جرس", "إشعار", "نجمة"] },
+  "tags": {
+    "en": [
+      "bell",
+      "star",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["جرس", "إشعار", "نجمة", "تنبيه", "تذكير", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "bell",
   "modifier": "star",
   "adapted": "hugeicons",

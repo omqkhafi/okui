@@ -2,7 +2,21 @@
   "name": "home-clock",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "clock"], "ar": ["الرئيسية", "منزل", "بيت", "ساعة"] },
+  "tags": {
+    "en": [
+      "home",
+      "clock",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "ساعة", "البداية", "وقت", "زمن", "موعد"]
+  },
   "base": "home",
   "modifier": "clock",
   "adapted": "hugeicons",

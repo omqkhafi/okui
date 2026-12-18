@@ -2,7 +2,10 @@
   "name": "mosque-pin",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["mosque", "pin"], "ar": ["مسجد", "جامع", "دبوس", "تثبيت"] },
+  "tags": {
+    "en": ["mosque", "pin", "masjid", "prayer", "islam", "worship"],
+    "ar": ["مسجد", "جامع", "دبوس", "تثبيت", "صلاة", "إسلام", "عبادة"]
+  },
   "families": {
     "rounded": {
       "layers": [

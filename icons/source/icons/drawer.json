@@ -2,7 +2,10 @@
   "name": "drawer",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["drawer"], "ar": ["درج جانبي"] },
+  "tags": {
+    "en": ["drawer"],
+    "ar": ["درج جانبي"]
+  },
   "families": {
     "rounded": {
       "layers": [

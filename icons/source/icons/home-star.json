@@ -2,7 +2,21 @@
   "name": "home-star",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "star"], "ar": ["الرئيسية", "منزل", "بيت", "نجمة"] },
+  "tags": {
+    "en": [
+      "home",
+      "star",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "نجمة", "البداية", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "home",
   "modifier": "star",
   "adapted": "hugeicons",

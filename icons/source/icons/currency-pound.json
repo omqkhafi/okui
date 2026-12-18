@@ -2,7 +2,10 @@
   "name": "currency-pound",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "pound"], "ar": ["عملة", "جنيه"] },
+  "tags": {
+    "en": ["currency", "pound", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "جنيه", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

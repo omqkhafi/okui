@@ -2,7 +2,10 @@
   "name": "safa-marwa",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["safa", "marwa"], "ar": ["الصفا", "المروة"] },
+  "tags": {
+    "en": ["safa", "marwa"],
+    "ar": ["الصفا", "المروة"]
+  },
   "families": {
     "rounded": {
       "layers": [

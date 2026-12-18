@@ -2,7 +2,21 @@
   "name": "wallet-close",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["wallet", "close"], "ar": ["محفظة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "wallet",
+      "close",
+      "money",
+      "payment",
+      "balance",
+      "purse",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["محفظة", "إغلاق", "مال", "رصيد", "دفع", "إلغاء", "خروج"]
+  },
   "base": "wallet",
   "modifier": "close",
   "adapted": "hugeicons",
@@ -11,7 +25,8 @@
       "layers": [
         {
           "d": "M5 3L14 3C14.93 3 15.395 3 15.777 3.102C16.812 3.38 17.62 4.188 17.898 5.224C18 5.605 18 6.07 18 7L5 7C3.895 7 3 6.105 3 5C3 3.895 3.895 3 5 3Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M3 5L3 15C3 17.828 3 19.243 3.879 20.121C4.757 21 6.172 21 9 21L14.587 21M21 12.883C21 10.133 20.988 8.745 20.121 7.879C19.243 7 17.828 7 15 7L7 7",
@@ -35,7 +50,8 @@
       "layers": [
         {
           "d": "M18 3L18 7L3 7L3 3L18 3Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M3 5L3 21L14.587 21M21 12.883L21 7L7 7",

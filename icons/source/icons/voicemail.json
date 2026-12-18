@@ -2,14 +2,18 @@
   "name": "voicemail",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["voicemail"], "ar": ["بريد صوتي"] },
+  "tags": {
+    "en": ["voicemail"],
+    "ar": ["بريد صوتي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M2 12A4 4 0 0 0 10 12A4 4 0 0 0 2 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M14 12A4 4 0 0 0 22 12A4 4 0 0 0 14 12Z",
@@ -27,7 +31,8 @@
       "layers": [
         {
           "d": "M2 12A4 4 0 0 0 10 12A4 4 0 0 0 2 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M14 12A4 4 0 0 0 22 12A4 4 0 0 0 14 12Z",

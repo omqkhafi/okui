@@ -2,7 +2,10 @@
   "name": "copyright",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["copyright"], "ar": ["حقوق النشر"] },
+  "tags": {
+    "en": ["copyright"],
+    "ar": ["حقوق النشر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,22 @@
   "name": "alert-square",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["alert", "square"], "ar": ["تنبيه", "مربع"] },
+  "aliases": ["warning-square"],
+  "tags": {
+    "en": [
+      "alert",
+      "square",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["تنبيه", "مربع", "تحذير", "خطأ", "خطر", "انتباه", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -42,9 +57,10 @@
           "sec": true
         },
         {
-          "d": "M12.25 15.75C12.25 15.888 12.138 16 12 16C11.862 16 11.75 15.888 11.75 15.75C11.75 15.612 11.862 15.5 12 15.5C12.138 15.5 12.25 15.612 12.25 15.75Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "d": "M12 15.75h.01",
+          "dot": true
         }
       ]
     }

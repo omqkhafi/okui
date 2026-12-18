@@ -2,7 +2,10 @@
   "name": "house-key",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["house", "key"], "ar": ["بيت", "مفتاح"] },
+  "tags": {
+    "en": ["house", "key", "password", "access", "unlock", "credential"],
+    "ar": ["بيت", "مفتاح", "وصول", "كلمة مرور"]
+  },
   "families": {
     "rounded": {
       "layers": [

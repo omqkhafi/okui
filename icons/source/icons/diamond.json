@@ -2,7 +2,10 @@
   "name": "diamond",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["diamond"], "ar": ["ماسة"] },
+  "tags": {
+    "en": ["diamond"],
+    "ar": ["ماسة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

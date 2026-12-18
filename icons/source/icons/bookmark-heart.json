@@ -2,7 +2,10 @@
   "name": "bookmark-heart",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "heart"], "ar": ["إشارة مرجعية", "قلب", "مفضلة"] },
+  "tags": {
+    "en": ["bookmark", "heart", "save", "favorite", "mark", "ribbon", "like", "love", "care"],
+    "ar": ["إشارة مرجعية", "قلب", "مفضلة", "حفظ", "علامة", "إعجاب", "حب"]
+  },
   "base": "bookmark",
   "modifier": "heart",
   "adapted": "hugeicons",

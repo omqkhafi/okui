@@ -2,7 +2,11 @@
   "name": "moon",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["moon"], "ar": ["قمر"] },
+  "aliases": ["night", "dark-mode", "crescent-moon"],
+  "tags": {
+    "en": ["moon", "night", "dark", "sleep", "lunar", "mode", "crescent"],
+    "ar": ["قمر", "ليل", "مظلم", "نوم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

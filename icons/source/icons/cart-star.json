@@ -2,7 +2,22 @@
   "name": "cart-star",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "star"], "ar": ["عربة", "سلة تسوق", "نجمة"] },
+  "tags": {
+    "en": [
+      "cart",
+      "star",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["عربة", "سلة تسوق", "نجمة", "سلة", "تسوق", "شراء", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "cart",
   "modifier": "star",
   "adapted": "hugeicons",
@@ -21,7 +36,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -36,7 +52,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     },
@@ -69,7 +86,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     }

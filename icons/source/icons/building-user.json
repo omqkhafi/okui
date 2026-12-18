@@ -2,7 +2,22 @@
   "name": "building-user",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "user"], "ar": ["مبنى", "مستخدم"] },
+  "tags": {
+    "en": [
+      "building",
+      "user",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["مبنى", "مستخدم", "مكتب", "شركة", "برج", "عقار", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "building",
   "modifier": "user",
   "adapted": "hugeicons",
@@ -80,7 +95,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

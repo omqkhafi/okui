@@ -2,7 +2,22 @@
   "name": "users-lock",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "lock"], "ar": ["مستخدمون", "قفل"] },
+  "tags": {
+    "en": [
+      "users",
+      "lock",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["مستخدمون", "قفل", "فريق", "مجموعة", "أعضاء", "ناس", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "users",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -26,13 +41,15 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
           "d": "M17 17.5v-1.25a1.5 1.5 0 0 1 3 0v1.25",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -55,13 +72,15 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

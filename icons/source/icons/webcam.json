@@ -2,7 +2,10 @@
   "name": "webcam",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["webcam"], "ar": ["كاميرا ويب"] },
+  "tags": {
+    "en": ["webcam"],
+    "ar": ["كاميرا ويب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

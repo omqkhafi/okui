@@ -2,7 +2,10 @@
   "name": "file-css",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "css"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "css", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "css",
   "adapted": "hugeicons",

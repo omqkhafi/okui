@@ -2,7 +2,10 @@
   "name": "drop-shadow",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["drop", "shadow"], "ar": ["قطرة", "ظل"] },
+  "tags": {
+    "en": ["drop", "shadow", "water", "liquid", "rain", "droplet"],
+    "ar": ["قطرة", "ظل", "ماء", "سائل"]
+  },
   "families": {
     "rounded": {
       "layers": [

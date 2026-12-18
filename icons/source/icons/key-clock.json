@@ -2,7 +2,21 @@
   "name": "key-clock",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "clock"], "ar": ["مفتاح", "ساعة"] },
+  "tags": {
+    "en": [
+      "key",
+      "clock",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["مفتاح", "ساعة", "وصول", "كلمة مرور", "وقت", "زمن", "موعد"]
+  },
   "base": "key",
   "modifier": "clock",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "upload-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["upload", "circle"], "ar": ["رفع", "دائرة"] },
+  "tags": {
+    "en": ["upload", "circle", "send", "import", "attach", "publish", "round", "ring", "dot"],
+    "ar": ["رفع", "دائرة", "تحميل", "إرسال", "استيراد", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

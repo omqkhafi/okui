@@ -2,7 +2,10 @@
   "name": "heart-minus",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart", "minus"], "ar": ["قلب", "مفضلة", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["heart", "minus", "like", "love", "favorite", "care", "subtract", "less", "remove"],
+    "ar": ["قلب", "مفضلة", "ناقص", "طرح", "إعجاب", "حب", "إنقاص"]
+  },
   "base": "heart",
   "modifier": "minus",
   "adapted": "hugeicons",

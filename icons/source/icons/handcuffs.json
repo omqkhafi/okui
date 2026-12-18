@@ -2,7 +2,10 @@
   "name": "handcuffs",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["handcuffs"], "ar": ["أصفاد"] },
+  "tags": {
+    "en": ["handcuffs"],
+    "ar": ["أصفاد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "jamarat",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["jamarat"], "ar": ["جمرات"] },
+  "tags": {
+    "en": ["jamarat"],
+    "ar": ["جمرات"]
+  },
   "families": {
     "rounded": {
       "layers": [

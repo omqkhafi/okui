@@ -2,14 +2,18 @@
   "name": "anchor",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["anchor"], "ar": ["مرساة"] },
+  "tags": {
+    "en": ["anchor"],
+    "ar": ["مرساة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M14.5 5.5C14.5 6.881 13.381 8 12 8C10.619 8 9.5 6.881 9.5 5.5C9.5 4.119 10.619 3 12 3C13.381 3 14.5 4.119 14.5 5.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 8L12 21",
@@ -27,7 +31,8 @@
       "layers": [
         {
           "d": "M14.5 5.5C14.5 6.881 13.381 8 12 8C10.619 8 9.5 6.881 9.5 5.5C9.5 4.119 10.619 3 12 3C13.381 3 14.5 4.119 14.5 5.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 8L12 21",

@@ -2,7 +2,23 @@
   "name": "location-off",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "off"], "ar": ["موقع", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "location",
+      "off",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["موقع", "إيقاف", "معطل", "مكان", "عنوان", "خريطة", "دبوس", "مغلق", "بدون"]
+  },
   "families": {
     "rounded": {
       "layers": [

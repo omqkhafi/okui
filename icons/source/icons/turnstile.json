@@ -2,7 +2,10 @@
   "name": "turnstile",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["turnstile"], "ar": ["بوابة دوارة"] },
+  "tags": {
+    "en": ["turnstile"],
+    "ar": ["بوابة دوارة"]
+  },
   "families": {
     "rounded": {
       "layers": [

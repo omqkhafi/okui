@@ -2,7 +2,10 @@
   "name": "crane",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["crane"], "ar": ["رافعة"] },
+  "tags": {
+    "en": ["crane", "construction", "lift", "build"],
+    "ar": ["رافعة", "بناء", "إنشاءات"]
+  },
   "families": {
     "rounded": {
       "layers": [

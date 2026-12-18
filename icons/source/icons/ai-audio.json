@@ -2,7 +2,10 @@
   "name": "ai-audio",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["ai", "audio"], "ar": ["ذكاء اصطناعي", "صوت"] },
+  "tags": {
+    "en": ["ai", "audio", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "صوت", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

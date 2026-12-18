@@ -2,7 +2,21 @@
   "name": "arrow-right-from-line",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "right", "from", "line"], "ar": ["سهم", "يمين", "خط"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "right",
+      "from",
+      "line",
+      "direction",
+      "pointer",
+      "move",
+      "next",
+      "forward",
+      "east"
+    ],
+    "ar": ["سهم", "يمين", "خط", "اتجاه", "مؤشر", "التالي", "تقدم"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

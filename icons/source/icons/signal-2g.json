@@ -2,7 +2,10 @@
   "name": "signal-2g",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["signal", "2g"], "ar": ["إشارة", "الجيل الثاني"] },
+  "tags": {
+    "en": ["signal", "2g", "network", "reception", "bars", "strength"],
+    "ar": ["إشارة", "الجيل الثاني", "شبكة", "تغطية", "قوة"]
+  },
   "families": {
     "rounded": {
       "layers": [

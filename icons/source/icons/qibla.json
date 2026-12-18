@@ -2,7 +2,11 @@
   "name": "qibla",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["qibla"], "ar": ["قبلة"] },
+  "aliases": ["qiblah", "prayer-direction"],
+  "tags": {
+    "en": ["qibla", "qiblah", "prayer", "direction"],
+    "ar": ["قبلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "briefcase-close",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "close"], "ar": ["حقيبة عمل", "إغلاق"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "close",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["حقيبة عمل", "إغلاق", "حقيبة", "عمل", "وظيفة", "أعمال", "إلغاء", "خروج"]
+  },
   "base": "briefcase",
   "modifier": "close",
   "adapted": "hugeicons",

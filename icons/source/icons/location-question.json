@@ -2,7 +2,23 @@
   "name": "location-question",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "question"], "ar": ["موقع", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "location",
+      "question",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["موقع", "سؤال", "استفهام", "مكان", "عنوان", "خريطة", "دبوس", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "location",
   "modifier": "question",
   "adapted": "hugeicons",

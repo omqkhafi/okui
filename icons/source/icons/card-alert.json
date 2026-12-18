@@ -2,7 +2,22 @@
   "name": "card-alert",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["card", "alert"], "ar": ["بطاقة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "card",
+      "alert",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["بطاقة", "تنبيه", "دفع", "ائتمان", "مصرفية", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "families": {
     "rounded": {
       "layers": [

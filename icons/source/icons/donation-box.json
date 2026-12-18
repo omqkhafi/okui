@@ -2,7 +2,10 @@
   "name": "donation-box",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["donation", "box"], "ar": ["تبرع", "صندوق"] },
+  "tags": {
+    "en": ["donation", "box"],
+    "ar": ["تبرع", "صندوق"]
+  },
   "families": {
     "rounded": {
       "layers": [

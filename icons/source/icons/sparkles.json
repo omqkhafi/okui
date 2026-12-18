@@ -2,7 +2,11 @@
   "name": "sparkles",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["sparkles"], "ar": ["بريق"] },
+  "aliases": ["magic", "stars-ai", "shine"],
+  "tags": {
+    "en": ["sparkles", "magic", "shine", "new", "clean", "ai", "stars"],
+    "ar": ["بريق", "لمعان", "سحر", "جديد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

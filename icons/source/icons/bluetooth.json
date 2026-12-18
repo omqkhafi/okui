@@ -2,7 +2,11 @@
   "name": "bluetooth",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["bluetooth"], "ar": ["بلوتوث"] },
+  "aliases": ["bt"],
+  "tags": {
+    "en": ["bluetooth", "wireless", "pairing", "connection", "bt"],
+    "ar": ["بلوتوث", "لاسلكي", "اقتران"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

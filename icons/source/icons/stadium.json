@@ -2,7 +2,10 @@
   "name": "stadium",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["stadium"], "ar": ["ملعب"] },
+  "tags": {
+    "en": ["stadium"],
+    "ar": ["ملعب"]
+  },
   "families": {
     "rounded": {
       "layers": [

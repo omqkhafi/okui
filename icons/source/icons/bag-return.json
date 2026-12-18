@@ -2,7 +2,10 @@
   "name": "bag-return",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["bag", "return"], "ar": ["حقيبة", "كيس", "إرجاع"] },
+  "tags": {
+    "en": ["bag", "return", "shopping", "purchase", "tote"],
+    "ar": ["حقيبة", "كيس", "إرجاع", "تسوق", "مشتريات"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "package-open",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["package", "open"], "ar": ["طرد", "فتح"] },
+  "tags": {
+    "en": ["package", "open", "box", "parcel", "delivery", "shipment", "order"],
+    "ar": ["طرد", "فتح", "صندوق", "شحنة", "توصيل", "طلب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

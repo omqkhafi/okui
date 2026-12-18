@@ -2,7 +2,21 @@
   "name": "image-star",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "star"], "ar": ["صورة", "نجمة"] },
+  "tags": {
+    "en": [
+      "image",
+      "star",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["صورة", "نجمة", "صور", "معرض", "وسائط", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "image",
   "modifier": "star",
   "adapted": "hugeicons",

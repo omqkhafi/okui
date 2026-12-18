@@ -2,7 +2,10 @@
   "name": "seo",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["seo"], "ar": ["تحسين محركات البحث"] },
+  "tags": {
+    "en": ["seo"],
+    "ar": ["تحسين محركات البحث"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

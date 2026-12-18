@@ -2,7 +2,10 @@
   "name": "id-card",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["id", "card"], "ar": ["هوية", "بطاقة"] },
+  "tags": {
+    "en": ["id", "card", "identity", "badge", "credit", "debit", "payment", "bank"],
+    "ar": ["هوية", "بطاقة", "تعريف", "دفع", "ائتمان", "مصرفية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

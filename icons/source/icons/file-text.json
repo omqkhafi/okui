@@ -2,7 +2,10 @@
   "name": "file-text",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "text"], "ar": ["ملف", "نص"] },
+  "tags": {
+    "en": ["file", "text", "document", "page", "paper", "doc", "type", "font", "words", "writing"],
+    "ar": ["ملف", "نص", "مستند", "وثيقة", "ورقة", "صفحة", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -57,7 +60,7 @@
           "sec": true
         },
         {
-          "d": "M20 22L4 22L4 2L11.5 2C12.161 2 12.514 2 12.837 2.114L13 2.25C13.344 2.344 13.593 2.593 14.092 3.092L20 9L20 22Z",
+          "d": "M20 22L4 22L4 2L12.7 2L13 2.25C13.344 2.344 13.593 2.593 14.092 3.092L20 9L20 22Z",
           "role": "shape",
           "duo": true
         }

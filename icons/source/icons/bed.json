@@ -2,7 +2,10 @@
   "name": "bed",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["bed"], "ar": ["سرير"] },
+  "tags": {
+    "en": ["bed", "sleep", "room", "hotel", "rest"],
+    "ar": ["سرير", "نوم", "غرفة", "راحة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

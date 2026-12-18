@@ -2,7 +2,10 @@
   "name": "calendar-hijri",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "hijri"], "ar": ["تقويم", "هجري"] },
+  "tags": {
+    "en": ["calendar", "hijri", "date", "day", "month", "schedule", "event", "agenda"],
+    "ar": ["تقويم", "هجري", "تاريخ", "يوم", "موعد", "جدول"]
+  },
   "families": {
     "rounded": {
       "layers": [

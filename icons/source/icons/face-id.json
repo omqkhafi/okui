@@ -2,7 +2,10 @@
   "name": "face-id",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["face", "id"], "ar": ["وجه", "هوية"] },
+  "tags": {
+    "en": ["face", "id", "identity", "card", "badge"],
+    "ar": ["وجه", "هوية", "بطاقة", "تعريف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

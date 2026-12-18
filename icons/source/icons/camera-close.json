@@ -2,7 +2,21 @@
   "name": "camera-close",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "close"], "ar": ["كاميرا", "إغلاق"] },
+  "tags": {
+    "en": [
+      "camera",
+      "close",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["كاميرا", "إغلاق", "تصوير", "صورة", "عدسة", "إلغاء", "خروج"]
+  },
   "base": "camera",
   "modifier": "close",
   "adapted": "hugeicons",

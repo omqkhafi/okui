@@ -2,7 +2,22 @@
   "name": "package-close",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "close"], "ar": ["طرد", "إغلاق"] },
+  "tags": {
+    "en": [
+      "package",
+      "close",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["طرد", "إغلاق", "صندوق", "شحنة", "توصيل", "طلب", "إلغاء", "خروج"]
+  },
   "base": "package",
   "modifier": "close",
   "adapted": "hugeicons",

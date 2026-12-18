@@ -2,7 +2,23 @@
   "name": "cart-check",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "check"], "ar": ["عربة", "سلة تسوق", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "cart",
+      "check",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick"
+    ],
+    "ar": ["عربة", "سلة تسوق", "صح", "تحقق", "سلة", "تسوق", "شراء", "تم", "تأكيد", "نجاح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -25,11 +41,13 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L15 20",
@@ -63,11 +81,13 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L15 20",

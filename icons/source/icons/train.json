@@ -2,7 +2,11 @@
   "name": "train",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["train"], "ar": ["قطار"] },
+  "aliases": ["rail", "railway"],
+  "tags": {
+    "en": ["train", "rail", "railway", "metro"],
+    "ar": ["قطار", "سكة", "مترو"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

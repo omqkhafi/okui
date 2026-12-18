@@ -2,7 +2,10 @@
   "name": "training",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["training"], "ar": ["تدريب"] },
+  "tags": {
+    "en": ["training"],
+    "ar": ["تدريب"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "machine",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["machine"], "ar": ["آلة"] },
+  "tags": {
+    "en": ["machine"],
+    "ar": ["آلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

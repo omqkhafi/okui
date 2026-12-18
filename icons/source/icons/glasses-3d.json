@@ -2,7 +2,10 @@
   "name": "glasses-3d",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["glasses", "3d"], "ar": ["نظارة", "ثلاثي الأبعاد"] },
+  "tags": {
+    "en": ["glasses", "3d"],
+    "ar": ["نظارة", "ثلاثي الأبعاد"]
+  },
   "families": {
     "rounded": {
       "layers": [

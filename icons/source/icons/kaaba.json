@@ -2,7 +2,11 @@
   "name": "kaaba",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["kaaba"], "ar": ["الكعبة"] },
+  "aliases": ["makkah"],
+  "tags": {
+    "en": ["kaaba", "makkah", "hajj", "umrah", "qibla"],
+    "ar": ["الكعبة", "كعبة", "مكة", "حج", "عمرة", "قبلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -13,7 +17,8 @@
         },
         {
           "d": "M7 17C7 16.057 7 15.586 7.293 15.293C7.586 15 8.057 15 9 15L10 15C10.943 15 11.414 15 11.707 15.293C12 15.586 12 16.057 12 17L12 22L7 22L7 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M2 22L22 22",
@@ -59,7 +64,8 @@
         },
         {
           "d": "M7 17C7 16.057 7 15.586 7.293 15.293C7.586 15 8.057 15 9 15L10 15C10.943 15 11.414 15 11.707 15.293C12 15.586 12 16.057 12 17L12 22L7 22L7 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M2 22L22 22",

@@ -2,7 +2,10 @@
   "name": "bridge",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["bridge"], "ar": ["جسر"] },
+  "tags": {
+    "en": ["bridge"],
+    "ar": ["جسر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "job-search",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["job", "search"], "ar": ["وظيفة", "بحث"] },
+  "tags": {
+    "en": ["job", "search", "find", "lookup", "magnifier", "explore"],
+    "ar": ["وظيفة", "بحث", "عدسة", "إيجاد", "استكشاف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

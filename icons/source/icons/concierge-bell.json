@@ -2,7 +2,10 @@
   "name": "concierge-bell",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["concierge", "bell"], "ar": ["كونسيرج", "جرس", "إشعار"] },
+  "tags": {
+    "en": ["concierge", "bell", "notification", "alert", "reminder", "ring"],
+    "ar": ["كونسيرج", "جرس", "إشعار", "تنبيه", "تذكير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

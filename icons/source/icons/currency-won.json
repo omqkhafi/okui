@@ -2,7 +2,10 @@
   "name": "currency-won",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "won"], "ar": ["عملة", "وون"] },
+  "tags": {
+    "en": ["currency", "won", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "وون", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

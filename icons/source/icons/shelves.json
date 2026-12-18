@@ -2,7 +2,10 @@
   "name": "shelves",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["shelves"], "ar": ["رفوف"] },
+  "tags": {
+    "en": ["shelves"],
+    "ar": ["رفوف"]
+  },
   "families": {
     "rounded": {
       "layers": [

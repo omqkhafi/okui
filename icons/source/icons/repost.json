@@ -2,7 +2,10 @@
   "name": "repost",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["repost"], "ar": ["إعادة نشر"] },
+  "tags": {
+    "en": ["repost"],
+    "ar": ["إعادة نشر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

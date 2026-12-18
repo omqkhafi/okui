@@ -2,7 +2,11 @@
   "name": "card",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card"], "ar": ["بطاقة"] },
+  "aliases": ["credit-card", "payment-card", "debit-card"],
+  "tags": {
+    "en": ["card", "credit", "debit", "payment", "bank"],
+    "ar": ["بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

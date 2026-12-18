@@ -2,7 +2,23 @@
   "name": "truck-check",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "check"], "ar": ["شاحنة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "truck",
+      "check",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["شاحنة", "صح", "تحقق", "توصيل", "شحن", "نقل", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "truck",
   "modifier": "check",
   "adapted": "hugeicons",

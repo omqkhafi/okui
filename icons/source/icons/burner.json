@@ -2,7 +2,10 @@
   "name": "burner",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["burner"], "ar": ["موقد"] },
+  "tags": {
+    "en": ["burner"],
+    "ar": ["موقد"]
+  },
   "families": {
     "rounded": {
       "layers": [

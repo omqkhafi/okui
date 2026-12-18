@@ -2,7 +2,23 @@
   "name": "calendar-off",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "off"], "ar": ["تقويم", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "off",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["تقويم", "إيقاف", "معطل", "تاريخ", "يوم", "موعد", "جدول", "مغلق", "بدون"]
+  },
   "base": "calendar",
   "modifier": "off",
   "adapted": "hugeicons",

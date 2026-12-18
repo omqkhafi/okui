@@ -2,7 +2,10 @@
   "name": "silo",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["silo"], "ar": ["صومعة"] },
+  "tags": {
+    "en": ["silo"],
+    "ar": ["صومعة"]
+  },
   "families": {
     "rounded": {
       "layers": [

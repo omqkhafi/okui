@@ -42,7 +42,7 @@ export type IconStroke = {
   sec?: boolean;
   /** An `out` line that is faded in Bulk. */
   fade?: boolean;
-  /** An outline whose second half is faded in Twotone. */
+  /** An outline whose second half is faded in Twotone; on an `out` line, in Bulk too. */
   halfsec?: boolean;
   /** Takes the fill of Duotone. */
   duo?: boolean;
@@ -465,11 +465,20 @@ function renderSketch(
       `<g mask="url(#${id}x)">${draw(mix, [heavy])}</g>` +
       (solid ? "" : draw(mix, [detail]));
   }
-  out += of("out")
-    .map((layer) =>
-      draw([layer], [...(layer.thin ? [] : [heavy]), ...(!solid && layer.fade ? [tone] : [])]),
-    )
+  const line = (layer: IconStroke) => draw([layer], layer.thin ? [] : [heavy]);
+  const lines = of("out");
+  const pale = solid ? [] : lines.filter((layer) => layer.fade);
+  // A line of its own fades its second half in Bulk as in Twotone, so a line icon has two tones.
+  const halved = solid ? [] : lines.filter((layer) => layer.halfsec && !layer.fade);
+  out += lines
+    .filter((layer) => !pale.includes(layer) && !halved.includes(layer))
+    .map(line)
     .join("");
+  // The faded lines are one group at the tone, so two of them that cross do not add up.
+  if (pale.length || halved.length)
+    out += `<g${attributes([tone])}>${[...pale, ...halved].map(line).join("")}</g>`;
+  if (halved.length)
+    out += `<clipPath id="${id}hc"><rect x="0" y="0" width="12" height="24"/></clipPath><g clip-path="url(#${id}hc)">${halved.map(line).join("")}</g>`;
   return defs + mask(`${id}k`, cuts) + out;
 }
 

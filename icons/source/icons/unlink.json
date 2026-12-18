@@ -2,7 +2,11 @@
   "name": "unlink",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["unlink"], "ar": ["إزالة الرابط"] },
+  "aliases": ["broken-link"],
+  "tags": {
+    "en": ["unlink", "broken", "link"],
+    "ar": ["إزالة الرابط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

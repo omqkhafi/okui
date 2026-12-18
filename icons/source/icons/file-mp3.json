@@ -2,7 +2,10 @@
   "name": "file-mp3",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "mp3"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "mp3", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "mp3",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "brackets-curly",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["brackets", "curly"], "ar": ["أقواس", "أقواس متعرجة"] },
+  "tags": {
+    "en": ["brackets", "curly"],
+    "ar": ["أقواس", "أقواس متعرجة"]
+  },
   "families": {
     "rounded": {
       "layers": [

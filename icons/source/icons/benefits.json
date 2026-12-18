@@ -2,7 +2,10 @@
   "name": "benefits",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["benefits"], "ar": ["مزايا"] },
+  "tags": {
+    "en": ["benefits"],
+    "ar": ["مزايا"]
+  },
   "families": {
     "rounded": {
       "layers": [

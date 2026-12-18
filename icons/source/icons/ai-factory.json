@@ -2,7 +2,23 @@
   "name": "ai-factory",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["ai", "factory"], "ar": ["ذكاء اصطناعي", "مصنع"] },
+  "tags": {
+    "en": [
+      "ai",
+      "factory",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "industry",
+      "plant",
+      "manufacturing",
+      "production"
+    ],
+    "ar": ["ذكاء اصطناعي", "مصنع", "ذكي", "مساعد", "توليد", "صناعة", "إنتاج", "معمل"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -41,7 +57,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M3 22L3 7L9 7L9 13.5L12.25 11.75C13.417 11.291 13.968 11.016 14.394 11.199L14.75 11.25C15 11.654 15 12.269 15 13.5L21 10.5L21 22L3 22Z",
+          "d": "M3 22L3 7L9 7L9 13.5L13.509 11.072L14.75 11.25C15 11.654 15 12.269 15 13.5L21 10.5L21 22L3 22Z",
           "role": "shape",
           "duo": true
         },

@@ -2,7 +2,10 @@
   "name": "mention",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["mention"], "ar": ["إشارة"] },
+  "tags": {
+    "en": ["mention"],
+    "ar": ["إشارة"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -14,7 +17,8 @@
           "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         }
       ]
     },
@@ -28,7 +32,8 @@
           "d": "M8 12A4 4 0 0 0 16 12A4 4 0 0 0 8 12Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         }
       ]
     }

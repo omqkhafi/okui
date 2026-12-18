@@ -2,7 +2,10 @@
   "name": "lotus",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["lotus"], "ar": ["لوتس"] },
+  "tags": {
+    "en": ["lotus"],
+    "ar": ["لوتس"]
+  },
   "families": {
     "rounded": {
       "layers": [

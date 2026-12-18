@@ -2,7 +2,10 @@
   "name": "exam",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["exam"], "ar": ["اختبار"] },
+  "tags": {
+    "en": ["exam", "test", "quiz", "assessment", "grade"],
+    "ar": ["اختبار", "امتحان", "تقييم", "درجة"]
+  },
   "families": {
     "rounded": {
       "layers": [

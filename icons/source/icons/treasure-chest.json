@@ -2,7 +2,10 @@
   "name": "treasure-chest",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["treasure", "chest"], "ar": ["كنز", "صندوق كنز"] },
+  "tags": {
+    "en": ["treasure", "chest"],
+    "ar": ["كنز", "صندوق كنز"]
+  },
   "families": {
     "rounded": {
       "layers": [

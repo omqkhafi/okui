@@ -2,7 +2,10 @@
   "name": "color-wheel",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["color", "wheel"], "ar": ["لون", "عجلة"] },
+  "tags": {
+    "en": ["color", "wheel"],
+    "ar": ["لون", "عجلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

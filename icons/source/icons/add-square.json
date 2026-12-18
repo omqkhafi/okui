@@ -2,7 +2,11 @@
   "name": "add-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["add", "square"], "ar": ["إضافة", "مربع"] },
+  "aliases": ["plus-square"],
+  "tags": {
+    "en": ["add", "square", "new", "create", "plus", "insert", "box", "rectangle", "block"],
+    "ar": ["إضافة", "مربع", "جديد", "إنشاء", "زائد", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

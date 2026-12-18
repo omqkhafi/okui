@@ -2,14 +2,18 @@
   "name": "currency-ruble",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "ruble"], "ar": ["عملة", "روبل"] },
+  "tags": {
+    "en": ["currency", "ruble", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "روبل", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M13 3L14 3C16.209 3 18 4.791 18 7C18 9.209 16.209 11 14 11L9 11L9 7C9 5.114 9 4.172 9.586 3.586C10.172 3 11.114 3 13 3Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M9 21L9 11L6 11",
@@ -27,7 +31,8 @@
       "layers": [
         {
           "d": "M14 3C16.209 3 18 4.791 18 7C18 9.209 16.209 11 14 11L9 11L9 3L14 3Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M9 21L9 11L6 11",

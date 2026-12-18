@@ -2,7 +2,10 @@
   "name": "u-turn-up",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["turn", "up"], "ar": ["انعطاف", "أعلى"] },
+  "tags": {
+    "en": ["turn", "up", "higher", "ascend", "above"],
+    "ar": ["انعطاف", "أعلى", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

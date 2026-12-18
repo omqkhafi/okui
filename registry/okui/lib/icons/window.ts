@@ -57,24 +57,9 @@ const rounded: IconData["families"]["rounded"] = {
 const sharp: IconData["families"]["sharp"] = {
   layers: [
     { d: "M3 9L21 9", role: "in", sec: true },
-    { d: "M18.25 5.75L18.25 6", role: "in", sec: true },
-    {
-      d: "M18.5 6C18.5 6.138 18.388 6.25 18.25 6.25C18.112 6.25 18 6.138 18 6C18 5.862 18.112 5.75 18.25 5.75C18.388 5.75 18.5 5.862 18.5 6Z",
-      role: "in",
-      sec: true,
-    },
-    { d: "M15.25 5.75L15.25 6", role: "in", sec: true },
-    {
-      d: "M15.5 6C15.5 6.138 15.388 6.25 15.25 6.25C15.112 6.25 15 6.138 15 6C15 5.862 15.112 5.75 15.25 5.75C15.388 5.75 15.5 5.862 15.5 6Z",
-      role: "in",
-      sec: true,
-    },
-    { d: "M12.25 5.75L12.25 6", role: "in", sec: true },
-    {
-      d: "M12.5 6C12.5 6.138 12.388 6.25 12.25 6.25C12.112 6.25 12 6.138 12 6C12 5.862 12.112 5.75 12.25 5.75C12.388 5.75 12.5 5.862 12.5 6Z",
-      role: "in",
-      sec: true,
-    },
+    { role: "in", sec: true, d: "M18.25 6h.01", dot: true },
+    { role: "in", sec: true, d: "M15.25 6h.01", dot: true },
+    { role: "in", sec: true, d: "M12.25 6h.01", dot: true },
     { d: "M3 3L21 3L21 21L3 21L3 3Z", role: "shape", duo: true },
   ],
 };

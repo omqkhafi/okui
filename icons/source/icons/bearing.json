@@ -2,7 +2,10 @@
   "name": "bearing",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["bearing"], "ar": ["محمل"] },
+  "tags": {
+    "en": ["bearing"],
+    "ar": ["محمل"]
+  },
   "families": {
     "rounded": {
       "layers": [

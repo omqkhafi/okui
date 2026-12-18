@@ -2,7 +2,22 @@
   "name": "bag-check",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["bag", "check"], "ar": ["حقيبة", "كيس", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "bag",
+      "check",
+      "shopping",
+      "purchase",
+      "tote",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["حقيبة", "كيس", "صح", "تحقق", "تسوق", "مشتريات", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "help-square",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["help", "square"], "ar": ["مساعدة", "مربع"] },
+  "aliases": ["question-square"],
+  "tags": {
+    "en": ["help", "square", "box", "rectangle", "block", "question"],
+    "ar": ["مساعدة", "مربع", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -42,9 +46,10 @@
           "sec": true
         },
         {
-          "d": "M12.25 16.75C12.25 16.888 12.138 17 12 17C11.862 17 11.75 16.888 11.75 16.75C11.75 16.612 11.862 16.5 12 16.5C12.138 16.5 12.25 16.612 12.25 16.75Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "d": "M12 16.75h.01",
+          "dot": true
         }
       ]
     }

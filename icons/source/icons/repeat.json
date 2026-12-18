@@ -2,7 +2,11 @@
   "name": "repeat",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["repeat"], "ar": ["تكرار"] },
+  "aliases": ["loop", "replay-all"],
+  "tags": {
+    "en": ["repeat", "loop", "replay", "all"],
+    "ar": ["تكرار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,20 @@
   "name": "truck-minus",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "minus"], "ar": ["شاحنة", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "truck",
+      "minus",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["شاحنة", "ناقص", "طرح", "توصيل", "شحن", "نقل", "إنقاص"]
+  },
   "base": "truck",
   "modifier": "minus",
   "adapted": "hugeicons",

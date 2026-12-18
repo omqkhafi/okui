@@ -2,7 +2,11 @@
   "name": "bus",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["bus"], "ar": ["حافلة", "باص"] },
+  "aliases": ["coach-bus", "transit"],
+  "tags": {
+    "en": ["bus", "transit", "coach", "public", "transport"],
+    "ar": ["حافلة", "باص", "نقل عام"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

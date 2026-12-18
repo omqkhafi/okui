@@ -2,7 +2,10 @@
   "name": "bookmark-star",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "star"], "ar": ["إشارة مرجعية", "نجمة"] },
+  "tags": {
+    "en": ["bookmark", "star", "save", "favorite", "mark", "ribbon", "rating", "featured", "best"],
+    "ar": ["إشارة مرجعية", "نجمة", "حفظ", "علامة", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "bookmark",
   "modifier": "star",
   "adapted": "hugeicons",

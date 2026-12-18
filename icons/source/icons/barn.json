@@ -2,7 +2,10 @@
   "name": "barn",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["barn"], "ar": ["حظيرة"] },
+  "tags": {
+    "en": ["barn"],
+    "ar": ["حظيرة"]
+  },
   "families": {
     "rounded": {
       "layers": [

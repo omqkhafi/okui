@@ -2,7 +2,11 @@
   "name": "log-in",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["log", "in"], "ar": ["تسجيل"] },
+  "aliases": ["sign-in", "login", "enter"],
+  "tags": {
+    "en": ["log", "in", "sign", "session", "auth", "enter", "inside", "login"],
+    "ar": ["تسجيل", "جلسة", "تسجيل دخول", "دخول", "داخل"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

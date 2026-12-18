@@ -2,7 +2,10 @@
   "name": "currency-hryvnia",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "hryvnia"], "ar": ["عملة", "هريفنيا"] },
+  "tags": {
+    "en": ["currency", "hryvnia", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "هريفنيا", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "resume",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["resume"], "ar": ["سيرة ذاتية"] },
+  "tags": {
+    "en": ["resume"],
+    "ar": ["سيرة ذاتية"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "file-heart",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "heart"], "ar": ["ملف", "قلب", "مفضلة"] },
+  "tags": {
+    "en": ["file", "heart", "document", "page", "paper", "doc", "like", "love", "favorite", "care"],
+    "ar": ["ملف", "قلب", "مفضلة", "مستند", "وثيقة", "ورقة", "صفحة", "إعجاب", "حب"]
+  },
   "base": "file",
   "modifier": "heart",
   "adapted": "hugeicons",

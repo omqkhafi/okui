@@ -2,7 +2,10 @@
   "name": "gamepad",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["gamepad"], "ar": ["يد تحكم"] },
+  "tags": {
+    "en": ["gamepad", "controller", "joystick", "gaming", "console"],
+    "ar": ["يد تحكم", "ألعاب", "ذراع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "clipboard-heart",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "heart"], "ar": ["حافظة", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "heart",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["حافظة", "قلب", "مفضلة", "لوحة", "نسخ", "مهام", "إعجاب", "حب"]
+  },
   "base": "clipboard",
   "modifier": "heart",
   "adapted": "hugeicons",

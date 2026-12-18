@@ -2,7 +2,10 @@
   "name": "ballot",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["ballot"], "ar": ["اقتراع"] },
+  "tags": {
+    "en": ["ballot"],
+    "ar": ["اقتراع"]
+  },
   "families": {
     "rounded": {
       "layers": [

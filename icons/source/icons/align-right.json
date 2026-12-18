@@ -2,7 +2,11 @@
   "name": "align-right",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["align", "right"], "ar": ["محاذاة", "يمين"] },
+  "aliases": ["text-right"],
+  "tags": {
+    "en": ["align", "right", "alignment", "justify", "position", "next", "forward", "east", "text"],
+    "ar": ["محاذاة", "يمين", "تسوية", "موضع", "التالي", "تقدم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

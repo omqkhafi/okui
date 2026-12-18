@@ -2,7 +2,11 @@
   "name": "smile",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["smile"], "ar": ["ابتسامة"] },
+  "aliases": ["happy", "emoji", "smiley"],
+  "tags": {
+    "en": ["smile", "happy", "emoji", "face", "positive", "smiley"],
+    "ar": ["ابتسامة", "سعيد", "وجه", "إيموجي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

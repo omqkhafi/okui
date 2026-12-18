@@ -2,7 +2,11 @@
   "name": "plane",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["plane"], "ar": ["طائرة"] },
+  "aliases": ["airplane", "aircraft", "flight-plane"],
+  "tags": {
+    "en": ["plane", "flight", "airplane", "aircraft", "travel", "aviation"],
+    "ar": ["طائرة", "رحلة", "طيران", "سفر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

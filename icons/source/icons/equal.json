@@ -2,7 +2,10 @@
   "name": "equal",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["equal"], "ar": ["يساوي"] },
+  "tags": {
+    "en": ["equal"],
+    "ar": ["يساوي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

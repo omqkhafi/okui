@@ -2,7 +2,10 @@
   "name": "refund",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["refund"], "ar": ["استرداد"] },
+  "tags": {
+    "en": ["refund"],
+    "ar": ["استرداد"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,22 @@
   "name": "message-off",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "off"], "ar": ["رسالة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "message",
+      "off",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["رسالة", "إيقاف", "معطل", "محادثة", "تعليق", "دردشة", "مغلق", "بدون"]
+  },
   "base": "message",
   "modifier": "off",
   "adapted": "hugeicons",

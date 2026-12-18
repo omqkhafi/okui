@@ -2,13 +2,17 @@
   "name": "sujud",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["sujud"], "ar": ["سجود"] },
+  "tags": {
+    "en": ["sujud"],
+    "ar": ["سجود"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M3 17.75a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M7 15.5l6-5l4 3.5v6.5h4.5",

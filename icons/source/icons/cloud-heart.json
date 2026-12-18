@@ -2,7 +2,21 @@
   "name": "cloud-heart",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "heart"], "ar": ["سحابة", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "heart",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["سحابة", "قلب", "مفضلة", "مزامنة", "تخزين سحابي", "إعجاب", "حب"]
+  },
   "base": "cloud",
   "modifier": "heart",
   "adapted": "hugeicons",

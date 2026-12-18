@@ -2,7 +2,11 @@
   "name": "info-square",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["info", "square"], "ar": ["معلومات", "مربع"] },
+  "aliases": ["information-square"],
+  "tags": {
+    "en": ["info", "square", "box", "rectangle", "block", "information"],
+    "ar": ["معلومات", "مربع", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -42,9 +46,10 @@
           "sec": true
         },
         {
-          "d": "M12.25 8.25C12.25 8.112 12.138 8 12 8C11.862 8 11.75 8.112 11.75 8.25C11.75 8.388 11.862 8.5 12 8.5C12.138 8.5 12.25 8.388 12.25 8.25Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "d": "M12 8.25h.01",
+          "dot": true
         }
       ]
     }

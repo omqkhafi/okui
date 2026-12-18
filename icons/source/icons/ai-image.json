@@ -2,7 +2,23 @@
   "name": "ai-image",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["ai", "image"], "ar": ["ذكاء اصطناعي", "صورة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "image",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "picture",
+      "photo",
+      "gallery",
+      "media"
+    ],
+    "ar": ["ذكاء اصطناعي", "صورة", "ذكي", "مساعد", "توليد", "صور", "معرض", "وسائط"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

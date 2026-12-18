@@ -2,7 +2,10 @@
   "name": "text-direction-ltr",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "direction", "ltr"], "ar": ["نص", "اتجاه", "من اليسار لليمين"] },
+  "tags": {
+    "en": ["text", "direction", "ltr", "type", "font", "words", "writing"],
+    "ar": ["نص", "اتجاه", "من اليسار لليمين", "كتابة", "خط", "كلمات"]
+  },
   "families": {
     "rounded": {
       "layers": [

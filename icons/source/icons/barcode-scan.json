@@ -2,7 +2,10 @@
   "name": "barcode-scan",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["barcode", "scan"], "ar": ["باركود", "مسح ضوئي"] },
+  "tags": {
+    "en": ["barcode", "scan", "product", "code", "upc", "capture", "read", "detect"],
+    "ar": ["باركود", "مسح ضوئي", "مسح", "منتج", "رمز شريطي", "فحص", "التقاط", "قراءة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

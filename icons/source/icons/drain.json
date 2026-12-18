@@ -2,7 +2,10 @@
   "name": "drain",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["drain"], "ar": ["تصريف"] },
+  "tags": {
+    "en": ["drain"],
+    "ar": ["تصريف"]
+  },
   "families": {
     "rounded": {
       "layers": [

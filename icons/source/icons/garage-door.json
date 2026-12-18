@@ -2,7 +2,10 @@
   "name": "garage-door",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["garage", "door"], "ar": ["كراج", "باب"] },
+  "tags": {
+    "en": ["garage", "door"],
+    "ar": ["كراج", "باب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,23 @@
   "name": "ai-video",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["ai", "video"], "ar": ["ذكاء اصطناعي", "فيديو"] },
+  "tags": {
+    "en": [
+      "ai",
+      "video",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "movie",
+      "film",
+      "clip",
+      "recording"
+    ],
+    "ar": ["ذكاء اصطناعي", "فيديو", "ذكي", "مساعد", "توليد", "مقطع", "فيلم", "تسجيل"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

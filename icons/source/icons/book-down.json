@@ -2,7 +2,10 @@
   "name": "book-down",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "down"], "ar": ["كتاب", "أسفل"] },
+  "tags": {
+    "en": ["book", "down", "read", "library", "study", "manual", "lower", "descend", "below"],
+    "ar": ["كتاب", "أسفل", "قراءة", "مكتبة", "دراسة", "تحت", "نزول", "هبوط"]
+  },
   "base": "book",
   "modifier": "down",
   "adapted": "hugeicons",

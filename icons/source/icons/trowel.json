@@ -2,7 +2,10 @@
   "name": "trowel",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["trowel"], "ar": ["مالج"] },
+  "tags": {
+    "en": ["trowel"],
+    "ar": ["مالج"]
+  },
   "families": {
     "rounded": {
       "layers": [

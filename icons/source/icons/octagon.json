@@ -2,7 +2,10 @@
   "name": "octagon",
   "category": "media",
   "subcategory": "shapes",
-  "tags": { "en": ["octagon"], "ar": ["ثماني"] },
+  "tags": {
+    "en": ["octagon"],
+    "ar": ["ثماني"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

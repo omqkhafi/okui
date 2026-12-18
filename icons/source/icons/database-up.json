@@ -2,7 +2,10 @@
   "name": "database-up",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "up"], "ar": ["قاعدة بيانات", "أعلى"] },
+  "tags": {
+    "en": ["database", "up", "data", "storage", "records", "sql", "higher", "ascend", "above"],
+    "ar": ["قاعدة بيانات", "أعلى", "تخزين", "سجلات", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "database",
   "modifier": "up",
   "adapted": "hugeicons",

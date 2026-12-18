@@ -2,7 +2,21 @@
   "name": "lock-open",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "open"], "ar": ["قفل", "فتح"] },
+  "aliases": ["unlock", "unlocked", "padlock-open"],
+  "tags": {
+    "en": [
+      "lock",
+      "open",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "unlock",
+      "unlocked",
+      "padlock"
+    ],
+    "ar": ["قفل", "فتح", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

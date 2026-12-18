@@ -2,7 +2,23 @@
   "name": "ai-ticket",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["ai", "ticket"], "ar": ["ذكاء اصطناعي", "تذكرة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "ticket",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "pass",
+      "admission",
+      "coupon",
+      "event"
+    ],
+    "ar": ["ذكاء اصطناعي", "تذكرة", "ذكي", "مساعد", "توليد", "دخول", "قسيمة", "حجز", "فعالية"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

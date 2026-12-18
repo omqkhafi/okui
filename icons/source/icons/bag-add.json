@@ -2,7 +2,10 @@
   "name": "bag-add",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["bag", "add"], "ar": ["حقيبة", "كيس", "إضافة"] },
+  "tags": {
+    "en": ["bag", "add", "shopping", "purchase", "tote", "new", "create", "plus", "insert"],
+    "ar": ["حقيبة", "كيس", "إضافة", "تسوق", "مشتريات", "جديد", "إنشاء", "زائد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

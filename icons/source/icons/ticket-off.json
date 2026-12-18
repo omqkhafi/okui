@@ -2,7 +2,22 @@
   "name": "ticket-off",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "off"], "ar": ["تذكرة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "off",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["تذكرة", "إيقاف", "معطل", "دخول", "قسيمة", "حجز", "فعالية", "مغلق", "بدون"]
+  },
   "base": "ticket",
   "modifier": "off",
   "adapted": "hugeicons",

@@ -2,14 +2,18 @@
   "name": "currency-peso",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "peso"], "ar": ["عملة", "بيزو"] },
+  "tags": {
+    "en": ["currency", "peso", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "بيزو", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M7 4L7 15L12 15C15.314 15 18 12.314 18 9C18 5.686 15.314 3 12 3L8 3C7.448 3 7 3.448 7 4Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M4 7L20 7",
@@ -31,7 +35,8 @@
       "layers": [
         {
           "d": "M7 15L12 15C15.314 15 18 12.314 18 9C18 5.686 15.314 3 12 3L7 3L7 15Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M4 7L20 7",

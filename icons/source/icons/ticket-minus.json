@@ -2,7 +2,21 @@
   "name": "ticket-minus",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "minus"], "ar": ["تذكرة", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "minus",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["تذكرة", "ناقص", "طرح", "دخول", "قسيمة", "حجز", "فعالية", "إنقاص"]
+  },
   "base": "ticket",
   "modifier": "minus",
   "adapted": "hugeicons",

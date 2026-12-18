@@ -2,7 +2,21 @@
   "name": "monitor-close",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "close"], "ar": ["شاشة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "close",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["شاشة", "إغلاق", "عرض", "حاسوب مكتبي", "إلغاء", "خروج"]
+  },
   "base": "monitor",
   "modifier": "close",
   "adapted": "hugeicons",

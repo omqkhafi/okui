@@ -2,7 +2,10 @@
   "name": "ai-flight",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["ai", "flight"], "ar": ["ذكاء اصطناعي", "رحلة طيران"] },
+  "tags": {
+    "en": ["ai", "flight", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "رحلة طيران", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

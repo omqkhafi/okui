@@ -2,7 +2,10 @@
   "name": "user-dot",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "dot"], "ar": ["مستخدم", "نقطة"] },
+  "tags": {
+    "en": ["user", "dot", "person", "account", "profile", "member", "people"],
+    "ar": ["مستخدم", "نقطة", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "user",
   "modifier": "dot",
   "adapted": "hugeicons",

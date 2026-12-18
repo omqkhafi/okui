@@ -2,7 +2,10 @@
   "name": "smart-bulb",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["smart", "bulb"], "ar": ["ذكي", "مصباح"] },
+  "tags": {
+    "en": ["smart", "bulb"],
+    "ar": ["ذكي", "مصباح"]
+  },
   "families": {
     "rounded": {
       "layers": [

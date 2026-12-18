@@ -2,7 +2,10 @@
   "name": "baby",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["baby"], "ar": ["رضيع"] },
+  "tags": {
+    "en": ["baby", "child", "infant", "kid", "newborn"],
+    "ar": ["رضيع", "طفل", "مولود"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

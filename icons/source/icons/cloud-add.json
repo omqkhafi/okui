@@ -2,7 +2,21 @@
   "name": "cloud-add",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "add"], "ar": ["سحابة", "إضافة"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "add",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["سحابة", "إضافة", "مزامنة", "تخزين سحابي", "جديد", "إنشاء", "زائد"]
+  },
   "base": "cloud",
   "modifier": "add",
   "adapted": "hugeicons",

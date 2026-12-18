@@ -2,7 +2,10 @@
   "name": "superscript",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["superscript"], "ar": ["مرتفع"] },
+  "tags": {
+    "en": ["superscript"],
+    "ar": ["مرتفع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

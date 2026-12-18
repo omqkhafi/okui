@@ -2,7 +2,21 @@
   "name": "building-heart",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "heart"], "ar": ["مبنى", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "building",
+      "heart",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["مبنى", "قلب", "مفضلة", "مكتب", "شركة", "برج", "عقار", "إعجاب", "حب"]
+  },
   "base": "building",
   "modifier": "heart",
   "adapted": "hugeicons",
@@ -75,7 +89,7 @@
           "role": "out"
         },
         {
-          "d": "M12.977 16.886L11.023 16.886C9.405 16.886 9.068 17.224 9.068 18.841L9.068 21.773",
+          "d": "M12.977 16.886L9.068 16.886L9.068 21.773",
           "role": "in",
           "sec": true
         },

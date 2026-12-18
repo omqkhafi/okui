@@ -2,7 +2,23 @@
   "name": "calendar-edit",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "edit"], "ar": ["تقويم", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "edit",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "modify",
+      "change",
+      "update",
+      "write"
+    ],
+    "ar": ["تقويم", "تعديل", "تحرير", "تاريخ", "يوم", "موعد", "جدول", "تغيير", "تحديث"]
+  },
   "base": "calendar",
   "modifier": "edit",
   "adapted": "hugeicons",

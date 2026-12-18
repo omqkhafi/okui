@@ -2,7 +2,21 @@
   "name": "wifi-off",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["wifi", "off"], "ar": ["واي فاي", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "wifi",
+      "off",
+      "wireless",
+      "internet",
+      "network",
+      "connection",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["واي فاي", "إيقاف", "معطل", "لاسلكي", "إنترنت", "شبكة", "اتصال", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "fingerprint",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["fingerprint"], "ar": ["بصمة"] },
+  "aliases": ["biometric", "touch-id"],
+  "tags": {
+    "en": ["fingerprint", "biometric", "identity", "touch", "security", "id"],
+    "ar": ["بصمة", "هوية", "حيوية", "أمان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

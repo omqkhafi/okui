@@ -2,7 +2,11 @@
   "name": "messages",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["messages"], "ar": ["رسائل"] },
+  "aliases": ["chats", "conversation", "comments"],
+  "tags": {
+    "en": ["messages", "chats", "conversation", "comments"],
+    "ar": ["رسائل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "text-underline",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "underline"], "ar": ["نص", "تسطير"] },
+  "aliases": ["underline"],
+  "tags": {
+    "en": ["text", "underline", "type", "font", "words", "writing"],
+    "ar": ["نص", "تسطير", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

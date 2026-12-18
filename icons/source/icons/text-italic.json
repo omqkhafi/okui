@@ -2,7 +2,11 @@
   "name": "text-italic",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "italic"], "ar": ["نص", "مائل"] },
+  "aliases": ["italic"],
+  "tags": {
+    "en": ["text", "italic", "type", "font", "words", "writing"],
+    "ar": ["نص", "مائل", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

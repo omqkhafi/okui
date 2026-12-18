@@ -2,7 +2,22 @@
   "name": "clipboard-user",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "user"], "ar": ["حافظة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "user",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["حافظة", "مستخدم", "لوحة", "نسخ", "مهام", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "clipboard",
   "modifier": "user",
   "adapted": "hugeicons",

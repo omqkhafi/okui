@@ -2,7 +2,10 @@
   "name": "cow",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["cow"], "ar": ["بقرة"] },
+  "tags": {
+    "en": ["cow"],
+    "ar": ["بقرة"]
+  },
   "families": {
     "rounded": {
       "layers": [

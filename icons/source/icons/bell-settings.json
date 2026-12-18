@@ -2,7 +2,21 @@
   "name": "bell-settings",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "settings"], "ar": ["جرس", "إشعار", "إعدادات"] },
+  "tags": {
+    "en": [
+      "bell",
+      "settings",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["جرس", "إشعار", "إعدادات", "تنبيه", "تذكير", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "bell",
   "modifier": "settings",
   "adapted": "hugeicons",

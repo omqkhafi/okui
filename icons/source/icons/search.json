@@ -2,7 +2,11 @@
   "name": "search",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["search"], "ar": ["بحث"] },
+  "aliases": ["magnifier", "magnifying-glass", "find", "lookup"],
+  "tags": {
+    "en": ["search", "find", "lookup", "magnifier", "explore", "magnifying", "glass"],
+    "ar": ["بحث", "عدسة", "إيجاد", "استكشاف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

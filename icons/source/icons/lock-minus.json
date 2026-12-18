@@ -2,7 +2,20 @@
   "name": "lock-minus",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "minus"], "ar": ["قفل", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "lock",
+      "minus",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["قفل", "ناقص", "طرح", "مقفل", "حماية", "خصوصية", "أمان", "إنقاص"]
+  },
   "base": "lock",
   "modifier": "minus",
   "adapted": "hugeicons",

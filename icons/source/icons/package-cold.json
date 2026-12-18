@@ -2,7 +2,10 @@
   "name": "package-cold",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["package", "cold"], "ar": ["طرد", "بارد"] },
+  "tags": {
+    "en": ["package", "cold", "box", "parcel", "delivery", "shipment", "order"],
+    "ar": ["طرد", "بارد", "صندوق", "شحنة", "توصيل", "طلب"]
+  },
   "families": {
     "rounded": {
       "layers": [

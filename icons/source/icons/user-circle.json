@@ -2,7 +2,23 @@
   "name": "user-circle",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "circle"], "ar": ["مستخدم", "دائرة"] },
+  "aliases": ["avatar", "profile", "account"],
+  "tags": {
+    "en": [
+      "user",
+      "circle",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "round",
+      "ring",
+      "dot",
+      "avatar"
+    ],
+    "ar": ["مستخدم", "دائرة", "شخص", "حساب", "عضو", "ملف شخصي", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

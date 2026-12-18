@@ -2,7 +2,10 @@
   "name": "suitcase",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["suitcase"], "ar": ["حقيبة سفر"] },
+  "tags": {
+    "en": ["suitcase"],
+    "ar": ["حقيبة سفر"]
+  },
   "families": {
     "rounded": {
       "layers": [

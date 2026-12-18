@@ -2,7 +2,11 @@
   "name": "idea",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["idea"], "ar": ["فكرة"] },
+  "aliases": ["lightbulb", "bulb", "insight"],
+  "tags": {
+    "en": ["idea", "lightbulb", "inspiration", "tip", "innovation", "bulb", "insight"],
+    "ar": ["فكرة", "مصباح", "إلهام", "ابتكار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

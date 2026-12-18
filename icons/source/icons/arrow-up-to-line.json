@@ -2,7 +2,21 @@
   "name": "arrow-up-to-line",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "up", "to", "line"], "ar": ["سهم", "أعلى", "خط"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "up",
+      "to",
+      "line",
+      "direction",
+      "pointer",
+      "move",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["سهم", "أعلى", "خط", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

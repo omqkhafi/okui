@@ -2,7 +2,10 @@
   "name": "chip",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["chip"], "ar": ["شريحة"] },
+  "tags": {
+    "en": ["chip"],
+    "ar": ["شريحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

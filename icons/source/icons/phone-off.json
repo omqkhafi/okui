@@ -2,7 +2,24 @@
   "name": "phone-off",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "off"], "ar": ["هاتف", "إيقاف", "معطل"] },
+  "aliases": ["hang-up", "end-call"],
+  "tags": {
+    "en": [
+      "phone",
+      "off",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "disabled",
+      "muted",
+      "hidden",
+      "none",
+      "hang",
+      "up"
+    ],
+    "ar": ["هاتف", "إيقاف", "معطل", "جوال", "اتصال", "مكالمة", "مغلق", "بدون"]
+  },
   "base": "phone",
   "modifier": "off",
   "adapted": "hugeicons",

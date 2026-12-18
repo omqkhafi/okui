@@ -2,7 +2,10 @@
   "name": "disc",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["disc"], "ar": ["قرص"] },
+  "tags": {
+    "en": ["disc"],
+    "ar": ["قرص"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

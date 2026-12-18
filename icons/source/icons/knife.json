@@ -2,7 +2,10 @@
   "name": "knife",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["knife"], "ar": ["سكين"] },
+  "tags": {
+    "en": ["knife"],
+    "ar": ["سكين"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

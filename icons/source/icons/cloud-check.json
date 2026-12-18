@@ -2,7 +2,23 @@
   "name": "cloud-check",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "check"], "ar": ["سحابة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "check",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["سحابة", "صح", "تحقق", "مزامنة", "تخزين سحابي", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "cloud",
   "modifier": "check",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "mail-off",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "off"], "ar": ["بريد", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "mail",
+      "off",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["بريد", "إيقاف", "معطل", "إيميل", "رسالة", "مظروف", "مغلق", "بدون"]
+  },
   "base": "mail",
   "modifier": "off",
   "adapted": "hugeicons",

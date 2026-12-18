@@ -2,7 +2,10 @@
   "name": "line-height",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["line", "height"], "ar": ["خط", "ارتفاع"] },
+  "tags": {
+    "en": ["line", "height"],
+    "ar": ["خط", "ارتفاع"]
+  },
   "families": {
     "rounded": {
       "layers": [

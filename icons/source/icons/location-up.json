@@ -2,7 +2,22 @@
   "name": "location-up",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "up"], "ar": ["موقع", "أعلى"] },
+  "tags": {
+    "en": [
+      "location",
+      "up",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["موقع", "أعلى", "مكان", "عنوان", "خريطة", "دبوس", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "location",
   "modifier": "up",
   "adapted": "hugeicons",

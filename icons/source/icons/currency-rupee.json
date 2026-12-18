@@ -2,7 +2,10 @@
   "name": "currency-rupee",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "rupee"], "ar": ["عملة", "روبية"] },
+  "tags": {
+    "en": ["currency", "rupee", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "روبية", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

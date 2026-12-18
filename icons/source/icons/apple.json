@@ -2,7 +2,10 @@
   "name": "apple",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["apple"], "ar": ["تفاحة"] },
+  "tags": {
+    "en": ["apple"],
+    "ar": ["تفاحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

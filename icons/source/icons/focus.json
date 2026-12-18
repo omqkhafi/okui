@@ -2,7 +2,10 @@
   "name": "focus",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["focus"], "ar": ["تركيز"] },
+  "tags": {
+    "en": ["focus"],
+    "ar": ["تركيز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "truck-close",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "close"], "ar": ["شاحنة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "truck",
+      "close",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["شاحنة", "إغلاق", "توصيل", "شحن", "نقل", "إلغاء", "خروج"]
+  },
   "base": "truck",
   "modifier": "close",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "piggy-bank",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["piggy", "bank"], "ar": ["حصالة", "بنك", "مصرف"] },
+  "tags": {
+    "en": ["piggy", "bank", "finance", "banking", "account", "deposit"],
+    "ar": ["حصالة", "بنك", "مصرف", "مالية", "حساب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

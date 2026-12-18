@@ -2,7 +2,11 @@
   "name": "lock",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock"], "ar": ["قفل"] },
+  "aliases": ["padlock", "locked", "secure"],
+  "tags": {
+    "en": ["lock", "secure", "private", "locked", "protection", "padlock"],
+    "ar": ["قفل", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

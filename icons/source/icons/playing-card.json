@@ -2,7 +2,10 @@
   "name": "playing-card",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["playing", "card"], "ar": ["لعب", "بطاقة"] },
+  "tags": {
+    "en": ["playing", "card", "credit", "debit", "payment", "bank"],
+    "ar": ["لعب", "بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "families": {
     "rounded": {
       "layers": [

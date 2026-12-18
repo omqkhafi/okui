@@ -2,7 +2,21 @@
   "name": "shield-question",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "question"], "ar": ["درع", "حماية", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "shield",
+      "question",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["درع", "حماية", "سؤال", "استفهام", "أمان", "وقاية", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "shield",
   "modifier": "question",
   "adapted": "hugeicons",

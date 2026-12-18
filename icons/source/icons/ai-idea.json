@@ -2,7 +2,23 @@
   "name": "ai-idea",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["ai", "idea"], "ar": ["ذكاء اصطناعي", "فكرة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "idea",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "lightbulb",
+      "inspiration",
+      "tip",
+      "innovation"
+    ],
+    "ar": ["ذكاء اصطناعي", "فكرة", "ذكي", "مساعد", "توليد", "مصباح", "إلهام", "ابتكار"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -56,7 +72,7 @@
           "sec": true
         },
         {
-          "d": "M14.5 9.5L13.416 9.139C12.918 8.973 12.527 8.582 12.361 8.084L12 7L11.639 8.084C11.473 8.582 11.082 8.973 10.584 9.139L9.5 9.5L10.584 9.861C11.082 10.027 11.473 10.418 11.639 10.916L12 12L12.361 10.916C12.527 10.418 12.918 10.027 13.416 9.861L14.5 9.5Z",
+          "d": "M14.5 9.5L12.625 8.875L12 7L11.375 8.875L9.5 9.5L11.375 10.125L12 12L12.625 10.125L14.5 9.5Z",
           "role": "hole",
           "sec": true
         }

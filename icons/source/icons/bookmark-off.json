@@ -2,7 +2,21 @@
   "name": "bookmark-off",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "off"], "ar": ["إشارة مرجعية", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "bookmark",
+      "off",
+      "save",
+      "favorite",
+      "mark",
+      "ribbon",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["إشارة مرجعية", "إيقاف", "معطل", "حفظ", "علامة", "مغلق", "بدون"]
+  },
   "base": "bookmark",
   "modifier": "off",
   "adapted": "hugeicons",

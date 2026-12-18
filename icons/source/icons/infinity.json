@@ -2,20 +2,25 @@
   "name": "infinity",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["infinity"], "ar": ["لانهاية"] },
+  "tags": {
+    "en": ["infinity"],
+    "ar": ["لانهاية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M12 12C12 12 9.261 17 6.5 17C3.739 17 2 14.761 2 12C2 9.239 3.739 7 6.5 7C9.261 7 12 12 12 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 12C12 12 14.739 17 17.5 17C20.261 17 22 14.761 22 12C22 9.239 20.261 7 17.5 7C14.739 7 12 12 12 12Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         }
       ]
     },
@@ -23,13 +28,15 @@
       "layers": [
         {
           "d": "M12 12C12 12 9.261 17 6.5 17C3.739 17 2 14.761 2 12C2 9.239 3.739 7 6.5 7C9.261 7 12 12 12 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 12C12 12 14.739 17 17.5 17C20.261 17 22 14.761 22 12C22 9.239 20.261 7 17.5 7C14.739 7 12 12 12 12Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         }
       ]
     }

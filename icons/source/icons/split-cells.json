@@ -2,7 +2,10 @@
   "name": "split-cells",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["split", "cells"], "ar": ["تقسيم"] },
+  "tags": {
+    "en": ["split", "cells"],
+    "ar": ["تقسيم"]
+  },
   "families": {
     "rounded": {
       "layers": [

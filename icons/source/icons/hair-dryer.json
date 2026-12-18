@@ -2,7 +2,10 @@
   "name": "hair-dryer",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["hair", "dryer"], "ar": ["شعر", "مجفف"] },
+  "tags": {
+    "en": ["hair", "dryer"],
+    "ar": ["شعر", "مجفف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

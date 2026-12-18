@@ -2,7 +2,10 @@
   "name": "popover",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["popover"], "ar": ["نافذة عائمة"] },
+  "tags": {
+    "en": ["popover"],
+    "ar": ["نافذة عائمة"]
+  },
   "families": {
     "rounded": {
       "layers": [

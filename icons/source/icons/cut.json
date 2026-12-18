@@ -2,7 +2,11 @@
   "name": "cut",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["cut"], "ar": ["قص"] },
+  "aliases": ["scissors"],
+  "tags": {
+    "en": ["cut", "scissors"],
+    "ar": ["قص"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -34,7 +38,8 @@
         },
         {
           "d": "M3 18A3 3 0 0 0 9 18A3 3 0 0 0 3 18Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8.5 8L21 19",

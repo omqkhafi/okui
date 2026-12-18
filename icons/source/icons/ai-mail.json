@@ -2,7 +2,23 @@
   "name": "ai-mail",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["ai", "mail"], "ar": ["ذكاء اصطناعي", "بريد"] },
+  "tags": {
+    "en": [
+      "ai",
+      "mail",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "email",
+      "envelope",
+      "letter",
+      "inbox"
+    ],
+    "ar": ["ذكاء اصطناعي", "بريد", "ذكي", "مساعد", "توليد", "إيميل", "رسالة", "مظروف"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -42,7 +58,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M19.993 7.817L13.599 10.801C12.597 11.319 11.403 11.319 10.36 10.849L4.007 7.812",
+          "d": "M19.993 7.817L11.909 11.59L4.007 7.812",
           "role": "in",
           "sec": true
         },

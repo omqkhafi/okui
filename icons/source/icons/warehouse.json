@@ -2,7 +2,10 @@
   "name": "warehouse",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["warehouse"], "ar": ["مستودع"] },
+  "tags": {
+    "en": ["warehouse", "storage", "inventory", "stock", "depot"],
+    "ar": ["مستودع", "مخزن", "مخزون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

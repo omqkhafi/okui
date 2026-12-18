@@ -2,7 +2,10 @@
   "name": "home-up",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "up"], "ar": ["الرئيسية", "منزل", "بيت", "أعلى"] },
+  "tags": {
+    "en": ["home", "up", "house", "main", "start", "homepage", "higher", "ascend", "above"],
+    "ar": ["الرئيسية", "منزل", "بيت", "أعلى", "البداية", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "home",
   "modifier": "up",
   "adapted": "hugeicons",

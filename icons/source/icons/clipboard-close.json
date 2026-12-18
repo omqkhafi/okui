@@ -2,7 +2,21 @@
   "name": "clipboard-close",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "close"], "ar": ["حافظة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "close",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["حافظة", "إغلاق", "لوحة", "نسخ", "مهام", "إلغاء", "خروج"]
+  },
   "base": "clipboard",
   "modifier": "close",
   "adapted": "hugeicons",

@@ -2,7 +2,11 @@
   "name": "rocket",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["rocket"], "ar": ["صاروخ"] },
+  "aliases": ["startup"],
+  "tags": {
+    "en": ["rocket", "launch", "startup", "fast", "deploy"],
+    "ar": ["صاروخ", "إطلاق", "انطلاق", "سريع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

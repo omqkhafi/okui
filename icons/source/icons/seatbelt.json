@@ -2,13 +2,17 @@
   "name": "seatbelt",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["seatbelt"], "ar": ["حزام أمان"] },
+  "tags": {
+    "en": ["seatbelt"],
+    "ar": ["حزام أمان"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M9.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M5.5 21.5v-6a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v6",

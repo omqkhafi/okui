@@ -2,7 +2,23 @@
   "name": "package-user",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "user"], "ar": ["طرد", "مستخدم"] },
+  "tags": {
+    "en": [
+      "package",
+      "user",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["طرد", "مستخدم", "صندوق", "شحنة", "توصيل", "طلب", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "package",
   "modifier": "user",
   "adapted": "hugeicons",

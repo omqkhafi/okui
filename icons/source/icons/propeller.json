@@ -2,7 +2,10 @@
   "name": "propeller",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["propeller"], "ar": ["مروحة دفع"] },
+  "tags": {
+    "en": ["propeller"],
+    "ar": ["مروحة دفع"]
+  },
   "families": {
     "rounded": {
       "layers": [

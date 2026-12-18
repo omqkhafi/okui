@@ -2,7 +2,11 @@
   "name": "scan",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["scan"], "ar": ["مسح ضوئي"] },
+  "aliases": ["scanner-frame", "viewfinder"],
+  "tags": {
+    "en": ["scan", "capture", "read", "detect", "scanner", "frame", "viewfinder"],
+    "ar": ["مسح ضوئي", "مسح", "فحص", "التقاط", "قراءة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

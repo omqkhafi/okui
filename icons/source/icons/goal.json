@@ -2,7 +2,10 @@
   "name": "goal",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["goal"], "ar": ["هدف"] },
+  "tags": {
+    "en": ["goal"],
+    "ar": ["هدف"]
+  },
   "families": {
     "rounded": {
       "layers": [

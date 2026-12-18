@@ -2,7 +2,22 @@
   "name": "briefcase-alert",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "alert"], "ar": ["حقيبة عمل", "تنبيه"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "alert",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["حقيبة عمل", "تنبيه", "حقيبة", "عمل", "وظيفة", "أعمال", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "briefcase",
   "modifier": "alert",
   "adapted": "hugeicons",

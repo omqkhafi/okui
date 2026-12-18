@@ -2,7 +2,10 @@
   "name": "chalkboard",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["chalkboard"], "ar": ["سبورة"] },
+  "tags": {
+    "en": ["chalkboard"],
+    "ar": ["سبورة"]
+  },
   "families": {
     "rounded": {
       "layers": [

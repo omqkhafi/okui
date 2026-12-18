@@ -2,7 +2,23 @@
   "name": "lock-check",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "check"], "ar": ["قفل", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "lock",
+      "check",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["قفل", "صح", "تحقق", "مقفل", "حماية", "خصوصية", "أمان", "تم", "تأكيد", "نجاح"]
+  },
   "base": "lock",
   "modifier": "check",
   "adapted": "hugeicons",

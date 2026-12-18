@@ -2,7 +2,10 @@
   "name": "mountain",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["mountain"], "ar": ["جبل"] },
+  "tags": {
+    "en": ["mountain"],
+    "ar": ["جبل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

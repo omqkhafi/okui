@@ -2,7 +2,21 @@
   "name": "cloud-lightning",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "lightning"], "ar": ["سحابة", "برق"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "lightning",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "bolt",
+      "fast",
+      "power",
+      "electric"
+    ],
+    "ar": ["سحابة", "برق", "مزامنة", "تخزين سحابي", "صاعقة", "سريع", "كهرباء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

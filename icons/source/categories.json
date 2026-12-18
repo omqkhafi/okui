@@ -2,7 +2,7 @@
   "version": 1,
   "grid": 24,
   "defaultStroke": 1.5,
-  "families": ["rounded", "standard", "sharp"],
+  "families": ["rounded", "sharp"],
   "styles": ["stroke", "twotone", "duotone", "solid", "bulk"],
   "categories": [
     {
@@ -1065,7 +1065,6 @@
             "pause-circle",
             "stop-circle",
             "volume",
-            "volume-low",
             "volume-high",
             "volume-mute",
             "volume-off",
@@ -1614,7 +1613,6 @@
             "dunes",
             "campfire",
             "binoculars",
-            "guide-flag",
             "stars-rating",
             "suitcase",
             "passport",
@@ -1654,7 +1652,6 @@
             "radar",
             "attitude",
             "propeller",
-            "turbine",
             "satellite",
             "flight-route",
             "departures",
@@ -1672,7 +1669,6 @@
             "ar": "السيارات والنقل"
           },
           "icons": [
-            "car-side",
             "pickup",
             "taxi",
             "car-electric",

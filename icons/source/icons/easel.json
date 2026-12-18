@@ -2,7 +2,10 @@
   "name": "easel",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["easel"], "ar": ["حامل لوحة"] },
+  "tags": {
+    "en": ["easel"],
+    "ar": ["حامل لوحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

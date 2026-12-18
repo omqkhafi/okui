@@ -2,7 +2,23 @@
   "name": "ai-legal",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["ai", "legal"], "ar": ["ذكاء اصطناعي", "قانوني"] },
+  "tags": {
+    "en": [
+      "ai",
+      "legal",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "law",
+      "justice",
+      "court",
+      "regulation"
+    ],
+    "ar": ["ذكاء اصطناعي", "قانوني", "ذكي", "مساعد", "توليد", "قانون", "عدالة", "محكمة"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -34,7 +50,10 @@
         },
         {
           "d": "M2 14L4.5 8L5.5 8L8 14C8 15.657 6.657 17 5 17C3.343 17 2 15.657 2 14Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M8 14L2 14",
@@ -77,7 +96,10 @@
         },
         {
           "d": "M2 14L4.5 8L5.5 8L8 14L8 17L2 17L2 14Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M8 14L2 14",

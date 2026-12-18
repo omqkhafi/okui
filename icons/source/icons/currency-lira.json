@@ -2,7 +2,10 @@
   "name": "currency-lira",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "lira"], "ar": ["عملة", "ليرة"] },
+  "tags": {
+    "en": ["currency", "lira", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "ليرة", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

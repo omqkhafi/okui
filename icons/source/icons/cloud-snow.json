@@ -2,7 +2,21 @@
   "name": "cloud-snow",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "snow"], "ar": ["سحابة", "ثلج"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "snow",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "winter",
+      "cold",
+      "ice",
+      "weather"
+    ],
+    "ar": ["سحابة", "ثلج", "مزامنة", "تخزين سحابي", "شتاء", "برد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

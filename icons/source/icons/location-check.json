@@ -2,7 +2,23 @@
   "name": "location-check",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "check"], "ar": ["موقع", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "location",
+      "check",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "done",
+      "ok",
+      "confirm",
+      "success"
+    ],
+    "ar": ["موقع", "صح", "تحقق", "مكان", "عنوان", "خريطة", "دبوس", "تم", "تأكيد", "نجاح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

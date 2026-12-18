@@ -2,7 +2,10 @@
   "name": "signature",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["signature"], "ar": ["توقيع"] },
+  "tags": {
+    "en": ["signature"],
+    "ar": ["توقيع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "tally-counter",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["tally", "counter"], "ar": ["عد", "عداد"] },
+  "tags": {
+    "en": ["tally", "counter"],
+    "ar": ["عد", "عداد"]
+  },
   "families": {
     "rounded": {
       "layers": [

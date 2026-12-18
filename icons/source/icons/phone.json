@@ -2,7 +2,11 @@
   "name": "phone",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone"], "ar": ["هاتف"] },
+  "aliases": ["call", "telephone", "handset"],
+  "tags": {
+    "en": ["phone", "call", "telephone", "mobile", "contact", "handset"],
+    "ar": ["هاتف", "جوال", "اتصال", "مكالمة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

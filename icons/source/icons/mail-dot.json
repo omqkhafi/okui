@@ -2,7 +2,10 @@
   "name": "mail-dot",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "dot"], "ar": ["بريد", "نقطة"] },
+  "tags": {
+    "en": ["mail", "dot", "email", "envelope", "letter", "inbox"],
+    "ar": ["بريد", "نقطة", "إيميل", "رسالة", "مظروف"]
+  },
   "families": {
     "rounded": {
       "layers": [

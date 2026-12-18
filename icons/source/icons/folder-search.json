@@ -2,7 +2,20 @@
   "name": "folder-search",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "search"], "ar": ["مجلد", "بحث"] },
+  "tags": {
+    "en": [
+      "folder",
+      "search",
+      "directory",
+      "collection",
+      "archive",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["مجلد", "بحث", "حافظة", "تصنيف", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "folder",
   "modifier": "search",
   "adapted": "hugeicons",

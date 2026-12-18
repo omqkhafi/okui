@@ -2,7 +2,21 @@
   "name": "video-settings",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "settings"], "ar": ["فيديو", "إعدادات"] },
+  "tags": {
+    "en": [
+      "video",
+      "settings",
+      "movie",
+      "film",
+      "clip",
+      "recording",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["فيديو", "إعدادات", "مقطع", "فيلم", "تسجيل", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "video",
   "modifier": "settings",
   "adapted": "hugeicons",

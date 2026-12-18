@@ -2,15 +2,25 @@
   "name": "currency-riyal",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "riyal"], "ar": ["عملة", "ريال"] },
+  "tags": {
+    "en": ["currency", "riyal", "money", "exchange", "cash", "symbol", "sar", "saudi"],
+    "ar": ["عملة", "ريال", "صرف", "نقد", "رمز", "سعودي", "نقود"]
+  },
   "status": "review",
   "note": "Solid glyph not yet checked against the official file",
   "families": {
     "rounded": [
       {
         "layers": [
-          { "d": "M10.5 4V16.5q0 .7-.7.85L4.25 18.6M14.5 4.75V16L19.75 14.85", "role": "out" },
-          { "d": "M5.25 14L19.75 11M13.75 20L19.75 18.75", "role": "out", "sec": true }
+          {
+            "d": "M10.5 4V16.5q0 .7-.7.85L4.25 18.6M14.5 4.75V16L19.75 14.85",
+            "role": "out"
+          },
+          {
+            "d": "M5.25 14L19.75 11M13.75 20L19.75 18.75",
+            "role": "out",
+            "sec": true
+          }
         ],
         "lineOnly": true
       }
@@ -18,8 +28,15 @@
     "sharp": [
       {
         "layers": [
-          { "d": "M10.5 4V16.5q0 .7-.7.85L4.25 18.6M14.5 4.75V16L19.75 14.85", "role": "out" },
-          { "d": "M5.25 14L19.75 11M13.75 20L19.75 18.75", "role": "out", "sec": true }
+          {
+            "d": "M10.5 4V16.5q0 .7-.7.85L4.25 18.6M14.5 4.75V16L19.75 14.85",
+            "role": "out"
+          },
+          {
+            "d": "M5.25 14L19.75 11M13.75 20L19.75 18.75",
+            "role": "out",
+            "sec": true
+          }
         ],
         "lineOnly": true
       }

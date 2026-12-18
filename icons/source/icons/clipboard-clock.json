@@ -2,7 +2,21 @@
   "name": "clipboard-clock",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "clock"], "ar": ["حافظة", "ساعة"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "clock",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["حافظة", "ساعة", "لوحة", "نسخ", "مهام", "وقت", "زمن", "موعد"]
+  },
   "base": "clipboard",
   "modifier": "clock",
   "adapted": "hugeicons",

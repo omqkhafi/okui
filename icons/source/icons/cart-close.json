@@ -2,7 +2,22 @@
   "name": "cart-close",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "close"], "ar": ["عربة", "سلة تسوق", "إغلاق"] },
+  "tags": {
+    "en": [
+      "cart",
+      "close",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["عربة", "سلة تسوق", "إغلاق", "سلة", "تسوق", "شراء", "إلغاء", "خروج"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -24,11 +39,13 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L15 20",
@@ -62,11 +79,13 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L15 20",

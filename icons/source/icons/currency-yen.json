@@ -2,7 +2,10 @@
   "name": "currency-yen",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "yen"], "ar": ["عملة", "ين"] },
+  "tags": {
+    "en": ["currency", "yen", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "ين", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

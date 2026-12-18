@@ -2,7 +2,10 @@
   "name": "book-up",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "up"], "ar": ["كتاب", "أعلى"] },
+  "tags": {
+    "en": ["book", "up", "read", "library", "study", "manual", "higher", "ascend", "above"],
+    "ar": ["كتاب", "أعلى", "قراءة", "مكتبة", "دراسة", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "book",
   "modifier": "up",
   "adapted": "hugeicons",

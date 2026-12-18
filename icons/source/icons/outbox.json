@@ -2,7 +2,10 @@
   "name": "outbox",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["outbox"], "ar": ["صندوق الصادر"] },
+  "tags": {
+    "en": ["outbox", "sent", "outgoing", "messages"],
+    "ar": ["صندوق الصادر", "صادر", "مرسل"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -32,7 +35,8 @@
       "layers": [
         {
           "d": "M21 13.5L21 21L3 21L3 13.5L8 13.5L9.5 16L14.5 16L16 13.5L21 13.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 11L12 3",

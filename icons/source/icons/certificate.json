@@ -2,7 +2,10 @@
   "name": "certificate",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["certificate"], "ar": ["شهادة"] },
+  "tags": {
+    "en": ["certificate", "diploma", "award", "license"],
+    "ar": ["شهادة", "دبلوم", "ترخيص", "وثيقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

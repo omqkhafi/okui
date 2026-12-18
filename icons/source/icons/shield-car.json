@@ -2,7 +2,21 @@
   "name": "shield-car",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["shield", "car"], "ar": ["درع", "حماية", "سيارة"] },
+  "tags": {
+    "en": [
+      "shield",
+      "car",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "vehicle",
+      "auto",
+      "drive",
+      "automobile"
+    ],
+    "ar": ["درع", "حماية", "سيارة", "أمان", "وقاية", "مركبة", "قيادة"]
+  },
   "families": {
     "rounded": {
       "layers": [

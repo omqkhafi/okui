@@ -2,7 +2,10 @@
   "name": "function-plot",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["function", "plot"], "ar": ["دالة", "قطعة أرض"] },
+  "tags": {
+    "en": ["function", "plot"],
+    "ar": ["دالة", "قطعة أرض"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,20 @@
   "name": "bell-minus",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "minus"], "ar": ["جرس", "إشعار", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "bell",
+      "minus",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["جرس", "إشعار", "ناقص", "طرح", "تنبيه", "تذكير", "إنقاص"]
+  },
   "base": "bell",
   "modifier": "minus",
   "adapted": "hugeicons",

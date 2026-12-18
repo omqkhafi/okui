@@ -2,7 +2,10 @@
   "name": "opacity",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["opacity"], "ar": ["شفافية"] },
+  "tags": {
+    "en": ["opacity"],
+    "ar": ["شفافية"]
+  },
   "families": {
     "rounded": {
       "layers": [

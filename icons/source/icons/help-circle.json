@@ -2,7 +2,11 @@
   "name": "help-circle",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["help", "circle"], "ar": ["مساعدة", "دائرة"] },
+  "aliases": ["question-circle", "help", "question-mark", "faq"],
+  "tags": {
+    "en": ["help", "circle", "round", "ring", "dot", "question", "mark", "faq"],
+    "ar": ["مساعدة", "دائرة", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

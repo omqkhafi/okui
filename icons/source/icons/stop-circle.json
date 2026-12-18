@@ -2,7 +2,10 @@
   "name": "stop-circle",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["stop", "circle"], "ar": ["إيقاف", "دائرة"] },
+  "tags": {
+    "en": ["stop", "circle", "end", "halt", "finish", "round", "ring", "dot"],
+    "ar": ["إيقاف", "دائرة", "توقف", "إنهاء", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

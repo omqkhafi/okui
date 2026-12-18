@@ -2,7 +2,10 @@
   "name": "arrow-down",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "down"], "ar": ["سهم", "أسفل"] },
+  "tags": {
+    "en": ["arrow", "down", "direction", "pointer", "move", "lower", "descend", "below"],
+    "ar": ["سهم", "أسفل", "اتجاه", "مؤشر", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

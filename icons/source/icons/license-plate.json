@@ -2,7 +2,10 @@
   "name": "license-plate",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["license", "plate"], "ar": ["رخصة", "طبق"] },
+  "tags": {
+    "en": ["license", "plate"],
+    "ar": ["رخصة", "طبق"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,23 @@
   "name": "ticket-check",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["ticket", "check"], "ar": ["تذكرة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "check",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick"
+    ],
+    "ar": ["تذكرة", "صح", "تحقق", "دخول", "قسيمة", "حجز", "فعالية", "تم", "تأكيد", "نجاح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

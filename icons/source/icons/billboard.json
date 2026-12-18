@@ -2,7 +2,10 @@
   "name": "billboard",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["billboard"], "ar": ["لوحة إعلانية"] },
+  "tags": {
+    "en": ["billboard"],
+    "ar": ["لوحة إعلانية"]
+  },
   "families": {
     "rounded": {
       "layers": [

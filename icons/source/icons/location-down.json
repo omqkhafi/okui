@@ -2,7 +2,22 @@
   "name": "location-down",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "down"], "ar": ["موقع", "أسفل"] },
+  "tags": {
+    "en": [
+      "location",
+      "down",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["موقع", "أسفل", "مكان", "عنوان", "خريطة", "دبوس", "تحت", "نزول", "هبوط"]
+  },
   "base": "location",
   "modifier": "down",
   "adapted": "hugeicons",

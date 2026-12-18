@@ -2,7 +2,10 @@
   "name": "battery-full",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["battery", "full"], "ar": ["بطارية", "كامل"] },
+  "tags": {
+    "en": ["battery", "full", "power", "charge", "energy", "level"],
+    "ar": ["بطارية", "كامل", "شحن", "طاقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "chevron-last",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevron", "last"], "ar": ["سهم زاوية", "آخر"] },
+  "tags": {
+    "en": ["chevron", "last", "caret", "angle", "direction"],
+    "ar": ["سهم زاوية", "آخر", "سهم", "زاوية", "اتجاه"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

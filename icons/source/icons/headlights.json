@@ -2,7 +2,10 @@
   "name": "headlights",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["headlights"], "ar": ["مصابيح أمامية"] },
+  "tags": {
+    "en": ["headlights"],
+    "ar": ["مصابيح أمامية"]
+  },
   "families": {
     "rounded": {
       "layers": [

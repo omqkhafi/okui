@@ -2,7 +2,10 @@
   "name": "unfold-horizontal",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["unfold", "horizontal"], "ar": ["فرد", "أفقي"] },
+  "tags": {
+    "en": ["unfold", "horizontal"],
+    "ar": ["فرد", "أفقي"]
+  },
   "families": {
     "rounded": {
       "layers": [

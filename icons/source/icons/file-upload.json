@@ -2,7 +2,21 @@
   "name": "file-upload",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "upload"], "ar": ["ملف", "رفع"] },
+  "tags": {
+    "en": [
+      "file",
+      "upload",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "send",
+      "import",
+      "attach",
+      "publish"
+    ],
+    "ar": ["ملف", "رفع", "مستند", "وثيقة", "ورقة", "صفحة", "تحميل", "إرسال", "استيراد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -30,7 +44,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M4 12L4 22L11.5 22C12.161 22 12.514 22 12.837 21.886L13 21.75C13.344 21.656 13.593 21.407 14.092 20.908L20 15L20 2L12 2",
+          "d": "M4 12L4 22L12.7 22L13 21.75C13.344 21.656 13.593 21.407 14.092 20.908L20 15L20 2L12 2",
           "role": "out"
         },
         {

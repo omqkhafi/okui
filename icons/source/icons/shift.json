@@ -2,7 +2,10 @@
   "name": "shift",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["shift"], "ar": ["وردية"] },
+  "tags": {
+    "en": ["shift"],
+    "ar": ["وردية"]
+  },
   "families": {
     "rounded": {
       "layers": [

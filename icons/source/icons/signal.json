@@ -2,7 +2,11 @@
   "name": "signal",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["signal"], "ar": ["إشارة"] },
+  "aliases": ["network-signal", "cellular-bars"],
+  "tags": {
+    "en": ["signal", "network", "reception", "bars", "strength", "cellular"],
+    "ar": ["إشارة", "شبكة", "تغطية", "قوة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "package-down",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "down"], "ar": ["طرد", "أسفل"] },
+  "tags": {
+    "en": [
+      "package",
+      "down",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["طرد", "أسفل", "صندوق", "شحنة", "توصيل", "طلب", "تحت", "نزول", "هبوط"]
+  },
   "base": "package",
   "modifier": "down",
   "adapted": "hugeicons",

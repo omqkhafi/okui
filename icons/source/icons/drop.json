@@ -2,7 +2,11 @@
   "name": "drop",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["drop"], "ar": ["قطرة"] },
+  "aliases": ["droplet", "water-drop"],
+  "tags": {
+    "en": ["drop", "water", "liquid", "rain", "droplet"],
+    "ar": ["قطرة", "ماء", "سائل"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "registered",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["registered"], "ar": ["علامة مسجلة"] },
+  "tags": {
+    "en": ["registered"],
+    "ar": ["علامة مسجلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

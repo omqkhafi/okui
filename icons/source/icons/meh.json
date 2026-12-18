@@ -2,7 +2,11 @@
   "name": "meh",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["meh"], "ar": ["محايد"] },
+  "aliases": ["neutral-face"],
+  "tags": {
+    "en": ["meh", "neutral", "face"],
+    "ar": ["محايد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

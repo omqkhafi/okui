@@ -2,7 +2,10 @@
   "name": "film",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["film"], "ar": ["فيلم"] },
+  "tags": {
+    "en": ["film"],
+    "ar": ["فيلم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

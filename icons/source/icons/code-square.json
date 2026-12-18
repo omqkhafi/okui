@@ -2,7 +2,20 @@
   "name": "code-square",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["code", "square"], "ar": ["كود", "برمجة", "مربع"] },
+  "tags": {
+    "en": [
+      "code",
+      "square",
+      "programming",
+      "developer",
+      "source",
+      "script",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["كود", "برمجة", "مربع", "مطور", "شيفرة", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "code",
   "adapted": "hugeicons",

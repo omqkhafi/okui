@@ -2,7 +2,10 @@
   "name": "skill-badge",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["skill", "badge"], "ar": ["مهارة", "شارة"] },
+  "tags": {
+    "en": ["skill", "badge"],
+    "ar": ["مهارة", "شارة"]
+  },
   "families": {
     "rounded": {
       "layers": [

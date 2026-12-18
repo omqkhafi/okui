@@ -2,7 +2,21 @@
   "name": "gift-card",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["gift", "card"], "ar": ["هدية", "بطاقة"] },
+  "tags": {
+    "en": [
+      "gift",
+      "card",
+      "present",
+      "reward",
+      "surprise",
+      "bonus",
+      "credit",
+      "debit",
+      "payment",
+      "bank"
+    ],
+    "ar": ["هدية", "بطاقة", "مكافأة", "مفاجأة", "دفع", "ائتمان", "مصرفية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

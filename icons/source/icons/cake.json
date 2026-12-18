@@ -2,7 +2,10 @@
   "name": "cake",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["cake"], "ar": ["كعكة"] },
+  "tags": {
+    "en": ["cake"],
+    "ar": ["كعكة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

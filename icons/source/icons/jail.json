@@ -2,7 +2,10 @@
   "name": "jail",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["jail"], "ar": ["سجن"] },
+  "tags": {
+    "en": ["jail"],
+    "ar": ["سجن"]
+  },
   "families": {
     "rounded": {
       "layers": [

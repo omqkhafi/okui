@@ -2,7 +2,10 @@
   "name": "git-compare",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["git", "compare"], "ar": ["جيت", "مقارنة"] },
+  "tags": {
+    "en": ["git", "compare", "version", "control", "repository"],
+    "ar": ["جيت", "مقارنة", "جت", "مستودع", "إدارة النسخ"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

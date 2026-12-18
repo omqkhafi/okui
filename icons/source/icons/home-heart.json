@@ -2,7 +2,21 @@
   "name": "home-heart",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "heart"], "ar": ["الرئيسية", "منزل", "بيت", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "home",
+      "heart",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "قلب", "مفضلة", "البداية", "إعجاب", "حب"]
+  },
   "base": "home",
   "modifier": "heart",
   "adapted": "hugeicons",

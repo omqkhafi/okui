@@ -2,7 +2,10 @@
   "name": "sort-9-0",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["sort", "9", "0"], "ar": ["ترتيب", "فرز"] },
+  "tags": {
+    "en": ["sort", "9", "0", "order", "arrange", "rank", "organize"],
+    "ar": ["ترتيب", "فرز", "تنظيم"]
+  },
   "families": {
     "rounded": {
       "layers": [

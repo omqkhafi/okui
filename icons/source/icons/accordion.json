@@ -2,7 +2,10 @@
   "name": "accordion",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["accordion"], "ar": ["أكورديون"] },
+  "tags": {
+    "en": ["accordion"],
+    "ar": ["أكورديون"]
+  },
   "families": {
     "rounded": {
       "layers": [

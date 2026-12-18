@@ -2,7 +2,21 @@
   "name": "key-close",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "close"], "ar": ["مفتاح", "إغلاق"] },
+  "tags": {
+    "en": [
+      "key",
+      "close",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["مفتاح", "إغلاق", "وصول", "كلمة مرور", "إلغاء", "خروج"]
+  },
   "base": "key",
   "modifier": "close",
   "adapted": "hugeicons",

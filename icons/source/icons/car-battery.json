@@ -2,7 +2,21 @@
   "name": "car-battery",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["car", "battery"], "ar": ["سيارة", "بطارية"] },
+  "tags": {
+    "en": [
+      "car",
+      "battery",
+      "vehicle",
+      "auto",
+      "drive",
+      "automobile",
+      "power",
+      "charge",
+      "energy",
+      "level"
+    ],
+    "ar": ["سيارة", "بطارية", "مركبة", "قيادة", "شحن", "طاقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

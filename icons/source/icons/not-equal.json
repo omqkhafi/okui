@@ -2,7 +2,10 @@
   "name": "not-equal",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["not", "equal"], "ar": ["يساوي"] },
+  "tags": {
+    "en": ["not", "equal"],
+    "ar": ["يساوي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

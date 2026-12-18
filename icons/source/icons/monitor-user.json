@@ -2,7 +2,22 @@
   "name": "monitor-user",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "user"], "ar": ["شاشة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "user",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["شاشة", "مستخدم", "عرض", "حاسوب مكتبي", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "monitor",
   "modifier": "user",
   "adapted": "hugeicons",
@@ -45,16 +60,8 @@
     "sharp": {
       "layers": [
         {
-          "d": "M14 21L16 21",
-          "role": "out"
-        },
-        {
-          "d": "M10 21L14 21C13.172 21 12.5 20.328 12.5 19.5L12.5 17L11.5 17L11.5 19.5C11.5 20.328 10.828 21 10 21Z",
-          "role": "out"
-        },
-        {
-          "d": "M10 21L8 21",
-          "role": "out"
+          "role": "out",
+          "d": "M8 21L16 21"
         },
         {
           "d": "M12 17L12 21",

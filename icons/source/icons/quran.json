@@ -2,7 +2,11 @@
   "name": "quran",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["quran"], "ar": ["قرآن", "مصحف"] },
+  "aliases": ["mushaf", "holy-book"],
+  "tags": {
+    "en": ["quran", "mushaf", "holy", "book", "recitation"],
+    "ar": ["قرآن", "مصحف", "تلاوة", "كتاب"]
+  },
   "families": {
     "rounded": {
       "layers": [

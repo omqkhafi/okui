@@ -2,7 +2,10 @@
   "name": "arrow-up",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "up"], "ar": ["سهم", "أعلى"] },
+  "tags": {
+    "en": ["arrow", "up", "direction", "pointer", "move", "higher", "ascend", "above"],
+    "ar": ["سهم", "أعلى", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

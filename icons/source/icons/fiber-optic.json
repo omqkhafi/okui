@@ -2,7 +2,10 @@
   "name": "fiber-optic",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["fiber", "optic"], "ar": ["ألياف", "بصري"] },
+  "tags": {
+    "en": ["fiber", "optic"],
+    "ar": ["ألياف", "بصري"]
+  },
   "families": {
     "rounded": {
       "layers": [

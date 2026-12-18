@@ -2,7 +2,10 @@
   "name": "smart-home",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["smart", "home"], "ar": ["ذكي", "الرئيسية", "منزل", "بيت"] },
+  "tags": {
+    "en": ["smart", "home", "house", "main", "start", "homepage"],
+    "ar": ["ذكي", "الرئيسية", "منزل", "بيت", "البداية"]
+  },
   "families": {
     "rounded": {
       "layers": [

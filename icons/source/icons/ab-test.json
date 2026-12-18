@@ -2,7 +2,10 @@
   "name": "ab-test",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["ab", "test"], "ar": ["اختبار"] },
+  "tags": {
+    "en": ["ab", "test"],
+    "ar": ["اختبار"]
+  },
   "families": {
     "rounded": {
       "layers": [

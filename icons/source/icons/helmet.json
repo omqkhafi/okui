@@ -2,7 +2,10 @@
   "name": "helmet",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["helmet"], "ar": ["خوذة"] },
+  "tags": {
+    "en": ["helmet"],
+    "ar": ["خوذة"]
+  },
   "families": {
     "rounded": {
       "layers": [

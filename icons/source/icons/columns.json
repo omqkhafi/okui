@@ -2,7 +2,11 @@
   "name": "columns",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["columns"], "ar": ["أعمدة"] },
+  "aliases": ["split-columns"],
+  "tags": {
+    "en": ["columns", "split"],
+    "ar": ["أعمدة"]
+  },
   "families": {
     "rounded": {
       "layers": [

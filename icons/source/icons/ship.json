@@ -2,7 +2,11 @@
   "name": "ship",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["ship"], "ar": ["سفينة"] },
+  "aliases": ["boat", "vessel"],
+  "tags": {
+    "en": ["ship", "boat", "vessel", "sea", "cargo"],
+    "ar": ["سفينة", "باخرة", "قارب", "بحر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

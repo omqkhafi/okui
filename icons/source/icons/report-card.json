@@ -2,7 +2,10 @@
   "name": "report-card",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["report", "card"], "ar": ["تقرير", "بطاقة"] },
+  "tags": {
+    "en": ["report", "card", "credit", "debit", "payment", "bank"],
+    "ar": ["تقرير", "بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "families": {
     "rounded": {
       "layers": [

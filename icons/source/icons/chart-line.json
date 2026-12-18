@@ -2,7 +2,11 @@
   "name": "chart-line",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["chart", "line"], "ar": ["مخطط", "رسم بياني", "خط"] },
+  "aliases": ["line-chart", "graph"],
+  "tags": {
+    "en": ["chart", "line", "graph", "analytics", "statistics", "report", "data"],
+    "ar": ["مخطط", "رسم بياني", "خط", "إحصائيات", "تحليلات", "تقرير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

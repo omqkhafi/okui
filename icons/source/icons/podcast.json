@@ -2,7 +2,10 @@
   "name": "podcast",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["podcast"], "ar": ["بودكاست"] },
+  "tags": {
+    "en": ["podcast"],
+    "ar": ["بودكاست"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -13,7 +16,8 @@
         },
         {
           "d": "M12 16C10.343 16 9 14.657 9 13L9 11C9 9.343 10.343 8 12 8C13.657 8 15 9.343 15 11L15 13C15 14.657 13.657 16 12 16Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 16L12 20",
@@ -35,7 +39,8 @@
         },
         {
           "d": "M12 16C10.343 16 9 14.657 9 13L9 11C9 9.343 10.343 8 12 8C13.657 8 15 9.343 15 11L15 13C15 14.657 13.657 16 12 16Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 16L12 20",

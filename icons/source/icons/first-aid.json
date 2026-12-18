@@ -2,7 +2,11 @@
   "name": "first-aid",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["first", "aid"], "ar": ["أولي", "إسعاف"] },
+  "aliases": ["medical-kit", "emergency-kit"],
+  "tags": {
+    "en": ["first", "aid", "medical", "kit", "emergency"],
+    "ar": ["أولي", "إسعاف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

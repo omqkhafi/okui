@@ -2,7 +2,10 @@
   "name": "tie",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["tie"], "ar": ["ربطة عنق"] },
+  "tags": {
+    "en": ["tie"],
+    "ar": ["ربطة عنق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

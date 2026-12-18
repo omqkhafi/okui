@@ -2,7 +2,10 @@
   "name": "bag-heart",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["bag", "heart"], "ar": ["حقيبة", "كيس", "قلب", "مفضلة"] },
+  "tags": {
+    "en": ["bag", "heart", "shopping", "purchase", "tote", "like", "love", "favorite", "care"],
+    "ar": ["حقيبة", "كيس", "قلب", "مفضلة", "تسوق", "مشتريات", "إعجاب", "حب"]
+  },
   "families": {
     "rounded": {
       "layers": [

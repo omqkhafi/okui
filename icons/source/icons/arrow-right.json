@@ -2,7 +2,10 @@
   "name": "arrow-right",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "right"], "ar": ["سهم", "يمين"] },
+  "tags": {
+    "en": ["arrow", "right", "direction", "pointer", "move", "next", "forward", "east"],
+    "ar": ["سهم", "يمين", "اتجاه", "مؤشر", "التالي", "تقدم"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

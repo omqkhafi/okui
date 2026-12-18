@@ -2,7 +2,22 @@
   "name": "image-edit",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "edit"], "ar": ["صورة", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "image",
+      "edit",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["صورة", "تعديل", "تحرير", "صور", "معرض", "وسائط", "تغيير", "تحديث"]
+  },
   "base": "image",
   "modifier": "edit",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "currency-tugrik",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "tugrik"], "ar": ["عملة", "توغريك"] },
+  "tags": {
+    "en": ["currency", "tugrik", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "توغريك", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

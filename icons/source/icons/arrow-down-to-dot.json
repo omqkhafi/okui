@@ -2,7 +2,21 @@
   "name": "arrow-down-to-dot",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "down", "to", "dot"], "ar": ["سهم", "أسفل", "نقطة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "down",
+      "to",
+      "dot",
+      "direction",
+      "pointer",
+      "move",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["سهم", "أسفل", "نقطة", "اتجاه", "مؤشر", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,23 @@
   "name": "users-check",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "check"], "ar": ["مستخدمون", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "users",
+      "check",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick"
+    ],
+    "ar": ["مستخدمون", "صح", "تحقق", "فريق", "مجموعة", "أعضاء", "ناس", "تم", "تأكيد", "نجاح"]
+  },
   "base": "users",
   "modifier": "check",
   "adapted": "hugeicons",
@@ -25,7 +41,8 @@
           "d": "M15.5 17.75l2 2l3.75-4.25",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -47,7 +64,8 @@
           "d": "M15.5 17.75L17.5 19.75L21.25 15.5",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

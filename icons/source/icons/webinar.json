@@ -2,7 +2,10 @@
   "name": "webinar",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["webinar"], "ar": ["ندوة عبر الإنترنت"] },
+  "tags": {
+    "en": ["webinar"],
+    "ar": ["ندوة عبر الإنترنت"]
+  },
   "families": {
     "rounded": {
       "layers": [

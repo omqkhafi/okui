@@ -2,7 +2,10 @@
   "name": "door-hanger",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["door", "hanger"], "ar": ["باب", "علاقة ملابس"] },
+  "tags": {
+    "en": ["door", "hanger"],
+    "ar": ["باب", "علاقة ملابس"]
+  },
   "families": {
     "rounded": {
       "layers": [

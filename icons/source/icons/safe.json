@@ -2,7 +2,10 @@
   "name": "safe",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["safe"], "ar": ["خزنة"] },
+  "tags": {
+    "en": ["safe"],
+    "ar": ["خزنة"]
+  },
   "families": {
     "rounded": {
       "layers": [

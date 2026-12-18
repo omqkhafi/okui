@@ -2,7 +2,23 @@
   "name": "ai-cart",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ai", "cart"], "ar": ["ذكاء اصطناعي", "عربة", "سلة تسوق"] },
+  "tags": {
+    "en": [
+      "ai",
+      "cart",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy"
+    ],
+    "ar": ["ذكاء اصطناعي", "عربة", "سلة تسوق", "ذكي", "مساعد", "توليد", "سلة", "تسوق", "شراء"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -18,11 +34,17 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M8 20L15 20",
@@ -53,11 +75,17 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M8 20L15 20",

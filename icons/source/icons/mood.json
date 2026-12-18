@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "mind-rest",
   "tags": {
-    "en": ["mood", "feeling"],
-    "ar": ["المزاج", "الشعور"]
+    "en": ["mood", "feeling", "emotion", "state"],
+    "ar": ["المزاج", "الشعور", "مزاج", "شعور", "حالة", "عاطفة"]
   },
   "families": {
     "rounded": {

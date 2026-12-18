@@ -2,7 +2,10 @@
   "name": "motorcycle",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["motorcycle"], "ar": ["دراجة نارية"] },
+  "tags": {
+    "en": ["motorcycle"],
+    "ar": ["دراجة نارية"]
+  },
   "families": {
     "rounded": {
       "layers": [

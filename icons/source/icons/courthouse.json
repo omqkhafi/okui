@@ -2,7 +2,10 @@
   "name": "courthouse",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["courthouse"], "ar": ["محكمة"] },
+  "tags": {
+    "en": ["courthouse"],
+    "ar": ["محكمة"]
+  },
   "families": {
     "rounded": {
       "layers": [

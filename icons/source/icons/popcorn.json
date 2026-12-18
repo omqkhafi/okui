@@ -2,7 +2,10 @@
   "name": "popcorn",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["popcorn"], "ar": ["فشار"] },
+  "tags": {
+    "en": ["popcorn"],
+    "ar": ["فشار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

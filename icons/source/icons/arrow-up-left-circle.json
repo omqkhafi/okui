@@ -2,7 +2,23 @@
   "name": "arrow-up-left-circle",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["arrow", "up", "left", "circle"], "ar": ["سهم", "أعلى", "يسار", "دائرة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "up",
+      "left",
+      "circle",
+      "direction",
+      "pointer",
+      "move",
+      "higher",
+      "ascend",
+      "above",
+      "back",
+      "previous"
+    ],
+    "ar": ["سهم", "أعلى", "يسار", "دائرة", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع", "رجوع"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,21 @@
   "name": "cloud-star",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "star"], "ar": ["سحابة", "نجمة"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "star",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["سحابة", "نجمة", "مزامنة", "تخزين سحابي", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "cloud",
   "modifier": "star",
   "adapted": "hugeicons",

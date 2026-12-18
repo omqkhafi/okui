@@ -2,7 +2,10 @@
   "name": "conveyor",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["conveyor"], "ar": ["سير ناقل"] },
+  "tags": {
+    "en": ["conveyor"],
+    "ar": ["سير ناقل"]
+  },
   "families": {
     "rounded": {
       "layers": [

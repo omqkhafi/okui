@@ -2,7 +2,22 @@
   "name": "truck-alert",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "alert"], "ar": ["شاحنة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "truck",
+      "alert",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["شاحنة", "تنبيه", "توصيل", "شحن", "نقل", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "truck",
   "modifier": "alert",
   "adapted": "hugeicons",

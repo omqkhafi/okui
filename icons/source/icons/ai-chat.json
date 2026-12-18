@@ -2,7 +2,10 @@
   "name": "ai-chat",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["ai", "chat"], "ar": ["ذكاء اصطناعي", "محادثة"] },
+  "tags": {
+    "en": ["ai", "chat", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "محادثة", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

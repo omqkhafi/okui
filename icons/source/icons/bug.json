@@ -2,7 +2,11 @@
   "name": "bug",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["bug"], "ar": ["خطأ برمجي", "حشرة"] },
+  "aliases": ["defect", "insect-bug", "issue"],
+  "tags": {
+    "en": ["bug", "error", "defect", "issue", "debug", "insect"],
+    "ar": ["خطأ برمجي", "حشرة", "علة", "مشكلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "chart-donut",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["chart", "donut"], "ar": ["مخطط", "رسم بياني", "حلقي"] },
+  "aliases": ["donut-chart", "doughnut-chart", "ring-chart"],
+  "tags": {
+    "en": [
+      "chart",
+      "donut",
+      "graph",
+      "analytics",
+      "statistics",
+      "report",
+      "data",
+      "doughnut",
+      "ring"
+    ],
+    "ar": ["مخطط", "رسم بياني", "حلقي", "إحصائيات", "تحليلات", "تقرير"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "currency-kip",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "kip"], "ar": ["عملة", "كيب"] },
+  "tags": {
+    "en": ["currency", "kip", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "كيب", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

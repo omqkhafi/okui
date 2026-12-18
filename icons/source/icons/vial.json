@@ -2,7 +2,10 @@
   "name": "vial",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["vial"], "ar": ["قنينة"] },
+  "tags": {
+    "en": ["vial"],
+    "ar": ["قنينة"]
+  },
   "families": {
     "rounded": {
       "layers": [

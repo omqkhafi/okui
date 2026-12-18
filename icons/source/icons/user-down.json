@@ -2,7 +2,21 @@
   "name": "user-down",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "down"], "ar": ["مستخدم", "أسفل"] },
+  "tags": {
+    "en": [
+      "user",
+      "down",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["مستخدم", "أسفل", "شخص", "حساب", "عضو", "ملف شخصي", "تحت", "نزول", "هبوط"]
+  },
   "base": "user",
   "modifier": "down",
   "adapted": "hugeicons",

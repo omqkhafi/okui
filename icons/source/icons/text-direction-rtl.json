@@ -2,7 +2,10 @@
   "name": "text-direction-rtl",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "direction", "rtl"], "ar": ["نص", "اتجاه", "من اليمين لليسار"] },
+  "tags": {
+    "en": ["text", "direction", "rtl", "type", "font", "words", "writing"],
+    "ar": ["نص", "اتجاه", "من اليمين لليسار", "كتابة", "خط", "كلمات"]
+  },
   "families": {
     "rounded": {
       "layers": [

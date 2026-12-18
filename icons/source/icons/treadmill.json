@@ -2,14 +2,18 @@
   "name": "treadmill",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["treadmill"], "ar": ["سير مشي"] },
+  "tags": {
+    "en": ["treadmill"],
+    "ar": ["سير مشي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M20.191 21L2.932 21C2.353 21 2.036 20.521 2.003 20.015C1.971 19.522 2.207 19.003 2.734 18.875L17.948 15.106C22.205 14.068 23.364 21 20.191 21Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M19.005 18h.01",
@@ -42,7 +46,8 @@
       "layers": [
         {
           "d": "M20.191 21L2.932 21C2.353 21 2.036 20.521 2.003 20.015C1.971 19.522 2.207 19.003 2.734 18.875L17.948 15.106C22.205 14.068 23.364 21 20.191 21Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M19.005 18h.01",

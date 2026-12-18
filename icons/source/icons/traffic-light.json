@@ -2,7 +2,10 @@
   "name": "traffic-light",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["traffic", "light"], "ar": ["مرور", "ضوء"] },
+  "tags": {
+    "en": ["traffic", "light"],
+    "ar": ["مرور", "ضوء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

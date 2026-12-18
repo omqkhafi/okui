@@ -2,7 +2,11 @@
   "name": "terminal",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["terminal"], "ar": ["طرفية"] },
+  "aliases": ["command-line", "cli", "shell"],
+  "tags": {
+    "en": ["terminal", "console", "command", "shell", "cli", "line"],
+    "ar": ["طرفية", "كونسول", "سطر الأوامر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

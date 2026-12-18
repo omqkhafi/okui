@@ -2,7 +2,10 @@
   "name": "cards",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["cards"], "ar": ["بطاقات"] },
+  "tags": {
+    "en": ["cards"],
+    "ar": ["بطاقات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

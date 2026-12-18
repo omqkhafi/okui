@@ -2,7 +2,10 @@
   "name": "element",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["element"], "ar": ["عنصر"] },
+  "tags": {
+    "en": ["element"],
+    "ar": ["عنصر"]
+  },
   "families": {
     "rounded": {
       "layers": [

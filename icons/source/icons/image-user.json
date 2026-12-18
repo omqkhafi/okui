@@ -2,7 +2,22 @@
   "name": "image-user",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "user"], "ar": ["صورة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "image",
+      "user",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["صورة", "مستخدم", "صور", "معرض", "وسائط", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "image",
   "modifier": "user",
   "adapted": "hugeicons",

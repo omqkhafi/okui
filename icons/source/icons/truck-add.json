@@ -2,7 +2,21 @@
   "name": "truck-add",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "add"], "ar": ["شاحنة", "إضافة"] },
+  "tags": {
+    "en": [
+      "truck",
+      "add",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["شاحنة", "إضافة", "توصيل", "شحن", "نقل", "جديد", "إنشاء", "زائد"]
+  },
   "base": "truck",
   "modifier": "add",
   "adapted": "hugeicons",

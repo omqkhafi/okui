@@ -2,7 +2,10 @@
   "name": "feedback",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["feedback"], "ar": ["ملاحظات"] },
+  "tags": {
+    "en": ["feedback"],
+    "ar": ["ملاحظات"]
+  },
   "families": {
     "rounded": {
       "layers": [

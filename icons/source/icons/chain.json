@@ -2,7 +2,10 @@
   "name": "chain",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["chain"], "ar": ["سلسلة"] },
+  "tags": {
+    "en": ["chain"],
+    "ar": ["سلسلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

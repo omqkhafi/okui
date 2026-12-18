@@ -2,7 +2,21 @@
   "name": "truck-off",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "off"], "ar": ["شاحنة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "truck",
+      "off",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["شاحنة", "إيقاف", "معطل", "توصيل", "شحن", "نقل", "مغلق", "بدون"]
+  },
   "base": "truck",
   "modifier": "off",
   "adapted": "hugeicons",

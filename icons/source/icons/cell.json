@@ -2,7 +2,10 @@
   "name": "cell",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["cell"], "ar": ["خلية"] },
+  "tags": {
+    "en": ["cell"],
+    "ar": ["خلية"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "medal",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["medal"], "ar": ["ميدالية"] },
+  "aliases": ["award-medal"],
+  "tags": {
+    "en": ["medal", "award", "achievement", "rank", "prize"],
+    "ar": ["ميدالية", "وسام", "جائزة", "إنجاز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

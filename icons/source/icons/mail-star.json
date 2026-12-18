@@ -2,7 +2,21 @@
   "name": "mail-star",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "star"], "ar": ["بريد", "نجمة"] },
+  "tags": {
+    "en": [
+      "mail",
+      "star",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["بريد", "نجمة", "إيميل", "رسالة", "مظروف", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "mail",
   "modifier": "star",
   "adapted": "hugeicons",

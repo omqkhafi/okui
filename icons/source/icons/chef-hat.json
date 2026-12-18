@@ -2,7 +2,10 @@
   "name": "chef-hat",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["chef", "hat"], "ar": ["طاهي", "قبعة"] },
+  "tags": {
+    "en": ["chef", "hat"],
+    "ar": ["طاهي", "قبعة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

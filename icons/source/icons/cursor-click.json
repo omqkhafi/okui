@@ -2,7 +2,11 @@
   "name": "cursor-click",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["cursor", "click"], "ar": ["مؤشر", "نقر"] },
+  "aliases": ["click", "tap", "mouse-click"],
+  "tags": {
+    "en": ["cursor", "click", "tap", "mouse"],
+    "ar": ["مؤشر", "نقر"]
+  },
   "families": {
     "rounded": {
       "layers": [

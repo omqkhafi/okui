@@ -2,7 +2,10 @@
   "name": "antenna",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["antenna"], "ar": ["هوائي"] },
+  "tags": {
+    "en": ["antenna"],
+    "ar": ["هوائي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "booth",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["booth"], "ar": ["كشك"] },
+  "tags": {
+    "en": ["booth"],
+    "ar": ["كشك"]
+  },
   "families": {
     "rounded": {
       "layers": [

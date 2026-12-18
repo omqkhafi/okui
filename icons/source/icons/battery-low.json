@@ -2,7 +2,10 @@
   "name": "battery-low",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["battery", "low"], "ar": ["بطارية", "منخفض"] },
+  "tags": {
+    "en": ["battery", "low", "power", "charge", "energy", "level"],
+    "ar": ["بطارية", "منخفض", "شحن", "طاقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

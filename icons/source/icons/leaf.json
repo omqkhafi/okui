@@ -2,7 +2,11 @@
   "name": "leaf",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["leaf"], "ar": ["ورقة شجر"] },
+  "aliases": ["plant-leaf", "eco", "nature"],
+  "tags": {
+    "en": ["leaf", "nature", "plant", "eco", "green"],
+    "ar": ["ورقة شجر", "ورقة", "طبيعة", "نبات", "بيئة", "أخضر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

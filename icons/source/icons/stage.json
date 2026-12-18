@@ -2,7 +2,10 @@
   "name": "stage",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["stage"], "ar": ["مسرح"] },
+  "tags": {
+    "en": ["stage", "show", "performance", "theater", "event"],
+    "ar": ["مسرح", "عرض", "منصة", "فعالية"]
+  },
   "families": {
     "rounded": {
       "layers": [

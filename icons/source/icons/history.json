@@ -2,7 +2,11 @@
   "name": "history",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["history"], "ar": ["سجل"] },
+  "aliases": ["recent", "time-back", "clock-rewind"],
+  "tags": {
+    "en": ["history", "recent", "past", "log", "activity", "time", "back", "clock", "rewind"],
+    "ar": ["سجل", "سابق", "حديث", "نشاط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

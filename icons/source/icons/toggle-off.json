@@ -2,7 +2,10 @@
   "name": "toggle-off",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["toggle", "off"], "ar": ["مفتاح تبديل", "إيقاف", "معطل"] },
+  "tags": {
+    "en": ["toggle", "off", "disabled", "muted", "hidden", "none"],
+    "ar": ["مفتاح تبديل", "إيقاف", "معطل", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

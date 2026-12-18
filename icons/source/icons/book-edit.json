@@ -2,7 +2,22 @@
   "name": "book-edit",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "edit"], "ar": ["كتاب", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "book",
+      "edit",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["كتاب", "تعديل", "تحرير", "قراءة", "مكتبة", "دراسة", "تغيير", "تحديث"]
+  },
   "base": "book",
   "modifier": "edit",
   "adapted": "hugeicons",

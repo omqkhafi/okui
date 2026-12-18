@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "food-groups",
   "tags": {
-    "en": ["olive", "oil"],
-    "ar": ["زيت الزيتون"]
+    "en": ["olive", "oil", "petroleum", "energy", "drop"],
+    "ar": ["زيت الزيتون", "نفط", "زيت", "بترول"]
   },
   "families": {
     "rounded": {

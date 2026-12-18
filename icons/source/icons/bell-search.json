@@ -2,7 +2,21 @@
   "name": "bell-search",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "search"], "ar": ["جرس", "إشعار", "بحث"] },
+  "tags": {
+    "en": [
+      "bell",
+      "search",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["جرس", "إشعار", "بحث", "تنبيه", "تذكير", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "bell",
   "modifier": "search",
   "adapted": "hugeicons",

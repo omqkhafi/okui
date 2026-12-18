@@ -2,7 +2,10 @@
   "name": "gas-cylinder",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["gas", "cylinder"], "ar": ["غاز", "أسطوانة"] },
+  "tags": {
+    "en": ["gas", "cylinder"],
+    "ar": ["غاز", "أسطوانة"]
+  },
   "families": {
     "rounded": {
       "layers": [

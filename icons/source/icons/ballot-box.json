@@ -2,7 +2,10 @@
   "name": "ballot-box",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["ballot", "box"], "ar": ["اقتراع", "صندوق"] },
+  "tags": {
+    "en": ["ballot", "box"],
+    "ar": ["اقتراع", "صندوق"]
+  },
   "families": {
     "rounded": {
       "layers": [

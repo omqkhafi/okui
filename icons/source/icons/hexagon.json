@@ -2,7 +2,10 @@
   "name": "hexagon",
   "category": "media",
   "subcategory": "shapes",
-  "tags": { "en": ["hexagon"], "ar": ["سداسي"] },
+  "tags": {
+    "en": ["hexagon"],
+    "ar": ["سداسي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

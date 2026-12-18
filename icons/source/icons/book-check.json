@@ -2,7 +2,23 @@
   "name": "book-check",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "check"], "ar": ["كتاب", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "book",
+      "check",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["كتاب", "صح", "تحقق", "قراءة", "مكتبة", "دراسة", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "book",
   "modifier": "check",
   "adapted": "hugeicons",

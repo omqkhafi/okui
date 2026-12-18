@@ -2,7 +2,11 @@
   "name": "mic",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mic"], "ar": ["ميكروفون"] },
+  "aliases": ["microphone", "voice-input"],
+  "tags": {
+    "en": ["mic", "microphone", "voice", "record", "speak", "input"],
+    "ar": ["ميكروفون", "صوت", "تسجيل", "تحدث"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -23,7 +27,8 @@
         },
         {
           "d": "M8 6C8 3.791 9.791 2 12 2C14.209 2 16 3.791 16 6L16 11C16 13.209 14.209 15 12 15C9.791 15 8 13.209 8 11L8 6Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },
@@ -45,7 +50,8 @@
         },
         {
           "d": "M8 6C8 3.791 9.791 2 12 2C14.209 2 16 3.791 16 6L16 11C16 13.209 14.209 15 12 15C9.791 15 8 13.209 8 11L8 6Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     }

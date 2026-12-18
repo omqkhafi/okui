@@ -2,7 +2,21 @@
   "name": "bell-close",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "close"], "ar": ["جرس", "إشعار", "إغلاق"] },
+  "tags": {
+    "en": [
+      "bell",
+      "close",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["جرس", "إشعار", "إغلاق", "تنبيه", "تذكير", "إلغاء", "خروج"]
+  },
   "base": "bell",
   "modifier": "close",
   "adapted": "hugeicons",

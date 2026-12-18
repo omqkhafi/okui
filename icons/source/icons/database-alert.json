@@ -2,7 +2,22 @@
   "name": "database-alert",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "alert"], "ar": ["قاعدة بيانات", "تنبيه"] },
+  "tags": {
+    "en": [
+      "database",
+      "alert",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["قاعدة بيانات", "تنبيه", "تخزين", "سجلات", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "database",
   "modifier": "alert",
   "adapted": "hugeicons",

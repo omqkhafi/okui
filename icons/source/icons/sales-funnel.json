@@ -2,7 +2,10 @@
   "name": "sales-funnel",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["sales", "funnel"], "ar": ["مبيعات", "قمع"] },
+  "tags": {
+    "en": ["sales", "funnel"],
+    "ar": ["مبيعات", "قمع"]
+  },
   "families": {
     "rounded": {
       "layers": [

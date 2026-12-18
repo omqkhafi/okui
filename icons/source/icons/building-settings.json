@@ -2,7 +2,21 @@
   "name": "building-settings",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "settings"], "ar": ["مبنى", "إعدادات"] },
+  "tags": {
+    "en": [
+      "building",
+      "settings",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["مبنى", "إعدادات", "مكتب", "شركة", "برج", "عقار", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "building",
   "modifier": "settings",
   "adapted": "hugeicons",
@@ -81,7 +95,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

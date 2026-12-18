@@ -2,7 +2,24 @@
   "name": "bell-off",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "off"], "ar": ["جرس", "إشعار", "إيقاف", "معطل"] },
+  "aliases": ["mute-notifications", "silent"],
+  "tags": {
+    "en": [
+      "bell",
+      "off",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "disabled",
+      "muted",
+      "hidden",
+      "none",
+      "mute",
+      "notifications"
+    ],
+    "ar": ["جرس", "إشعار", "إيقاف", "معطل", "تنبيه", "تذكير", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

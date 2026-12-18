@@ -2,7 +2,10 @@
   "name": "contacts-book",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["contacts", "book"], "ar": ["جهات اتصال", "كتاب"] },
+  "tags": {
+    "en": ["contacts", "book", "read", "library", "study", "manual"],
+    "ar": ["جهات اتصال", "كتاب", "قراءة", "مكتبة", "دراسة"]
+  },
   "families": {
     "rounded": {
       "layers": [

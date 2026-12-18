@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "body-metrics",
   "tags": {
-    "en": ["weight", "gain"],
-    "ar": ["زيادة الوزن", "كسب الوزن"]
+    "en": ["weight", "gain", "scale", "mass", "kg", "body"],
+    "ar": ["زيادة الوزن", "كسب الوزن", "وزن", "ميزان", "كتلة", "جسم"]
   },
   "families": {
     "rounded": {

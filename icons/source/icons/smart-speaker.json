@@ -2,7 +2,10 @@
   "name": "smart-speaker",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["smart", "speaker"], "ar": ["ذكي", "مكبر صوت", "سماعة"] },
+  "tags": {
+    "en": ["smart", "speaker"],
+    "ar": ["ذكي", "مكبر صوت", "سماعة"]
+  },
   "families": {
     "rounded": {
       "layers": [

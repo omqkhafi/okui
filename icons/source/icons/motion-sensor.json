@@ -2,13 +2,17 @@
   "name": "motion-sensor",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["motion", "sensor"], "ar": ["حركة", "حساس"] },
+  "tags": {
+    "en": ["motion", "sensor"],
+    "ar": ["حركة", "حساس"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M7.8 8.8a6 6 0 0 0 0 6.4",

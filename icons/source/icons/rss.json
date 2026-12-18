@@ -2,7 +2,10 @@
   "name": "rss",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["rss"], "ar": ["خلاصات"] },
+  "tags": {
+    "en": ["rss"],
+    "ar": ["خلاصات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

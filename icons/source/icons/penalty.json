@@ -2,7 +2,10 @@
   "name": "penalty",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["penalty"], "ar": ["غرامة"] },
+  "tags": {
+    "en": ["penalty"],
+    "ar": ["غرامة"]
+  },
   "families": {
     "rounded": {
       "layers": [

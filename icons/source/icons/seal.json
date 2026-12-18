@@ -2,7 +2,10 @@
   "name": "seal",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["seal"], "ar": ["ختم"] },
+  "tags": {
+    "en": ["seal"],
+    "ar": ["ختم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

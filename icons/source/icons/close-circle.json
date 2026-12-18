@@ -2,7 +2,11 @@
   "name": "close-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["close", "circle"], "ar": ["إغلاق", "دائرة"] },
+  "aliases": ["x-circle", "cancel-circle"],
+  "tags": {
+    "en": ["close", "circle", "cancel", "dismiss", "exit", "x", "round", "ring", "dot"],
+    "ar": ["إغلاق", "دائرة", "إلغاء", "خروج", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

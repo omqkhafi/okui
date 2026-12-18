@@ -2,7 +2,10 @@
   "name": "parcel-scale",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["parcel", "scale"], "ar": ["طرد", "ميزان"] },
+  "tags": {
+    "en": ["parcel", "scale"],
+    "ar": ["طرد", "ميزان"]
+  },
   "families": {
     "rounded": {
       "layers": [

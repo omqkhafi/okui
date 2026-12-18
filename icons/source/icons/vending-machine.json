@@ -2,7 +2,10 @@
   "name": "vending-machine",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["vending", "machine"], "ar": ["بيع آلي", "آلة"] },
+  "tags": {
+    "en": ["vending", "machine"],
+    "ar": ["بيع آلي", "آلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

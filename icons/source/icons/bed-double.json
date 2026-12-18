@@ -2,7 +2,10 @@
   "name": "bed-double",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["bed", "double"], "ar": ["سرير", "مزدوج"] },
+  "tags": {
+    "en": ["bed", "double", "sleep", "room", "hotel", "rest"],
+    "ar": ["سرير", "مزدوج", "نوم", "غرفة", "راحة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

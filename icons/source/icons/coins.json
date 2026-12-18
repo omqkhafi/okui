@@ -2,7 +2,11 @@
   "name": "coins",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["coins"], "ar": ["عملات"] },
+  "aliases": ["change", "money-coins"],
+  "tags": {
+    "en": ["coins", "change", "money"],
+    "ar": ["عملات"]
+  },
   "families": {
     "rounded": {
       "layers": [

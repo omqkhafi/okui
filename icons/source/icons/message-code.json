@@ -2,7 +2,22 @@
   "name": "message-code",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "code"], "ar": ["رسالة", "كود", "برمجة"] },
+  "tags": {
+    "en": [
+      "message",
+      "code",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "programming",
+      "developer",
+      "source",
+      "script"
+    ],
+    "ar": ["رسالة", "كود", "برمجة", "محادثة", "تعليق", "دردشة", "مطور", "شيفرة"]
+  },
   "base": "message",
   "modifier": "code",
   "adapted": "hugeicons",

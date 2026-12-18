@@ -2,7 +2,10 @@
   "name": "pagination",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["pagination"], "ar": ["ترقيم الصفحات"] },
+  "tags": {
+    "en": ["pagination"],
+    "ar": ["ترقيم الصفحات"]
+  },
   "families": {
     "rounded": {
       "layers": [

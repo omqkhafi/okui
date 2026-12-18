@@ -2,7 +2,10 @@
   "name": "scanner",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["scanner"], "ar": ["ماسح ضوئي"] },
+  "tags": {
+    "en": ["scanner"],
+    "ar": ["ماسح ضوئي"]
+  },
   "families": {
     "rounded": {
       "layers": [

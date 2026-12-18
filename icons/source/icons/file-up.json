@@ -2,7 +2,10 @@
   "name": "file-up",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "up"], "ar": ["ملف", "أعلى"] },
+  "tags": {
+    "en": ["file", "up", "document", "page", "paper", "doc", "higher", "ascend", "above"],
+    "ar": ["ملف", "أعلى", "مستند", "وثيقة", "ورقة", "صفحة", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "file",
   "modifier": "up",
   "adapted": "hugeicons",

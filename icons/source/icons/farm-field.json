@@ -2,7 +2,10 @@
   "name": "farm-field",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["farm", "field"], "ar": ["مزرعة", "حقل", "ملعب"] },
+  "tags": {
+    "en": ["farm", "field", "agriculture", "crops", "rural"],
+    "ar": ["مزرعة", "حقل", "ملعب", "زراعة", "محاصيل"]
+  },
   "families": {
     "rounded": {
       "layers": [

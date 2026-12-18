@@ -2,7 +2,11 @@
   "name": "buildings",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["buildings"], "ar": ["مباني"] },
+  "aliases": ["city", "skyline"],
+  "tags": {
+    "en": ["buildings", "city", "skyline"],
+    "ar": ["مباني"]
+  },
   "families": {
     "rounded": {
       "layers": [

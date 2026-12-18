@@ -2,7 +2,10 @@
   "name": "dua-hands",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["dua", "hands"], "ar": ["دعاء", "يدان"] },
+  "tags": {
+    "en": ["dua", "hands"],
+    "ar": ["دعاء", "يدان"]
+  },
   "families": {
     "rounded": {
       "layers": [

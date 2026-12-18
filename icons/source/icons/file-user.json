@@ -2,7 +2,22 @@
   "name": "file-user",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "user"], "ar": ["ملف", "مستخدم"] },
+  "tags": {
+    "en": [
+      "file",
+      "user",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["ملف", "مستخدم", "مستند", "وثيقة", "ورقة", "صفحة", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "file",
   "modifier": "user",
   "adapted": "hugeicons",

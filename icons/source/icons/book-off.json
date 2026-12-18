@@ -2,7 +2,21 @@
   "name": "book-off",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "off"], "ar": ["كتاب", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "book",
+      "off",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["كتاب", "إيقاف", "معطل", "قراءة", "مكتبة", "دراسة", "مغلق", "بدون"]
+  },
   "base": "book",
   "modifier": "off",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "folder-alert",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "alert"], "ar": ["مجلد", "تنبيه"] },
+  "tags": {
+    "en": [
+      "folder",
+      "alert",
+      "directory",
+      "collection",
+      "archive",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["مجلد", "تنبيه", "حافظة", "تصنيف", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "folder",
   "modifier": "alert",
   "adapted": "hugeicons",

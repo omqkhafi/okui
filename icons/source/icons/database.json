@@ -2,7 +2,11 @@
   "name": "database",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database"], "ar": ["قاعدة بيانات"] },
+  "aliases": ["db", "storage-db", "cylinder-db"],
+  "tags": {
+    "en": ["database", "data", "storage", "records", "sql", "db", "cylinder"],
+    "ar": ["قاعدة بيانات", "تخزين", "سجلات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

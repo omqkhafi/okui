@@ -2,7 +2,21 @@
   "name": "file-question",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "question"], "ar": ["ملف", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "file",
+      "question",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["ملف", "سؤال", "استفهام", "مستند", "وثيقة", "ورقة", "صفحة", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "file",
   "modifier": "question",
   "adapted": "hugeicons",

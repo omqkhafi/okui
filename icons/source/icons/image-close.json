@@ -2,7 +2,21 @@
   "name": "image-close",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "close"], "ar": ["صورة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "image",
+      "close",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["صورة", "إغلاق", "صور", "معرض", "وسائط", "إلغاء", "خروج"]
+  },
   "base": "image",
   "modifier": "close",
   "adapted": "hugeicons",

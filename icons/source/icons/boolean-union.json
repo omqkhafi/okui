@@ -2,7 +2,10 @@
   "name": "boolean-union",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["boolean", "union"], "ar": ["منطقي", "اتحاد"] },
+  "tags": {
+    "en": ["boolean", "union"],
+    "ar": ["منطقي", "اتحاد"]
+  },
   "families": {
     "rounded": {
       "layers": [

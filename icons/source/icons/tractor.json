@@ -2,14 +2,18 @@
   "name": "tractor",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["tractor"], "ar": ["جرار"] },
+  "tags": {
+    "en": ["tractor"],
+    "ar": ["جرار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M2 16.5A4.5 4.5 0 0 0 11 16.5A4.5 4.5 0 0 0 2 16.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M16 18A3 3 0 0 0 22 18A3 3 0 0 0 16 18Z",
@@ -56,7 +60,8 @@
       "layers": [
         {
           "d": "M2 16.5A4.5 4.5 0 0 0 11 16.5A4.5 4.5 0 0 0 2 16.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M16 18A3 3 0 0 0 22 18A3 3 0 0 0 16 18Z",

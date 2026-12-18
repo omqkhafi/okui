@@ -2,7 +2,11 @@
   "name": "filter",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["filter"], "ar": ["تصفية", "فلتر"] },
+  "aliases": ["funnel-filter"],
+  "tags": {
+    "en": ["filter", "funnel", "sort", "refine", "narrow"],
+    "ar": ["تصفية", "فلتر", "فرز", "تنقية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

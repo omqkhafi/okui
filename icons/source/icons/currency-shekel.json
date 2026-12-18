@@ -2,7 +2,10 @@
   "name": "currency-shekel",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "shekel"], "ar": ["عملة", "شيكل"] },
+  "tags": {
+    "en": ["currency", "shekel", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "شيكل", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

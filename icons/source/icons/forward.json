@@ -2,7 +2,10 @@
   "name": "forward",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["forward"], "ar": ["إعادة توجيه", "تقديم"] },
+  "tags": {
+    "en": ["forward"],
+    "ar": ["إعادة توجيه", "تقديم"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

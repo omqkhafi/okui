@@ -2,7 +2,10 @@
   "name": "equal-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["equal", "square"], "ar": ["يساوي", "مربع"] },
+  "tags": {
+    "en": ["equal", "square", "box", "rectangle", "block"],
+    "ar": ["يساوي", "مربع", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "equal",
   "adapted": "hugeicons",

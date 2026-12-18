@@ -2,7 +2,23 @@
   "name": "external-link",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["external", "link"], "ar": ["خارجي", "رابط"] },
+  "aliases": ["open-in-new", "new-tab", "launch"],
+  "tags": {
+    "en": [
+      "external",
+      "link",
+      "url",
+      "chain",
+      "connect",
+      "hyperlink",
+      "open",
+      "in",
+      "new",
+      "tab",
+      "launch"
+    ],
+    "ar": ["خارجي", "رابط", "وصلة", "ربط", "سلسلة"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,10 @@
   "name": "classroom",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["classroom"], "ar": ["فصل دراسي"] },
+  "tags": {
+    "en": ["classroom"],
+    "ar": ["فصل دراسي"]
+  },
   "families": {
     "rounded": {
       "layers": [

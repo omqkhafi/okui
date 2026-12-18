@@ -2,7 +2,10 @@
   "name": "corn",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["corn"], "ar": ["ذرة"] },
+  "tags": {
+    "en": ["corn"],
+    "ar": ["ذرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

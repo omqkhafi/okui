@@ -2,7 +2,22 @@
   "name": "calendar-clock",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "clock"], "ar": ["تقويم", "ساعة"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "clock",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "time",
+      "hour",
+      "pending"
+    ],
+    "ar": ["تقويم", "ساعة", "تاريخ", "يوم", "موعد", "جدول", "وقت", "زمن"]
+  },
   "base": "calendar",
   "modifier": "clock",
   "adapted": "hugeicons",

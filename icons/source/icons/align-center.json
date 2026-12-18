@@ -2,7 +2,11 @@
   "name": "align-center",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["align", "center"], "ar": ["محاذاة", "وسط"] },
+  "aliases": ["text-center"],
+  "tags": {
+    "en": ["align", "center", "alignment", "justify", "position", "text"],
+    "ar": ["محاذاة", "وسط", "تسوية", "موضع"]
+  },
   "families": {
     "rounded": {
       "layers": [

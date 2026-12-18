@@ -2,7 +2,11 @@
   "name": "chart-scatter",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["chart", "scatter"], "ar": ["مخطط", "رسم بياني", "مبعثر"] },
+  "aliases": ["scatter-plot"],
+  "tags": {
+    "en": ["chart", "scatter", "graph", "analytics", "statistics", "report", "data", "plot"],
+    "ar": ["مخطط", "رسم بياني", "مبعثر", "إحصائيات", "تحليلات", "تقرير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

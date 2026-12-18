@@ -2,7 +2,10 @@
   "name": "magnet",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["magnet"], "ar": ["مغناطيس"] },
+  "tags": {
+    "en": ["magnet"],
+    "ar": ["مغناطيس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

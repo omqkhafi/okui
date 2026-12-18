@@ -2,7 +2,10 @@
   "name": "gradient",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["gradient"], "ar": ["تدرج"] },
+  "tags": {
+    "en": ["gradient"],
+    "ar": ["تدرج"]
+  },
   "families": {
     "rounded": {
       "layers": [

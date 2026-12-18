@@ -2,7 +2,21 @@
   "name": "file-lock",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "lock"], "ar": ["ملف", "قفل"] },
+  "tags": {
+    "en": [
+      "file",
+      "lock",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["ملف", "قفل", "مستند", "وثيقة", "ورقة", "صفحة", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "file",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -69,7 +83,7 @@
           "halo": true
         },
         {
-          "d": "M4.5 6.5L4.5 5.25A1.5 1.5 0 0 1 7.5 5.25L7.5 6.5",
+          "d": "M4.5 6.5L4.5 3.75L7.5 3.75L7.5 6.5",
           "role": "out",
           "sec": true,
           "halo": true

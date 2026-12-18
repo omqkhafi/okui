@@ -2,7 +2,11 @@
   "name": "puzzle",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["puzzle"], "ar": ["أحجية"] },
+  "aliases": ["extension", "plugin", "jigsaw"],
+  "tags": {
+    "en": ["puzzle", "plugin", "extension", "piece", "integration", "jigsaw"],
+    "ar": ["أحجية", "إضافة", "قطعة", "تكامل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

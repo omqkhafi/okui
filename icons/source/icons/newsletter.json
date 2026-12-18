@@ -2,7 +2,10 @@
   "name": "newsletter",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["newsletter"], "ar": ["نشرة بريدية"] },
+  "tags": {
+    "en": ["newsletter"],
+    "ar": ["نشرة بريدية"]
+  },
   "families": {
     "rounded": {
       "layers": [

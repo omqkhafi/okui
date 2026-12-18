@@ -2,7 +2,10 @@
   "name": "ai-house",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["ai", "house"], "ar": ["ذكاء اصطناعي", "بيت"] },
+  "tags": {
+    "en": ["ai", "house", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "بيت", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,10 @@
   "name": "greenhouse",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["greenhouse"], "ar": ["بيت محمي"] },
+  "tags": {
+    "en": ["greenhouse"],
+    "ar": ["بيت محمي"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "satellite-dish",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["satellite", "dish"], "ar": ["قمر صناعي", "طبق"] },
+  "tags": {
+    "en": ["satellite", "dish"],
+    "ar": ["قمر صناعي", "طبق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

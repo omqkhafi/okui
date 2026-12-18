@@ -2,7 +2,22 @@
   "name": "truck-user",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "user"], "ar": ["شاحنة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "truck",
+      "user",
+      "delivery",
+      "shipping",
+      "lorry",
+      "transport",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["شاحنة", "مستخدم", "توصيل", "شحن", "نقل", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "truck",
   "modifier": "user",
   "adapted": "hugeicons",

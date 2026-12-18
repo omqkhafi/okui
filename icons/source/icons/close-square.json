@@ -2,7 +2,11 @@
   "name": "close-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["close", "square"], "ar": ["إغلاق", "مربع"] },
+  "aliases": ["x-square"],
+  "tags": {
+    "en": ["close", "square", "cancel", "dismiss", "exit", "x", "box", "rectangle", "block"],
+    "ar": ["إغلاق", "مربع", "إلغاء", "خروج", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

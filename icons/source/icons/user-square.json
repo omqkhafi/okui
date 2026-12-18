@@ -2,7 +2,21 @@
   "name": "user-square",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "square"], "ar": ["مستخدم", "مربع"] },
+  "tags": {
+    "en": [
+      "user",
+      "square",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["مستخدم", "مربع", "شخص", "حساب", "عضو", "ملف شخصي", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

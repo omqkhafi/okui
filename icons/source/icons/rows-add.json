@@ -2,7 +2,10 @@
   "name": "rows-add",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["rows", "add"], "ar": ["صفوف", "إضافة"] },
+  "tags": {
+    "en": ["rows", "add", "new", "create", "plus", "insert"],
+    "ar": ["صفوف", "إضافة", "جديد", "إنشاء", "زائد"]
+  },
   "families": {
     "rounded": {
       "layers": [

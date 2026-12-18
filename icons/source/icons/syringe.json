@@ -2,7 +2,11 @@
   "name": "syringe",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["syringe"], "ar": ["حقنة"] },
+  "aliases": ["injection", "vaccine"],
+  "tags": {
+    "en": ["syringe", "injection", "vaccine", "shot", "needle"],
+    "ar": ["حقنة", "إبرة", "لقاح", "تطعيم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

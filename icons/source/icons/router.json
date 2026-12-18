@@ -2,7 +2,10 @@
   "name": "router",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["router"], "ar": ["راوتر"] },
+  "tags": {
+    "en": ["router"],
+    "ar": ["راوتر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

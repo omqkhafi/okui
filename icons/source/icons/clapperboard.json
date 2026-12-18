@@ -2,7 +2,10 @@
   "name": "clapperboard",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["clapperboard"], "ar": ["لوح تصوير"] },
+  "tags": {
+    "en": ["clapperboard"],
+    "ar": ["لوح تصوير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

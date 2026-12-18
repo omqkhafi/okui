@@ -2,7 +2,22 @@
   "name": "user-heart",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "heart"], "ar": ["مستخدم", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "user",
+      "heart",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["مستخدم", "قلب", "مفضلة", "شخص", "حساب", "عضو", "ملف شخصي", "إعجاب", "حب"]
+  },
   "base": "user",
   "modifier": "heart",
   "adapted": "hugeicons",

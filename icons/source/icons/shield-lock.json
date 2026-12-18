@@ -2,7 +2,20 @@
   "name": "shield-lock",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "lock"], "ar": ["درع", "حماية", "قفل"] },
+  "tags": {
+    "en": [
+      "shield",
+      "lock",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "secure",
+      "private",
+      "locked"
+    ],
+    "ar": ["درع", "حماية", "قفل", "أمان", "وقاية", "مقفل", "خصوصية"]
+  },
   "base": "shield",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -62,7 +75,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

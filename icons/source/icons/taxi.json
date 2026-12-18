@@ -2,7 +2,10 @@
   "name": "taxi",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["taxi"], "ar": ["تاكسي", "أجرة"] },
+  "tags": {
+    "en": ["taxi"],
+    "ar": ["تاكسي", "أجرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "table",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["table"], "ar": ["جدول", "طاولة"] },
+  "aliases": ["grid-table", "spreadsheet", "data-table"],
+  "tags": {
+    "en": ["table", "grid", "rows", "columns", "spreadsheet", "data", "cells"],
+    "ar": ["جدول", "طاولة", "صفوف", "أعمدة", "بيانات", "خلايا"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

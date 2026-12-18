@@ -2,7 +2,23 @@
   "name": "heart-check",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart", "check"], "ar": ["قلب", "مفضلة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "heart",
+      "check",
+      "like",
+      "love",
+      "favorite",
+      "care",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["قلب", "مفضلة", "صح", "تحقق", "إعجاب", "حب", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "heart",
   "modifier": "check",
   "adapted": "hugeicons",

@@ -2,7 +2,22 @@
   "name": "ticket-heart",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "heart"], "ar": ["تذكرة", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "heart",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["تذكرة", "قلب", "مفضلة", "دخول", "قسيمة", "حجز", "فعالية", "إعجاب", "حب"]
+  },
   "base": "ticket",
   "modifier": "heart",
   "adapted": "hugeicons",

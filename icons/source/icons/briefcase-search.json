@@ -2,7 +2,21 @@
   "name": "briefcase-search",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "search"], "ar": ["حقيبة عمل", "بحث"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "search",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["حقيبة عمل", "بحث", "حقيبة", "عمل", "وظيفة", "أعمال", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "briefcase",
   "modifier": "search",
   "adapted": "hugeicons",

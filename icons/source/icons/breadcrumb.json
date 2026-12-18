@@ -2,7 +2,10 @@
   "name": "breadcrumb",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["breadcrumb"], "ar": ["مسار التنقل"] },
+  "tags": {
+    "en": ["breadcrumb"],
+    "ar": ["مسار التنقل"]
+  },
   "families": {
     "rounded": {
       "layers": [

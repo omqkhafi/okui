@@ -2,7 +2,10 @@
   "name": "receipt-percent",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["receipt", "percent"], "ar": ["إيصال", "نسبة مئوية"] },
+  "tags": {
+    "en": ["receipt", "percent", "bill", "invoice", "purchase", "slip"],
+    "ar": ["إيصال", "نسبة مئوية", "فاتورة", "سند", "شراء"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "nut",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["nut"], "ar": ["صامولة"] },
+  "tags": {
+    "en": ["nut"],
+    "ar": ["صامولة"]
+  },
   "families": {
     "rounded": {
       "layers": [

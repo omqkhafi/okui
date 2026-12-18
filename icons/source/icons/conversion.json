@@ -2,7 +2,10 @@
   "name": "conversion",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["conversion"], "ar": ["تحويل"] },
+  "tags": {
+    "en": ["conversion"],
+    "ar": ["تحويل"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -24,11 +27,13 @@
         },
         {
           "d": "M8.25 9.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M13.75 14.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },

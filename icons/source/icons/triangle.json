@@ -2,7 +2,10 @@
   "name": "triangle",
   "category": "media",
   "subcategory": "shapes",
-  "tags": { "en": ["triangle"], "ar": ["مثلث"] },
+  "tags": {
+    "en": ["triangle"],
+    "ar": ["مثلث"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

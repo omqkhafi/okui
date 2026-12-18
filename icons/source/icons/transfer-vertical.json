@@ -2,7 +2,10 @@
   "name": "transfer-vertical",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["transfer", "vertical"], "ar": ["تحويل", "عمودي"] },
+  "tags": {
+    "en": ["transfer", "vertical"],
+    "ar": ["تحويل", "عمودي"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "minbar",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["minbar"], "ar": ["منبر"] },
+  "tags": {
+    "en": ["minbar"],
+    "ar": ["منبر"]
+  },
   "families": {
     "rounded": {
       "layers": [

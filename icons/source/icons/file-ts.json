@@ -2,7 +2,10 @@
   "name": "file-ts",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "ts"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "ts", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "ts",
   "adapted": "hugeicons",

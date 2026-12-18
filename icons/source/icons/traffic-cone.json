@@ -2,7 +2,10 @@
   "name": "traffic-cone",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["traffic", "cone"], "ar": ["مرور", "مخروط"] },
+  "tags": {
+    "en": ["traffic", "cone"],
+    "ar": ["مرور", "مخروط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "coin-percent",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["coin", "percent"], "ar": ["عملة معدنية", "نسبة مئوية"] },
+  "tags": {
+    "en": ["coin", "percent", "money", "token", "cash"],
+    "ar": ["عملة معدنية", "نسبة مئوية", "قطعة", "نقد"]
+  },
   "families": {
     "rounded": {
       "layers": [

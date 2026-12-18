@@ -2,7 +2,10 @@
   "name": "panel-bottom",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["panel", "bottom"], "ar": ["لوحة", "أسفل"] },
+  "tags": {
+    "en": ["panel", "bottom", "pane", "section", "area"],
+    "ar": ["لوحة", "أسفل", "قسم", "جزء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

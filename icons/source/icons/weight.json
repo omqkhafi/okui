@@ -2,7 +2,10 @@
   "name": "weight",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["weight"], "ar": ["وزن"] },
+  "tags": {
+    "en": ["weight", "scale", "mass", "kg", "body"],
+    "ar": ["وزن", "ميزان", "كتلة", "جسم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

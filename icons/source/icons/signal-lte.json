@@ -2,7 +2,10 @@
   "name": "signal-lte",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["signal", "lte"], "ar": ["إشارة", "الجيل الرابع"] },
+  "tags": {
+    "en": ["signal", "lte", "network", "reception", "bars", "strength"],
+    "ar": ["إشارة", "الجيل الرابع", "شبكة", "تغطية", "قوة"]
+  },
   "families": {
     "rounded": {
       "layers": [

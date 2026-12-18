@@ -2,7 +2,10 @@
   "name": "card-down",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "down"], "ar": ["بطاقة", "أسفل"] },
+  "tags": {
+    "en": ["card", "down", "credit", "debit", "payment", "bank", "lower", "descend", "below"],
+    "ar": ["بطاقة", "أسفل", "دفع", "ائتمان", "مصرفية", "تحت", "نزول", "هبوط"]
+  },
   "base": "card",
   "modifier": "down",
   "adapted": "hugeicons",

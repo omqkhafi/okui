@@ -2,7 +2,21 @@
   "name": "mail-add",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "add"], "ar": ["بريد", "إضافة"] },
+  "tags": {
+    "en": [
+      "mail",
+      "add",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["بريد", "إضافة", "إيميل", "رسالة", "مظروف", "جديد", "إنشاء", "زائد"]
+  },
   "base": "mail",
   "modifier": "add",
   "adapted": "hugeicons",

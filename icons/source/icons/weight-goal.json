@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "body-metrics",
   "tags": {
-    "en": ["weight", "goal", "target"],
-    "ar": ["الوزن المستهدف", "هدف الوزن"]
+    "en": ["weight", "goal", "target", "scale", "mass", "kg", "body"],
+    "ar": ["الوزن المستهدف", "هدف الوزن", "وزن", "ميزان", "كتلة", "جسم"]
   },
   "families": {
     "rounded": {

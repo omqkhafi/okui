@@ -2,7 +2,21 @@
   "name": "bookmark-close",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "close"], "ar": ["إشارة مرجعية", "إغلاق"] },
+  "tags": {
+    "en": [
+      "bookmark",
+      "close",
+      "save",
+      "favorite",
+      "mark",
+      "ribbon",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["إشارة مرجعية", "إغلاق", "حفظ", "علامة", "إلغاء", "خروج"]
+  },
   "base": "bookmark",
   "modifier": "close",
   "adapted": "hugeicons",

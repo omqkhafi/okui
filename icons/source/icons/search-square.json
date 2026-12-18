@@ -2,7 +2,20 @@
   "name": "search-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["search", "square"], "ar": ["بحث", "مربع"] },
+  "tags": {
+    "en": [
+      "search",
+      "square",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["بحث", "مربع", "عدسة", "إيجاد", "استكشاف", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "search",
   "adapted": "hugeicons",

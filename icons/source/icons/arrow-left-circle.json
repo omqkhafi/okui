@@ -2,7 +2,23 @@
   "name": "arrow-left-circle",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["arrow", "left", "circle"], "ar": ["سهم", "يسار", "دائرة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "left",
+      "circle",
+      "direction",
+      "pointer",
+      "move",
+      "back",
+      "previous",
+      "west",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["سهم", "يسار", "دائرة", "اتجاه", "مؤشر", "رجوع", "السابق", "مستدير", "حلقة"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

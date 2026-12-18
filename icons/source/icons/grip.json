@@ -2,7 +2,11 @@
   "name": "grip",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["grip"], "ar": ["مقبض سحب"] },
+  "aliases": ["drag-handle"],
+  "tags": {
+    "en": ["grip", "drag", "handle", "reorder"],
+    "ar": ["مقبض سحب", "مقبض", "سحب", "إعادة ترتيب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

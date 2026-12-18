@@ -2,7 +2,11 @@
   "name": "grid",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["grid"], "ar": ["شبكة"] },
+  "aliases": ["grid-view", "tiles"],
+  "tags": {
+    "en": ["grid", "view", "tiles"],
+    "ar": ["شبكة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

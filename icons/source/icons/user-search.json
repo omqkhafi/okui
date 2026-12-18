@@ -2,7 +2,22 @@
   "name": "user-search",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "search"], "ar": ["مستخدم", "بحث"] },
+  "tags": {
+    "en": [
+      "user",
+      "search",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["مستخدم", "بحث", "شخص", "حساب", "عضو", "ملف شخصي", "عدسة", "إيجاد", "استكشاف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

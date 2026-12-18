@@ -2,7 +2,10 @@
   "name": "sunglasses",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["sunglasses"], "ar": ["نظارة شمسية"] },
+  "tags": {
+    "en": ["sunglasses"],
+    "ar": ["نظارة شمسية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

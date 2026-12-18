@@ -2,7 +2,21 @@
   "name": "lock-add",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "add"], "ar": ["قفل", "إضافة"] },
+  "tags": {
+    "en": [
+      "lock",
+      "add",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["قفل", "إضافة", "مقفل", "حماية", "خصوصية", "أمان", "جديد", "إنشاء", "زائد"]
+  },
   "base": "lock",
   "modifier": "add",
   "adapted": "hugeicons",

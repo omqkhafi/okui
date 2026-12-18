@@ -2,7 +2,21 @@
   "name": "briefcase-lock",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "lock"], "ar": ["حقيبة عمل", "قفل"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "lock",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["حقيبة عمل", "قفل", "حقيبة", "عمل", "وظيفة", "أعمال", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "briefcase",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -88,7 +102,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

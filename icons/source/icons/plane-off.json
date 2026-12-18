@@ -2,7 +2,22 @@
   "name": "plane-off",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["plane", "off"], "ar": ["طائرة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "plane",
+      "off",
+      "flight",
+      "airplane",
+      "aircraft",
+      "travel",
+      "aviation",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["طائرة", "إيقاف", "معطل", "رحلة", "طيران", "سفر", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

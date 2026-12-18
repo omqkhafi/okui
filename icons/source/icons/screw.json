@@ -2,7 +2,10 @@
   "name": "screw",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["screw"], "ar": ["برغي"] },
+  "tags": {
+    "en": ["screw"],
+    "ar": ["برغي"]
+  },
   "families": {
     "rounded": {
       "layers": [

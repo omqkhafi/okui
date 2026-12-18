@@ -2,7 +2,10 @@
   "name": "volleyball",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["volleyball"], "ar": ["كرة طائرة"] },
+  "tags": {
+    "en": ["volleyball"],
+    "ar": ["كرة طائرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

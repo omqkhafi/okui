@@ -2,7 +2,20 @@
   "name": "shield-down",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "down"], "ar": ["درع", "حماية", "أسفل"] },
+  "tags": {
+    "en": [
+      "shield",
+      "down",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["درع", "حماية", "أسفل", "أمان", "وقاية", "تحت", "نزول", "هبوط"]
+  },
   "base": "shield",
   "modifier": "down",
   "adapted": "hugeicons",

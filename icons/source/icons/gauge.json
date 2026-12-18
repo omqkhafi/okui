@@ -2,7 +2,10 @@
   "name": "gauge",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["gauge"], "ar": ["مقياس"] },
+  "tags": {
+    "en": ["gauge"],
+    "ar": ["مقياس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

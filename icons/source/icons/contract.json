@@ -2,7 +2,10 @@
   "name": "contract",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["contract"], "ar": ["عقد"] },
+  "tags": {
+    "en": ["contract", "agreement", "legal", "document", "sign"],
+    "ar": ["عقد", "اتفاقية", "وثيقة", "توقيع"]
+  },
   "families": {
     "rounded": {
       "layers": [

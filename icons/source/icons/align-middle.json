@@ -2,7 +2,10 @@
   "name": "align-middle",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["align", "middle"], "ar": ["محاذاة"] },
+  "tags": {
+    "en": ["align", "middle", "alignment", "justify", "position"],
+    "ar": ["محاذاة", "تسوية", "موضع"]
+  },
   "families": {
     "rounded": {
       "layers": [

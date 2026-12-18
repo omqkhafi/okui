@@ -2,7 +2,23 @@
   "name": "message-alert",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "alert"], "ar": ["رسالة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "message",
+      "alert",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["رسالة", "تنبيه", "محادثة", "تعليق", "دردشة", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "message",
   "modifier": "alert",
   "adapted": "hugeicons",

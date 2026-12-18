@@ -2,7 +2,11 @@
   "name": "shield",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield"], "ar": ["درع", "حماية"] },
+  "aliases": ["security", "protection", "guard"],
+  "tags": {
+    "en": ["shield", "security", "protection", "safe", "guard"],
+    "ar": ["درع", "حماية", "أمان", "وقاية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "ring",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["ring"], "ar": ["خاتم"] },
+  "tags": {
+    "en": ["ring"],
+    "ar": ["خاتم"]
+  },
   "families": {
     "rounded": {
       "layers": [

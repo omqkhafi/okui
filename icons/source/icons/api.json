@@ -2,7 +2,11 @@
   "name": "api",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["api"], "ar": ["واجهة برمجية"] },
+  "aliases": ["endpoint"],
+  "tags": {
+    "en": ["api", "endpoint"],
+    "ar": ["واجهة برمجية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

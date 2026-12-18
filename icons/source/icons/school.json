@@ -2,7 +2,11 @@
   "name": "school",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["school"], "ar": ["مدرسة"] },
+  "aliases": ["academy"],
+  "tags": {
+    "en": ["school", "education", "academy", "learning"],
+    "ar": ["مدرسة", "تعليم", "أكاديمية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

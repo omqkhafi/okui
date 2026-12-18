@@ -2,7 +2,23 @@
   "name": "user-alert",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "alert"], "ar": ["مستخدم", "تنبيه"] },
+  "tags": {
+    "en": [
+      "user",
+      "alert",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["مستخدم", "تنبيه", "شخص", "حساب", "عضو", "ملف شخصي", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "user",
   "modifier": "alert",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "search-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["search", "circle"], "ar": ["بحث", "دائرة"] },
+  "tags": {
+    "en": ["search", "circle", "find", "lookup", "magnifier", "explore", "round", "ring", "dot"],
+    "ar": ["بحث", "دائرة", "عدسة", "إيجاد", "استكشاف", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "search",
   "adapted": "hugeicons",

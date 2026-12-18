@@ -2,7 +2,10 @@
   "name": "thobe",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["thobe"], "ar": ["ثوب"] },
+  "tags": {
+    "en": ["thobe"],
+    "ar": ["ثوب"]
+  },
   "families": {
     "rounded": {
       "layers": [

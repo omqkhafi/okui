@@ -2,7 +2,10 @@
   "name": "books",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["books"], "ar": ["كتب"] },
+  "tags": {
+    "en": ["books"],
+    "ar": ["كتب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

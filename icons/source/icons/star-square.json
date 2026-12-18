@@ -2,7 +2,10 @@
   "name": "star-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["star", "square"], "ar": ["نجمة", "مربع"] },
+  "tags": {
+    "en": ["star", "square", "favorite", "rating", "featured", "best", "box", "rectangle", "block"],
+    "ar": ["نجمة", "مربع", "مفضلة", "تقييم", "مميز", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "star",
   "adapted": "hugeicons",

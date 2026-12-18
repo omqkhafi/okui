@@ -2,7 +2,10 @@
   "name": "folder-down",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "down"], "ar": ["مجلد", "أسفل"] },
+  "tags": {
+    "en": ["folder", "down", "directory", "collection", "archive", "lower", "descend", "below"],
+    "ar": ["مجلد", "أسفل", "حافظة", "تصنيف", "تحت", "نزول", "هبوط"]
+  },
   "base": "folder",
   "modifier": "down",
   "adapted": "hugeicons",

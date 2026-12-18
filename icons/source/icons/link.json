@@ -2,7 +2,11 @@
   "name": "link",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["link"], "ar": ["رابط"] },
+  "aliases": ["chain-link", "hyperlink", "url"],
+  "tags": {
+    "en": ["link", "url", "chain", "connect", "hyperlink"],
+    "ar": ["رابط", "وصلة", "ربط", "سلسلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

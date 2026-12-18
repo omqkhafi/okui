@@ -2,7 +2,22 @@
   "name": "user-add",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "add"], "ar": ["مستخدم", "إضافة"] },
+  "tags": {
+    "en": [
+      "user",
+      "add",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["مستخدم", "إضافة", "شخص", "حساب", "عضو", "ملف شخصي", "جديد", "إنشاء", "زائد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

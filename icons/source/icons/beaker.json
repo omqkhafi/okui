@@ -2,7 +2,10 @@
   "name": "beaker",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["beaker"], "ar": ["كأس مختبر"] },
+  "tags": {
+    "en": ["beaker"],
+    "ar": ["كأس مختبر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -32,7 +35,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M4.5 3L17.5 3C17.883 3.064 18.211 3.199 18.489 3.41L19 3.75L20 5L18.75 6L18.25 6L17.5 6.5L17.5 21L4.5 21L4.5 3Z",
+          "d": "M4.5 3L17.873 3L19 3.75L20 5L18.75 6L18.25 6L17.5 6.5L17.5 21L4.5 21L4.5 3Z",
           "role": "shape",
           "duo": true
         },

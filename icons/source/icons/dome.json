@@ -2,7 +2,10 @@
   "name": "dome",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["dome"], "ar": ["قبة"] },
+  "tags": {
+    "en": ["dome"],
+    "ar": ["قبة"]
+  },
   "families": {
     "rounded": {
       "layers": [

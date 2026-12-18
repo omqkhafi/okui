@@ -2,7 +2,10 @@
   "name": "currency-cedi",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "cedi"], "ar": ["عملة", "سيدي"] },
+  "tags": {
+    "en": ["currency", "cedi", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "سيدي", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "file-py",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "py"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "py", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "py",
   "adapted": "hugeicons",

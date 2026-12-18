@@ -2,7 +2,10 @@
   "name": "pallet",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["pallet"], "ar": ["منصة نقالة"] },
+  "tags": {
+    "en": ["pallet"],
+    "ar": ["منصة نقالة"]
+  },
   "families": {
     "rounded": {
       "layers": [

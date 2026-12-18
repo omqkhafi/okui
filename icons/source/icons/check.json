@@ -2,14 +2,19 @@
   "name": "check",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["check"], "ar": ["صح", "تحقق"] },
+  "aliases": ["tick", "checkmark", "done"],
+  "tags": {
+    "en": ["check", "done", "ok", "confirm", "success", "tick", "verified", "checkmark"],
+    "ar": ["صح", "تحقق", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M5 14L8.5 17.5L19 6.5",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -17,7 +22,8 @@
       "layers": [
         {
           "d": "M4.5 13L9.5 18L19.5 7",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

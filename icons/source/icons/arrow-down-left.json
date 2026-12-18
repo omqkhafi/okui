@@ -2,7 +2,23 @@
   "name": "arrow-down-left",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "down", "left"], "ar": ["سهم", "أسفل", "يسار"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "down",
+      "left",
+      "direction",
+      "pointer",
+      "move",
+      "lower",
+      "descend",
+      "below",
+      "back",
+      "previous",
+      "west"
+    ],
+    "ar": ["سهم", "أسفل", "يسار", "اتجاه", "مؤشر", "تحت", "نزول", "هبوط", "رجوع", "السابق"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

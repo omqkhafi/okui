@@ -2,7 +2,10 @@
   "name": "wind",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["wind"], "ar": ["رياح"] },
+  "tags": {
+    "en": ["wind", "air", "breeze", "weather"],
+    "ar": ["رياح", "هواء", "نسيم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

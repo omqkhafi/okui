@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "habits-tracking",
   "tags": {
-    "en": ["water", "reminder", "drink"],
-    "ar": ["تذكير بشرب الماء", "تذكير الماء"]
+    "en": ["water", "reminder", "drink", "liquid", "hydrate"],
+    "ar": ["تذكير بشرب الماء", "تذكير الماء", "ماء", "سائل", "شرب", "ترطيب"]
   },
   "families": {
     "rounded": {

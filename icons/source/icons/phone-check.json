@@ -2,7 +2,23 @@
   "name": "phone-check",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "check"], "ar": ["هاتف", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "phone",
+      "check",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["هاتف", "صح", "تحقق", "جوال", "اتصال", "مكالمة", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "phone",
   "modifier": "check",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "smart-plug",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["smart", "plug"], "ar": ["ذكي", "قابس"] },
+  "tags": {
+    "en": ["smart", "plug", "power", "electricity", "socket", "connect"],
+    "ar": ["ذكي", "قابس", "كهرباء", "توصيل", "مقبس"]
+  },
   "families": {
     "rounded": {
       "layers": [

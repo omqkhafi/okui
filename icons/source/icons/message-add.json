@@ -2,7 +2,22 @@
   "name": "message-add",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "add"], "ar": ["رسالة", "إضافة"] },
+  "tags": {
+    "en": [
+      "message",
+      "add",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["رسالة", "إضافة", "محادثة", "تعليق", "دردشة", "جديد", "إنشاء", "زائد"]
+  },
   "base": "message",
   "modifier": "add",
   "adapted": "hugeicons",

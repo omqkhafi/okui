@@ -2,7 +2,10 @@
   "name": "oil-can",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["oil", "can"], "ar": ["نفط", "زيت", "علبة"] },
+  "tags": {
+    "en": ["oil", "can", "petroleum", "energy", "drop"],
+    "ar": ["نفط", "زيت", "علبة", "بترول"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,23 @@
   "name": "calendar-search",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "search"], "ar": ["تقويم", "بحث"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "search",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["تقويم", "بحث", "تاريخ", "يوم", "موعد", "جدول", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "calendar",
   "modifier": "search",
   "adapted": "hugeicons",

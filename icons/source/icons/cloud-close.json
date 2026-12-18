@@ -2,7 +2,21 @@
   "name": "cloud-close",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "close"], "ar": ["سحابة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "close",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["سحابة", "إغلاق", "مزامنة", "تخزين سحابي", "إلغاء", "خروج"]
+  },
   "base": "cloud",
   "modifier": "close",
   "adapted": "hugeicons",

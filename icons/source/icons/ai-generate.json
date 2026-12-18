@@ -2,7 +2,10 @@
   "name": "ai-generate",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["ai", "generate"], "ar": ["ذكاء اصطناعي", "توليد"] },
+  "tags": {
+    "en": ["ai", "generate", "artificial", "intelligence", "smart", "magic", "assistant"],
+    "ar": ["ذكاء اصطناعي", "توليد", "ذكي", "مساعد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

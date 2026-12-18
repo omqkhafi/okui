@@ -2,7 +2,22 @@
   "name": "package-search",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "search"], "ar": ["طرد", "بحث"] },
+  "tags": {
+    "en": [
+      "package",
+      "search",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["طرد", "بحث", "صندوق", "شحنة", "توصيل", "طلب", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "package",
   "modifier": "search",
   "adapted": "hugeicons",

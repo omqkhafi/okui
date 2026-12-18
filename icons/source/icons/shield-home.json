@@ -2,7 +2,21 @@
   "name": "shield-home",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["shield", "home"], "ar": ["درع", "حماية", "الرئيسية", "منزل", "بيت"] },
+  "tags": {
+    "en": [
+      "shield",
+      "home",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "house",
+      "main",
+      "start",
+      "homepage"
+    ],
+    "ar": ["درع", "حماية", "الرئيسية", "منزل", "بيت", "أمان", "وقاية", "البداية"]
+  },
   "families": {
     "rounded": {
       "layers": [

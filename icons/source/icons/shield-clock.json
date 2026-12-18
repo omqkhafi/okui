@@ -2,7 +2,21 @@
   "name": "shield-clock",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "clock"], "ar": ["درع", "حماية", "ساعة"] },
+  "tags": {
+    "en": [
+      "shield",
+      "clock",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["درع", "حماية", "ساعة", "أمان", "وقاية", "وقت", "زمن", "موعد"]
+  },
   "base": "shield",
   "modifier": "clock",
   "adapted": "hugeicons",

@@ -2,7 +2,22 @@
   "name": "cloud-rain",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "rain"], "ar": ["سحابة", "مطر"] },
+  "aliases": ["rainy"],
+  "tags": {
+    "en": [
+      "cloud",
+      "rain",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "weather",
+      "wet",
+      "shower",
+      "rainy"
+    ],
+    "ar": ["سحابة", "مطر", "مزامنة", "تخزين سحابي", "طقس", "ماطر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

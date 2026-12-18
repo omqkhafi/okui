@@ -2,7 +2,21 @@
   "name": "briefcase-heart",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "heart"], "ar": ["حقيبة عمل", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "heart",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["حقيبة عمل", "قلب", "مفضلة", "حقيبة", "عمل", "وظيفة", "أعمال", "إعجاب", "حب"]
+  },
   "base": "briefcase",
   "modifier": "heart",
   "adapted": "hugeicons",

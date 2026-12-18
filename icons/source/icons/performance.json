@@ -2,7 +2,10 @@
   "name": "performance",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["performance"], "ar": ["أداء"] },
+  "tags": {
+    "en": ["performance"],
+    "ar": ["أداء"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "invoice",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["invoice"], "ar": ["فاتورة"] },
+  "aliases": ["bill-invoice"],
+  "tags": {
+    "en": ["invoice", "bill", "receipt", "payment", "document"],
+    "ar": ["فاتورة", "إيصال", "سند", "دفع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

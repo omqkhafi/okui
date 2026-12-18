@@ -2,7 +2,10 @@
   "name": "video-lesson",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["video", "lesson"], "ar": ["فيديو", "درس"] },
+  "tags": {
+    "en": ["video", "lesson", "movie", "film", "clip", "recording"],
+    "ar": ["فيديو", "درس", "مقطع", "فيلم", "تسجيل"]
+  },
   "families": {
     "rounded": {
       "layers": [

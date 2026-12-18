@@ -2,7 +2,21 @@
   "name": "sidebar-expand",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["sidebar", "expand"], "ar": ["شريط جانبي", "توسيع"] },
+  "tags": {
+    "en": [
+      "sidebar",
+      "expand",
+      "panel",
+      "drawer",
+      "navigation",
+      "side",
+      "enlarge",
+      "open",
+      "grow",
+      "fullscreen"
+    ],
+    "ar": ["شريط جانبي", "توسيع", "لوحة", "قائمة جانبية", "تكبير", "فتح"]
+  },
   "families": {
     "rounded": {
       "layers": [

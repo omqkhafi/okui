@@ -2,7 +2,10 @@
   "name": "mic-stand",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["mic", "stand"], "ar": ["ميكروفون", "حامل"] },
+  "tags": {
+    "en": ["mic", "stand", "microphone", "voice", "record", "speak"],
+    "ar": ["ميكروفون", "حامل", "صوت", "تسجيل", "تحدث"]
+  },
   "families": {
     "rounded": {
       "layers": [

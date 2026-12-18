@@ -2,7 +2,21 @@
   "name": "lock-search",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "search"], "ar": ["قفل", "بحث"] },
+  "tags": {
+    "en": [
+      "lock",
+      "search",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["قفل", "بحث", "مقفل", "حماية", "خصوصية", "أمان", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "lock",
   "modifier": "search",
   "adapted": "hugeicons",

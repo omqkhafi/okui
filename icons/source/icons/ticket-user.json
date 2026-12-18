@@ -2,7 +2,23 @@
   "name": "ticket-user",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "user"], "ar": ["تذكرة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "user",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["تذكرة", "مستخدم", "دخول", "قسيمة", "حجز", "فعالية", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "ticket",
   "modifier": "user",
   "adapted": "hugeicons",

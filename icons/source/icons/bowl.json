@@ -2,7 +2,10 @@
   "name": "bowl",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["bowl"], "ar": ["وعاء"] },
+  "tags": {
+    "en": ["bowl"],
+    "ar": ["وعاء"]
+  },
   "families": {
     "rounded": {
       "layers": [

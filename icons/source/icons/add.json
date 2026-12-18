@@ -2,7 +2,11 @@
   "name": "add",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["add"], "ar": ["إضافة"] },
+  "aliases": ["plus", "new", "create"],
+  "tags": {
+    "en": ["add", "new", "create", "plus", "insert"],
+    "ar": ["إضافة", "جديد", "إنشاء", "زائد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

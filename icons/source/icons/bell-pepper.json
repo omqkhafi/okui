@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "vegetables",
   "tags": {
-    "en": ["bell", "pepper", "capsicum"],
-    "ar": ["فلفل رومي", "فلفل حلو"]
+    "en": ["bell", "pepper", "capsicum", "notification", "alert", "reminder", "ring"],
+    "ar": ["فلفل رومي", "فلفل حلو", "جرس", "إشعار", "تنبيه", "تذكير"]
   },
   "families": {
     "rounded": {

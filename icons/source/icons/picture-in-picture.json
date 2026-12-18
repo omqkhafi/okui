@@ -2,7 +2,10 @@
   "name": "picture-in-picture",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["picture", "in"], "ar": ["صورة"] },
+  "tags": {
+    "en": ["picture", "in", "enter", "inside", "login"],
+    "ar": ["صورة", "دخول", "داخل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -15,7 +18,8 @@
           "d": "M19.93 12L13.055 12C11.916 12 10.992 12.895 10.992 14L10.992 18C10.992 19.105 11.916 20 13.055 20L19.93 20C21.069 20 21.992 19.105 21.992 18L21.992 14C21.992 12.895 21.069 12 19.93 12Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         }
       ]
     },
@@ -29,7 +33,8 @@
           "d": "M11 12L11 20L22 20L22 12L11 12Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         }
       ]
     }

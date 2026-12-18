@@ -2,7 +2,10 @@
   "name": "zamzam",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["zamzam"], "ar": ["زمزم"] },
+  "tags": {
+    "en": ["zamzam"],
+    "ar": ["زمزم"]
+  },
   "families": {
     "rounded": {
       "layers": [

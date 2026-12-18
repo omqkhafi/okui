@@ -2,7 +2,22 @@
   "name": "mail-edit",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "edit"], "ar": ["بريد", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "mail",
+      "edit",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["بريد", "تعديل", "تحرير", "إيميل", "رسالة", "مظروف", "تغيير", "تحديث"]
+  },
   "base": "mail",
   "modifier": "edit",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "pentagon",
   "category": "media",
   "subcategory": "shapes",
-  "tags": { "en": ["pentagon"], "ar": ["خماسي"] },
+  "tags": {
+    "en": ["pentagon"],
+    "ar": ["خماسي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "ticket-down",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "down"], "ar": ["تذكرة", "أسفل"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "down",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["تذكرة", "أسفل", "دخول", "قسيمة", "حجز", "فعالية", "تحت", "نزول", "هبوط"]
+  },
   "base": "ticket",
   "modifier": "down",
   "adapted": "hugeicons",

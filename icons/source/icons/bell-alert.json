@@ -2,7 +2,21 @@
   "name": "bell-alert",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "alert"], "ar": ["جرس", "إشعار", "تنبيه"] },
+  "tags": {
+    "en": [
+      "bell",
+      "alert",
+      "notification",
+      "reminder",
+      "ring",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["جرس", "إشعار", "تنبيه", "تذكير", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "bell",
   "modifier": "alert",
   "adapted": "hugeicons",

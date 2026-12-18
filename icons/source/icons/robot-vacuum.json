@@ -2,7 +2,10 @@
   "name": "robot-vacuum",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["robot", "vacuum"], "ar": ["روبوت", "مكنسة"] },
+  "tags": {
+    "en": ["robot", "vacuum", "bot", "automation", "machine", "android"],
+    "ar": ["روبوت", "مكنسة", "آلي", "أتمتة", "بوت"]
+  },
   "families": {
     "rounded": {
       "layers": [

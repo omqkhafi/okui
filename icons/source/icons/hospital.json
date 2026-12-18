@@ -2,7 +2,11 @@
   "name": "hospital",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["hospital"], "ar": ["مستشفى"] },
+  "aliases": ["clinic", "medical-center"],
+  "tags": {
+    "en": ["hospital", "clinic", "health", "medical", "emergency", "center"],
+    "ar": ["مستشفى", "عيادة", "صحة", "طبي", "طوارئ"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

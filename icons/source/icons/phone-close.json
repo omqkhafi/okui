@@ -2,7 +2,21 @@
   "name": "phone-close",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "close"], "ar": ["هاتف", "إغلاق"] },
+  "tags": {
+    "en": [
+      "phone",
+      "close",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["هاتف", "إغلاق", "جوال", "اتصال", "مكالمة", "إلغاء", "خروج"]
+  },
   "base": "phone",
   "modifier": "close",
   "adapted": "hugeicons",

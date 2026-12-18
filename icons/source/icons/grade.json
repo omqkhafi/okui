@@ -2,7 +2,10 @@
   "name": "grade",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["grade"], "ar": ["درجة"] },
+  "tags": {
+    "en": ["grade"],
+    "ar": ["درجة"]
+  },
   "families": {
     "rounded": {
       "layers": [

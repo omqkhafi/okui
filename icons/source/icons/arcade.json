@@ -2,7 +2,10 @@
   "name": "arcade",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["arcade"], "ar": ["أركيد"] },
+  "tags": {
+    "en": ["arcade"],
+    "ar": ["أركيد"]
+  },
   "families": {
     "rounded": {
       "layers": [

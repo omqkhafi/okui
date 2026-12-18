@@ -2,7 +2,10 @@
   "name": "text-size",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "size"], "ar": ["نص", "حجم"] },
+  "tags": {
+    "en": ["text", "size", "type", "font", "words", "writing"],
+    "ar": ["نص", "حجم", "كتابة", "خط", "كلمات"]
+  },
   "families": {
     "rounded": {
       "layers": [

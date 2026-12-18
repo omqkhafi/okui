@@ -2,7 +2,22 @@
   "name": "package-question",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "question"], "ar": ["طرد", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "package",
+      "question",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["طرد", "سؤال", "استفهام", "صندوق", "شحنة", "توصيل", "طلب", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "package",
   "modifier": "question",
   "adapted": "hugeicons",

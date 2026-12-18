@@ -2,7 +2,23 @@
   "name": "user-check",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "check"], "ar": ["مستخدم", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "user",
+      "check",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick"
+    ],
+    "ar": ["مستخدم", "صح", "تحقق", "شخص", "حساب", "عضو", "ملف شخصي", "تم", "تأكيد", "نجاح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

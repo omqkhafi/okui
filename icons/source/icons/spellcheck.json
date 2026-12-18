@@ -2,7 +2,10 @@
   "name": "spellcheck",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["spellcheck"], "ar": ["تدقيق إملائي"] },
+  "tags": {
+    "en": ["spellcheck"],
+    "ar": ["تدقيق إملائي"]
+  },
   "families": {
     "rounded": {
       "layers": [

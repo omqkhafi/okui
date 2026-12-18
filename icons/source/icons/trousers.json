@@ -2,7 +2,10 @@
   "name": "trousers",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["trousers"], "ar": ["بنطال"] },
+  "tags": {
+    "en": ["trousers"],
+    "ar": ["بنطال"]
+  },
   "families": {
     "rounded": {
       "layers": [

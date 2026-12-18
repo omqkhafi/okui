@@ -2,7 +2,21 @@
   "name": "bookmark-add",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "add"], "ar": ["إشارة مرجعية", "إضافة"] },
+  "tags": {
+    "en": [
+      "bookmark",
+      "add",
+      "save",
+      "favorite",
+      "mark",
+      "ribbon",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["إشارة مرجعية", "إضافة", "حفظ", "علامة", "جديد", "إنشاء", "زائد"]
+  },
   "base": "bookmark",
   "modifier": "add",
   "adapted": "hugeicons",

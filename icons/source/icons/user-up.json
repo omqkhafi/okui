@@ -2,7 +2,21 @@
   "name": "user-up",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["user", "up"], "ar": ["مستخدم", "أعلى"] },
+  "tags": {
+    "en": [
+      "user",
+      "up",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["مستخدم", "أعلى", "شخص", "حساب", "عضو", "ملف شخصي", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

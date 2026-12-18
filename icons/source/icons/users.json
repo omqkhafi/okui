@@ -2,7 +2,11 @@
   "name": "users",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users"], "ar": ["مستخدمون"] },
+  "aliases": ["people", "group-users", "team"],
+  "tags": {
+    "en": ["users", "people", "team", "group", "members", "community"],
+    "ar": ["مستخدمون", "فريق", "مجموعة", "أعضاء", "ناس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

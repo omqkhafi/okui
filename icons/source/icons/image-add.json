@@ -2,7 +2,21 @@
   "name": "image-add",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "add"], "ar": ["صورة", "إضافة"] },
+  "tags": {
+    "en": [
+      "image",
+      "add",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["صورة", "إضافة", "صور", "معرض", "وسائط", "جديد", "إنشاء", "زائد"]
+  },
   "base": "image",
   "modifier": "add",
   "adapted": "hugeicons",

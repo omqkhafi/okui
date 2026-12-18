@@ -2,7 +2,21 @@
   "name": "home-search",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "search"], "ar": ["الرئيسية", "منزل", "بيت", "بحث"] },
+  "tags": {
+    "en": [
+      "home",
+      "search",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "بحث", "البداية", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "home",
   "modifier": "search",
   "adapted": "hugeicons",

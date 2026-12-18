@@ -2,7 +2,10 @@
   "name": "minaret",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["minaret"], "ar": ["مئذنة"] },
+  "tags": {
+    "en": ["minaret"],
+    "ar": ["مئذنة"]
+  },
   "families": {
     "rounded": {
       "layers": [

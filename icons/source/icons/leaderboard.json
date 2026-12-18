@@ -2,7 +2,10 @@
   "name": "leaderboard",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["leaderboard"], "ar": ["لوحة المتصدرين"] },
+  "tags": {
+    "en": ["leaderboard"],
+    "ar": ["لوحة المتصدرين"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,23 @@
   "name": "check-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["check", "circle"], "ar": ["صح", "تحقق", "دائرة"] },
+  "aliases": ["tick-circle", "success", "done-circle"],
+  "tags": {
+    "en": [
+      "check",
+      "circle",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["صح", "تحقق", "دائرة", "تم", "تأكيد", "نجاح", "موافق", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

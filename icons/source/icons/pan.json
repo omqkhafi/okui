@@ -2,7 +2,10 @@
   "name": "pan",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["pan"], "ar": ["مقلاة"] },
+  "tags": {
+    "en": ["pan"],
+    "ar": ["مقلاة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

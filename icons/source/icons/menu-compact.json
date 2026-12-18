@@ -2,7 +2,10 @@
   "name": "menu-compact",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["menu", "compact"], "ar": ["قائمة", "مضغوط"] },
+  "tags": {
+    "en": ["menu", "compact", "navigation", "hamburger", "list", "bars"],
+    "ar": ["قائمة", "مضغوط", "تنقل", "خيارات"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,17 +2,22 @@
   "name": "queue",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["queue"], "ar": ["طابور"] },
+  "tags": {
+    "en": ["queue"],
+    "ar": ["طابور"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M3.25 5.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M17.25 5.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M5 7v14",

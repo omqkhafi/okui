@@ -2,7 +2,10 @@
   "name": "arrow-up-to-dot",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "up", "to", "dot"], "ar": ["سهم", "أعلى", "نقطة"] },
+  "tags": {
+    "en": ["arrow", "up", "to", "dot", "direction", "pointer", "move", "higher", "ascend", "above"],
+    "ar": ["سهم", "أعلى", "نقطة", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -10,7 +13,8 @@
           "d": "M10 4.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M12 21.5V9",
@@ -28,7 +32,8 @@
           "d": "M10 4.5A2 2 0 0 0 14 4.5A2 2 0 0 0 10 4.5Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M12 21.5L12 9",

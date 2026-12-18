@@ -2,7 +2,22 @@
   "name": "lock-alert",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "alert"], "ar": ["قفل", "تنبيه"] },
+  "tags": {
+    "en": [
+      "lock",
+      "alert",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["قفل", "تنبيه", "مقفل", "حماية", "خصوصية", "أمان", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "lock",
   "modifier": "alert",
   "adapted": "hugeicons",

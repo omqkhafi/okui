@@ -2,7 +2,10 @@
   "name": "d-pad",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["pad"], "ar": ["لوحة"] },
+  "tags": {
+    "en": ["pad"],
+    "ar": ["لوحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

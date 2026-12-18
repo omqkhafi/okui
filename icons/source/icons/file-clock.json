@@ -2,7 +2,21 @@
   "name": "file-clock",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "clock"], "ar": ["ملف", "ساعة"] },
+  "tags": {
+    "en": [
+      "file",
+      "clock",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["ملف", "ساعة", "مستند", "وثيقة", "ورقة", "صفحة", "وقت", "زمن", "موعد"]
+  },
   "base": "file",
   "modifier": "clock",
   "adapted": "hugeicons",

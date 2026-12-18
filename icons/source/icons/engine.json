@@ -2,7 +2,10 @@
   "name": "engine",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["engine"], "ar": ["محرك"] },
+  "tags": {
+    "en": ["engine"],
+    "ar": ["محرك"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

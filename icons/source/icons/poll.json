@@ -2,7 +2,10 @@
   "name": "poll",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["poll"], "ar": ["استطلاع"] },
+  "tags": {
+    "en": ["poll"],
+    "ar": ["استطلاع"]
+  },
   "families": {
     "rounded": {
       "layers": [

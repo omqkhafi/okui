@@ -2,7 +2,11 @@
   "name": "chart-pie",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["chart", "pie"], "ar": ["مخطط", "رسم بياني", "دائري"] },
+  "aliases": ["pie-chart"],
+  "tags": {
+    "en": ["chart", "pie", "graph", "analytics", "statistics", "report", "data"],
+    "ar": ["مخطط", "رسم بياني", "دائري", "إحصائيات", "تحليلات", "تقرير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

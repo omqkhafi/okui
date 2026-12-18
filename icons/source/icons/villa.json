@@ -2,7 +2,10 @@
   "name": "villa",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["villa"], "ar": ["فيلا"] },
+  "tags": {
+    "en": ["villa"],
+    "ar": ["فيلا"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -13,11 +16,13 @@
         },
         {
           "d": "M12 21L12 13L3 13L3 17C3 18.886 3 19.828 3.586 20.414C4.172 21 5.114 21 7 21L12 21Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M22 17L22 15C22 14.057 22 13.586 21.707 13.293C21.414 13 20.943 13 20 13L12 13L12 21L18 21C19.886 21 20.828 21 21.414 20.414C22 19.828 22 18.886 22 17Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 9L16 9L20 9L20 13",
@@ -51,11 +56,13 @@
         },
         {
           "d": "M12 21L12 13L3 13L3 21L12 21Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M22 13L12 13L12 21L22 21L22 13Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 9L20 9L20 13",

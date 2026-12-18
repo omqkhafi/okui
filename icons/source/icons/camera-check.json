@@ -2,7 +2,23 @@
   "name": "camera-check",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "check"], "ar": ["كاميرا", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "camera",
+      "check",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["كاميرا", "صح", "تحقق", "تصوير", "صورة", "عدسة", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "camera",
   "modifier": "check",
   "adapted": "hugeicons",

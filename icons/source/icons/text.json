@@ -2,7 +2,10 @@
   "name": "text",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text"], "ar": ["نص"] },
+  "tags": {
+    "en": ["text", "type", "font", "words", "writing"],
+    "ar": ["نص", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

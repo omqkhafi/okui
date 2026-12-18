@@ -2,7 +2,11 @@
   "name": "mail",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail"], "ar": ["بريد"] },
+  "aliases": ["email", "envelope", "inbox-mail"],
+  "tags": {
+    "en": ["mail", "email", "envelope", "letter", "inbox"],
+    "ar": ["بريد", "إيميل", "رسالة", "مظروف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

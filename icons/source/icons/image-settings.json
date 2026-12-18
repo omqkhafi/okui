@@ -2,7 +2,21 @@
   "name": "image-settings",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "settings"], "ar": ["صورة", "إعدادات"] },
+  "tags": {
+    "en": [
+      "image",
+      "settings",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["صورة", "إعدادات", "صور", "معرض", "وسائط", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "image",
   "modifier": "settings",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "bandage",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["bandage"], "ar": ["ضمادة"] },
+  "tags": {
+    "en": ["bandage"],
+    "ar": ["ضمادة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

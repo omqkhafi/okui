@@ -2,7 +2,10 @@
   "name": "anvil",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["anvil"], "ar": ["سندان"] },
+  "tags": {
+    "en": ["anvil"],
+    "ar": ["سندان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

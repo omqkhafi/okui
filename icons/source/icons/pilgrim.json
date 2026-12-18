@@ -2,7 +2,10 @@
   "name": "pilgrim",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["pilgrim"], "ar": ["حاج"] },
+  "tags": {
+    "en": ["pilgrim", "hajj", "umrah", "ihram"],
+    "ar": ["حاج", "معتمر", "حج", "عمرة", "إحرام"]
+  },
   "families": {
     "rounded": {
       "layers": [
