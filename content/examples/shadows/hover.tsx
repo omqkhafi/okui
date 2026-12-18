@@ -6,7 +6,7 @@ import {
   cardTargetClass,
 } from "@/components/okui/card";
 
-// A card that answers to the pointer: a soft one rises from md to lg, and a muted one, which has no
+// A card that answers to the pointer: a soft one washes under the pointer and stays at md, and a muted one, which has no
 // shadow, deepens its fill. Both change over --ok-dur-hover, and at once under reduced motion.
 export default function ShadowsHoverExample() {
   return (
@@ -18,7 +18,7 @@ export default function ShadowsHoverExample() {
               Soft card
             </a>
           </CardTitle>
-          <CardDescription>Rests at md, rises to lg.</CardDescription>
+          <CardDescription>Rests at md, washes on hover.</CardDescription>
         </CardHeader>
       </Card>
       <Card interactive variant="muted" size="sm">

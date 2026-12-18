@@ -121,7 +121,7 @@ The shadow scale has seven rungs (`2xs` to `2xl`), and a component uses three of
 
 The sunken and page levels have no shadow.
 
-Every rung is a contact layer, a body layer and a far layer, cast in `--shadow-ink`, which the theme takes from its own base. The other rungs, `--ok-shadow-inset` and `--ok-shadow-pressed` are part of the scale and not for a component's own use. `inset-shadow-lit` is the lit top edge of a raised surface.
+Every rung is a contact layer, a body layer and a far layer, cast in `--shadow-ink`, which the theme takes from its own base. The other four rungs (`2xs`, `xs`, `sm`, `2xl`) have the same shape and are for a project's own elements; no component wears them. There is no inset, pressed or lit shadow: a surface is told by its fill and by one rung.
 
 ## States
 
@@ -283,7 +283,7 @@ A filled radio dot or a check, at 3:1 or more against what is next to it. The ro
 
 ### 7. Dark mode: higher is lighter, and an overlay has an edge
 
-A higher level is a lighter surface (`--ok-surface-modal`, then `--ok-surface-float`). Shadows stay but are weak in the dark, so an overlay and a modal also get a 1px hairline of `--ok-edge-overlay`, clear in light. The old lit edge (`--ok-lit*`, `inset-shadow-lit*`) is not part of these rules; it goes component by component and in the cleanup of the looks.
+A higher level is a lighter surface (`--ok-surface-modal`, then `--ok-surface-float`). Shadows stay but are weak in the dark, so an overlay and a modal also get a 1px hairline of `--ok-edge-overlay`, clear in light. There is no lit edge: a raised surface is told by its fill and one rung.
 
 ```tsx
 // Do: the one token.

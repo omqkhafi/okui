@@ -34,21 +34,19 @@ import {
 
 const REASON = {
   componentVar:
-    "Sets its own component var to a raw value in a class, per size or state. The value becomes a control-bundle or --ok-<component>-* token (rules 2 and 13) when the component is reviewed.",
+    "Sets its own component var to a raw value in a class, per size or state. Moving it into the control bundle or an --ok-<component>-* token changes that component's sizing, so it waits for the component's own pass (rules 2 and 13).",
   gutterSwitch:
     "A unitless 0, 1 or 3 that switches a part of the end gutter on (the close button, the paging buttons) from a data attribute or a breakpoint. A number has no token and no unit; the lengths it multiplies are tokens.",
   categoricalHue:
     "The six categorical hues of Badge (`color`): each is the lightness and chroma of the `info` role at its own hue angle, written as a relative color. A role cannot say a hue angle, and a token for each would be a theme change of its own.",
   cssProperty:
-    "A CSS property with no Tailwind utility, written as an arbitrary property (direction, clip-path, mask-image, outline, scrollbar-width). A utility or a token replaces it where it carries a visual value.",
-  size: "A raw size, offset, ratio or grid track in a class. A token or a step of the scale replaces it when the component is reviewed (rules 1 and 2).",
+    "A CSS property with no Tailwind utility, written as an arbitrary property (direction, clip-path, mask-image, outline, scrollbar-width). It stays because nothing else can say it; where it carries a visual value it should take a token.",
+  size: "A raw size, offset, ratio or grid track that belongs to one component's layout. A token needs a decision about that layout (rules 1 and 2), so it is the component's own pass, not a swap.",
   shape:
-    "A raw radius or ring, or `inherit`. The radius tokens and rounded-inner replace it (rules 1 and 11).",
+    "A radius that follows its parent (`rounded-[inherit]`, which has no utility, or the control radius less a gap in a calc()), a 1px or 3px sliver, or the 25% halo of the ring color. The followers want `rounded-inner` once each is checked against its parent's radius (rules 1 and 11); the halo is a color-mix that no role says.",
   color:
-    "A raw color: color-mix(), a system color outside forced-colors, a gradient. A semantic role or an --ok-fill-* step replaces it (rules 1 and 4).",
-  type: "A raw font value (`font-[inherit]`). A step of the type scale replaces it (rule 12).",
-  content:
-    "`content-['']` is redundant: Tailwind 4's before: and after: variants already set an empty content. Delete the class when the component is reviewed.",
+    "A raw color: color-mix(), a system color outside forced-colors, a gradient. A role or an --ok-fill-* step would replace it, but each is a mix of two states or a fade that no step spells (rules 1 and 4).",
+  type: "`font-[inherit]` and `font-[weight:inherit]`: the part takes the font of the text around it, which no step of the type scale says (rule 12).",
 };
 
 const ALLOWED = [
@@ -157,14 +155,15 @@ const ALLOWED = [
       "components/code.tsx": 4,
     },
   ),
-  ...listed("content", REASON.content, {
-    "components/button.tsx": 1,
-    "components/input.tsx": 1,
-    "components/label.tsx": 1,
-    "components/mention-input.tsx": 1,
-    "components/rich-text-editor.tsx": 1,
-    "components/toggle.tsx": 1,
-  }),
+  ...listed(
+    "content",
+    "The text of a placeholder read from an attribute (`attr(aria-placeholder)`) and the required mark of a label (`'*' / ''`, read by no screen reader). Nothing in a class can say either.",
+    {
+      "components/label.tsx": 1,
+      "components/mention-input.tsx": 1,
+      "components/rich-text-editor.tsx": 1,
+    },
+  ),
   ...listed("size", REASON.size, {
     "components/alert.tsx": 1,
     "components/button.tsx": 1,

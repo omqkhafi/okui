@@ -315,6 +315,7 @@ describe("navigation and search", () => {
         "/docs/foundation/sounds",
         "/docs/foundation/language",
         "/docs/foundation/accessibility",
+        "/docs/changelog",
         "/docs/components",
         "/docs/components/button",
         "/docs/components/button/icon",
@@ -496,6 +497,7 @@ describe("navigation and search", () => {
         "/docs/foundation/sounds",
         "/docs/foundation/language",
         "/docs/foundation/accessibility",
+        "/docs/changelog",
         "/docs/components",
         "/docs/components/button",
       ];

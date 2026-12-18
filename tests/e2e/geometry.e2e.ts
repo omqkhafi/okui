@@ -46,7 +46,7 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   // The band of the words (see "Where text is centered" in docs/design-system.md) is within
   // `CENTER_TOLERANCE` of the middle of the box, in every script Estedad draws and in both languages.
   centered: {
-    // Figures in an Arabic line. One baseline serves a whole line, and the Arabic band is 0.1245em (1.3
+    // Why they stay: figures in an Arabic line. One baseline serves a whole line, and the Arabic band is 0.1245em (1.3
     // to 2.9px) lower than the figure band, so a Button or an Input whose label is only figures, in
     // Arabic or Persian, sits with the Arabic words around it. A control that shows nothing but
     // figures (the date, number, phone, page and color fields) takes the Latin line with `ok-figures`
@@ -1061,6 +1061,9 @@ test.describe("the reader of the middle", () => {
 // the spec until it is removed, so a list only ever shrinks. Light mode, English and Arabic.
 
 const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
+  // Why they stay: each example draws an element with its own fill or shadow inside two ancestors that
+  // have their own (layer rules 4 and 5). Fixing one is a change to the example's composition, which
+  // belongs to that component's showcase pass and not to a token cleanup.
   nesting: [
     "avatar/context-comments",
     "avatar/context-comments.ar",
@@ -1105,6 +1108,9 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "toolbar/vertical",
     "toolbar/vertical.ar",
   ],
+  // Why they stay: each example draws an element with a shadow inside a raised, overlay or modal
+  // surface (layer rule 2). Fixing one means the example or the component gives up one of the two
+  // shadows, which belongs to that component's pass.
   shadow: [
     "avatar/context-comments",
     "avatar/context-comments.ar",

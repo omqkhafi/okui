@@ -220,7 +220,6 @@ describe("Segmented", () => {
         throw new Error(`a flat control draws no ${name}`);
       }
     }
-    expect(out).not.toContain("--ok-lit");
     expect(out).not.toContain("ring-(--ok-edge)");
     expect(out).toContain("contrast-more:ring-2");
   });

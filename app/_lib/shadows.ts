@@ -10,6 +10,9 @@ import type { Locale } from "./locale";
 export const SHADOW_RUNGS = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"] as const;
 export type ShadowRung = (typeof SHADOW_RUNGS)[number];
 
+/** The three rungs a component uses, and the only ones the Shadows page shows. */
+export const PAGE_RUNGS = ["md", "lg", "xl"] as const satisfies readonly ShadowRung[];
+
 /** One layer of a shadow: `0 <y> <blur> <spread>` in px, in the ink at `alpha` percent (light mode). */
 export type ShadowLayer = {
   inset: boolean;
@@ -80,20 +83,6 @@ export function shadowLayerSources(name: string, css = foundationSource()): stri
 
 export type Pair = readonly [en: string, ar: string];
 
-/** The light a surface asks for beside its rung, as the table lists it. */
-export const LIT_TOKENS: { token: string; className: string; layers: Pair }[] = [
-  {
-    token: "--ok-lit",
-    className: "inset-shadow-lit",
-    layers: ["inset, soft light along the top edge only", "ضوء داخلي ناعم على الحافة العليا وحدها"],
-  },
-  {
-    token: "--ok-lit-bordered",
-    className: "inset-shadow-lit-bordered",
-    layers: ["the same light, quieter, inside a border", "الضوء نفسه، أخفت، داخل الحد"],
-  },
-];
-
 export type ShadowUse = {
   /** The component's slug: its file in components/okui and its page. */
   component: string;
@@ -113,33 +102,6 @@ export const SHADOW_LEVELS: {
   use: Pair;
   uses: ShadowUse[];
 }[] = [
-  {
-    rung: "2xs",
-    name: ["Hairline", "شعرة"],
-    use: [
-      "A seam under a thing that is almost flat, such as a sticky bar over the page. No component needs it yet.",
-      "خيط تحت شيء شبه مسطّح، كشريط ملصق فوق الصفحة. لا يحتاجه أي مكوّن بعد.",
-    ],
-    uses: [],
-  },
-  {
-    rung: "xs",
-    name: ["Resting", "ساكن"],
-    use: [
-      "Something small that sits on the page and is a little above it: a small round button. No component needs it yet.",
-      "شيء صغير يستقر على الصفحة وفوقها قليلًا: زر دائري صغير. لا يحتاجه أي مكوّن بعد.",
-    ],
-    uses: [],
-  },
-  {
-    rung: "sm",
-    name: ["Raised", "مرتفع"],
-    use: [
-      "A small thing that floats, or a resting thing that answers a hover. No component needs it yet.",
-      "شيء صغير يطفو، أو شيء ساكن يستجيب لتمرير المؤشر. لا يحتاجه أي مكوّن بعد.",
-    ],
-    uses: [],
-  },
   {
     rung: "md",
     name: ["Popup", "منبثق"],
@@ -193,15 +155,6 @@ export const SHADOW_LEVELS: {
       { component: "drawer", part: ["The drawer", "الدرج"], className: "shadow-xl" },
     ],
   },
-  {
-    rung: "2xl",
-    name: ["Lifted", "مرفوع"],
-    use: [
-      "A thing in the hand: an item that has been picked up to be dragged, or a floating palette. No component needs it yet.",
-      "شيء في اليد: عنصر التُقط ليُسحب، أو لوحة عائمة. لا يحتاجه أي مكوّن بعد.",
-    ],
-    uses: [],
-  },
 ];
 
 /** The words of the Shadows page's live parts. */
@@ -220,12 +173,11 @@ export const SHADOW_PAGE = {
     copyToken: "Copy the token",
     copyClass: "Copy the class",
     card: "Card",
-    layerNames: ["Contact", "Body", "Far", "Light"],
+    layerNames: ["Contact", "Body", "Far"],
     layerNotes: [
       "Small and sharp, where the thing meets the surface.",
       "Softer and a little lower: the shadow you see.",
       "Wide and faint, pulled in so it never spreads to the sides.",
-      "Light along the top edge. A surface asks for it.",
     ],
     anatomyRegion: "One shadow, built layer by layer",
     anatomyStep: (count: number) => (count === 1 ? "1 layer" : `${count} layers`),
@@ -247,12 +199,11 @@ export const SHADOW_PAGE = {
     copyToken: "انسخ الرمز",
     copyClass: "انسخ الصنف",
     card: "بطاقة",
-    layerNames: ["التماس", "الجسم", "البعيد", "الضوء"],
+    layerNames: ["التماس", "الجسم", "البعيد"],
     layerNotes: [
       "صغير وحاد، حيث يلتقي الشيء بالسطح.",
       "أنعم وأخفض قليلًا: الظل الذي تراه.",
       "واسع وخافت، ومشدود إلى الداخل كي لا يمتد إلى الجانبين.",
-      "ضوء على الحافة العليا. يطلبه السطح نفسه.",
     ],
     anatomyRegion: "ظلّ واحد، يُبنى طبقة طبقة",
     anatomyStep: (count: number) =>
