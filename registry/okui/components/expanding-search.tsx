@@ -23,7 +23,7 @@ import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
-import { fieldLook, LIT_EDGE, POPUP_LOOK } from "@/lib/okui/look-maps";
+import { fieldLook, POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { controlSize, GROUP_SURFACE, type ControlSize, fieldFocus } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
@@ -426,7 +426,7 @@ function ExpandingSearch({
   inputRef,
 }: ExpandingSearchProps) {
   const messages = useMessages();
-  const { variant, focusRing, depth } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const reduced = useReducedMotion();
   const label = ownLabel ?? messages.search;
   const placeholder = ownPlaceholder ?? label;
@@ -800,7 +800,7 @@ function ExpandingSearch({
                       anchor={box}
                       align="start"
                       sideOffset={6}
-                      className={cn(POPUP, POPUP_LOOK[variant], depth && LIT_EDGE[variant])}
+                      className={cn(POPUP, POPUP_LOOK[variant])}
                       data-variant={variant}
                       aria-label={messages.expandingSearchResults}
                     >

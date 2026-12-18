@@ -46,18 +46,18 @@ describe("the look cookie", () => {
     expect(splitLookSlug(["docs", "~soft-1"])).toEqual({ look: null, slug: ["docs", "~soft-1"] });
   });
 
-  test("the depth is a third part, only when it is not the variant's own", () => {
-    expect(lookCookie("bare", false, true)).toContain("ok-look=bare.0.1;");
-    expect(lookCookie("soft", true, true)).toContain("ok-look=soft.1.1;");
-    expect(lookCookie("soft", false, false)).toContain("max-age=0");
-    expect(parseLookCode("bare.0.1")).toBe("bare.0.1");
-    // One look has one code, so the same page is not drawn twice.
+  test("a code is the variant and the ring, and has no third part", () => {
+    expect(lookCookie("bare", false)).toContain("ok-look=bare.0;");
+    expect(lookCookie("soft", true)).toContain("ok-look=soft.1;");
+    expect(lookCookie("soft", false)).toContain("max-age=0");
+    // The third part a depth once wrote is no look any more.
+    expect(parseLookCode("bare.0.1")).toBeNull();
     expect(parseLookCode("bare.0.0")).toBeNull();
     expect(parseLookCode("soft.1.0")).toBeNull();
-    expect(lookSegment("bare.0.1")).toBe("~bare-0-1");
+    expect(lookSegment("bare.0")).toBe("~bare-0");
     expect(splitLookSlug(["~bare-0-1", "docs"])).toEqual({
-      look: "bare.0.1",
-      slug: ["docs"],
+      look: null,
+      slug: ["~bare-0-1", "docs"],
     });
   });
 

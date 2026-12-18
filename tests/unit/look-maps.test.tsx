@@ -7,8 +7,6 @@
 // before the maps moved into one module, and it must not change with them: if a snapshot differs,
 // the refactor is wrong, not the snapshot.
 //
-// The depth is recorded too: left to the look (only `soft` has it), forced on and forced off.
-//
 // Popups are drawn open where a component can start open (`defaultOpen`): Select, Menu, Drawer,
 // Popover, Dialog, Command dialog, Date picker, Color picker. Five lists open only on a pointer or a
 // key, which a server render does not have, so they are not here: the suggestions of an Input, the
@@ -73,7 +71,6 @@ import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 
 const LOOKS = ["outline", "soft", "bare"] as const;
-const DEPTHS = { default: undefined, raised: true, flat: false } as const;
 const FIELD_SIZES = ["xs", "sm", "default", "lg", "xl", "2xl"] as const;
 const THREE = ["sm", "default", "lg"] as const;
 
@@ -127,22 +124,16 @@ function recordOf(sample: Sample, html: string) {
 
 const html = (element: ReactElement) => renderToStaticMarkup(element);
 
-/** One case in the three looks, each with the depth left to the look, forced on and forced off. */
+/** One case in the three looks. */
 function recordCase(sample: Sample) {
   const out: Record<string, unknown> = {};
   for (const look of LOOKS) {
-    for (const [depthName, depth] of Object.entries(DEPTHS)) {
-      const markup = html(
-        <MessagesProvider lang="en">
-          <FieldLookProvider variant={look} depth={depth}>
-            {sample.render()}
-          </FieldLookProvider>
-        </MessagesProvider>,
-      );
-      const record = recordOf(sample, markup);
-      // The box and the popup are written out once per look; the other depths keep only the hash.
-      out[`${look}/${depthName}`] = depthName === "default" ? record : { hash: record.hash };
-    }
+    const markup = html(
+      <MessagesProvider lang="en">
+        <FieldLookProvider variant={look}>{sample.render()}</FieldLookProvider>
+      </MessagesProvider>,
+    );
+    out[look] = recordOf(sample, markup);
   }
   return out;
 }
@@ -442,7 +433,7 @@ add("empty state", {
   ),
 });
 
-describe("every look map renders the same classes in each look, size and depth", () => {
+describe("every look map renders the same classes in each look and size", () => {
   for (const [name, sample] of Object.entries(CASES)) {
     test(name, () => {
       expect(recordCase(sample)).toMatchSnapshot();

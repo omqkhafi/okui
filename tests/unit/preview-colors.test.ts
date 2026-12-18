@@ -90,7 +90,6 @@ test("a preset keeps the look, and neither the color mode nor the direction", ()
     "accent",
     "base",
     "color",
-    "depth",
     "radius",
     "ring",
     "shape",

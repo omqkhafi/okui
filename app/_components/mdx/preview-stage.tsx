@@ -260,11 +260,7 @@ export function PreviewStage({
           <LoadingLine locale={locale} subject={subject} />
           <div ref={canvasRef} data-testid="preview" {...canvas}>
             <Fragment key={run}>
-              <FieldLookProvider
-                variant={settings.variant}
-                focusRing={settings.ring}
-                depth={settings.depth ?? undefined}
-              >
+              <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
                 {preview}
               </FieldLookProvider>
             </Fragment>
@@ -323,11 +319,7 @@ export function PreviewStage({
           {full ? (
             <div {...canvas} className={`${canvas.className} stage-canvas-full`}>
               <Fragment key={fullRun}>
-                <FieldLookProvider
-                  variant={settings.variant}
-                  focusRing={settings.ring}
-                  depth={settings.depth ?? undefined}
-                >
+                <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
                   {preview}
                 </FieldLookProvider>
               </Fragment>

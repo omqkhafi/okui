@@ -135,7 +135,6 @@ export const INIT_CHOICE: PresetChoice = {
   radius: "max",
   variant: "soft",
   ring: true,
-  depth: null,
   theme: null,
   dir: null,
   base: "taupe",

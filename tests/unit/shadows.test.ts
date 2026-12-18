@@ -17,7 +17,7 @@ import {
   type ShadowLayer,
 } from "../../app/_lib/shadows";
 import { DEFAULT_CHOICE, baseItem, generateTheme } from "../../app/_lib/theme-gen";
-import { SURFACE_DEPTH, SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
+import { SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
 import { declarations, findRule } from "../../scripts/css";
 import { foundationTheme } from "../../scripts/registry-sync";
 import { readStyle } from "./helpers/files";
@@ -273,12 +273,10 @@ describe("the light on a surface", () => {
     }
   });
 
-  test("a soft surface has no border or ring; its depth is a shadow and the light", () => {
+  test("a soft surface has no border or ring; what sets it off is a shadow", () => {
     expect(SURFACE_LOOK.soft.split(" ")).toContain("border-transparent");
     expect(SURFACE_LOOK.soft).not.toMatch(/(^| )(ring|inset-ring)/);
-    expect(SURFACE_DEPTH.soft.split(" ")).toEqual(["shadow-md", "inset-shadow-lit"]);
-    expect(SURFACE_DEPTH.outline).toContain("inset-shadow-lit-bordered");
-    expect(SURFACE_DEPTH.bare).toBe("");
+    expect(SURFACE_LOOK.soft.split(" ")).toContain("shadow-md");
   });
 
   test("only the soft surface carries a shadow of its own, and no look carries a lit edge", () => {
@@ -371,11 +369,9 @@ describe("the components", () => {
         expect({
           rung: level.rung,
           use: use.component,
-          // A part with no border takes its `xs` from the shared depth of a control.
           ok:
             source.includes(use.className) ||
-            (/CONTROL_DEPTH|BOX_DEPTH|SURFACE_DEPTH|SURFACE_LOOK/.test(source) &&
-              lookMaps.includes(use.className)) ||
+            (/SURFACE_LOOK/.test(source) && lookMaps.includes(use.className)) ||
             // A popup takes its look from the shared maps, which write the class out.
             (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)) ||
             // An open list is the overlay surface of lib/control.ts.
@@ -407,10 +403,9 @@ describe("the components", () => {
     expect(rank("tooltip")).toBe(rank("toast"));
   });
 
-  test("a soft surface takes a deeper shadow than an outline one, and bare takes none", () => {
-    const rank = (classes: string) =>
-      SHADOW_RUNGS.indexOf(/shadow-(\w+)/.exec(classes)![1] as (typeof SHADOW_RUNGS)[number]);
-    expect(rank(SURFACE_DEPTH.soft)).toBeGreaterThan(rank(SURFACE_DEPTH.outline));
+  test("a soft surface takes a shadow, an outline one takes none, and bare takes none", () => {
+    expect(SURFACE_LOOK.soft).toContain("shadow-md");
+    expect(SURFACE_LOOK.outline).not.toMatch(/shadow-/);
     expect(SURFACE_LOOK.bare).toContain("shadow-none");
     expect(SURFACE_LOOK.soft).toContain("border-transparent");
   });

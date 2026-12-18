@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // A page has a base look (`FieldLookProvider`), and any one component may take its own. Everything
-// an instance draws (rest, focus mark, depth, and the popup it opens) comes from the look it
+// an instance draws (rest, focus mark, and the popup it opens) comes from the look it
 // resolves for itself: its own prop, then the nearest provider, then the default. No rule reads the
 // look of an ancestor.
 import { describe, expect, test } from "bun:test";
@@ -40,7 +40,7 @@ describe("a field with its own variant inside a page look", () => {
   test("the resting fill and the focus mark are each its own, and a field is flat", () => {
     const soft = inSoft(<Input aria-label="x" />);
     const bare = inSoft(<Input aria-label="x" variant="bare" />);
-    // A field is flat in every look: depth goes to what is raised (see the Button below).
+    // A field is flat in every look (see the Button below).
     expect(soft).not.toMatch(/(^|[ "])(inset-)?shadow-(xs|sm|md|lg|lit)/);
     // The mark of a soft field is a ring off its surface. A bare one has none: the caret alone, until
     // it is given `focusLine`, a line under the text.
@@ -65,7 +65,7 @@ describe("a Button is drawn in one style, whatever the page look is", () => {
     }
   });
 
-  test("none has depth, and all show the same focus mark", () => {
+  test("none has a shadow, and all show the same focus mark", () => {
     for (const variant of ["default", "secondary", "ghost"] as const) {
       expect(html(button(variant))).not.toMatch(/(^|[ "])(inset-)?shadow-(xs|sm|md|lg|lit|raised)/);
       expect(html(button(variant))).toContain(CONTROL_FOCUS.soft);
@@ -106,11 +106,7 @@ describe("what an instance opens follows its own look", () => {
     );
     for (const element of [popover, dialog]) {
       const bare = html(<FieldLookProvider variant="bare">{element}</FieldLookProvider>);
-      const outline = html(
-        <FieldLookProvider variant="outline" depth>
-          {element}
-        </FieldLookProvider>,
-      );
+      const outline = html(<FieldLookProvider variant="outline">{element}</FieldLookProvider>);
       expect(classes(bare)).toEqual(classes(html(element)));
       expect(classes(outline)).toEqual(classes(html(element)));
     }
@@ -126,7 +122,7 @@ describe("no rule reads a look from an ancestor", () => {
   );
 
   test("the shipped source has no selector on the look of a page", () => {
-    // The docs site marks its own page (`data-look-variant`, `data-look-depth`); shipped code never
+    // The docs site marks its own page (`data-look-variant`); shipped code never
     // reads those, nor a look-named class on an ancestor.
     const leaks = files.filter((file) =>
       /data-look-(variant|depth|ring)|\[data-look=|:has\(\[data-look|group-data-\[look/.test(

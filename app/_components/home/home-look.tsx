@@ -8,7 +8,6 @@ import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 import {
   DEFAULT_RADIUS,
   RADIUS_REM,
-  depthAttr,
   hasCustomColors,
   usePreviewSettings,
 } from "../../_lib/preview-settings";
@@ -26,18 +25,13 @@ export function HomeLook({ children }: { children: ReactNode }) {
       data-ok-shape={settings.shape}
       data-ok-colors={hasCustomColors(settings) ? "" : undefined}
       data-look-variant={settings.variant}
-      data-look-depth={depthAttr(settings.variant, settings.depth)}
       style={
         settings.radius === DEFAULT_RADIUS
           ? undefined
           : ({ "--ok-radius": `${RADIUS_REM[settings.radius]}rem` } as CSSProperties)
       }
     >
-      <FieldLookProvider
-        variant={settings.variant}
-        focusRing={settings.ring}
-        depth={settings.depth ?? undefined}
-      >
+      <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
         {children}
       </FieldLookProvider>
     </div>

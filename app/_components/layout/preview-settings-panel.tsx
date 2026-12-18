@@ -23,7 +23,6 @@ import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { ColorWheelIcon } from "@/lib/okui/icons/color-wheel";
 import { FocusIcon } from "@/lib/okui/icons/focus";
-import { LayersIcon } from "@/lib/okui/icons/layers";
 import { LayoutDashboardIcon } from "@/lib/okui/icons/layout-dashboard";
 import { MonitorIcon } from "@/lib/okui/icons/monitor";
 import { MoonIcon } from "@/lib/okui/icons/moon";
@@ -59,7 +58,6 @@ import {
   type PreviewAccent,
   type PreviewBase,
   type Shape,
-  depthOf,
 } from "../../_lib/preview-settings";
 
 import { encodePreset } from "../../_lib/preset-code";
@@ -138,12 +136,11 @@ function Cards<T extends string>({
 const shapeGlyph = (shape: Shape) => (
   <i className="glyph-shape" data-shape={shape} aria-hidden="true" />
 );
-const fieldGlyph = (variant: FieldVariant, ring = false, depth = false) => (
+const fieldGlyph = (variant: FieldVariant, ring = false) => (
   <i
     className="glyph-field"
     data-variant={variant}
     data-ring={ring || undefined}
-    data-depth={depth || undefined}
     aria-hidden="true"
   />
 );
@@ -290,23 +287,6 @@ export default function PreviewSettingsPanel({
             </span>
           ))}
         </p>
-
-        <Cards<"on" | "off">
-          legend={m.depth}
-          icon={LayersIcon}
-          name="settings-depth"
-          value={depthOf(settings.variant, settings.depth) ? "on" : "off"}
-          // The variant's own depth is not stored, so it keeps following the variant.
-          onChange={(value) =>
-            setPreviewSettings({
-              depth: (value === "on") === depthOf(settings.variant, null) ? null : value === "on",
-            })
-          }
-          options={[
-            { value: "off", label: m.depthOff, glyph: fieldGlyph("soft") },
-            { value: "on", label: m.depthOn, glyph: fieldGlyph("soft", false, true) },
-          ]}
-        />
 
         <Cards<Shape>
           legend={m.shape}

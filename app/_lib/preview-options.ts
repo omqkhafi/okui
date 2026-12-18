@@ -4,7 +4,6 @@
 // Relative, not `@/lib/okui/...`: proxy.ts reaches this file, and the install harness builds that
 // proxy.ts inside a host project, where `@` points at the host and not at the registry.
 import { DEFAULT_LOOK } from "../../registry/okui/lib/look";
-import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 
 /** The localStorage key of the settings. */
 export const PREVIEW_KEY = "ok-preview-settings";
@@ -30,10 +29,3 @@ export const DEFAULT_LOOK_NAMES = {
   variant: DEFAULT_LOOK.variant as "soft" | "bare",
   base: "neutral",
 } as const;
-
-/** Whether a look has depth: the reader's choice, else the variant's own (only `soft` has it). */
-export const depthOf = (variant: string, depth: boolean | null) => depth ?? hasOwnDepth(variant);
-
-/** `data-look-depth` for the site's own surfaces: set where they are raised. Bare has no box. */
-export const depthAttr = (variant: string, depth: boolean | null) =>
-  depthOf(variant, depth) && variant !== "bare" ? "" : undefined;

@@ -32,7 +32,7 @@ The four cards are one shadow, `md`, with a layer added each time. The first thr
 
 ## Light and dark {/* #modes */}
 
-On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale does two things. It makes every shadow stronger on a dark page, 2.4 times, and it offers the light: with [depth](#depth) on, the light along the top edge of a raised surface lifts it there. Without it, a surface that floats is told apart by its fill, white on a light page and a step above the card on a dark one.
+On a dark page a shadow is hard to see: the surface under it is already nearly black. Making it blacker does nothing, so the scale makes every shadow stronger on a dark page, 2.4 times. A surface that floats is also told apart by its fill, white on a light page and a step above the card on a dark one.
 
 ## The light on the surface {/* #light */}
 
@@ -44,30 +44,6 @@ It is not part of a rung. A surface asks for it, on itself, so it never reaches 
 - `inset-shadow-lit-bordered` for one that has its own border. The border already draws the edge, so the light is quieter.
 
 <ComponentPreview name="shadows/light" />
-
-## Depth {/* #depth */}
-
-The style is flat, so nothing has depth until you ask for it. A card, a menu or a toast still casts its own shadow, which is how it stands without an edge. Depth adds the light on top of that: to the lists that open from fields, to a calendar and a chart panel, and to the icon box of an Empty state.
-
-`depth` works like `variant` and `focusRing`: on a `FieldLookProvider` for a part of the page, or in `lib/okui/look.ts` for the whole project. On this site it is the Depth choice of Preview settings, and a preset carries it. The difference is small on a light page and shows best on a dark one.
-
-```tsx title="components/panel.tsx"
-<FieldLookProvider depth>
-  <Calendar />
-</FieldLookProvider>
-```
-
-```ts title="lib/okui/look.ts"
-export const DEFAULT_LOOK: Required<FieldLook> & { depth?: boolean } = {
-  variant: "soft",
-  focusRing: false,
-  depth: true,
-};
-```
-
-<ComponentPreview name="shadows/depth" />
-
-Buttons, Toggles, text fields and table rows stay flat with depth on. A raised look says that a thing sits above the page, and these are on it.
 
 <ShadowScale />
 
@@ -187,7 +163,7 @@ After Foundation is installed, `shadow-xs` to `shadow-2xl` are the scale on this
 
 ### Why is there no shadow on my dark page? {/* #faq-2 */}
 
-A `bare` surface has none. A `soft` one has it, but it is faint, and that is what a dark page does to a shadow. Turn `depth` on: the light of `inset-shadow-lit` lifts the surface there. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
+A `bare` surface has none. A `soft` one has it, but it is faint, and that is what a dark page does to a shadow. If a surface seems flat, check that it has the `dark` class on it or above it, since the scale reads the mode from it.
 
 ### How do I make a shadow lighter or heavier for my whole project? {/* #faq-3 */}
 

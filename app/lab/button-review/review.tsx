@@ -226,7 +226,7 @@ export function Review({ sections }: { sections: Section[] }) {
           <header className="flex flex-col gap-4">
             <h1 className="text-2xl font-semibold">{words.title}</h1>
             {/* The settings of the page, apart from the buttons under review. */}
-            <FieldLookProvider variant="soft" depth={false}>
+            <FieldLookProvider variant="soft">
               <div className="flex flex-col gap-4 rounded-(--ok-radius-surface) bg-card p-4">
                 <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
                   <Setting

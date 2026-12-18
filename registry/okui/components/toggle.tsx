@@ -58,7 +58,7 @@ function sized(size: keyof typeof SHAPE) {
   return [SHAPE[size], height, px, gap, icon, text, "has-[>svg:only-child]:px-0", HIT].join(" ");
 }
 
-// UI SDK marks a pressed toggle with `data-pressed`. The style is flat: no edge and no depth, so
+// UI SDK marks a pressed toggle with `data-pressed`. The style is flat: no edge and no shadow, so
 // on and off differ in two ways at once: off is quiet ink, on is full ink on a fill (the primary
 // color for solid). Every fill is a wash of the text color, so the steps (hover, on, on under the
 // pointer) hold on the page, a card and a card's footer. Someone who asks for more contrast, or

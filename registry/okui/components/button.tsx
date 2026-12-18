@@ -110,7 +110,7 @@ function square(size: ControlSize, hit: string) {
   return [height, SQUARE[size], gap, icon, text, TOKENS[size], hit].join(" ");
 }
 
-// Button is flat in every variant: no border, no shadow, no depth. A fill tells the variants apart,
+// Button is flat in every variant: no border and no shadow. A fill tells the variants apart,
 // hover washes it, a press deepens the wash and scales it, and focus is the same outline on all.
 
 const buttonVariants = cva(
