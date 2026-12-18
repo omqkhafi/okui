@@ -7,12 +7,10 @@ import type { CSSProperties, ReactNode } from "react";
 import { getPageByPath } from "../../_lib/content";
 import { localePath, type Locale } from "../../_lib/locale";
 import {
-  LIT_TOKENS,
   SHADOW_LEVELS,
   SHADOW_PAGE,
-  SHADOW_RUNGS,
+  PAGE_RUNGS,
   layerSummary,
-  parseLayer,
   shadowLayerSources,
   shadowLayers,
   type ShadowRung,
@@ -86,12 +84,12 @@ export function ShadowScale({ locale }: { locale: Locale }) {
   return (
     <Panels locale={locale} region={t.region}>
       <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-        {SHADOW_RUNGS.map((rung) => {
+        {PAGE_RUNGS.map((rung) => {
           const level = SHADOW_LEVELS.find((entry) => entry.rung === rung)!;
           return (
             <div
               key={rung}
-              className={`${RUNG_CLASS[rung]} inset-shadow-lit flex h-24 flex-col justify-between rounded-xl bg-card p-3 text-card-foreground`}
+              className={`${RUNG_CLASS[rung]} flex h-24 flex-col justify-between rounded-xl bg-card p-3 text-card-foreground`}
             >
               <code dir="ltr" className="text-xs font-medium">
                 {RUNG_CLASS[rung]}
@@ -108,8 +106,7 @@ export function ShadowScale({ locale }: { locale: Locale }) {
 /** One shadow, added a layer at a time, so each layer can be seen on its own. */
 export function ShadowLayers({ locale }: { locale: Locale }) {
   const t = SHADOW_PAGE[locale];
-  // The three layers of the rung, then the light a surface adds beside them.
-  const layers = [...shadowLayerSources("md"), "var(--ok-lit)"];
+  const layers = shadowLayerSources("md");
   return (
     <Panels locale={locale} region={t.anatomyRegion}>
       <ol className="m-0 grid list-none grid-cols-2 gap-x-5 gap-y-7 p-0">
@@ -146,8 +143,7 @@ function Layers({ rung }: { rung: ShadowRung }) {
 export function ShadowTokens({ locale }: { locale: Locale }) {
   const t = SHADOW_PAGE[locale];
   const labels = { done: t.copied, failed: t.copyFailed };
-  const index = locale === "ar" ? 1 : 0;
-  const rows = [...SHADOW_RUNGS, "inset", "pressed"] as const;
+  const rows = PAGE_RUNGS;
   return (
     <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border">
       <table className="w-full border-collapse text-sm">
@@ -180,42 +176,7 @@ export function ShadowTokens({ locale }: { locale: Locale }) {
                 </span>
               </td>
               <td className="hidden px-4 py-3 md:table-cell">
-                {name === "inset" || name === "pressed" ? (
-                  <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
-                    {shadowLayerSources(name)
-                      .filter((layer) => !layer.startsWith("0 0 0 0"))
-                      .map((layer, index) => (
-                        <li key={index} dir="ltr" className="text-xs text-muted-foreground">
-                          <code>{layerSummary(parseLayer(layer))}</code>
-                        </li>
-                      ))}
-                  </ul>
-                ) : (
-                  <Layers rung={name} />
-                )}
-              </td>
-            </tr>
-          ))}
-          {LIT_TOKENS.map((lit) => (
-            <tr key={lit.token} className="border-t border-border align-top">
-              <th scope="row" className="px-4 py-3 text-start font-normal">
-                <span className="flex items-center gap-1">
-                  <code dir="ltr" className="text-xs">
-                    {lit.token}
-                  </code>
-                  <CopyButton text={`var(${lit.token})`} label={t.copyToken} {...labels} />
-                </span>
-              </th>
-              <td className="px-4 py-3">
-                <span className="flex items-center gap-1">
-                  <code dir="ltr" className="text-xs">
-                    {lit.className}
-                  </code>
-                  <CopyButton text={lit.className} label={t.copyClass} {...labels} />
-                </span>
-              </td>
-              <td className="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell">
-                {lit.layers[index]}
+                <Layers rung={name} />
               </td>
             </tr>
           ))}

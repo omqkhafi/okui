@@ -35,19 +35,15 @@ import {
 
 const REASON = {
   zIndex:
-    "A raw z-index in a class. An --ok-z-* layer replaces it when the component is reviewed (rule 10).",
+    "A z-index local to one component's own stack: a focused part raised over its neighbours in a group, a layer of a composite control, the tiers of Float Button. --ok-z-raised is 1 where these write 10, so a swap means re-checking every stack in the file, not a find and replace (rule 10).",
   opacity:
-    "opacity-40 or opacity-60 for a disabled, pending or dimmed state. --ok-disabled-opacity replaces it (rule 8).",
-  radius:
-    "Tailwind's rounded, rounded-sm, -md or -lg, or one side of them. The control or surface radius, or rounded-inner, replaces it (rule 11).",
+    "opacity-60 on a busy trigger (`aria-busy`). It is not a disabled state, so --ok-disabled-opacity (0.5) would say something else; the busy state needs a token of its own (rule 8).",
   shadow:
-    "A shadow outside the three rungs (md raised, lg floating, xl modal). It moves to a rung or goes when the component is reviewed (rule 6).",
+    "A shadow that is not a rung and is not meant to be one: an inset line without blur (the focus line of a bare field, `focusLine`), whose width and color are the mark itself.",
   textSize:
-    "A raw font size in a class. A step of the type scale replaces it when the component is reviewed (rule 12).",
+    "A raw font size in a class: `text-[length:inherit]` in Attachment and Inline edit, `0.9em` and `0.75em` in the Rich text editor's code and footnotes. The type scale has no step relative to the line around the text (rule 12).",
   leading:
-    "A raw line height in a class. The leading of the type step replaces it, with ok-text for Arabic (rule 12).",
-  controlHeight:
-    "h-6 to h-12 written by hand. A control takes its height from the bundle of its size; a part that is not a control takes a token (rules 2 and 3).",
+    "`leading-[inherit]` in Inline edit: the text takes the line height of the line it replaces, so the line never jumps when editing starts. It goes with its `text-[length:inherit]` (rule 12).",
 };
 
 const ALLOWED = [
@@ -77,10 +73,18 @@ const ALLOWED = [
     },
   ),
   ...listed("shadow", REASON.shadow, {
-    "components/color-picker.tsx": 1,
-    "components/slide-button.tsx": 1,
     "lib/control.ts": 8,
   }),
+  ...listed(
+    "shadow",
+    "The edge of a swatch, `0 0 0 1px` and a hairline in black, which has to show on any color a person picks; no rung and no role does that (named in tests/unit/shadows.test.ts).",
+    { "components/color-picker.tsx": 1 },
+  ),
+  ...listed(
+    "shadow",
+    "`shadow-sm` on the handle of the secondary variant, which is a card-colored fill on a wash of its own color. A flat control has no shadow, so the handle needs a fill step that reads on its trail: a redesign of the variant, not a token swap.",
+    { "components/slide-button.tsx": 1 },
+  ),
   ...listed("z-index", REASON.zIndex, {
     "components/button.tsx": 2,
     "components/date-picker.tsx": 2,
@@ -91,7 +95,6 @@ const ALLOWED = [
     "components/toggle.tsx": 1,
     "components/toolbar.tsx": 1,
   }),
-  ...listed("control-height", REASON.controlHeight, {}),
   ...listed(
     "ease",
     "The stepped thumb's bar overshoots on a press and settles back, a back-out curve (`cubic-bezier(0.34,1.56,0.64,1)`) that none of the three curves has: --ok-ease-out never passes its end value.",

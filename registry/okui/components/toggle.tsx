@@ -72,7 +72,7 @@ const toggleVariants = cva(
     "not-data-pressed:text-muted-foreground not-data-pressed:hover:text-foreground not-data-pressed:focus-visible:text-foreground",
     "transition-[transform,background-color,color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-    "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
+    "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full",
     "contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground",
     "forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight]",
     CONTROL_FOCUS,

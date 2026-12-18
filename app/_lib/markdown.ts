@@ -21,14 +21,7 @@ import { TAILWIND_STEPS, paletteScale, type PaletteGroup } from "./palettes";
 import { toOklchString } from "./color";
 import { DEFAULT_CHOICE, generateTheme } from "./theme-gen";
 import { SOUND_GROUPS, SOUND_LABELS, SOUND_PAGE } from "./sound-labels";
-import {
-  LIT_TOKENS,
-  SHADOW_LEVELS,
-  SHADOW_PAGE,
-  SHADOW_RUNGS,
-  layerSummary,
-  shadowLayers,
-} from "./shadows";
+import { SHADOW_LEVELS, SHADOW_PAGE, PAGE_RUNGS, layerSummary, shadowLayers } from "./shadows";
 import { TOKEN_GROUPS } from "./theme-token-groups";
 import { MICRO_LABELS, MICRO_PAGE, MICRO_USES, MORPH_TOKENS, MORPH_USES, pick } from "./micro-page";
 import { curveLabel, foundationToken } from "./micro-tokens";
@@ -282,17 +275,12 @@ function replacement(node: MdxJsxFlowElement, page: Page): RootContent[] {
       return [
         table([
           [t.token, t.class, t.layers],
-          ...SHADOW_RUNGS.map((rung) => [
+          ...PAGE_RUNGS.map((rung) => [
             `--ok-shadow-${rung}`,
             `shadow-${rung}`,
             shadowLayers(rung)
               .map((layer) => layerSummary(layer))
               .join("; "),
-          ]),
-          ...LIT_TOKENS.map((lit) => [
-            lit.token,
-            lit.className,
-            lit.layers[locale === "ar" ? 1 : 0],
           ]),
         ]),
       ];

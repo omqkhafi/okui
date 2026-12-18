@@ -106,6 +106,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs": BookIcon,
   "/docs/installation": DownloadIcon,
   "/docs/foundation": LayersIcon,
+  "/docs/changelog": ClockIcon,
 
   "/docs/components": LayoutDashboardIcon,
   // Actions

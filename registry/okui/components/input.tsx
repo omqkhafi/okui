@@ -1128,7 +1128,7 @@ function InputClear({
       aria-label={label ?? messages.clear}
       className={cn(
         "ok-press ok-focus-ring ok-hover relative order-1 me-1 inline-flex size-(--ok-control-xs) shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground",
-        "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs) pointer-coarse:after:content-['']",
+        "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)",
         className,
       )}
       onPointerDown={(event) => {

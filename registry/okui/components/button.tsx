@@ -126,7 +126,7 @@ const buttonVariants = cva(
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "[--ok-spinner-size:var(--ok-button-icon)]",
     // Touch: an invisible layer grows the hit area; each size sets its minimum below.
-    "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
+    "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full",
   ],
   {
     variants: {

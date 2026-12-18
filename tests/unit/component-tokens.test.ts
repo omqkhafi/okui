@@ -42,36 +42,20 @@ const COMPONENTS = `
   .split(/\s+/);
 
 const SHORT =
-  "A short or part name for the component's own token (ab for announcement-bar, tl for timeline). It becomes --ok-<component>-* when the component is reviewed (rule 13).";
+  "A short or part name for the component's own token (bar, fill, hold). Renaming it to --ok-<component>-* renames a token that the component's API table documents, so it goes with that component's docs and tests, not with a sweep.";
 const SHARED =
-  "A name several components set (edge, mark-share, popup-duration, draw-length, radius-self, i). It is a token of the system, so it moves to foundation.css when the components are reviewed (rule 13).";
+  "A name several components set (edge, mark-share, popup-duration, draw-length, radius-self, i). It is a token of the system, but each component sets it to its own value per size or state, so it needs a design of the shared token before it can move to foundation.css (rule 13).";
 
 const ALLOWED: Allowed[] = [
   ...listed("bar", SHORT, {
     "components/toolbar.tsx": 3,
   }),
-  ...listed("car", SHORT, {}),
-  ...listed("chip", SHORT, {}),
-  ...listed("cp", SHORT, {}),
-  ...listed("cropper", SHORT, {}),
-  ...listed("fade", SHORT, {}),
   ...listed("fill", SHORT, {
     "components/confirm-button.tsx": 1,
   }),
-  ...listed("gantt", SHORT, {}),
   ...listed("hold", SHORT, {
     "components/hold-button.tsx": 1,
   }),
-  ...listed("inactive", SHORT, {}),
-  ...listed("ink", SHORT, {}),
-  ...listed("panel", SHORT, {}),
-  ...listed("ring", SHORT, {}),
-  ...listed("row", SHORT, {}),
-  ...listed("scale", SHORT, {}),
-  ...listed("scrollbar", SHORT, {}),
-  ...listed("signature", SHORT, {}),
-  ...listed("tm", SHORT, {}),
-  ...listed("zoom", SHORT, {}),
   ...listed("draw", SHARED, {
     "components/button.tsx": 1,
     "components/field.tsx": 1,

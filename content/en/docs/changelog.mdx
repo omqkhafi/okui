@@ -1,0 +1,65 @@
+---
+title: Changelog
+description: What changed in OKUI for the people who use it, release by release, starting with the design-system release.
+kind: doc
+group: introduction
+order: 9
+related:
+  - /docs/foundation
+  - /docs/foundation/shadows
+  - /docs/foundation/motion
+  - /docs/installation/presets
+---
+
+OKUI is v0 and has no version number yet. Nothing is kept for compatibility: when something is replaced, the old form is gone, and this page says what to change.
+
+## The design system {/* #design-system */}
+
+One flat style, one set of tokens. Every size, fill, surface, shadow and duration that a component uses is now a named token, and the components read them. If you only install components and never touch their CSS, you get the new look when you install them again. If you read OKUI's tokens in your own CSS, read Removed below first.
+
+### Tokens {/* #tokens */}
+
+- A token has one of three tiers: a primitive (a measured value), a role (`--ok-control-*`, `--ok-fill-*`, `--ok-surface-*`) and a component token (`--ok-<component>-*`). A component reads roles, never a color or a length of its own.
+- New roles: `--ok-disabled-opacity` (0.5, the one disabled look), `--ok-z-raised` to `--ok-z-toast` (the layers of the page), `--ok-space-inset-*` and `--ok-space-stack-*` (the space inside a surface and between the things stacked in it), and `--ok-radius-inner` with the `rounded-inner` class for a part set into a rounded surface.
+- A component's own tokens are named after the component. `--ok-btn-*` is `--ok-button-*`, `--ok-ab-*` is `--ok-announcement-bar-*`, `--ok-tl-*` is `--ok-timeline-*`, `--ok-seg-*` is `--ok-segmented-*`, `--table-*` is `--ok-table-*`.
+
+### Sizes {/* #sizes */}
+
+- A control has one of six sizes, `xs` to `2xl`, 24px to 48px high. A size is a bundle of tokens (`--ok-control-md`, `-px`, `-gap`, `-icon`, `-text`, `-leading`), so a Button, an Input, a Select and a Segmented of the same size are the same height.
+- Segmented now has six sizes. Badges have four, `sm` to `xl` (`--ok-badge-*`), chips six (`--ok-chip-*`), and the rows of a list, menu, tree or table three, 28, 32 and 36px (`--ok-row-*`).
+- The text in a control, a badge or a row sits in the vertical middle of its box, in Latin and in Arabic, to within half a pixel. The padding nudges that did this by hand are gone.
+
+### Type {/* #type */}
+
+- A type scale of eight steps, `2xs` (11px) to `3xl`, each with a size (`--ok-text-*`), a line height (`--ok-leading-*`) and its own Arabic line height (`--ok-leading-<step>-ar`, 1.75 for every step today, so one can be tuned alone). `text-2xs` is a class now.
+- `ok-text` puts the Arabic line height on an element and, under an Arabic language, zeroes letter spacing and text transform. `ok-step-<step>` sets a size, a line height and the Arabic one together.
+
+### Fills and surfaces {/* #fills */}
+
+- A fill is a wash of the text color, so it follows the theme and the mode: `--ok-fill-1` (5%) to `--ok-fill-4` (25%), and `--ok-fill-strong` (45%, 3:1 against its surface, for the box of a check or a radio). Variants are told apart by fill and ink, not by an edge.
+- Five surface levels, from `--ok-surface-sunken` through `-page`, `-raised` and `-float` to `-modal`. A higher level is a lighter one, in light and in dark. A floating or modal surface has a hairline, `--ok-edge-overlay`, clear in light.
+- One recipe for status (neutral, info, success, warning, destructive), soft or solid, for Badge, Alert, Announcement Bar, Marker and Meter. It is built from the roles and the fill steps, with no `color-mix()`.
+- There are no borders. Under more contrast, and in forced colors, an edge comes back (`ok-edge-contrast`).
+
+### Shadows and layers {/* #shadows */}
+
+- A component wears one of three shadows: `shadow-md` for a raised surface (a card, a calendar, a chart panel), `shadow-lg` for what floats (a menu, a popover, a tooltip, a toast) and `shadow-xl` for a modal (a dialog, a drawer). See [Shadows](/docs/foundation/shadows). The other four rungs stay in the scale, for your own elements.
+- Layer rules decide how deep a thing looks: one shadow per stack, nothing with a shadow inside a surface that has one, inside a surface depth is a fill step, and no box in a box in a box.
+
+### Motion {/* #motion */}
+
+- Five base durations, 80, 150, 200, 300 and 500 ms, and three curves (`--ok-ease-out`, `--ok-ease-in-out`, `--ok-ease-drawer`). Every transition reads a use-name that points at a base, such as `--ok-dur-hover` or `--ok-dur-modal`, and no component writes a millisecond. See [Motion principles](/docs/foundation/motion).
+- Under reduced motion every duration is 1ms. `lib/okui/motion.ts` holds the same numbers for JavaScript.
+
+### Fonts {/* #fonts */}
+
+- Estedad is an item of its own, `font-estedad`, with the metrics that center text in every script. `init` installs it, and prints the one step that copies the font files into `public/fonts`.
+- Estedad is two families of the same files, "Estedad" for Latin and "Estedad AR" for Arabic, and the `lang` of an element picks one. Content that is only figures (a date, a number, a phone number) takes `ok-figures`. `--ok-font-heading` follows the script of the text.
+
+### Removed {/* #removed */}
+
+- **The look.** A text field has two looks, `soft` (a fill with no edge, the default) and `bare` (no box), and `focusRing`. The third look and the machinery that chose between three are gone.
+- **Depth.** The `depth` prop is gone from every component, and with it every inset, lit and pressed shadow. A surface is told by its fill and one rung.
+- **Outline.** There is no `outline` variant or border anywhere: not on a field, not on Accordion or Collapsible. Accordion's old default is `bare`. An `outline` that is stored, in a cookie or in code, is refused, not mapped to another look.
+- **Old preset codes.** A preset code has one version. A code of version 2, the one that carried depth, is refused, and the variant table has no `outline`, so a code made before this release may not read. Make it again in [Create](/create).
+- **Deleted tokens and classes.** These tokens, each written `--ok-` and the name: `lit`, `lit-bordered`, `lit-glow`, `lit-top-a`, `shadow-inset`, `shadow-pressed`, `lift-a` and `leading-ar`. And these classes: `shadow-inset`, `shadow-pressed`, `inset-shadow-lit` and `inset-shadow-lit-bordered`. The old names of the component tokens above are gone too. Run [`init`](/docs/installation) or add the item again to take the new foundation.

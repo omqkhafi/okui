@@ -273,11 +273,6 @@
        shows. The dark rule changes them. */
     --ok-shadow-ink-fallback: oklch(0.21 0.015 260);
     --ok-shadow-k: 1;
-    /* The light on a raised surface (`inset-shadow-lit`): the color it catches along its top
-       edge and how much of it. It shows on a dark fill and hardly at all on a pale one, where the
-       drop shadow does the work. */
-    --ok-lit-glow: white;
-    --ok-lit-top-a: 30%;
     /* The hover wash of a control with a pale fill, which a full wash turns grey on a light page. */
     --ok-hover-quiet: color-mix(in oklab, currentColor 3%, transparent);
     --ok-press-quiet: color-mix(in oklab, currentColor 10%, transparent);
@@ -321,12 +316,9 @@
      dark another way keeps the light value, a darker band, which still reads as a sweep. */
   :where(.dark) {
     --ok-skeleton-shine: color-mix(in srgb, var(--foreground) 9%, transparent);
-    /* Darker pages need a stronger shadow to say the same thing, and more of the light: a shadow is
-       hard to see there, so the lit top edge is what lifts a surface. */
+    /* Darker pages need a stronger shadow to say the same thing: a shadow is hard to see there. */
     --ok-shadow-ink-fallback: oklch(0.1 0.01 260);
     --ok-shadow-k: 2.4;
-    --ok-lit-glow: var(--foreground, white);
-    --ok-lit-top-a: 16%;
     --ok-hover-quiet: color-mix(in oklab, currentColor 8%, transparent);
     /* On a dark page the press of a pale fill steps back from its hover instead of going past it. */
     --ok-press-quiet: color-mix(in oklab, currentColor 4%, transparent);
@@ -352,17 +344,11 @@
      The third is the far one: wide and faint, pulled in by a negative spread so it never reaches
      past the sides. Offsets are only vertical, and every number grows from one rung to the next, the
      offset and the blur roughly in step. The color is --shadow-ink, which the theme takes from its
-     own base, so a shadow is a darker patch of the surface under it and never a gray smear.
-     The other half of the light is on the surface itself: a line of light along its top edge and a
-     line of shade along its foot. They are not part of a rung. A surface asks for them with
-     inset-shadow-lit (no edge of its own) or inset-shadow-lit-bordered (inside a border, quieter),
-     which paint on that element alone and sit beside its shadow and its ring. */
+     own base, so a shadow is a darker patch of the surface under it and never a gray smear. */
   /* A light scope inside a dark page puts the numbers back. */
   :where(.light) {
     --ok-shadow-ink-fallback: oklch(0.21 0.015 260);
     --ok-shadow-k: 1;
-    --ok-lit-glow: white;
-    --ok-lit-top-a: 30%;
     /* The hover wash of a control with a pale fill, which a full wash turns grey on a light page. */
     --ok-hover-quiet: color-mix(in oklab, currentColor 3%, transparent);
     --ok-press-quiet: color-mix(in oklab, currentColor 10%, transparent);
@@ -425,28 +411,6 @@
         color-mix(in oklab, var(--ok-shadow-ink) calc(15% * var(--ok-shadow-k)), transparent),
       0 48px 96px -24px
         color-mix(in oklab, var(--ok-shadow-ink) calc(22% * var(--ok-shadow-k)), transparent);
-    /* A well, a track or a pressed field: the light is blocked at the top edge. */
-    --ok-shadow-inset:
-      inset 0 1px 2px 0
-        color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent),
-      inset 0 2px 4px -1px
-        color-mix(in oklab, var(--ok-shadow-ink) calc(6% * var(--ok-shadow-k)), transparent);
-    /* A raised thing under a finger: it sinks until only the contact is left, and its edge is lit from
-       the inside instead of from above. Its layers match a rung's, so the press is a transition. */
-    --ok-shadow-pressed:
-      0 1px 1px 0
-        color-mix(in oklab, var(--ok-shadow-ink) calc(8% * var(--ok-shadow-k)), transparent),
-      0 0 0 0 transparent, 0 0 0 0 transparent,
-      inset 0 1px 2px 0
-        color-mix(in oklab, var(--ok-shadow-ink) calc(10% * var(--ok-shadow-k)), transparent);
-    /* The lit edge of a raised surface: light along the top that melts into the corners. It is
-       blurred and pulled in, so it never reads as a drawn line, and nothing runs along the sides or
-       the foot, where a second line would make a bevel of it. */
-    --ok-lit: inset 0 1px 1px -0.5px
-      color-mix(in oklab, var(--ok-lit-glow) var(--ok-lit-top-a), transparent);
-    /* Inside a border the edge is already drawn, so the light is only a touch. */
-    --ok-lit-bordered: inset 0 1px 1px -0.5px
-      color-mix(in oklab, var(--ok-lit-glow) calc(var(--ok-lit-top-a) * 0.6), transparent);
   }
 
   /* While the pointer is what moves the focus (use-field-look.tsx), a clicked text field shows its
@@ -583,14 +547,13 @@
       --ok-ring-offset: 3px;
     }
 
-    /* A shadow that is hard to see is made stronger, and the lit edges with it. */
+    /* A shadow that is hard to see is made stronger. */
     :where(:root, .dark, .light) {
       --ok-shadow-k: 1.6;
     }
 
     :where(.dark) {
       --ok-shadow-k: 3;
-      --ok-lit-top-a: 24%;
     }
   }
 
@@ -621,19 +584,6 @@
       --ok-shadow-lg: 0 0 transparent;
       --ok-shadow-xl: 0 0 transparent;
       --ok-shadow-2xl: 0 0 transparent;
-      --ok-shadow-inset: 0 0 transparent;
-      --ok-shadow-pressed: 0 0 transparent;
-      --ok-lit: 0 0 transparent;
-      --ok-lit-bordered: 0 0 transparent;
-    }
-  }
-
-  /* The lit edges are see-through lines over the surface, so a person who asks for less
-     transparency gets the surface without them. Its fill and its shadow still set it apart. */
-  @media (prefers-reduced-transparency: reduce) {
-    :where(:root, .dark, .light, [data-ok-scope]) {
-      --ok-lit: 0 0 transparent;
-      --ok-lit-bordered: 0 0 transparent;
     }
   }
 
@@ -2131,8 +2081,7 @@
   }
 }
 
-/* The Tailwind scale, read from the shadow scale above, so shadow-xs to shadow-2xl, shadow-inset and
-   shadow-pressed are these shadows. The values are inlined, so hover:shadow-lg works as it does in any
+/* The Tailwind scale, read from the shadow scale above, so shadow-2xs to shadow-2xl are these shadows. The values are inlined, so hover:shadow-lg works as it does in any
    project. */
 @theme inline {
   --text-2xs: var(--ok-text-2xs);
@@ -2144,8 +2093,4 @@
   --shadow-lg: var(--ok-shadow-lg);
   --shadow-xl: var(--ok-shadow-xl);
   --shadow-2xl: var(--ok-shadow-2xl);
-  --shadow-inset: var(--ok-shadow-inset);
-  --shadow-pressed: var(--ok-shadow-pressed);
-  --inset-shadow-lit: var(--ok-lit);
-  --inset-shadow-lit-bordered: var(--ok-lit-bordered);
 }
