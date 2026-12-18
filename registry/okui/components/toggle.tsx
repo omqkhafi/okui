@@ -75,7 +75,7 @@ const toggleVariants = cva(
     "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:content-['']",
     "contrast-more:data-pressed:ring-2 contrast-more:data-pressed:ring-inset contrast-more:data-pressed:ring-foreground",
     "forced-colors:border forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight]",
-    CONTROL_FOCUS.soft,
+    CONTROL_FOCUS,
     "data-disabled:pointer-events-none data-disabled:opacity-50",
   ],
   {

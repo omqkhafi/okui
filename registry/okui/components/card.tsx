@@ -136,7 +136,7 @@ function Card({
       data-selected={selected === true ? "" : undefined}
       className={cn(
         cardVariants({ size, variant, interactive }),
-        interactive && CARD_FOCUS.soft,
+        interactive && CARD_FOCUS,
         selected === true && SELECTED,
         selected === "auto" && SELECTED_AUTO,
         className,

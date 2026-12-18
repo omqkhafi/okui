@@ -282,7 +282,7 @@ describe("the page size select and the page field", () => {
     expect(withSizes({ fieldVariant: "soft" })).toContain("bg-(--ok-fill-2)");
     expect(withSizes({ focusRing: true })).not.toBe(withSizes());
     const own = renderToStaticMarkup(
-      <Pagination pageCount={9} fieldVariant="outline">
+      <Pagination pageCount={9} fieldVariant="bare">
         <PaginationGoto variant="soft" />
       </Pagination>,
     );

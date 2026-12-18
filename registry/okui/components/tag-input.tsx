@@ -25,7 +25,7 @@ import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { nudge } from "@/hooks/okui/use-blocked-press";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHIP_BOX,
@@ -137,7 +137,7 @@ const CLEAR: Record<Size, "icon-xs" | "icon-sm" | "icon" | "icon-lg"> = {
 // room at its sides.
 const SHELL =
   "group/field relative flex min-h-(--ok-tag-input-field) min-w-0 items-start gap-(--ok-chip-room)";
-const SHELL_ROOM: Record<FlatVariant, string> = {
+const SHELL_ROOM: Record<FieldVariant, string> = {
   soft: "p-(--ok-chip-room)",
   bare: "py-(--ok-chip-room)",
 };
@@ -148,7 +148,7 @@ const START_ROOM = "ps-[calc(var(--ok-tag-input-px)-var(--ok-chip-room))]";
 // bare one that has none. A chip that fails a check keeps the field's own tint (a field with one is
 // the destructive wash) and takes the destructive ink and an inset mark of its own, so the state is
 // not the color alone.
-const CHIP_FILL: Record<FlatVariant, string> = {
+const CHIP_FILL: Record<FieldVariant, string> = {
   soft: "bg-(--ok-fill-3) focus-visible:bg-(--ok-fill-4)",
   bare: "bg-(--ok-fill-2) focus-visible:bg-(--ok-fill-3)",
 };
@@ -245,7 +245,7 @@ export type TagInputProps<T extends TagValue = string> = Omit<
   /** The field fills the width of its container. It is `20rem` wide otherwise. */
   fullWidth?: boolean;
   /** How the field looks: `soft` (default), a fill with no edge, or `bare` with no box. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -356,7 +356,7 @@ function TagInput<T extends TagValue = string>({
   "aria-label": ariaLabel,
   ...rest
 }: TagInputProps<T>) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const step = fieldStep(size);
   const bundle = controlSize(step);
   const chip = chipSize(step);

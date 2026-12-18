@@ -20,11 +20,8 @@ describe("the active item of the header", () => {
 
   test("the item has no shadow of its own: nothing stands or sinks by one", () => {
     expect(css).not.toMatch(/--nav-depth|data-look-depth/);
-    expect(css).toMatch(/\.site-nav\s*\{[^}]*--nav-shadow: var\(--nav-edge\);/);
-    // Outline adds a hairline.
-    expect(css).toMatch(
-      /\.site-header\[data-look-variant="outline"\] \.site-nav\s*\{\s*--nav-edge: inset 0 0 0 1px/,
-    );
+    expect(css).toMatch(/\.site-nav\s*\{[^}]*--nav-shadow: 0 0 transparent;/);
+    expect(css).not.toMatch(/--nav-edge|data-look-variant="outline"/);
     expect(nav).toContain("[box-shadow:var(--nav-shadow)]");
     expect(nav).not.toMatch(/[ "](shadow-sm|inset-shadow-lit(-bordered)?)[ "]/);
   });

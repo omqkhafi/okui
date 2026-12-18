@@ -110,7 +110,7 @@ const ALLOWED = [
     "components/tooltip.tsx": 1,
     "lib/choice.ts": 4,
     "lib/control.ts": 2,
-    "lib/look-maps.ts": 3,
+    "lib/look-maps.ts": 2,
   }),
   ...listed(
     "component-var",
@@ -148,7 +148,7 @@ const ALLOWED = [
     "components/textarea.tsx": 1,
     "components/tooltip.tsx": 2,
     "components/tree.tsx": 5,
-    "lib/look-maps.ts": 8,
+    "lib/look-maps.ts": 4,
   }),
   ...listed(
     "content",
@@ -216,7 +216,7 @@ const ALLOWED = [
     "components/slider-strip.tsx": 1,
     "components/split-button.tsx": 1,
     "lib/control.ts": 4,
-    "lib/look-maps.ts": 8,
+    "lib/look-maps.ts": 6,
   }),
   ...listed("type", REASON.type, {
     "components/date-input.tsx": 1,

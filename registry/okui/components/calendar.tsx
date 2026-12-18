@@ -37,7 +37,7 @@ const CalendarSystem = React.lazy(() => import("@/lib/okui/calendar-system"));
 
 const DAY = (glide: boolean) =>
   cn(
-    CONTROL_FOCUS_INSET.soft,
+    CONTROL_FOCUS_INSET,
     "relative table-cell cursor-pointer select-none rounded-(--ok-radius-control-lg) border-2 border-transparent bg-transparent bg-clip-padding p-0 text-center align-middle font-normal tabular-nums text-foreground",
     "transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out)",
     "hover:bg-accent hover:text-accent-foreground",

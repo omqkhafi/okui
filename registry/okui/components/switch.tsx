@@ -35,7 +35,7 @@ import * as React from "react";
 
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { CHOICE_DISABLED, CHOICE_HIT, CHOICE_INVALID } from "@/lib/okui/choice";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { SPRING_PRESS } from "@/lib/okui/motion";
@@ -155,7 +155,7 @@ function Switch({
         <SwitchPrimitive
           ref={composed}
           data-size={size}
-          className={cn(TRACK, CONTROL_FOCUS_EDGED.soft, SWITCH_SIZE[size], className)}
+          className={cn(TRACK, CONTROL_FOCUS, SWITCH_SIZE[size], className)}
           onCheckedChange={handleChange}
           {...props}
         >

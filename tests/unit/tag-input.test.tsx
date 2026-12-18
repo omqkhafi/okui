@@ -207,14 +207,6 @@ describe("TagInput looks", () => {
         </FieldLookProvider>,
       ),
     ).toContain('data-variant="soft"');
-    // A look of the three that is `outline` reads as the soft one.
-    expect(
-      html(
-        <FieldLookProvider variant="outline">
-          <TagInput />
-        </FieldLookProvider>,
-      ),
-    ).toContain('data-variant="soft"');
   });
 
   test("a chip is sized from the field: its height, text and remove button are the chip family's", () => {
@@ -236,7 +228,7 @@ describe("TagInput looks", () => {
     expect(source).toContain("LIST_ROW");
     expect(source).toContain("rowSize(");
     expect(source).not.toMatch(
-      /POPUP_LOOK|LIT_EDGE|useFieldLook|fieldLook\(|COMBOBOX_BARE|GROUP_SURFACE|FIELD_BUTTON|data-variant=\{variant\}\s*\n\s*className=\{cn\(LIST/,
+      /POPUP_LOOK|LIT_EDGE|fieldLook\(|COMBOBOX_BARE|GROUP_SURFACE|FIELD_BUTTON|data-variant=\{variant\}\s*\n\s*className=\{cn\(LIST/,
     );
   });
 

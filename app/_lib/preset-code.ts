@@ -3,7 +3,7 @@
 // ring, base color, accent color) as a short, versioned string that can be saved, shared and applied
 // to a project with `shadcn init`. The color mode and the direction are controls of the sheet, not
 // part of a look: a new code never carries them, and the first version's digits for them stay in
-// the format, read and ignored, so every code made before still decodes.
+// the format, read and ignored.
 //
 // The shadcn CLI cannot take it bare: `--preset` accepts a named shadcn preset, a shadcn code (its own
 // encoding, resolved at ui.shadcn.com) or a URL. So the code travels in the path of a registry item,
@@ -13,7 +13,9 @@
 // and the options of V1 below), then the two optional parts a custom color adds, then one check
 // character. A preset of the library's own palettes is six characters: `10003k` is the default. The
 // tables are frozen: an option added later is a new version, so a code made today decodes the same
-// for good. tests/unit/preset-code.test.ts holds them equal to what the sheet offers today.
+// for good. tests/unit/preset-code.test.ts holds them equal to what the sheet offers today. (The
+// `outline` variant left its table in place before anything was published, so no code of an older
+// table is read here.)
 //
 // There was a `pill` shape, third in the shape table. Its digit now means the rounded shape at the
 // `max` radius: what it asked for. So a new look needs no new version, and an old pill code still
@@ -56,7 +58,7 @@ export type PresetChoice = PresetLook & { theme: null; dir: null };
 export const V1 = {
   shape: ["rounded", "sharp", "pill"],
   radius: ["small", "medium", "large", "xlarge"],
-  variant: ["outline", "soft", "bare"],
+  variant: ["soft", "bare"],
   ring: [false, true],
   // Kept for the mixed radix: a code of the first version holds a digit for each, which is read and
   // ignored. A code made now always has 0 in both places.
@@ -91,11 +93,6 @@ const CUSTOM_BASE = V1.base.length;
 // The shape digit that once said `pill`.
 const MAX_SHAPE = V1.shape.indexOf("pill");
 const CUSTOM_ACCENT = V1.accent.length;
-// The variant digit that once said `outline`, a style that is gone: it reads as `soft`.
-const variantOf = (digit: number): PresetVariant => {
-  const name = V1.variant[digit]!;
-  return name === "outline" ? "soft" : name;
-};
 const HUE_STEPS = 361;
 const CHROMA_STEPS = 41; // 0 to 0.04 in thousandths
 const TINT_STEPS = HUE_STEPS * CHROMA_STEPS;
@@ -240,7 +237,7 @@ export function decodePreset(input: string): DecodeResult {
     choice: {
       shape: shape === MAX_SHAPE ? "rounded" : (V1.shape[shape] as PresetShape),
       radius: shape === MAX_SHAPE ? "max" : V1.radius[radius]!,
-      variant: variantOf(variant),
+      variant: V1.variant[variant]!,
       ring: V1.ring[ring]!,
       theme: null,
       dir: null,

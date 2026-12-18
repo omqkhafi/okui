@@ -37,7 +37,7 @@ import * as React from "react";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { CHOICE_SIZE, CHOICE_SURFACE } from "@/lib/okui/choice";
-import { CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
 import { SPRING_SWAP } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
@@ -148,7 +148,7 @@ function RadioItem({ className, size, ref, ...props }: RadioItemProps) {
       data-size={size}
       className={cn(
         CHOICE_SURFACE,
-        CONTROL_FOCUS_EDGED.soft,
+        CONTROL_FOCUS,
         "rounded-(--ok-radius-full)",
         size && CHOICE_SIZE[size],
         className,

@@ -29,7 +29,7 @@ import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea";
 import * as React from "react";
 
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { controlSize, FIELD_BOX, fieldFocus, type ControlSize } from "@/lib/okui/control";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
@@ -71,7 +71,7 @@ type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "class
   /** The height: the minimum grows with the size, from `xs` to `2xl`. Default `"default"`. */
   size?: Size;
   /** The look: `soft` (default), a fill with no edge, or `bare`, no box at all. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -99,7 +99,7 @@ function Textarea({
   ref,
   ...props
 }: TextareaProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const composed = useComposedRefs(ref, warnWhenUnnamed);
   const { px, text } = controlSize(STEP[size]);
   return (

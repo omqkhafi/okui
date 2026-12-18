@@ -36,7 +36,7 @@ import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useBlockedPress } from "@/hooks/okui/use-blocked-press";
 import { CHOICE_SIZE, CHOICE_SURFACE } from "@/lib/okui/choice";
 import { feedbackSource, useFeedback } from "@/lib/okui/feedback";
-import { CONTROL_FOCUS_EDGED } from "@/lib/okui/look-maps";
+import { CONTROL_FOCUS } from "@/lib/okui/look-maps";
 import { cn } from "@/lib/utils";
 
 type Size = keyof typeof CHOICE_SIZE;
@@ -124,7 +124,7 @@ function Checkbox({ className, size, ref, onCheckedChange, ...props }: CheckboxP
       data-size={size}
       className={cn(
         CHOICE_SURFACE,
-        CONTROL_FOCUS_EDGED.soft,
+        CONTROL_FOCUS,
         "rounded-(--ok-radius-check)",
         size && CHOICE_SIZE[size],
         className,

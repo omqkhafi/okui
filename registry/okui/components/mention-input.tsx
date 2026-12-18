@@ -34,7 +34,7 @@ import {
   type TriggerDefinition,
   type TriggerMenuController,
 } from "@/components/okui/trigger-menu";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHIP_BOX,
@@ -344,7 +344,7 @@ type MentionInputProps = Omit<
   /** The height of the field and of the rows of its lists. `default` unless set. */
   size?: Size;
   /** The look: `soft` (default), a fill with no edge, or `bare`, no box at all. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Adds the soft halo around the keyboard focus mark, which is always drawn. Off by default. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -411,7 +411,7 @@ function MentionInput({
   ...props
 }: MentionInputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const step = fieldStep(size);
   const { px, text } = controlSize(step);
   const chip = chipSize(step);

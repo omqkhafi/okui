@@ -139,7 +139,7 @@ export const FOCUS_LINE = {
 /**
  * What a text field does on keyboard focus: `FIELD_FOCUS` for its look and `focusRing`, and, for a
  * bare field with `focusLine`, the line under the text. Every field reads its focus here, so the rule
- * is written once. `focusLine` means nothing on `soft` and `outline`, which always draw their mark.
+ * is written once. `focusLine` means nothing on `soft`, which always draws its mark.
  */
 export function fieldFocus(
   structure: keyof typeof FOCUS_LINE,

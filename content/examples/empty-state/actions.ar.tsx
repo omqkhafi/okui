@@ -7,7 +7,7 @@ import {
   EmptyStateTitle,
 } from "@/components/okui/empty-state";
 
-// الإجراء الأول هو الرئيسي ويأخذ الشكل الافتراضي. وغيره `outline` أو `ghost`، والرابط زر مع `render`.
+// الإجراء الأول هو الرئيسي ويأخذ الشكل الافتراضي. وغيره `secondary` أو `ghost`، والرابط زر مع `render`.
 export default function EmptyStateActionsExample() {
   return (
     <EmptyState variant="soft" className="w-xl max-w-full">

@@ -115,9 +115,7 @@ describe("ExpandingSearch on the server", () => {
     expect(server(<ExpandingSearch variant="soft" items={ITEMS} />)).toContain(
       'data-variant="soft"',
     );
-    expect(server(<ExpandingSearch focusRing variant="outline" items={ITEMS} />)).toContain(
-      "outline:var(--ok-ring-width)",
-    );
+    expect(server(<ExpandingSearch focusRing variant="soft" items={ITEMS} />)).toContain("ring-2");
     const inherited = server(
       <FieldLookProvider variant="bare" focusRing>
         <ExpandingSearch items={ITEMS} />

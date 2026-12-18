@@ -29,7 +29,7 @@ import * as React from "react";
 import { SourceIcon, type IconSource } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Textarea } from "@/components/okui/textarea";
-import { type FlatVariant } from "@/hooks/okui/use-field-look";
+import { type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   controlSize,
@@ -50,7 +50,7 @@ type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 
 // What the root hands down: the look of the field and the size of the field and of the rows, set once
 // on the TriggerMenu. A part can still say otherwise for itself. The list has no look of its own.
-type Look = { variant?: FlatVariant; focusRing?: boolean; size?: Size };
+type Look = { variant?: FieldVariant; focusRing?: boolean; size?: Size };
 
 const LookContext = React.createContext<Look>({});
 
@@ -60,7 +60,7 @@ const LookContext = React.createContext<Look>({});
 
 type TriggerMenuProps<T = string> = Omit<TriggerMenuPrimitiveProps<T>, "container"> & {
   /** The look of the field: `soft` (default), a fill with no edge, or `bare`, no box. The list that opens from it looks the same whatever it is. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
   focusRing?: boolean;
   /** The height of the field and of the rows of the list. `default` unless set. */
@@ -138,7 +138,7 @@ type TriggerMenuInputProps = Omit<
   /** The height. Taken from the TriggerMenu when omitted. */
   size?: Size;
   /** The look. Taken from the TriggerMenu, then from a `FieldLookProvider`, when omitted. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Shows the soft focus halo. Taken from the TriggerMenu when omitted. Off by default. */
   focusRing?: boolean;
   /** Fills the width of its container. Omitted, it is `20rem` wide. */

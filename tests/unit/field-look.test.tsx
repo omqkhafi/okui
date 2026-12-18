@@ -86,7 +86,7 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 
 // The fields that moved to the flat style: Input, Textarea, Input group, and what is built on them.
-// They have two variants, `soft` and `bare`, and no `outline`; their soft fill is the sunken surface.
+// Their soft fill is the sunken surface. The others still take a `muted` fill, and have the same two variants.
 const FLAT = new Set([
   "Input",
   "Textarea",
@@ -145,10 +145,8 @@ describe("every field has the same variant and focusRing options", () => {
         }
       });
     } else {
-      test(`${name}: soft and bare differ from outline`, () => {
-        const outline = html(render({ variant: "outline" }));
-        expect(html(render({ variant: "soft" }))).not.toBe(outline);
-        expect(html(render({ variant: "bare" }))).not.toBe(outline);
+      test(`${name}: soft and bare differ`, () => {
+        expect(html(render({ variant: "soft" }))).not.toBe(html(render({ variant: "bare" })));
       });
     }
   }

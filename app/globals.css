@@ -92,8 +92,8 @@
      above, the radius of the shape, an edge, a shadow of the scale and a blurred, mostly opaque
      ground. The header itself is a fixed --header-h tall and sticky in both states, and only the bar
      inside it changes, so nothing under it moves. --header-h is also where the sidebar and the
-     scroll offsets start. The edge of the floating bar follows the field look: outline draws a line,
-     soft trades it for a stronger shadow, bare has neither. */
+     scroll offsets start. The edge of the floating bar follows the field look:
+     soft has a stronger shadow, bare has neither. */
   .site-header-guard {
     position: absolute;
     inset-block-start: 0;
@@ -166,8 +166,8 @@
       transition-timing-function: var(--ok-ease-out);
     }
   }
-  /* The bordered controls of the site (CONTROL in control.ts) follow the field variant: outline is
-     the edge, soft a fill with no edge, bare neither. */
+  /* The bordered controls of the site (CONTROL in control.ts) follow the field variant: soft is a fill
+     with no edge, bare neither. */
   [data-look-variant="soft"] {
     --control-edge: transparent;
     --control-fill: var(--muted);
@@ -228,12 +228,7 @@
   .site-nav {
     --nav-fill: var(--accent);
     --nav-hover: var(--accent);
-    --nav-ring: color-mix(in oklab, var(--foreground) 14%, transparent);
-    --nav-edge: 0 0 transparent;
-    --nav-shadow: var(--nav-edge);
-  }
-  .site-header[data-look-variant="outline"] .site-nav {
-    --nav-edge: inset 0 0 0 1px var(--nav-ring);
+    --nav-shadow: 0 0 transparent;
   }
   /* Sunk. */
   .site-header[data-floating] .site-nav {
@@ -1834,8 +1829,8 @@
     color: var(--background);
     font-weight: 600;
   }
-  /* The cards and the color boxes wear the field variant chosen here, as the fields do: outline is
-     the edge, soft a fill with no edge, bare neither. A chosen card is the text color as its fill, in all three. */
+  /* The cards and the color boxes wear the field variant chosen here, as the fields do: soft is a
+     fill with no edge, bare neither. A chosen card is the text color as its fill, in both. */
   .settings-sheet[data-look-variant="soft"] .opt-face {
     border-color: transparent;
     background: var(--muted);
@@ -1904,7 +1899,7 @@
   }
   /* The presets section: the load row, the saved list and the empty line are one stack, with the
      same gap as the other groups. A row wears the field look chosen in the sheet, as the option
-     cards do: outline is the edge, soft a fill with no edge, bare neither. */
+     cards do: soft is a fill with no edge, bare neither. */
   .presets {
     gap: 0.5rem;
     /* A rule under the section, edge to edge like the one under the actions: the section reaches

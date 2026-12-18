@@ -1133,7 +1133,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
   const cellClass = cn(
     "group/gridcell overflow-hidden text-ellipsis whitespace-nowrap",
     "focus:[--ok-table-row:var(--ok-fill-3)] data-selected:[--ok-table-row:var(--ok-fill-3)]",
-    CONTROL_FOCUS_INSET.soft,
+    CONTROL_FOCUS_INSET,
   );
 
   const spacer = (slot: Exclude<Slot | "fill", { at: number }>, header = false) => {
@@ -1174,7 +1174,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
                 className={cn(
                   "group/gridcell select-none",
                   !each.pin && "relative",
-                  CONTROL_FOCUS_INSET.soft,
+                  CONTROL_FOCUS_INSET,
                   drag &&
                     drag.over === column?.id &&
                     drag.id !== drag.over &&

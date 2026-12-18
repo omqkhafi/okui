@@ -198,7 +198,7 @@ const TRIGGER = [
   "rounded-(--ok-radius-control) text-foreground outline-transparent",
   "[--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
   "disabled:pointer-events-none data-disabled:opacity-50 forced-colors:border",
-  CONTROL_FOCUS.soft,
+  CONTROL_FOCUS,
 ].join(" ");
 
 // The list is the overlay level: the float surface, the larger shadow and the hairline of an overlay

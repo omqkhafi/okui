@@ -7,7 +7,7 @@ import {
   EmptyStateTitle,
 } from "@/components/okui/empty-state";
 
-// The first action is the main one and takes the default look. Others are `outline` or `ghost`, and
+// The first action is the main one and takes the default look. Others are `secondary` or `ghost`, and
 // a link is a Button with `render`.
 export default function EmptyStateActionsExample() {
   return (

@@ -80,7 +80,6 @@ const ALLOWED = [
     "components/color-picker.tsx": 1,
     "components/slide-button.tsx": 1,
     "lib/control.ts": 8,
-    "lib/look-maps.ts": 1,
   }),
   ...listed("z-index", REASON.zIndex, {
     "components/button.tsx": 2,

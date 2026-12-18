@@ -243,8 +243,7 @@ for (const { dir, theme } of COMBOS) {
     });
 
     // The flat style (#40): a field draws no edge. Each state is a step of its fill, and the keyboard mark
-    // is a 1px line 2px off the box. The 3px ring this spec once checked belonged to the `outline` look, which
-    // is no longer the default.
+    // is a 1px line 2px off the box.
     test("states: the fill steps, the invalid and valid tints, and the mark come from the tokens", async ({
       page,
     }) => {

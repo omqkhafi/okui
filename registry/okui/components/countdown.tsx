@@ -32,7 +32,6 @@ type CountdownAnimation = "slide" | "flip";
 type CountdownVariant =
   | "default"
   | "secondary"
-  | "outline"
   | "ghost"
   | "success"
   | "warning"
@@ -40,11 +39,10 @@ type CountdownVariant =
   | "info";
 
 // The colors of a box or a pill are the pairs a Badge uses, so a countdown sits among them. Every
-// look has a border (clear when it is not an outline) so the looks are the same size.
+// variant has a clear border, so they are the same size.
 const LOOK: Record<CountdownVariant, string> = {
   default: "border-transparent bg-primary text-primary-foreground",
   secondary: "border-transparent bg-secondary text-secondary-foreground",
-  outline: "border-(--ok-edge) [--ok-edge:var(--border-strong,var(--border))] text-foreground",
   ghost: "border-transparent text-foreground",
   success: "border-transparent bg-success text-success-foreground",
   warning: "border-transparent bg-warning text-warning-foreground",

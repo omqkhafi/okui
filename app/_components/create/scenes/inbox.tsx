@@ -94,7 +94,7 @@ export default function InboxScene({ c }: { c: C }) {
         </div>
         {list.length === 0 ? (
           <div className="p-4">
-            <EmptyState variant="outline">
+            <EmptyState variant="soft">
               <EmptyStateMedia />
               <EmptyStateTitle>{c.empty.title}</EmptyStateTitle>
               <EmptyStateDescription>{c.empty.text}</EmptyStateDescription>

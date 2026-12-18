@@ -115,7 +115,7 @@ function classNamesFor(
     dropdown_root: cn(
       "ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]",
       "relative inline-flex h-(--ok-control-xs) items-center rounded-(--ok-radius-control-xs) bg-secondary px-2",
-      CARD_FOCUS.soft,
+      CARD_FOCUS,
     ),
     dropdown: "absolute inset-0 size-full cursor-pointer opacity-0",
     month_grid: cn("ok-text border-separate border-spacing-0", fullWidth && "w-full table-fixed"),
@@ -124,7 +124,7 @@ function classNamesFor(
     weeks: "",
     week: "",
     day: cn(DAY(glide), fullWidth ? row : day),
-    day_button: cn(DAY_BUTTON, CONTROL_FOCUS_INSET.soft),
+    day_button: cn(DAY_BUTTON, CONTROL_FOCUS_INSET),
     range_start: "rounded-e-none border-e-0 data-selected:rounded-e-none data-selected:bg-primary",
     range_end: "rounded-s-none border-s-0 data-selected:rounded-s-none data-selected:bg-primary",
     range_middle:

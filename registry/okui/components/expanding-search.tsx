@@ -142,7 +142,7 @@ type ExpandingSearchProps = {
   /** Highlights the first result as you type, so Enter chooses it. On unless `onSearch` is given. */
   autoHighlight?: boolean;
   size?: ExpandingSearchSize;
-  /** `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
+  /** `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /** Shows the soft focus halo while the field has the keyboard focus. Off by default. */
   focusRing?: boolean;
@@ -233,7 +233,7 @@ const SIZE: Record<
   },
 };
 
-// The three looks of a field on the box that draws the edge, as an Input Group has them.
+// The two looks of a field on the box that draws the fill, as an Input Group has them.
 const VARIANT: Record<FieldVariant, string> = fieldLook({ soft: "has-[[data-filled]]:bg-muted" });
 
 // The list follows the look of its field, as the list of a Select does.

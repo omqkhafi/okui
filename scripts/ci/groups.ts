@@ -68,13 +68,13 @@ export const E2E_GROUPS: readonly E2eGroup[] = [
   { id: "choropleth-chart", label: "choropleth-chart", dev: "off", specs: ["choropleth-chart"] },
   // sunburst-chart (not yet timed)
   { id: "sunburst-chart", label: "sunburst-chart", dev: "off", specs: ["sunburst-chart"] },
-  // looks (not yet timed), geometry (not yet timed; Chromium only, a lab page read in eight views), bare-fields (not yet
+  // geometry (not yet timed; Chromium only, a lab page read in eight views), bare-fields (not yet
   // timed; Chromium only, three tests for each of 24 fields on one lab page)
   {
-    id: "looks",
-    label: "looks, geometry, bare-fields",
+    id: "geometry",
+    label: "geometry, bare-fields",
     dev: "off",
-    specs: ["looks", "geometry", "bare-fields"],
+    specs: ["geometry", "bare-fields"],
   },
   // chart-utilities (not yet timed)
   { id: "chart-utilities", label: "chart-utilities", dev: "off", specs: ["chart-utilities"] },
@@ -322,7 +322,6 @@ export const LAB_SPECS: Readonly<Record<string, readonly string[]>> = {
   icons: ["icons"],
   inputs: ["input"],
   loading: ["loader", "skeleton"],
-  looks: ["looks"],
   separators: ["separator"],
   shapes: ["shape"],
   table: ["table"],

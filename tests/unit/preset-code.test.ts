@@ -23,25 +23,20 @@ describe("the tables of version 1", () => {
   test("hold what the settings sheet offers today, so a new option forces a new version", () => {
     // `max` has no digit of its own: it takes the one the `pill` shape left (preset-code.ts).
     expect([...V1.radius, "max"]).toEqual([...RADII]);
-    // `outline` is gone and keeps its digit: it reads as `soft` (preset-code.ts).
-    expect([...V1.variant].sort()).toEqual(
-      ["outline", ...FIELD_VARIANTS].sort() as (typeof V1.variant)[number][],
-    );
+    expect([...V1.variant]).toEqual([...FIELD_VARIANTS]);
     expect([...V1.base]).toEqual([...PREVIEW_BASES]);
     expect(V1.accent.filter(Boolean)).toEqual([...PREVIEW_ACCENTS]);
     expect([...V1.shape].sort()).toEqual(["pill", "rounded", "sharp"]);
   });
 
   test("are frozen in order: these codes decode the same for good", () => {
-    expect(encodePreset(DEFAULT_PRESET)).toBe("1000f8");
-    // The default of before, `outline`, is the soft one now.
-    const old = decodePreset("10003k");
-    expect(old.ok && old.choice).toEqual(DEFAULT_PRESET);
+    expect(encodePreset(DEFAULT_PRESET)).toBe("10003k");
+    expect(decodePreset("10003k")).toEqual({ ok: true, choice: DEFAULT_PRESET });
     expect(decodePreset(encodePreset(choice({ radius: "max" })))).toMatchObject({
       ok: true,
       choice: { shape: "rounded", radius: "max" },
     });
-    const known = decodePreset("11nhky");
+    const known = decodePreset("113cta");
     expect(known.ok && known.choice).toMatchObject({
       // An old `pill` code: the rounded shape at the largest radius now.
       shape: "rounded",
@@ -54,11 +49,11 @@ describe("the tables of version 1", () => {
   });
 
   test("a code made before the color mode and the direction left it still decodes, and they are ignored", () => {
-    // `11nhky` was made as dark and right to left. Its look is the same without them.
-    const known = decodePreset("11nhky");
+    // `113ne6` was made as dark and right to left. Its look is `113cta`, the same without them.
+    const known = decodePreset("113ne6");
     expect(known.ok && known.choice).toMatchObject({ theme: null, dir: null });
     const again = known.ok ? encodePreset(known.choice) : "";
-    expect(again).not.toBe("11nhky");
+    expect(again).toBe("113cta");
     expect(decodePreset(again)).toEqual(known);
   });
 
@@ -171,9 +166,9 @@ describe("the command", () => {
 
   test("extractCode finds the code in a code, a URL or the whole command", () => {
     expect(extractCode(" 10003K ")).toBe("10003k");
-    expect(extractCode(presetUrl("11nhky"))).toBe("11nhky");
-    expect(extractCode(presetCommand("11nhky"))).toBe("11nhky");
-    expect(extractCode("https://ui.omqkhafi.dev/r/preset/11nhky.json?base=base")).toBe("11nhky");
+    expect(extractCode(presetUrl("113cta"))).toBe("113cta");
+    expect(extractCode(presetCommand("113cta"))).toBe("113cta");
+    expect(extractCode("https://ui.omqkhafi.dev/r/preset/113cta.json?base=base")).toBe("113cta");
     expect(extractCode("two words")).toBeNull();
     expect(extractCode("")).toBeNull();
   });
@@ -181,8 +176,8 @@ describe("the command", () => {
 
 describe("there is one version", () => {
   test("the default code is version 1 and a look has no depth", () => {
-    expect(encodePreset(choice({}))).toBe("1000f8");
-    expect(decodePreset("1000f8")).toEqual({ ok: true, choice: choice({}) });
+    expect(encodePreset(choice({}))).toBe("10003k");
+    expect(decodePreset("10003k")).toEqual({ ok: true, choice: choice({}) });
     expect("depth" in DEFAULT_PRESET).toBe(false);
   });
 

@@ -281,8 +281,6 @@
     /* The hover wash of a control with a pale fill, which a full wash turns grey on a light page. */
     --ok-hover-quiet: color-mix(in oklab, currentColor 3%, transparent);
     --ok-press-quiet: color-mix(in oklab, currentColor 10%, transparent);
-    /* How far a soft field's fill lifts toward the light while it has the keyboard focus. */
-    --ok-lift-a: 60%;
     /* 0 on a light page and 1 on a dark one, for a part that mixes a color by mode. */
     --ok-dark: 0;
 
@@ -332,7 +330,6 @@
     --ok-hover-quiet: color-mix(in oklab, currentColor 8%, transparent);
     /* On a dark page the press of a pale fill steps back from its hover instead of going past it. */
     --ok-press-quiet: color-mix(in oklab, currentColor 4%, transparent);
-    --ok-lift-a: 7%;
     --ok-dark: 1;
     /* In the dark a shadow barely shows, so a higher level is a lighter surface: a modal is a step off
        the cards it may cover, and what floats (a menu inside a dialog) a step more. */
@@ -369,7 +366,6 @@
     /* The hover wash of a control with a pale fill, which a full wash turns grey on a light page. */
     --ok-hover-quiet: color-mix(in oklab, currentColor 3%, transparent);
     --ok-press-quiet: color-mix(in oklab, currentColor 10%, transparent);
-    --ok-lift-a: 60%;
     --ok-dark: 0;
     --ok-surface-float: var(--popover);
     --ok-surface-modal: var(--popover);

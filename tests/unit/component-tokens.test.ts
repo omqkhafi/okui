@@ -81,7 +81,6 @@ const ALLOWED: Allowed[] = [
   }),
   ...listed("edge", SHARED, {
     "components/color-picker.tsx": 1,
-    "components/countdown.tsx": 1,
     "components/file-dropzone.tsx": 1,
     "components/input.tsx": 1,
     "components/slot-picker.tsx": 1,

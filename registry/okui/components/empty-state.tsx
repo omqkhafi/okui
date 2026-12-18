@@ -21,7 +21,7 @@ import { DURATION, EASE_OUT } from "@/lib/okui/motion";
 import { cn } from "@/lib/utils";
 
 type EmptyStatePreset = "no-results" | "no-data" | "error" | "offline" | "no-access" | "first-use";
-type EmptyStateVariant = "bare" | "outline" | "dashed" | "soft";
+type EmptyStateVariant = "bare" | "dashed" | "soft";
 type EmptyStateSize = "sm" | "md" | "lg";
 type EmptyStateLive = "polite" | "assertive" | "off";
 
@@ -88,7 +88,7 @@ const ROLE: Record<EmptyStateLive, "status" | "alert" | undefined> = {
 //   --ok-empty-state-gap      the space after the media and before the actions (`--ok-space-stack-*`)
 //   --ok-empty-state-media    the side of the media box
 //   --ok-empty-state-icon     the icon in it, half of the box
-//   --ok-empty-state-edge     the edge of `outline` and `dashed`, the strong border color
+//   --ok-empty-state-edge     the edge of `dashed`, the strong border color
 //   --ok-empty-state-media-bg what the media box is filled with, so it reads on the variant behind it
 const emptyStateVariants = cva(
   [
@@ -102,10 +102,8 @@ const emptyStateVariants = cva(
         // Only the content, on whatever is behind it: the page or a card. The media is a step of the fill,
         // which reads on either (the sunken surface is for the page level only, layer rule 3).
         bare: "[--ok-empty-state-media-bg:var(--ok-fill-2)]",
-        // An edge on the page, in the strong border color so it is seen at 3:1.
-        outline:
-          "border border-(--ok-empty-state-edge) [--ok-empty-state-edge:var(--border-strong,var(--border))] [--ok-empty-state-media-bg:var(--ok-surface-sunken)]",
-        // The same edge, dashed: a place where something is meant to go.
+        // An edge on the page, dashed, in the strong border color so it is seen at 3:1: a place where
+        // something is meant to go.
         dashed:
           "border border-dashed border-(--ok-empty-state-edge) [--ok-empty-state-edge:var(--border-strong,var(--border))] [--ok-empty-state-media-bg:var(--ok-surface-sunken)]",
         // A quiet surface, like a muted Card. The media sits on the page color so it reads on it.
@@ -172,7 +170,7 @@ const no = () => false;
 type EmptyStateProps = React.ComponentProps<"div"> & {
   /** A ready-made state: its icon and its text, in the language of the page. Every part can still be replaced. */
   preset?: EmptyStatePreset;
-  /** `bare` is the content alone, `outline` a solid edge, `dashed` a dashed edge, `soft` a quiet surface. */
+  /** `bare` is the content alone, `dashed` a dashed edge, `soft` a quiet surface. */
   variant?: EmptyStateVariant;
   /** Padding, media and text: `sm`, `md` or `lg`. */
   size?: EmptyStateSize;
@@ -420,7 +418,7 @@ const ACTION_SIZE = { sm: "sm", md: "default", lg: "lg" } as const satisfies Rec
 
 /**
  * A Button for an empty state, as big as the state is. The first is the main action and takes the
- * default look; give the others `variant="outline"` or `"ghost"`. A link is `render={<a href="…" />}`.
+ * default look; give the others `variant="secondary"` or `"ghost"`. A link is `render={<a href="…" />}`.
  * It is a Button in everything else: an async `onClick` shows its pending state, and a destructive
  * action carries `data-agent-confirm`.
  */

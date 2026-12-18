@@ -31,7 +31,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { fieldClass, inputGroupVariants, GROUP_VARIANT } from "@/components/okui/input";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   BARE_CONTROL,
@@ -527,7 +527,7 @@ function ColorPickerSwatch({ className, ...props }: SwatchProps) {
 
 type FieldLookProps = {
   /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Whether the field draws a soft halo around its edge while it has the keyboard focus. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus. */
@@ -546,7 +546,7 @@ function ColorPickerInput({
   ...props
 }: InputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerInputPrimitive
       aria-label={messages.colorInput}
@@ -585,7 +585,7 @@ function ColorPickerChannelInput({
   ...props
 }: ChannelInputProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <ColorPickerChannelInputPrimitive
       channel={channel}
@@ -900,7 +900,7 @@ function ColorPicker({
   ...props
 }: ColorPickerProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const step = fieldStep(size);
   const name = ariaLabel ?? label ?? messages.colorPicker;
   const [own] = React.useState(() => createColorPickerController());

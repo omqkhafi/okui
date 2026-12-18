@@ -273,7 +273,7 @@ export default function DashboardScene({ c }: { c: C }) {
               </div>
 
               {shown.length === 0 ? (
-                <EmptyState variant="outline">
+                <EmptyState variant="soft">
                   <EmptyStateMedia />
                   <EmptyStateTitle>{o.empty.title}</EmptyStateTitle>
                   <EmptyStateDescription>{o.empty.text}</EmptyStateDescription>

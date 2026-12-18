@@ -100,7 +100,7 @@ An `icon` goes before the label, sized from the size of the breadcrumb and hidde
 
 ## Variants and shapes {/* #variants */}
 
-`variant` is `text`, `soft` or `outline`. `shape="pill"` makes every step fully round; a `rounded` one takes its radius from the theme, and every corner comes from a radius token, never a fixed value.
+`variant` is `text` or `soft`. `shape="pill"` makes every step fully round; a `rounded` one takes its radius from the theme, and every corner comes from a radius token, never a fixed value.
 
 <ComponentPreview name="breadcrumb/variants" />
 
@@ -180,7 +180,7 @@ The props of Breadcrumb. It also takes the attributes of a `nav`.
 | `items`               | `BreadcrumbItemData[]`                       | none        | The path as data, from the root to the current page. Or pass the parts as `children`.                                                |
 | `separator`           | `"chevron" \| "slash" \| "dot" \| ReactNode` | `"chevron"` | What sits between the steps. The chevron turns with the page direction.                                                              |
 | `size`                | `"sm" \| "md" \| "lg"`                       | `"md"`      | The text, the icons and the height of the steps.                                                                                     |
-| `variant`             | `"text" \| "soft" \| "outline"`              | `"text"`    | `text` is plain, `soft` gives each step a background, `outline` gives it an edge.                                                    |
+| `variant`             | `"text" \| "soft"`                           | `"text"`    | `text` is plain, `soft` gives each step a background.                                                                                |
 | `shape`               | `"rounded" \| "pill"`                        | `"rounded"` | `rounded` follows the radius of the theme, `pill` is fully round.                                                                    |
 | `tone`                | `"muted" \| "primary"`                       | `"muted"`   | `muted` keeps the links quiet, `primary` colors them.                                                                                |
 | `overflow`            | `"wrap" \| "scroll"`                         | `"wrap"`    | A long path wraps onto more lines, or scrolls along one line that opens on its end.                                                  |
@@ -236,7 +236,7 @@ The parts read the options of the root, so a size or a variant is set once.
 
 Parts are styled through the attributes they render: `aria-current="page"` on the page, and a `data-slot` on each part (`breadcrumb-link`, `breadcrumb-page`, `breadcrumb-separator`, `breadcrumb-ellipsis`…). The root sets `data-overflow`. Every corner comes from the radius tokens of the theme, and every color from its color tokens.
 
-The root declares three component tokens: `--ok-breadcrumb-icon` (the icon of the path, from the `--ok-control-*-icon` of its size), `--ok-breadcrumb-max` (the width a cut step stops at, `12rem`, or the string given to `truncate`) and `--ok-breadcrumb-edge` (the strong border of the `outline` variant).
+The root declares two component tokens: `--ok-breadcrumb-icon` (the icon of the path, from the `--ok-control-*-icon` of its size) and `--ok-breadcrumb-max` (the width a cut step stops at, `12rem`, or the string given to `truncate`).
 
 ## FAQ {/* #faq */}
 

@@ -15,7 +15,6 @@ export default function CountdownInCardExample() {
         <Countdown
           format="clock"
           size="sm"
-          variant="outline"
           duration={5_400}
           units={["hours", "minutes", "seconds"]}
           label="Sale ends in"

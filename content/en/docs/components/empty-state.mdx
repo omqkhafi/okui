@@ -1,6 +1,6 @@
 ---
 title: Empty State
-description: What a list, a table or a screen shows when there is nothing to show, with six ready-made states in English and Arabic (no results, no data, a failed load, offline, no access and a first visit), four looks, three sizes, a vertical or horizontal layout, a media box that takes an icon, an image or an illustration, actions made of Buttons, a fill mode for a container of any height, a live region that is polite or off, a heading level you set, and an entrance that is a fade under reduced motion.
+description: What a list, a table or a screen shows when there is nothing to show, with six ready-made states in English and Arabic (no results, no data, a failed load, offline, no access and a first visit), three looks, three sizes, a vertical or horizontal layout, a media box that takes an icon, an image or an illustration, actions made of Buttons, a fill mode for a container of any height, a live region that is polite or off, a heading level you set, and an entrance that is a fade under reduced motion.
 kind: component
 group: components
 order: 40.5
@@ -66,7 +66,7 @@ Write the parts yourself when the wording is yours. A part with no children take
 
 ## Variants {/* #variants */}
 
-`bare` is the content alone, on whatever is behind it, and suits the body of a page. `outline` and `dashed` add an edge in the strong border color, at 3:1 or more against the page, and the dashed one says that something is meant to go there. `soft` is a quiet surface like a muted Card. The corners come from the surface radius of the theme, so a project with square corners gets square ones.
+`bare` is the content alone, on whatever is behind it, and suits the body of a page. `dashed` adds an edge in the strong border color, at 3:1 or more against the page, and says that something is meant to go there. `soft` is a quiet surface like a muted Card. The corners come from the surface radius of the theme, so a project with square corners gets square ones.
 
 <ComponentPreview name="empty-state/variants" />
 
@@ -90,7 +90,7 @@ Write the parts yourself when the wording is yours. A part with no children take
 
 ## Actions {/* #actions */}
 
-`EmptyStateActions` is a row that wraps, so two buttons stack on a narrow screen. An `EmptyStateAction` is a Button sized to the state. The first is the main one and takes the default look, the others use `outline` or `ghost`, and `render` makes one a link. It is a Button in everything else: an `onClick` that returns a promise shows its pending state and its result.
+`EmptyStateActions` is a row that wraps, so two buttons stack on a narrow screen. An `EmptyStateAction` is a Button sized to the state. The first is the main one and takes the default look, the others use `secondary` or `ghost`, and `render` makes one a link. It is a Button in everything else: an `onClick` that returns a promise shows its pending state and its result.
 
 <ComponentPreview name="empty-state/actions" />
 
@@ -141,7 +141,7 @@ Each part rises 8 px and fades in over 300 ms, one after another with 60 ms betw
 - The title is a heading, `h3` by default. Set `titleAs` for the state, or `as` on the title, to fit the outline of your page.
 - The media is `aria-hidden`. A state is never only an icon: the title and the reason are text.
 - `role="status"` for the presets that report a result, `role="alert"` with `live="assertive"`, and no role for what was already there.
-- The title is at 4.5:1 or more on the page, the reason uses the muted text color at 4.5:1, and the edge of `outline` and `dashed` is at 3:1, in light and dark. A test computes them from the theme.
+- The title is at 4.5:1 or more on the page, the reason uses the muted text color at 4.5:1, and the edge of `dashed` is at 3:1, in light and dark. A test computes them from the theme.
 - The actions are Buttons: reachable by keyboard, named by their text, and a link is a real `a`.
 
 ## RTL {/* #rtl */}
@@ -157,7 +157,7 @@ Everything uses logical properties. A horizontal state puts the media at the inl
 | Prop          | Type                                                                              | Default       | Description                                                                       |
 | ------------- | --------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------- |
 | `preset`      | `"no-results" \| "no-data" \| "error" \| "offline" \| "no-access" \| "first-use"` | none          | A ready-made state: its icon and its text. With no children it renders all three. |
-| `variant`     | `"bare" \| "outline" \| "dashed" \| "soft"`                                       | `"bare"`      | The content alone, a solid edge, a dashed edge, or a quiet surface.               |
+| `variant`     | `"bare" \| "dashed" \| "soft"`                                                    | `"bare"`      | The content alone, a dashed edge, or a quiet surface.                             |
 | `size`        | `"sm" \| "md" \| "lg"`                                                            | `"md"`        | Padding, media box, text and buttons.                                             |
 | `align`       | `"center" \| "start"`                                                             | `"center"`    | Centered, or at the inline-start.                                                 |
 | `orientation` | `"vertical" \| "horizontal"`                                                      | `"vertical"`  | The media above the text, or beside it. A horizontal one is always at the start.  |
@@ -187,7 +187,7 @@ Other props of a `div` pass through: `aria-label`, an `id`, `role` (which wins o
 
 </PropsTable>
 
-The box is drawn from component tokens, declared once at the top of the file and set by `size` and `variant`: `--ok-empty-state-px`, `--ok-empty-state-py` and `--ok-empty-state-gap` (from `--ok-space-inset-*` and `--ok-space-stack-*`), `--ok-empty-state-media` and `--ok-empty-state-icon` (the media box and its icon, from `--ok-control-*`), `--ok-empty-state-edge` (the strong border of `outline` and `dashed`) and `--ok-empty-state-media-bg`. `soft` is `--ok-fill-1`.
+The box is drawn from component tokens, declared once at the top of the file and set by `size` and `variant`: `--ok-empty-state-px`, `--ok-empty-state-py` and `--ok-empty-state-gap` (from `--ok-space-inset-*` and `--ok-space-stack-*`), `--ok-empty-state-media` and `--ok-empty-state-icon` (the media box and its icon, from `--ok-control-*`), `--ok-empty-state-edge` (the strong border of `dashed`) and `--ok-empty-state-media-bg`. `soft` is `--ok-fill-1`.
 
 `emptyStateVariants` is exported for a surface that should look like one.
 

@@ -166,9 +166,7 @@ describe("MentionInput on the server (the real UI SDK)", () => {
     expect(own).toContain("CHIP_BOX");
     expect(own).toContain("CHIP_REMOVE_BOX");
     expect(own).toContain("RECIPE.info.soft");
-    expect(own).not.toMatch(
-      /color-mix|CONTROL_SURFACE|fieldLook|useFieldLook|listVariant|--ok-chip-tone/,
-    );
+    expect(own).not.toMatch(/color-mix|CONTROL_SURFACE|fieldLook|listVariant|--ok-chip-tone/);
     // The token draws on the client, so the recipe is read from the source: a soft fill and the tone as ink.
     expect(readFileSync(join(root, "registry/okui/lib/control.ts"), "utf8")).toContain(
       "rounded-inner",

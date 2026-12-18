@@ -14,7 +14,7 @@ import { MoreHorizontalIcon } from "@/lib/okui/icons/more-horizontal";
 import { cn } from "@/lib/utils";
 
 type BreadcrumbSize = "sm" | "md" | "lg";
-type BreadcrumbVariant = "text" | "soft" | "outline";
+type BreadcrumbVariant = "text" | "soft";
 type BreadcrumbShape = "rounded" | "pill";
 type BreadcrumbTone = "muted" | "primary";
 type BreadcrumbOverflow = "wrap" | "scroll";
@@ -162,7 +162,7 @@ const TEXT_SIZE: Record<BreadcrumbSize, string> = {
   md: "gap-1.5 px-1 py-0.5",
   lg: "gap-2 px-1 py-0.5",
 };
-const LINK_VARIANT = { text: "link", soft: "ghost", outline: "secondary" } as const;
+const LINK_VARIANT = { text: "link", soft: "ghost" } as const;
 const SHAPE: Record<BreadcrumbShape, string> = {
   rounded: "",
   pill: "rounded-(--ok-radius-full)",
@@ -177,24 +177,17 @@ const LINK_TONE: Record<BreadcrumbVariant, Record<BreadcrumbTone, string>> = {
     muted: "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground",
     primary: "bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary",
   },
-  outline: {
-    muted: "text-muted-foreground hover:text-foreground",
-    primary: "text-primary",
-  },
 };
 
 // The page you are on is the strongest step: the text is the foreground, a filled one is solid.
 const PAGE_LOOK: Record<BreadcrumbVariant, string> = {
   text: "font-medium text-foreground",
   soft: "bg-primary font-medium text-primary-foreground",
-  outline: "border border-foreground font-medium text-foreground",
 };
 // A step with no page of its own is as quiet as a link, and does nothing.
 const TEXT_LOOK: Record<BreadcrumbVariant, string> = {
   text: "text-muted-foreground",
   soft: "bg-muted text-muted-foreground",
-  outline:
-    "border border-(--ok-breadcrumb-edge) [--ok-breadcrumb-edge:var(--border-strong,var(--border))] text-muted-foreground",
 };
 
 const CRUMB =
@@ -210,7 +203,7 @@ type BreadcrumbProps = Omit<React.ComponentProps<"nav">, "children"> & {
   separator?: BreadcrumbSeparatorKind | React.ReactNode;
   /** The size of the text, the icons and the boxes of the steps. */
   size?: BreadcrumbSize;
-  /** `text` (default) is plain, `soft` gives each step a background, `outline` gives it an edge. */
+  /** `text` (default) is plain, `soft` gives each step a background. */
   variant?: BreadcrumbVariant;
   /** `rounded` (default) follows the radius of the theme, `pill` is fully round. */
   shape?: BreadcrumbShape;
@@ -661,7 +654,7 @@ function BreadcrumbEllipsis({
         render={
           <Button
             render={<button data-slot="breadcrumb-ellipsis" />}
-            variant={variant === "outline" ? "secondary" : "ghost"}
+            variant="ghost"
             size={ICON_BUTTON_SIZE[size]}
             aria-label={label ?? messages.breadcrumbShowHidden}
             className={cn(
