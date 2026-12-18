@@ -499,9 +499,9 @@ describe("Countdown on the server", () => {
   });
 
   test("size and variant are data attributes and classes from tokens", () => {
-    const out = html({ size: "lg", variant: "outline" });
+    const out = html({ size: "lg", variant: "ghost" });
     expect(out).toContain('data-size="lg"');
-    expect(out).toContain('data-variant="outline"');
+    expect(out).toContain('data-variant="ghost"');
     expect(html({ variant: "success", format: "clock" })).toContain("bg-success");
   });
 });

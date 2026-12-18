@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   type ListData,
 } from "@/components/okui/select";
-import { FieldLookProvider, flatVariant, type FieldVariant } from "@/hooks/okui/use-field-look";
+import { FieldLookProvider, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { controlSize, type ControlSize } from "@/lib/okui/control";
 import { toWesternDigits } from "@/lib/okui/digits";
@@ -714,7 +714,7 @@ function PaginationSummary({ className, ...props }: React.ComponentProps<"p">) {
 
 type FieldPartProps = {
   className?: string;
-  /** How the field looks: `outline`, `soft` (default) or `bare`, as on every field. */
+  /** How the field looks: `soft` (default) or `bare`, as on every field. */
   variant?: FieldVariant;
   /** Shows the soft focus halo. Off by default. */
   focusRing?: boolean;
@@ -745,7 +745,7 @@ function PaginationPageSize({ className, variant, focusRing, sizes }: PageSizePr
         onValueChange={(next) => c.setPageSize(Number(next))}
         disabled={c.disabled}
         size={c.size}
-        variant={flatVariant(variant)}
+        variant={variant}
         focusRing={focusRing}
       >
         <SelectLabel className="whitespace-nowrap text-muted-foreground">
@@ -792,7 +792,7 @@ function PaginationGoto({ className, variant, focusRing }: FieldPartProps) {
         autoComplete="off"
         disabled={c.disabled}
         size={c.size}
-        variant={flatVariant(variant)}
+        variant={variant}
         focusRing={focusRing}
         placeholder={c.format(c.page)}
         className={cn(INPUT_WIDTH[c.size], "ok-figures text-center tabular-nums")}

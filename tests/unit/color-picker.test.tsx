@@ -201,7 +201,7 @@ describe("ColorPicker", () => {
     // The popup itself only exists while open, so its source is what is checked.
     const source = readFileSync("registry/okui/components/color-picker.tsx", "utf8");
     expect(source).toMatch(/LIST_SURFACE/);
-    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE|useFieldLook|depth|HEAD_EDGE|TRIGGER_VARIANT/);
+    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE|depth|HEAD_EDGE|TRIGGER_VARIANT/);
   });
 
   test("every radius comes from the theme's tokens, so the shape setting reaches all of them", () => {

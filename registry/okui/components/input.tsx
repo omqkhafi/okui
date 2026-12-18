@@ -45,7 +45,7 @@ import * as React from "react";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { POPUP_LOOK } from "@/lib/okui/look-maps";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
@@ -76,7 +76,7 @@ import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
-type Variant = FlatVariant;
+type Variant = FieldVariant;
 
 // An Input is flat, in the two looks of every text field (lib/okui/control.ts). `soft` is a fill with
 // no edge, one step deeper under the pointer. `bare` is the text alone, with no edge, fill, radius or
@@ -848,7 +848,7 @@ function Input({
   predict = false,
   ...props
 }: InputProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const domains = resolveEmailDomains(base, addDomains, excludeDomains);
   // An email address is finished for the person: the common providers are offered after the @.
   // `domains={[]}` turns that off and leaves a plain field.
@@ -1005,7 +1005,7 @@ function InputGroup({
     /** A `bare` group only: a thin line under it while a control inside has the keyboard focus. */
     focusLine?: boolean;
   }) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   return (
     <InputGroupPrimitive
       data-size={size}

@@ -1,6 +1,6 @@
 ---
 title: File Dropzone
-description: A place to drop files, paste them or choose them, with a list of what was added, built on the UI SDK File Input, with limits on type, size, count, total size and duplicates that explain every refusal in Arabic or English, thumbnails, uploads with progress, retry, cancel and a cap on how many run at once, a full or a compact zone, folders, paste, a page-wide drop, three looks and six states, form and Field support, and a drag state that never relies on color alone.
+description: A place to drop files, paste them or choose them, with a list of what was added, built on the UI SDK File Input, with limits on type, size, count, total size and duplicates that explain every refusal in Arabic or English, thumbnails, uploads with progress, retry, cancel and a cap on how many run at once, a full or a compact zone, folders, paste, a page-wide drop, two looks and six states, form and Field support, and a drag state that never relies on color alone.
 kind: component
 group: components
 order: 17.2
@@ -117,7 +117,7 @@ Pass `value` and update it in `onValueChange` to own the files. `apiRef` gives a
 
 ## Looks {/* #looks */}
 
-`variant` is the same as on every field. `outline` is a dashed edge in the strong border color with a light fill, `soft` is a tint of the text color with no edge, and `bare` is the content alone. `focusRing` adds the soft halo; without it the edge takes the ring color on focus. `FieldLookProvider` sets both for a whole form.
+`variant` is the same as on every field. `soft` is a tint of the text color with no edge, and `bare` is the content alone. `focusRing` adds the soft halo; without it the edge takes the ring color on focus. `FieldLookProvider` sets both for a whole form.
 
 <ComponentPreview name="file-dropzone/looks" />
 
@@ -224,7 +224,7 @@ Everything uses logical properties. The compact bar puts its button at the inlin
 | `layout`               | `"full" \| "compact"`                                           | `"full"`     | A zone with an icon and a prompt, or a bar with a button and the name of the file.                                                                                                                                     |
 | `compactAt`            | `number`                                                        | none         | Once the list holds this many files, a full zone folds into the bar.                                                                                                                                                   |
 | `size`                 | `"sm" \| "default" \| "lg"`                                     | `"default"`  | The padding, the icon and the text of a full zone, or the height of the bar.                                                                                                                                           |
-| `variant`              | `"outline" \| "soft" \| "bare"`                                 | `"soft"`     | The look: a dashed edge with a light fill, a fill with no edge, or no box. Follows `FieldLookProvider`.                                                                                                                |
+| `variant`              | `"soft" \| "bare"`                                              | `"soft"`     | The look: a fill with no edge, or no box. Follows `FieldLookProvider`.                                                                                                                                                 |
 | `focusRing`            | `boolean`                                                       | `false`      | Adds the soft focus halo, as on every field. The edge takes the ring color on focus either way.                                                                                                                        |
 | `label`, `description` | `ReactNode`                                                     | built in     | The prompt, and the line under it. Without `description` the line is built from the limits.                                                                                                                            |
 | `dropLabel`            | `string`                                                        | built in     | The prompt while files that will be taken are over the zone.                                                                                                                                                           |

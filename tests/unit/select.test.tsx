@@ -235,7 +235,7 @@ describe("Select looks", () => {
 
   test("the look is soft or bare: no outline, no depth, no lit edge", () => {
     expect(source).not.toMatch(/"outline"/);
-    expect(source).not.toMatch(/\bdepth\b|LIT_EDGE|useFieldLook\b|fieldLook\(|COMBOBOX_BARE/);
+    expect(source).not.toMatch(/\bdepth\b|LIT_EDGE|fieldLook\(|COMBOBOX_BARE/);
   });
 });
 

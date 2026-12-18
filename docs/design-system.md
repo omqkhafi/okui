@@ -127,7 +127,7 @@ Every rung is a contact layer, a body layer and a far layer, cast in `--shadow-i
 
 - **Hover and press** are overlays. `ok-hover` lays `--ok-hover-overlay` (8% of the current color) on a part and, while pressed, `--ok-press-overlay` (16%), so a press is deeper than a hover. On a pale fill the quiet pair, `--ok-hover-quiet` and `--ok-press-quiet`, replaces them (on a dark page the press steps back from the hover). The fill color itself never changes on hover. `ok-press` scales a part to `--ok-press-scale` (0.97; `-surface` 0.985, `-choice` 0.92) while it is pressed.
 - **Disabled** is `--ok-disabled-opacity` (0.5), and nothing else: no 40, no 60.
-- **Focus.** `ok-focus-ring` draws a `--ok-ring-width` (3px) outline in `--ok-ring-color`, offset `--ok-ring-offset` (2px). A field and a control draw their own always-on mark from `FIELD_FOCUS`, `CONTROL_FOCUS`, `CONTROL_FOCUS_EDGED` and `CONTROL_FOCUS_INSET` in `lib/look-maps.ts`: at least 3:1 against what it sits on, 2px and close to the text color under more contrast, and shown for focus moved by keyboard, not for a click. These maps belong to the three-look system, which is being retired; the mark itself stays.
+- **Focus.** `ok-focus-ring` draws a `--ok-ring-width` (3px) outline in `--ok-ring-color`, offset `--ok-ring-offset` (2px). A field and a control draw their own always-on mark from `FIELD_FOCUS`, `CONTROL_FOCUS`, `CONTROL_FOCUS_INSET` and `CARD_FOCUS` in `lib/okui/look-maps.ts`: at least 3:1 against what it sits on, 2px and close to the text color under more contrast, and shown for focus moved by keyboard, not for a click.
 
 ### Bare text fields
 
@@ -382,7 +382,3 @@ Not yet held by a test: rules 3, 4, 5, 7, 15, the strings half of rule 14, the "
 ### What the readers cannot see
 
 They read strings, not the DOM. They do not know which element a class lands on, so `h-8` counts wherever it is written (a control or a layout part), and a class built at run time (`w-${n}`) is not seen. Each test's header says what it proves and what it cannot.
-
-## Retiring: the three looks
-
-The three looks (`outline`, `soft`, `bare`), the look maps (`FIELD_FOCUS`, `CONTROL_FOCUS`, `SURFACE_LOOK`, `POPUP_LOOK`), `FieldLookProvider`, `useFieldLook` and the `variant` and `focusRing` props are being replaced by one flat style, one component at a time. They are removed in the final cleanup PR. Until then `AGENTS.md` keeps their rules, marked as retiring, and the design rules above are the ones every new change follows.

@@ -62,7 +62,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
   CHIP_BOX,
@@ -190,7 +190,7 @@ type SelectSize = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 
 // `soft` is a fill and no edge, one step more under the pointer; `bare` is the text and the arrow with
 // no box and no side padding, for a container that draws its own. Both come from `GROUP_BOX`.
-type SelectVariant = FlatVariant;
+type SelectVariant = FieldVariant;
 
 type SelectState = {
   variant: SelectVariant;
@@ -335,7 +335,7 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   onValueChange,
   ...options
 }: SelectProps<T, Multiple>) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const [shell, setShell] = React.useState<HTMLElement | null>(null);
   const multiple = Boolean((options as { multiple?: boolean }).multiple);

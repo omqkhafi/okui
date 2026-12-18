@@ -68,7 +68,7 @@ describe("a Button is drawn in one style, whatever the page look is", () => {
   test("none has a shadow, and all show the same focus mark", () => {
     for (const variant of ["default", "secondary", "ghost"] as const) {
       expect(html(button(variant))).not.toMatch(/(^|[ "])(inset-)?shadow-(xs|sm|md|lg|lit|raised)/);
-      expect(html(button(variant))).toContain(CONTROL_FOCUS.soft);
+      expect(html(button(variant))).toContain(CONTROL_FOCUS);
     }
   });
 });
@@ -106,9 +106,7 @@ describe("what an instance opens follows its own look", () => {
     );
     for (const element of [popover, dialog]) {
       const bare = html(<FieldLookProvider variant="bare">{element}</FieldLookProvider>);
-      const outline = html(<FieldLookProvider variant="outline">{element}</FieldLookProvider>);
       expect(classes(bare)).toEqual(classes(html(element)));
-      expect(classes(outline)).toEqual(classes(html(element)));
     }
   });
 });

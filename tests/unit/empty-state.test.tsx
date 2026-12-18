@@ -268,11 +268,11 @@ describe("EmptyState announcements", () => {
 
 describe("EmptyState layout", () => {
   test("every look, size, direction and alignment is a class of the variants", () => {
-    for (const variant of ["bare", "outline", "dashed", "soft"] as const) {
+    for (const variant of ["bare", "dashed", "soft"] as const) {
       expect(emptyStateVariants({ variant })).toBeTruthy();
     }
     expect(emptyStateVariants({ variant: "dashed" })).toContain("border-dashed");
-    expect(emptyStateVariants({ variant: "outline" })).not.toContain("border-dashed");
+    expect(emptyStateVariants({ variant: "bare" })).not.toContain("border-dashed");
     expect(emptyStateVariants({ variant: "soft" })).toContain("bg-(--ok-fill-1)");
     expect(emptyStateVariants({ size: "sm" })).toContain(
       "[--ok-empty-state-media:var(--ok-control-xl)]",

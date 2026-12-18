@@ -12,7 +12,7 @@ import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { Loader } from "@/components/okui/loader";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { formatCountdown, groupSizes, shownCharacter } from "@/lib/okui/code";
 import { controlSize, fieldStep } from "@/lib/okui/control";
@@ -51,7 +51,7 @@ type CodeInputProps = {
   focusLine?: boolean;
   /** How the boxes look: `soft` (default), a fill with no edge, or `bare`, with no box: the
    * characters alone, and a dot where one is still to be typed. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Shows a dot in place of each character, and the one just typed for a moment. It hides the
    * characters on the screen only: the field still holds them, and a screen reader reads them. */
   mask?: boolean;
@@ -108,7 +108,7 @@ const GLIDER = [
   "group-data-[invalid]/code:[--ok-mark:var(--destructive)]",
   "transition-[translate,width,height,opacity] duration-(--ok-dur-menu) ease-(--ok-ease-out) motion-reduce:transition-none",
 ].join(" ");
-const GLIDER_MARK: Record<FlatVariant, string> = {
+const GLIDER_MARK: Record<FieldVariant, string> = {
   soft: "outline-1 outline-solid outline-offset-2 outline-(--ok-mark) contrast-more:outline-2",
   bare: "",
 };
@@ -123,7 +123,7 @@ const CELL = [
   "aspect-square",
   "data-disabled:opacity-50",
 ].join(" ");
-const CELL_LOOK: Record<FlatVariant, string> = {
+const CELL_LOOK: Record<FieldVariant, string> = {
   soft: [
     "rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border",
     "transition-[background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
@@ -190,7 +190,7 @@ function CodeInput({
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
 }: CodeInputProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const step = fieldStep(size);
   const { text: cellText } = controlSize(step);
   const resend = RESEND[size];

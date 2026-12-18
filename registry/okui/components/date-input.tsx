@@ -20,7 +20,7 @@ import * as React from "react";
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { controlSize, FIELD_BOX, fieldFocus, fieldStep } from "@/lib/okui/control";
 import {
@@ -77,7 +77,7 @@ function fieldClass({
   fullWidth,
 }: {
   size: Size;
-  variant: FlatVariant;
+  variant: FieldVariant;
   focusRing: boolean;
   focusLine: boolean;
   fullWidth?: boolean;
@@ -130,7 +130,7 @@ type FieldProps = {
   /** A button at the end that empties every part, shown while something is typed. */
   clearable?: boolean;
   /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Adds the soft halo around the focus mark while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -223,7 +223,7 @@ function EndItems({
   onClear,
 }: {
   size: Size;
-  variant: FlatVariant;
+  variant: FieldVariant;
   loading?: boolean;
   clearable?: boolean;
   filled: boolean;
@@ -335,7 +335,7 @@ function DateInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
 }: DateInputProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const errorId = React.useId();
@@ -443,7 +443,7 @@ function TimeInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
 }: TimeInputProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const errorId = React.useId();
   const [controller] = React.useState(createTimeInputController);

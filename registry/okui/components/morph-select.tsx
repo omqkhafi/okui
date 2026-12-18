@@ -27,7 +27,7 @@ import {
   type SelectSize,
   type SelectVariant,
 } from "@/components/okui/select";
-import { useFlatFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { controlSize, fieldStep, LIST_BODY, type ControlSize } from "@/lib/okui/control";
 import { useFeedback, useOpenFeedback } from "@/lib/okui/feedback";
@@ -458,7 +458,7 @@ function MorphSelect({
   className,
   emptyLabel,
 }: MorphSelectProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const step = fieldStep(size);
   const bundle = controlSize(step);
   const messages = useMessages();

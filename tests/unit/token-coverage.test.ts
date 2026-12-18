@@ -75,14 +75,8 @@ const PUBLIC: { match: string; reason: string }[] = [
   },
 ];
 
-const UNUSED = [
-  ...listed(
-    "unused",
-    "Declared on :root, .dark and .light and read by nothing since the soft field stopped lifting its fill on focus. Delete it with the three looks in the cleanup PR.",
-    { "styles/foundation.css": 1 },
-  ),
-];
-const UNUSED_NAMES = ["--ok-lift-a"];
+const UNUSED: ReturnType<typeof listed> = [];
+const UNUSED_NAMES: string[] = [];
 
 const uses = tokenUses();
 const declaredInStyles = styleTokens(uses);

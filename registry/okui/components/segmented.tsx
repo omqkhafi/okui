@@ -217,7 +217,7 @@ const ITEM_SLOT = "[data-slot=segmented-control-item]";
 
 // The keyboard focus of an item: the mark of a control, drawn inside it, since the track scrolls
 // when its items are wider than the room it has and an outline outside would be cut by its edge.
-const FOCUS = CONTROL_FOCUS_INSET.soft;
+const FOCUS = CONTROL_FOCUS_INSET;
 
 // Dragging the surface. A press on the checked item takes hold of it, and from then until the
 // release the item under the pointer is the checked one: each item the pointer crosses is pressed

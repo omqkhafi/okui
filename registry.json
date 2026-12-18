@@ -12,7 +12,7 @@
       "description": "Prepares a project for OKUI: the registry, the Foundation tokens, the neutral theme and the default look.",
       "meta": {
         "license": "Apache-2.0",
-        "preset": "1000f8"
+        "preset": "10003k"
       },
       "registryDependencies": [
         "@okui/utils",
@@ -354,7 +354,6 @@
             "--ok-lit-top-a": "30%",
             "--ok-hover-quiet": "color-mix(in oklab, currentColor 3%, transparent)",
             "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
-            "--ok-lift-a": "60%",
             "--ok-dark": "0",
             "--ok-radius": "var(--radius-lg, 0.5rem)",
             "--ok-radius-full": "9999px",
@@ -403,7 +402,6 @@
             "--ok-lit-top-a": "16%",
             "--ok-hover-quiet": "color-mix(in oklab, currentColor 8%, transparent)",
             "--ok-press-quiet": "color-mix(in oklab, currentColor 4%, transparent)",
-            "--ok-lift-a": "7%",
             "--ok-dark": "1",
             "--ok-surface-modal": "color-mix(in oklab, var(--popover), var(--popover-foreground) 3%)",
             "--ok-surface-float": "color-mix(in oklab, var(--popover), var(--popover-foreground) 6%)",
@@ -423,7 +421,6 @@
             "--ok-lit-top-a": "30%",
             "--ok-hover-quiet": "color-mix(in oklab, currentColor 3%, transparent)",
             "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
-            "--ok-lift-a": "60%",
             "--ok-dark": "0",
             "--ok-surface-float": "var(--popover)",
             "--ok-surface-modal": "var(--popover)",

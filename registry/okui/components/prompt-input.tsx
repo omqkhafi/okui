@@ -15,7 +15,7 @@ import {
   type TriggerMenuProps,
 } from "@/components/okui/trigger-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
-import { useFlatFieldLook } from "@/hooks/okui/use-field-look";
+import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { FieldSizeProvider } from "@/hooks/okui/use-field-size";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { BUTTON_SIZE, controlSize, fieldStep, type ControlSize } from "@/lib/okui/control";
@@ -142,7 +142,7 @@ function PromptInput({
   focusRing: ownRing,
   ...props
 }: PromptInputProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const step = fieldStep(size ?? undefined);
   const [inner, setInner] = React.useState(defaultValue);
   const value = given ?? inner;

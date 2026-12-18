@@ -224,9 +224,7 @@ describe("shipped source", () => {
     expect(source).toContain("LIST_ROW");
     expect(source).toContain("rowSize(");
     // No look of its own: no popup map, no lit edge, no variant on the list.
-    expect(source).not.toMatch(
-      /POPUP_LOOK|LIT_EDGE|useFieldLook|data-variant=\{variant\}|group-data-\[variant/,
-    );
+    expect(source).not.toMatch(/POPUP_LOOK|LIT_EDGE|data-variant=\{variant\}|group-data-\[variant/);
   });
 
   test("it is built on the Textarea and the Input, and draws icons through Icon", () => {

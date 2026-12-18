@@ -152,14 +152,12 @@ describe("Breadcrumb", () => {
       );
     }
     expect(html({ variant: "soft" })).toContain('data-variant="ghost"');
-    expect(html({ variant: "outline" })).toContain('data-variant="secondary"');
     expect(html()).toContain('data-variant="link"');
     expect(html({ shape: "pill" })).toContain("rounded-(--ok-radius-full)");
     expect(html({ tone: "primary" })).toContain("text-primary");
     expect(html({ tone: "muted" })).toContain("text-muted-foreground");
     // The page you are on has a stronger look than the links in every variant.
     expect(html({ variant: "soft" })).toContain("bg-primary");
-    expect(html({ variant: "outline" })).toContain("border-foreground");
   });
 
   test("wraps or scrolls, and truncates with a width of its own", () => {

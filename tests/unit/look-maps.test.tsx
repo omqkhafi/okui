@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // The proof for "one source for the look maps". Every component that has a look map is rendered in
-// each of the three looks, at each of its sizes, and the class string of its box (and of its popup,
+// each of its two looks, at each of its sizes, and the class string of its box (and of its popup,
 // where it has one that can be drawn open on the server) is recorded in a snapshot, together with a
 // hash of every class attribute in the markup. The snapshot was written from the code as it was
 // before the maps moved into one module, and it must not change with them: if a snapshot differs,
@@ -70,7 +70,7 @@ import { Toolbar, ToolbarButton } from "../../registry/okui/components/toolbar";
 import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 
-const LOOKS = ["outline", "soft", "bare"] as const;
+const LOOKS = ["soft", "bare"] as const;
 const FIELD_SIZES = ["xs", "sm", "default", "lg", "xl", "2xl"] as const;
 const THREE = ["sm", "default", "lg"] as const;
 
@@ -124,7 +124,7 @@ function recordOf(sample: Sample, html: string) {
 
 const html = (element: ReactElement) => renderToStaticMarkup(element);
 
-/** One case in the three looks. */
+/** One case in both looks. */
 function recordCase(sample: Sample) {
   const out: Record<string, unknown> = {};
   for (const look of LOOKS) {

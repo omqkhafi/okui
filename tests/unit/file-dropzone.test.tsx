@@ -771,7 +771,7 @@ describe("FileDropzone on the server", () => {
     expect(html).not.toContain("file-dropzone-overlay");
   });
 
-  test("the three looks and the halo are classes, and a look follows the focus mark", () => {
+  test("the two looks and the halo are classes, and a look follows the focus mark", () => {
     const quiet = server(<FileDropzone aria-label="x" />);
     expect(quiet).toContain("border-dashed");
     expect(quiet).toContain("has-[[data-dz-trigger]:focus-visible]:border-solid");
@@ -857,8 +857,6 @@ const dark = tokens(/\.dark\s*\{([^}]*)\}/.exec(theme)![1]!);
 describe("FileDropzone contrast, in light and dark", () => {
   test("the shares the test mixes are the ones the classes use", () => {
     for (const share of [
-      "bg-input/30",
-      "bg-input/50",
       "bg-foreground/10",
       "data-drag-reject:bg-destructive/10",
       "[--ok-edge:var(--border-strong,var(--border))]",
@@ -875,8 +873,6 @@ describe("FileDropzone contrast, in light and dark", () => {
     const fill = (token: string, share: number): Rgb => over(toRgb(t[token]!), page, share);
     const surfaces = {
       page,
-      outline: fill("input", 0.3),
-      filled: fill("input", 0.5),
       soft: fill("foreground", 0.08),
       softHover: fill("foreground", 0.12),
       accept: fill("foreground", 0.1),

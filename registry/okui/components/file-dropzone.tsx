@@ -100,13 +100,12 @@ const BOX = [
   "data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10",
 ].join(" ");
 
-// The three looks every field has. The edge of the outline is dashed in the strong border color, a
-// soft one is a tint of the text color with no edge, and a bare one is the content alone.
+// The two looks every field has: a soft one is a tint of the text color with a dashed edge that is
+// clear until a drag or the focus draws it, and a bare one is the content alone.
 // Hovering washes the zone, as it does a control: a quiet overlay, and a deeper one while pressed.
 const WASH =
   "ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)]";
 const VARIANT: Record<FieldVariant, string> = {
-  outline: `border-dashed border-(--ok-edge) bg-input/30 data-filled:bg-input/50 ${WASH}`,
   soft: `border-dashed border-transparent bg-muted data-filled:bg-muted ${WASH}`,
   bare: `border-dashed border-transparent bg-transparent ${WASH}`,
 };
@@ -591,7 +590,7 @@ export type FileDropzoneProps = Omit<
   compactAt?: number;
   /** The padding, the icon and the text of a full zone, or the height of a compact one. */
   size?: Size;
-  /** How the zone looks: `outline`, `soft` (default) with a fill and no edge, or `bare` with no box. */
+  /** How the zone looks: `soft` (default) with a fill and no edge, or `bare` with no box. */
   variant?: FieldVariant;
   /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
   focusRing?: boolean;

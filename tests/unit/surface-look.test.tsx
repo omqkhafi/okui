@@ -6,7 +6,7 @@ import { renderToString } from "react-dom/server";
 
 import { Calendar } from "../../registry/okui/components/calendar";
 import { Card } from "../../registry/okui/components/card";
-import { FieldLookProvider, SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
+import { FieldLookProvider } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { root } from "./helpers/files";
 
@@ -14,14 +14,6 @@ const page = (node: React.ReactElement) =>
   renderToString(<MessagesProvider lang="en">{node}</MessagesProvider>);
 
 describe("a raised surface follows the look", () => {
-  test("soft has no edge and is set off by a shadow, bare has neither", () => {
-    expect(SURFACE_LOOK.outline).toContain("border-border");
-    expect(SURFACE_LOOK.soft).toContain("border-transparent");
-    expect(SURFACE_LOOK.soft).toContain("shadow-md");
-    expect(SURFACE_LOOK.bare).toContain("shadow-none");
-    expect(SURFACE_LOOK.bare).toContain("bg-transparent");
-  });
-
   test("a Card is the raised surface: a fill and `shadow-md`, no edge, and the look around it is not read", () => {
     const plain = page(<Card>x</Card>);
     expect(plain).toContain('data-variant="soft"');
@@ -32,7 +24,7 @@ describe("a raised surface follows the look", () => {
     expect(plain).toContain("forced-colors:border");
     expect(plain).not.toMatch(/shadow-(2xs|xs|sm|lg|xl|2xl)|inset-shadow|hover:shadow/);
     // A provider above it changes nothing: a Card has no look to take.
-    for (const variant of ["outline", "soft", "bare"] as const) {
+    for (const variant of ["soft", "bare"] as const) {
       const inside = page(
         <FieldLookProvider variant={variant}>
           <Card>x</Card>

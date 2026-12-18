@@ -44,13 +44,11 @@ const NAMES = [
 // are round by shape, not by radius.
 const CONTROLS = NAMES.filter((name) => name !== "voice");
 
-describe("the conversation components carry nothing of the three looks", () => {
+describe("the conversation components carry nothing of a field look", () => {
   for (const name of NAMES) {
     test(`${name} has no look, no depth, no shadow and no hand-mixed color`, () => {
       const text = source(name);
-      expect(text).not.toMatch(
-        /FieldLookProvider|useFieldLook|flatVariant|POPUP_LOOK|SURFACE_LOOK/,
-      );
+      expect(text).not.toMatch(/FieldLookProvider|POPUP_LOOK/);
       expect(text).not.toMatch(/\bdepth\b/);
       expect(text).not.toMatch(/(^|[\s"'`:])(inset-)?shadow-(2xs|xs|sm|md|lg|xl|2xl|lit)\b/);
       expect(text).not.toMatch(

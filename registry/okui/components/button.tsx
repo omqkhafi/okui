@@ -119,7 +119,7 @@ const buttonVariants = cva(
     "rounded-[var(--ok-radius-self,var(--ok-radius-control))] font-medium",
     "ok-text outline-transparent",
     "data-disabled:opacity-50 disabled:pointer-events-none",
-    CONTROL_FOCUS.soft,
+    CONTROL_FOCUS,
     // No border is drawn; high contrast mode, which drops fills and shadows, gets one back.
     "forced-colors:border",
     // Each size sizes its icons (below); an icon with its own size-* class wins.

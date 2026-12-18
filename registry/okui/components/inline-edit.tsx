@@ -24,7 +24,7 @@ import { Input, type InputProps } from "@/components/okui/input";
 import { Loader } from "@/components/okui/loader";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
 import { Textarea, type TextareaProps } from "@/components/okui/textarea";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { toNumerals, type Numerals } from "@/lib/okui/digits";
 import { CheckIcon } from "@/lib/okui/icons/check";
@@ -44,7 +44,7 @@ import { warnOnce } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
-type Variant = FlatVariant;
+type Variant = FieldVariant;
 type ActivationMode = "click" | "dblclick" | "focus" | "button";
 type HeadingTag = "span" | "p" | "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 type FieldType = "text" | "email" | "tel" | "url";
@@ -305,7 +305,7 @@ function InlineEdit({
   ...rest
 }: InlineEditProps) {
   const messages = useMessages();
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const reduced = useReducedMotion() ?? false;
   const errorId = React.useId();
 
@@ -716,7 +716,7 @@ function InlineEdit({
           onFocus={onViewFocus}
           className={cn(
             "group/view ok-text relative flex w-full min-w-0 cursor-text bg-transparent text-start text-foreground outline-transparent forced-colors:border",
-            CONTROL_FOCUS.soft,
+            CONTROL_FOCUS,
             "transition-[background-color] duration-(--ok-dur-hover) ease-(--ok-ease-out)",
             look.box,
             multiline ? cn("items-start", look.area) : "items-center",

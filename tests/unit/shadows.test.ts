@@ -17,7 +17,6 @@ import {
   type ShadowLayer,
 } from "../../app/_lib/shadows";
 import { DEFAULT_CHOICE, baseItem, generateTheme } from "../../app/_lib/theme-gen";
-import { SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
 import { declarations, findRule } from "../../scripts/css";
 import { foundationTheme } from "../../scripts/registry-sync";
 import { readStyle } from "./helpers/files";
@@ -230,8 +229,6 @@ describe("the modes", () => {
     for (const name of [...SHADOW_RUNGS, "inset", "pressed"]) {
       expect(scope[`--ok-shadow-${name}`]).toBe("0 0 transparent");
     }
-    // The border of a soft surface is transparent, which forced colors draw in a system color.
-    expect(SURFACE_LOOK.soft).toContain("border-transparent");
   });
 });
 
@@ -270,19 +267,6 @@ describe("the light on a surface", () => {
           names.every((name) => declarations(rule.children)[name] === "0 0 transparent"),
       );
       expect({ query, gone }).toEqual({ query, gone: true });
-    }
-  });
-
-  test("a soft surface has no border or ring; what sets it off is a shadow", () => {
-    expect(SURFACE_LOOK.soft.split(" ")).toContain("border-transparent");
-    expect(SURFACE_LOOK.soft).not.toMatch(/(^| )(ring|inset-ring)/);
-    expect(SURFACE_LOOK.soft.split(" ")).toContain("shadow-md");
-  });
-
-  test("only the soft surface carries a shadow of its own, and no look carries a lit edge", () => {
-    for (const [variant, classes] of Object.entries(SURFACE_LOOK)) {
-      expect(classes).not.toContain("inset-shadow-lit");
-      expect(/(^| )shadow-(?!none)/.test(classes)).toBe(variant === "soft");
     }
   });
 });
@@ -371,7 +355,6 @@ describe("the components", () => {
           use: use.component,
           ok:
             source.includes(use.className) ||
-            (/SURFACE_LOOK/.test(source) && lookMaps.includes(use.className)) ||
             // A popup takes its look from the shared maps, which write the class out.
             (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)) ||
             // An open list is the overlay surface of lib/control.ts.
@@ -401,13 +384,6 @@ describe("the components", () => {
     // The overlay level of the layer rules: a popover, a tooltip and a toast share `shadow-lg`.
     expect(rank("popover")).toBe(rank("toast"));
     expect(rank("tooltip")).toBe(rank("toast"));
-  });
-
-  test("a soft surface takes a shadow, an outline one takes none, and bare takes none", () => {
-    expect(SURFACE_LOOK.soft).toContain("shadow-md");
-    expect(SURFACE_LOOK.outline).not.toMatch(/shadow-/);
-    expect(SURFACE_LOOK.bare).toContain("shadow-none");
-    expect(SURFACE_LOOK.soft).toContain("border-transparent");
   });
 
   test("a popup that has no edge is a rung deeper than the one that has", () => {

@@ -59,7 +59,7 @@ describe("LineChart on the server", () => {
   });
 
   test("the panel is one flat style: the look of the page does not change it", () => {
-    const within = (variant: "outline" | "soft" | "bare") =>
+    const within = (variant: "soft" | "bare") =>
       renderToStaticMarkup(
         <FieldLookProvider variant={variant}>
           <LineChart data={data} aria-label="Visits" surface>
@@ -68,7 +68,6 @@ describe("LineChart on the server", () => {
         </FieldLookProvider>,
       );
     const soft = within("soft");
-    expect(within("outline")).toBe(soft);
     expect(within("bare")).toBe(soft);
     expect(soft).toContain("shadow-md");
     expect(soft).not.toContain("bg-transparent");

@@ -36,7 +36,7 @@ import {
   TooltipShortcut,
   TooltipTrigger,
 } from "@/components/okui/tooltip";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { FIELD_BOX, fieldFocus } from "@/lib/okui/control";
 import type { IconData } from "@/lib/okui/icon-render";
@@ -307,7 +307,7 @@ type RichTextEditorProps = {
   /** The direction of the text. `auto` lets each block follow its first strong letter. */
   dir?: RichTextDirection;
   /** The look: `soft` (default), a fill with no edge, or `bare`, with no box. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Adds the soft halo around the focus mark. Off by default, as on every field. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -384,7 +384,7 @@ function RichTextEditor({
 }: RichTextEditorProps) {
   const messages = useMessages();
   const text = messages.richText;
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const field = useFieldControl();
   const scope = `okui-rte-${React.useId()}`;
   const editable = !readOnly && !disabled;

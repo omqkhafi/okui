@@ -3,7 +3,6 @@ import { Countdown } from "@/components/okui/countdown";
 const VARIANTS = [
   "default",
   "secondary",
-  "outline",
   "ghost",
   "success",
   "warning",

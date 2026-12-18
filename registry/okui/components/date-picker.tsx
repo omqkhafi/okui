@@ -18,7 +18,7 @@ import { DATE_SEGMENT } from "@/components/okui/date-input";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { controlSize, fieldFocus, fieldStep, GROUP_BOX, rowSize } from "@/lib/okui/control";
 import {
   dateProblem,
@@ -81,7 +81,7 @@ function fieldClass({
   width,
 }: {
   size: Size;
-  variant: FlatVariant;
+  variant: FieldVariant;
   focusRing: boolean;
   focusLine: boolean;
   width: string;
@@ -224,7 +224,7 @@ type DatePickerProps = {
   /** Height from the control tokens, level with an Input and a Button. */
   size?: Size;
   /** How the field looks: `soft` (default), a fill with no edge, or `bare`, with no box. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Shows the soft focus halo around the field while a part has the focus. Off by default, as on an `Input`. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -366,7 +366,7 @@ function DatePicker({
   "aria-describedby": ariaDescribedby,
   endLabel,
 }: DatePickerProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const errorId = React.useId();

@@ -8,15 +8,15 @@ import {
   type RowGeometry,
   type RunCenter,
   type SampleGeometry,
-} from "../../scripts/looks/geometry";
+} from "../../scripts/measure/geometry";
 import {
   LAYERS_PATH,
   readLayers,
   SELECTORS,
   type LayerFinding,
   type LayerRule,
-} from "../../scripts/looks/layers";
-import { MODES, openPage } from "../../scripts/looks/measure";
+} from "../../scripts/measure/layers";
+import { MODES, openPage } from "../../scripts/measure/measure";
 import {
   LAYER_LOCALES,
   layerExamples,

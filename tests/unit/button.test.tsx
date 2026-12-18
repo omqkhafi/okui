@@ -250,7 +250,7 @@ describe("source rules", () => {
     for (const variant of VARIANTS) {
       expect(buttonVariants({ variant })).not.toMatch(/(^|[ :])(inset-)?(shadow|ring)-/);
     }
-    for (const look of ["outline", "soft", "bare"] as const) {
+    for (const look of ["soft", "bare"] as const) {
       const html = renderToStaticMarkup(
         <FieldLookProvider variant={look}>
           <Button>Save</Button>

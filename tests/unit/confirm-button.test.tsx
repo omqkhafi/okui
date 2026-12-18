@@ -349,7 +349,7 @@ describe("ConfirmButton on the server", () => {
     // Forced colors drop the fill: the outline is what is left of the panel there.
     expect(own).toContain("forced-colors:outline-solid");
     const inherited = panel(
-      <FieldLookProvider variant="outline">
+      <FieldLookProvider variant="bare">
         <ConfirmButton open label="Delete" />
       </FieldLookProvider>,
     );

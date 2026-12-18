@@ -244,7 +244,7 @@ function MenuTrigger({ className, ...props }: MenuTriggerProps) {
   return (
     <MenuTriggerPrimitive
       {...props}
-      className={cn(bar && [BAR_TRIGGER, bundle(bar.size), CONTROL_FOCUS_INSET.soft], className)}
+      className={cn(bar && [BAR_TRIGGER, bundle(bar.size), CONTROL_FOCUS_INSET], className)}
     />
   );
 }
@@ -1018,7 +1018,7 @@ function NavigationMenuTrigger({
       className={cn(
         NAV_ITEM,
         inPanel ? NAV_ITEM_ROW : [NAV_ITEM_BAR, bundle(nav?.size ?? "md")],
-        inPanel ? CONTROL_FOCUS_INSET.soft : CONTROL_FOCUS.soft,
+        inPanel ? CONTROL_FOCUS_INSET : CONTROL_FOCUS,
         className,
       )}
     >
@@ -1215,8 +1215,8 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
       {...props}
       className={cn(
         inPanel
-          ? [NAV_LINK, CONTROL_FOCUS_INSET.soft]
-          : [NAV_ITEM, NAV_ITEM_BAR, bundle(nav?.size ?? "md"), CONTROL_FOCUS.soft],
+          ? [NAV_LINK, CONTROL_FOCUS_INSET]
+          : [NAV_ITEM, NAV_ITEM_BAR, bundle(nav?.size ?? "md"), CONTROL_FOCUS],
         nav?.orientation === "vertical" && !inPanel && "flex-1",
         className,
       )}

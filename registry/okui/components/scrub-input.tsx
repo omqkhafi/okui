@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { Icon } from "@/components/okui/icon";
 import { inputGroupVariants } from "@/components/okui/input";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
-import { useFlatFieldLook, type FlatVariant } from "@/hooks/okui/use-field-look";
+import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { fieldFocus, GROUP_BOX } from "@/lib/okui/control";
 import type { Numerals } from "@/lib/okui/digits";
@@ -79,7 +79,7 @@ type ScrubInputProps = {
   /** Draws how far the value is between `min` and `max` as a quiet fill. Needs both limits. */
   track?: boolean;
   /** `soft` (default), a fill with no edge, or `bare`, with no box. */
-  variant?: FlatVariant;
+  variant?: FieldVariant;
   /** Draws the soft halo around the field while it has the keyboard focus. Off by default. */
   focusRing?: boolean;
   /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
@@ -210,7 +210,7 @@ function ScrubInput({
   className,
   ref,
 }: ScrubInputProps) {
-  const { variant, focusRing } = useFlatFieldLook({ variant: ownVariant, focusRing: ownRing });
+  const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const language = useLocale();
   const generated = React.useId();
