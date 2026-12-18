@@ -252,7 +252,7 @@ describe("source rules", () => {
     }
     for (const look of ["outline", "soft", "bare"] as const) {
       const html = renderToStaticMarkup(
-        <FieldLookProvider variant={look} depth>
+        <FieldLookProvider variant={look}>
           <Button>Save</Button>
         </FieldLookProvider>,
       );

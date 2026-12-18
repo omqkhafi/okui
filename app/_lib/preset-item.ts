@@ -8,10 +8,9 @@
 //
 // What a choice becomes in the project:
 //   shape, radius      CSS variables on :root, the same tokens [data-ok-shape] sets on an element
-//   variant, ring, depth  lib/okui/look.ts, the default every field falls back to (useFieldLook)
+//   variant, ring      lib/okui/look.ts, the default every field falls back to (useFieldLook)
 //   base, accent       the theme items (or the generated theme, for a color of your own)
 // The color mode and the direction are not part of a preset: the printed steps only say where to set them.
-import { hasOwnDepth } from "../../registry/okui/lib/look-maps";
 import { REGISTRY_NAME, REGISTRY_URL_TEMPLATE, SITE_URL } from "./site";
 import {
   DEFAULT_PRESET,
@@ -67,26 +66,19 @@ export const SHAPE_TOKENS: Record<PresetShape, Tokens> = {
   },
 };
 
-/** The text of lib/okui/look.ts for a variant, a focus ring and a depth (`null`: the variant's). */
-export function lookSource(
-  variant: string,
-  focusRing: boolean,
-  depth: boolean | null = null,
-): string {
-  // Written only when it differs from what the variant has by itself.
-  const own = hasOwnDepth(variant);
-  const raised = (depth ?? own) === own ? "" : `\n  depth: ${depth},`;
+/** The text of lib/okui/look.ts for a variant and a focus ring. */
+export function lookSource(variant: string, focusRing: boolean): string {
   return `// SPDX-License-Identifier: Apache-2.0
 import type { FieldLook } from "@/hooks/okui/use-field-look";
 
 /**
  * The look a field takes when neither the field nor a \`FieldLookProvider\` above it says otherwise.
- * \`shadcn init\` with an OKUI preset writes this file from the preset's field variant, focus ring
- * and depth; edit it by hand, or run init with another preset, to change it for the whole project.
+ * \`shadcn init\` with an OKUI preset writes this file from the preset's field variant and focus ring;
+ * edit it by hand, or run init with another preset, to change it for the whole project.
  */
-export const DEFAULT_LOOK: Required<FieldLook> & { depth?: boolean } = {
+export const DEFAULT_LOOK: Required<FieldLook> = {
   variant: ${JSON.stringify(variant)},
-  focusRing: ${focusRing},${raised}
+  focusRing: ${focusRing},
 };
 `;
 }
@@ -214,7 +206,7 @@ export function presetItem(
         path: "registry/okui/lib/look.ts",
         type: "registry:lib",
         target: "lib/okui/look.ts",
-        content: lookSource(choice.variant, choice.ring, choice.depth),
+        content: lookSource(choice.variant, choice.ring),
       },
     ];
   }

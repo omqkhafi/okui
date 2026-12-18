@@ -90,22 +90,14 @@ describe("the head script", () => {
     expect("pvStale" in p.dataset).toBe(true);
   });
 
-  test("a depth against the variant's own marks the page, and the raised surfaces follow it", () => {
-    const raised = page(stored({ depth: true }), "en", [{ "data-pv": "variant" }]);
-    raised.run(PREVIEW_HEAD_SCRIPT);
-    expect(raised.dataset.pvWant).toBe("soft.0.1");
-    expect("pvStale" in raised.dataset).toBe(true);
-    raised.run(PREVIEW_BODY_SCRIPT);
-    expect(raised.nodes[0]!.attrs["data-look-depth"]).toBe("");
-
-    // The style is flat: a page the server drew raised is brought down.
-    const flat = page(stored({ variant: "bare", depth: false }), "en", [
-      { "data-pv": "variant", "data-look-depth": "" },
-    ]);
-    flat.run(PREVIEW_HEAD_SCRIPT);
-    expect(flat.dataset.pvWant).toBe("bare.0");
-    flat.run(PREVIEW_BODY_SCRIPT);
-    expect("data-look-depth" in flat.nodes[0]!.attrs).toBe(false);
+  test("a depth stored by an older version is ignored: the look is the variant and the ring", () => {
+    const old = page(stored({ depth: true }), "en", [{ "data-pv": "variant" }]);
+    old.run(PREVIEW_HEAD_SCRIPT);
+    expect("pvWant" in old.dataset).toBe(true);
+    expect(old.dataset.pvWant).toBe("soft.0");
+    expect("pvStale" in old.dataset).toBe(false);
+    old.run(PREVIEW_BODY_SCRIPT);
+    expect("data-look-depth" in old.nodes[0]!.attrs).toBe(false);
   });
 
   test("the default look, nothing stored, or corrupt data leave the page unmarked", () => {

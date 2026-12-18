@@ -9,7 +9,6 @@ import { Icon } from "../site-icon";
 import { Input } from "@/components/okui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/okui/popover";
 import { Segmented } from "@/components/okui/segmented";
-import { Toggle } from "@/components/okui/toggle";
 import {
   Select,
   SelectContent,
@@ -24,7 +23,6 @@ import { CloseIcon } from "@/lib/okui/icons/close";
 import { ColorWheelIcon } from "@/lib/okui/icons/color-wheel";
 import { FocusIcon } from "@/lib/okui/icons/focus";
 import { InfoCircleIcon } from "@/lib/okui/icons/info-circle";
-import { LayersIcon } from "@/lib/okui/icons/layers";
 import { LayoutDashboardIcon } from "@/lib/okui/icons/layout-dashboard";
 import { PaletteIcon } from "@/lib/okui/icons/palette";
 import { RefreshIcon } from "@/lib/okui/icons/refresh";
@@ -47,7 +45,6 @@ import {
   type PreviewBase,
   type Radius,
   type Shape,
-  depthOf,
 } from "../../_lib/preview-settings";
 import { usePreviewTheme } from "../../_lib/preview-theme";
 import { cn } from "../../_lib/utils";
@@ -199,37 +196,6 @@ function RingControl({
       options={[
         { value: "off", label: m.ringOff },
         { value: "on", label: m.ringOn },
-      ]}
-    />
-  );
-}
-
-// The variant's own depth is not stored, so it keeps following the variant.
-const depthChoice = (look: CreateLook, raised: boolean) =>
-  raised === depthOf(look.variant, null) ? null : raised;
-
-export function DepthControl({
-  look,
-  onChange,
-  name,
-  locale,
-}: {
-  look: CreateLook;
-  onChange: Change;
-  name: Name;
-  locale: Locale;
-}) {
-  const m = siteMessages[locale];
-  return (
-    <Segmented
-      size="sm"
-      fullWidth
-      {...name}
-      value={depthOf(look.variant, look.depth) ? "on" : "off"}
-      onValueChange={(next) => next && onChange({ depth: depthChoice(look, next === "on") })}
-      options={[
-        { value: "off", label: m.depthOff },
-        { value: "on", label: m.depthOn },
       ]}
     />
   );
@@ -649,7 +615,7 @@ function Mark({ icon, title }: { icon: IconData; title: string }) {
 
 /**
  * The Customize bar: the choices of the look in one row, docked under the floating header like the
- * toolbar of the Colors page. Variant, Shape, Radius and Focus ring are segmented controls, with a toggle for depth beside the variant; Base
+ * toolbar of the Colors page. Variant, Shape, Radius and Focus ring are segmented controls; Base
  * and Accent are chips that open their colors; Shuffle and Start over are at the end, and the note
  * on contrast is behind an info button. Radius folds away under Sharp.
  */
@@ -686,23 +652,6 @@ export function CreateBar({
           locale={locale}
           name={{ "aria-label": m.variant }}
         />
-        {/* Beside the variant it belongs to, and one button wide: the row has no room for two. */}
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Toggle
-                size="sm"
-                variant="soft"
-                aria-label={m.depth}
-                pressed={depthOf(look.variant, look.depth)}
-                onPressedChange={(pressed) => onChange({ depth: depthChoice(look, pressed) })}
-              />
-            }
-          >
-            <Icon icon={LayersIcon} />
-          </TooltipTrigger>
-          <TooltipContent>{m.depth}</TooltipContent>
-        </Tooltip>
       </div>
       <div className="dock-group">
         <ShapeControl
@@ -893,17 +842,6 @@ export function CreatePanel({
               locale={locale}
               name={named("variant")}
             />
-          </Group>
-
-          <Group
-            id={id("depth")}
-            title={m.depth}
-            icon={LayersIcon}
-            changed={depthOf(look.variant, look.depth) !== depthOf(look.variant, null)}
-            onReset={() => onChange({ depth: null })}
-            resetLabel={reset(m.depth)}
-          >
-            <DepthControl look={look} onChange={onChange} locale={locale} name={named("depth")} />
           </Group>
 
           <Group

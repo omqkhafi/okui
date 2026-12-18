@@ -385,4 +385,4 @@ They read strings, not the DOM. They do not know which element a class lands on,
 
 ## Retiring: the three looks
 
-The three looks (`outline`, `soft`, `bare`), the look maps (`FIELD_FOCUS`, `CONTROL_FOCUS`, `SURFACE_LOOK`, `POPUP_LOOK`), `FieldLookProvider`, `useFieldLook` and the `variant`, `focusRing` and `depth` props are being replaced by one flat style, one component at a time. They are removed in the final cleanup PR. Until then `AGENTS.md` keeps their rules, marked as retiring, and the design rules above are the ones every new change follows.
+The three looks (`outline`, `soft`, `bare`), the look maps (`FIELD_FOCUS`, `CONTROL_FOCUS`, `SURFACE_LOOK`, `POPUP_LOOK`), `FieldLookProvider`, `useFieldLook` and the `variant` and `focusRing` props are being replaced by one flat style, one component at a time. They are removed in the final cleanup PR. Until then `AGENTS.md` keeps their rules, marked as retiring, and the design rules above are the ones every new change follows.

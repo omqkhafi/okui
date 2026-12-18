@@ -9,65 +9,17 @@ import type { FieldVariant } from "@/hooks/okui/use-field-look";
 // Class names are written out in full: Tailwind finds classes by reading the source, so a name
 // built from pieces would never be generated. Whole classes may be joined with a space.
 
-/** Whether a look has depth when nothing says otherwise. The style is flat, so none does. */
-export const hasOwnDepth = (_variant: string): boolean => false;
-
 // ---- Surfaces: a card, a calendar, a chart, a panel ---------------------------------------------
 
 /**
  * What a raised surface (a card, a calendar, a panel) wears in each look, so that a surface and the
  * fields on it change together. `soft` (the default) has no edge: a solid fill and a shadow set it
- * off the page. `bare` has neither fill nor edge. `outline` is the edge. `SURFACE_DEPTH` adds the lit
- * edge where a project asks for `depth`.
+ * off the page. `bare` has neither fill nor edge. `outline` is the edge.
  */
 export const SURFACE_LOOK: Record<FieldVariant, string> = {
   outline: "border-border bg-card",
   soft: "border-transparent bg-card shadow-md",
   bare: "border-transparent bg-transparent shadow-none",
-};
-
-// The depth of the `soft` look is one stack, written once in the foundation styles (`--ok-lit`,
-// `--ok-shadow-*`) and named here for each kind of thing. A component never
-// writes a shadow of its own for it: it reads one of these when its resolved look has depth.
-//
-//   raised     a control that has no border of its own: the contact shadow and the lit edge.
-//   surface    a card or a panel: the same stack, and a larger soft shadow under it in `soft`.
-//   floating   a popup: its drop shadow is its own, so only the lit edge is added (`LIT_EDGE`).
-//
-// A text field has none, in any look: `soft` is a tonal fill on the page, flat, and what lifts it is
-// the keyboard focus (see `FIELD_FOCUS`). Depth goes to what is raised: a control, a card, a popup.
-
-/** The depth of a raised control with no border of its own: a filled button, a thumb, a tile. */
-export const CONTROL_DEPTH = "shadow-xs inset-shadow-lit";
-
-/** The same stack for a control inside a border, where the lit edge is quieter. */
-export const CONTROL_DEPTH_BORDERED = "shadow-xs inset-shadow-lit-bordered";
-
-/**
- * The depth of a control that is a box in the look it follows. `outline` has its edge, so the lit
- * edge is the quiet one; `soft` has none; `bare` has no box.
- */
-export const BOX_DEPTH: Record<FieldVariant, string> = {
-  outline: CONTROL_DEPTH_BORDERED,
-  soft: CONTROL_DEPTH,
-  bare: "",
-};
-
-/** The depth of a raised surface (a card, a calendar, a panel). `bare` has no box, so nothing to raise. */
-export const SURFACE_DEPTH: Record<FieldVariant, string> = {
-  outline: CONTROL_DEPTH_BORDERED,
-  soft: "shadow-md inset-shadow-lit",
-  bare: "",
-};
-
-/**
- * The lit edge alone, for what already has its shadow: a popup or a dialog keeps its drop shadow
- * in every look, because it floats, and takes this when the look has depth.
- */
-export const LIT_EDGE: Record<FieldVariant, string> = {
-  outline: "inset-shadow-lit-bordered",
-  soft: "inset-shadow-lit",
-  bare: "",
 };
 
 // ---- Boxes: an outline button, a command, a bar ---------------------------------------------------
@@ -138,7 +90,7 @@ export const FIELD_BARE_RING = "rounded-(--ok-radius-control) px-2.5";
 // `focusRing` only adds the halo, and each look draws it in its own language.
 //
 //   outline  the edge made stronger. The same 1px border, a step darker: nothing is doubled.
-//   soft     no edge to strengthen, so the mark is depth: a thin ring set 2px off the surface (an
+//   soft     no edge to strengthen, so the mark is a thin ring set 2px off the surface (an
 //            outline outside the box, not a border) and the fill lifting a step toward the light.
 //   bare     no mark: the caret alone. A line under the text comes only from `focusLine`
 //            (`FOCUS_LINE`, lib/okui/control.ts), the box and halo only from `focusRing`.
@@ -344,7 +296,7 @@ export const FIELD_MARK_SLOT: Record<FieldVariant, string> = {
 
 // ---- Popups: the list of a select, a menu, a command ----------------------------------------------
 
-// Depth is in the fill: what floats is the lightest layer. In light that is white (`--popover`), and
+// What floats is told by its fill: it is the lightest layer. In light that is white (`--popover`), and
 // in the dark, where a shadow barely shows, a step off the cards it may cover.
 const FLOATING_FILL =
   "bg-popover dark:bg-[color-mix(in_oklab,var(--popover),var(--popover-foreground)_6%)]";

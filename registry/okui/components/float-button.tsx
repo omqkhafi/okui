@@ -63,7 +63,7 @@ type FloatButtonProps = Omit<ButtonProps, "items" | "onAction"> &
     scrim?: boolean;
   };
 
-// Flat like every button: no shadow. If buttons get depth one day, it starts here.
+// Flat like every button: no shadow.
 const ROUND = "rounded-(--ok-radius-full)";
 // A secondary one lies over the page's own greys with no shadow to lift it, so its fill steps up
 // from the surfaces, further on a dark page.

@@ -179,21 +179,18 @@ describe("the command", () => {
   });
 });
 
-describe("depth in a preset", () => {
-  test("a depth that is the variant's own is a code of version 1, the same as before", () => {
-    expect(encodePreset(choice({ depth: false }))).toBe("1000f8");
-    const bare = choice({ variant: "bare" });
-    expect(encodePreset({ ...bare, depth: false })).toBe(encodePreset(bare));
-    expect(encodePreset(bare).startsWith("1")).toBe(true);
+describe("there is one version", () => {
+  test("the default code is version 1 and a look has no depth", () => {
+    expect(encodePreset(choice({}))).toBe("1000f8");
+    expect(decodePreset("1000f8")).toEqual({ ok: true, choice: choice({}) });
+    expect("depth" in DEFAULT_PRESET).toBe(false);
   });
 
-  test("any other depth is version 2, and comes back", () => {
-    for (const variant of FIELD_VARIANTS) {
-      const flipped = choice({ variant, depth: true });
-      const code = encodePreset(flipped);
-      expect(code.startsWith("2")).toBe(true);
-      expect(decodePreset(code)).toEqual({ ok: true, choice: flipped });
-      expect(samePreset(flipped, choice({ variant }))).toBe(false);
-    }
+  test("a code of the old version 2 is refused, even with a right check character", () => {
+    const body = "20003";
+    expect(decodePreset(body + checkChar(body))).toEqual({
+      ok: false,
+      error: 'unsupported preset version "2"',
+    });
   });
 });

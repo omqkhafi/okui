@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 //
 // The style is flat: a track of the muted fill and, under the checked item, a wash of the text color
 // one step above it, so the choice is told by a fill and by full ink on it, and by nothing else. No
-// edge, no shadow, no depth. Under more contrast the choice gets a ring back, and in forced colors
+// edge and no shadow. Under more contrast the choice gets a ring back, and in forced colors
 // it takes the highlight. `solid` puts the primary color under the choice, for a state that must
 // not be missed. Class names are written out in full, since Tailwind finds classes by reading the
 // source.

@@ -6,11 +6,7 @@ import { renderToString } from "react-dom/server";
 
 import { Calendar } from "../../registry/okui/components/calendar";
 import { Card } from "../../registry/okui/components/card";
-import {
-  FieldLookProvider,
-  SURFACE_DEPTH,
-  SURFACE_LOOK,
-} from "../../registry/okui/hooks/use-field-look";
+import { FieldLookProvider, SURFACE_LOOK } from "../../registry/okui/hooks/use-field-look";
 import { MessagesProvider } from "../../registry/okui/hooks/use-messages";
 import { root } from "./helpers/files";
 
@@ -22,7 +18,6 @@ describe("a raised surface follows the look", () => {
     expect(SURFACE_LOOK.outline).toContain("border-border");
     expect(SURFACE_LOOK.soft).toContain("border-transparent");
     expect(SURFACE_LOOK.soft).toContain("shadow-md");
-    expect(SURFACE_DEPTH.soft).toContain("shadow-md");
     expect(SURFACE_LOOK.bare).toContain("shadow-none");
     expect(SURFACE_LOOK.bare).toContain("bg-transparent");
   });
@@ -39,7 +34,7 @@ describe("a raised surface follows the look", () => {
     // A provider above it changes nothing: a Card has no look to take.
     for (const variant of ["outline", "soft", "bare"] as const) {
       const inside = page(
-        <FieldLookProvider variant={variant} depth>
+        <FieldLookProvider variant={variant}>
           <Card>x</Card>
         </FieldLookProvider>,
       );
@@ -72,15 +67,13 @@ describe("a raised surface follows the look", () => {
     ).not.toContain("ok-hover");
   });
 
-  test("the style is flat: a Calendar is drawn with the lit edge of no look, even where `depth` is on", () => {
-    const calendar = (depth?: boolean) =>
-      page(
-        <FieldLookProvider variant="soft" depth={depth}>
-          <Calendar />
-        </FieldLookProvider>,
-      );
-    expect(calendar()).not.toMatch(/shadow-xs|inset-shadow-lit/);
-    expect(calendar(true)).toBe(calendar());
+  test("the style is flat: a Calendar is drawn with no lit edge in any look", () => {
+    const calendar = page(
+      <FieldLookProvider variant="soft">
+        <Calendar />
+      </FieldLookProvider>,
+    );
+    expect(calendar).not.toMatch(/shadow-xs|inset-shadow-lit/);
   });
 
   test("a Calendar is the same raised surface as a Card, and `bare` drops it", () => {
@@ -101,16 +94,16 @@ describe("a raised surface follows the look", () => {
     expect(inside).toBe(calendar);
   });
 
-  test("Card and Calendar take no `look`, `variant` of a look or `depth`", () => {
+  test("Card and Calendar take no `look` or `variant` of a look", () => {
     const sources = ["card.tsx", "calendar.tsx"].map((file) =>
       readFileSync(join(root, "registry/okui/components", file), "utf8"),
     );
     sources.push(readFileSync(join(root, "registry/okui/lib/calendar-system.tsx"), "utf8"));
     sources.push(readFileSync(join(root, "registry/okui/lib/calendar-look.tsx"), "utf8"));
     for (const source of sources) {
-      expect(
-        /useFieldLook|SURFACE_LOOK|SURFACE_DEPTH|FieldVariant|\blook\??:|\bdepth\b/.test(source),
-      ).toBe(false);
+      expect(/useFieldLook|SURFACE_LOOK|FieldVariant|\blook\??:|\bdepth\b/.test(source)).toBe(
+        false,
+      );
     }
   });
 });

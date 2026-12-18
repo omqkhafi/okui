@@ -5,7 +5,7 @@ import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 
 import { FieldLookProvider } from "@/hooks/okui/use-field-look";
 
-import { depthAttr, usePreviewSettings } from "../../_lib/preview-settings";
+import { usePreviewSettings } from "../../_lib/preview-settings";
 
 // The site's own controls (the settings sheet, the header, the page actions, the search) are
 // OKUI components like the examples are, so they wear the look chosen in the preview settings: the
@@ -30,18 +30,13 @@ export function SiteLook({ children }: { children: ReactNode }) {
       el.removeAttribute("aria-busy");
   }, [hydrated]);
   return (
-    <FieldLookProvider
-      variant={settings.variant}
-      focusRing={settings.ring}
-      depth={settings.depth ?? undefined}
-    >
+    <FieldLookProvider variant={settings.variant} focusRing={settings.ring}>
       {/* The site's own bordered controls (CONTROL in control.ts) read their edge and fill from the
           variant set here, the way the fields do. */}
       <div
         style={{ display: "contents" }}
         data-pv="variant"
         data-look-variant={settings.variant}
-        data-look-depth={depthAttr(settings.variant, settings.depth)}
         suppressHydrationWarning
       >
         {children}
