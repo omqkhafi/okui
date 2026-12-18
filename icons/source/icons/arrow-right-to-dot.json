@@ -2,7 +2,21 @@
   "name": "arrow-right-to-dot",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "right", "to", "dot"], "ar": ["سهم", "يمين", "نقطة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "right",
+      "to",
+      "dot",
+      "direction",
+      "pointer",
+      "move",
+      "next",
+      "forward",
+      "east"
+    ],
+    "ar": ["سهم", "يمين", "نقطة", "اتجاه", "مؤشر", "التالي", "تقدم"]
+  },
   "rtl": "mirror",
   "families": {
     "rounded": {
@@ -11,7 +25,8 @@
           "d": "M17.5 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M2.5 12h12.5",
@@ -29,7 +44,8 @@
           "d": "M17.5 12A2 2 0 0 0 21.5 12A2 2 0 0 0 17.5 12Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M2.5 12L15 12",

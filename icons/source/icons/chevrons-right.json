@@ -2,7 +2,10 @@
   "name": "chevrons-right",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevrons", "right"], "ar": ["أسهم زاوية", "يمين"] },
+  "tags": {
+    "en": ["chevrons", "right", "double", "caret", "fast", "next", "forward", "east"],
+    "ar": ["أسهم زاوية", "يمين", "سهم", "مزدوج", "التالي", "تقدم"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

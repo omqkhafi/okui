@@ -2,7 +2,21 @@
   "name": "key-add",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "add"], "ar": ["مفتاح", "إضافة"] },
+  "tags": {
+    "en": [
+      "key",
+      "add",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["مفتاح", "إضافة", "وصول", "كلمة مرور", "جديد", "إنشاء", "زائد"]
+  },
   "base": "key",
   "modifier": "add",
   "adapted": "hugeicons",

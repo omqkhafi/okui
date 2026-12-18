@@ -2,7 +2,11 @@
   "name": "layers",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["layers"], "ar": ["طبقات"] },
+  "aliases": ["stack", "layer"],
+  "tags": {
+    "en": ["layers", "stack", "levels", "overlap", "layer"],
+    "ar": ["طبقات", "تراكب", "مستويات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

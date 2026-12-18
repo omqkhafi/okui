@@ -2,7 +2,20 @@
   "name": "code-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["code", "circle"], "ar": ["كود", "برمجة", "دائرة"] },
+  "tags": {
+    "en": [
+      "code",
+      "circle",
+      "programming",
+      "developer",
+      "source",
+      "script",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["كود", "برمجة", "دائرة", "مطور", "شيفرة", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "code",
   "adapted": "hugeicons",

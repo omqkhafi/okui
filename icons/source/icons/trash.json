@@ -2,7 +2,11 @@
   "name": "trash",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["trash"], "ar": ["حذف", "سلة المحذوفات"] },
+  "aliases": ["delete", "bin", "remove", "garbage"],
+  "tags": {
+    "en": ["trash", "delete", "remove", "bin", "garbage"],
+    "ar": ["حذف", "سلة المحذوفات", "إزالة", "سلة مهملات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

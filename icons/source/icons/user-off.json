@@ -2,7 +2,22 @@
   "name": "user-off",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "off"], "ar": ["مستخدم", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "user",
+      "off",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["مستخدم", "إيقاف", "معطل", "شخص", "حساب", "عضو", "ملف شخصي", "مغلق", "بدون"]
+  },
   "base": "user",
   "modifier": "off",
   "adapted": "hugeicons",

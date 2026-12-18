@@ -2,7 +2,10 @@
   "name": "elevator",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["elevator"], "ar": ["مصعد"] },
+  "tags": {
+    "en": ["elevator"],
+    "ar": ["مصعد"]
+  },
   "families": {
     "rounded": {
       "layers": [

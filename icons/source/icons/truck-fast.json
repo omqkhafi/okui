@@ -2,7 +2,10 @@
   "name": "truck-fast",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck", "fast"], "ar": ["شاحنة", "سريع"] },
+  "tags": {
+    "en": ["truck", "fast", "delivery", "shipping", "lorry", "transport"],
+    "ar": ["شاحنة", "سريع", "توصيل", "شحن", "نقل"]
+  },
   "families": {
     "rounded": {
       "layers": [

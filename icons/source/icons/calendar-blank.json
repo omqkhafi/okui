@@ -2,7 +2,10 @@
   "name": "calendar-blank",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "blank"], "ar": ["تقويم", "فارغ"] },
+  "tags": {
+    "en": ["calendar", "blank", "date", "day", "month", "schedule", "event", "agenda"],
+    "ar": ["تقويم", "فارغ", "تاريخ", "يوم", "موعد", "جدول"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

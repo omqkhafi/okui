@@ -2,7 +2,21 @@
   "name": "mail-close",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "close"], "ar": ["بريد", "إغلاق"] },
+  "tags": {
+    "en": [
+      "mail",
+      "close",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["بريد", "إغلاق", "إيميل", "رسالة", "مظروف", "إلغاء", "خروج"]
+  },
   "base": "mail",
   "modifier": "close",
   "adapted": "hugeicons",

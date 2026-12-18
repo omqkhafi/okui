@@ -2,7 +2,10 @@
   "name": "presentation",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["presentation"], "ar": ["عرض تقديمي"] },
+  "tags": {
+    "en": ["presentation", "slides", "deck", "pitch", "screen"],
+    "ar": ["عرض تقديمي", "شرائح", "شاشة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

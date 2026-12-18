@@ -2,7 +2,10 @@
   "name": "parachute",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["parachute"], "ar": ["مظلة هبوط"] },
+  "tags": {
+    "en": ["parachute"],
+    "ar": ["مظلة هبوط"]
+  },
   "families": {
     "rounded": {
       "layers": [

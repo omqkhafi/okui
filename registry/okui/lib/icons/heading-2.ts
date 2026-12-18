@@ -37,5 +37,16 @@ const rounded: IconData["families"]["rounded"] = {
     { d: "M3.5 12L13.5 12", role: "out" },
   ],
 };
+const sharp: IconData["families"]["sharp"] = {
+  layers: [
+    { d: "M3.5 5L3.5 19", role: "out", sec: true, fade: true },
+    { d: "M13.5 5L13.5 19", role: "out" },
+    {
+      d: "M20.5 19L16.5 19L16.5 18.691C16.5 18.252 16.5 18.033 16.587 17.838C16.673 17.644 16.836 17.498 17.162 17.204L20.5 14.2L20.5 13C20.5 11.895 19.605 11 18.5 11C17.395 11 16.5 11.895 16.5 13L16.5 13.4",
+      role: "out",
+    },
+    { d: "M3.5 12L13.5 12", role: "out" },
+  ],
+};
 
-export const Heading2Icon: IconData = { name: "heading-2", families: { rounded, sharp: rounded } };
+export const Heading2Icon: IconData = { name: "heading-2", families: { rounded, sharp } };

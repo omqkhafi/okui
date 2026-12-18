@@ -2,7 +2,10 @@
   "name": "import",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["import"], "ar": ["استيراد"] },
+  "tags": {
+    "en": ["import"],
+    "ar": ["استيراد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

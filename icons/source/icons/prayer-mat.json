@@ -2,7 +2,11 @@
   "name": "prayer-mat",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["prayer", "mat"], "ar": ["صلاة", "سجادة"] },
+  "aliases": ["sajjadah", "prayer-rug"],
+  "tags": {
+    "en": ["prayer", "mat", "salah", "worship", "islam", "sajjadah", "rug"],
+    "ar": ["صلاة", "سجادة", "عبادة", "دعاء"]
+  },
   "families": {
     "rounded": {
       "layers": [

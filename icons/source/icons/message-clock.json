@@ -2,7 +2,22 @@
   "name": "message-clock",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "clock"], "ar": ["رسالة", "ساعة"] },
+  "tags": {
+    "en": [
+      "message",
+      "clock",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["رسالة", "ساعة", "محادثة", "تعليق", "دردشة", "وقت", "زمن", "موعد"]
+  },
   "base": "message",
   "modifier": "clock",
   "adapted": "hugeicons",

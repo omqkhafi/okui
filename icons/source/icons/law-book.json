@@ -2,7 +2,10 @@
   "name": "law-book",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["law", "book"], "ar": ["قانون", "كتاب"] },
+  "tags": {
+    "en": ["law", "book", "legal", "justice", "regulation", "read", "library", "study", "manual"],
+    "ar": ["قانون", "كتاب", "نظام", "عدالة", "تشريع", "قراءة", "مكتبة", "دراسة"]
+  },
   "families": {
     "rounded": {
       "layers": [

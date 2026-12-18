@@ -2,7 +2,10 @@
   "name": "arrow-diagonal-circle",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["arrow", "diagonal", "circle"], "ar": ["سهم", "قطري", "دائرة"] },
+  "tags": {
+    "en": ["arrow", "diagonal", "circle", "direction", "pointer", "move", "round", "ring", "dot"],
+    "ar": ["سهم", "قطري", "دائرة", "اتجاه", "مؤشر", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

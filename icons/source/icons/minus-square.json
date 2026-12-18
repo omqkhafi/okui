@@ -2,7 +2,10 @@
   "name": "minus-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["minus", "square"], "ar": ["ناقص", "طرح", "مربع"] },
+  "tags": {
+    "en": ["minus", "square", "subtract", "less", "remove", "box", "rectangle", "block"],
+    "ar": ["ناقص", "طرح", "مربع", "إنقاص", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

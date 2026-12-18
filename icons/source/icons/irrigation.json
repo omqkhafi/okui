@@ -2,7 +2,10 @@
   "name": "irrigation",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["irrigation"], "ar": ["ري"] },
+  "tags": {
+    "en": ["irrigation"],
+    "ar": ["ري"]
+  },
   "families": {
     "rounded": {
       "layers": [

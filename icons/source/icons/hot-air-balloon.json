@@ -2,7 +2,10 @@
   "name": "hot-air-balloon",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["hot", "air", "balloon"], "ar": ["ساخن", "هواء", "بالون"] },
+  "tags": {
+    "en": ["hot", "air", "balloon"],
+    "ar": ["ساخن", "هواء", "بالون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

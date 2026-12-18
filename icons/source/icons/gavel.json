@@ -2,7 +2,10 @@
   "name": "gavel",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["gavel"], "ar": ["مطرقة قاضي"] },
+  "tags": {
+    "en": ["gavel", "judge", "court", "auction", "verdict"],
+    "ar": ["مطرقة قاضي", "مطرقة", "قاضي", "محكمة", "حكم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

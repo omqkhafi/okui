@@ -2,7 +2,10 @@
   "name": "camel",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["camel"], "ar": ["جمل"] },
+  "tags": {
+    "en": ["camel"],
+    "ar": ["جمل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

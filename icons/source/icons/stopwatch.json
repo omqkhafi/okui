@@ -2,7 +2,11 @@
   "name": "stopwatch",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["stopwatch"], "ar": ["ساعة إيقاف"] },
+  "aliases": ["chronometer", "lap-timer"],
+  "tags": {
+    "en": ["stopwatch", "chronometer", "lap", "timer"],
+    "ar": ["ساعة إيقاف"]
+  },
   "families": {
     "rounded": {
       "layers": [

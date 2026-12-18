@@ -2,7 +2,10 @@
   "name": "toggle-on",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["toggle", "on"], "ar": ["مفتاح تبديل"] },
+  "tags": {
+    "en": ["toggle", "on"],
+    "ar": ["مفتاح تبديل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

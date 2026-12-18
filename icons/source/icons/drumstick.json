@@ -2,7 +2,10 @@
   "name": "drumstick",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["drumstick"], "ar": ["فخذ دجاج"] },
+  "tags": {
+    "en": ["drumstick"],
+    "ar": ["فخذ دجاج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

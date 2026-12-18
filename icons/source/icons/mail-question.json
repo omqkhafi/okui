@@ -2,7 +2,21 @@
   "name": "mail-question",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "question"], "ar": ["بريد", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "mail",
+      "question",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["بريد", "سؤال", "استفهام", "إيميل", "رسالة", "مظروف", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "mail",
   "modifier": "question",
   "adapted": "hugeicons",

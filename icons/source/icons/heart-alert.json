@@ -2,7 +2,22 @@
   "name": "heart-alert",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart", "alert"], "ar": ["قلب", "مفضلة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "heart",
+      "alert",
+      "like",
+      "love",
+      "favorite",
+      "care",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["قلب", "مفضلة", "تنبيه", "إعجاب", "حب", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "heart",
   "modifier": "alert",
   "adapted": "hugeicons",

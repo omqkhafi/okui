@@ -2,7 +2,10 @@
   "name": "faucet",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["faucet"], "ar": ["صنبور"] },
+  "tags": {
+    "en": ["faucet"],
+    "ar": ["صنبور"]
+  },
   "families": {
     "rounded": {
       "layers": [

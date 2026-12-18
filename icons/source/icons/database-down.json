@@ -2,7 +2,10 @@
   "name": "database-down",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "down"], "ar": ["قاعدة بيانات", "أسفل"] },
+  "tags": {
+    "en": ["database", "down", "data", "storage", "records", "sql", "lower", "descend", "below"],
+    "ar": ["قاعدة بيانات", "أسفل", "تخزين", "سجلات", "تحت", "نزول", "هبوط"]
+  },
   "base": "database",
   "modifier": "down",
   "adapted": "hugeicons",

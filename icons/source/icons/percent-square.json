@@ -2,7 +2,10 @@
   "name": "percent-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["percent", "square"], "ar": ["نسبة مئوية", "مربع"] },
+  "tags": {
+    "en": ["percent", "square", "box", "rectangle", "block"],
+    "ar": ["نسبة مئوية", "مربع", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "percent",
   "adapted": "hugeicons",

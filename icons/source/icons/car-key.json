@@ -2,7 +2,21 @@
   "name": "car-key",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["car", "key"], "ar": ["سيارة", "مفتاح"] },
+  "tags": {
+    "en": [
+      "car",
+      "key",
+      "vehicle",
+      "auto",
+      "drive",
+      "automobile",
+      "password",
+      "access",
+      "unlock",
+      "credential"
+    ],
+    "ar": ["سيارة", "مفتاح", "مركبة", "قيادة", "وصول", "كلمة مرور"]
+  },
   "families": {
     "rounded": {
       "layers": [

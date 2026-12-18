@@ -2,7 +2,21 @@
   "name": "briefcase-star",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "star"], "ar": ["حقيبة عمل", "نجمة"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "star",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["حقيبة عمل", "نجمة", "حقيبة", "عمل", "وظيفة", "أعمال", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "briefcase",
   "modifier": "star",
   "adapted": "hugeicons",

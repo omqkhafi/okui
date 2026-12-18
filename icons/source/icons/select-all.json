@@ -2,7 +2,10 @@
   "name": "select-all",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["select", "all"], "ar": ["تحديد", "الكل"] },
+  "tags": {
+    "en": ["select", "all"],
+    "ar": ["تحديد", "الكل"]
+  },
   "families": {
     "rounded": {
       "layers": [

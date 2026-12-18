@@ -2,7 +2,10 @@
   "name": "deposit",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["deposit"], "ar": ["إيداع"] },
+  "tags": {
+    "en": ["deposit"],
+    "ar": ["إيداع"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "clock",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["clock"], "ar": ["ساعة"] },
+  "aliases": ["time", "watch-time"],
+  "tags": {
+    "en": ["clock", "time", "hour", "schedule", "pending", "watch"],
+    "ar": ["ساعة", "وقت", "زمن", "موعد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

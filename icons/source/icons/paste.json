@@ -2,7 +2,11 @@
   "name": "paste",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["paste"], "ar": ["لصق"] },
+  "aliases": ["clipboard-paste"],
+  "tags": {
+    "en": ["paste", "clipboard"],
+    "ar": ["لصق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

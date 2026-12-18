@@ -2,7 +2,22 @@
   "name": "home-alert",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "alert"], "ar": ["الرئيسية", "منزل", "بيت", "تنبيه"] },
+  "tags": {
+    "en": [
+      "home",
+      "alert",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "تنبيه", "البداية", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "home",
   "modifier": "alert",
   "adapted": "hugeicons",

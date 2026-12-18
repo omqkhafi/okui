@@ -2,7 +2,11 @@
   "name": "target",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["target"], "ar": ["هدف"] },
+  "aliases": ["goal-target", "aim", "bullseye"],
+  "tags": {
+    "en": ["target", "goal", "aim", "objective", "focus", "bullseye"],
+    "ar": ["هدف", "غاية", "تصويب", "تركيز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

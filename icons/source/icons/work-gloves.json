@@ -2,7 +2,10 @@
   "name": "work-gloves",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["work", "gloves"], "ar": ["عمل", "قفازات"] },
+  "tags": {
+    "en": ["work", "gloves"],
+    "ar": ["عمل", "قفازات"]
+  },
   "families": {
     "rounded": {
       "layers": [

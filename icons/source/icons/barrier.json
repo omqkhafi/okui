@@ -2,7 +2,10 @@
   "name": "barrier",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["barrier"], "ar": ["حاجز"] },
+  "tags": {
+    "en": ["barrier"],
+    "ar": ["حاجز"]
+  },
   "families": {
     "rounded": {
       "layers": [

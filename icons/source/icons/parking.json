@@ -2,7 +2,10 @@
   "name": "parking",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["parking"], "ar": ["موقف سيارات"] },
+  "tags": {
+    "en": ["parking"],
+    "ar": ["موقف سيارات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

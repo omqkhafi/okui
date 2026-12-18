@@ -2,7 +2,21 @@
   "name": "home-lock",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "lock"], "ar": ["الرئيسية", "منزل", "بيت", "قفل"] },
+  "tags": {
+    "en": [
+      "home",
+      "lock",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "قفل", "البداية", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "home",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -62,7 +76,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

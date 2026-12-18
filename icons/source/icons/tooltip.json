@@ -2,7 +2,10 @@
   "name": "tooltip",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["tooltip"], "ar": ["تلميح"] },
+  "tags": {
+    "en": ["tooltip"],
+    "ar": ["تلميح"]
+  },
   "families": {
     "rounded": {
       "layers": [

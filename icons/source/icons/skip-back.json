@@ -2,7 +2,10 @@
   "name": "skip-back",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["skip", "back"], "ar": ["تخطي", "رجوع"] },
+  "tags": {
+    "en": ["skip", "back"],
+    "ar": ["تخطي", "رجوع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

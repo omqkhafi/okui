@@ -2,7 +2,10 @@
   "name": "stairs",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["stairs"], "ar": ["درج"] },
+  "tags": {
+    "en": ["stairs"],
+    "ar": ["درج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

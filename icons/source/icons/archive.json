@@ -2,7 +2,10 @@
   "name": "archive",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["archive"], "ar": ["أرشيف"] },
+  "tags": {
+    "en": ["archive"],
+    "ar": ["أرشيف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "bell-clock",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "clock"], "ar": ["جرس", "إشعار", "ساعة"] },
+  "tags": {
+    "en": [
+      "bell",
+      "clock",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["جرس", "إشعار", "ساعة", "تنبيه", "تذكير", "وقت", "زمن", "موعد"]
+  },
   "base": "bell",
   "modifier": "clock",
   "adapted": "hugeicons",

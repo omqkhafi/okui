@@ -2,14 +2,18 @@
   "name": "lasso",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["lasso"], "ar": ["تحديد حر"] },
+  "tags": {
+    "en": ["lasso"],
+    "ar": ["تحديد حر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M3.996 16A3 2 0 1 0 9.996 16A3 2 0 0 0 3.996 16Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8.996 22C6.235 22 3.996 19.314 3.996 16",
@@ -27,7 +31,8 @@
       "layers": [
         {
           "d": "M3.996 16A3 2 0 0 0 9.996 16A3 2 0 0 0 3.996 16Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8.996 22C6.235 22 3.996 19.314 3.996 16",

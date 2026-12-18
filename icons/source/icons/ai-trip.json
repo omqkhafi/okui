@@ -2,7 +2,10 @@
   "name": "ai-trip",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["ai", "trip"], "ar": ["ذكاء اصطناعي", "رحلة"] },
+  "tags": {
+    "en": ["ai", "trip", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "رحلة", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -10,7 +13,10 @@
       "layers": [
         {
           "d": "M3 19A3 3 0 0 0 9 19A3 3 0 0 0 3 19Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M12 5L8.5 5C6.567 5 5 6.567 5 8.5C5 10.433 6.567 12 8.5 12L15.5 12C17.433 12 19 13.567 19 15.5C19 17.433 17.433 19 15.5 19L12 19",
@@ -29,7 +35,10 @@
       "layers": [
         {
           "d": "M3 19A3 3 0 0 0 9 19A3 3 0 0 0 3 19Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M12 5L8.5 5C6.567 5 5 6.567 5 8.5C5 10.433 6.567 12 8.5 12L15.5 12C17.433 12 19 13.567 19 15.5C19 17.433 17.433 19 15.5 19L12 19",

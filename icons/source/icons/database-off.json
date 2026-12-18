@@ -2,7 +2,21 @@
   "name": "database-off",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "off"], "ar": ["قاعدة بيانات", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "database",
+      "off",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["قاعدة بيانات", "إيقاف", "معطل", "تخزين", "سجلات", "مغلق", "بدون"]
+  },
   "base": "database",
   "modifier": "off",
   "adapted": "hugeicons",

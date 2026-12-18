@@ -2,7 +2,10 @@
   "name": "cloud-minus",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "minus"], "ar": ["سحابة", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["cloud", "minus", "storage", "online", "sync", "backup", "subtract", "less", "remove"],
+    "ar": ["سحابة", "ناقص", "طرح", "مزامنة", "تخزين سحابي", "إنقاص"]
+  },
   "base": "cloud",
   "modifier": "minus",
   "adapted": "hugeicons",

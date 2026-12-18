@@ -2,7 +2,10 @@
   "name": "tape-measure",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["tape", "measure"], "ar": ["شريط", "قياس"] },
+  "tags": {
+    "en": ["tape", "measure"],
+    "ar": ["شريط", "قياس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

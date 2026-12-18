@@ -2,7 +2,10 @@
   "name": "pot",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["pot"], "ar": ["قدر"] },
+  "tags": {
+    "en": ["pot"],
+    "ar": ["قدر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -44,7 +47,7 @@
           "role": "out"
         },
         {
-          "d": "M9 6L9.623 3.943C9.851 3.373 10.402 3 11.015 3L12.985 3C13.598 3 14.149 3.373 14.377 3.943L15 6",
+          "d": "M9 6L9.909 3L14.091 3L15 6",
           "role": "out"
         }
       ]

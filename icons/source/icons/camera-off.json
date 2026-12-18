@@ -2,7 +2,21 @@
   "name": "camera-off",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "off"], "ar": ["كاميرا", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "camera",
+      "off",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["كاميرا", "إيقاف", "معطل", "تصوير", "صورة", "عدسة", "مغلق", "بدون"]
+  },
   "base": "camera",
   "modifier": "off",
   "adapted": "hugeicons",

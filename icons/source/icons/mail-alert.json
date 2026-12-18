@@ -2,7 +2,22 @@
   "name": "mail-alert",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "alert"], "ar": ["بريد", "تنبيه"] },
+  "tags": {
+    "en": [
+      "mail",
+      "alert",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["بريد", "تنبيه", "إيميل", "رسالة", "مظروف", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "mail",
   "modifier": "alert",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "cloud-off",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "off"], "ar": ["سحابة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "off",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["سحابة", "إيقاف", "معطل", "مزامنة", "تخزين سحابي", "مغلق", "بدون"]
+  },
   "base": "cloud",
   "modifier": "off",
   "adapted": "hugeicons",

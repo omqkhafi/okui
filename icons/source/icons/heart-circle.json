@@ -2,7 +2,10 @@
   "name": "heart-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["heart", "circle"], "ar": ["قلب", "مفضلة", "دائرة"] },
+  "tags": {
+    "en": ["heart", "circle", "like", "love", "favorite", "care", "round", "ring", "dot"],
+    "ar": ["قلب", "مفضلة", "دائرة", "إعجاب", "حب", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "heart",
   "adapted": "hugeicons",

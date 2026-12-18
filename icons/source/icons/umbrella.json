@@ -2,7 +2,11 @@
   "name": "umbrella",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["umbrella"], "ar": ["مظلة"] },
+  "aliases": ["rain-cover"],
+  "tags": {
+    "en": ["umbrella", "rain", "cover"],
+    "ar": ["مظلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

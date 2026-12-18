@@ -2,7 +2,10 @@
   "name": "folder-minus",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "minus"], "ar": ["مجلد", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["folder", "minus", "directory", "collection", "archive", "subtract", "less", "remove"],
+    "ar": ["مجلد", "ناقص", "طرح", "حافظة", "تصنيف", "إنقاص"]
+  },
   "base": "folder",
   "modifier": "minus",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "divider",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["divider"], "ar": ["فاصل"] },
+  "tags": {
+    "en": ["divider"],
+    "ar": ["فاصل"]
+  },
   "families": {
     "rounded": {
       "layers": [

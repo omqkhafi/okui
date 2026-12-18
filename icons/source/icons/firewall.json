@@ -2,7 +2,10 @@
   "name": "firewall",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["firewall"], "ar": ["جدار حماية"] },
+  "tags": {
+    "en": ["firewall"],
+    "ar": ["جدار حماية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

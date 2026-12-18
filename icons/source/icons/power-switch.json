@@ -2,7 +2,10 @@
   "name": "power-switch",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["power", "switch"], "ar": ["طاقة", "تشغيل", "مفتاح تبديل"] },
+  "tags": {
+    "en": ["power", "switch", "on", "off", "energy", "shutdown"],
+    "ar": ["طاقة", "تشغيل", "مفتاح تبديل", "إطفاء"]
+  },
   "families": {
     "rounded": {
       "layers": [

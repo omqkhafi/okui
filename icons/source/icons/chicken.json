@@ -2,7 +2,10 @@
   "name": "chicken",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["chicken"], "ar": ["دجاج"] },
+  "tags": {
+    "en": ["chicken"],
+    "ar": ["دجاج"]
+  },
   "families": {
     "rounded": {
       "layers": [

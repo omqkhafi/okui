@@ -2,7 +2,23 @@
   "name": "volume-off",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["volume", "off"], "ar": ["مستوى الصوت", "إيقاف", "معطل"] },
+  "aliases": ["speaker-off", "sound-off", "no-sound"],
+  "tags": {
+    "en": [
+      "volume",
+      "off",
+      "sound",
+      "audio",
+      "speaker",
+      "loudness",
+      "disabled",
+      "muted",
+      "hidden",
+      "none",
+      "no"
+    ],
+    "ar": ["مستوى الصوت", "إيقاف", "معطل", "صوت", "سماعة", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

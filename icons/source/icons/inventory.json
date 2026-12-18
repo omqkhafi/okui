@@ -2,7 +2,10 @@
   "name": "inventory",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["inventory"], "ar": ["مخزون"] },
+  "tags": {
+    "en": ["inventory"],
+    "ar": ["مخزون"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "tablet",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["tablet"], "ar": ["جهاز لوحي"] },
+  "aliases": ["ipad", "slate"],
+  "tags": {
+    "en": ["tablet", "ipad", "device", "slate"],
+    "ar": ["جهاز لوحي", "تابلت"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

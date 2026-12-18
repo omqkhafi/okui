@@ -2,7 +2,10 @@
   "name": "pin",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["pin"], "ar": ["دبوس", "تثبيت"] },
+  "tags": {
+    "en": ["pin"],
+    "ar": ["دبوس", "تثبيت"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

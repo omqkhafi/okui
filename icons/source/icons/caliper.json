@@ -2,7 +2,10 @@
   "name": "caliper",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["caliper"], "ar": ["قدمة قياس"] },
+  "tags": {
+    "en": ["caliper"],
+    "ar": ["قدمة قياس"]
+  },
   "families": {
     "rounded": {
       "layers": [

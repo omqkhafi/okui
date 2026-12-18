@@ -2,7 +2,10 @@
   "name": "salt-shaker",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["salt", "shaker"], "ar": ["ملح", "رشاشة"] },
+  "tags": {
+    "en": ["salt", "shaker"],
+    "ar": ["ملح", "رشاشة"]
+  },
   "families": {
     "rounded": {
       "layers": [

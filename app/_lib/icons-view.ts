@@ -17,6 +17,8 @@ import { normalize } from "./search-match";
 
 /** One icon as the page holds it: the drawing and its search words. The name is its key. */
 export type SetIcon = Omit<IconData, "name"> & {
+  /** Other names the icon is looked for under. */
+  aliases?: string[];
   tags: { en: string[]; ar: string[] };
   status?: "review";
   note?: string;
@@ -156,12 +158,17 @@ export function searchWords(query: string): string[][] {
     .map((word) => (word.startsWith("ال") && word.length > 3 ? [word, word.slice(2)] : [word]));
 }
 
-/** The text of an icon the search looks in: its name, spaced and not, and its words in both languages. */
-export const searchText = (name: string, icon: Pick<SetIcon, "tags">) =>
-  normalize([name, name.replaceAll("-", " "), ...icon.tags.en, ...icon.tags.ar].join("\n"));
+/** The text of an icon the search looks in: its name and its other names, spaced and not, and its words in both languages. */
+export const searchText = (name: string, icon: Pick<SetIcon, "tags" | "aliases">) =>
+  normalize(
+    [name, ...(icon.aliases ?? [])]
+      .flatMap((known) => [known, known.replaceAll("-", " ")])
+      .concat(icon.tags.en, icon.tags.ar)
+      .join("\n"),
+  );
 
 /** `searchText` of every icon, by name. */
-export const searchTexts = (icons: Record<string, Pick<SetIcon, "tags">>) =>
+export const searchTexts = (icons: Record<string, Pick<SetIcon, "tags" | "aliases">>) =>
   new Map(Object.entries(icons).map(([name, icon]) => [name, searchText(name, icon)]));
 
 /** How many icons the categories hold. */

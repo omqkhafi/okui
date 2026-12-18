@@ -2,7 +2,21 @@
   "name": "key-search",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "search"], "ar": ["مفتاح", "بحث"] },
+  "tags": {
+    "en": [
+      "key",
+      "search",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["مفتاح", "بحث", "وصول", "كلمة مرور", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "key",
   "modifier": "search",
   "adapted": "hugeicons",

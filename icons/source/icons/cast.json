@@ -2,7 +2,10 @@
   "name": "cast",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["cast"], "ar": ["بث للشاشة"] },
+  "tags": {
+    "en": ["cast"],
+    "ar": ["بث للشاشة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

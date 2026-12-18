@@ -2,7 +2,34 @@
   "name": "chevron-left-circle",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["chevron", "left", "circle"], "ar": ["سهم زاوية", "يسار", "دائرة"] },
+  "tags": {
+    "en": [
+      "chevron",
+      "left",
+      "circle",
+      "caret",
+      "angle",
+      "direction",
+      "back",
+      "previous",
+      "west",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": [
+      "سهم زاوية",
+      "يسار",
+      "دائرة",
+      "سهم",
+      "زاوية",
+      "اتجاه",
+      "رجوع",
+      "السابق",
+      "مستدير",
+      "حلقة"
+    ]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

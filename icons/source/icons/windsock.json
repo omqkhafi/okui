@@ -2,7 +2,10 @@
   "name": "windsock",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["windsock"], "ar": ["كم الرياح"] },
+  "tags": {
+    "en": ["windsock"],
+    "ar": ["كم الرياح"]
+  },
   "families": {
     "rounded": {
       "layers": [

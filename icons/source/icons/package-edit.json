@@ -2,7 +2,23 @@
   "name": "package-edit",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "edit"], "ar": ["طرد", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "package",
+      "edit",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["طرد", "تعديل", "تحرير", "صندوق", "شحنة", "توصيل", "طلب", "تغيير", "تحديث"]
+  },
   "base": "package",
   "modifier": "edit",
   "adapted": "hugeicons",

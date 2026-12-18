@@ -2,14 +2,18 @@
   "name": "mina-tents",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["mina", "tents"], "ar": ["منى", "خيام"] },
+  "tags": {
+    "en": ["mina", "tents"],
+    "ar": ["منى", "خيام"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M3 20.5l3.75-9l3 6.75L12 9l2.25 9.25l3-6.75L21 20.5Z",
           "role": "shape",
-          "duo": true
+          "duo": true,
+          "halfsec": true
         }
       ]
     },
@@ -18,7 +22,8 @@
         {
           "d": "M3 20.5L6.75 11.5L9.75 18.25L12 9L14.25 18.25L17.25 11.5L21 20.5L3 20.5Z",
           "role": "shape",
-          "duo": true
+          "duo": true,
+          "halfsec": true
         }
       ]
     }

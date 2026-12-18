@@ -2,7 +2,21 @@
   "name": "arrow-down-to-line",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "down", "to", "line"], "ar": ["سهم", "أسفل", "خط"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "down",
+      "to",
+      "line",
+      "direction",
+      "pointer",
+      "move",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["سهم", "أسفل", "خط", "اتجاه", "مؤشر", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

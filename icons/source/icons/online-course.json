@@ -2,7 +2,10 @@
   "name": "online-course",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["online", "course"], "ar": ["متصل", "دورة"] },
+  "tags": {
+    "en": ["online", "course"],
+    "ar": ["متصل", "دورة"]
+  },
   "families": {
     "rounded": {
       "layers": [

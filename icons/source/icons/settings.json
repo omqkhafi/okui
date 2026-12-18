@@ -2,7 +2,11 @@
   "name": "settings",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["settings"], "ar": ["إعدادات"] },
+  "aliases": ["gear", "cog", "preferences", "options"],
+  "tags": {
+    "en": ["settings", "preferences", "options", "configuration", "gear", "cog"],
+    "ar": ["إعدادات", "خيارات", "ضبط", "تهيئة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

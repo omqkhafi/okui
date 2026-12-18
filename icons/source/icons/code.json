@@ -2,7 +2,11 @@
   "name": "code",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["code"], "ar": ["كود", "برمجة"] },
+  "aliases": ["source-code", "angle-brackets", "developer"],
+  "tags": {
+    "en": ["code", "programming", "developer", "source", "script", "angle", "brackets"],
+    "ar": ["كود", "برمجة", "مطور", "شيفرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

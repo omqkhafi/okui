@@ -2,7 +2,21 @@
   "name": "database-star",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "star"], "ar": ["قاعدة بيانات", "نجمة"] },
+  "tags": {
+    "en": [
+      "database",
+      "star",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["قاعدة بيانات", "نجمة", "تخزين", "سجلات", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "database",
   "modifier": "star",
   "adapted": "hugeicons",
@@ -36,7 +50,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     },
@@ -69,7 +84,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     }

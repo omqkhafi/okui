@@ -2,7 +2,23 @@
   "name": "location-clock",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "clock"], "ar": ["موقع", "ساعة"] },
+  "tags": {
+    "en": [
+      "location",
+      "clock",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["موقع", "ساعة", "مكان", "عنوان", "خريطة", "دبوس", "وقت", "زمن", "موعد"]
+  },
   "base": "location",
   "modifier": "clock",
   "adapted": "hugeicons",

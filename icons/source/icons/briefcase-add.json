@@ -2,7 +2,21 @@
   "name": "briefcase-add",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "add"], "ar": ["حقيبة عمل", "إضافة"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "add",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["حقيبة عمل", "إضافة", "حقيبة", "عمل", "وظيفة", "أعمال", "جديد", "إنشاء", "زائد"]
+  },
   "base": "briefcase",
   "modifier": "add",
   "adapted": "hugeicons",

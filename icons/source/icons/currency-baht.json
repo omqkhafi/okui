@@ -2,7 +2,10 @@
   "name": "currency-baht",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "baht"], "ar": ["عملة", "بات"] },
+  "tags": {
+    "en": ["currency", "baht", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "بات", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -22,7 +25,8 @@
       "layers": [
         {
           "d": "M7 12L13 12A3.75 3.75 0 0 0 13 4.5L7 4.5L7 19.5L14 19.5A3.75 3.75 0 0 0 14 12L7 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 2.5L12 21.5",

@@ -2,7 +2,11 @@
   "name": "key",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key"], "ar": ["مفتاح"] },
+  "aliases": ["password-key", "access-key"],
+  "tags": {
+    "en": ["key", "password", "access", "unlock", "credential"],
+    "ar": ["مفتاح", "وصول", "كلمة مرور"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "departures",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["departures"], "ar": ["مغادرة"] },
+  "tags": {
+    "en": ["departures"],
+    "ar": ["مغادرة"]
+  },
   "families": {
     "rounded": {
       "layers": [

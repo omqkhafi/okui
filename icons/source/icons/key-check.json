@@ -2,7 +2,23 @@
   "name": "key-check",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "check"], "ar": ["مفتاح", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "key",
+      "check",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["مفتاح", "صح", "تحقق", "وصول", "كلمة مرور", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "key",
   "modifier": "check",
   "adapted": "hugeicons",

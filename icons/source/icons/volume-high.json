@@ -2,7 +2,11 @@
   "name": "volume-high",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["volume", "high"], "ar": ["مستوى الصوت", "مرتفع"] },
+  "aliases": ["sound-loud", "speaker-loud", "volume-up"],
+  "tags": {
+    "en": ["volume", "high", "sound", "audio", "speaker", "loudness", "loud", "up"],
+    "ar": ["مستوى الصوت", "مرتفع", "صوت", "سماعة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

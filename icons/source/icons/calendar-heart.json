@@ -2,7 +2,23 @@
   "name": "calendar-heart",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "heart"], "ar": ["تقويم", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "heart",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["تقويم", "قلب", "مفضلة", "تاريخ", "يوم", "موعد", "جدول", "إعجاب", "حب"]
+  },
   "base": "calendar",
   "modifier": "heart",
   "adapted": "hugeicons",

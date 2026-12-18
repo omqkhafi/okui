@@ -2,7 +2,10 @@
   "name": "perfume",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["perfume"], "ar": ["عطر"] },
+  "tags": {
+    "en": ["perfume"],
+    "ar": ["عطر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -47,7 +50,7 @@
           "duo": true
         },
         {
-          "d": "M7 9L7 8C7 6.345 7.345 6 9 6L10 6C11.655 6 12 6.345 12 8L12 9",
+          "d": "M7 9L7 6L12 6L12 9",
           "role": "out",
           "sec": true
         },

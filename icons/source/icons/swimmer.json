@@ -2,13 +2,17 @@
   "name": "swimmer",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["swimmer"], "ar": ["سباح"] },
+  "tags": {
+    "en": ["swimmer"],
+    "ar": ["سباح"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M14.5 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M3.5 13l6.5-4l4 4.5",
@@ -26,7 +30,8 @@
       "layers": [
         {
           "d": "M14.5 8A2 2 0 0 0 18.5 8A2 2 0 0 0 14.5 8Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M3.5 13L10 9L14 13.5",

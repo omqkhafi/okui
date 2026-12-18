@@ -2,7 +2,10 @@
   "name": "card-add",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "add"], "ar": ["بطاقة", "إضافة"] },
+  "tags": {
+    "en": ["card", "add", "credit", "debit", "payment", "bank", "new", "create", "plus", "insert"],
+    "ar": ["بطاقة", "إضافة", "دفع", "ائتمان", "مصرفية", "جديد", "إنشاء", "زائد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

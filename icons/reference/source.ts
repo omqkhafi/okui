@@ -9,6 +9,8 @@ import type { IconData, IconFamily, IconVariant } from "../../registry/okui/lib/
 export type SourceIcon = IconData & {
   category: string;
   subcategory: string;
+  /** Other names people look for this icon under. None is the name of an icon, and none is used twice. */
+  aliases?: string[];
   tags: { en: string[]; ar: string[] };
   status?: "review";
   note?: string;

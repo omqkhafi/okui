@@ -2,7 +2,11 @@
   "name": "power",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["power"], "ar": ["طاقة", "تشغيل"] },
+  "aliases": ["on-off", "shutdown"],
+  "tags": {
+    "en": ["power", "on", "off", "energy", "shutdown"],
+    "ar": ["طاقة", "تشغيل", "إطفاء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

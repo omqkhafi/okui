@@ -2,7 +2,11 @@
   "name": "log-out",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["log", "out"], "ar": ["تسجيل"] },
+  "aliases": ["sign-out", "logout", "exit"],
+  "tags": {
+    "en": ["log", "out", "sign", "session", "auth", "exit", "leave", "logout"],
+    "ar": ["تسجيل", "جلسة", "تسجيل دخول", "خروج", "خارج"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,23 @@
   "name": "mic-off",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mic", "off"], "ar": ["ميكروفون", "إيقاف", "معطل"] },
+  "aliases": ["microphone-off", "mute-mic"],
+  "tags": {
+    "en": [
+      "mic",
+      "off",
+      "microphone",
+      "voice",
+      "record",
+      "speak",
+      "disabled",
+      "muted",
+      "hidden",
+      "none",
+      "mute"
+    ],
+    "ar": ["ميكروفون", "إيقاف", "معطل", "صوت", "تسجيل", "تحدث", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

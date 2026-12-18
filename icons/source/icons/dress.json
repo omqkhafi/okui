@@ -2,7 +2,10 @@
   "name": "dress",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["dress"], "ar": ["فستان"] },
+  "tags": {
+    "en": ["dress", "clothing", "fashion", "outfit"],
+    "ar": ["فستان", "ملابس", "أزياء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "memory",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["memory"], "ar": ["ذاكرة"] },
+  "tags": {
+    "en": ["memory"],
+    "ar": ["ذاكرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -45,11 +48,11 @@
           "duo": true
         },
         {
-          "d": "M4 16L4 18C4 18.552 4.448 19 5 19L8 19C8.552 19 9 18.552 9 18L9 16",
+          "d": "M4 16L4 19L9 19L9 16",
           "role": "out"
         },
         {
-          "d": "M13 16L13 18C13 18.552 13.448 19 14 19L19 19C19.552 19 20 18.552 20 18L20 16",
+          "d": "M13 16L13 19L20 19L20 16",
           "role": "out"
         },
         {

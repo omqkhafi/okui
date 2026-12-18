@@ -2,7 +2,22 @@
   "name": "building-alert",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "alert"], "ar": ["مبنى", "تنبيه"] },
+  "tags": {
+    "en": [
+      "building",
+      "alert",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["مبنى", "تنبيه", "مكتب", "شركة", "برج", "عقار", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "building",
   "modifier": "alert",
   "adapted": "hugeicons",
@@ -81,7 +96,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

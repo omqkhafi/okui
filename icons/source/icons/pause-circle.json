@@ -2,7 +2,10 @@
   "name": "pause-circle",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["pause", "circle"], "ar": ["إيقاف مؤقت", "دائرة"] },
+  "tags": {
+    "en": ["pause", "circle", "hold", "wait", "break", "round", "ring", "dot"],
+    "ar": ["إيقاف مؤقت", "دائرة", "توقف", "انتظار", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

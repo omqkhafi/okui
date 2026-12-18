@@ -2,7 +2,21 @@
   "name": "phone-clock",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "clock"], "ar": ["هاتف", "ساعة"] },
+  "tags": {
+    "en": [
+      "phone",
+      "clock",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["هاتف", "ساعة", "جوال", "اتصال", "مكالمة", "وقت", "زمن", "موعد"]
+  },
   "base": "phone",
   "modifier": "clock",
   "adapted": "hugeicons",

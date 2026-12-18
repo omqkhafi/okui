@@ -2,7 +2,10 @@
   "name": "pilot-wings",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["pilot", "wings"], "ar": ["طيار", "أجنحة"] },
+  "tags": {
+    "en": ["pilot", "wings"],
+    "ar": ["طيار", "أجنحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "ai-energy",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["ai", "energy"], "ar": ["ذكاء اصطناعي", "طاقة"] },
+  "tags": {
+    "en": ["ai", "energy", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "طاقة", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

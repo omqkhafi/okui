@@ -2,7 +2,11 @@
   "name": "flower",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["flower"], "ar": ["زهرة"] },
+  "aliases": ["blossom", "bloom"],
+  "tags": {
+    "en": ["flower", "blossom", "bloom"],
+    "ar": ["زهرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

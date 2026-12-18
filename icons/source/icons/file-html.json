@@ -2,7 +2,10 @@
   "name": "file-html",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "html"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "html", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "html",
   "adapted": "hugeicons",

@@ -2,7 +2,11 @@
   "name": "tag",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["tag"], "ar": ["وسم"] },
+  "aliases": ["label", "price-tag"],
+  "tags": {
+    "en": ["tag", "label", "category", "price", "mark"],
+    "ar": ["وسم", "تصنيف", "ملصق", "سعر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "ticket",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket"], "ar": ["تذكرة"] },
+  "tags": {
+    "en": ["ticket", "pass", "admission", "coupon", "event", "entry"],
+    "ar": ["تذكرة", "دخول", "قسيمة", "حجز", "فعالية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

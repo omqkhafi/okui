@@ -2,7 +2,10 @@
   "name": "angry",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["angry"], "ar": ["غاضب"] },
+  "tags": {
+    "en": ["angry"],
+    "ar": ["غاضب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

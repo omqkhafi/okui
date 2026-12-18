@@ -2,7 +2,10 @@
   "name": "hotspot",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["hotspot"], "ar": ["نقطة اتصال"] },
+  "tags": {
+    "en": ["hotspot"],
+    "ar": ["نقطة اتصال"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -11,7 +14,8 @@
           "d": "M10 14A2 2 0 0 0 14 14A2 2 0 0 0 10 14Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M4 20.001C2.744 18.329 2 16.252 2 14C2 8.477 6.477 4 12 4C17.523 4 22 8.477 22 14C22 16.252 21.256 18.329 20 20.001",
@@ -29,7 +33,8 @@
           "d": "M10 14A2 2 0 0 0 14 14A2 2 0 0 0 10 14Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M4 20C2.744 18.329 2 16.252 2 14C2 8.477 6.477 4 12 4C17.523 4 22 8.477 22 14C22 16.252 21.256 18.329 20 20.001",

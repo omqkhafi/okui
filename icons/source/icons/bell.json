@@ -2,7 +2,11 @@
   "name": "bell",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell"], "ar": ["جرس", "إشعار"] },
+  "aliases": ["notification", "notifications", "alarm-bell"],
+  "tags": {
+    "en": ["bell", "notification", "alert", "reminder", "ring", "notifications", "alarm"],
+    "ar": ["جرس", "إشعار", "تنبيه", "تذكير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "rehal",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["rehal"], "ar": ["رحل مصحف"] },
+  "tags": {
+    "en": ["rehal"],
+    "ar": ["رحل مصحف"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "image-heart",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "heart"], "ar": ["صورة", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "image",
+      "heart",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["صورة", "قلب", "مفضلة", "صور", "معرض", "وسائط", "إعجاب", "حب"]
+  },
   "base": "image",
   "modifier": "heart",
   "adapted": "hugeicons",

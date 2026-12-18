@@ -2,7 +2,23 @@
   "name": "ai-book",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["ai", "book"], "ar": ["ذكاء اصطناعي", "كتاب"] },
+  "tags": {
+    "en": [
+      "ai",
+      "book",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "read",
+      "library",
+      "study",
+      "manual"
+    ],
+    "ar": ["ذكاء اصطناعي", "كتاب", "ذكي", "مساعد", "توليد", "قراءة", "مكتبة", "دراسة"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -64,7 +80,7 @@
           "sec": true
         },
         {
-          "d": "M15 10L13.699 9.566C13.101 9.367 12.633 8.899 12.434 8.301L12 7L11.566 8.301C11.367 8.899 10.899 9.367 10.301 9.566L9 10L10.301 10.434C10.899 10.633 11.367 11.101 11.566 11.699L12 13L12.434 11.699C12.633 11.101 13.101 10.633 13.699 10.434L15 10Z",
+          "d": "M15 10L12.75 9.25L12 7L11.25 9.25L9 10L11.25 10.75L12 13L12.75 10.75L15 10Z",
           "role": "hole",
           "sec": true
         }

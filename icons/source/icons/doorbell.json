@@ -2,7 +2,10 @@
   "name": "doorbell",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["doorbell"], "ar": ["جرس باب"] },
+  "tags": {
+    "en": ["doorbell"],
+    "ar": ["جرس باب"]
+  },
   "families": {
     "rounded": {
       "layers": [

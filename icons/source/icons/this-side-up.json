@@ -2,7 +2,10 @@
   "name": "this-side-up",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["this", "side", "up"], "ar": ["جانب", "أعلى"] },
+  "tags": {
+    "en": ["this", "side", "up", "higher", "ascend", "above"],
+    "ar": ["جانب", "أعلى", "فوق", "صعود", "ارتفاع"]
+  },
   "families": {
     "rounded": {
       "layers": [

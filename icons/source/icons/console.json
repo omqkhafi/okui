@@ -2,7 +2,10 @@
   "name": "console",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["console"], "ar": ["جهاز ألعاب"] },
+  "tags": {
+    "en": ["console"],
+    "ar": ["جهاز ألعاب"]
+  },
   "families": {
     "rounded": {
       "layers": [

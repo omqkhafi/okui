@@ -2,7 +2,11 @@
   "name": "navigation",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["navigation"], "ar": ["ملاحة"] },
+  "aliases": ["gps-arrow", "direction-arrow"],
+  "tags": {
+    "en": ["navigation", "gps", "arrow", "direction"],
+    "ar": ["ملاحة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

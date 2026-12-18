@@ -2,7 +2,10 @@
   "name": "stamp",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["stamp"], "ar": ["ختم"] },
+  "tags": {
+    "en": ["stamp"],
+    "ar": ["ختم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

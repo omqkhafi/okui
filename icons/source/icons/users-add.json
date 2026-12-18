@@ -2,7 +2,22 @@
   "name": "users-add",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "add"], "ar": ["مستخدمون", "إضافة"] },
+  "tags": {
+    "en": [
+      "users",
+      "add",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["مستخدمون", "إضافة", "فريق", "مجموعة", "أعضاء", "ناس", "جديد", "إنشاء", "زائد"]
+  },
   "base": "users",
   "modifier": "add",
   "adapted": "hugeicons",
@@ -25,7 +40,8 @@
           "d": "M18.5 14.5v6M15.5 17.5h6",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -47,7 +63,8 @@
           "d": "M18.5 14.5L18.5 20.5M15.5 17.5L21.5 17.5",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

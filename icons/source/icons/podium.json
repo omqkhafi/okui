@@ -2,7 +2,10 @@
   "name": "podium",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["podium"], "ar": ["منصة تتويج"] },
+  "tags": {
+    "en": ["podium"],
+    "ar": ["منصة تتويج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

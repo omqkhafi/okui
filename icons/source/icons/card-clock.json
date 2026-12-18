@@ -2,7 +2,21 @@
   "name": "card-clock",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "clock"], "ar": ["بطاقة", "ساعة"] },
+  "tags": {
+    "en": [
+      "card",
+      "clock",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["بطاقة", "ساعة", "دفع", "ائتمان", "مصرفية", "وقت", "زمن", "موعد"]
+  },
   "base": "card",
   "modifier": "clock",
   "adapted": "hugeicons",

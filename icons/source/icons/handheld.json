@@ -2,7 +2,10 @@
   "name": "handheld",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["handheld"], "ar": ["محمول"] },
+  "tags": {
+    "en": ["handheld"],
+    "ar": ["محمول"]
+  },
   "families": {
     "rounded": {
       "layers": [

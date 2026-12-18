@@ -2,7 +2,22 @@
   "name": "folder-check",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "check"], "ar": ["مجلد", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "folder",
+      "check",
+      "directory",
+      "collection",
+      "archive",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["مجلد", "صح", "تحقق", "حافظة", "تصنيف", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "folder",
   "modifier": "check",
   "adapted": "hugeicons",

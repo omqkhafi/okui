@@ -2,7 +2,11 @@
   "name": "truck",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["truck"], "ar": ["شاحنة"] },
+  "aliases": ["delivery", "lorry", "shipping-truck"],
+  "tags": {
+    "en": ["truck", "delivery", "shipping", "lorry", "transport"],
+    "ar": ["شاحنة", "توصيل", "شحن", "نقل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

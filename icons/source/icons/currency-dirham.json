@@ -2,14 +2,20 @@
   "name": "currency-dirham",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "dirham"], "ar": ["عملة", "درهم"] },
+  "tags": {
+    "en": ["currency", "dirham", "money", "exchange", "cash", "symbol", "aed", "uae"],
+    "ar": ["عملة", "درهم", "صرف", "نقد", "رمز", "إماراتي", "نقود"]
+  },
   "status": "review",
   "note": "Solid glyph not yet checked against the official file",
   "families": {
     "rounded": [
       {
         "layers": [
-          { "d": "M6.75 4.5h3.75a7.5 7.5 0 0 1 0 15H6.75Z", "role": "out" },
+          {
+            "d": "M6.75 4.5h3.75a7.5 7.5 0 0 1 0 15H6.75Z",
+            "role": "out"
+          },
           {
             "d": "M3 9.5q.2.9 1.3.9h15.4q1.1 0 1.3.9M3 12.7q.2.9 1.3.9h15.4q1.1 0 1.3.9",
             "role": "out",
@@ -22,7 +28,10 @@
     "sharp": [
       {
         "layers": [
-          { "d": "M6.75 4.5h3.75a7.5 7.5 0 0 1 0 15H6.75Z", "role": "out" },
+          {
+            "d": "M6.75 4.5h3.75a7.5 7.5 0 0 1 0 15H6.75Z",
+            "role": "out"
+          },
           {
             "d": "M3 9.5q.2.9 1.3.9h15.4q1.1 0 1.3.9M3 12.7q.2.9 1.3.9h15.4q1.1 0 1.3.9",
             "role": "out",

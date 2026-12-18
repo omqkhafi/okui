@@ -2,7 +2,21 @@
   "name": "user-minus",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "minus"], "ar": ["مستخدم", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "user",
+      "minus",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["مستخدم", "ناقص", "طرح", "شخص", "حساب", "عضو", "ملف شخصي", "إنقاص"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

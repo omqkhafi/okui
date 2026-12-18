@@ -2,7 +2,11 @@
   "name": "briefcase",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase"], "ar": ["حقيبة عمل"] },
+  "aliases": ["portfolio", "work-bag", "job"],
+  "tags": {
+    "en": ["briefcase", "work", "job", "business", "portfolio", "bag"],
+    "ar": ["حقيبة عمل", "حقيبة", "عمل", "وظيفة", "أعمال"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

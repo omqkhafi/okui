@@ -2,7 +2,10 @@
   "name": "assignment",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["assignment"], "ar": ["واجب", "مهمة"] },
+  "tags": {
+    "en": ["assignment"],
+    "ar": ["واجب", "مهمة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "ruler",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["ruler"], "ar": ["مسطرة"] },
+  "tags": {
+    "en": ["ruler"],
+    "ar": ["مسطرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

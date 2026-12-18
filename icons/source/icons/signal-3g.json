@@ -2,7 +2,10 @@
   "name": "signal-3g",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["signal", "3g"], "ar": ["إشارة", "الجيل الثالث"] },
+  "tags": {
+    "en": ["signal", "3g", "network", "reception", "bars", "strength"],
+    "ar": ["إشارة", "الجيل الثالث", "شبكة", "تغطية", "قوة"]
+  },
   "families": {
     "rounded": {
       "layers": [

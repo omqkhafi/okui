@@ -2,7 +2,10 @@
   "name": "currency-franc",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "franc"], "ar": ["عملة", "فرنك"] },
+  "tags": {
+    "en": ["currency", "franc", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "فرنك", "صرف", "نقد", "رمز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

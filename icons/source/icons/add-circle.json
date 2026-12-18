@@ -2,7 +2,11 @@
   "name": "add-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["add", "circle"], "ar": ["إضافة", "دائرة"] },
+  "aliases": ["plus-circle"],
+  "tags": {
+    "en": ["add", "circle", "new", "create", "plus", "insert", "round", "ring", "dot"],
+    "ar": ["إضافة", "دائرة", "جديد", "إنشاء", "زائد", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

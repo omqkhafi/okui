@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "nutrition-planning",
   "tags": {
-    "en": ["meal", "plan", "schedule"],
-    "ar": ["خطة الوجبات", "جدول غذائي"]
+    "en": ["meal", "plan", "schedule", "food", "dish", "plate", "eating"],
+    "ar": ["خطة الوجبات", "جدول غذائي", "وجبة", "طعام", "طبق", "أكل"]
   },
   "adapted": "hugeicons",
   "families": {

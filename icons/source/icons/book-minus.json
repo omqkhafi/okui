@@ -2,7 +2,10 @@
   "name": "book-minus",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "minus"], "ar": ["كتاب", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["book", "minus", "read", "library", "study", "manual", "subtract", "less", "remove"],
+    "ar": ["كتاب", "ناقص", "طرح", "قراءة", "مكتبة", "دراسة", "إنقاص"]
+  },
   "base": "book",
   "modifier": "minus",
   "adapted": "hugeicons",

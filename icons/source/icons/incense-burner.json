@@ -2,7 +2,10 @@
   "name": "incense-burner",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["incense", "burner"], "ar": ["بخور", "موقد"] },
+  "tags": {
+    "en": ["incense", "burner"],
+    "ar": ["بخور", "موقد"]
+  },
   "families": {
     "rounded": {
       "layers": [

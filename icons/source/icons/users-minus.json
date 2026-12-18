@@ -2,7 +2,21 @@
   "name": "users-minus",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "minus"], "ar": ["مستخدمون", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "users",
+      "minus",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["مستخدمون", "ناقص", "طرح", "فريق", "مجموعة", "أعضاء", "ناس", "إنقاص"]
+  },
   "base": "users",
   "modifier": "minus",
   "adapted": "hugeicons",
@@ -25,7 +39,8 @@
           "d": "M15.5 17.5h6",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -47,7 +62,8 @@
           "d": "M15.5 17.5L21.5 17.5",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

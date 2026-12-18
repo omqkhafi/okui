@@ -2,7 +2,10 @@
   "name": "ai-design",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["ai", "design"], "ar": ["ذكاء اصطناعي", "تصميم"] },
+  "tags": {
+    "en": ["ai", "design", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "تصميم", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

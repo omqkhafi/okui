@@ -2,7 +2,11 @@
   "name": "pill",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["pill"], "ar": ["حبة دواء"] },
+  "aliases": ["capsule", "medication"],
+  "tags": {
+    "en": ["pill", "medicine", "drug", "capsule", "medication", "pharmacy"],
+    "ar": ["حبة دواء", "حبة", "دواء", "كبسولة", "علاج", "صيدلية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

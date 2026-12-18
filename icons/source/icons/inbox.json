@@ -2,7 +2,11 @@
   "name": "inbox",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["inbox"], "ar": ["صندوق الوارد"] },
+  "aliases": ["tray-inbox"],
+  "tags": {
+    "en": ["inbox", "messages", "received", "tray"],
+    "ar": ["صندوق الوارد", "وارد", "رسائل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

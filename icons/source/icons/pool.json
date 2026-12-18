@@ -2,7 +2,10 @@
   "name": "pool",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["pool"], "ar": ["مسبح"] },
+  "tags": {
+    "en": ["pool"],
+    "ar": ["مسبح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

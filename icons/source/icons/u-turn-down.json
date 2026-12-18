@@ -2,7 +2,10 @@
   "name": "u-turn-down",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["turn", "down"], "ar": ["انعطاف", "أسفل"] },
+  "tags": {
+    "en": ["turn", "down", "lower", "descend", "below"],
+    "ar": ["انعطاف", "أسفل", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

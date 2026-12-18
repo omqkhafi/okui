@@ -2,7 +2,21 @@
   "name": "sidebar-collapse",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["sidebar", "collapse"], "ar": ["شريط جانبي", "طي"] },
+  "tags": {
+    "en": [
+      "sidebar",
+      "collapse",
+      "panel",
+      "drawer",
+      "navigation",
+      "side",
+      "shrink",
+      "close",
+      "fold",
+      "minimize"
+    ],
+    "ar": ["شريط جانبي", "طي", "لوحة", "قائمة جانبية", "تصغير", "إغلاق"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "heart",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart"], "ar": ["قلب", "مفضلة"] },
+  "aliases": ["like", "love", "favorite-heart"],
+  "tags": {
+    "en": ["heart", "like", "love", "favorite", "care"],
+    "ar": ["قلب", "مفضلة", "إعجاب", "حب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

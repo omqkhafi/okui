@@ -2,7 +2,10 @@
   "name": "fold-horizontal",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["fold", "horizontal"], "ar": ["طي", "أفقي"] },
+  "tags": {
+    "en": ["fold", "horizontal"],
+    "ar": ["طي", "أفقي"]
+  },
   "families": {
     "rounded": {
       "layers": [

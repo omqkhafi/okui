@@ -2,7 +2,10 @@
   "name": "cash-register",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["cash", "register"], "ar": ["نقد", "تسجيل"] },
+  "tags": {
+    "en": ["cash", "register"],
+    "ar": ["نقد", "تسجيل"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "boxing-glove",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["boxing", "glove"], "ar": ["ملاكمة", "قفاز"] },
+  "tags": {
+    "en": ["boxing", "glove"],
+    "ar": ["ملاكمة", "قفاز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "sim-card",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["sim", "card"], "ar": ["شريحة", "بطاقة"] },
+  "tags": {
+    "en": ["sim", "card", "credit", "debit", "payment", "bank"],
+    "ar": ["شريحة", "بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

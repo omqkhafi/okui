@@ -2,7 +2,10 @@
   "name": "ac-unit",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["ac", "unit"], "ar": ["مكيف", "تكييف", "وحدة"] },
+  "tags": {
+    "en": ["ac", "unit"],
+    "ar": ["مكيف", "تكييف", "وحدة"]
+  },
   "families": {
     "rounded": {
       "layers": [

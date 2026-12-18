@@ -2,7 +2,10 @@
   "name": "divide",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["divide"], "ar": ["قسمة"] },
+  "tags": {
+    "en": ["divide"],
+    "ar": ["قسمة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

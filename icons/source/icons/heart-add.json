@@ -2,7 +2,10 @@
   "name": "heart-add",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart", "add"], "ar": ["قلب", "مفضلة", "إضافة"] },
+  "tags": {
+    "en": ["heart", "add", "like", "love", "favorite", "care", "new", "create", "plus", "insert"],
+    "ar": ["قلب", "مفضلة", "إضافة", "إعجاب", "حب", "جديد", "إنشاء", "زائد"]
+  },
   "base": "heart",
   "modifier": "add",
   "adapted": "hugeicons",

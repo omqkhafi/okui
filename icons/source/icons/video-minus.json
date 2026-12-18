@@ -2,7 +2,10 @@
   "name": "video-minus",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "minus"], "ar": ["فيديو", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["video", "minus", "movie", "film", "clip", "recording", "subtract", "less", "remove"],
+    "ar": ["فيديو", "ناقص", "طرح", "مقطع", "فيلم", "تسجيل", "إنقاص"]
+  },
   "base": "video",
   "modifier": "minus",
   "adapted": "hugeicons",

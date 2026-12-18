@@ -2,7 +2,10 @@
   "name": "prescription",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["prescription"], "ar": ["وصفة طبية"] },
+  "tags": {
+    "en": ["prescription"],
+    "ar": ["وصفة طبية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

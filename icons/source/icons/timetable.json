@@ -2,7 +2,10 @@
   "name": "timetable",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["timetable"], "ar": ["جدول مواعيد"] },
+  "tags": {
+    "en": ["timetable"],
+    "ar": ["جدول مواعيد"]
+  },
   "families": {
     "rounded": {
       "layers": [

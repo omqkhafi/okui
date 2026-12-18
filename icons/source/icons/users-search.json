@@ -2,7 +2,22 @@
   "name": "users-search",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "search"], "ar": ["مستخدمون", "بحث"] },
+  "tags": {
+    "en": [
+      "users",
+      "search",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["مستخدمون", "بحث", "فريق", "مجموعة", "أعضاء", "ناس", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "users",
   "modifier": "search",
   "adapted": "hugeicons",
@@ -25,13 +40,16 @@
           "d": "M15.25 17a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0-5.5 0Z",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true,
+          "fade": true
         },
         {
           "d": "M20 19l1.75 1.75",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -53,13 +71,15 @@
           "d": "M15.25 17A2.75 2.75 0 0 0 20.75 17A2.75 2.75 0 0 0 15.25 17Z",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         },
         {
           "d": "M20 19L21.75 20.75",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

@@ -2,7 +2,11 @@
   "name": "tree",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["tree"], "ar": ["شجرة"] },
+  "aliases": ["wood-tree"],
+  "tags": {
+    "en": ["tree", "nature", "forest", "wood", "plant"],
+    "ar": ["شجرة", "طبيعة", "غابة", "نبات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "store-off",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["store", "off"], "ar": ["متجر", "محل", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "store",
+      "off",
+      "shop",
+      "market",
+      "retail",
+      "seller",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["متجر", "محل", "إيقاف", "معطل", "سوق", "بائع", "مغلق", "بدون"]
+  },
   "base": "store",
   "modifier": "off",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "cocktail",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["cocktail"], "ar": ["مشروب"] },
+  "tags": {
+    "en": ["cocktail"],
+    "ar": ["مشروب"]
+  },
   "families": {
     "rounded": {
       "layers": [

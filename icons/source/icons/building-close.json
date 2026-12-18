@@ -2,7 +2,21 @@
   "name": "building-close",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "close"], "ar": ["مبنى", "إغلاق"] },
+  "tags": {
+    "en": [
+      "building",
+      "close",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["مبنى", "إغلاق", "مكتب", "شركة", "برج", "عقار", "إلغاء", "خروج"]
+  },
   "base": "building",
   "modifier": "close",
   "adapted": "hugeicons",
@@ -74,7 +88,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

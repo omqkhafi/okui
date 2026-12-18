@@ -2,7 +2,22 @@
   "name": "cart-heart",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "heart"], "ar": ["عربة", "سلة تسوق", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "cart",
+      "heart",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["عربة", "سلة تسوق", "قلب", "مفضلة", "سلة", "تسوق", "شراء", "إعجاب", "حب"]
+  },
   "base": "cart",
   "modifier": "heart",
   "adapted": "hugeicons",
@@ -36,7 +51,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     },
@@ -69,7 +85,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     }

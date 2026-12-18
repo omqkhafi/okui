@@ -2,7 +2,21 @@
   "name": "lock-clock",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "clock"], "ar": ["قفل", "ساعة"] },
+  "tags": {
+    "en": [
+      "lock",
+      "clock",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["قفل", "ساعة", "مقفل", "حماية", "خصوصية", "أمان", "وقت", "زمن", "موعد"]
+  },
   "base": "lock",
   "modifier": "clock",
   "adapted": "hugeicons",

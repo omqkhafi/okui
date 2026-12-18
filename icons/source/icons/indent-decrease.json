@@ -2,7 +2,10 @@
   "name": "indent-decrease",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["indent", "decrease"], "ar": ["إزاحة", "تقليل"] },
+  "tags": {
+    "en": ["indent", "decrease"],
+    "ar": ["إزاحة", "تقليل"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

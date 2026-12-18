@@ -2,7 +2,22 @@
   "name": "package-clock",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "clock"], "ar": ["طرد", "ساعة"] },
+  "tags": {
+    "en": [
+      "package",
+      "clock",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["طرد", "ساعة", "صندوق", "شحنة", "توصيل", "طلب", "وقت", "زمن", "موعد"]
+  },
   "base": "package",
   "modifier": "clock",
   "adapted": "hugeicons",

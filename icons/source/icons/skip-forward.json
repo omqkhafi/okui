@@ -2,7 +2,10 @@
   "name": "skip-forward",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["skip", "forward"], "ar": ["تخطي", "إعادة توجيه", "تقديم"] },
+  "tags": {
+    "en": ["skip", "forward"],
+    "ar": ["تخطي", "إعادة توجيه", "تقديم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

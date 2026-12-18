@@ -2,7 +2,21 @@
   "name": "message-up",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "up"], "ar": ["رسالة", "أعلى"] },
+  "tags": {
+    "en": [
+      "message",
+      "up",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["رسالة", "أعلى", "محادثة", "تعليق", "دردشة", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "message",
   "modifier": "up",
   "adapted": "hugeicons",

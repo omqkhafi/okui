@@ -2,7 +2,10 @@
   "name": "bookmark-minus",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "minus"], "ar": ["إشارة مرجعية", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["bookmark", "minus", "save", "favorite", "mark", "ribbon", "subtract", "less", "remove"],
+    "ar": ["إشارة مرجعية", "ناقص", "طرح", "حفظ", "علامة", "إنقاص"]
+  },
   "base": "bookmark",
   "modifier": "minus",
   "adapted": "hugeicons",

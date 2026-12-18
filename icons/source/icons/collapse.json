@@ -2,7 +2,11 @@
   "name": "collapse",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["collapse"], "ar": ["طي"] },
+  "aliases": ["shrink-in", "close-in"],
+  "tags": {
+    "en": ["collapse", "shrink", "close", "fold", "minimize", "in"],
+    "ar": ["طي", "تصغير", "إغلاق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

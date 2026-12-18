@@ -2,7 +2,22 @@
   "name": "card-edit",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "edit"], "ar": ["بطاقة", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "card",
+      "edit",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["بطاقة", "تعديل", "تحرير", "دفع", "ائتمان", "مصرفية", "تغيير", "تحديث"]
+  },
   "base": "card",
   "modifier": "edit",
   "adapted": "hugeicons",

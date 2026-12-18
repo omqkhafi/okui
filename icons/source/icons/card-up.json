@@ -2,7 +2,10 @@
   "name": "card-up",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "up"], "ar": ["بطاقة", "أعلى"] },
+  "tags": {
+    "en": ["card", "up", "credit", "debit", "payment", "bank", "higher", "ascend", "above"],
+    "ar": ["بطاقة", "أعلى", "دفع", "ائتمان", "مصرفية", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "card",
   "modifier": "up",
   "adapted": "hugeicons",

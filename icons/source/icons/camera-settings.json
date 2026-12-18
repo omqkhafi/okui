@@ -2,7 +2,21 @@
   "name": "camera-settings",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "settings"], "ar": ["كاميرا", "إعدادات"] },
+  "tags": {
+    "en": [
+      "camera",
+      "settings",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["كاميرا", "إعدادات", "تصوير", "صورة", "عدسة", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "camera",
   "modifier": "settings",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "shield-star",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "star"], "ar": ["درع", "حماية", "نجمة"] },
+  "tags": {
+    "en": [
+      "shield",
+      "star",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["درع", "حماية", "نجمة", "أمان", "وقاية", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "shield",
   "modifier": "star",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "sort-descending",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["sort", "descending"], "ar": ["ترتيب", "فرز", "تنازلي"] },
+  "tags": {
+    "en": ["sort", "descending", "order", "arrange", "rank", "organize"],
+    "ar": ["ترتيب", "فرز", "تنازلي", "تنظيم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

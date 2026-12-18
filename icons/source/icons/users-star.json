@@ -2,7 +2,22 @@
   "name": "users-star",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "star"], "ar": ["مستخدمون", "نجمة"] },
+  "tags": {
+    "en": [
+      "users",
+      "star",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["مستخدمون", "نجمة", "فريق", "مجموعة", "أعضاء", "ناس", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "users",
   "modifier": "star",
   "adapted": "hugeicons",
@@ -19,14 +34,17 @@
         },
         {
           "d": "M15 4.145C16.446 4.575 17.5 5.914 17.5 7.5C17.5 9.085 16.446 10.424 15 10.855",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.50 14.20L19.41 16.55L21.92 16.69L19.97 18.28L20.62 20.71L18.50 19.35L16.38 20.71L17.03 18.28L15.08 16.69L17.59 16.55Z",
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     },
@@ -42,14 +60,17 @@
         },
         {
           "d": "M14.959 4.253C16.385 4.677 17.424 5.998 17.424 7.562C17.424 9.125 16.385 10.446 14.959 10.871",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.411 15.156L19.111 16.862L20.945 17L19.535 18.184L19.979 19.969L18.411 19.002L16.842 19.969L17.286 18.184L15.876 17L17.71 16.862L18.411 15.156Z",
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         }
       ]
     }

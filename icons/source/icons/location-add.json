@@ -2,7 +2,23 @@
   "name": "location-add",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "add"], "ar": ["موقع", "إضافة"] },
+  "tags": {
+    "en": [
+      "location",
+      "add",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["موقع", "إضافة", "مكان", "عنوان", "خريطة", "دبوس", "جديد", "إنشاء", "زائد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

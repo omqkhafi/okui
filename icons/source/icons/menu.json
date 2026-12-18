@@ -2,7 +2,11 @@
   "name": "menu",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["menu"], "ar": ["قائمة"] },
+  "aliases": ["hamburger", "bars", "navigation-menu"],
+  "tags": {
+    "en": ["menu", "navigation", "hamburger", "list", "bars"],
+    "ar": ["قائمة", "تنقل", "خيارات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

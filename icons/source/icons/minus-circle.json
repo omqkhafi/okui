@@ -2,7 +2,11 @@
   "name": "minus-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["minus", "circle"], "ar": ["ناقص", "طرح", "دائرة"] },
+  "aliases": ["remove-circle"],
+  "tags": {
+    "en": ["minus", "circle", "subtract", "less", "remove", "round", "ring", "dot"],
+    "ar": ["ناقص", "طرح", "دائرة", "إنقاص", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

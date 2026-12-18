@@ -2,7 +2,10 @@
   "name": "file-add",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "add"], "ar": ["ملف", "إضافة"] },
+  "tags": {
+    "en": ["file", "add", "document", "page", "paper", "doc", "new", "create", "plus", "insert"],
+    "ar": ["ملف", "إضافة", "مستند", "وثيقة", "ورقة", "صفحة", "جديد", "إنشاء", "زائد"]
+  },
   "base": "file",
   "modifier": "add",
   "adapted": "hugeicons",

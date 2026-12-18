@@ -2,7 +2,10 @@
   "name": "file-ppt",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "ppt"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "ppt", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "ppt",
   "adapted": "hugeicons",

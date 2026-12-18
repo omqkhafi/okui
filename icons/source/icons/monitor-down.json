@@ -2,7 +2,20 @@
   "name": "monitor-down",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "down"], "ar": ["شاشة", "أسفل"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "down",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["شاشة", "أسفل", "عرض", "حاسوب مكتبي", "تحت", "نزول", "هبوط"]
+  },
   "base": "monitor",
   "modifier": "down",
   "adapted": "hugeicons",

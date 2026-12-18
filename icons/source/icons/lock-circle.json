@@ -2,7 +2,10 @@
   "name": "lock-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["lock", "circle"], "ar": ["قفل", "دائرة"] },
+  "tags": {
+    "en": ["lock", "circle", "secure", "private", "locked", "protection", "round", "ring", "dot"],
+    "ar": ["قفل", "دائرة", "مقفل", "حماية", "خصوصية", "أمان", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "lock",
   "adapted": "hugeicons",

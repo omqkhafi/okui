@@ -2,7 +2,10 @@
   "name": "plate",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["plate"], "ar": ["طبق"] },
+  "tags": {
+    "en": ["plate"],
+    "ar": ["طبق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

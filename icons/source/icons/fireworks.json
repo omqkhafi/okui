@@ -2,7 +2,10 @@
   "name": "fireworks",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["fireworks"], "ar": ["ألعاب نارية"] },
+  "tags": {
+    "en": ["fireworks"],
+    "ar": ["ألعاب نارية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

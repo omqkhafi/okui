@@ -2,7 +2,21 @@
   "name": "key-off",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "off"], "ar": ["مفتاح", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "key",
+      "off",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["مفتاح", "إيقاف", "معطل", "وصول", "كلمة مرور", "مغلق", "بدون"]
+  },
   "base": "key",
   "modifier": "off",
   "adapted": "hugeicons",

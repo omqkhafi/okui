@@ -2,7 +2,23 @@
   "name": "mail-check",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "check"], "ar": ["بريد", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "mail",
+      "check",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["بريد", "صح", "تحقق", "إيميل", "رسالة", "مظروف", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "mail",
   "modifier": "check",
   "adapted": "hugeicons",

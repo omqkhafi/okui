@@ -2,7 +2,10 @@
   "name": "book-add",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "add"], "ar": ["كتاب", "إضافة"] },
+  "tags": {
+    "en": ["book", "add", "read", "library", "study", "manual", "new", "create", "plus", "insert"],
+    "ar": ["كتاب", "إضافة", "قراءة", "مكتبة", "دراسة", "جديد", "إنشاء", "زائد"]
+  },
   "base": "book",
   "modifier": "add",
   "adapted": "hugeicons",

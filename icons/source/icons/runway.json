@@ -2,7 +2,10 @@
   "name": "runway",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["runway"], "ar": ["مدرج"] },
+  "tags": {
+    "en": ["runway"],
+    "ar": ["مدرج"]
+  },
   "families": {
     "rounded": {
       "layers": [

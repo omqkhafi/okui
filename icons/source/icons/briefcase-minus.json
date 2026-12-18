@@ -2,7 +2,20 @@
   "name": "briefcase-minus",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "minus"], "ar": ["حقيبة عمل", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "minus",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["حقيبة عمل", "ناقص", "طرح", "حقيبة", "عمل", "وظيفة", "أعمال", "إنقاص"]
+  },
   "base": "briefcase",
   "modifier": "minus",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "home-question",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "question"], "ar": ["الرئيسية", "منزل", "بيت", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "home",
+      "question",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "سؤال", "استفهام", "البداية", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "home",
   "modifier": "question",
   "adapted": "hugeicons",

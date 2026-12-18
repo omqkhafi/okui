@@ -2,7 +2,20 @@
   "name": "folder-close",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "close"], "ar": ["مجلد", "إغلاق"] },
+  "tags": {
+    "en": [
+      "folder",
+      "close",
+      "directory",
+      "collection",
+      "archive",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["مجلد", "إغلاق", "حافظة", "تصنيف", "إلغاء", "خروج"]
+  },
   "base": "folder",
   "modifier": "close",
   "adapted": "hugeicons",

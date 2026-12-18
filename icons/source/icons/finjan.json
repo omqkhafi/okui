@@ -2,7 +2,10 @@
   "name": "finjan",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["finjan"], "ar": ["فنجان"] },
+  "tags": {
+    "en": ["finjan"],
+    "ar": ["فنجان"]
+  },
   "families": {
     "rounded": {
       "layers": [

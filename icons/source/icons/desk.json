@@ -2,7 +2,10 @@
   "name": "desk",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["desk"], "ar": ["مكتب"] },
+  "tags": {
+    "en": ["desk"],
+    "ar": ["مكتب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

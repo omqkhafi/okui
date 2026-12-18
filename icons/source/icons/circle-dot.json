@@ -2,7 +2,10 @@
   "name": "circle-dot",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["circle", "dot"], "ar": ["دائرة", "نقطة"] },
+  "tags": {
+    "en": ["circle", "dot", "round", "ring"],
+    "ar": ["دائرة", "نقطة", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

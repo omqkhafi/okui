@@ -2,7 +2,10 @@
   "name": "variable",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["variable"], "ar": ["متغير"] },
+  "tags": {
+    "en": ["variable"],
+    "ar": ["متغير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

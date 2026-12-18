@@ -2,7 +2,10 @@
   "name": "level-up",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["level", "up"], "ar": ["مستوى", "أعلى"] },
+  "tags": {
+    "en": ["level", "up", "higher", "ascend", "above"],
+    "ar": ["مستوى", "أعلى", "فوق", "صعود", "ارتفاع"]
+  },
   "families": {
     "rounded": {
       "layers": [

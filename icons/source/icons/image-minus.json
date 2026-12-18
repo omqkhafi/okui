@@ -2,7 +2,10 @@
   "name": "image-minus",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "minus"], "ar": ["صورة", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["image", "minus", "picture", "photo", "gallery", "media", "subtract", "less", "remove"],
+    "ar": ["صورة", "ناقص", "طرح", "صور", "معرض", "وسائط", "إنقاص"]
+  },
   "base": "image",
   "modifier": "minus",
   "adapted": "hugeicons",

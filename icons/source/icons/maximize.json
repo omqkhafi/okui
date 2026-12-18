@@ -2,7 +2,11 @@
   "name": "maximize",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["maximize"], "ar": ["تكبير"] },
+  "aliases": ["enlarge"],
+  "tags": {
+    "en": ["maximize", "enlarge", "fullscreen", "expand"],
+    "ar": ["تكبير", "ملء الشاشة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

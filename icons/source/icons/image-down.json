@@ -2,7 +2,10 @@
   "name": "image-down",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "down"], "ar": ["صورة", "أسفل"] },
+  "tags": {
+    "en": ["image", "down", "picture", "photo", "gallery", "media", "lower", "descend", "below"],
+    "ar": ["صورة", "أسفل", "صور", "معرض", "وسائط", "تحت", "نزول", "هبوط"]
+  },
   "base": "image",
   "modifier": "down",
   "adapted": "hugeicons",

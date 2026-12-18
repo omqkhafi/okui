@@ -2,7 +2,10 @@
   "name": "file-doc",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "doc"], "ar": ["ملف", "مستند"] },
+  "tags": {
+    "en": ["file", "doc", "document", "page", "paper"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "doc",
   "adapted": "hugeicons",

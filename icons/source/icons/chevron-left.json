@@ -2,7 +2,10 @@
   "name": "chevron-left",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevron", "left"], "ar": ["سهم زاوية", "يسار"] },
+  "tags": {
+    "en": ["chevron", "left", "caret", "angle", "direction", "back", "previous", "west"],
+    "ar": ["سهم زاوية", "يسار", "سهم", "زاوية", "اتجاه", "رجوع", "السابق"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {
@@ -10,7 +13,8 @@
       "layers": [
         {
           "d": "M15 6C15 6 9 10.419 9 12C9 13.581 15 18 15 18",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -18,7 +22,8 @@
       "layers": [
         {
           "d": "M15 5L8 12L15 19",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

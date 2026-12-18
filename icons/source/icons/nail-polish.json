@@ -2,7 +2,10 @@
   "name": "nail-polish",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["nail", "polish"], "ar": ["أظافر", "طلاء"] },
+  "tags": {
+    "en": ["nail", "polish"],
+    "ar": ["أظافر", "طلاء"]
+  },
   "families": {
     "rounded": {
       "layers": [

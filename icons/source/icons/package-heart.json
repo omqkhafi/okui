@@ -2,7 +2,22 @@
   "name": "package-heart",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "heart"], "ar": ["طرد", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "package",
+      "heart",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["طرد", "قلب", "مفضلة", "صندوق", "شحنة", "توصيل", "طلب", "إعجاب", "حب"]
+  },
   "base": "package",
   "modifier": "heart",
   "adapted": "hugeicons",

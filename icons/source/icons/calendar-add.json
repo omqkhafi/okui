@@ -2,7 +2,23 @@
   "name": "calendar-add",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "add"], "ar": ["تقويم", "إضافة"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "add",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["تقويم", "إضافة", "تاريخ", "يوم", "موعد", "جدول", "جديد", "إنشاء", "زائد"]
+  },
   "base": "calendar",
   "modifier": "add",
   "adapted": "hugeicons",

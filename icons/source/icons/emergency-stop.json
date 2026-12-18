@@ -2,7 +2,10 @@
   "name": "emergency-stop",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["emergency", "stop"], "ar": ["طوارئ", "إيقاف"] },
+  "tags": {
+    "en": ["emergency", "stop", "end", "halt", "finish"],
+    "ar": ["طوارئ", "إيقاف", "توقف", "إنهاء"]
+  },
   "families": {
     "rounded": {
       "layers": [

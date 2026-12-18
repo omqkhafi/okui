@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "medical",
   "tags": {
-    "en": ["blood", "pressure"],
-    "ar": ["ضغط الدم", "جهاز الضغط"]
+    "en": ["blood", "pressure", "donation", "drop", "medical", "test"],
+    "ar": ["ضغط الدم", "جهاز الضغط", "دم", "تبرع", "فحص"]
   },
   "families": {
     "rounded": {

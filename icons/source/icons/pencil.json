@@ -2,7 +2,11 @@
   "name": "pencil",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["pencil"], "ar": ["قلم رصاص"] },
+  "aliases": ["pen-edit", "write-tool"],
+  "tags": {
+    "en": ["pencil", "write", "draw", "edit", "pen", "tool"],
+    "ar": ["قلم رصاص", "كتابة", "رسم", "تعديل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

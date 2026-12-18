@@ -2,7 +2,10 @@
   "name": "circus-tent",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["circus", "tent"], "ar": ["سيرك", "خيمة"] },
+  "tags": {
+    "en": ["circus", "tent"],
+    "ar": ["سيرك", "خيمة"]
+  },
   "families": {
     "rounded": {
       "layers": [

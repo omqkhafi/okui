@@ -2,7 +2,10 @@
   "name": "modem",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["modem"], "ar": ["مودم"] },
+  "tags": {
+    "en": ["modem"],
+    "ar": ["مودم"]
+  },
   "families": {
     "rounded": {
       "layers": [

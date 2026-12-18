@@ -2,13 +2,17 @@
   "name": "walk",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["walk"], "ar": ["مشي"] },
+  "tags": {
+    "en": ["walk"],
+    "ar": ["مشي"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M10.75 4.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 9v5.5l3 3v4",

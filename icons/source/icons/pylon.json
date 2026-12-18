@@ -2,7 +2,10 @@
   "name": "pylon",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["pylon"], "ar": ["برج كهرباء"] },
+  "tags": {
+    "en": ["pylon"],
+    "ar": ["برج كهرباء"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "file-csv",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "csv"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "csv", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "csv",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "money-bag",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["money", "bag"], "ar": ["مال", "نقود", "حقيبة", "كيس"] },
+  "tags": {
+    "en": [
+      "money",
+      "bag",
+      "cash",
+      "payment",
+      "currency",
+      "bill",
+      "finance",
+      "shopping",
+      "purchase",
+      "tote"
+    ],
+    "ar": ["مال", "نقود", "حقيبة", "كيس", "نقد", "عملة", "دفع", "تسوق", "مشتريات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

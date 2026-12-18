@@ -2,7 +2,22 @@
   "name": "clipboard-edit",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "edit"], "ar": ["حافظة", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "edit",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["حافظة", "تعديل", "تحرير", "لوحة", "نسخ", "مهام", "تغيير", "تحديث"]
+  },
   "base": "clipboard",
   "modifier": "edit",
   "adapted": "hugeicons",

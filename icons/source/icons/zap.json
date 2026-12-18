@@ -2,7 +2,11 @@
   "name": "zap",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["zap"], "ar": ["وميض"] },
+  "aliases": ["bolt-zap", "energy-bolt", "quick"],
+  "tags": {
+    "en": ["zap", "bolt", "fast", "energy", "quick", "action"],
+    "ar": ["وميض", "برق", "سريع", "طاقة", "فوري"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

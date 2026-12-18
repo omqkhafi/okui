@@ -2,7 +2,10 @@
   "name": "chart-increase",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["chart", "increase"], "ar": ["مخطط", "رسم بياني", "زيادة"] },
+  "tags": {
+    "en": ["chart", "increase", "graph", "analytics", "statistics", "report", "data"],
+    "ar": ["مخطط", "رسم بياني", "زيادة", "إحصائيات", "تحليلات", "تقرير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -34,7 +37,7 @@
           "role": "out"
         },
         {
-          "d": "M16.489 8.043L18.372 6.146C18.566 5.951 18.88 5.95 19.075 6.143L20.997 8.043",
+          "d": "M16.489 8.043L18.722 5.794L20.997 8.043",
           "role": "out",
           "sec": true,
           "fade": true

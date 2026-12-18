@@ -2,7 +2,10 @@
   "name": "fish",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["fish"], "ar": ["سمك"] },
+  "tags": {
+    "en": ["fish"],
+    "ar": ["سمك"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

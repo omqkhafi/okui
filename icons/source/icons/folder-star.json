@@ -2,7 +2,20 @@
   "name": "folder-star",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "star"], "ar": ["مجلد", "نجمة"] },
+  "tags": {
+    "en": [
+      "folder",
+      "star",
+      "directory",
+      "collection",
+      "archive",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["مجلد", "نجمة", "حافظة", "تصنيف", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "folder",
   "modifier": "star",
   "adapted": "hugeicons",

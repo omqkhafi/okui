@@ -2,7 +2,22 @@
   "name": "cloud-upload",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "upload"], "ar": ["سحابة", "رفع"] },
+  "aliases": ["upload-cloud"],
+  "tags": {
+    "en": [
+      "cloud",
+      "upload",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "send",
+      "import",
+      "attach",
+      "publish"
+    ],
+    "ar": ["سحابة", "رفع", "مزامنة", "تخزين سحابي", "تحميل", "إرسال", "استيراد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

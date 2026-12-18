@@ -2,7 +2,10 @@
   "name": "tram",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["tram"], "ar": ["ترام"] },
+  "tags": {
+    "en": ["tram"],
+    "ar": ["ترام"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

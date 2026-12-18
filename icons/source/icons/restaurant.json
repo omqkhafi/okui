@@ -2,7 +2,11 @@
   "name": "restaurant",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["restaurant"], "ar": ["مطعم"] },
+  "aliases": ["fork-knife", "cutlery", "dining"],
+  "tags": {
+    "en": ["restaurant", "dining", "food", "eat", "fork", "knife", "cutlery"],
+    "ar": ["مطعم", "طعام", "أكل", "مائدة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -21,7 +25,8 @@
         },
         {
           "d": "M8.845 9.846C7.48 11.211 5.608 11.552 3.901 9.846C2.195 8.139 1.301 5.032 2.666 3.667C4.031 2.302 7.138 3.196 8.845 4.902C10.551 6.609 10.21 8.481 8.845 9.846Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8.845 9.846L20 21.001",
@@ -47,7 +52,8 @@
         },
         {
           "d": "M8.845 9.846C7.48 11.211 5.608 11.552 3.901 9.846C2.195 8.139 1.301 5.032 2.666 3.667C4.031 2.302 7.138 3.196 8.845 4.902C10.551 6.609 10.21 8.481 8.845 9.846Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8.75 9.75L20 21",

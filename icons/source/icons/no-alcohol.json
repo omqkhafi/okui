@@ -25,11 +25,13 @@
         },
         {
           "d": "M12 13v7.5",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M8 20.5h8",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M2 2L22 22",
@@ -56,11 +58,13 @@
         },
         {
           "d": "M12 13L12 20.5",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M8 20.5L16 20.5",
-          "role": "out"
+          "role": "out",
+          "sec": true
         },
         {
           "d": "M2 2L22 22",

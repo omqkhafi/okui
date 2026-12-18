@@ -2,14 +2,18 @@
   "name": "chevron-up",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevron", "up"], "ar": ["سهم زاوية", "أعلى"] },
+  "tags": {
+    "en": ["chevron", "up", "caret", "angle", "direction", "higher", "ascend", "above"],
+    "ar": ["سهم زاوية", "أعلى", "سهم", "زاوية", "اتجاه", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M18 15C18 15 13.581 9 12 9C10.419 9 6 15 6 15",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -17,7 +21,8 @@
       "layers": [
         {
           "d": "M5 15L12 8L19 15",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

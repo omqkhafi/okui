@@ -2,7 +2,10 @@
   "name": "home-close",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "close"], "ar": ["الرئيسية", "منزل", "بيت", "إغلاق"] },
+  "tags": {
+    "en": ["home", "close", "house", "main", "start", "homepage", "cancel", "dismiss", "exit", "x"],
+    "ar": ["الرئيسية", "منزل", "بيت", "إغلاق", "البداية", "إلغاء", "خروج"]
+  },
   "base": "home",
   "modifier": "close",
   "adapted": "hugeicons",

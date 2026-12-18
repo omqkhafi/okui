@@ -2,7 +2,10 @@
   "name": "card-minus",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "minus"], "ar": ["بطاقة", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["card", "minus", "credit", "debit", "payment", "bank", "subtract", "less", "remove"],
+    "ar": ["بطاقة", "ناقص", "طرح", "دفع", "ائتمان", "مصرفية", "إنقاص"]
+  },
   "base": "card",
   "modifier": "minus",
   "adapted": "hugeicons",

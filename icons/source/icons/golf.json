@@ -2,7 +2,10 @@
   "name": "golf",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["golf"], "ar": ["غولف"] },
+  "tags": {
+    "en": ["golf"],
+    "ar": ["غولف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

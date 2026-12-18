@@ -2,7 +2,10 @@
   "name": "attitude",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["attitude"], "ar": ["مؤشر الوضع"] },
+  "tags": {
+    "en": ["attitude"],
+    "ar": ["مؤشر الوضع"]
+  },
   "families": {
     "rounded": {
       "layers": [

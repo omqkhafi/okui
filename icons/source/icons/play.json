@@ -2,7 +2,11 @@
   "name": "play",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["play"], "ar": ["تشغيل"] },
+  "aliases": ["start", "run-play"],
+  "tags": {
+    "en": ["play", "start", "run", "video", "media"],
+    "ar": ["تشغيل", "بدء", "عرض"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

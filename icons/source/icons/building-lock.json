@@ -2,7 +2,21 @@
   "name": "building-lock",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "lock"], "ar": ["مبنى", "قفل"] },
+  "tags": {
+    "en": [
+      "building",
+      "lock",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["مبنى", "قفل", "مكتب", "شركة", "برج", "عقار", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "building",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -81,7 +95,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },
@@ -108,7 +122,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

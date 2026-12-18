@@ -2,7 +2,10 @@
   "name": "file-rs",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "rs"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "rs", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "rs",
   "adapted": "hugeicons",

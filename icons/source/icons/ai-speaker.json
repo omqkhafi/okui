@@ -2,7 +2,19 @@
   "name": "ai-speaker",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["ai", "speaker"], "ar": ["ذكاء اصطناعي", "مكبر صوت", "سماعة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "speaker",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate"
+    ],
+    "ar": ["ذكاء اصطناعي", "مكبر صوت", "سماعة", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

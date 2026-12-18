@@ -2,7 +2,23 @@
   "name": "user-edit",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "edit"], "ar": ["مستخدم", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "user",
+      "edit",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["مستخدم", "تعديل", "تحرير", "شخص", "حساب", "عضو", "ملف شخصي", "تغيير", "تحديث"]
+  },
   "base": "user",
   "modifier": "edit",
   "adapted": "hugeicons",

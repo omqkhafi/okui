@@ -2,7 +2,23 @@
   "name": "ai-loading",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["ai", "loading"], "ar": ["ذكاء اصطناعي", "تحميل"] },
+  "tags": {
+    "en": [
+      "ai",
+      "loading",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "wait",
+      "progress",
+      "spinner",
+      "busy"
+    ],
+    "ar": ["ذكاء اصطناعي", "تحميل", "ذكي", "مساعد", "توليد", "انتظار", "جارٍ", "تقدم"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,10 @@
   "name": "data-usage",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["data", "usage"], "ar": ["بيانات", "استخدام"] },
+  "tags": {
+    "en": ["data", "usage"],
+    "ar": ["بيانات", "استخدام"]
+  },
   "families": {
     "rounded": {
       "layers": [

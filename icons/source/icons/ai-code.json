@@ -2,7 +2,23 @@
   "name": "ai-code",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["ai", "code"], "ar": ["ذكاء اصطناعي", "كود", "برمجة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "code",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "programming",
+      "developer",
+      "source",
+      "script"
+    ],
+    "ar": ["ذكاء اصطناعي", "كود", "برمجة", "ذكي", "مساعد", "توليد", "مطور", "شيفرة"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -14,7 +30,9 @@
         },
         {
           "d": "M8 7L4.934 9.643C3.645 10.754 3 11.31 3 12C3 12.69 3.645 13.246 4.934 14.357L8 17",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.5 2.25c.45 2.2 1.05 2.8 3.25 3.25c-2.2.45-2.8 1.05-3.25 3.25c-.45-2.2-1.05-2.8-3.25-3.25c2.2-.45 2.8-1.05 3.25-3.25Z",
@@ -33,7 +51,9 @@
         },
         {
           "d": "M8.106 7.133L5.186 9.81L2.509 12L5.186 14.19L8.106 16.867",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.5 2.9L19.4 4.6L21.1 5.5L19.4 6.4L18.5 8.1L17.6 6.4L15.9 5.5L17.6 4.6L18.5 2.9Z",

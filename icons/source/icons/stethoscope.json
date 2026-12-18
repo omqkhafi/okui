@@ -2,7 +2,11 @@
   "name": "stethoscope",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["stethoscope"], "ar": ["سماعة طبيب"] },
+  "aliases": ["doctor-tool"],
+  "tags": {
+    "en": ["stethoscope", "doctor", "tool"],
+    "ar": ["سماعة طبيب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

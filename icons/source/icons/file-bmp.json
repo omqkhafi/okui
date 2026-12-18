@@ -2,7 +2,10 @@
   "name": "file-bmp",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "bmp"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "bmp", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "bmp",
   "adapted": "hugeicons",

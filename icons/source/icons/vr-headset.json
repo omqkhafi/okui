@@ -2,7 +2,10 @@
   "name": "vr-headset",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["vr", "headset"], "ar": ["واقع افتراضي", "سماعة"] },
+  "tags": {
+    "en": ["vr", "headset"],
+    "ar": ["واقع افتراضي", "سماعة"]
+  },
   "families": {
     "rounded": {
       "layers": [

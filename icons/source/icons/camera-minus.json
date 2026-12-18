@@ -2,7 +2,10 @@
   "name": "camera-minus",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "minus"], "ar": ["كاميرا", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["camera", "minus", "photo", "picture", "shoot", "lens", "subtract", "less", "remove"],
+    "ar": ["كاميرا", "ناقص", "طرح", "تصوير", "صورة", "عدسة", "إنقاص"]
+  },
   "base": "camera",
   "modifier": "minus",
   "adapted": "hugeicons",

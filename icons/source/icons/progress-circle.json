@@ -2,7 +2,20 @@
   "name": "progress-circle",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["progress", "circle"], "ar": ["تقدم", "دائرة"] },
+  "tags": {
+    "en": [
+      "progress",
+      "circle",
+      "status",
+      "loading",
+      "percent",
+      "completion",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["تقدم", "دائرة", "حالة", "إنجاز", "نسبة", "مستدير", "حلقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "bell-heart",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "heart"], "ar": ["جرس", "إشعار", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "bell",
+      "heart",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["جرس", "إشعار", "قلب", "مفضلة", "تنبيه", "تذكير", "إعجاب", "حب"]
+  },
   "base": "bell",
   "modifier": "heart",
   "adapted": "hugeicons",

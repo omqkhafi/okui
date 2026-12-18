@@ -2,7 +2,23 @@
   "name": "log-out-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["log", "out", "square"], "ar": ["تسجيل", "مربع"] },
+  "tags": {
+    "en": [
+      "log",
+      "out",
+      "square",
+      "sign",
+      "session",
+      "auth",
+      "exit",
+      "leave",
+      "logout",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["تسجيل", "مربع", "جلسة", "تسجيل دخول", "خروج", "خارج", "صندوق", "مستطيل"]
+  },
   "rtl": "mirror",
   "families": {
     "rounded": {

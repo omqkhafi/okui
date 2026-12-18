@@ -2,7 +2,23 @@
   "name": "ai-invoice",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["ai", "invoice"], "ar": ["ذكاء اصطناعي", "فاتورة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "invoice",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "bill",
+      "receipt",
+      "payment",
+      "document"
+    ],
+    "ar": ["ذكاء اصطناعي", "فاتورة", "ذكي", "مساعد", "توليد", "إيصال", "سند", "دفع"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

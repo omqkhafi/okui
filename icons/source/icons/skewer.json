@@ -2,7 +2,10 @@
   "name": "skewer",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["skewer"], "ar": ["سيخ"] },
+  "tags": {
+    "en": ["skewer"],
+    "ar": ["سيخ"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "building-search",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "search"], "ar": ["مبنى", "بحث"] },
+  "tags": {
+    "en": [
+      "building",
+      "search",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["مبنى", "بحث", "مكتب", "شركة", "برج", "عقار", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "building",
   "modifier": "search",
   "adapted": "hugeicons",
@@ -80,7 +94,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

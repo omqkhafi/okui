@@ -2,7 +2,10 @@
   "name": "speaker",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["speaker"], "ar": ["مكبر صوت", "سماعة"] },
+  "tags": {
+    "en": ["speaker"],
+    "ar": ["مكبر صوت", "سماعة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

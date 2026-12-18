@@ -2,7 +2,11 @@
   "name": "redo",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["redo"], "ar": ["إعادة"] },
+  "aliases": ["repeat-arrow"],
+  "tags": {
+    "en": ["redo", "again", "forward", "repeat", "arrow"],
+    "ar": ["إعادة", "تكرار"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,10 @@
   "name": "tax",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["tax"], "ar": ["ضريبة"] },
+  "tags": {
+    "en": ["tax"],
+    "ar": ["ضريبة"]
+  },
   "families": {
     "rounded": {
       "layers": [

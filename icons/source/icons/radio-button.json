@@ -2,7 +2,10 @@
   "name": "radio-button",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["radio", "button"], "ar": ["راديو", "زر"] },
+  "tags": {
+    "en": ["radio", "button"],
+    "ar": ["راديو", "زر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

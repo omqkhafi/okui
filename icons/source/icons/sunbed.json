@@ -2,7 +2,10 @@
   "name": "sunbed",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["sunbed"], "ar": ["كرسي شاطئ"] },
+  "tags": {
+    "en": ["sunbed"],
+    "ar": ["كرسي شاطئ"]
+  },
   "families": {
     "rounded": {
       "layers": [

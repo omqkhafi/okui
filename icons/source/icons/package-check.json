@@ -2,7 +2,23 @@
   "name": "package-check",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["package", "check"], "ar": ["طرد", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "package",
+      "check",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick"
+    ],
+    "ar": ["طرد", "صح", "تحقق", "صندوق", "شحنة", "توصيل", "طلب", "تم", "تأكيد", "نجاح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

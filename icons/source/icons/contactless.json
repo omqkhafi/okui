@@ -2,7 +2,10 @@
   "name": "contactless",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["contactless"], "ar": ["دفع لا تلامسي"] },
+  "tags": {
+    "en": ["contactless"],
+    "ar": ["دفع لا تلامسي"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,23 @@
   "name": "video-check",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "check"], "ar": ["فيديو", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "video",
+      "check",
+      "movie",
+      "film",
+      "clip",
+      "recording",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["فيديو", "صح", "تحقق", "مقطع", "فيلم", "تسجيل", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "video",
   "modifier": "check",
   "adapted": "hugeicons",

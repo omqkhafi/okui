@@ -2,7 +2,10 @@
   "name": "fold-vertical",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["fold", "vertical"], "ar": ["طي", "عمودي"] },
+  "tags": {
+    "en": ["fold", "vertical"],
+    "ar": ["طي", "عمودي"]
+  },
   "families": {
     "rounded": {
       "layers": [

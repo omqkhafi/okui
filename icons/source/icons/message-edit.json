@@ -2,7 +2,23 @@
   "name": "message-edit",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "edit"], "ar": ["رسالة", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "message",
+      "edit",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["رسالة", "تعديل", "تحرير", "محادثة", "تعليق", "دردشة", "تغيير", "تحديث"]
+  },
   "base": "message",
   "modifier": "edit",
   "adapted": "hugeicons",

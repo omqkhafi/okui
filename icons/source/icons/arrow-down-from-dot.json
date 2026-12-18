@@ -2,7 +2,21 @@
   "name": "arrow-down-from-dot",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "down", "from", "dot"], "ar": ["سهم", "أسفل", "نقطة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "down",
+      "from",
+      "dot",
+      "direction",
+      "pointer",
+      "move",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["سهم", "أسفل", "نقطة", "اتجاه", "مؤشر", "تحت", "نزول", "هبوط"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -10,7 +24,8 @@
           "d": "M10 4.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M12 6.5V21",
@@ -28,7 +43,8 @@
           "d": "M10 4.5A2 2 0 0 0 14 4.5A2 2 0 0 0 10 4.5Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M12 6.5L12 21",

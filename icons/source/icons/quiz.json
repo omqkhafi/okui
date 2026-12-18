@@ -2,7 +2,10 @@
   "name": "quiz",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["quiz"], "ar": ["اختبار قصير"] },
+  "tags": {
+    "en": ["quiz", "test", "question", "exam"],
+    "ar": ["اختبار قصير", "سؤال", "مسابقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -13,7 +16,8 @@
         },
         {
           "d": "M7.496 3.75C7.496 2.784 8.28 2 9.246 2L14.746 2C15.713 2 16.496 2.784 16.496 3.75C16.496 4.716 15.713 5.5 14.746 5.5L9.246 5.5C8.28 5.5 7.496 4.716 7.496 3.75Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M6.5 10L10.5 10",
@@ -43,7 +47,8 @@
         },
         {
           "d": "M7.5 2L16.5 2L16.5 5.5L7.5 5.5L7.5 2Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M6.5 10L10.5 10",

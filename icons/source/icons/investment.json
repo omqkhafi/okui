@@ -2,7 +2,10 @@
   "name": "investment",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["investment"], "ar": ["استثمار"] },
+  "tags": {
+    "en": ["investment"],
+    "ar": ["استثمار"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "live",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["live"], "ar": ["مباشر"] },
+  "tags": {
+    "en": ["live"],
+    "ar": ["مباشر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

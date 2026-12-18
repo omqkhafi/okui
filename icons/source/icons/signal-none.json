@@ -2,7 +2,10 @@
   "name": "signal-none",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["signal", "none"], "ar": ["إشارة", "بدون"] },
+  "tags": {
+    "en": ["signal", "none", "network", "reception", "bars", "strength"],
+    "ar": ["إشارة", "بدون", "شبكة", "تغطية", "قوة"]
+  },
   "families": {
     "rounded": {
       "layers": [

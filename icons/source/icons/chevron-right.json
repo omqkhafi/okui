@@ -2,7 +2,10 @@
   "name": "chevron-right",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevron", "right"], "ar": ["سهم زاوية", "يمين"] },
+  "tags": {
+    "en": ["chevron", "right", "caret", "angle", "direction", "next", "forward", "east"],
+    "ar": ["سهم زاوية", "يمين", "سهم", "زاوية", "اتجاه", "التالي", "تقدم"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {
@@ -10,7 +13,8 @@
       "layers": [
         {
           "d": "M9 6C9 6 15 10.419 15 12C15 13.581 9 18 9 18",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -18,7 +22,8 @@
       "layers": [
         {
           "d": "M9 5L16 12L9 19",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

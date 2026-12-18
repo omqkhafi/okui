@@ -2,7 +2,10 @@
   "name": "hot-spring",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["hot", "spring"], "ar": ["ساخن", "نابض"] },
+  "tags": {
+    "en": ["hot", "spring"],
+    "ar": ["ساخن", "نابض"]
+  },
   "families": {
     "rounded": {
       "layers": [

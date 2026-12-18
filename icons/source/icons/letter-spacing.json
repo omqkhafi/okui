@@ -2,7 +2,10 @@
   "name": "letter-spacing",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["letter", "spacing"], "ar": ["حرف", "تباعد"] },
+  "tags": {
+    "en": ["letter", "spacing"],
+    "ar": ["حرف", "تباعد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

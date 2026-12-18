@@ -2,7 +2,23 @@
   "name": "ai-database",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["ai", "database"], "ar": ["ذكاء اصطناعي", "قاعدة بيانات"] },
+  "tags": {
+    "en": [
+      "ai",
+      "database",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "data",
+      "storage",
+      "records",
+      "sql"
+    ],
+    "ar": ["ذكاء اصطناعي", "قاعدة بيانات", "ذكي", "مساعد", "توليد", "تخزين", "سجلات"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -26,7 +42,9 @@
         },
         {
           "d": "M8 15L8 17",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.5 2.25c.45 2.2 1.05 2.8 3.25 3.25c-2.2.45-2.8 1.05-3.25 3.25c-.45-2.2-1.05-2.8-3.25-3.25c2.2-.45 2.8-1.05 3.25-3.25Z",
@@ -57,7 +75,9 @@
         },
         {
           "d": "M8 15L8 17",
-          "role": "out"
+          "role": "out",
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M18.5 2.9L19.4 4.6L21.1 5.5L19.4 6.4L18.5 8.1L17.6 6.4L15.9 5.5L17.6 4.6L18.5 2.9Z",

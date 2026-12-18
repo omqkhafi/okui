@@ -2,7 +2,10 @@
   "name": "alphabet",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["alphabet"], "ar": ["أبجدية", "حروف"] },
+  "tags": {
+    "en": ["alphabet"],
+    "ar": ["أبجدية", "حروف"]
+  },
   "families": {
     "rounded": {
       "layers": [

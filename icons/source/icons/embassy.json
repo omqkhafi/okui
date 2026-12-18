@@ -2,7 +2,10 @@
   "name": "embassy",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["embassy"], "ar": ["سفارة"] },
+  "tags": {
+    "en": ["embassy"],
+    "ar": ["سفارة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,23 @@
   "name": "database-check",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "check"], "ar": ["قاعدة بيانات", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "database",
+      "check",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["قاعدة بيانات", "صح", "تحقق", "تخزين", "سجلات", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "database",
   "modifier": "check",
   "adapted": "hugeicons",

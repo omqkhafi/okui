@@ -2,7 +2,23 @@
   "name": "calendar-check",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "check"], "ar": ["تقويم", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "check",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "done",
+      "ok",
+      "confirm",
+      "success"
+    ],
+    "ar": ["تقويم", "صح", "تحقق", "تاريخ", "يوم", "موعد", "جدول", "تم", "تأكيد", "نجاح"]
+  },
   "base": "calendar",
   "modifier": "check",
   "adapted": "hugeicons",

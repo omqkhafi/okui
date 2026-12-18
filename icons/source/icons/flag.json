@@ -2,7 +2,11 @@
   "name": "flag",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["flag"], "ar": ["علم"] },
+  "aliases": ["guide-flag", "report-flag", "marker-flag"],
+  "tags": {
+    "en": ["flag", "report", "mark", "country", "milestone", "guide", "marker"],
+    "ar": ["علم", "راية", "بلاغ", "علامة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

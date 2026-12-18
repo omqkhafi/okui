@@ -2,7 +2,10 @@
   "name": "dropper",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["dropper"], "ar": ["قطارة"] },
+  "tags": {
+    "en": ["dropper"],
+    "ar": ["قطارة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

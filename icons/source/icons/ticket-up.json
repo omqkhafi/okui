@@ -2,7 +2,21 @@
   "name": "ticket-up",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "up"], "ar": ["تذكرة", "أعلى"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "up",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["تذكرة", "أعلى", "دخول", "قسيمة", "حجز", "فعالية", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "ticket",
   "modifier": "up",
   "adapted": "hugeicons",

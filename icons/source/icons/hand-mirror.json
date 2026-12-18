@@ -2,7 +2,10 @@
   "name": "hand-mirror",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["hand", "mirror"], "ar": ["يد", "مرآة"] },
+  "tags": {
+    "en": ["hand", "mirror"],
+    "ar": ["يد", "مرآة"]
+  },
   "families": {
     "rounded": {
       "layers": [

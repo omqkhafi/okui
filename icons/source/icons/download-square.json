@@ -2,7 +2,10 @@
   "name": "download-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["download", "square"], "ar": ["تنزيل", "تحميل", "مربع"] },
+  "tags": {
+    "en": ["download", "square", "save", "get", "export", "receive", "box", "rectangle", "block"],
+    "ar": ["تنزيل", "تحميل", "مربع", "حفظ", "استلام", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

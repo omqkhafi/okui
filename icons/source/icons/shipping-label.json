@@ -2,7 +2,10 @@
   "name": "shipping-label",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["shipping", "label"], "ar": ["شحن", "ملصق"] },
+  "tags": {
+    "en": ["shipping", "label"],
+    "ar": ["شحن", "ملصق"]
+  },
   "families": {
     "rounded": {
       "layers": [

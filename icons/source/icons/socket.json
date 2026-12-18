@@ -2,7 +2,10 @@
   "name": "socket",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["socket"], "ar": ["مقبس"] },
+  "tags": {
+    "en": ["socket"],
+    "ar": ["مقبس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

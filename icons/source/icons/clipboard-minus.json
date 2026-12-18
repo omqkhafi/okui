@@ -2,7 +2,10 @@
   "name": "clipboard-minus",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "minus"], "ar": ["حافظة", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["clipboard", "minus", "copy", "paste", "board", "task", "subtract", "less", "remove"],
+    "ar": ["حافظة", "ناقص", "طرح", "لوحة", "نسخ", "مهام", "إنقاص"]
+  },
   "base": "clipboard",
   "modifier": "minus",
   "adapted": "hugeicons",

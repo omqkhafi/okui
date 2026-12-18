@@ -2,7 +2,11 @@
   "name": "info-circle",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["info", "circle"], "ar": ["معلومات", "دائرة"] },
+  "aliases": ["info", "information", "about"],
+  "tags": {
+    "en": ["info", "circle", "round", "ring", "dot", "information", "about"],
+    "ar": ["معلومات", "دائرة", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

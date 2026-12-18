@@ -2,7 +2,21 @@
   "name": "lock-settings",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "settings"], "ar": ["قفل", "إعدادات"] },
+  "tags": {
+    "en": [
+      "lock",
+      "settings",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["قفل", "إعدادات", "مقفل", "حماية", "خصوصية", "أمان", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "lock",
   "modifier": "settings",
   "adapted": "hugeicons",

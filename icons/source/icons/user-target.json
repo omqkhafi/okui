@@ -2,13 +2,29 @@
   "name": "user-target",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["user", "target"], "ar": ["مستخدم", "هدف"] },
+  "tags": {
+    "en": [
+      "user",
+      "target",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "goal",
+      "aim",
+      "objective",
+      "focus"
+    ],
+    "ar": ["مستخدم", "هدف", "شخص", "حساب", "عضو", "ملف شخصي", "غاية", "تصويب", "تركيز"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M9.5 8.75a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M7 19a5 5 0 0 1 10 0",

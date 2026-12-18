@@ -2,7 +2,10 @@
   "name": "boolean-subtract",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["boolean", "subtract"], "ar": ["منطقي", "طرح"] },
+  "tags": {
+    "en": ["boolean", "subtract"],
+    "ar": ["منطقي", "طرح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

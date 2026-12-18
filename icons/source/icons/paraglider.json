@@ -2,7 +2,10 @@
   "name": "paraglider",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["paraglider"], "ar": ["طيران شراعي"] },
+  "tags": {
+    "en": ["paraglider"],
+    "ar": ["طيران شراعي"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,22 @@
   "name": "user-clock",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "clock"], "ar": ["مستخدم", "ساعة"] },
+  "tags": {
+    "en": [
+      "user",
+      "clock",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["مستخدم", "ساعة", "شخص", "حساب", "عضو", "ملف شخصي", "وقت", "زمن", "موعد"]
+  },
   "base": "user",
   "modifier": "clock",
   "adapted": "hugeicons",

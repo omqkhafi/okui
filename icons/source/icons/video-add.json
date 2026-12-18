@@ -2,7 +2,10 @@
   "name": "video-add",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "add"], "ar": ["فيديو", "إضافة"] },
+  "tags": {
+    "en": ["video", "add", "movie", "film", "clip", "recording", "new", "create", "plus", "insert"],
+    "ar": ["فيديو", "إضافة", "مقطع", "فيلم", "تسجيل", "جديد", "إنشاء", "زائد"]
+  },
   "base": "video",
   "modifier": "add",
   "adapted": "hugeicons",

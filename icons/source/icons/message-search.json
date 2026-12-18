@@ -2,7 +2,22 @@
   "name": "message-search",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "search"], "ar": ["رسالة", "بحث"] },
+  "tags": {
+    "en": [
+      "message",
+      "search",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["رسالة", "بحث", "محادثة", "تعليق", "دردشة", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "message",
   "modifier": "search",
   "adapted": "hugeicons",

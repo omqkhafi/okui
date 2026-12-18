@@ -2,7 +2,23 @@
   "name": "ai-shield",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["ai", "shield"], "ar": ["ذكاء اصطناعي", "درع", "حماية"] },
+  "tags": {
+    "en": [
+      "ai",
+      "shield",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "security",
+      "protection",
+      "safe",
+      "guard"
+    ],
+    "ar": ["ذكاء اصطناعي", "درع", "حماية", "ذكي", "مساعد", "توليد", "أمان", "وقاية"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

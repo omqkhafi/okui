@@ -2,7 +2,10 @@
   "name": "aperture",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["aperture"], "ar": ["فتحة العدسة"] },
+  "tags": {
+    "en": ["aperture"],
+    "ar": ["فتحة العدسة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "esim",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["esim"], "ar": ["شريحة إلكترونية"] },
+  "tags": {
+    "en": ["esim"],
+    "ar": ["شريحة إلكترونية"]
+  },
   "families": {
     "rounded": {
       "layers": [

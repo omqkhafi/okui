@@ -2,7 +2,10 @@
   "name": "file-zip",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "zip"], "ar": ["ملف", "ملف مضغوط"] },
+  "tags": {
+    "en": ["file", "zip", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "ملف مضغوط", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "zip",
   "adapted": "hugeicons",

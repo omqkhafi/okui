@@ -2,7 +2,11 @@
   "name": "git-branch",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["git", "branch"], "ar": ["جيت", "فرع"] },
+  "aliases": ["branch"],
+  "tags": {
+    "en": ["git", "branch", "version", "control", "repository"],
+    "ar": ["جيت", "فرع", "جت", "مستودع", "إدارة النسخ"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -27,11 +31,13 @@
         },
         {
           "d": "M17 5A2 2 0 0 0 21 5A2 2 0 0 0 17 5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M3 19A2 2 0 0 0 7 19A2 2 0 0 0 3 19Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },
@@ -57,11 +63,13 @@
         },
         {
           "d": "M17 5A2 2 0 0 0 21 5A2 2 0 0 0 17 5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M3 19A2 2 0 0 0 7 19A2 2 0 0 0 3 19Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     }

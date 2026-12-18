@@ -2,7 +2,11 @@
   "name": "files",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["files"], "ar": ["ملفات"] },
+  "aliases": ["documents"],
+  "tags": {
+    "en": ["files", "documents"],
+    "ar": ["ملفات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

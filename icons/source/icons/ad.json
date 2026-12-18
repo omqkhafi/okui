@@ -2,7 +2,10 @@
   "name": "ad",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["ad"], "ar": ["إعلان"] },
+  "tags": {
+    "en": ["ad"],
+    "ar": ["إعلان"]
+  },
   "families": {
     "rounded": {
       "layers": [

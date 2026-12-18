@@ -2,7 +2,22 @@
   "name": "user-close",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "close"], "ar": ["مستخدم", "إغلاق"] },
+  "tags": {
+    "en": [
+      "user",
+      "close",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["مستخدم", "إغلاق", "شخص", "حساب", "عضو", "ملف شخصي", "إلغاء", "خروج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

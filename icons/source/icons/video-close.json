@@ -2,7 +2,21 @@
   "name": "video-close",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "close"], "ar": ["فيديو", "إغلاق"] },
+  "tags": {
+    "en": [
+      "video",
+      "close",
+      "movie",
+      "film",
+      "clip",
+      "recording",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["فيديو", "إغلاق", "مقطع", "فيلم", "تسجيل", "إلغاء", "خروج"]
+  },
   "base": "video",
   "modifier": "close",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "file-txt",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "txt"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "txt", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "txt",
   "adapted": "hugeicons",

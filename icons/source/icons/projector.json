@@ -2,7 +2,10 @@
   "name": "projector",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["projector"], "ar": ["جهاز عرض"] },
+  "tags": {
+    "en": ["projector"],
+    "ar": ["جهاز عرض"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "clipboard-star",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "star"], "ar": ["حافظة", "نجمة"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "star",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["حافظة", "نجمة", "لوحة", "نسخ", "مهام", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "clipboard",
   "modifier": "star",
   "adapted": "hugeicons",

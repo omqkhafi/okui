@@ -2,7 +2,11 @@
   "name": "server",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["server"], "ar": ["خادم"] },
+  "aliases": ["host", "rack-server"],
+  "tags": {
+    "en": ["server", "host", "backend", "rack", "hosting"],
+    "ar": ["خادم", "سيرفر", "استضافة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

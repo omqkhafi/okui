@@ -2,7 +2,22 @@
   "name": "users-close",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["users", "close"], "ar": ["مستخدمون", "إغلاق"] },
+  "tags": {
+    "en": [
+      "users",
+      "close",
+      "people",
+      "team",
+      "group",
+      "members",
+      "community",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["مستخدمون", "إغلاق", "فريق", "مجموعة", "أعضاء", "ناس", "إلغاء", "خروج"]
+  },
   "base": "users",
   "modifier": "close",
   "adapted": "hugeicons",
@@ -25,7 +40,8 @@
           "d": "M16.25 15.25l4.5 4.5M20.75 15.25l-4.5 4.5",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     },
@@ -47,7 +63,8 @@
           "d": "M16.25 15.25L20.75 19.75M20.75 15.25L16.25 19.75",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "fade": true
         }
       ]
     }

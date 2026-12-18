@@ -2,7 +2,10 @@
   "name": "valve",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["valve"], "ar": ["صمام"] },
+  "tags": {
+    "en": ["valve"],
+    "ar": ["صمام"]
+  },
   "families": {
     "rounded": {
       "layers": [

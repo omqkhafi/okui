@@ -2,7 +2,21 @@
   "name": "monitor-play",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "play"], "ar": ["شاشة", "تشغيل"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "play",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "start",
+      "run",
+      "video",
+      "media"
+    ],
+    "ar": ["شاشة", "تشغيل", "عرض", "حاسوب مكتبي", "بدء"]
+  },
   "base": "monitor",
   "modifier": "play",
   "adapted": "hugeicons",

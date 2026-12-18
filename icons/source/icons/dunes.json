@@ -2,7 +2,10 @@
   "name": "dunes",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["dunes"], "ar": ["كثبان"] },
+  "tags": {
+    "en": ["dunes"],
+    "ar": ["كثبان"]
+  },
   "families": {
     "rounded": {
       "layers": [

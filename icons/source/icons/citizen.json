@@ -2,7 +2,10 @@
   "name": "citizen",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["citizen"], "ar": ["مواطن"] },
+  "tags": {
+    "en": ["citizen"],
+    "ar": ["مواطن"]
+  },
   "families": {
     "rounded": {
       "layers": [

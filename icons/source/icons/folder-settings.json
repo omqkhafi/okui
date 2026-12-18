@@ -2,7 +2,20 @@
   "name": "folder-settings",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "settings"], "ar": ["مجلد", "إعدادات"] },
+  "tags": {
+    "en": [
+      "folder",
+      "settings",
+      "directory",
+      "collection",
+      "archive",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["مجلد", "إعدادات", "حافظة", "تصنيف", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "folder",
   "modifier": "settings",
   "adapted": "hugeicons",

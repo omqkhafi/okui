@@ -2,7 +2,10 @@
   "name": "punch-clock",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["punch", "clock"], "ar": ["تسجيل حضور", "ساعة"] },
+  "tags": {
+    "en": ["punch", "clock", "time", "hour", "schedule", "pending"],
+    "ar": ["تسجيل حضور", "ساعة", "وقت", "زمن", "موعد"]
+  },
   "families": {
     "rounded": {
       "layers": [

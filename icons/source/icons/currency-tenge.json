@@ -2,7 +2,10 @@
   "name": "currency-tenge",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "tenge"], "ar": ["عملة", "تينغ"] },
+  "tags": {
+    "en": ["currency", "tenge", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "تينغ", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

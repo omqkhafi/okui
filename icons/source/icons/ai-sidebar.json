@@ -2,7 +2,23 @@
   "name": "ai-sidebar",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["ai", "sidebar"], "ar": ["ذكاء اصطناعي", "شريط جانبي"] },
+  "tags": {
+    "en": [
+      "ai",
+      "sidebar",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "panel",
+      "drawer",
+      "navigation",
+      "side"
+    ],
+    "ar": ["ذكاء اصطناعي", "شريط جانبي", "ذكي", "مساعد", "توليد", "لوحة", "قائمة جانبية"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

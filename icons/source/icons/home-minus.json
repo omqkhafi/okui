@@ -2,7 +2,10 @@
   "name": "home-minus",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "minus"], "ar": ["الرئيسية", "منزل", "بيت", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["home", "minus", "house", "main", "start", "homepage", "subtract", "less", "remove"],
+    "ar": ["الرئيسية", "منزل", "بيت", "ناقص", "طرح", "البداية", "إنقاص"]
+  },
   "base": "home",
   "modifier": "minus",
   "adapted": "hugeicons",

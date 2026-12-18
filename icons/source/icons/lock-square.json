@@ -2,7 +2,20 @@
   "name": "lock-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["lock", "square"], "ar": ["قفل", "مربع"] },
+  "tags": {
+    "en": [
+      "lock",
+      "square",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["قفل", "مربع", "مقفل", "حماية", "خصوصية", "أمان", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "lock",
   "adapted": "hugeicons",

@@ -2,7 +2,23 @@
   "name": "ai-package",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["ai", "package"], "ar": ["ذكاء اصطناعي", "طرد"] },
+  "tags": {
+    "en": [
+      "ai",
+      "package",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment"
+    ],
+    "ar": ["ذكاء اصطناعي", "طرد", "ذكي", "مساعد", "توليد", "صندوق", "شحنة", "توصيل", "طلب"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

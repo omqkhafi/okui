@@ -2,7 +2,21 @@
   "name": "camera-search",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "search"], "ar": ["كاميرا", "بحث"] },
+  "tags": {
+    "en": [
+      "camera",
+      "search",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["كاميرا", "بحث", "تصوير", "صورة", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "camera",
   "modifier": "search",
   "adapted": "hugeicons",

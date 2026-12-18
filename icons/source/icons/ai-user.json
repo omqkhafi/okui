@@ -2,7 +2,23 @@
   "name": "ai-user",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["ai", "user"], "ar": ["ذكاء اصطناعي", "مستخدم"] },
+  "tags": {
+    "en": [
+      "ai",
+      "user",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "person",
+      "account",
+      "profile",
+      "member"
+    ],
+    "ar": ["ذكاء اصطناعي", "مستخدم", "ذكي", "مساعد", "توليد", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

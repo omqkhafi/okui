@@ -2,7 +2,10 @@
   "name": "split",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["split"], "ar": ["تقسيم"] },
+  "tags": {
+    "en": ["split"],
+    "ar": ["تقسيم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "safety-vest",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["safety", "vest"], "ar": ["سلامة", "سترة"] },
+  "tags": {
+    "en": ["safety", "vest"],
+    "ar": ["سلامة", "سترة"]
+  },
   "families": {
     "rounded": {
       "layers": [

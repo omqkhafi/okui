@@ -2,7 +2,11 @@
   "name": "laugh",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["laugh"], "ar": ["ضحك"] },
+  "aliases": ["lol", "grin"],
+  "tags": {
+    "en": ["laugh", "lol", "grin"],
+    "ar": ["ضحك"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

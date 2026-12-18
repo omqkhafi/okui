@@ -2,7 +2,10 @@
   "name": "heart-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["heart", "square"], "ar": ["قلب", "مفضلة", "مربع"] },
+  "tags": {
+    "en": ["heart", "square", "like", "love", "favorite", "care", "box", "rectangle", "block"],
+    "ar": ["قلب", "مفضلة", "مربع", "إعجاب", "حب", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "heart",
   "adapted": "hugeicons",

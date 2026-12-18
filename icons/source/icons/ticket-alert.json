@@ -2,7 +2,23 @@
   "name": "ticket-alert",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "alert"], "ar": ["تذكرة", "تنبيه"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "alert",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["تذكرة", "تنبيه", "دخول", "قسيمة", "حجز", "فعالية", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "ticket",
   "modifier": "alert",
   "adapted": "hugeicons",

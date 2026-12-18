@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "habits-tracking",
   "tags": {
-    "en": ["habit", "routine"],
-    "ar": ["عادة", "روتين"]
+    "en": ["habit", "routine", "daily", "repeat", "goal"],
+    "ar": ["عادة", "روتين", "يومي", "تكرار"]
   },
   "families": {
     "rounded": {

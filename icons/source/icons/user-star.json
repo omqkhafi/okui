@@ -2,7 +2,22 @@
   "name": "user-star",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["user", "star"], "ar": ["مستخدم", "نجمة"] },
+  "tags": {
+    "en": [
+      "user",
+      "star",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["مستخدم", "نجمة", "شخص", "حساب", "عضو", "ملف شخصي", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "user",
   "modifier": "star",
   "adapted": "hugeicons",

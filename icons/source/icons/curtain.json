@@ -2,7 +2,10 @@
   "name": "curtain",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["curtain"], "ar": ["ستارة"] },
+  "tags": {
+    "en": ["curtain"],
+    "ar": ["ستارة"]
+  },
   "families": {
     "rounded": {
       "layers": [

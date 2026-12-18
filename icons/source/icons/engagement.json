@@ -2,7 +2,10 @@
   "name": "engagement",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["engagement"], "ar": ["تفاعل"] },
+  "tags": {
+    "en": ["engagement"],
+    "ar": ["تفاعل"]
+  },
   "families": {
     "rounded": {
       "layers": [

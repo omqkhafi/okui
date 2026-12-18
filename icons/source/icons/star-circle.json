@@ -2,7 +2,10 @@
   "name": "star-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["star", "circle"], "ar": ["نجمة", "دائرة"] },
+  "tags": {
+    "en": ["star", "circle", "favorite", "rating", "featured", "best", "round", "ring", "dot"],
+    "ar": ["نجمة", "دائرة", "مفضلة", "تقييم", "مميز", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "star",
   "adapted": "hugeicons",

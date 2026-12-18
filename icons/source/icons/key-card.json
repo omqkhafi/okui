@@ -2,7 +2,21 @@
   "name": "key-card",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["key", "card"], "ar": ["مفتاح", "بطاقة"] },
+  "tags": {
+    "en": [
+      "key",
+      "card",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "credit",
+      "debit",
+      "payment",
+      "bank"
+    ],
+    "ar": ["مفتاح", "بطاقة", "وصول", "كلمة مرور", "دفع", "ائتمان", "مصرفية"]
+  },
   "families": {
     "rounded": {
       "layers": [

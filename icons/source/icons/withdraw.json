@@ -2,7 +2,10 @@
   "name": "withdraw",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["withdraw"], "ar": ["سحب"] },
+  "tags": {
+    "en": ["withdraw"],
+    "ar": ["سحب"]
+  },
   "families": {
     "rounded": {
       "layers": [

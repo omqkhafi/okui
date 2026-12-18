@@ -2,7 +2,10 @@
   "name": "lever",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["lever"], "ar": ["ذراع"] },
+  "tags": {
+    "en": ["lever"],
+    "ar": ["ذراع"]
+  },
   "families": {
     "rounded": {
       "layers": [

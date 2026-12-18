@@ -2,7 +2,22 @@
   "name": "video-alert",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "alert"], "ar": ["فيديو", "تنبيه"] },
+  "tags": {
+    "en": [
+      "video",
+      "alert",
+      "movie",
+      "film",
+      "clip",
+      "recording",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["فيديو", "تنبيه", "مقطع", "فيلم", "تسجيل", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "video",
   "modifier": "alert",
   "adapted": "hugeicons",

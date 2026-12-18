@@ -2,7 +2,10 @@
   "name": "business-card",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["business", "card"], "ar": ["أعمال", "بطاقة"] },
+  "tags": {
+    "en": ["business", "card", "credit", "debit", "payment", "bank"],
+    "ar": ["أعمال", "بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "families": {
     "rounded": {
       "layers": [

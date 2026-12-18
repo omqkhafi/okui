@@ -2,7 +2,10 @@
   "name": "play-circle",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["play", "circle"], "ar": ["تشغيل", "دائرة"] },
+  "tags": {
+    "en": ["play", "circle", "start", "run", "video", "media", "round", "ring", "dot"],
+    "ar": ["تشغيل", "دائرة", "بدء", "عرض", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

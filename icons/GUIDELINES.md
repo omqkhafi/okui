@@ -152,7 +152,8 @@ Every letter and digit inside an icon comes from one alphabet, `icons/reference/
 - AI icons live in the category of their base, named `ai-<base>`. There is no AI category.
 - Currency signs are `currency-<name>`. The riyal and dirham signs follow their official shape; Solid uses the official filled glyph through `override`.
 - Brand and company logos are not part of the set.
-- `tags.en` and `tags.ar` are search words. The current tags were generated from the names word by word; improve them when you touch an icon.
+- `aliases` are other names people look for the icon under (`attachment` has `paperclip`, `clip`, `attach`). Kebab-case English, two to five of them. An alias is never the name of an icon and is never used twice in the set, so it can stand for exactly one icon. When two names would be the same drawing, one icon stays and the other name becomes its alias.
+- `tags.en` and `tags.ar` are search words: what the icon shows and what it is used for, and they may repeat across icons. Many tags still come from the names word by word; improve them when you touch an icon.
 - `rtl: "mirror"` goes on icons whose meaning is a direction of travel or reading: arrows and chevrons that point left or right, `undo`, `redo`, `reply`, `forward`, `send`, `log-in`, `log-out`, lists and indents. Never on media controls, clocks, checks, search, text alignment, or anything that shows a real object.
 
 ## 6. Acceptance checklist
@@ -212,4 +213,4 @@ A family of a redrawn icon is `{ "layers": [...] }`: the stroke drawing, split i
 | `e`, `free`      | how far a region is set in; not set in from the body                  |
 | `styles`         | `"line"` or `"fill"`: drawn only in those styles                      |
 
-The secondary tone and the Duotone fill are both 40 %. Check a sketch at strokes 1, 1.5 and 2 and at 16 and 24 px, as in section 6.
+The secondary tone and the Duotone fill are both 40 %. In Bulk the faded `out` lines are one group at that tone, so two of them that cross do not read darker. Bulk never draws the outline of a body: a body is a flat 40 % shape with its details at full tone, which is what sets Bulk apart from Duotone. An icon of lines has two tones in Bulk too: give one line `fade`, or `halfsec` on an icon of one line. An icon of one line fades its second half in Twotone and in Bulk (`halfsec`). In Duotone a closed outline takes the fill (`duo`); an icon of open lines has none. In `sharp`, a small curve between two straight edges is a rounded corner left over: draw the corner. The AI mark keeps its drawn curves in both families. Check a sketch at strokes 1, 1.5 and 2 and at 16 and 24 px, as in section 6.

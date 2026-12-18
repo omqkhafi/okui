@@ -2,7 +2,22 @@
   "name": "package-settings",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "settings"], "ar": ["طرد", "إعدادات"] },
+  "tags": {
+    "en": [
+      "package",
+      "settings",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["طرد", "إعدادات", "صندوق", "شحنة", "توصيل", "طلب", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "package",
   "modifier": "settings",
   "adapted": "hugeicons",

@@ -2,7 +2,21 @@
   "name": "arrow-up-from-dot",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "up", "from", "dot"], "ar": ["سهم", "أعلى", "نقطة"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "up",
+      "from",
+      "dot",
+      "direction",
+      "pointer",
+      "move",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["سهم", "أعلى", "نقطة", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "flight-route",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["flight", "route"], "ar": ["رحلة طيران", "مسار"] },
+  "tags": {
+    "en": ["flight", "route"],
+    "ar": ["رحلة طيران", "مسار"]
+  },
   "families": {
     "rounded": {
       "layers": [

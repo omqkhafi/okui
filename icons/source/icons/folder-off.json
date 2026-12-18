@@ -2,7 +2,20 @@
   "name": "folder-off",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "off"], "ar": ["مجلد", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "folder",
+      "off",
+      "directory",
+      "collection",
+      "archive",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["مجلد", "إيقاف", "معطل", "حافظة", "تصنيف", "مغلق", "بدون"]
+  },
   "base": "folder",
   "modifier": "off",
   "adapted": "hugeicons",

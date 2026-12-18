@@ -2,7 +2,10 @@
   "name": "yoga",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["yoga"], "ar": ["يوغا"] },
+  "tags": {
+    "en": ["yoga", "stretch", "meditation", "wellness", "pose"],
+    "ar": ["يوغا", "تمدد", "تأمل", "استرخاء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -19,15 +22,18 @@
           "d": "M10 4C10 5.105 10.895 6 12 6C13.105 6 14 5.105 14 4C14 2.895 13.105 2 12 2C10.895 2 10 2.895 10 4Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M12 8C8.686 8 6 10.686 6 14C9.314 14 12 11.314 12 8Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 8C15.314 8 18 10.686 18 14C14.686 14 12 11.314 12 8Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },
@@ -45,15 +51,18 @@
           "d": "M10 4C10 5.105 10.895 6 12 6C13.105 6 14 5.105 14 4C14 2.895 13.105 2 12 2C10.895 2 10 2.895 10 4Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M12 8C8.686 8 6 10.686 6 14C9.314 14 12 11.314 12 8Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 8C15.314 8 18 10.686 18 14C14.686 14 12 11.314 12 8Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     }

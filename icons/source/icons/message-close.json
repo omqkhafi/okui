@@ -2,7 +2,22 @@
   "name": "message-close",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "close"], "ar": ["رسالة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "message",
+      "close",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["رسالة", "إغلاق", "محادثة", "تعليق", "دردشة", "إلغاء", "خروج"]
+  },
   "base": "message",
   "modifier": "close",
   "adapted": "hugeicons",

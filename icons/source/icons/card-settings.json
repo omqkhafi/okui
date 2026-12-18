@@ -2,7 +2,21 @@
   "name": "card-settings",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "settings"], "ar": ["بطاقة", "إعدادات"] },
+  "tags": {
+    "en": [
+      "card",
+      "settings",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["بطاقة", "إعدادات", "دفع", "ائتمان", "مصرفية", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "card",
   "modifier": "settings",
   "adapted": "hugeicons",

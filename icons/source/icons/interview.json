@@ -2,7 +2,10 @@
   "name": "interview",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["interview"], "ar": ["مقابلة"] },
+  "tags": {
+    "en": ["interview"],
+    "ar": ["مقابلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

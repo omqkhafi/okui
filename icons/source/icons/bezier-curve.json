@@ -2,7 +2,10 @@
   "name": "bezier-curve",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["bezier", "curve"], "ar": ["منحنى بيزيه", "منحنى"] },
+  "tags": {
+    "en": ["bezier", "curve"],
+    "ar": ["منحنى بيزيه", "منحنى"]
+  },
   "families": {
     "rounded": {
       "layers": [

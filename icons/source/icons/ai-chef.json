@@ -2,7 +2,10 @@
   "name": "ai-chef",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["ai", "chef"], "ar": ["ذكاء اصطناعي", "طاهي"] },
+  "tags": {
+    "en": ["ai", "chef", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "طاهي", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

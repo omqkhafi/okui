@@ -2,7 +2,23 @@
   "name": "calendar-close",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "close"], "ar": ["تقويم", "إغلاق"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "close",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["تقويم", "إغلاق", "تاريخ", "يوم", "موعد", "جدول", "إلغاء", "خروج"]
+  },
   "base": "calendar",
   "modifier": "close",
   "adapted": "hugeicons",

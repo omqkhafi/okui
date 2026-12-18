@@ -2,7 +2,10 @@
   "name": "basketball",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["basketball"], "ar": ["كرة سلة"] },
+  "tags": {
+    "en": ["basketball"],
+    "ar": ["كرة سلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "file-down",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "down"], "ar": ["ملف", "أسفل"] },
+  "tags": {
+    "en": ["file", "down", "document", "page", "paper", "doc", "lower", "descend", "below"],
+    "ar": ["ملف", "أسفل", "مستند", "وثيقة", "ورقة", "صفحة", "تحت", "نزول", "هبوط"]
+  },
   "base": "file",
   "modifier": "down",
   "adapted": "hugeicons",

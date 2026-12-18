@@ -2,7 +2,21 @@
   "name": "package-minus",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "minus"], "ar": ["طرد", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "package",
+      "minus",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["طرد", "ناقص", "طرح", "صندوق", "شحنة", "توصيل", "طلب", "إنقاص"]
+  },
   "base": "package",
   "modifier": "minus",
   "adapted": "hugeicons",

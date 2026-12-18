@@ -36,5 +36,15 @@ const rounded: IconData["families"]["rounded"] = {
     },
   ],
 };
+const sharp: IconData["families"]["sharp"] = {
+  layers: [
+    {
+      d: "M3.744 16.111L9.5 11.999L9.5 7.5C9.5 4.739 11.739 2.5 14.5 2.5L18 2.5L14.5 7.5L16.5 9.5L21.5 6L21.5 9.5C21.5 12.261 19.261 14.5 16.5 14.5L12.001 14.5L7.889 20.256C7.331 21.037 6.431 21.5 5.471 21.5C3.83 21.5 2.5 20.17 2.5 18.529C2.5 17.57 2.963 16.669 3.744 16.111Z",
+      role: "shape",
+      duo: true,
+      halfsec: true,
+    },
+  ],
+};
 
-export const WrenchIcon: IconData = { name: "wrench", families: { rounded, sharp: rounded } };
+export const WrenchIcon: IconData = { name: "wrench", families: { rounded, sharp } };

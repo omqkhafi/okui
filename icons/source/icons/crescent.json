@@ -2,7 +2,11 @@
   "name": "crescent",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["crescent"], "ar": ["هلال"] },
+  "aliases": ["hilal"],
+  "tags": {
+    "en": ["crescent", "islam", "hilal", "ramadan", "moon"],
+    "ar": ["هلال", "إسلام", "رمضان", "قمر"]
+  },
   "families": {
     "rounded": {
       "layers": [

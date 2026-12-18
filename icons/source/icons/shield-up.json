@@ -2,7 +2,10 @@
   "name": "shield-up",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "up"], "ar": ["درع", "حماية", "أعلى"] },
+  "tags": {
+    "en": ["shield", "up", "security", "protection", "safe", "guard", "higher", "ascend", "above"],
+    "ar": ["درع", "حماية", "أعلى", "أمان", "وقاية", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "shield",
   "modifier": "up",
   "adapted": "hugeicons",

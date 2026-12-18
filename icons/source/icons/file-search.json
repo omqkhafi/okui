@@ -2,7 +2,21 @@
   "name": "file-search",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "search"], "ar": ["ملف", "بحث"] },
+  "tags": {
+    "en": [
+      "file",
+      "search",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["ملف", "بحث", "مستند", "وثيقة", "ورقة", "صفحة", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "file",
   "modifier": "search",
   "adapted": "hugeicons",

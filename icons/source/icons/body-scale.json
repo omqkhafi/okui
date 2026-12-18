@@ -2,7 +2,10 @@
   "name": "body-scale",
   "category": "health-wellness",
   "subcategory": "body-metrics",
-  "tags": { "en": ["body", "scale"], "ar": ["جسم", "ميزان"] },
+  "tags": {
+    "en": ["body", "scale"],
+    "ar": ["جسم", "ميزان"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "solar-panel",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["solar", "panel"], "ar": ["طاقة شمسية", "لوحة"] },
+  "tags": {
+    "en": ["solar", "panel", "sun", "energy", "renewable", "pane", "section", "area"],
+    "ar": ["طاقة شمسية", "لوحة", "ألواح", "متجددة", "قسم", "جزء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

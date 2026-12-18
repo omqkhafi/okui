@@ -2,7 +2,23 @@
   "name": "ai-farm",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["ai", "farm"], "ar": ["ذكاء اصطناعي", "مزرعة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "farm",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "agriculture",
+      "field",
+      "crops",
+      "rural"
+    ],
+    "ar": ["ذكاء اصطناعي", "مزرعة", "ذكي", "مساعد", "توليد", "زراعة", "حقل", "محاصيل"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {
@@ -10,7 +26,10 @@
       "layers": [
         {
           "d": "M2 16.5A4.5 4.5 0 0 0 11 16.5A4.5 4.5 0 0 0 2 16.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M16 18A3 3 0 0 0 22 18A3 3 0 0 0 16 18Z",
@@ -58,7 +77,10 @@
       "layers": [
         {
           "d": "M2 16.5A4.5 4.5 0 0 0 11 16.5A4.5 4.5 0 0 0 2 16.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true,
+          "fade": true,
+          "sec": true
         },
         {
           "d": "M16 18A3 3 0 0 0 22 18A3 3 0 0 0 16 18Z",

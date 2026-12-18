@@ -2,7 +2,23 @@
   "name": "arrow-right-square",
   "category": "arrows",
   "subcategory": "arrows-in-circle-square",
-  "tags": { "en": ["arrow", "right", "square"], "ar": ["سهم", "يمين", "مربع"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "right",
+      "square",
+      "direction",
+      "pointer",
+      "move",
+      "next",
+      "forward",
+      "east",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["سهم", "يمين", "مربع", "اتجاه", "مؤشر", "التالي", "تقدم", "صندوق", "مستطيل"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

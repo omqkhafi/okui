@@ -2,7 +2,10 @@
   "name": "keep-dry",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["keep", "dry"], "ar": ["تجفيف"] },
+  "tags": {
+    "en": ["keep", "dry"],
+    "ar": ["تجفيف"]
+  },
   "families": {
     "rounded": {
       "layers": [

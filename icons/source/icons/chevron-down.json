@@ -2,14 +2,18 @@
   "name": "chevron-down",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevron", "down"], "ar": ["سهم زاوية", "أسفل"] },
+  "tags": {
+    "en": ["chevron", "down", "caret", "angle", "direction", "lower", "descend", "below"],
+    "ar": ["سهم زاوية", "أسفل", "سهم", "زاوية", "اتجاه", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M18 9C18 9 13.581 15 12 15C10.419 15 6 9 6 9",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -17,7 +21,8 @@
       "layers": [
         {
           "d": "M5 9L12 16L19 9",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

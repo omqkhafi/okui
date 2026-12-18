@@ -2,7 +2,10 @@
   "name": "iv-bag",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["iv", "bag"], "ar": ["محلول وريدي", "حقيبة", "كيس"] },
+  "tags": {
+    "en": ["iv", "bag", "shopping", "purchase", "tote"],
+    "ar": ["محلول وريدي", "حقيبة", "كيس", "تسوق", "مشتريات"]
+  },
   "families": {
     "rounded": {
       "layers": [

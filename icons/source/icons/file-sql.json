@@ -2,7 +2,10 @@
   "name": "file-sql",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "sql"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "sql", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "sql",
   "adapted": "hugeicons",

@@ -2,7 +2,20 @@
   "name": "building-minus",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "minus"], "ar": ["مبنى", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "building",
+      "minus",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["مبنى", "ناقص", "طرح", "مكتب", "شركة", "برج", "عقار", "إنقاص"]
+  },
   "base": "building",
   "modifier": "minus",
   "adapted": "hugeicons",
@@ -74,7 +87,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

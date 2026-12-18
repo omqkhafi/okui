@@ -2,7 +2,10 @@
   "name": "camera-add",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "add"], "ar": ["كاميرا", "إضافة"] },
+  "tags": {
+    "en": ["camera", "add", "photo", "picture", "shoot", "lens", "new", "create", "plus", "insert"],
+    "ar": ["كاميرا", "إضافة", "تصوير", "صورة", "عدسة", "جديد", "إنشاء", "زائد"]
+  },
   "base": "camera",
   "modifier": "add",
   "adapted": "hugeicons",

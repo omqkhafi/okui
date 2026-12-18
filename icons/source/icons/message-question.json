@@ -2,7 +2,22 @@
   "name": "message-question",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "question"], "ar": ["رسالة", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "message",
+      "question",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["رسالة", "سؤال", "استفهام", "محادثة", "تعليق", "دردشة", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "message",
   "modifier": "question",
   "adapted": "hugeicons",

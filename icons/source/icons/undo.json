@@ -2,7 +2,11 @@
   "name": "undo",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["undo"], "ar": ["تراجع"] },
+  "aliases": ["revert-arrow"],
+  "tags": {
+    "en": ["undo", "back", "revert", "previous", "arrow"],
+    "ar": ["تراجع", "رجوع", "إلغاء"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

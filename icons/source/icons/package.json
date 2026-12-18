@@ -1,6 +1,11 @@
 {
   "name": "package",
   "adapted": "hugeicons",
+  "aliases": [
+    "box",
+    "parcel",
+    "shipment"
+  ],
   "category": "data",
   "families": {
     "rounded": {
@@ -59,10 +64,19 @@
   "subcategory": "development",
   "tags": {
     "en": [
-      "package"
+      "package",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order"
     ],
     "ar": [
-      "طرد"
+      "طرد",
+      "صندوق",
+      "شحنة",
+      "توصيل",
+      "طلب"
     ]
   }
 }

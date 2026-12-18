@@ -2,7 +2,11 @@
   "name": "close",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["close"], "ar": ["إغلاق"] },
+  "aliases": ["x", "cross", "dismiss", "cancel-x"],
+  "tags": {
+    "en": ["close", "cancel", "dismiss", "exit", "x", "cross"],
+    "ar": ["إغلاق", "إلغاء", "خروج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

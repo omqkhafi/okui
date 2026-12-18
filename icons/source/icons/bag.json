@@ -2,7 +2,11 @@
   "name": "bag",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["bag"], "ar": ["حقيبة", "كيس"] },
+  "aliases": ["shopping-bag", "tote"],
+  "tags": {
+    "en": ["bag", "shopping", "purchase", "tote"],
+    "ar": ["حقيبة", "كيس", "تسوق", "مشتريات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "message-dots",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "dots"], "ar": ["رسالة", "نقاط"] },
+  "tags": {
+    "en": ["message", "dots", "chat", "comment", "conversation", "sms", "talk"],
+    "ar": ["رسالة", "نقاط", "محادثة", "تعليق", "دردشة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

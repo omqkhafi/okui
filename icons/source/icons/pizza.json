@@ -2,7 +2,10 @@
   "name": "pizza",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["pizza"], "ar": ["بيتزا"] },
+  "tags": {
+    "en": ["pizza"],
+    "ar": ["بيتزا"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

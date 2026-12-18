@@ -2,7 +2,10 @@
   "name": "cargo-ship",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["cargo", "ship"], "ar": ["شحن", "سفينة"] },
+  "tags": {
+    "en": ["cargo", "ship", "boat", "vessel", "sea"],
+    "ar": ["شحن", "سفينة", "باخرة", "قارب", "بحر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

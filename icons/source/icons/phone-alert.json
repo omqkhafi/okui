@@ -2,7 +2,22 @@
   "name": "phone-alert",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "alert"], "ar": ["هاتف", "تنبيه"] },
+  "tags": {
+    "en": [
+      "phone",
+      "alert",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["هاتف", "تنبيه", "جوال", "اتصال", "مكالمة", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "phone",
   "modifier": "alert",
   "adapted": "hugeicons",

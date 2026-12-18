@@ -2,7 +2,10 @@
   "name": "prompt",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["prompt"], "ar": ["أمر نصي"] },
+  "tags": {
+    "en": ["prompt"],
+    "ar": ["أمر نصي"]
+  },
   "families": {
     "rounded": {
       "layers": [

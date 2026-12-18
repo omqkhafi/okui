@@ -2,7 +2,11 @@
   "name": "minimize",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["minimize"], "ar": ["تصغير"] },
+  "aliases": ["exit-fullscreen", "shrink"],
+  "tags": {
+    "en": ["minimize", "shrink", "reduce", "small", "exit", "fullscreen"],
+    "ar": ["تصغير", "تقليص"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -3,8 +3,30 @@
   "category": "health-wellness",
   "subcategory": "fitness-gym",
   "tags": {
-    "en": ["gym", "bag", "duffel"],
-    "ar": ["حقيبة الرياضة", "شنطة النادي"]
+    "en": [
+      "gym",
+      "bag",
+      "duffel",
+      "fitness",
+      "workout",
+      "training",
+      "club",
+      "shopping",
+      "purchase",
+      "tote"
+    ],
+    "ar": [
+      "حقيبة الرياضة",
+      "شنطة النادي",
+      "لياقة",
+      "تمرين",
+      "صالة",
+      "نادي رياضي",
+      "حقيبة",
+      "كيس",
+      "تسوق",
+      "مشتريات"
+    ]
   },
   "families": {
     "rounded": {

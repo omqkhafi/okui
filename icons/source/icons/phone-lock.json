@@ -2,7 +2,21 @@
   "name": "phone-lock",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "lock"], "ar": ["هاتف", "قفل"] },
+  "tags": {
+    "en": [
+      "phone",
+      "lock",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["هاتف", "قفل", "جوال", "اتصال", "مكالمة", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "phone",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -62,7 +76,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

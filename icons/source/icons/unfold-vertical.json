@@ -2,7 +2,10 @@
   "name": "unfold-vertical",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["unfold", "vertical"], "ar": ["فرد", "عمودي"] },
+  "tags": {
+    "en": ["unfold", "vertical"],
+    "ar": ["فرد", "عمودي"]
+  },
   "families": {
     "rounded": {
       "layers": [

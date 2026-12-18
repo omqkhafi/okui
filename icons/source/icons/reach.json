@@ -2,13 +2,17 @@
   "name": "reach",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["reach"], "ar": ["وصول"] },
+  "tags": {
+    "en": ["reach"],
+    "ar": ["وصول"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M10 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8.5 17a3.5 3.5 0 0 1 7 0",

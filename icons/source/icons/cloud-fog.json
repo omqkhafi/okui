@@ -2,7 +2,10 @@
   "name": "cloud-fog",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "fog"], "ar": ["سحابة", "ضباب"] },
+  "tags": {
+    "en": ["cloud", "fog", "storage", "online", "sync", "backup"],
+    "ar": ["سحابة", "ضباب", "مزامنة", "تخزين سحابي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

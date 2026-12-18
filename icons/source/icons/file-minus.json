@@ -2,7 +2,10 @@
   "name": "file-minus",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "minus"], "ar": ["ملف", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["file", "minus", "document", "page", "paper", "doc", "subtract", "less", "remove"],
+    "ar": ["ملف", "ناقص", "طرح", "مستند", "وثيقة", "ورقة", "صفحة", "إنقاص"]
+  },
   "base": "file",
   "modifier": "minus",
   "adapted": "hugeicons",

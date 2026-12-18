@@ -2,7 +2,10 @@
   "name": "arrow-long-down",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "long", "down"], "ar": ["سهم", "طويل", "أسفل"] },
+  "tags": {
+    "en": ["arrow", "long", "down", "direction", "pointer", "move", "lower", "descend", "below"],
+    "ar": ["سهم", "طويل", "أسفل", "اتجاه", "مؤشر", "تحت", "نزول", "هبوط"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "file-php",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "php"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "php", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "php",
   "adapted": "hugeicons",

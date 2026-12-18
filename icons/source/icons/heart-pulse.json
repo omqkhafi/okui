@@ -2,7 +2,11 @@
   "name": "heart-pulse",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["heart", "pulse"], "ar": ["قلب", "مفضلة", "نبض"] },
+  "aliases": ["heartbeat", "heart-rate"],
+  "tags": {
+    "en": ["heart", "pulse", "like", "love", "favorite", "care", "heartbeat", "rate"],
+    "ar": ["قلب", "مفضلة", "نبض", "إعجاب", "حب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

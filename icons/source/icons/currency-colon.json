@@ -2,7 +2,10 @@
   "name": "currency-colon",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "colon"], "ar": ["عملة"] },
+  "tags": {
+    "en": ["currency", "colon", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

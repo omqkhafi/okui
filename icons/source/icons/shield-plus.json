@@ -2,7 +2,10 @@
   "name": "shield-plus",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["shield", "plus"], "ar": ["درع", "حماية", "زائد"] },
+  "tags": {
+    "en": ["shield", "plus", "security", "protection", "safe", "guard"],
+    "ar": ["درع", "حماية", "زائد", "أمان", "وقاية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

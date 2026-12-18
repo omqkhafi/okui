@@ -2,7 +2,11 @@
   "name": "more-horizontal",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["more", "horizontal"], "ar": ["المزيد", "أفقي"] },
+  "aliases": ["ellipsis", "dots-horizontal", "meatballs"],
+  "tags": {
+    "en": ["more", "horizontal", "options", "menu", "ellipsis", "dots", "meatballs"],
+    "ar": ["المزيد", "أفقي", "خيارات", "نقاط", "قائمة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

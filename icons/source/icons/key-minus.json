@@ -2,7 +2,20 @@
   "name": "key-minus",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "minus"], "ar": ["مفتاح", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "key",
+      "minus",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["مفتاح", "ناقص", "طرح", "وصول", "كلمة مرور", "إنقاص"]
+  },
   "base": "key",
   "modifier": "minus",
   "adapted": "hugeicons",

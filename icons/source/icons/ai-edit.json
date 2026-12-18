@@ -2,7 +2,23 @@
   "name": "ai-edit",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["ai", "edit"], "ar": ["ذكاء اصطناعي", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "ai",
+      "edit",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "modify",
+      "change",
+      "update",
+      "write"
+    ],
+    "ar": ["ذكاء اصطناعي", "تعديل", "تحرير", "ذكي", "مساعد", "توليد", "تغيير", "تحديث"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

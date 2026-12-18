@@ -2,7 +2,21 @@
   "name": "building-off",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "off"], "ar": ["مبنى", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "building",
+      "off",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["مبنى", "إيقاف", "معطل", "مكتب", "شركة", "برج", "عقار", "مغلق", "بدون"]
+  },
   "base": "building",
   "modifier": "off",
   "adapted": "hugeicons",
@@ -70,7 +84,7 @@
           "role": "out"
         },
         {
-          "d": "M15 22L15 19C15 17.345 14.655 17 13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M15 22L15 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

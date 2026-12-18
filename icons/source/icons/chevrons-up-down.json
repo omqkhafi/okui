@@ -2,17 +2,33 @@
   "name": "chevrons-up-down",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevrons", "up", "down"], "ar": ["أسهم زاوية", "أعلى", "أسفل"] },
+  "tags": {
+    "en": [
+      "chevrons",
+      "up",
+      "down",
+      "double",
+      "caret",
+      "fast",
+      "higher",
+      "ascend",
+      "above",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["أسهم زاوية", "أعلى", "أسفل", "سهم", "مزدوج", "فوق", "صعود", "ارتفاع", "تحت", "نزول"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
-          "d": "M7 19C7 19 10.682 14 12 14C13.318 14 17 19 17 19",
+          "d": "M7 10L12 5L17 10",
           "role": "out"
         },
         {
-          "d": "M7 5C7 5 10.682 10 12 10C13.318 10 17 5 17 5",
+          "d": "M7 14L12 19L17 14",
           "role": "out",
           "sec": true,
           "fade": true
@@ -22,11 +38,11 @@
     "sharp": {
       "layers": [
         {
-          "d": "M7 19L12 14L17 19",
+          "d": "M7 10L12 5L17 10",
           "role": "out"
         },
         {
-          "d": "M7 5L12 10L17 5",
+          "d": "M7 14L12 19L17 14",
           "role": "out",
           "sec": true,
           "fade": true

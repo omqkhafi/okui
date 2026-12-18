@@ -2,7 +2,11 @@
   "name": "cursor",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["cursor"], "ar": ["مؤشر"] },
+  "aliases": ["pointer", "mouse-pointer", "arrow-cursor"],
+  "tags": {
+    "en": ["cursor", "pointer", "mouse", "arrow"],
+    "ar": ["مؤشر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

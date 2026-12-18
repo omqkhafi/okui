@@ -2,7 +2,10 @@
   "name": "sitemap",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["sitemap"], "ar": ["خريطة الموقع"] },
+  "tags": {
+    "en": ["sitemap"],
+    "ar": ["خريطة الموقع"]
+  },
   "families": {
     "rounded": {
       "layers": [

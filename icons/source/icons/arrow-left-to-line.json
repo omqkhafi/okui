@@ -2,7 +2,21 @@
   "name": "arrow-left-to-line",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "left", "to", "line"], "ar": ["سهم", "يسار", "خط"] },
+  "tags": {
+    "en": [
+      "arrow",
+      "left",
+      "to",
+      "line",
+      "direction",
+      "pointer",
+      "move",
+      "back",
+      "previous",
+      "west"
+    ],
+    "ar": ["سهم", "يسار", "خط", "اتجاه", "مؤشر", "رجوع", "السابق"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

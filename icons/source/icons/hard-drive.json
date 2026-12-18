@@ -2,7 +2,10 @@
   "name": "hard-drive",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["hard", "drive"], "ar": ["صلب", "قرص تخزين"] },
+  "tags": {
+    "en": ["hard", "drive"],
+    "ar": ["صلب", "قرص تخزين"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

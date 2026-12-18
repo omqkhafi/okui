@@ -2,7 +2,10 @@
   "name": "bell-ring",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "ring"], "ar": ["جرس", "إشعار", "خاتم"] },
+  "tags": {
+    "en": ["bell", "ring", "notification", "alert", "reminder"],
+    "ar": ["جرس", "إشعار", "خاتم", "تنبيه", "تذكير"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

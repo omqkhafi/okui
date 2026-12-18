@@ -2,14 +2,18 @@
   "name": "balance",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["balance"], "ar": ["رصيد", "ميزان"] },
+  "tags": {
+    "en": ["balance"],
+    "ar": ["رصيد", "ميزان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M10 5A2 2 0 0 0 14 5A2 2 0 0 0 10 5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M10 5L4 5",
@@ -31,7 +35,8 @@
         },
         {
           "d": "M16 14L18.5 8L19.5 8L22 14C22 15.657 20.657 17 19 17C17.343 17 16 15.657 16 14Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M22 14L16 14",
@@ -39,7 +44,8 @@
         },
         {
           "d": "M2 14L4.5 8L5.5 8L8 14C8 15.657 6.657 17 5 17C3.343 17 2 15.657 2 14Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 14L2 14",
@@ -51,7 +57,8 @@
       "layers": [
         {
           "d": "M10 5A2 2 0 0 0 14 5A2 2 0 0 0 10 5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M10 5L4 5",
@@ -73,7 +80,8 @@
         },
         {
           "d": "M16 14L18.5 8L19.5 8L22 14L22 17L16 17L16 14Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M22 14L16 14",
@@ -81,7 +89,8 @@
         },
         {
           "d": "M2 14L4.5 8L5.5 8L8 14L8 17L2 17L2 14Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 14L2 14",

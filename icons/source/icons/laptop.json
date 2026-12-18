@@ -2,7 +2,11 @@
   "name": "laptop",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["laptop"], "ar": ["حاسوب محمول", "لابتوب"] },
+  "aliases": ["notebook-computer", "macbook"],
+  "tags": {
+    "en": ["laptop", "computer", "notebook", "portable", "macbook"],
+    "ar": ["حاسوب محمول", "لابتوب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

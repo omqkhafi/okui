@@ -2,7 +2,10 @@
   "name": "oil-drop",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["oil", "drop"], "ar": ["نفط", "زيت", "قطرة"] },
+  "tags": {
+    "en": ["oil", "drop", "petroleum", "energy", "water", "liquid", "rain", "droplet"],
+    "ar": ["نفط", "زيت", "قطرة", "بترول", "ماء", "سائل"]
+  },
   "families": {
     "rounded": {
       "layers": [

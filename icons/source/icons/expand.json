@@ -2,7 +2,11 @@
   "name": "expand",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["expand"], "ar": ["توسيع"] },
+  "aliases": ["open-wide", "grow"],
+  "tags": {
+    "en": ["expand", "enlarge", "open", "grow", "fullscreen", "wide"],
+    "ar": ["توسيع", "تكبير", "فتح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

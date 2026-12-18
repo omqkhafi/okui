@@ -2,7 +2,23 @@
   "name": "ai-filter",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["ai", "filter"], "ar": ["ذكاء اصطناعي", "تصفية", "فلتر"] },
+  "tags": {
+    "en": [
+      "ai",
+      "filter",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "funnel",
+      "sort",
+      "refine",
+      "narrow"
+    ],
+    "ar": ["ذكاء اصطناعي", "تصفية", "فلتر", "ذكي", "مساعد", "توليد", "فرز", "تنقية"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

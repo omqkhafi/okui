@@ -2,7 +2,11 @@
   "name": "chat-bot",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["chat", "bot"], "ar": ["محادثة", "روبوت"] },
+  "aliases": ["chatbot", "assistant-bot"],
+  "tags": {
+    "en": ["chat", "bot", "chatbot", "assistant"],
+    "ar": ["محادثة", "روبوت"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

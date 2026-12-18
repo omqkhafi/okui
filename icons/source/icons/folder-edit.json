@@ -2,7 +2,21 @@
   "name": "folder-edit",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "edit"], "ar": ["مجلد", "تعديل", "تحرير"] },
+  "tags": {
+    "en": [
+      "folder",
+      "edit",
+      "directory",
+      "collection",
+      "archive",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil"
+    ],
+    "ar": ["مجلد", "تعديل", "تحرير", "حافظة", "تصنيف", "تغيير", "تحديث"]
+  },
   "base": "folder",
   "modifier": "edit",
   "adapted": "hugeicons",

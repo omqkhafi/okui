@@ -2,7 +2,10 @@
   "name": "forest",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["forest"], "ar": ["غابة"] },
+  "tags": {
+    "en": ["forest"],
+    "ar": ["غابة"]
+  },
   "families": {
     "rounded": {
       "layers": [

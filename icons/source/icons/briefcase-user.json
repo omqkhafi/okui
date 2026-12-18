@@ -2,7 +2,33 @@
   "name": "briefcase-user",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "user"], "ar": ["حقيبة عمل", "مستخدم"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "user",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": [
+      "حقيبة عمل",
+      "مستخدم",
+      "حقيبة",
+      "عمل",
+      "وظيفة",
+      "أعمال",
+      "شخص",
+      "حساب",
+      "عضو",
+      "ملف شخصي"
+    ]
+  },
   "base": "briefcase",
   "modifier": "user",
   "adapted": "hugeicons",

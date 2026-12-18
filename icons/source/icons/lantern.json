@@ -2,22 +2,28 @@
   "name": "lantern",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["lantern"], "ar": ["فانوس"] },
+  "tags": {
+    "en": ["lantern"],
+    "ar": ["فانوس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M6 7.5L18 7.5L18 18.5L6 18.5L6 7.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M6 7.5C6.717 5.41 8.729 4 10.995 4L13.005 4C15.271 4 17.283 5.41 18 7.5L6 7.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M18 18.5C17.283 20.59 15.271 22 13.005 22L10.995 22C8.729 22 6.717 20.59 6 18.5L18 18.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M5.5 8h.01",
@@ -75,15 +81,18 @@
       "layers": [
         {
           "d": "M6 7.5L18 7.5L18 18.5L6 18.5L6 7.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M6 7.5C6.717 5.41 8.729 4 10.995 4L13 4C15.271 4 17.283 5.41 18 7.5L6 7.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M18 18.5C17.283 20.59 15.271 22 13.005 22L11 22C8.729 22 6.717 20.59 6 18.5L18 18.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M5.5 8h.01",

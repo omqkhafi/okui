@@ -2,7 +2,20 @@
   "name": "shield-minus",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "minus"], "ar": ["درع", "حماية", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "shield",
+      "minus",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["درع", "حماية", "ناقص", "طرح", "أمان", "وقاية", "إنقاص"]
+  },
   "base": "shield",
   "modifier": "minus",
   "adapted": "hugeicons",

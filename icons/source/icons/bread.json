@@ -2,7 +2,10 @@
   "name": "bread",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["bread"], "ar": ["خبز"] },
+  "tags": {
+    "en": ["bread"],
+    "ar": ["خبز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

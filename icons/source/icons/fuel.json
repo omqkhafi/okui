@@ -2,7 +2,11 @@
   "name": "fuel",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["fuel"], "ar": ["وقود"] },
+  "aliases": ["gas-station", "petrol"],
+  "tags": {
+    "en": ["fuel", "gas", "petrol", "station", "energy"],
+    "ar": ["وقود", "بنزين", "محطة", "طاقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

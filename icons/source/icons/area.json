@@ -2,7 +2,10 @@
   "name": "area",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["area"], "ar": ["مساحة"] },
+  "tags": {
+    "en": ["area"],
+    "ar": ["مساحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "file-json",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "json"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "json", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "json",
   "adapted": "hugeicons",

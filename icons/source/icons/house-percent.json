@@ -2,7 +2,10 @@
   "name": "house-percent",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["house", "percent"], "ar": ["بيت", "نسبة مئوية"] },
+  "tags": {
+    "en": ["house", "percent"],
+    "ar": ["بيت", "نسبة مئوية"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "cloud-search",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "search"], "ar": ["سحابة", "بحث"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "search",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["سحابة", "بحث", "مزامنة", "تخزين سحابي", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "cloud",
   "modifier": "search",
   "adapted": "hugeicons",

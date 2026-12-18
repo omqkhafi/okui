@@ -2,7 +2,11 @@
   "name": "graduation-cap",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["graduation", "cap"], "ar": ["تخرج", "قبعة"] },
+  "aliases": ["mortarboard", "education-cap", "degree"],
+  "tags": {
+    "en": ["graduation", "cap", "degree", "student", "academic", "mortarboard", "education"],
+    "ar": ["تخرج", "قبعة", "شهادة", "طالب", "أكاديمي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

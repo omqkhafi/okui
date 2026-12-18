@@ -2,7 +2,22 @@
   "name": "key-alert",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["key", "alert"], "ar": ["مفتاح", "تنبيه"] },
+  "tags": {
+    "en": [
+      "key",
+      "alert",
+      "password",
+      "access",
+      "unlock",
+      "credential",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["مفتاح", "تنبيه", "وصول", "كلمة مرور", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "key",
   "modifier": "alert",
   "adapted": "hugeicons",

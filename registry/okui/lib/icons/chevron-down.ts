@@ -27,8 +27,10 @@
 import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
-  layers: [{ d: "M18 9C18 9 13.581 15 12 15C10.419 15 6 9 6 9", role: "out" }],
+  layers: [{ d: "M18 9C18 9 13.581 15 12 15C10.419 15 6 9 6 9", role: "out", halfsec: true }],
 };
-const sharp: IconData["families"]["sharp"] = { layers: [{ d: "M5 9L12 16L19 9", role: "out" }] };
+const sharp: IconData["families"]["sharp"] = {
+  layers: [{ d: "M5 9L12 16L19 9", role: "out", halfsec: true }],
+};
 
 export const ChevronDownIcon: IconData = { name: "chevron-down", families: { rounded, sharp } };

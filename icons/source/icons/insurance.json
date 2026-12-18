@@ -2,7 +2,10 @@
   "name": "insurance",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["insurance"], "ar": ["تأمين"] },
+  "tags": {
+    "en": ["insurance"],
+    "ar": ["تأمين"]
+  },
   "families": {
     "rounded": {
       "layers": [

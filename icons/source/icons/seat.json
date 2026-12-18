@@ -2,7 +2,10 @@
   "name": "seat",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["seat"], "ar": ["مقعد"] },
+  "tags": {
+    "en": ["seat"],
+    "ar": ["مقعد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

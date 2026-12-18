@@ -2,7 +2,10 @@
   "name": "tawaf",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["tawaf"], "ar": ["طواف"] },
+  "tags": {
+    "en": ["tawaf"],
+    "ar": ["طواف"]
+  },
   "families": {
     "rounded": {
       "layers": [

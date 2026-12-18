@@ -2,7 +2,10 @@
   "name": "plus-minus",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["plus", "minus"], "ar": ["زائد", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["plus", "minus", "subtract", "less", "remove"],
+    "ar": ["زائد", "ناقص", "طرح", "إنقاص"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,23 @@
   "name": "thumbs-down",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["thumbs", "down"], "ar": ["إعجاب", "أسفل"] },
+  "aliases": ["dislike", "downvote"],
+  "tags": {
+    "en": [
+      "thumbs",
+      "down",
+      "like",
+      "approve",
+      "vote",
+      "feedback",
+      "lower",
+      "descend",
+      "below",
+      "dislike",
+      "downvote"
+    ],
+    "ar": ["إعجاب", "أسفل", "إبهام", "تصويت", "تقييم", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

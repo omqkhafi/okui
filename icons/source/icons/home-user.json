@@ -2,7 +2,22 @@
   "name": "home-user",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "user"], "ar": ["الرئيسية", "منزل", "بيت", "مستخدم"] },
+  "tags": {
+    "en": [
+      "home",
+      "user",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "مستخدم", "البداية", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "home",
   "modifier": "user",
   "adapted": "hugeicons",

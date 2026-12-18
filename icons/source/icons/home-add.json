@@ -2,7 +2,10 @@
   "name": "home-add",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "add"], "ar": ["الرئيسية", "منزل", "بيت", "إضافة"] },
+  "tags": {
+    "en": ["home", "add", "house", "main", "start", "homepage", "new", "create", "plus", "insert"],
+    "ar": ["الرئيسية", "منزل", "بيت", "إضافة", "البداية", "جديد", "إنشاء", "زائد"]
+  },
   "base": "home",
   "modifier": "add",
   "adapted": "hugeicons",

@@ -29,7 +29,7 @@ import type { IconData } from "@/lib/okui/icon-render";
 const rounded: IconData["families"]["rounded"] = {
   layers: [
     {
-      d: "M4 12C4 8.721 4 7.081 4.814 5.919C5.115 5.489 5.489 5.115 5.919 4.814C7.081 4 8.721 4 12 4C15.279 4 16.919 4 18.081 4.814C18.511 5.115 18.885 5.489 19.186 5.919C20 7.081 20 8.721 20 12C20 15.279 20 16.919 19.186 18.081C18.885 18.511 18.511 18.885 18.081 19.186C16.919 20 15.279 20 12 20C8.721 20 7.081 20 5.919 19.186C5.489 18.885 5.115 18.511 4.814 18.081C4 16.919 4 15.279 4 12Z",
+      d: "M8.5 5.5H15.5A3 3 0 0 1 18.5 8.5V15.5A3 3 0 0 1 15.5 18.5H8.5A3 3 0 0 1 5.5 15.5V8.5A3 3 0 0 1 8.5 5.5Z",
       role: "shape",
       duo: true,
       halfsec: true,
@@ -37,7 +37,7 @@ const rounded: IconData["families"]["rounded"] = {
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
-  layers: [{ d: "M4 4L20 4L20 20L4 20L4 4Z", role: "shape", duo: true, halfsec: true }],
+  layers: [{ d: "M6 6L18 6L18 18L6 18Z", role: "shape", duo: true, halfsec: true }],
 };
 
 export const StopIcon: IconData = { name: "stop", families: { rounded, sharp } };

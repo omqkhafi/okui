@@ -2,7 +2,22 @@
   "name": "card-user",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "user"], "ar": ["بطاقة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "card",
+      "user",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["بطاقة", "مستخدم", "دفع", "ائتمان", "مصرفية", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "card",
   "modifier": "user",
   "adapted": "hugeicons",

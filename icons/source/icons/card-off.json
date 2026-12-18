@@ -2,7 +2,21 @@
   "name": "card-off",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "off"], "ar": ["بطاقة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "card",
+      "off",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["بطاقة", "إيقاف", "معطل", "دفع", "ائتمان", "مصرفية", "مغلق", "بدون"]
+  },
   "base": "card",
   "modifier": "off",
   "adapted": "hugeicons",

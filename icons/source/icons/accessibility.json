@@ -2,7 +2,11 @@
   "name": "accessibility",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["accessibility"], "ar": ["إمكانية الوصول"] },
+  "aliases": ["a11y", "universal-access"],
+  "tags": {
+    "en": ["accessibility", "a11y", "inclusive", "disability", "universal", "access"],
+    "ar": ["إمكانية الوصول", "شمولية", "ذوي الإعاقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

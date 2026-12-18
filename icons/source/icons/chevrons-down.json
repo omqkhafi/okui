@@ -2,7 +2,10 @@
   "name": "chevrons-down",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["chevrons", "down"], "ar": ["أسهم زاوية", "أسفل"] },
+  "tags": {
+    "en": ["chevrons", "down", "double", "caret", "fast", "lower", "descend", "below"],
+    "ar": ["أسهم زاوية", "أسفل", "سهم", "مزدوج", "تحت", "نزول", "هبوط"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "dna",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["dna"], "ar": ["حمض نووي"] },
+  "tags": {
+    "en": ["dna"],
+    "ar": ["حمض نووي"]
+  },
   "families": {
     "rounded": {
       "layers": [

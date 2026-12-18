@@ -2,7 +2,11 @@
   "name": "map",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["map"], "ar": ["خريطة"] },
+  "aliases": ["world-map", "directions-map"],
+  "tags": {
+    "en": ["map", "directions", "navigation", "geography", "route", "world"],
+    "ar": ["خريطة", "اتجاهات", "ملاحة", "مسار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

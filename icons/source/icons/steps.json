@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "habits-tracking",
   "tags": {
-    "en": ["steps", "footsteps"],
-    "ar": ["خطوات", "عداد الخطوات"]
+    "en": ["steps", "footsteps", "walking", "pedometer", "footprints", "activity"],
+    "ar": ["خطوات", "عداد الخطوات", "مشي", "عداد", "نشاط"]
   },
   "families": {
     "rounded": {

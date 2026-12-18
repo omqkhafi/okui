@@ -2,7 +2,22 @@
   "name": "pen-tool",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["pen", "tool"], "ar": ["قلم", "أداة"] },
+  "aliases": ["bezier-pen", "vector-pen"],
+  "tags": {
+    "en": [
+      "pen",
+      "tool",
+      "write",
+      "sign",
+      "ink",
+      "equipment",
+      "repair",
+      "utility",
+      "bezier",
+      "vector"
+    ],
+    "ar": ["قلم", "أداة", "كتابة", "توقيع", "حبر", "عدة", "إصلاح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

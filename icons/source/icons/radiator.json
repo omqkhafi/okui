@@ -2,7 +2,10 @@
   "name": "radiator",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["radiator"], "ar": ["مشعاع"] },
+  "tags": {
+    "en": ["radiator"],
+    "ar": ["مشعاع"]
+  },
   "families": {
     "rounded": {
       "layers": [

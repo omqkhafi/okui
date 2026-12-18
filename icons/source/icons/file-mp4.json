@@ -2,7 +2,10 @@
   "name": "file-mp4",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "mp4"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "mp4", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "mp4",
   "adapted": "hugeicons",

@@ -2,7 +2,11 @@
   "name": "print",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["print"], "ar": ["طباعة"] },
+  "aliases": ["printing"],
+  "tags": {
+    "en": ["print", "printer", "paper", "output", "hardcopy", "printing"],
+    "ar": ["طباعة", "طابعة", "ورق"]
+  },
   "families": {
     "rounded": {
       "layers": [

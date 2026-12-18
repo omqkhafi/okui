@@ -28,18 +28,27 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z", role: "out" },
-    { d: "M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z", role: "out" },
+    { d: "M2 12A10 10 0 0 0 22 12A10 10 0 0 0 2 12Z", role: "out", duo: true },
+    {
+      d: "M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z",
+      role: "out",
+      duo: true,
+    },
     { d: "M21 15L3 15", role: "out", sec: true, fade: true },
     { d: "M21 9L3 9", role: "out" },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
-    { d: "M2.351 12A9.649 9.649 0 0 0 21.649 12A9.649 9.649 0 0 0 2.351 12Z", role: "out" },
+    {
+      d: "M2.351 12A9.649 9.649 0 0 0 21.649 12A9.649 9.649 0 0 0 2.351 12Z",
+      role: "out",
+      duo: true,
+    },
     {
       d: "M8.14 12C8.14 17.789 12 21.649 12 21.649C12 21.649 15.86 17.789 15.86 12C15.86 6.211 12 2.351 12 2.351C12 2.351 8.14 6.211 8.14 12Z",
       role: "out",
+      duo: true,
     },
     { d: "M20.684 14.895L3.316 14.895", role: "out", sec: true, fade: true },
     { d: "M20.684 9.105L3.316 9.105", role: "out" },

@@ -2,7 +2,10 @@
   "name": "mihrab",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["mihrab"], "ar": ["محراب"] },
+  "tags": {
+    "en": ["mihrab"],
+    "ar": ["محراب"]
+  },
   "families": {
     "rounded": {
       "layers": [

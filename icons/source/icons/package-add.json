@@ -2,7 +2,22 @@
   "name": "package-add",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "add"], "ar": ["طرد", "إضافة"] },
+  "tags": {
+    "en": [
+      "package",
+      "add",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["طرد", "إضافة", "صندوق", "شحنة", "توصيل", "طلب", "جديد", "إنشاء", "زائد"]
+  },
   "base": "package",
   "modifier": "add",
   "adapted": "hugeicons",

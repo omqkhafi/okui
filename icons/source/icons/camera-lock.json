@@ -2,7 +2,21 @@
   "name": "camera-lock",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["camera", "lock"], "ar": ["كاميرا", "قفل"] },
+  "tags": {
+    "en": [
+      "camera",
+      "lock",
+      "photo",
+      "picture",
+      "shoot",
+      "lens",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["كاميرا", "قفل", "تصوير", "صورة", "عدسة", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "camera",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -94,7 +108,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

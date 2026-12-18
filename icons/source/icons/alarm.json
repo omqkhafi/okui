@@ -2,7 +2,11 @@
   "name": "alarm",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["alarm"], "ar": ["منبه"] },
+  "aliases": ["alarm-clock", "wake-alarm"],
+  "tags": {
+    "en": ["alarm", "clock", "wake"],
+    "ar": ["منبه"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

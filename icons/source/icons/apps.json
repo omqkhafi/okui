@@ -2,7 +2,10 @@
   "name": "apps",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["apps"], "ar": ["تطبيقات"] },
+  "tags": {
+    "en": ["apps"],
+    "ar": ["تطبيقات"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "home-down",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "down"], "ar": ["الرئيسية", "منزل", "بيت", "أسفل"] },
+  "tags": {
+    "en": ["home", "down", "house", "main", "start", "homepage", "lower", "descend", "below"],
+    "ar": ["الرئيسية", "منزل", "بيت", "أسفل", "البداية", "تحت", "نزول", "هبوط"]
+  },
   "base": "home",
   "modifier": "down",
   "adapted": "hugeicons",

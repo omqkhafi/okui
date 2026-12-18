@@ -2,7 +2,11 @@
   "name": "compass",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["compass"], "ar": ["بوصلة"] },
+  "aliases": ["navigation-compass", "explore"],
+  "tags": {
+    "en": ["compass", "navigation", "explore"],
+    "ar": ["بوصلة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,22 @@
   "name": "cloud-download",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "download"], "ar": ["سحابة", "تنزيل", "تحميل"] },
+  "aliases": ["download-cloud"],
+  "tags": {
+    "en": [
+      "cloud",
+      "download",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "save",
+      "get",
+      "export",
+      "receive"
+    ],
+    "ar": ["سحابة", "تنزيل", "تحميل", "مزامنة", "تخزين سحابي", "حفظ", "استلام"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

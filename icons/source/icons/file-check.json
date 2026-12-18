@@ -2,7 +2,23 @@
   "name": "file-check",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "check"], "ar": ["ملف", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "file",
+      "check",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["ملف", "صح", "تحقق", "مستند", "وثيقة", "ورقة", "صفحة", "تم", "تأكيد", "نجاح"]
+  },
   "base": "file",
   "modifier": "check",
   "adapted": "hugeicons",

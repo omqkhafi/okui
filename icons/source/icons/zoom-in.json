@@ -2,7 +2,11 @@
   "name": "zoom-in",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["zoom", "in"], "ar": ["تكبير"] },
+  "aliases": ["magnify-plus"],
+  "tags": {
+    "en": ["zoom", "in", "magnify", "scale", "enlarge", "enter", "inside", "login", "plus"],
+    "ar": ["تكبير", "تصغير", "تقريب", "دخول", "داخل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

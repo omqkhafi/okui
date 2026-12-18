@@ -2,7 +2,23 @@
   "name": "thumbs-up",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["thumbs", "up"], "ar": ["إعجاب", "أعلى"] },
+  "aliases": ["like-thumb", "approve", "upvote"],
+  "tags": {
+    "en": [
+      "thumbs",
+      "up",
+      "like",
+      "approve",
+      "vote",
+      "feedback",
+      "higher",
+      "ascend",
+      "above",
+      "thumb",
+      "upvote"
+    ],
+    "ar": ["إعجاب", "أعلى", "إبهام", "تصويت", "تقييم", "فوق", "صعود", "ارتفاع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

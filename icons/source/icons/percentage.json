@@ -2,7 +2,10 @@
   "name": "percentage",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["percentage"], "ar": ["نسبة مئوية"] },
+  "tags": {
+    "en": ["percentage"],
+    "ar": ["نسبة مئوية"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -14,11 +17,13 @@
           "d": "M3.5 6.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
           "role": "out",
           "sec": true,
-          "fade": true
+          "fade": true,
+          "duo": true
         },
         {
           "d": "M14.5 17.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },

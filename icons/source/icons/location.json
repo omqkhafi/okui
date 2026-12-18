@@ -2,7 +2,11 @@
   "name": "location",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location"], "ar": ["موقع"] },
+  "aliases": ["map-pin", "pin-location", "place", "marker"],
+  "tags": {
+    "en": ["location", "place", "pin", "map", "address", "gps", "marker"],
+    "ar": ["موقع", "مكان", "عنوان", "خريطة", "دبوس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

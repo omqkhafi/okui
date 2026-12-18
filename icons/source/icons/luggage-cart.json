@@ -2,7 +2,21 @@
   "name": "luggage-cart",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["luggage", "cart"], "ar": ["أمتعة", "عربة", "سلة تسوق"] },
+  "tags": {
+    "en": [
+      "luggage",
+      "cart",
+      "baggage",
+      "travel",
+      "suitcase",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase"
+    ],
+    "ar": ["أمتعة", "عربة", "سلة تسوق", "حقائب", "سفر", "سلة", "تسوق", "شراء"]
+  },
   "families": {
     "rounded": {
       "layers": [

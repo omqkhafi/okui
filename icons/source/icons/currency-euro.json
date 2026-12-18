@@ -2,7 +2,10 @@
   "name": "currency-euro",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "euro"], "ar": ["عملة", "يورو"] },
+  "tags": {
+    "en": ["currency", "euro", "money", "exchange", "cash", "symbol", "eur"],
+    "ar": ["عملة", "يورو", "صرف", "نقد", "رمز", "أوروبي", "نقود"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "ai-assistant",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["ai", "assistant"], "ar": ["ذكاء اصطناعي", "مساعد"] },
+  "tags": {
+    "en": ["ai", "assistant", "artificial", "intelligence", "smart", "magic", "generate"],
+    "ar": ["ذكاء اصطناعي", "مساعد", "ذكي", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,21 @@
   "name": "edit-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["edit", "square"], "ar": ["تعديل", "تحرير", "مربع"] },
+  "tags": {
+    "en": [
+      "edit",
+      "square",
+      "modify",
+      "change",
+      "update",
+      "write",
+      "pencil",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["تعديل", "تحرير", "مربع", "تغيير", "تحديث", "صندوق", "مستطيل"]
+  },
   "base": "square",
   "modifier": "edit",
   "adapted": "hugeicons",

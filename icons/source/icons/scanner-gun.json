@@ -2,7 +2,10 @@
   "name": "scanner-gun",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["scanner", "gun"], "ar": ["ماسح ضوئي"] },
+  "tags": {
+    "en": ["scanner", "gun"],
+    "ar": ["ماسح ضوئي"]
+  },
   "families": {
     "rounded": {
       "layers": [

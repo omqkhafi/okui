@@ -2,7 +2,10 @@
   "name": "signal-5g",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["signal", "5g"], "ar": ["إشارة", "الجيل الخامس"] },
+  "tags": {
+    "en": ["signal", "5g", "network", "reception", "bars", "strength"],
+    "ar": ["إشارة", "الجيل الخامس", "شبكة", "تغطية", "قوة"]
+  },
   "families": {
     "rounded": {
       "layers": [

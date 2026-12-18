@@ -2,7 +2,10 @@
   "name": "mount-arafat",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["mount", "arafat"], "ar": ["جبل", "عرفات"] },
+  "tags": {
+    "en": ["mount", "arafat"],
+    "ar": ["جبل", "عرفات"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "campfire",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["campfire"], "ar": ["نار مخيم"] },
+  "tags": {
+    "en": ["campfire"],
+    "ar": ["نار مخيم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

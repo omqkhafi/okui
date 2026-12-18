@@ -2,7 +2,10 @@
   "name": "lipstick",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["lipstick"], "ar": ["أحمر شفاه"] },
+  "tags": {
+    "en": ["lipstick"],
+    "ar": ["أحمر شفاه"]
+  },
   "families": {
     "rounded": {
       "layers": [

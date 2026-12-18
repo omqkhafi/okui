@@ -2,7 +2,21 @@
   "name": "mail-settings",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "settings"], "ar": ["بريد", "إعدادات"] },
+  "tags": {
+    "en": [
+      "mail",
+      "settings",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["بريد", "إعدادات", "إيميل", "رسالة", "مظروف", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "mail",
   "modifier": "settings",
   "adapted": "hugeicons",

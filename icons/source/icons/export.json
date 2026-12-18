@@ -2,7 +2,10 @@
   "name": "export",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["export"], "ar": ["تصدير"] },
+  "tags": {
+    "en": ["export"],
+    "ar": ["تصدير"]
+  },
   "families": {
     "rounded": {
       "layers": [

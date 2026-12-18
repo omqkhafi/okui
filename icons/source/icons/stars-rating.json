@@ -2,7 +2,10 @@
   "name": "stars-rating",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["stars", "rating"], "ar": ["نجوم", "تقييم"] },
+  "tags": {
+    "en": ["stars", "rating"],
+    "ar": ["نجوم", "تقييم"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,22 @@
   "name": "ticket-close",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "close"], "ar": ["تذكرة", "إغلاق"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "close",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["تذكرة", "إغلاق", "دخول", "قسيمة", "حجز", "فعالية", "إلغاء", "خروج"]
+  },
   "base": "ticket",
   "modifier": "close",
   "adapted": "hugeicons",

@@ -2,7 +2,11 @@
   "name": "timer",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["timer"], "ar": ["مؤقت"] },
+  "aliases": ["countdown"],
+  "tags": {
+    "en": ["timer", "countdown", "stopwatch", "duration"],
+    "ar": ["مؤقت", "مدة", "عد تنازلي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

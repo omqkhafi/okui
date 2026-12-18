@@ -2,7 +2,21 @@
   "name": "shield-settings",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "settings"], "ar": ["درع", "حماية", "إعدادات"] },
+  "tags": {
+    "en": [
+      "shield",
+      "settings",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["درع", "حماية", "إعدادات", "أمان", "وقاية", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "shield",
   "modifier": "settings",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "screwdriver",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["screwdriver"], "ar": ["مفك"] },
+  "tags": {
+    "en": ["screwdriver"],
+    "ar": ["مفك"]
+  },
   "families": {
     "rounded": {
       "layers": [

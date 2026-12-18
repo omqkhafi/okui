@@ -2,7 +2,11 @@
   "name": "clipboard",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard"], "ar": ["حافظة"] },
+  "aliases": ["paste-board"],
+  "tags": {
+    "en": ["clipboard", "copy", "paste", "board", "task"],
+    "ar": ["حافظة", "لوحة", "نسخ", "مهام"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "hook",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["hook"], "ar": ["خطاف"] },
+  "tags": {
+    "en": ["hook"],
+    "ar": ["خطاف"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -10,7 +13,8 @@
           "d": "M10 4.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
           "role": "out",
           "sec": true,
-          "duo": true
+          "duo": true,
+          "fade": true
         },
         {
           "d": "M12 6.5v3c3.5 1 5 3.5 5 6a5 5 0 0 1-10 0v-1",
@@ -24,7 +28,8 @@
           "d": "M10 4.5A2 2 0 0 0 14 4.5A2 2 0 0 0 10 4.5Z",
           "role": "out",
           "sec": true,
-          "duo": true
+          "duo": true,
+          "fade": true
         },
         {
           "d": "M12 6.5L12 10L17 13L17 20.5L7 20.5L7 16",

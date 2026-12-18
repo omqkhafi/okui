@@ -2,7 +2,22 @@
   "name": "calendar-up",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "up"], "ar": ["تقويم", "أعلى"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "up",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["تقويم", "أعلى", "تاريخ", "يوم", "موعد", "جدول", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "calendar",
   "modifier": "up",
   "adapted": "hugeicons",

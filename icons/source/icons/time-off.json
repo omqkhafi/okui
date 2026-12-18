@@ -2,7 +2,10 @@
   "name": "time-off",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["time", "off"], "ar": ["وقت", "إيقاف", "معطل"] },
+  "tags": {
+    "en": ["time", "off", "disabled", "muted", "hidden", "none"],
+    "ar": ["وقت", "إيقاف", "معطل", "مغلق", "بدون"]
+  },
   "families": {
     "rounded": {
       "layers": [

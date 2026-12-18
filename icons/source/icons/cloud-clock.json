@@ -2,7 +2,21 @@
   "name": "cloud-clock",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "clock"], "ar": ["سحابة", "ساعة"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "clock",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["سحابة", "ساعة", "مزامنة", "تخزين سحابي", "وقت", "زمن", "موعد"]
+  },
   "base": "cloud",
   "modifier": "clock",
   "adapted": "hugeicons",

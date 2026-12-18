@@ -2,7 +2,11 @@
   "name": "brain",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["brain"], "ar": ["دماغ"] },
+  "aliases": ["mind", "intelligence"],
+  "tags": {
+    "en": ["brain", "mind", "thinking", "intelligence", "memory"],
+    "ar": ["دماغ", "عقل", "تفكير", "ذكاء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

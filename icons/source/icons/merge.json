@@ -2,7 +2,10 @@
   "name": "merge",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["merge"], "ar": ["دمج"] },
+  "tags": {
+    "en": ["merge"],
+    "ar": ["دمج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

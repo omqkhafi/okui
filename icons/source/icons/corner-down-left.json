@@ -2,7 +2,10 @@
   "name": "corner-down-left",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["corner", "down", "left"], "ar": ["زاوية", "أسفل", "يسار"] },
+  "tags": {
+    "en": ["corner", "down", "left", "lower", "descend", "below", "back", "previous", "west"],
+    "ar": ["زاوية", "أسفل", "يسار", "تحت", "نزول", "هبوط", "رجوع", "السابق"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

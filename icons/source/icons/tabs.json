@@ -2,7 +2,10 @@
   "name": "tabs",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["tabs"], "ar": ["تبويبات"] },
+  "tags": {
+    "en": ["tabs"],
+    "ar": ["تبويبات"]
+  },
   "families": {
     "rounded": {
       "layers": [

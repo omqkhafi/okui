@@ -2,7 +2,21 @@
   "name": "book-question",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "question"], "ar": ["كتاب", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "book",
+      "question",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["كتاب", "سؤال", "استفهام", "قراءة", "مكتبة", "دراسة", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "book",
   "modifier": "question",
   "adapted": "hugeicons",

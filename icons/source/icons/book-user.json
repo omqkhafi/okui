@@ -2,7 +2,22 @@
   "name": "book-user",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "user"], "ar": ["كتاب", "مستخدم"] },
+  "tags": {
+    "en": [
+      "book",
+      "user",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["كتاب", "مستخدم", "قراءة", "مكتبة", "دراسة", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "book",
   "modifier": "user",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "file-xls",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "xls"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "xls", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "xls",
   "adapted": "hugeicons",

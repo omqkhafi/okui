@@ -2,7 +2,11 @@
   "name": "book",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book"], "ar": ["كتاب"] },
+  "aliases": ["library-book", "read"],
+  "tags": {
+    "en": ["book", "read", "library", "study", "manual"],
+    "ar": ["كتاب", "قراءة", "مكتبة", "دراسة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,22 @@
   "name": "ticket-clock",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "clock"], "ar": ["تذكرة", "ساعة"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "clock",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["تذكرة", "ساعة", "دخول", "قسيمة", "حجز", "فعالية", "وقت", "زمن", "موعد"]
+  },
   "base": "ticket",
   "modifier": "clock",
   "adapted": "hugeicons",

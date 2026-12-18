@@ -2,7 +2,22 @@
   "name": "ticket-search",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["ticket", "search"], "ar": ["تذكرة", "بحث"] },
+  "tags": {
+    "en": [
+      "ticket",
+      "search",
+      "pass",
+      "admission",
+      "coupon",
+      "event",
+      "entry",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["تذكرة", "بحث", "دخول", "قسيمة", "حجز", "فعالية", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "ticket",
   "modifier": "search",
   "adapted": "hugeicons",

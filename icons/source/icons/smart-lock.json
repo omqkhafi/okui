@@ -2,7 +2,10 @@
   "name": "smart-lock",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["smart", "lock"], "ar": ["ذكي", "قفل"] },
+  "tags": {
+    "en": ["smart", "lock", "secure", "private", "locked", "protection"],
+    "ar": ["ذكي", "قفل", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "families": {
     "rounded": {
       "layers": [

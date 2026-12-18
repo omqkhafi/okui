@@ -2,7 +2,23 @@
   "name": "calendar-star",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "star"], "ar": ["تقويم", "نجمة"] },
+  "tags": {
+    "en": [
+      "calendar",
+      "star",
+      "date",
+      "day",
+      "month",
+      "schedule",
+      "event",
+      "agenda",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["تقويم", "نجمة", "تاريخ", "يوم", "موعد", "جدول", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "calendar",
   "modifier": "star",
   "adapted": "hugeicons",

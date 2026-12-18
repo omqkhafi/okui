@@ -2,7 +2,10 @@
   "name": "heart-close",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["heart", "close"], "ar": ["قلب", "مفضلة", "إغلاق"] },
+  "tags": {
+    "en": ["heart", "close", "like", "love", "favorite", "care", "cancel", "dismiss", "exit", "x"],
+    "ar": ["قلب", "مفضلة", "إغلاق", "إعجاب", "حب", "إلغاء", "خروج"]
+  },
   "base": "heart",
   "modifier": "close",
   "adapted": "hugeicons",

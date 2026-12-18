@@ -2,7 +2,10 @@
   "name": "arrow-big-left",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "big", "left"], "ar": ["سهم", "كبير", "يسار"] },
+  "tags": {
+    "en": ["arrow", "big", "left", "direction", "pointer", "move", "back", "previous", "west"],
+    "ar": ["سهم", "كبير", "يسار", "اتجاه", "مؤشر", "رجوع", "السابق"]
+  },
   "rtl": "mirror",
   "adapted": "hugeicons",
   "families": {

@@ -2,7 +2,11 @@
   "name": "rows",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["rows"], "ar": ["صفوف"] },
+  "aliases": ["split-rows"],
+  "tags": {
+    "en": ["rows", "split"],
+    "ar": ["صفوف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

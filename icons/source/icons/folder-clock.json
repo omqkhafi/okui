@@ -2,7 +2,20 @@
   "name": "folder-clock",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "clock"], "ar": ["مجلد", "ساعة"] },
+  "tags": {
+    "en": [
+      "folder",
+      "clock",
+      "directory",
+      "collection",
+      "archive",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["مجلد", "ساعة", "حافظة", "تصنيف", "وقت", "زمن", "موعد"]
+  },
   "base": "folder",
   "modifier": "clock",
   "adapted": "hugeicons",

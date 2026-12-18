@@ -2,7 +2,10 @@
   "name": "blocks",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["blocks"], "ar": ["مكعبات"] },
+  "tags": {
+    "en": ["blocks"],
+    "ar": ["مكعبات"]
+  },
   "families": {
     "rounded": {
       "layers": [

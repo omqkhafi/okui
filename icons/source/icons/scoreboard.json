@@ -2,7 +2,10 @@
   "name": "scoreboard",
   "category": "health-wellness",
   "subcategory": "sports",
-  "tags": { "en": ["scoreboard"], "ar": ["لوحة النتائج"] },
+  "tags": {
+    "en": ["scoreboard"],
+    "ar": ["لوحة النتائج"]
+  },
   "families": {
     "rounded": {
       "layers": [

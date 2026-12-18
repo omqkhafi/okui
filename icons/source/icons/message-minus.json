@@ -2,7 +2,21 @@
   "name": "message-minus",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "minus"], "ar": ["رسالة", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "message",
+      "minus",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["رسالة", "ناقص", "طرح", "محادثة", "تعليق", "دردشة", "إنقاص"]
+  },
   "base": "message",
   "modifier": "minus",
   "adapted": "hugeicons",

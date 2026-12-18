@@ -2,7 +2,21 @@
   "name": "shield-off",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "off"], "ar": ["درع", "حماية", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "shield",
+      "off",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["درع", "حماية", "إيقاف", "معطل", "أمان", "وقاية", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

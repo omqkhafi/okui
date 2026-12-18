@@ -2,7 +2,10 @@
   "name": "currency-manat",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "manat"], "ar": ["عملة", "مانات"] },
+  "tags": {
+    "en": ["currency", "manat", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "مانات", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "kettlebell",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["kettlebell"], "ar": ["كيتل بل"] },
+  "tags": {
+    "en": ["kettlebell"],
+    "ar": ["كيتل بل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

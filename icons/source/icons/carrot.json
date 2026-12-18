@@ -2,7 +2,10 @@
   "name": "carrot",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["carrot"], "ar": ["جزر"] },
+  "tags": {
+    "en": ["carrot"],
+    "ar": ["جزر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

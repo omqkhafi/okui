@@ -33,11 +33,17 @@ export function readIconSet({ review = false } = {}): IconSet {
   const icons: Record<string, SetIcon> = {};
   for (const file of readdirSync(join(/* turbopackIgnore: true */ SOURCE, "icons")).sort()) {
     if (!file.endsWith(".json")) continue;
-    const { name, tags, status, note, rtl, override, families } = read<SetIcon & { name: string }>(
-      "icons",
-      file,
-    );
-    icons[name] = { tags, rtl, override, families, ...(review ? { status, note } : null) };
+    const { name, aliases, tags, status, note, rtl, override, families } = read<
+      SetIcon & { name: string }
+    >("icons", file);
+    icons[name] = {
+      ...(aliases ? { aliases } : null),
+      tags,
+      rtl,
+      override,
+      families,
+      ...(review ? { status, note } : null),
+    };
   }
   return { categories: readIconCategories(), icons };
 }

@@ -2,7 +2,10 @@
   "name": "ai-api",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["ai", "api"], "ar": ["ذكاء اصطناعي", "واجهة برمجية"] },
+  "tags": {
+    "en": ["ai", "api", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "واجهة برمجية", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

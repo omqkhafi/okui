@@ -2,7 +2,10 @@
   "name": "guest-list",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["guest", "list"], "ar": ["ضيف", "قائمة"] },
+  "tags": {
+    "en": ["guest", "list", "items", "menu", "bullets"],
+    "ar": ["ضيف", "قائمة", "عناصر", "بنود"]
+  },
   "families": {
     "rounded": {
       "layers": [

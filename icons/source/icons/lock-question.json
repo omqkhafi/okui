@@ -2,7 +2,21 @@
   "name": "lock-question",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "question"], "ar": ["قفل", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "lock",
+      "question",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["قفل", "سؤال", "استفهام", "مقفل", "حماية", "خصوصية", "أمان", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "lock",
   "modifier": "question",
   "adapted": "hugeicons",

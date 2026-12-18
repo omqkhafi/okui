@@ -2,7 +2,10 @@
   "name": "water-tower",
   "category": "industry",
   "subcategory": "energy-utilities",
-  "tags": { "en": ["water", "tower"], "ar": ["ماء", "برج"] },
+  "tags": {
+    "en": ["water", "tower", "liquid", "drink", "hydrate"],
+    "ar": ["ماء", "برج", "سائل", "شرب", "ترطيب"]
+  },
   "families": {
     "rounded": {
       "layers": [

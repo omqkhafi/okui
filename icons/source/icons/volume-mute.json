@@ -2,7 +2,11 @@
   "name": "volume-mute",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["volume", "mute"], "ar": ["مستوى الصوت", "كتم"] },
+  "aliases": ["sound-mute"],
+  "tags": {
+    "en": ["volume", "mute", "sound", "audio", "speaker", "loudness"],
+    "ar": ["مستوى الصوت", "كتم", "صوت", "سماعة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

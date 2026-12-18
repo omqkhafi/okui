@@ -2,7 +2,10 @@
   "name": "arrow-long-up",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "long", "up"], "ar": ["سهم", "طويل", "أعلى"] },
+  "tags": {
+    "en": ["arrow", "long", "up", "direction", "pointer", "move", "higher", "ascend", "above"],
+    "ar": ["سهم", "طويل", "أعلى", "اتجاه", "مؤشر", "فوق", "صعود", "ارتفاع"]
+  },
   "families": {
     "rounded": {
       "layers": [

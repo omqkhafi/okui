@@ -2,7 +2,10 @@
   "name": "upload-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["upload", "square"], "ar": ["رفع", "مربع"] },
+  "tags": {
+    "en": ["upload", "square", "send", "import", "attach", "publish", "box", "rectangle", "block"],
+    "ar": ["رفع", "مربع", "تحميل", "إرسال", "استيراد", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

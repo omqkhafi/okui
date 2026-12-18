@@ -2,7 +2,21 @@
   "name": "monitor-lock",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "lock"], "ar": ["شاشة", "قفل"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "lock",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["شاشة", "قفل", "عرض", "حاسوب مكتبي", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "monitor",
   "modifier": "lock",
   "adapted": "hugeicons",

@@ -2,7 +2,22 @@
   "name": "alert-circle",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["alert", "circle"], "ar": ["تنبيه", "دائرة"] },
+  "aliases": ["warning-circle", "error-circle"],
+  "tags": {
+    "en": [
+      "alert",
+      "circle",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["تنبيه", "دائرة", "تحذير", "خطأ", "خطر", "انتباه", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

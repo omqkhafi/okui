@@ -2,7 +2,21 @@
   "name": "mail-clock",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["mail", "clock"], "ar": ["بريد", "ساعة"] },
+  "tags": {
+    "en": [
+      "mail",
+      "clock",
+      "email",
+      "envelope",
+      "letter",
+      "inbox",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["بريد", "ساعة", "إيميل", "رسالة", "مظروف", "وقت", "زمن", "موعد"]
+  },
   "base": "mail",
   "modifier": "clock",
   "adapted": "hugeicons",

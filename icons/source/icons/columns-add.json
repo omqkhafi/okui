@@ -2,7 +2,10 @@
   "name": "columns-add",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["columns", "add"], "ar": ["أعمدة", "إضافة"] },
+  "tags": {
+    "en": ["columns", "add", "new", "create", "plus", "insert"],
+    "ar": ["أعمدة", "إضافة", "جديد", "إنشاء", "زائد"]
+  },
   "families": {
     "rounded": {
       "layers": [

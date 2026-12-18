@@ -2,7 +2,21 @@
   "name": "phone-add",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "add"], "ar": ["هاتف", "إضافة"] },
+  "tags": {
+    "en": [
+      "phone",
+      "add",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["هاتف", "إضافة", "جوال", "اتصال", "مكالمة", "جديد", "إنشاء", "زائد"]
+  },
   "base": "phone",
   "modifier": "add",
   "adapted": "hugeicons",

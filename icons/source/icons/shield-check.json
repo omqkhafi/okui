@@ -2,7 +2,24 @@
   "name": "shield-check",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "check"], "ar": ["درع", "حماية", "صح", "تحقق"] },
+  "aliases": ["verified-shield", "secure-check"],
+  "tags": {
+    "en": [
+      "shield",
+      "check",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["درع", "حماية", "صح", "تحقق", "أمان", "وقاية", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

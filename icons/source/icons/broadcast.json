@@ -2,7 +2,10 @@
   "name": "broadcast",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["broadcast"], "ar": ["بث"] },
+  "tags": {
+    "en": ["broadcast"],
+    "ar": ["بث"]
+  },
   "families": {
     "rounded": {
       "layers": [
@@ -16,7 +19,8 @@
         },
         {
           "d": "M10 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M7.4 4.4a6.5 6.5 0 0 0 0 9.2",

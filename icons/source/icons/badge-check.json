@@ -2,7 +2,10 @@
   "name": "badge-check",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["badge", "check"], "ar": ["شارة", "صح", "تحقق"] },
+  "tags": {
+    "en": ["badge", "check", "done", "ok", "confirm", "success", "tick", "verified"],
+    "ar": ["شارة", "صح", "تحقق", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

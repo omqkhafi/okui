@@ -2,7 +2,21 @@
   "name": "lock-close",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["lock", "close"], "ar": ["قفل", "إغلاق"] },
+  "tags": {
+    "en": [
+      "lock",
+      "close",
+      "secure",
+      "private",
+      "locked",
+      "protection",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["قفل", "إغلاق", "مقفل", "حماية", "خصوصية", "أمان", "إلغاء", "خروج"]
+  },
   "base": "lock",
   "modifier": "close",
   "adapted": "hugeicons",

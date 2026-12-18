@@ -2,7 +2,10 @@
   "name": "well",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["well"], "ar": ["بئر"] },
+  "tags": {
+    "en": ["well"],
+    "ar": ["بئر"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,11 @@
   "name": "mouse",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["mouse"], "ar": ["فأرة"] },
+  "aliases": ["computer-mouse"],
+  "tags": {
+    "en": ["mouse", "computer"],
+    "ar": ["فأرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "arrow-diagonal",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "diagonal"], "ar": ["سهم", "قطري"] },
+  "tags": {
+    "en": ["arrow", "diagonal", "direction", "pointer", "move"],
+    "ar": ["سهم", "قطري", "اتجاه", "مؤشر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

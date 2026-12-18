@@ -2,7 +2,10 @@
   "name": "medical-cross",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["medical", "cross"], "ar": ["طبي", "علامة طبية"] },
+  "tags": {
+    "en": ["medical", "cross", "health", "clinic", "doctor", "care"],
+    "ar": ["طبي", "علامة طبية", "صحة", "عيادة", "رعاية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

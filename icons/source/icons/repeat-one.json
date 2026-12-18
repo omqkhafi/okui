@@ -2,7 +2,10 @@
   "name": "repeat-one",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["repeat", "one"], "ar": ["تكرار"] },
+  "tags": {
+    "en": ["repeat", "one"],
+    "ar": ["تكرار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -34,7 +37,7 @@
           "role": "out"
         },
         {
-          "d": "M13 15L13 9.316C13 9.056 12.718 8.908 12.52 9.064L11 10.264",
+          "d": "M13 15L13 8.685L11 10.264",
           "role": "out",
           "sec": true,
           "fade": true

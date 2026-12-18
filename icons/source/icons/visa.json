@@ -2,7 +2,10 @@
   "name": "visa",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["visa"], "ar": ["تأشيرة"] },
+  "tags": {
+    "en": ["visa"],
+    "ar": ["تأشيرة"]
+  },
   "families": {
     "rounded": {
       "layers": [

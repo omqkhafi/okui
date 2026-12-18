@@ -2,7 +2,22 @@
   "name": "cloud-user",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "user"], "ar": ["سحابة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "user",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["سحابة", "مستخدم", "مزامنة", "تخزين سحابي", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "cloud",
   "modifier": "user",
   "adapted": "hugeicons",

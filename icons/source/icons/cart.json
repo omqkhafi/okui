@@ -2,7 +2,11 @@
   "name": "cart",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart"], "ar": ["عربة", "سلة تسوق"] },
+  "aliases": ["shopping-cart", "trolley", "basket-cart"],
+  "tags": {
+    "en": ["cart", "shopping", "basket", "checkout", "buy", "purchase", "trolley"],
+    "ar": ["عربة", "سلة تسوق", "سلة", "تسوق", "شراء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -19,11 +23,13 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L15 20",
@@ -49,11 +55,13 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M15 20A2 2 0 0 0 19 20A2 2 0 0 0 15 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L15 20",

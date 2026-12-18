@@ -2,7 +2,10 @@
   "name": "container",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["container"], "ar": ["حاوية"] },
+  "tags": {
+    "en": ["container"],
+    "ar": ["حاوية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

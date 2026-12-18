@@ -2,7 +2,22 @@
   "name": "cloud-sun",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "sun"], "ar": ["سحابة", "شمس"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "sun",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "day",
+      "light",
+      "bright",
+      "weather",
+      "sunny"
+    ],
+    "ar": ["سحابة", "شمس", "مزامنة", "تخزين سحابي", "نهار", "ضوء", "مشمس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

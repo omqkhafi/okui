@@ -2,7 +2,21 @@
   "name": "image-search",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "search"], "ar": ["صورة", "بحث"] },
+  "tags": {
+    "en": [
+      "image",
+      "search",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["صورة", "بحث", "صور", "معرض", "وسائط", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "image",
   "modifier": "search",
   "adapted": "hugeicons",

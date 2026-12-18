@@ -2,7 +2,23 @@
   "name": "location-close",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "close"], "ar": ["موقع", "إغلاق"] },
+  "tags": {
+    "en": [
+      "location",
+      "close",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["موقع", "إغلاق", "مكان", "عنوان", "خريطة", "دبوس", "إلغاء", "خروج"]
+  },
   "base": "location",
   "modifier": "close",
   "adapted": "hugeicons",

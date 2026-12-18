@@ -2,7 +2,10 @@
   "name": "calendar-range",
   "category": "navigation",
   "subcategory": "time",
-  "tags": { "en": ["calendar", "range"], "ar": ["تقويم", "نطاق"] },
+  "tags": {
+    "en": ["calendar", "range", "date", "day", "month", "schedule", "event", "agenda"],
+    "ar": ["تقويم", "نطاق", "تاريخ", "يوم", "موعد", "جدول"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -65,9 +68,10 @@
           "sec": true
         },
         {
-          "d": "M7.5 14C7.5 14.138 7.388 14.25 7.25 14.25C7.112 14.25 7 14.138 7 14C7 13.862 7.112 13.75 7.25 13.75C7.388 13.75 7.5 13.862 7.5 14Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "d": "M7.25 14h.01",
+          "dot": true
         },
         {
           "d": "M12 18L7 18",
@@ -75,9 +79,10 @@
           "sec": true
         },
         {
-          "d": "M16.5 18C16.5 18.138 16.612 18.25 16.75 18.25C16.888 18.25 17 18.138 17 18C17 17.862 16.888 17.75 16.75 17.75C16.612 17.75 16.5 17.862 16.5 18Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "d": "M16.75 18h.01",
+          "dot": true
         },
         {
           "d": "M16 2L16 6",

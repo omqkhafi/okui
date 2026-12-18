@@ -2,7 +2,22 @@
   "name": "package-star",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "star"], "ar": ["طرد", "نجمة"] },
+  "tags": {
+    "en": [
+      "package",
+      "star",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["طرد", "نجمة", "صندوق", "شحنة", "توصيل", "طلب", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "package",
   "modifier": "star",
   "adapted": "hugeicons",

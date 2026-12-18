@@ -2,7 +2,21 @@
   "name": "package-up",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "up"], "ar": ["طرد", "أعلى"] },
+  "tags": {
+    "en": [
+      "package",
+      "up",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["طرد", "أعلى", "صندوق", "شحنة", "توصيل", "طلب", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "package",
   "modifier": "up",
   "adapted": "hugeicons",

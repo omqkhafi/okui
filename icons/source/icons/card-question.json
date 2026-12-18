@@ -2,7 +2,21 @@
   "name": "card-question",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["card", "question"], "ar": ["بطاقة", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "card",
+      "question",
+      "credit",
+      "debit",
+      "payment",
+      "bank",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["بطاقة", "سؤال", "استفهام", "دفع", "ائتمان", "مصرفية", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "card",
   "modifier": "question",
   "adapted": "hugeicons",

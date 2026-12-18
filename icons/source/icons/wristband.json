@@ -2,7 +2,10 @@
   "name": "wristband",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["wristband"], "ar": ["سوار"] },
+  "tags": {
+    "en": ["wristband"],
+    "ar": ["سوار"]
+  },
   "families": {
     "rounded": {
       "layers": [

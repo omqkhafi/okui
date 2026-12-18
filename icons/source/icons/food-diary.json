@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "nutrition-planning",
   "tags": {
-    "en": ["food", "diary", "log", "journal"],
-    "ar": ["مفكرة الطعام", "سجل غذائي"]
+    "en": ["food", "diary", "log", "journal", "meal", "eat", "dining", "nutrition"],
+    "ar": ["مفكرة الطعام", "سجل غذائي", "طعام", "أكل", "وجبة", "غذاء"]
   },
   "families": {
     "rounded": {

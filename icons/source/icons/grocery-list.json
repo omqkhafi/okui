@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "nutrition-planning",
   "tags": {
-    "en": ["grocery", "list", "shopping"],
-    "ar": ["قائمة المشتريات", "مقاضي", "تسوق"]
+    "en": ["grocery", "list", "shopping", "items", "menu", "bullets"],
+    "ar": ["قائمة المشتريات", "مقاضي", "تسوق", "قائمة", "عناصر", "بنود"]
   },
   "families": {
     "rounded": {

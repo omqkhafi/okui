@@ -2,7 +2,10 @@
   "name": "glider",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["glider"], "ar": ["طائرة شراعية"] },
+  "tags": {
+    "en": ["glider"],
+    "ar": ["طائرة شراعية"]
+  },
   "families": {
     "rounded": {
       "layers": [

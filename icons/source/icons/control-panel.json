@@ -2,7 +2,10 @@
   "name": "control-panel",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["control", "panel"], "ar": ["تحكم", "لوحة"] },
+  "tags": {
+    "en": ["control", "panel", "pane", "section", "area"],
+    "ar": ["تحكم", "لوحة", "قسم", "جزء"]
+  },
   "families": {
     "rounded": {
       "layers": [

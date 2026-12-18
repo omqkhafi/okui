@@ -2,7 +2,10 @@
   "name": "bathtub",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["bathtub"], "ar": ["حوض استحمام"] },
+  "tags": {
+    "en": ["bathtub"],
+    "ar": ["حوض استحمام"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

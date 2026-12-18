@@ -2,7 +2,10 @@
   "name": "modal",
   "category": "navigation",
   "subcategory": "interface-components",
-  "tags": { "en": ["modal"], "ar": ["نافذة منبثقة"] },
+  "tags": {
+    "en": ["modal"],
+    "ar": ["نافذة منبثقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

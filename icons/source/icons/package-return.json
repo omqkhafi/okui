@@ -2,7 +2,10 @@
   "name": "package-return",
   "category": "transport",
   "subcategory": "logistics-shipping",
-  "tags": { "en": ["package", "return"], "ar": ["طرد", "إرجاع"] },
+  "tags": {
+    "en": ["package", "return", "box", "parcel", "delivery", "shipment", "order"],
+    "ar": ["طرد", "إرجاع", "صندوق", "شحنة", "توصيل", "طلب"]
+  },
   "families": {
     "rounded": {
       "layers": [

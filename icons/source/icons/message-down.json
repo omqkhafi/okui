@@ -2,7 +2,21 @@
   "name": "message-down",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "down"], "ar": ["رسالة", "أسفل"] },
+  "tags": {
+    "en": [
+      "message",
+      "down",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "lower",
+      "descend",
+      "below"
+    ],
+    "ar": ["رسالة", "أسفل", "محادثة", "تعليق", "دردشة", "تحت", "نزول", "هبوط"]
+  },
   "base": "message",
   "modifier": "down",
   "adapted": "hugeicons",

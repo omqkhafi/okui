@@ -2,7 +2,11 @@
   "name": "refresh",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["refresh"], "ar": ["تحديث"] },
+  "aliases": ["reload", "sync", "update-arrows"],
+  "tags": {
+    "en": ["refresh", "reload", "sync", "update", "renew", "arrows"],
+    "ar": ["تحديث", "مزامنة", "إعادة تحميل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

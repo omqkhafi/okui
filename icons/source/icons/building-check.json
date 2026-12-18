@@ -2,7 +2,23 @@
   "name": "building-check",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "check"], "ar": ["مبنى", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "building",
+      "check",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["مبنى", "صح", "تحقق", "مكتب", "شركة", "برج", "عقار", "تم", "تأكيد", "نجاح"]
+  },
   "base": "building",
   "modifier": "check",
   "adapted": "hugeicons",
@@ -74,7 +90,7 @@
           "role": "out"
         },
         {
-          "d": "M13 17L11 17C9.345 17 9 17.345 9 19L9 22",
+          "d": "M13 17L9 17L9 22",
           "role": "in",
           "sec": true
         },

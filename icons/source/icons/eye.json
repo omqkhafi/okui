@@ -2,7 +2,11 @@
   "name": "eye",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["eye"], "ar": ["عين", "إظهار"] },
+  "aliases": ["view", "show", "visible"],
+  "tags": {
+    "en": ["eye", "view", "visible", "show", "watch", "preview"],
+    "ar": ["عين", "إظهار", "عرض", "معاينة", "رؤية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "ecg-monitor",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["ecg", "monitor"], "ar": ["تخطيط قلب", "شاشة"] },
+  "tags": {
+    "en": ["ecg", "monitor", "screen", "display", "desktop", "computer"],
+    "ar": ["تخطيط قلب", "شاشة", "عرض", "حاسوب مكتبي"]
+  },
   "families": {
     "rounded": {
       "layers": [

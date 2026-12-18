@@ -2,7 +2,10 @@
   "name": "download-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["download", "circle"], "ar": ["تنزيل", "تحميل", "دائرة"] },
+  "tags": {
+    "en": ["download", "circle", "save", "get", "export", "receive", "round", "ring", "dot"],
+    "ar": ["تنزيل", "تحميل", "دائرة", "حفظ", "استلام", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

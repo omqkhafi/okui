@@ -2,7 +2,11 @@
   "name": "more-vertical",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["more", "vertical"], "ar": ["المزيد", "عمودي"] },
+  "aliases": ["ellipsis-vertical", "dots-vertical", "kebab"],
+  "tags": {
+    "en": ["more", "vertical", "options", "menu", "ellipsis", "dots", "kebab"],
+    "ar": ["المزيد", "عمودي", "خيارات", "نقاط", "قائمة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

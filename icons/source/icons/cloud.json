@@ -2,7 +2,11 @@
   "name": "cloud",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud"], "ar": ["سحابة"] },
+  "aliases": ["cloud-storage"],
+  "tags": {
+    "en": ["cloud", "storage", "online", "sync", "backup"],
+    "ar": ["سحابة", "مزامنة", "تخزين سحابي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

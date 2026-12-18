@@ -2,7 +2,21 @@
   "name": "bell-add",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["bell", "add"], "ar": ["جرس", "إشعار", "إضافة"] },
+  "tags": {
+    "en": [
+      "bell",
+      "add",
+      "notification",
+      "alert",
+      "reminder",
+      "ring",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["جرس", "إشعار", "إضافة", "تنبيه", "تذكير", "جديد", "إنشاء", "زائد"]
+  },
   "base": "bell",
   "modifier": "add",
   "adapted": "hugeicons",

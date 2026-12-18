@@ -2,7 +2,20 @@
   "name": "settings-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["settings", "circle"], "ar": ["إعدادات", "دائرة"] },
+  "tags": {
+    "en": [
+      "settings",
+      "circle",
+      "preferences",
+      "options",
+      "configuration",
+      "gear",
+      "round",
+      "ring",
+      "dot"
+    ],
+    "ar": ["إعدادات", "دائرة", "خيارات", "ضبط", "تهيئة", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "settings",
   "adapted": "hugeicons",

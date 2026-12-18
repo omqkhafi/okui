@@ -2,7 +2,10 @@
   "name": "reaction",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["reaction"], "ar": ["تفاعل"] },
+  "tags": {
+    "en": ["reaction"],
+    "ar": ["تفاعل"]
+  },
   "families": {
     "rounded": {
       "layers": [

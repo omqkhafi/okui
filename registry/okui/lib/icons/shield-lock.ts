@@ -69,7 +69,7 @@ const sharp: IconData["families"]["sharp"] = {
       sec: true,
       halo: true,
     },
-    { d: "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5", role: "out", sec: true, halo: true },
+    { d: "M17 17.5L17 14.75L20 14.75L20 17.5", role: "out", sec: true, halo: true },
   ],
 };
 

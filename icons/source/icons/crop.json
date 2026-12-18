@@ -2,7 +2,11 @@
   "name": "crop",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["crop"], "ar": ["قص"] },
+  "aliases": ["trim"],
+  "tags": {
+    "en": ["crop", "trim", "cut", "resize", "image"],
+    "ar": ["قص", "اقتصاص", "تعديل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

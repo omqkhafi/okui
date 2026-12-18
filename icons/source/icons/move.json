@@ -2,7 +2,10 @@
   "name": "move",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["move"], "ar": ["تحريك", "نقل"] },
+  "tags": {
+    "en": ["move", "drag", "reposition", "arrows"],
+    "ar": ["تحريك", "نقل", "سحب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

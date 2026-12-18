@@ -2,7 +2,10 @@
   "name": "ai-tutor",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["ai", "tutor"], "ar": ["ذكاء اصطناعي", "معلم خصوصي"] },
+  "tags": {
+    "en": ["ai", "tutor", "artificial", "intelligence", "smart", "magic", "assistant", "generate"],
+    "ar": ["ذكاء اصطناعي", "معلم خصوصي", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

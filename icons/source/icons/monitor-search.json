@@ -2,7 +2,21 @@
   "name": "monitor-search",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "search"], "ar": ["شاشة", "بحث"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "search",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "find",
+      "lookup",
+      "magnifier",
+      "explore"
+    ],
+    "ar": ["شاشة", "بحث", "عرض", "حاسوب مكتبي", "عدسة", "إيجاد", "استكشاف"]
+  },
   "base": "monitor",
   "modifier": "search",
   "adapted": "hugeicons",
@@ -54,14 +68,9 @@
     "sharp": {
       "layers": [
         {
-          "d": "M10 21L14 21C13.172 21 12.5 20.328 12.5 19.5L12.5 17L11.5 17L11.5 19.5C11.5 20.328 10.828 21 10 21Z",
           "role": "out",
-          "sec": true
-        },
-        {
-          "d": "M10 21L8 21",
-          "role": "out",
-          "sec": true
+          "sec": true,
+          "d": "M8 21L16 21"
         },
         {
           "d": "M12 17L12 21",

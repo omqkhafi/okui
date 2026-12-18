@@ -2,7 +2,10 @@
   "name": "hotel",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["hotel"], "ar": ["فندق"] },
+  "tags": {
+    "en": ["hotel", "stay", "lodging", "accommodation", "resort"],
+    "ar": ["فندق", "إقامة", "سكن", "منتجع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "plane-landing",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["plane", "landing"], "ar": ["طائرة", "هبوط"] },
+  "tags": {
+    "en": ["plane", "landing", "flight", "airplane", "aircraft", "travel", "aviation"],
+    "ar": ["طائرة", "هبوط", "رحلة", "طيران", "سفر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "zoom-out",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["zoom", "out"], "ar": ["تكبير"] },
+  "aliases": ["magnify-minus"],
+  "tags": {
+    "en": ["zoom", "out", "magnify", "scale", "enlarge", "exit", "leave", "logout", "minus"],
+    "ar": ["تكبير", "تصغير", "تقريب", "خروج", "خارج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "contrast",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["contrast"], "ar": ["تباين"] },
+  "tags": {
+    "en": ["contrast"],
+    "ar": ["تباين"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

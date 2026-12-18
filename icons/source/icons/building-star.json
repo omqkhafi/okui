@@ -2,7 +2,21 @@
   "name": "building-star",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["building", "star"], "ar": ["مبنى", "نجمة"] },
+  "tags": {
+    "en": [
+      "building",
+      "star",
+      "office",
+      "company",
+      "tower",
+      "property",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["مبنى", "نجمة", "مكتب", "شركة", "برج", "عقار", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "building",
   "modifier": "star",
   "adapted": "hugeicons",
@@ -75,7 +89,7 @@
           "role": "out"
         },
         {
-          "d": "M12.986 16.931L11.014 16.931C9.382 16.931 9.041 17.271 9.041 18.904L9.041 21.862",
+          "d": "M12.986 16.931L9.041 16.931L9.041 21.862",
           "role": "in",
           "sec": true
         },

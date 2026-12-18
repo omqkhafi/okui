@@ -2,7 +2,11 @@
   "name": "coffee",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["coffee"], "ar": ["قهوة"] },
+  "aliases": ["cup-coffee", "cafe"],
+  "tags": {
+    "en": ["coffee", "drink", "cafe", "cup", "espresso"],
+    "ar": ["قهوة", "مشروب", "مقهى", "كوب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

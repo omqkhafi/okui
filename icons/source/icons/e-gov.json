@@ -2,7 +2,10 @@
   "name": "e-gov",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["gov"], "ar": ["حكومي"] },
+  "tags": {
+    "en": ["gov"],
+    "ar": ["حكومي"]
+  },
   "families": {
     "rounded": {
       "layers": [

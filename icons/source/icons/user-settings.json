@@ -2,7 +2,22 @@
   "name": "user-settings",
   "category": "users",
   "subcategory": "users",
-  "tags": { "en": ["user", "settings"], "ar": ["مستخدم", "إعدادات"] },
+  "tags": {
+    "en": [
+      "user",
+      "settings",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["مستخدم", "إعدادات", "شخص", "حساب", "عضو", "ملف شخصي", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "user",
   "modifier": "settings",
   "adapted": "hugeicons",
@@ -49,7 +64,8 @@
         },
         {
           "d": "M9.999 13C4.999 13 1.999 15.5 1.999 18C1.999 19.105 2.894 20 3.999 20L15.999 20C17.103 20 17.999 19.105 17.999 18C17.999 15.5 14.999 13 9.999 13Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },
@@ -95,7 +111,8 @@
         },
         {
           "d": "M10 13C4.999 13 1.999 15.5 1.999 18L2 20L18 20L18 18C17.999 15.5 14.999 13 9.999 13L10 13Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     }

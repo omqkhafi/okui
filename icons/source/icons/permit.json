@@ -2,7 +2,10 @@
   "name": "permit",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["permit"], "ar": ["تصريح"] },
+  "tags": {
+    "en": ["permit"],
+    "ar": ["تصريح"]
+  },
   "families": {
     "rounded": {
       "layers": [

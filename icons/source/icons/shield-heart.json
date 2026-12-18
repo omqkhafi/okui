@@ -2,7 +2,21 @@
   "name": "shield-heart",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["shield", "heart"], "ar": ["درع", "حماية", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "shield",
+      "heart",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["درع", "حماية", "قلب", "مفضلة", "أمان", "وقاية", "إعجاب", "حب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "cup-to-go",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["cup", "to", "go"], "ar": ["كوب"] },
+  "tags": {
+    "en": ["cup", "to", "go"],
+    "ar": ["كوب"]
+  },
   "families": {
     "rounded": {
       "layers": [

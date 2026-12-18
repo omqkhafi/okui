@@ -2,7 +2,11 @@
   "name": "book-open",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "open"], "ar": ["كتاب", "فتح"] },
+  "aliases": ["reading", "open-book"],
+  "tags": {
+    "en": ["book", "open", "read", "library", "study", "manual", "reading"],
+    "ar": ["كتاب", "فتح", "قراءة", "مكتبة", "دراسة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

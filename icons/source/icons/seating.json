@@ -2,7 +2,10 @@
   "name": "seating",
   "category": "events",
   "subcategory": "events-ticketing",
-  "tags": { "en": ["seating"], "ar": ["مقاعد"] },
+  "tags": {
+    "en": ["seating"],
+    "ar": ["مقاعد"]
+  },
   "families": {
     "rounded": {
       "layers": [

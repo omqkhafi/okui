@@ -2,14 +2,19 @@
   "name": "minus",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["minus"], "ar": ["ناقص", "طرح"] },
+  "aliases": ["subtract-line", "remove-line", "dash"],
+  "tags": {
+    "en": ["minus", "subtract", "less", "remove", "line", "dash"],
+    "ar": ["ناقص", "طرح", "إنقاص"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M20 12L4 12",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -17,7 +22,8 @@
       "layers": [
         {
           "d": "M4 12L20 12",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

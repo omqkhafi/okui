@@ -2,7 +2,10 @@
   "name": "prism",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["prism"], "ar": ["منشور زجاجي"] },
+  "tags": {
+    "en": ["prism"],
+    "ar": ["منشور زجاجي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "waves",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["waves"], "ar": ["أمواج"] },
+  "tags": {
+    "en": ["waves"],
+    "ar": ["أمواج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,21 @@
   "name": "briefcase-off",
   "category": "business",
   "subcategory": "hr-business",
-  "tags": { "en": ["briefcase", "off"], "ar": ["حقيبة عمل", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "briefcase",
+      "off",
+      "work",
+      "job",
+      "business",
+      "portfolio",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["حقيبة عمل", "إيقاف", "معطل", "حقيبة", "عمل", "وظيفة", "أعمال", "مغلق", "بدون"]
+  },
   "base": "briefcase",
   "modifier": "off",
   "adapted": "hugeicons",

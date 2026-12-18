@@ -2,7 +2,11 @@
   "name": "sidebar-left",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["sidebar", "left"], "ar": ["شريط جانبي", "يسار"] },
+  "aliases": ["panel-left", "side-panel-left"],
+  "tags": {
+    "en": ["sidebar", "left", "panel", "drawer", "navigation", "side", "back", "previous", "west"],
+    "ar": ["شريط جانبي", "يسار", "لوحة", "قائمة جانبية", "رجوع", "السابق"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

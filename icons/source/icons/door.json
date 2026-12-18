@@ -2,7 +2,10 @@
   "name": "door",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["door"], "ar": ["باب"] },
+  "tags": {
+    "en": ["door"],
+    "ar": ["باب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

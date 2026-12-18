@@ -2,7 +2,10 @@
   "name": "hangar",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["hangar"], "ar": ["حظيرة طائرات"] },
+  "tags": {
+    "en": ["hangar"],
+    "ar": ["حظيرة طائرات"]
+  },
   "families": {
     "rounded": {
       "layers": [

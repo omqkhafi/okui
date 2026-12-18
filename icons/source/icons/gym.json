@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "fitness-gym",
   "tags": {
-    "en": ["gym", "fitness center"],
-    "ar": ["نادي رياضي", "صالة رياضية", "جيم"]
+    "en": ["gym", "fitness center", "fitness", "workout", "training", "club"],
+    "ar": ["نادي رياضي", "صالة رياضية", "جيم", "لياقة", "تمرين", "صالة"]
   },
   "families": {
     "rounded": {

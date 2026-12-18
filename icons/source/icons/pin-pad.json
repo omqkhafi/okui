@@ -2,7 +2,10 @@
   "name": "pin-pad",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["pin", "pad"], "ar": ["دبوس", "تثبيت", "لوحة"] },
+  "tags": {
+    "en": ["pin", "pad"],
+    "ar": ["دبوس", "تثبيت", "لوحة"]
+  },
   "families": {
     "rounded": {
       "layers": [

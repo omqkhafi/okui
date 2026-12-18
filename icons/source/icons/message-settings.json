@@ -2,7 +2,22 @@
   "name": "message-settings",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "settings"], "ar": ["رسالة", "إعدادات"] },
+  "tags": {
+    "en": [
+      "message",
+      "settings",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["رسالة", "إعدادات", "محادثة", "تعليق", "دردشة", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "message",
   "modifier": "settings",
   "adapted": "hugeicons",

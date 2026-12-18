@@ -2,7 +2,11 @@
   "name": "tv",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["tv"], "ar": ["تلفاز"] },
+  "aliases": ["television"],
+  "tags": {
+    "en": ["tv", "television"],
+    "ar": ["تلفاز"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

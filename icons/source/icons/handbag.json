@@ -2,7 +2,10 @@
   "name": "handbag",
   "category": "events",
   "subcategory": "fashion-beauty",
-  "tags": { "en": ["handbag"], "ar": ["حقيبة يد"] },
+  "tags": {
+    "en": ["handbag"],
+    "ar": ["حقيبة يد"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

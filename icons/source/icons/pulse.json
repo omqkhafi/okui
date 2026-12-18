@@ -2,14 +2,19 @@
   "name": "pulse",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["pulse"], "ar": ["نبض"] },
+  "aliases": ["activity", "vitals", "ecg-line"],
+  "tags": {
+    "en": ["pulse", "activity", "vitals", "ecg", "line"],
+    "ar": ["نبض"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M2 12L6 12L7.5 8L9.5 15L13 6L15.5 18L18 12L22 12",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -17,7 +22,8 @@
       "layers": [
         {
           "d": "M2 12L6 12L7.5 8L9.5 15L14.25 6L14.25 18L18 12L22 12",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

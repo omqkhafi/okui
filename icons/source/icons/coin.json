@@ -2,7 +2,11 @@
   "name": "coin",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["coin"], "ar": ["عملة معدنية"] },
+  "aliases": ["token-coin"],
+  "tags": {
+    "en": ["coin", "money", "token", "cash"],
+    "ar": ["عملة معدنية", "قطعة", "نقد"]
+  },
   "families": {
     "rounded": {
       "layers": [

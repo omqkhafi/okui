@@ -2,7 +2,10 @@
   "name": "radio-device",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["radio", "device"], "ar": ["راديو"] },
+  "tags": {
+    "en": ["radio", "device"],
+    "ar": ["راديو"]
+  },
   "families": {
     "rounded": {
       "layers": [

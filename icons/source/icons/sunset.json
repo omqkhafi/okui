@@ -2,7 +2,10 @@
   "name": "sunset",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["sunset"], "ar": ["غروب"] },
+  "tags": {
+    "en": ["sunset"],
+    "ar": ["غروب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

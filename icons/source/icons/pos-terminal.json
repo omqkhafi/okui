@@ -2,7 +2,10 @@
   "name": "pos-terminal",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["pos", "terminal"], "ar": ["نقطة بيع", "طرفية"] },
+  "tags": {
+    "en": ["pos", "terminal", "console", "command", "shell", "cli"],
+    "ar": ["نقطة بيع", "طرفية", "كونسول", "سطر الأوامر"]
+  },
   "families": {
     "rounded": {
       "layers": [

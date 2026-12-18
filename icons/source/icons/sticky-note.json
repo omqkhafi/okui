@@ -2,7 +2,10 @@
   "name": "sticky-note",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["sticky", "note"], "ar": ["ملاحظة لاصقة", "ملاحظة"] },
+  "tags": {
+    "en": ["sticky", "note", "memo", "write", "reminder"],
+    "ar": ["ملاحظة لاصقة", "ملاحظة", "مذكرة", "تدوين"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

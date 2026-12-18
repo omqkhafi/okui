@@ -2,7 +2,23 @@
   "name": "bookmark-check",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark", "check"], "ar": ["إشارة مرجعية", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "bookmark",
+      "check",
+      "save",
+      "favorite",
+      "mark",
+      "ribbon",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["إشارة مرجعية", "صح", "تحقق", "حفظ", "علامة", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "bookmark",
   "modifier": "check",
   "adapted": "hugeicons",

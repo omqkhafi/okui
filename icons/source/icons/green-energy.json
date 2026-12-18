@@ -2,7 +2,10 @@
   "name": "green-energy",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["green", "energy"], "ar": ["أخضر", "طاقة"] },
+  "tags": {
+    "en": ["green", "energy"],
+    "ar": ["أخضر", "طاقة"]
+  },
   "families": {
     "rounded": {
       "layers": [

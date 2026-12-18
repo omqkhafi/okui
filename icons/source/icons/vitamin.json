@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "medical",
   "tags": {
-    "en": ["vitamin"],
-    "ar": ["فيتامين", "فيتامينات"]
+    "en": ["vitamin", "supplement", "nutrient", "health"],
+    "ar": ["فيتامين", "فيتامينات", "صحة", "مكمل غذائي"]
   },
   "families": {
     "rounded": {

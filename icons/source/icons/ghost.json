@@ -2,7 +2,10 @@
   "name": "ghost",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["ghost"], "ar": ["شبح"] },
+  "tags": {
+    "en": ["ghost"],
+    "ar": ["شبح"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

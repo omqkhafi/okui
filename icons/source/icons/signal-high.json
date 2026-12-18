@@ -2,7 +2,10 @@
   "name": "signal-high",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["signal", "high"], "ar": ["إشارة", "مرتفع"] },
+  "tags": {
+    "en": ["signal", "high", "network", "reception", "bars", "strength"],
+    "ar": ["إشارة", "مرتفع", "شبكة", "تغطية", "قوة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

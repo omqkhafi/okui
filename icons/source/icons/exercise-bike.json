@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "fitness-gym",
   "tags": {
-    "en": ["exercise", "bike", "cycling"],
-    "ar": ["دراجة تمارين", "دراجة ثابتة"]
+    "en": ["exercise", "bike", "cycling", "bicycle", "ride"],
+    "ar": ["دراجة تمارين", "دراجة ثابتة", "ركوب", "دراجة هوائية"]
   },
   "families": {
     "rounded": {

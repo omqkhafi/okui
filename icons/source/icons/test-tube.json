@@ -2,7 +2,10 @@
   "name": "test-tube",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["test", "tube"], "ar": ["اختبار", "أنبوب"] },
+  "tags": {
+    "en": ["test", "tube"],
+    "ar": ["اختبار", "أنبوب"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

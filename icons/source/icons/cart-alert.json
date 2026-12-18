@@ -2,7 +2,23 @@
   "name": "cart-alert",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "alert"], "ar": ["عربة", "سلة تسوق", "تنبيه"] },
+  "tags": {
+    "en": [
+      "cart",
+      "alert",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["عربة", "سلة تسوق", "تنبيه", "سلة", "تسوق", "شراء", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "cart",
   "modifier": "alert",
   "adapted": "hugeicons",
@@ -21,7 +37,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -60,7 +77,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",

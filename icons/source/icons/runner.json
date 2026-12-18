@@ -2,13 +2,17 @@
   "name": "runner",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["runner"], "ar": ["عداء"] },
+  "tags": {
+    "en": ["runner"],
+    "ar": ["عداء"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M13.5 4.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M13 8l-2 6l4 2.5v5",
@@ -30,7 +34,8 @@
       "layers": [
         {
           "d": "M13.5 4.5A1.75 1.75 0 0 0 17 4.5A1.75 1.75 0 0 0 13.5 4.5Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M13 8L11 14L15 16.5L15 21.5",

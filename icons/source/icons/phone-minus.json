@@ -2,7 +2,20 @@
   "name": "phone-minus",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["phone", "minus"], "ar": ["هاتف", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "phone",
+      "minus",
+      "call",
+      "telephone",
+      "mobile",
+      "contact",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["هاتف", "ناقص", "طرح", "جوال", "اتصال", "مكالمة", "إنقاص"]
+  },
   "base": "phone",
   "modifier": "minus",
   "adapted": "hugeicons",

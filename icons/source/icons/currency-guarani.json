@@ -2,7 +2,10 @@
   "name": "currency-guarani",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "guarani"], "ar": ["عملة", "غواراني"] },
+  "tags": {
+    "en": ["currency", "guarani", "money", "exchange", "cash", "symbol"],
+    "ar": ["عملة", "غواراني", "صرف", "نقد", "رمز"]
+  },
   "families": {
     "rounded": {
       "layers": [

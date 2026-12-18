@@ -2,7 +2,11 @@
   "name": "record",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["record"], "ar": ["تسجيل"] },
+  "aliases": ["rec"],
+  "tags": {
+    "en": ["record", "capture", "rec", "live"],
+    "ar": ["تسجيل", "التقاط", "مباشر"]
+  },
   "families": {
     "rounded": {
       "layers": [

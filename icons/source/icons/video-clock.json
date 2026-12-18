@@ -2,7 +2,21 @@
   "name": "video-clock",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["video", "clock"], "ar": ["فيديو", "ساعة"] },
+  "tags": {
+    "en": [
+      "video",
+      "clock",
+      "movie",
+      "film",
+      "clip",
+      "recording",
+      "time",
+      "hour",
+      "schedule",
+      "pending"
+    ],
+    "ar": ["فيديو", "ساعة", "مقطع", "فيلم", "تسجيل", "وقت", "زمن", "موعد"]
+  },
   "base": "video",
   "modifier": "clock",
   "adapted": "hugeicons",

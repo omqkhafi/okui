@@ -2,7 +2,10 @@
   "name": "passport",
   "category": "maps",
   "subcategory": "hospitality-tourism",
-  "tags": { "en": ["passport"], "ar": ["جواز سفر"] },
+  "tags": {
+    "en": ["passport", "travel", "id", "visa", "document"],
+    "ar": ["جواز سفر", "هوية", "تأشيرة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

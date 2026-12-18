@@ -2,7 +2,22 @@
   "name": "ai-panel",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["ai", "panel"], "ar": ["ذكاء اصطناعي", "لوحة"] },
+  "tags": {
+    "en": [
+      "ai",
+      "panel",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "pane",
+      "section",
+      "area"
+    ],
+    "ar": ["ذكاء اصطناعي", "لوحة", "ذكي", "مساعد", "توليد", "قسم", "جزء"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

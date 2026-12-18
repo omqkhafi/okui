@@ -2,7 +2,21 @@
   "name": "image-off",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "off"], "ar": ["صورة", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "image",
+      "off",
+      "picture",
+      "photo",
+      "gallery",
+      "media",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["صورة", "إيقاف", "معطل", "صور", "معرض", "وسائط", "مغلق", "بدون"]
+  },
   "base": "image",
   "modifier": "off",
   "adapted": "hugeicons",

@@ -2,7 +2,10 @@
   "name": "square-root",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["square", "root"], "ar": ["مربع", "جذر"] },
+  "tags": {
+    "en": ["square", "root", "box", "rectangle", "block"],
+    "ar": ["مربع", "جذر", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

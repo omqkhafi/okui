@@ -2,7 +2,23 @@
   "name": "home-check",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "check"], "ar": ["الرئيسية", "منزل", "بيت", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "home",
+      "check",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "صح", "تحقق", "البداية", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "home",
   "modifier": "check",
   "adapted": "hugeicons",

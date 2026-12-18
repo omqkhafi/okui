@@ -2,7 +2,10 @@
   "name": "seedling",
   "category": "food",
   "subcategory": "agriculture",
-  "tags": { "en": ["seedling"], "ar": ["شتلة"] },
+  "tags": {
+    "en": ["seedling"],
+    "ar": ["شتلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,10 @@
   "name": "text-color",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "color"], "ar": ["نص", "لون"] },
+  "tags": {
+    "en": ["text", "color", "type", "font", "words", "writing"],
+    "ar": ["نص", "لون", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

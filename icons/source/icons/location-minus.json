@@ -2,7 +2,22 @@
   "name": "location-minus",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "minus"], "ar": ["موقع", "ناقص", "طرح"] },
+  "tags": {
+    "en": [
+      "location",
+      "minus",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "subtract",
+      "less",
+      "remove"
+    ],
+    "ar": ["موقع", "ناقص", "طرح", "مكان", "عنوان", "خريطة", "دبوس", "إنقاص"]
+  },
   "base": "location",
   "modifier": "minus",
   "adapted": "hugeicons",

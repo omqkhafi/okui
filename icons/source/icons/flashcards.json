@@ -2,7 +2,10 @@
   "name": "flashcards",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["flashcards"], "ar": ["بطاقات تعليمية"] },
+  "tags": {
+    "en": ["flashcards"],
+    "ar": ["بطاقات تعليمية"]
+  },
   "families": {
     "rounded": {
       "layers": [

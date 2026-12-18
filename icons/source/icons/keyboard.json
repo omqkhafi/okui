@@ -2,7 +2,11 @@
   "name": "keyboard",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["keyboard"], "ar": ["لوحة مفاتيح"] },
+  "aliases": ["keys"],
+  "tags": {
+    "en": ["keyboard", "typing", "keys", "input"],
+    "ar": ["لوحة مفاتيح", "كتابة", "إدخال"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

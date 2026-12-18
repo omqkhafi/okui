@@ -2,7 +2,21 @@
   "name": "folder-user",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder", "user"], "ar": ["مجلد", "مستخدم"] },
+  "tags": {
+    "en": [
+      "folder",
+      "user",
+      "directory",
+      "collection",
+      "archive",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["مجلد", "مستخدم", "حافظة", "تصنيف", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "folder",
   "modifier": "user",
   "adapted": "hugeicons",

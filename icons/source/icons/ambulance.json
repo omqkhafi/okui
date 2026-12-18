@@ -2,7 +2,10 @@
   "name": "ambulance",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["ambulance"], "ar": ["إسعاف"] },
+  "tags": {
+    "en": ["ambulance"],
+    "ar": ["إسعاف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

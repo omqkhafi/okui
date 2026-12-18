@@ -2,7 +2,23 @@
   "name": "ai-prayer-times",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["ai", "prayer", "times"], "ar": ["ذكاء اصطناعي", "صلاة", "أوقات"] },
+  "tags": {
+    "en": [
+      "ai",
+      "prayer",
+      "times",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate",
+      "salah",
+      "worship",
+      "islam"
+    ],
+    "ar": ["ذكاء اصطناعي", "صلاة", "أوقات", "ذكي", "مساعد", "توليد", "عبادة", "دعاء"]
+  },
   "ai": true,
   "families": {
     "rounded": {

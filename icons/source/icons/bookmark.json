@@ -2,7 +2,11 @@
   "name": "bookmark",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["bookmark"], "ar": ["إشارة مرجعية"] },
+  "aliases": ["save-later", "ribbon"],
+  "tags": {
+    "en": ["bookmark", "save", "favorite", "mark", "ribbon", "later"],
+    "ar": ["إشارة مرجعية", "حفظ", "علامة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

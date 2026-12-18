@@ -2,7 +2,21 @@
   "name": "home-off",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home", "off"], "ar": ["الرئيسية", "منزل", "بيت", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "home",
+      "off",
+      "house",
+      "main",
+      "start",
+      "homepage",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["الرئيسية", "منزل", "بيت", "إيقاف", "معطل", "البداية", "مغلق", "بدون"]
+  },
   "base": "home",
   "modifier": "off",
   "adapted": "hugeicons",

@@ -2,7 +2,11 @@
   "name": "wifi",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["wifi"], "ar": ["واي فاي"] },
+  "aliases": ["wireless", "wi-fi"],
+  "tags": {
+    "en": ["wifi", "wireless", "internet", "network", "connection", "wi", "fi"],
+    "ar": ["واي فاي", "لاسلكي", "إنترنت", "شبكة", "اتصال"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

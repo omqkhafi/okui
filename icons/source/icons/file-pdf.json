@@ -2,7 +2,10 @@
   "name": "file-pdf",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "pdf"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "pdf", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "pdf",
   "adapted": "hugeicons",

@@ -2,7 +2,23 @@
   "name": "message-user",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "user"], "ar": ["رسالة", "مستخدم"] },
+  "tags": {
+    "en": [
+      "message",
+      "user",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "person",
+      "account",
+      "profile",
+      "member",
+      "people"
+    ],
+    "ar": ["رسالة", "مستخدم", "محادثة", "تعليق", "دردشة", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "message",
   "modifier": "user",
   "adapted": "hugeicons",

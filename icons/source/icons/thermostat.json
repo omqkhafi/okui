@@ -2,7 +2,10 @@
   "name": "thermostat",
   "category": "devices",
   "subcategory": "telecom-smart-home",
-  "tags": { "en": ["thermostat"], "ar": ["منظم حرارة"] },
+  "tags": {
+    "en": ["thermostat"],
+    "ar": ["منظم حرارة"]
+  },
   "families": {
     "rounded": {
       "layers": [

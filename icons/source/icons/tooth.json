@@ -2,7 +2,10 @@
   "name": "tooth",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["tooth"], "ar": ["سن"] },
+  "tags": {
+    "en": ["tooth", "dental", "dentist", "teeth"],
+    "ar": ["سن", "أسنان", "طب الأسنان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

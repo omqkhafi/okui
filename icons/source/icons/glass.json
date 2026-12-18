@@ -2,7 +2,10 @@
   "name": "glass",
   "category": "food",
   "subcategory": "food-restaurant",
-  "tags": { "en": ["glass"], "ar": ["كأس"] },
+  "tags": {
+    "en": ["glass"],
+    "ar": ["كأس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

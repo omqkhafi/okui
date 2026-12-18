@@ -2,7 +2,19 @@
   "name": "ai-diagnosis",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["ai", "diagnosis"], "ar": ["ذكاء اصطناعي", "تشخيص"] },
+  "tags": {
+    "en": [
+      "ai",
+      "diagnosis",
+      "artificial",
+      "intelligence",
+      "smart",
+      "magic",
+      "assistant",
+      "generate"
+    ],
+    "ar": ["ذكاء اصطناعي", "تشخيص", "ذكي", "مساعد", "توليد"]
+  },
   "ai": true,
   "adapted": "hugeicons",
   "families": {

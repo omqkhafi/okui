@@ -2,7 +2,11 @@
   "name": "dallah",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["dallah"], "ar": ["دلة"] },
+  "aliases": ["arabic-coffee-pot"],
+  "tags": {
+    "en": ["dallah", "arabic", "coffee", "pot"],
+    "ar": ["دلة"]
+  },
   "families": {
     "rounded": {
       "layers": [

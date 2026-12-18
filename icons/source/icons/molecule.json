@@ -2,7 +2,10 @@
   "name": "molecule",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["molecule"], "ar": ["جزيء"] },
+  "tags": {
+    "en": ["molecule"],
+    "ar": ["جزيء"]
+  },
   "families": {
     "rounded": {
       "layers": [

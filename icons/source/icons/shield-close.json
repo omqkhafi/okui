@@ -2,7 +2,21 @@
   "name": "shield-close",
   "category": "users",
   "subcategory": "security",
-  "tags": { "en": ["shield", "close"], "ar": ["درع", "حماية", "إغلاق"] },
+  "tags": {
+    "en": [
+      "shield",
+      "close",
+      "security",
+      "protection",
+      "safe",
+      "guard",
+      "cancel",
+      "dismiss",
+      "exit",
+      "x"
+    ],
+    "ar": ["درع", "حماية", "إغلاق", "أمان", "وقاية", "إلغاء", "خروج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "parliament",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["parliament"], "ar": ["برلمان"] },
+  "tags": {
+    "en": ["parliament"],
+    "ar": ["برلمان"]
+  },
   "families": {
     "rounded": {
       "layers": [

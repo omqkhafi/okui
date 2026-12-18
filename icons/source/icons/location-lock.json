@@ -2,7 +2,23 @@
   "name": "location-lock",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "lock"], "ar": ["موقع", "قفل"] },
+  "tags": {
+    "en": [
+      "location",
+      "lock",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "secure",
+      "private",
+      "locked",
+      "protection"
+    ],
+    "ar": ["موقع", "قفل", "مكان", "عنوان", "خريطة", "دبوس", "مقفل", "حماية", "خصوصية", "أمان"]
+  },
   "base": "location",
   "modifier": "lock",
   "adapted": "hugeicons",
@@ -70,7 +86,7 @@
           "halo": true
         },
         {
-          "d": "M17 17.5L17 16.25A1.5 1.5 0 0 1 20 16.25L20 17.5",
+          "d": "M17 17.5L17 14.75L20 14.75L20 17.5",
           "role": "out",
           "sec": true,
           "halo": true

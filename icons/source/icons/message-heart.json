@@ -2,7 +2,22 @@
   "name": "message-heart",
   "category": "users",
   "subcategory": "communication",
-  "tags": { "en": ["message", "heart"], "ar": ["رسالة", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "message",
+      "heart",
+      "chat",
+      "comment",
+      "conversation",
+      "sms",
+      "talk",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["رسالة", "قلب", "مفضلة", "محادثة", "تعليق", "دردشة", "إعجاب", "حب"]
+  },
   "base": "message",
   "modifier": "heart",
   "adapted": "hugeicons",

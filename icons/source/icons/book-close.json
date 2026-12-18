@@ -2,7 +2,10 @@
   "name": "book-close",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "close"], "ar": ["كتاب", "إغلاق"] },
+  "tags": {
+    "en": ["book", "close", "read", "library", "study", "manual", "cancel", "dismiss", "exit", "x"],
+    "ar": ["كتاب", "إغلاق", "قراءة", "مكتبة", "دراسة", "إلغاء", "خروج"]
+  },
   "base": "book",
   "modifier": "close",
   "adapted": "hugeicons",

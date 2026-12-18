@@ -2,7 +2,10 @@
   "name": "arrow-long-left",
   "category": "arrows",
   "subcategory": "arrows",
-  "tags": { "en": ["arrow", "long", "left"], "ar": ["سهم", "طويل", "يسار"] },
+  "tags": {
+    "en": ["arrow", "long", "left", "direction", "pointer", "move", "back", "previous", "west"],
+    "ar": ["سهم", "طويل", "يسار", "اتجاه", "مؤشر", "رجوع", "السابق"]
+  },
   "rtl": "mirror",
   "families": {
     "rounded": {

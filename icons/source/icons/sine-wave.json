@@ -2,7 +2,10 @@
   "name": "sine-wave",
   "category": "education",
   "subcategory": "science-lab-math",
-  "tags": { "en": ["sine", "wave"], "ar": ["موجة جيبية", "موجة"] },
+  "tags": {
+    "en": ["sine", "wave"],
+    "ar": ["موجة جيبية", "موجة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

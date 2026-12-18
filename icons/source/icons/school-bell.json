@@ -2,7 +2,20 @@
   "name": "school-bell",
   "category": "education",
   "subcategory": "training-e-learning",
-  "tags": { "en": ["school", "bell"], "ar": ["مدرسة", "جرس", "إشعار"] },
+  "tags": {
+    "en": [
+      "school",
+      "bell",
+      "education",
+      "academy",
+      "learning",
+      "notification",
+      "alert",
+      "reminder",
+      "ring"
+    ],
+    "ar": ["مدرسة", "جرس", "إشعار", "تعليم", "أكاديمية", "تنبيه", "تذكير"]
+  },
   "families": {
     "rounded": {
       "layers": [

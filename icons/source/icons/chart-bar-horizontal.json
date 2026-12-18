@@ -2,9 +2,10 @@
   "name": "chart-bar-horizontal",
   "category": "data",
   "subcategory": "data-charts",
+  "aliases": ["horizontal-bar-chart"],
   "tags": {
-    "en": ["chart", "bar", "horizontal"],
-    "ar": ["مخطط", "رسم بياني", "شريط", "عمود", "أفقي"]
+    "en": ["chart", "bar", "horizontal", "graph", "analytics", "statistics", "report", "data"],
+    "ar": ["مخطط", "رسم بياني", "شريط", "عمود", "أفقي", "إحصائيات", "تحليلات", "تقرير"]
   },
   "adapted": "hugeicons",
   "families": {

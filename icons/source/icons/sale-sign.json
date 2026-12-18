@@ -2,7 +2,10 @@
   "name": "sale-sign",
   "category": "industry",
   "subcategory": "construction-real-estate",
-  "tags": { "en": ["sale", "sign"], "ar": ["تخفيضات", "لافتة"] },
+  "tags": {
+    "en": ["sale", "sign"],
+    "ar": ["تخفيضات", "لافتة"]
+  },
   "families": {
     "rounded": {
       "layers": [

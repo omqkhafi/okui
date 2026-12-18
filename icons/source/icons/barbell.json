@@ -2,7 +2,10 @@
   "name": "barbell",
   "category": "health-wellness",
   "subcategory": "fitness-gym",
-  "tags": { "en": ["barbell"], "ar": ["بار حديد"] },
+  "tags": {
+    "en": ["barbell"],
+    "ar": ["بار حديد"]
+  },
   "families": {
     "rounded": {
       "layers": [

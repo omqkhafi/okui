@@ -2,7 +2,10 @@
   "name": "quality-check",
   "category": "industry",
   "subcategory": "manufacturing",
-  "tags": { "en": ["quality", "check"], "ar": ["جودة", "صح", "تحقق"] },
+  "tags": {
+    "en": ["quality", "check", "done", "ok", "confirm", "success", "tick", "verified"],
+    "ar": ["جودة", "صح", "تحقق", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "families": {
     "rounded": {
       "layers": [

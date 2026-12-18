@@ -2,7 +2,11 @@
   "name": "money",
   "category": "finance",
   "subcategory": "finance",
-  "tags": { "en": ["money"], "ar": ["مال", "نقود"] },
+  "aliases": ["cash", "banknote", "bill"],
+  "tags": {
+    "en": ["money", "cash", "payment", "currency", "bill", "finance", "banknote"],
+    "ar": ["مال", "نقود", "نقد", "عملة", "دفع"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

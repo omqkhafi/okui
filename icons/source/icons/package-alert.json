@@ -2,7 +2,23 @@
   "name": "package-alert",
   "category": "data",
   "subcategory": "development",
-  "tags": { "en": ["package", "alert"], "ar": ["طرد", "تنبيه"] },
+  "tags": {
+    "en": [
+      "package",
+      "alert",
+      "box",
+      "parcel",
+      "delivery",
+      "shipment",
+      "order",
+      "warning",
+      "attention",
+      "caution",
+      "error",
+      "danger"
+    ],
+    "ar": ["طرد", "تنبيه", "صندوق", "شحنة", "توصيل", "طلب", "تحذير", "خطأ", "خطر", "انتباه"]
+  },
   "base": "package",
   "modifier": "alert",
   "adapted": "hugeicons",

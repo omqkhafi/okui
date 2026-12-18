@@ -2,7 +2,10 @@
   "name": "circle-dashed",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["circle", "dashed"], "ar": ["دائرة", "متقطع"] },
+  "tags": {
+    "en": ["circle", "dashed", "round", "ring", "dot"],
+    "ar": ["دائرة", "متقطع", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

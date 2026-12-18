@@ -2,7 +2,21 @@
   "name": "database-add",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "add"], "ar": ["قاعدة بيانات", "إضافة"] },
+  "tags": {
+    "en": [
+      "database",
+      "add",
+      "data",
+      "storage",
+      "records",
+      "sql",
+      "new",
+      "create",
+      "plus",
+      "insert"
+    ],
+    "ar": ["قاعدة بيانات", "إضافة", "تخزين", "سجلات", "جديد", "إنشاء", "زائد"]
+  },
   "base": "database",
   "modifier": "add",
   "adapted": "hugeicons",
@@ -45,7 +59,8 @@
         },
         {
           "d": "M21 18C21 20.209 19.209 22 17 22C14.791 22 13 20.209 13 18C13 15.791 14.791 14 17 14C19.209 14 21 15.791 21 18Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     },
@@ -87,7 +102,8 @@
         },
         {
           "d": "M21 18C21 20.209 19.209 22 17 22C14.791 22 13 20.209 13 18C13 15.791 14.791 14 17 14C19.209 14 21 15.791 21 18Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         }
       ]
     }

@@ -2,7 +2,21 @@
   "name": "medical-file",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["medical", "file"], "ar": ["طبي", "ملف"] },
+  "tags": {
+    "en": [
+      "medical",
+      "file",
+      "health",
+      "clinic",
+      "doctor",
+      "care",
+      "document",
+      "page",
+      "paper",
+      "doc"
+    ],
+    "ar": ["طبي", "ملف", "صحة", "عيادة", "رعاية", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

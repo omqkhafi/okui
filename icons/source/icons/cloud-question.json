@@ -2,7 +2,21 @@
   "name": "cloud-question",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["cloud", "question"], "ar": ["سحابة", "سؤال", "استفهام"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "question",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "help",
+      "faq",
+      "support",
+      "unknown"
+    ],
+    "ar": ["سحابة", "سؤال", "استفهام", "مزامنة", "تخزين سحابي", "مساعدة", "استفسار", "دعم"]
+  },
   "base": "cloud",
   "modifier": "question",
   "adapted": "hugeicons",

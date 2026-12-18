@@ -2,7 +2,10 @@
   "name": "ufo",
   "category": "events",
   "subcategory": "gaming-entertainment",
-  "tags": { "en": ["ufo"], "ar": ["طبق طائر"] },
+  "tags": {
+    "en": ["ufo"],
+    "ar": ["طبق طائر"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

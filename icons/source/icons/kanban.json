@@ -2,7 +2,11 @@
   "name": "kanban",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["kanban"], "ar": ["كانبان"] },
+  "aliases": ["board", "trello-board"],
+  "tags": {
+    "en": ["kanban", "board", "trello"],
+    "ar": ["كانبان"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

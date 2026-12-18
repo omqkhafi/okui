@@ -2,7 +2,10 @@
   "name": "circle",
   "category": "media",
   "subcategory": "shapes",
-  "tags": { "en": ["circle"], "ar": ["دائرة"] },
+  "tags": {
+    "en": ["circle", "round", "ring", "dot"],
+    "ar": ["دائرة", "مستدير", "حلقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

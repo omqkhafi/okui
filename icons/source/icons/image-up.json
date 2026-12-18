@@ -2,7 +2,10 @@
   "name": "image-up",
   "category": "media",
   "subcategory": "media",
-  "tags": { "en": ["image", "up"], "ar": ["صورة", "أعلى"] },
+  "tags": {
+    "en": ["image", "up", "picture", "photo", "gallery", "media", "higher", "ascend", "above"],
+    "ar": ["صورة", "أعلى", "صور", "معرض", "وسائط", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "image",
   "modifier": "up",
   "adapted": "hugeicons",

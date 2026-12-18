@@ -2,7 +2,22 @@
   "name": "cart-settings",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["cart", "settings"], "ar": ["عربة", "سلة تسوق", "إعدادات"] },
+  "tags": {
+    "en": [
+      "cart",
+      "settings",
+      "shopping",
+      "basket",
+      "checkout",
+      "buy",
+      "purchase",
+      "preferences",
+      "options",
+      "configuration",
+      "gear"
+    ],
+    "ar": ["عربة", "سلة تسوق", "إعدادات", "سلة", "تسوق", "شراء", "خيارات", "ضبط", "تهيئة"]
+  },
   "base": "cart",
   "modifier": "settings",
   "adapted": "hugeicons",
@@ -21,7 +36,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -35,7 +51,8 @@
           "d": "M18.5 14.4l2.7 1.55v3.1l-2.7 1.55l-2.7-1.55v-3.1Z",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
           "d": "M18.5 17.5h.01",
@@ -60,7 +77,8 @@
         },
         {
           "d": "M4 20A2 2 0 0 0 8 20A2 2 0 0 0 4 20Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M8 20L13.883 20",
@@ -74,7 +92,8 @@
           "d": "M18.5 14.4L21.2 15.95L21.2 19.05L18.5 20.6L15.8 19.05L15.8 15.95L18.5 14.4Z",
           "role": "out",
           "sec": true,
-          "halo": true
+          "halo": true,
+          "duo": true
         },
         {
           "d": "M18.5 17.5h.01",

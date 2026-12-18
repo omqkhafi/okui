@@ -2,7 +2,10 @@
   "name": "file-png",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "png"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "png", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "png",
   "adapted": "hugeicons",

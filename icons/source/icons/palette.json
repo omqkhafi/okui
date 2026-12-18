@@ -2,7 +2,11 @@
   "name": "palette",
   "category": "media",
   "subcategory": "design-creative-tools",
-  "tags": { "en": ["palette"], "ar": ["لوحة ألوان"] },
+  "aliases": ["colors", "paint-palette"],
+  "tags": {
+    "en": ["palette", "color", "art", "paint", "design", "theme", "colors"],
+    "ar": ["لوحة ألوان", "فن", "تصميم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "battery-charging",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["battery", "charging"], "ar": ["بطارية", "شحن"] },
+  "tags": {
+    "en": ["battery", "charging", "power", "charge", "energy", "level"],
+    "ar": ["بطارية", "شحن", "طاقة"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

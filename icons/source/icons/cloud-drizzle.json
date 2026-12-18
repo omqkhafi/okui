@@ -2,7 +2,10 @@
   "name": "cloud-drizzle",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "drizzle"], "ar": ["سحابة", "رذاذ"] },
+  "tags": {
+    "en": ["cloud", "drizzle", "storage", "online", "sync", "backup"],
+    "ar": ["سحابة", "رذاذ", "مزامنة", "تخزين سحابي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

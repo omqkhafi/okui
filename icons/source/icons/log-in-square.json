@@ -2,7 +2,23 @@
   "name": "log-in-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["log", "in", "square"], "ar": ["تسجيل", "مربع"] },
+  "tags": {
+    "en": [
+      "log",
+      "in",
+      "square",
+      "sign",
+      "session",
+      "auth",
+      "enter",
+      "inside",
+      "login",
+      "box",
+      "rectangle",
+      "block"
+    ],
+    "ar": ["تسجيل", "مربع", "جلسة", "تسجيل دخول", "دخول", "داخل", "صندوق", "مستطيل"]
+  },
   "rtl": "mirror",
   "families": {
     "rounded": {

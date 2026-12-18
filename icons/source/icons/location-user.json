@@ -2,7 +2,23 @@
   "name": "location-user",
   "category": "maps",
   "subcategory": "maps-places",
-  "tags": { "en": ["location", "user"], "ar": ["موقع", "مستخدم"] },
+  "tags": {
+    "en": [
+      "location",
+      "user",
+      "place",
+      "pin",
+      "map",
+      "address",
+      "gps",
+      "marker",
+      "person",
+      "account",
+      "profile",
+      "member"
+    ],
+    "ar": ["موقع", "مستخدم", "مكان", "عنوان", "خريطة", "دبوس", "شخص", "حساب", "عضو", "ملف شخصي"]
+  },
   "base": "location",
   "modifier": "user",
   "adapted": "hugeicons",

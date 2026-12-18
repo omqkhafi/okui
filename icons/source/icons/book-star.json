@@ -2,7 +2,21 @@
   "name": "book-star",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "star"], "ar": ["كتاب", "نجمة"] },
+  "tags": {
+    "en": [
+      "book",
+      "star",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "favorite",
+      "rating",
+      "featured",
+      "best"
+    ],
+    "ar": ["كتاب", "نجمة", "قراءة", "مكتبة", "دراسة", "مفضلة", "تقييم", "مميز"]
+  },
   "base": "book",
   "modifier": "star",
   "adapted": "hugeicons",

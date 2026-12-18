@@ -2,7 +2,10 @@
   "name": "file-jpg",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "jpg"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "jpg", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "jpg",
   "adapted": "hugeicons",

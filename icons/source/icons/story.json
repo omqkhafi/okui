@@ -2,7 +2,10 @@
   "name": "story",
   "category": "commerce",
   "subcategory": "marketing-social",
-  "tags": { "en": ["story"], "ar": ["قصة"] },
+  "tags": {
+    "en": ["story"],
+    "ar": ["قصة"]
+  },
   "families": {
     "rounded": {
       "layers": [

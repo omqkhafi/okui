@@ -2,7 +2,11 @@
   "name": "save",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["save"], "ar": ["حفظ"] },
+  "aliases": ["floppy-disk", "diskette"],
+  "tags": {
+    "en": ["save", "store", "keep", "disk", "floppy", "diskette"],
+    "ar": ["حفظ", "تخزين"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

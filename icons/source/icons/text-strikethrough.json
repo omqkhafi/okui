@@ -2,7 +2,11 @@
   "name": "text-strikethrough",
   "category": "text",
   "subcategory": "text-editor",
-  "tags": { "en": ["text", "strikethrough"], "ar": ["نص", "يتوسطه خط"] },
+  "aliases": ["strikethrough"],
+  "tags": {
+    "en": ["text", "strikethrough", "type", "font", "words", "writing"],
+    "ar": ["نص", "يتوسطه خط", "كتابة", "خط", "كلمات"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

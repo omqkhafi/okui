@@ -2,7 +2,10 @@
   "name": "radar",
   "category": "transport",
   "subcategory": "aviation-aerospace",
-  "tags": { "en": ["radar"], "ar": ["رادار"] },
+  "tags": {
+    "en": ["radar"],
+    "ar": ["رادار"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "equal-circle",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["equal", "circle"], "ar": ["يساوي", "دائرة"] },
+  "tags": {
+    "en": ["equal", "circle", "round", "ring", "dot"],
+    "ar": ["يساوي", "دائرة", "مستدير", "حلقة"]
+  },
   "base": "circle",
   "modifier": "equal",
   "adapted": "hugeicons",

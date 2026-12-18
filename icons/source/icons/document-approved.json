@@ -2,7 +2,10 @@
   "name": "document-approved",
   "category": "business",
   "subcategory": "government-legal",
-  "tags": { "en": ["document", "approved"], "ar": ["مستند", "معتمد"] },
+  "tags": {
+    "en": ["document", "approved"],
+    "ar": ["مستند", "معتمد"]
+  },
   "families": {
     "rounded": {
       "layers": [

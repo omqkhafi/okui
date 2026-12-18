@@ -2,14 +2,19 @@
   "name": "sun",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["sun"], "ar": ["شمس"] },
+  "aliases": ["sunny", "day", "light-mode"],
+  "tags": {
+    "en": ["sun", "day", "light", "bright", "weather", "sunny", "mode"],
+    "ar": ["شمس", "نهار", "ضوء", "مشمس"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M17 12C17 14.761 14.761 17 12 17C9.239 17 7 14.761 7 12C7 9.239 9.239 7 12 7C14.761 7 17 9.239 17 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 2L12 3.5",
@@ -55,7 +60,8 @@
       "layers": [
         {
           "d": "M17 12C17 14.761 14.761 17 12 17C9.239 17 7 14.761 7 12C7 9.239 9.239 7 12 7C14.761 7 17 9.239 17 12Z",
-          "role": "out"
+          "role": "out",
+          "duo": true
         },
         {
           "d": "M12 2L12 3.5",

@@ -2,7 +2,24 @@
   "name": "check-square",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["check", "square"], "ar": ["صح", "تحقق", "مربع"] },
+  "aliases": ["tick-square", "checkbox-checked"],
+  "tags": {
+    "en": [
+      "check",
+      "square",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified",
+      "box",
+      "rectangle",
+      "block",
+      "checkbox"
+    ],
+    "ar": ["صح", "تحقق", "مربع", "تم", "تأكيد", "نجاح", "موافق", "صندوق", "مستطيل"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,11 @@
   "name": "fire",
   "category": "weather",
   "subcategory": "nature-environment",
-  "tags": { "en": ["fire"], "ar": ["نار", "حريق"] },
+  "aliases": ["flame", "hot", "burn"],
+  "tags": {
+    "en": ["fire", "flame", "hot", "trending", "burn"],
+    "ar": ["نار", "حريق", "لهب", "ساخن", "رائج"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

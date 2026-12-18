@@ -2,7 +2,20 @@
   "name": "monitor-up",
   "category": "devices",
   "subcategory": "devices",
-  "tags": { "en": ["monitor", "up"], "ar": ["شاشة", "أعلى"] },
+  "tags": {
+    "en": [
+      "monitor",
+      "up",
+      "screen",
+      "display",
+      "desktop",
+      "computer",
+      "higher",
+      "ascend",
+      "above"
+    ],
+    "ar": ["شاشة", "أعلى", "عرض", "حاسوب مكتبي", "فوق", "صعود", "ارتفاع"]
+  },
   "base": "monitor",
   "modifier": "up",
   "adapted": "hugeicons",

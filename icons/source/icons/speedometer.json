@@ -2,7 +2,10 @@
   "name": "speedometer",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["speedometer"], "ar": ["عداد سرعة"] },
+  "tags": {
+    "en": ["speedometer"],
+    "ar": ["عداد سرعة"]
+  },
   "families": {
     "rounded": {
       "layers": [

@@ -2,7 +2,21 @@
   "name": "file-off",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["file", "off"], "ar": ["ملف", "إيقاف", "معطل"] },
+  "tags": {
+    "en": [
+      "file",
+      "off",
+      "document",
+      "page",
+      "paper",
+      "doc",
+      "disabled",
+      "muted",
+      "hidden",
+      "none"
+    ],
+    "ar": ["ملف", "إيقاف", "معطل", "مستند", "وثيقة", "ورقة", "صفحة", "مغلق", "بدون"]
+  },
   "base": "file",
   "modifier": "off",
   "adapted": "hugeicons",

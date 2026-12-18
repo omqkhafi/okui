@@ -2,7 +2,21 @@
   "name": "cloud-moon",
   "category": "weather",
   "subcategory": "weather",
-  "tags": { "en": ["cloud", "moon"], "ar": ["سحابة", "قمر"] },
+  "tags": {
+    "en": [
+      "cloud",
+      "moon",
+      "storage",
+      "online",
+      "sync",
+      "backup",
+      "night",
+      "dark",
+      "sleep",
+      "lunar"
+    ],
+    "ar": ["سحابة", "قمر", "مزامنة", "تخزين سحابي", "ليل", "مظلم", "نوم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "blood",
   "category": "health-wellness",
   "subcategory": "medical",
-  "tags": { "en": ["blood"], "ar": ["دم"] },
+  "tags": {
+    "en": ["blood", "donation", "drop", "medical", "test"],
+    "ar": ["دم", "تبرع", "فحص"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

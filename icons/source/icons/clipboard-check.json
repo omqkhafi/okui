@@ -2,7 +2,23 @@
   "name": "clipboard-check",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["clipboard", "check"], "ar": ["حافظة", "صح", "تحقق"] },
+  "tags": {
+    "en": [
+      "clipboard",
+      "check",
+      "copy",
+      "paste",
+      "board",
+      "task",
+      "done",
+      "ok",
+      "confirm",
+      "success",
+      "tick",
+      "verified"
+    ],
+    "ar": ["حافظة", "صح", "تحقق", "لوحة", "نسخ", "مهام", "تم", "تأكيد", "نجاح", "موافق"]
+  },
   "base": "clipboard",
   "modifier": "check",
   "adapted": "hugeicons",

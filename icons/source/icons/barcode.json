@@ -2,7 +2,11 @@
   "name": "barcode",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["barcode"], "ar": ["باركود"] },
+  "aliases": ["upc", "product-code"],
+  "tags": {
+    "en": ["barcode", "scan", "product", "code", "upc"],
+    "ar": ["باركود", "مسح", "منتج", "رمز شريطي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

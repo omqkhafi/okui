@@ -2,7 +2,11 @@
   "name": "folder",
   "category": "text",
   "subcategory": "files-folders",
-  "tags": { "en": ["folder"], "ar": ["مجلد"] },
+  "aliases": ["directory"],
+  "tags": {
+    "en": ["folder", "directory", "collection", "archive"],
+    "ar": ["مجلد", "حافظة", "تصنيف"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

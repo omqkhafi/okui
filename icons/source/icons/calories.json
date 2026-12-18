@@ -3,8 +3,8 @@
   "category": "health-wellness",
   "subcategory": "nutrition-planning",
   "tags": {
-    "en": ["calories", "energy"],
-    "ar": ["السعرات الحرارية", "سعرات"]
+    "en": ["calories", "energy", "burn", "kcal", "diet"],
+    "ar": ["السعرات الحرارية", "سعرات", "طاقة", "حرق", "حمية", "سعرات حرارية"]
   },
   "families": {
     "rounded": {

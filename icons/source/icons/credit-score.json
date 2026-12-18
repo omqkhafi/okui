@@ -2,7 +2,10 @@
   "name": "credit-score",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["credit", "score"], "ar": ["ائتمان", "نتيجة"] },
+  "tags": {
+    "en": ["credit", "score"],
+    "ar": ["ائتمان", "نتيجة"]
+  },
   "families": {
     "rounded": {
       "layers": [

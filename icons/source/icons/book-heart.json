@@ -2,7 +2,21 @@
   "name": "book-heart",
   "category": "education",
   "subcategory": "education-work",
-  "tags": { "en": ["book", "heart"], "ar": ["كتاب", "قلب", "مفضلة"] },
+  "tags": {
+    "en": [
+      "book",
+      "heart",
+      "read",
+      "library",
+      "study",
+      "manual",
+      "like",
+      "love",
+      "favorite",
+      "care"
+    ],
+    "ar": ["كتاب", "قلب", "مفضلة", "قراءة", "مكتبة", "دراسة", "إعجاب", "حب"]
+  },
   "base": "book",
   "modifier": "heart",
   "adapted": "hugeicons",

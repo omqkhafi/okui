@@ -2,7 +2,10 @@
   "name": "database-minus",
   "category": "data",
   "subcategory": "data-charts",
-  "tags": { "en": ["database", "minus"], "ar": ["قاعدة بيانات", "ناقص", "طرح"] },
+  "tags": {
+    "en": ["database", "minus", "data", "storage", "records", "sql", "subtract", "less", "remove"],
+    "ar": ["قاعدة بيانات", "ناقص", "طرح", "تخزين", "سجلات", "إنقاص"]
+  },
   "base": "database",
   "modifier": "minus",
   "adapted": "hugeicons",

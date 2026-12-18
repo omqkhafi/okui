@@ -2,7 +2,10 @@
   "name": "atm",
   "category": "finance",
   "subcategory": "banking-insurance",
-  "tags": { "en": ["atm"], "ar": ["صراف آلي"] },
+  "tags": {
+    "en": ["atm"],
+    "ar": ["صراف آلي"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -57,7 +60,7 @@
           "duo": true
         },
         {
-          "d": "M14 11.5L11 11.5C10.448 11.5 10 11.948 10 12.5L10 13C10 13.552 10.448 14 11 14L13 14C13.552 14 14 14.448 14 15L14 15.5C14 16.052 13.552 16.5 13 16.5L10 16.5",
+          "d": "M14 11.5L10 11.5L10 14L14 14L14 16.5L10 16.5",
           "role": "in",
           "sec": true
         },

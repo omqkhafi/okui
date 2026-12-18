@@ -37,6 +37,7 @@ const rounded: IconData["families"]["rounded"] = {
     {
       d: "M8 6C8 3.791 9.791 2 12 2C14.209 2 16 3.791 16 6L16 11C16 13.209 14.209 15 12 15C9.791 15 8 13.209 8 11L8 6Z",
       role: "out",
+      duo: true,
     },
   ],
 };
@@ -51,6 +52,7 @@ const sharp: IconData["families"]["sharp"] = {
     {
       d: "M8 6C8 3.791 9.791 2 12 2C14.209 2 16 3.791 16 6L16 11C16 13.209 14.209 15 12 15C9.791 15 8 13.209 8 11L8 6Z",
       role: "out",
+      duo: true,
     },
   ],
 };

@@ -2,7 +2,11 @@
   "name": "home",
   "category": "navigation",
   "subcategory": "navigation-layout",
-  "tags": { "en": ["home"], "ar": ["الرئيسية", "منزل", "بيت"] },
+  "aliases": ["house-home", "main", "start-page"],
+  "tags": {
+    "en": ["home", "house", "main", "start", "homepage", "page"],
+    "ar": ["الرئيسية", "منزل", "بيت", "البداية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

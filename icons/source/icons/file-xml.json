@@ -2,7 +2,10 @@
   "name": "file-xml",
   "category": "text",
   "subcategory": "file-types",
-  "tags": { "en": ["file", "xml"], "ar": ["ملف"] },
+  "tags": {
+    "en": ["file", "xml", "document", "page", "paper", "doc"],
+    "ar": ["ملف", "مستند", "وثيقة", "ورقة", "صفحة"]
+  },
   "base": "file",
   "modifier": "xml",
   "adapted": "hugeicons",

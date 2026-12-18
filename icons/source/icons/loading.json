@@ -2,14 +2,19 @@
   "name": "loading",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["loading"], "ar": ["تحميل"] },
+  "aliases": ["loader-circle", "progress-ring"],
+  "tags": {
+    "en": ["loading", "wait", "progress", "spinner", "busy", "loader", "circle", "ring"],
+    "ar": ["تحميل", "انتظار", "جارٍ", "تقدم"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M12 3a9 9 0 1 0 9 9",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -17,7 +22,8 @@
       "layers": [
         {
           "d": "M12 3A9 9 0 1 0 21 12",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

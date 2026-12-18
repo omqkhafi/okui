@@ -2,7 +2,10 @@
   "name": "restock",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["restock"], "ar": ["إعادة تخزين"] },
+  "tags": {
+    "en": ["restock"],
+    "ar": ["إعادة تخزين"]
+  },
   "families": {
     "rounded": {
       "layers": [

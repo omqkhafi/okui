@@ -2,7 +2,10 @@
   "name": "currency-dollar",
   "category": "finance",
   "subcategory": "currencies",
-  "tags": { "en": ["currency", "dollar"], "ar": ["عملة", "دولار"] },
+  "tags": {
+    "en": ["currency", "dollar", "money", "exchange", "cash", "symbol", "usd"],
+    "ar": ["عملة", "دولار", "صرف", "نقد", "رمز", "أمريكي", "نقود"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

@@ -2,7 +2,10 @@
   "name": "pin-off",
   "category": "actions",
   "subcategory": "actions",
-  "tags": { "en": ["pin", "off"], "ar": ["دبوس", "تثبيت", "إيقاف", "معطل"] },
+  "tags": {
+    "en": ["pin", "off", "disabled", "muted", "hidden", "none"],
+    "ar": ["دبوس", "تثبيت", "إيقاف", "معطل", "مغلق", "بدون"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

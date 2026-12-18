@@ -2,13 +2,18 @@
   "name": "language-arabic",
   "category": "arabic",
   "subcategory": "arabic-regional",
-  "tags": { "en": ["language", "arabic"], "ar": ["لغة", "عربي"] },
+  "aliases": ["arabic-letter"],
+  "tags": {
+    "en": ["language", "arabic", "locale", "translation", "speech", "letter"],
+    "ar": ["لغة", "عربي", "ترجمة", "لسان"]
+  },
   "families": {
     "rounded": {
       "layers": [
         {
           "d": "M15.5 6.5c-3-1.5-6 0-6 2.5s2.5 3 5.5 2.5c-4 .5-7.5 2.5-7.5 5.5s3 4.5 6.5 4.5c2 0 3.5-.5 4.5-1.5",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     },
@@ -16,7 +21,8 @@
       "layers": [
         {
           "d": "M15.5 6.5C12.5 5 9.5 6.5 9.5 9C9.5 11.5 12 12 15 11.5C11 12 7.5 14 7.5 17C7.5 20 10.5 21.5 14 21.5C16 21.5 17.5 21 18.5 20",
-          "role": "out"
+          "role": "out",
+          "halfsec": true
         }
       ]
     }

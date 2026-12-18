@@ -2,7 +2,10 @@
   "name": "adhan",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["adhan"], "ar": ["أذان"] },
+  "tags": {
+    "en": ["adhan"],
+    "ar": ["أذان"]
+  },
   "families": {
     "rounded": {
       "layers": [

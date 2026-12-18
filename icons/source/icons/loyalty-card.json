@@ -2,7 +2,10 @@
   "name": "loyalty-card",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["loyalty", "card"], "ar": ["ولاء", "بطاقة"] },
+  "tags": {
+    "en": ["loyalty", "card", "credit", "debit", "payment", "bank"],
+    "ar": ["ولاء", "بطاقة", "دفع", "ائتمان", "مصرفية"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

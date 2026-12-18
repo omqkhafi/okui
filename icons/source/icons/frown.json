@@ -2,7 +2,11 @@
   "name": "frown",
   "category": "navigation",
   "subcategory": "status-feedback",
-  "tags": { "en": ["frown"], "ar": ["عبوس"] },
+  "aliases": ["sad", "unhappy"],
+  "tags": {
+    "en": ["frown", "sad", "unhappy", "face", "negative"],
+    "ar": ["عبوس", "حزين", "وجه"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

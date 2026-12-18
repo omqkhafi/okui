@@ -2,7 +2,10 @@
   "name": "sheep",
   "category": "arabic",
   "subcategory": "hajj-umrah-religion",
-  "tags": { "en": ["sheep"], "ar": ["خروف"] },
+  "tags": {
+    "en": ["sheep"],
+    "ar": ["خروف"]
+  },
   "families": {
     "rounded": {
       "layers": [

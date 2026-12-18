@@ -2,7 +2,10 @@
   "name": "store-sign",
   "category": "commerce",
   "subcategory": "retail-operations",
-  "tags": { "en": ["store", "sign"], "ar": ["متجر", "محل", "لافتة"] },
+  "tags": {
+    "en": ["store", "sign", "shop", "market", "retail", "seller"],
+    "ar": ["متجر", "محل", "لافتة", "سوق", "بائع"]
+  },
   "families": {
     "rounded": {
       "layers": [

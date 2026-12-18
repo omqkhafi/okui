@@ -2,7 +2,11 @@
   "name": "receipt",
   "category": "commerce",
   "subcategory": "commerce",
-  "tags": { "en": ["receipt"], "ar": ["إيصال"] },
+  "aliases": ["bill-receipt", "invoice-slip"],
+  "tags": {
+    "en": ["receipt", "bill", "invoice", "purchase", "slip"],
+    "ar": ["إيصال", "فاتورة", "سند", "شراء"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {

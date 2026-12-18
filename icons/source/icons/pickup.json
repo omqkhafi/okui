@@ -2,7 +2,10 @@
   "name": "pickup",
   "category": "transport",
   "subcategory": "automotive-transport",
-  "tags": { "en": ["pickup"], "ar": ["استلام"] },
+  "tags": {
+    "en": ["pickup"],
+    "ar": ["استلام"]
+  },
   "adapted": "hugeicons",
   "families": {
     "rounded": {
@@ -65,7 +68,7 @@
           "halo": true
         },
         {
-          "d": "M13.996 4.5L14.742 7.98C15.172 9.983 15.242 11.5 17.53 11.5L21.502 11.5",
+          "d": "M13.996 4.5L15.497 11.5L21.502 11.5",
           "role": "in",
           "sec": true
         },
