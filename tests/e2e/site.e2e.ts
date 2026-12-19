@@ -122,9 +122,10 @@ test.describe("layout", () => {
       "page",
     );
     // The list of planned components is empty, so nothing is marked as coming: Tooltip is a link.
+    // Chart utilities has a Tooltip page too, so the component's link is found by its address.
     await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(0);
     await expect(nav.getByText("Soon")).toHaveCount(0);
-    await expect(nav.getByRole("link", { name: /^Tooltip/ })).toBeVisible();
+    await expect(nav.locator('a[href="/en/docs/components/tooltip"]')).toBeVisible();
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
@@ -184,8 +185,9 @@ test.describe("layout", () => {
   test("the Foundation page is a hub: every page below it is one card away", async ({ page }) => {
     await open(page, "/en/docs/foundation");
     const cards = page.locator("article ul.related-cards a.related-card");
-    // The unit test in site.test.ts holds the hub to the page list; this is the count it has now.
-    await expect(cards).toHaveCount(11);
+    // The unit test in site.test.ts holds the hub to the page list; this is the count it has now
+    // (the page's own text says twelve).
+    await expect(cards).toHaveCount(12);
     await cards.filter({ hasText: "Shape" }).first().click();
     await expect(page).toHaveURL(/\/en\/docs\/foundation\/shape$/);
   });
