@@ -86,7 +86,12 @@ test.describe("checkbox", () => {
     // The required box is unchecked: the browser blocks the submit.
     await submit.click();
     expect(await submitted(page)).toEqual([]);
-    await page.getByRole("checkbox", { name: "Accept the terms" }).click();
+    // The browser moved the focus to the box it blocked on. Firefox then draws its validation
+    // message over that box and drops a pointer click on it, so the box is checked with the key.
+    const terms = page.getByRole("checkbox", { name: "Accept the terms" });
+    await expect(terms).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(terms).toHaveAttribute("aria-checked", "true");
     await page.getByRole("checkbox", { name: "Weekly newsletter" }).click();
     await submit.click();
     // Unchecked and mixed submit nothing.

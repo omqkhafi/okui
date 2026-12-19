@@ -626,7 +626,9 @@ for (const def of selected(INITS)) {
       const css = await Bun.file(
         join(r.host.dir, `${r.host.src}styles/okui/font-estedad.css`),
       ).text();
-      expect(css.match(/ascent-override/g)?.length).toBe(3);
+      // One declaration per face: three of "Estedad" (Latin band) and three of "Estedad AR" (Arabic
+      // band). The comment that explains the overrides names the property too, so it is not counted.
+      expect(css.match(/^\s*ascent-override:/gm)?.length).toBe(6);
       expect(await Bun.file(join(r.host.dir, "public/fonts/OFL.txt")).exists()).toBe(true);
       expect(await Bun.file(join(r.host.dir, "public/fonts/estedad-latin.woff2")).exists()).toBe(
         false,

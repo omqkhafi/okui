@@ -61,10 +61,10 @@ export default function Page() {
           <Badge variant="secondary" size="lg" data-testid="size-lg-ar" lang="ar">
             شارة كبيرة
           </Badge>
-          <Badge variant="secondary" data-testid="caps-default">
+          <Badge variant="secondary" data-testid="caps-default" lang="en">
             HEH
           </Badge>
-          <Badge variant="secondary" size="lg" data-testid="caps-lg">
+          <Badge variant="secondary" size="lg" data-testid="caps-lg" lang="en">
             HEH
           </Badge>
           <Badge variant="success" data-testid="size-default-ar-marks" lang="ar">
