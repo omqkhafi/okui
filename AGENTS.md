@@ -33,7 +33,7 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 
 ## Toolchain
 
-Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI or contributor docs. The one exception is the product docs: the install tabs on the docs site show bun, npm, pnpm and yarn for people who use OKUI. That is how they install it, not how this repo is built. Lockfile: `bun.lock`. The Bun version is pinned in `package.json` (`packageManager`) and in `.github/workflows/ci.yml`; change both together.
+Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI or contributor docs. The one exception is the product docs: the install tabs on the docs site show bun, npm, pnpm and yarn for people who use OKUI. That is how they install it, not how this repo is built. Lockfile: `bun.lock`. The Bun version is pinned in `package.json` (`packageManager`), in `.github/workflows/ci.yml` and as the `BUN_VERSION` default in `Dockerfile`; change all three together.
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 

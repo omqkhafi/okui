@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Docs site and registry host for Dokploy: three stages, Next.js standalone output, run with Bun.
 # Keep BUN_VERSION in sync with "packageManager" in package.json.
-ARG BUN_VERSION=1.4.4
+ARG BUN_VERSION=1.5.0
 
 FROM oven/bun:${BUN_VERSION} AS deps
 WORKDIR /app
