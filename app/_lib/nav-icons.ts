@@ -184,6 +184,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/code": CodeIcon,
   "/docs/components/trace": StepsIcon,
   "/docs/components/markdown": Heading1Icon,
+  "/docs/components/chat": MessagesIcon,
   "/docs/components/message": MessageDotsIcon,
   "/docs/components/message-scroller": ArrowDownIcon,
   "/docs/components/prompt-input": SendIcon,
@@ -215,6 +216,4 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/dialog": WindowIcon,
   "/docs/components/drawer": PanelBottomIcon,
   "/docs/components/float": PinIcon,
-  "/docs/patterns": LayersIcon,
-  "/docs/patterns/chat": MessagesIcon,
 };

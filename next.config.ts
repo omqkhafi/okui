@@ -112,6 +112,20 @@ const config: NextConfig = {
           { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
         ];
       }),
+      // Patterns was removed; Chat sits in the AI category of Components.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        [
+          ["/docs/patterns/chat", "/docs/components/chat"],
+          ["/docs/patterns", "/docs/components"],
+        ].flatMap(([from, to]) => {
+          const source = `${prefix}${from}`;
+          const destination = `${prefix.replace("(en|ar)", "")}${to}`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
       {
         source: `/:locale(en|ar)/:section(${sections})/:path*`,
         destination: "/:locale/docs/:section/:path*",

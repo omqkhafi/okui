@@ -41,7 +41,7 @@ type Load = { state: "idle" | "failed" } | { state: "ready"; entries: SearchEntr
 // reader looks for first, then the parts the docs are made of, and the pages this reader opened
 // from here before.
 const SUGGESTED = ["/docs/installation", "/docs/components", "/create", "/icons"];
-const SECTIONS = ["/docs", "/docs/foundation", "/docs/themes", "/docs/patterns", "/colors"];
+const SECTIONS = ["/docs", "/docs/foundation", "/docs/themes", "/colors"];
 
 // One list for each language: an address of the other one is not a page of this index.
 const recentKey = (locale: Locale) => `okui:search-recent:${locale}`;

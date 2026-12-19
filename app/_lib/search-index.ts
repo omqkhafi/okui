@@ -9,7 +9,7 @@ import type { SearchEntry } from "./search-match";
 // The part of the site a page belongs to, by its address: a sidebar group is too coarse (the
 // Introduction group holds Foundation, Themes and Installation), and an app page such as Colors has
 // no group at all.
-const SECTIONS = ["installation", "foundation", "components", "themes", "patterns"] as const;
+const SECTIONS = ["installation", "foundation", "components", "themes"] as const;
 function sectionOf(path: string): keyof SiteMessages["sections"] {
   const [first, second] = path.split("/").filter(Boolean);
   if (!first) return "home";
