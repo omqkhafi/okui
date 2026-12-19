@@ -426,8 +426,8 @@ describe("the source", () => {
 
   test("it has no dependency on Input, Textarea or Button, and Input does not know Field", () => {
     expect(source).not.toMatch(/okui\/(input|textarea|button)"/);
-    expect(read("registry/okui/components/input.tsx")).not.toMatch(/okui\/field/);
-    expect(read("registry/okui/components/textarea.tsx")).not.toMatch(/okui\/field/);
+    expect(read("registry/okui/components/input.tsx")).not.toMatch(/okui\/field["']/);
+    expect(read("registry/okui/components/textarea.tsx")).not.toMatch(/okui\/field["']/);
   });
 
   test("no sentence is written in the component", () => {

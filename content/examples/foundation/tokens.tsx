@@ -7,7 +7,7 @@ export default function FoundationExample() {
         {radii.map((name) => (
           <li key={name} className="flex flex-col items-center gap-2">
             <div
-              className="size-14 border border-border-strong bg-muted"
+              className="size-14 bg-card shadow-md"
               style={{ borderRadius: `var(--ok-radius-${name})` }}
             />
             <code dir="ltr" className="text-xs text-muted-foreground">

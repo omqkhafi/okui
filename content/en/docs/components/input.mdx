@@ -11,6 +11,7 @@ example: input/basic
 related:
   - /docs/components/label
   - /docs/components/textarea
+  - /docs/components/input/triggers
   - /docs/components/button
 ---
 
@@ -20,7 +21,7 @@ An Input is a one-line text field. Use it for a short value that a person types:
 
 Do not use it to turn something on or off, or to pick one of a few known options: that is a [Switch](/docs/components/switch), a [Checkbox](/docs/components/checkbox) or a [Radio](/docs/components/radio).
 
-Installing Input also installs Foundation, Feedback and Icon, and adds `@ui-sdk/react`, `@ui-sdk/core` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Button or Textarea.
+Installing Input also installs Foundation, Feedback, Icon, Loader, Textarea and Avatar, and adds `@ui-sdk/react`, `@ui-sdk/core` and `class-variance-authority`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. It does not depend on Button. [Triggers](/docs/components/input/triggers) open suggestions at the caret on one line.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, and an app wraps its tree in
@@ -184,6 +185,7 @@ Each type has its own page, with its props and its examples:
 - [Date input](/docs/components/input/date)
 - [Time input](/docs/components/input/time)
 - [Input Group](/docs/components/input/group): an input with icons, prefixes, suffixes and buttons inside one edge.
+- [Tag Input](/docs/components/input/tag-input): a field that turns typed text into removable tags.
 
 ## In context {/* #context */}
 

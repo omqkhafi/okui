@@ -26,7 +26,7 @@ There is one style, with nothing to choose. These are its rules, and a component
 - **What floats is the lightest layer:** a menu, a list or a toast is white on a light page, and a step above the card on a dark one.
 - **One radius for every size of a control.**
 
-The pages under [Shape and depth](#shape-depth) and [Feedback](#feedback) give the values. A few components are still moving to this style and keep a `look` prop until they do.
+The pages under [Shape and depth](#shape-depth) and [Interaction and feedback](#feedback) give the values.
 
 ## The font {/* #font */}
 
@@ -38,7 +38,7 @@ Foundation names Estedad first in `--ok-font-sans`, but the faces and their metr
 
 ## Main objects {/* #objects */}
 
-Foundation is twelve pages in five groups. Each page owns one subject, so pick by what you want to change.
+Foundation is nine pages in four groups. Each page owns one subject, so pick by what you want to change.
 
 ### Theming {/* #theming */}
 
@@ -52,15 +52,9 @@ How round things are, how tall controls are, how icons are drawn, and how far a 
 
 <ObjectCards to="/docs/foundation/shape,/docs/foundation/icons,/docs/foundation/shadows" />
 
-### Motion {/* #motion */}
+### Interaction and feedback {/* #feedback */}
 
-How long things take, how they move, and how one thing becomes another. Read Motion first: the other two build on its tokens.
-
-<ObjectCards to="/docs/foundation/motion,/docs/foundation/micro-interactions,/docs/foundation/morph" />
-
-### Feedback {/* #feedback */}
-
-What the interface says back to a hand: a ring on the focused control, weight under a press, a sound when something is saved.
+How controls answer a hand and a keyboard — focus, press, hover, motion timing, reactions, morph behavior, and optional sound.
 
 <ObjectCards to="/docs/foundation/interaction,/docs/foundation/sounds" />
 
@@ -72,12 +66,12 @@ What the interface says, which way it reads, and the standards it is held to.
 
 ## Start here {/* #start */}
 
-You do not need all twelve pages. This is the order most projects take.
+You do not need all nine pages. This is the order most projects take.
 
 1. **Pick a color.** Install a [theme](/docs/themes), or build one on the [Create](/create) page.
 2. **Choose how round it is.** One radius, or one of two [shape presets](/docs/foundation/shape#shapes).
 3. **Set the language.** Wrap the app in `MessagesProvider` and set `lang` and `dir` on `html`, as [Language and direction](/docs/foundation/language) shows.
-4. **Learn the motion values** in [Motion principles](/docs/foundation/motion) before you write an animation of your own. You will rarely need a number.
+4. **Learn the interaction rules** in [Interaction](/docs/foundation/interaction) before you write an animation or reaction of your own. You will rarely need a number.
 
 Everything else, from the sounds to the shadows, is there when you want it and silent when you do not.
 
@@ -97,7 +91,7 @@ Usually not. Every component depends on it, so installing any one of them instal
 
 ### Where do I change one value for the whole project? {/* #faq-2 */}
 
-On `:root`, in your own CSS. The radius is `--ok-radius`, a duration is one of the `--ok-dur-*` tokens, and a color is a token of your theme. Shape, Motion and Themes each list the tokens they own.
+On `:root`, in your own CSS. The radius is `--ok-radius`, a duration is one of the `--ok-dur-*` tokens, and a color is a token of your theme. Shape, Interaction and Themes each list the tokens they own.
 
 ### Does Foundation change the styles I already have? {/* #faq-3 */}
 

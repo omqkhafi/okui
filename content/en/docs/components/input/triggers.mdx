@@ -1,0 +1,92 @@
+---
+title: Input triggers
+nav: Triggers
+description: "An Input with triggers opens suggestions at the caret when someone types a character such as @ or /, and a choice is either inserted as text or kept as a mention with its id."
+kind: component
+group: components
+category: forms
+order: 3.6
+status: beta
+parent: /docs/components/input
+item: input
+example: trigger-menu/single-line
+related:
+  - /docs/components/input
+  - /docs/components/textarea
+  - /docs/components/input/suggestions
+---
+
+## Usage {/* #usage */}
+
+An `Input` with `triggers` is the one-line form of [Textarea](/docs/components/textarea#triggers). Type `@` and the list opens at the caret. Enter often submits a form in one line, so nothing is highlighted until an arrow key moves there, and Enter chooses only after that.
+
+By default a choice is written as characters. Set `insert: "token"` when the choice must stay one piece with an id.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+<Input
+  aria-label="Assignee"
+  placeholder="Type @ to assign someone"
+  triggers={[{ char: "@", items: people }]}
+  autoHighlight={false}
+/>;
+```
+
+`Input` exports the same helpers as Textarea: `createTriggerMenuController`, `createMentionController`, `serializeMentions` and `parseMentions`.
+
+## Examples {/* #examples */}
+
+### One line {/* #single-line */}
+
+Nothing is highlighted until an arrow key moves there (`autoHighlight={false}`), and the arrows stop at the ends of the list (`loop={false}`).
+
+<ComponentPreview name="trigger-menu/single-line" />
+
+### Mentions on one line {/* #mentions */}
+
+A token trigger on an Input never adds a line. Enter submits, or chooses while a list is open and an arrow key has highlighted a suggestion.
+
+<ComponentPreview name="mention-input/single-line" />
+
+### Sizes {/* #sizes */}
+
+`size` gives the field its height and the rows of the list theirs, from `xs` to `2xl`.
+
+<ComponentPreview name="trigger-menu/sizes" />
+
+<ComponentPreview name="mention-input/sizes" />
+
+## Accessibility {/* #accessibility */}
+
+- A single-line field is a combobox with `aria-expanded`. Focus stays in the field while the arrows move the highlight.
+- Give the field a visible label, a Field label or an `aria-label`.
+
+## RTL {/* #rtl */}
+
+- The field follows what is typed, and the list opens at the caret in either direction.
+- `align="start"` follows the reading direction.
+
+## API reference {/* #api */}
+
+These props come on top of the props of [Input](/docs/components/input#api). The trigger, mention and placement props are the same as on [Textarea](/docs/components/textarea#api).
+
+<PropsTable>
+
+| Prop            | Type             | Default | Description                                                                      |
+| --------------- | ---------------- | ------- | -------------------------------------------------------------------------------- |
+| `triggers`      | `FieldTrigger[]` | none    | Characters that open a list of suggestions at the caret.                         |
+| `autoHighlight` | `boolean`        | `false` | Highlights the first match. Off on an Input, because Enter often submits a form. |
+| `mentions`      | `MentionValue`   | none    | The text and its mentions, when a trigger inserts tokens.                        |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### Why is nothing highlighted when the list opens? {/* #faq-1 */}
+
+Enter often submits a form in one line, so the first match is not highlighted until an arrow key moves there. Turn autoHighlight on to choose with Enter at once.
+
+### Is this the same as Input suggestions? {/* #faq-2 */}
+
+No. Suggestions offer whole words for the field. Triggers open from a character anywhere in the text, and a token trigger keeps an id.

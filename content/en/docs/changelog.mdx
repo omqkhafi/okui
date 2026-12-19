@@ -7,7 +7,7 @@ order: 9
 related:
   - /docs/foundation
   - /docs/foundation/shadows
-  - /docs/foundation/motion
+  - /docs/foundation/interaction
   - /docs/installation/presets
 ---
 
@@ -48,7 +48,7 @@ One flat style, one set of tokens. Every size, fill, surface, shadow and duratio
 
 ### Motion {/* #motion */}
 
-- Five base durations, 80, 150, 200, 300 and 500 ms, and three curves (`--ok-ease-out`, `--ok-ease-in-out`, `--ok-ease-drawer`). Every transition reads a use-name that points at a base, such as `--ok-dur-hover` or `--ok-dur-modal`, and no component writes a millisecond. See [Motion principles](/docs/foundation/motion).
+- Five base durations, 80, 150, 200, 300 and 500 ms, and three curves (`--ok-ease-out`, `--ok-ease-in-out`, `--ok-ease-drawer`). Every transition reads a use-name that points at a base, such as `--ok-dur-hover` or `--ok-dur-modal`, and no component writes a millisecond. See [Interaction](/docs/foundation/interaction#timing).
 - Under reduced motion every duration is 1ms. `lib/okui/motion.ts` holds the same numbers for JavaScript.
 
 ### Fonts {/* #fonts */}
@@ -63,3 +63,5 @@ One flat style, one set of tokens. Every size, fill, surface, shadow and duratio
 - **Outline.** There is no `outline` variant or border anywhere: not on a field, not on Accordion or Collapsible. Accordion's old default is `bare`. An `outline` that is stored, in a cookie or in code, is refused, not mapped to another look.
 - **Old preset codes.** A preset code has one version. A code of version 2, the one that carried depth, is refused, and the variant table has no `outline`, so a code made before this release may not read. Make it again in [Create](/create).
 - **Deleted tokens and classes.** These tokens, each written `--ok-` and the name: `lit`, `lit-bordered`, `lit-glow`, `lit-top-a`, `shadow-inset`, `shadow-pressed`, `lift-a` and `leading-ar`. And these classes: `shadow-inset`, `shadow-pressed`, `inset-shadow-lit` and `inset-shadow-lit-bordered`. The old names of the component tokens above are gone too. Run [`init`](/docs/installation) or add the item again to take the new foundation.
+- **Trigger Menu and Mention Input.** They are not items of their own. Give a [Textarea](/docs/components/textarea#triggers) or an [Input](/docs/components/input/triggers) a list of `triggers`. A choice is inserted as text by default. Set `insert: "token"` when it must stay a mention with an id, and hold the field with `mentions` and `onMentionsChange`.
+- **Morph Select.** It is not an item of its own. Give a [Select](/docs/components/select#morph) `morph`, with `label` and `items`. The trigger grows into the list.

@@ -1,11 +1,13 @@
 ---
 title: Tag Input
+nav: Tag
 description: A field that turns typed text into removable tags, with Enter, commas and Arabic commas to end a tag, paste, Backspace and arrow keys, duplicates and limits, validation, suggestions from an array or a server, tags as text or as objects, a clear button, collapsing, two looks and six sizes, spoken status, and form support.
 kind: component
 group: components
-order: 9.5
+order: 12
 category: forms
 status: beta
+parent: /docs/components/input
 item: tag-input
 example: tag-input/basic
 related:
@@ -226,7 +228,7 @@ The types `TagItem`, `TagValue`, `TagChangeReason` and `TagChangeDetails` are ex
 
 ### CSS variables {/* #api-tokens */}
 
-Each size sets four variables on the field, and the parts inside it read them instead of a size of their own. The tag itself is sized from the shared `--ok-chip-<size>` family of Foundation (its height, its text and its remove button), which Mention Input and the multiple Select use too.
+Each size sets four variables on the field, and the parts inside it read them instead of a size of their own. The tag itself is sized from the shared `--ok-chip-<size>` family of Foundation (its height, its text and its remove button), which a mention in a Textarea with token triggers and the multiple Select use too.
 
 <PropsTable>
 

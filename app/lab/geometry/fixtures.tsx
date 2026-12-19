@@ -45,7 +45,6 @@ import {
 } from "@/components/okui/menu";
 import { MentionInput } from "@/components/okui/mention-input";
 import { ModelPicker } from "@/components/okui/model-picker";
-import { MorphSelect } from "@/components/okui/morph-select";
 import { NumberInput } from "@/components/okui/number-input";
 import { PasswordInput } from "@/components/okui/password-input";
 import { PhoneInput } from "@/components/okui/phone-input";
@@ -307,7 +306,8 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
           token={token}
           box="[data-slot=select-field]"
         >
-          <MorphSelect
+          <Select
+            morph
             size={size.field}
             label={name("Morph")}
             hideLabel
@@ -605,7 +605,8 @@ function Rows({ lang }: { lang: Lang }) {
           data-lang={lang}
           className="flex"
         >
-          <MorphSelect
+          <Select
+            morph
             size={size.field}
             label={`Morph rows ${size.name}`}
             hideLabel

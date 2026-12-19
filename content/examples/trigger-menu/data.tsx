@@ -1,11 +1,7 @@
 "use client";
 
 import { Label } from "@/components/okui/label";
-import {
-  TriggerMenu,
-  TriggerMenuInput,
-  type TriggerMenuData,
-} from "@/components/okui/trigger-menu";
+import { Textarea, type TriggerMenuData } from "@/components/okui/textarea";
 import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
 import { UsersIcon } from "@/lib/okui/icons/users";
 import { useOutcome } from "@/docs/outcome"; // @outcome
@@ -33,12 +29,13 @@ export default function TriggerMenuDataExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor="trigger-menu-data">Message</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-data"
+        fullWidth
+        placeholder="Type @ to mention"
         triggers={[{ char: "@", items }]}
         onSelect={outcome} // @outcome
-      >
-        <TriggerMenuInput id="trigger-menu-data" fullWidth placeholder="Type @ to mention" />
-      </TriggerMenu>
+      />
     </div>
   );
 }

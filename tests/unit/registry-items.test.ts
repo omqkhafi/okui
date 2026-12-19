@@ -142,7 +142,6 @@ describe("registry items", () => {
         "loader",
         "radio",
         "select",
-        "morph-select",
         "tag-input",
         "inline-edit",
         "rich-text-editor",
@@ -162,7 +161,6 @@ describe("registry items", () => {
         "command",
         "expanding-search",
         "trigger-menu",
-        "mention-input",
         "alert",
         "empty-state",
         "kbd",
@@ -484,20 +482,36 @@ describe("registry items", () => {
     ]);
   });
 
-  test("mention-input builds on the trigger menu and the avatar, and installs one file", () => {
-    expect(byName["mention-input"]?.registryDependencies).toEqual([
+  test("textarea and input ship the trigger list and the mention editor, and neither is an item of its own", () => {
+    expect(byName["mention-input"]).toBeUndefined();
+    expect(byName["textarea"]?.registryDependencies).toEqual([
       "@okui/foundation",
+      "@okui/input",
       "@okui/icon",
       "@okui/avatar",
-      "@okui/trigger-menu",
     ]);
-    expect(byName["mention-input"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
-    ]);
-    expect(byName["mention-input"]?.files?.map((file) => file.target)).toEqual([
+    expect(byName["textarea"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/textarea.tsx",
+      "components/okui/field-triggers.tsx",
       "components/okui/mention-input.tsx",
+      "lib/okui/mentions.ts",
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/search.ts",
     ]);
+    expect(byName["input"]?.registryDependencies).toEqual(expect.arrayContaining(["@okui/avatar"]));
+    expect(byName["input"]?.registryDependencies).not.toEqual(
+      expect.arrayContaining(["@okui/textarea"]),
+    );
+    expect(byName["input"]?.files?.map((file) => file.target)).toEqual(
+      expect.arrayContaining([
+        "components/okui/textarea.tsx",
+        "components/okui/field-triggers.tsx",
+        "components/okui/mention-input.tsx",
+        "components/okui/trigger-menu.tsx",
+        "lib/okui/mentions.ts",
+        "lib/okui/search.ts",
+      ]),
+    );
   });
 
   test("popover depends on the foundation, icon and button, and installs one file", () => {
@@ -597,21 +611,16 @@ describe("registry items", () => {
     ]);
   });
 
-  test("morph-select builds on select, and ships the search helper it shares with command", () => {
-    expect(byName["morph-select"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/loader",
-      "@okui/select",
+  test("select ships the morph, and the search helper the morph shares with command", () => {
+    expect(byName["select"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/select.tsx",
+      "components/okui/morph-select.tsx",
+      "lib/okui/search.ts",
     ]);
-    expect(byName["morph-select"]?.dependencies).toEqual([
+    expect(byName["select"]?.dependencies).toEqual([
       "@ui-sdk/react@0.1.0-beta.25",
       "@ui-sdk/core@0.1.0-beta.25",
       MOTION,
-    ]);
-    expect(byName["morph-select"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/morph-select.tsx",
-      "lib/okui/search.ts",
     ]);
   });
 

@@ -33,9 +33,9 @@ export function ThemeTokens({ group, m }: { group: TokenGroup; m: Messages }) {
   const theme = generateTheme(DEFAULT_CHOICE);
   const uses = m.uses as Record<string, string>;
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-xl border border-border">
+    <div className="not-prose my-6 overflow-hidden rounded-(--ok-radius-surface) bg-card shadow-md">
       <table className="w-full border-collapse text-sm">
-        <thead className="bg-muted text-start text-xs text-muted-foreground">
+        <thead className="bg-muted/70 text-start text-xs text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-2 text-start font-medium">
               {m.token}
@@ -58,7 +58,7 @@ export function ThemeTokens({ group, m }: { group: TokenGroup; m: Messages }) {
           {TOKEN_GROUPS[group].map((name) => {
             const pair = PAIRS[name];
             return (
-              <tr key={name} className="border-t border-border">
+              <tr key={name} className="even:bg-muted/35">
                 <th scope="row" className="px-4 py-3 text-start font-normal">
                   <code dir="ltr" className="text-xs">
                     {name}

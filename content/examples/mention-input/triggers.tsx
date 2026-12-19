@@ -1,9 +1,9 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
   { value: "noor", label: "Noor Haddad", description: "Product" },
@@ -11,7 +11,7 @@ const people: MentionOption[] = [
   { value: "ines", label: "Inès Moreau", description: "Research" },
 ];
 
-const channels: MentionOption[] = [
+const channels: FieldTriggerOption[] = [
   { value: "launch", label: "launch", description: "Release planning" },
   { value: "design", label: "design", description: "Design reviews" },
   { value: "support", label: "support", description: "Customer questions" },
@@ -24,22 +24,30 @@ export default function MentionInputTriggersExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="Message"
         fullWidth
         placeholder="@ for people, # for channels"
         triggers={[
           {
             char: "@",
+            insert: "token",
             type: "person",
             tone: "info",
             avatars: true,
             description: "person",
             items: people,
           },
-          { char: "#", type: "channel", tone: "success", description: "channel", items: channels },
+          {
+            char: "#",
+            insert: "token",
+            type: "channel",
+            tone: "success",
+            description: "channel",
+            items: channels,
+          },
         ]}
-        onValueChange={outcome} // @outcome
+        onMentionsChange={outcome} // @outcome
       />
     </div>
   );

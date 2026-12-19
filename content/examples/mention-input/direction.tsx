@@ -1,8 +1,8 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "Engineer" },
   { value: "maya", label: "Maya Chen", description: "Design lead" },
 ];
@@ -13,14 +13,22 @@ const people: MentionOption[] = [
 export default function MentionInputDirectionExample() {
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="Comment"
         fullWidth
-        defaultValue={{
+        defaultMentions={{
           text: "Please ask @أحمد الغامدي to look at the plan.",
           mentions: [{ type: "person", id: "ahmad", label: "أحمد الغامدي", start: 11, end: 24 }],
         }}
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
       />
     </div>
   );

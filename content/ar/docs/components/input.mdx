@@ -11,6 +11,7 @@ example: input/basic
 related:
   - /docs/components/label
   - /docs/components/textarea
+  - /docs/components/input/triggers
   - /docs/components/button
 ---
 
@@ -20,7 +21,7 @@ related:
 
 ولا تستخدمه لتشغيل شيء أو إيقافه، ولا لاختيار واحد من بضعة خيارات معروفة: فتلك مهمة [المفتاح](/docs/components/switch) أو [خانة الاختيار](/docs/components/checkbox) أو [الراديو](/docs/components/radio).
 
-يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر ولا على منطقة النص.
+يثبّت تثبيت حقل الإدخال معه الأساس والتغذية الراجعة والأيقونة والمحمّل ومنطقة النص والصورة الرمزية، ويضيف `@ui-sdk/react` و`@ui-sdk/core` و`class-variance-authority`. ويستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. ولا يعتمد على الزر. و[المحفِّزات](/docs/components/input/triggers) تفتح اقتراحات عند المؤشر في سطر واحد.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق شجرته بـ`MessagesProvider` ليُسمّى
@@ -183,6 +184,7 @@ import { Label } from "@/components/okui/label";
 - [حقل تاريخ](/docs/components/input/date)
 - [حقل وقت](/docs/components/input/time)
 - [مجموعة الإدخال](/docs/components/input/group): حقل بأيقونات وبادئات ولواحق وأزرار داخل حافة واحدة.
+- [حقل الوسوم](/docs/components/input/tag-input): حقل يحوّل النص المكتوب إلى وسوم يمكن حذفها.
 
 ## في السياق {/* #context */}
 

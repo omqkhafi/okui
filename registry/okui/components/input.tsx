@@ -39,9 +39,18 @@ import {
   InputGroup as InputGroupPrimitive,
 } from "@ui-sdk/react/input";
 import { mergeProps, renderElement, type RenderProp } from "@ui-sdk/react/primitive";
+import { createTokenInputController, toLabel } from "@ui-sdk/react/token-input";
+import { createTriggerMenuController } from "@ui-sdk/react/trigger-menu";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 
+import type {
+  FieldTrigger,
+  FieldTriggerLoader,
+  FieldTriggerOption,
+  FieldTriggerProps,
+  TriggerMenuData,
+} from "@/components/okui/field-triggers";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
@@ -72,8 +81,24 @@ import {
   urlProblem,
   type ProtocolSet,
 } from "@/lib/okui/url";
+import {
+  fromMentionValue,
+  parseMentions,
+  serializeMentions,
+  toMentionValue,
+  type Mention,
+  type MentionValue,
+} from "@/lib/okui/mentions";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
+
+// The list and the token editor load when a field first has `triggers`, so a plain Input carries
+// none of that.
+const TriggeredInput = React.lazy(() =>
+  import("@/components/okui/field-triggers").then((module) => ({
+    default: module.TriggeredInput,
+  })),
+);
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 type Variant = FieldVariant;
@@ -155,7 +180,7 @@ function directionOf(
 // `prefix` is a native attribute (RDFa) that no one uses on a field, and here it is content.
 type InputProps = Omit<
   React.ComponentProps<typeof InputPrimitive>,
-  "className" | "size" | "prefix"
+  "className" | "size" | "prefix" | "onSelect"
 > & {
   className?: string;
   /** The size of a control: height, padding and text from the control bundle, so it lines up with a
@@ -264,9 +289,24 @@ type InputProps = Omit<
   /** For `type="search"`: milliseconds of quiet after typing before `onSearch` is called. Left
    * out, `onSearch` is called only on Enter and on the icon. */
   debounce?: number;
-};
+} & Omit<
+    FieldTriggerProps,
+    | "value"
+    | "defaultValue"
+    | "onValueChange"
+    | "variant"
+    | "focusRing"
+    | "focusLine"
+    | "size"
+    | "fullWidth"
+  >;
 
 export type { Characters, Numerals, Script };
+
+type FieldTriggerKey = Exclude<
+  keyof FieldTriggerProps,
+  "variant" | "focusRing" | "focusLine" | "size" | "fullWidth"
+>;
 
 // What only an adorned field takes; the control of a group does not.
 type AdornProps =
@@ -302,7 +342,10 @@ function InputControl({
   ref,
   className,
   ...props
-}: Omit<InputProps, "size" | "variant" | "focusRing" | "focusLine" | "fullWidth" | AdornProps>) {
+}: Omit<
+  InputProps,
+  "size" | "variant" | "focusRing" | "focusLine" | "fullWidth" | AdornProps | FieldTriggerKey
+>) {
   const rules = useTextRules(
     { characters, symbols, script, numerals: numerals || undefined },
     RULED_TYPES.has(type),
@@ -504,7 +547,7 @@ function AdornedField({
   onKeyDown,
   onBlur,
   ...props
-}: Omit<InputProps, "domains" | "addDomains" | "excludeDomains">) {
+}: Omit<InputProps, "domains" | "addDomains" | "excludeDomains" | FieldTriggerKey>) {
   const messages = useMessages();
   const emit = useFeedback();
   const wrapper = React.useRef<HTMLDivElement>(null);
@@ -846,6 +889,41 @@ function Input({
   suggestionsOnFocus = false,
   maxSuggestions = 8,
   predict = false,
+  triggers,
+  onSelect,
+  autoHighlight,
+  loop,
+  triggerShortcut,
+  dismissible,
+  onDismissAttempt,
+  open,
+  onOpenChange,
+  onOpenChangeComplete,
+  onQueryChange,
+  controller,
+  onSubmit,
+  pendingAnnouncement,
+  side,
+  align,
+  sideOffset,
+  alignOffset,
+  collisionPadding,
+  anchor,
+  keepMounted,
+  empty,
+  mentions,
+  defaultMentions,
+  onMentionsChange,
+  onMentionAdd,
+  maxMentions,
+  allowDuplicates,
+  removable,
+  tokenDeletion,
+  codec,
+  copy,
+  menuController,
+  minRows,
+  maxRows,
   ...props
 }: InputProps) {
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
@@ -896,6 +974,67 @@ function Input({
         data-variant={variant}
         className={className}
       />
+    );
+  }
+  // A trigger such as `@` opens suggestions at the caret. The list, and a mention when a trigger
+  // inserts a token, load with the field.
+  if (triggers && triggers.length > 0) {
+    return (
+      <React.Suspense
+        fallback={
+          <InputPrimitive
+            data-variant={variant}
+            className={className}
+            aria-label={props["aria-label"]}
+            placeholder={props.placeholder}
+          />
+        }
+      >
+        <TriggeredInput
+          {...props}
+          triggers={triggers}
+          onSelect={onSelect}
+          autoHighlight={autoHighlight}
+          loop={loop}
+          triggerShortcut={triggerShortcut}
+          dismissible={dismissible}
+          onDismissAttempt={onDismissAttempt}
+          open={open}
+          onOpenChange={onOpenChange}
+          onOpenChangeComplete={onOpenChangeComplete}
+          onQueryChange={onQueryChange}
+          controller={controller}
+          onSubmit={onSubmit}
+          pendingAnnouncement={pendingAnnouncement}
+          side={side}
+          align={align}
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+          collisionPadding={collisionPadding}
+          anchor={anchor}
+          keepMounted={keepMounted}
+          empty={empty}
+          mentions={mentions}
+          defaultMentions={defaultMentions}
+          onMentionsChange={onMentionsChange}
+          onMentionAdd={onMentionAdd}
+          maxMentions={maxMentions}
+          allowDuplicates={allowDuplicates}
+          removable={removable}
+          tokenDeletion={tokenDeletion}
+          codec={codec}
+          copy={copy}
+          menuController={menuController}
+          minRows={minRows}
+          maxRows={maxRows}
+          size={size}
+          variant={variant}
+          focusRing={focusRing}
+          focusLine={focusLine}
+          fullWidth={fullWidth}
+          className={className}
+        />
+      </React.Suspense>
     );
   }
   // A field with nothing beside its text stays a plain input. A search field has a magnifier unless
@@ -1039,6 +1178,7 @@ function InputGroupInput({
   | "excludeDomains"
   | "fullWidth"
   | AdornProps
+  | FieldTriggerKey
 >) {
   return (
     <InputControl
@@ -1618,5 +1758,21 @@ export {
   inputGroupVariants,
   matchSuggestions,
   resolveEmailDomains,
+  createTokenInputController as createMentionController,
+  createTriggerMenuController,
+  createTriggerMenuController as createMentionMenuController,
+  fromMentionValue,
+  parseMentions,
+  serializeMentions,
+  toLabel as mentionLabel,
+  toMentionValue,
 };
-export type { InputProps };
+export type {
+  FieldTrigger,
+  FieldTriggerLoader,
+  FieldTriggerOption,
+  InputProps,
+  Mention,
+  MentionValue,
+  TriggerMenuData,
+};

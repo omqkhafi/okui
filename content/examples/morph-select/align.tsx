@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent } from "@/components/okui/card";
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const priority = [
@@ -20,7 +20,8 @@ export default function MorphSelectAlignExample() {
     <Card className="w-full max-w-sm">
       <CardContent className="flex items-center justify-between gap-4">
         <span className="text-sm">Priority</span>
-        <MorphSelect
+        <Select
+          morph
           label="Priority"
           hideLabel
           fit

@@ -199,6 +199,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
   "empty-state": ["a11y"],
   "expanding-search": ["a11y", "bare-fields"],
   field: ["field"],
+  "field-triggers": ["a11y", "bare-fields"],
   "file-dropzone": ["a11y"],
   float: ["a11y"],
   "float-button": ["a11y"],

@@ -22,9 +22,9 @@ type Lab = ReturnType<typeof useLab>;
 
 function Card({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
   return (
-    <div className="flex min-h-40 flex-col justify-between gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground">
+    <div className="flex min-h-44 min-w-0 flex-col justify-between gap-4 rounded-(--ok-radius-surface) bg-card p-4 text-card-foreground shadow-md">
       <p className="m-0 text-sm font-medium">{title}</p>
-      <div className="flex min-h-24 items-center">{children}</div>
+      <div className="flex min-h-24 min-w-0 items-center">{children}</div>
       {hint ? <p className="m-0 text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
@@ -102,7 +102,7 @@ function Surface({
 }) {
   return (
     <m.div
-      className={`relative grid overflow-hidden border border-border-strong bg-background transition-[border-radius,background-color] duration-(--ok-dur-morph) ease-(--ok-ease-out) ${radius} ${className ?? ""}`}
+      className={`relative grid overflow-hidden bg-secondary transition-[border-radius,background-color,box-shadow] duration-(--ok-dur-morph) ease-(--ok-ease-out) ${radius} ${className ?? ""}`}
       initial={false}
       animate={{ width: morph.size.width ?? "auto", height: morph.size.height ?? "auto" }}
       transition={morphTransition({ reduced: lab.reduced, grow: morph.grow, slow: lab.factor })}
@@ -259,7 +259,7 @@ function PanelSpecimen({ t, lab }: { t: MicroPageText; lab: Lab }) {
         lab={lab}
         morph={morph}
         radius={open ? "rounded-(--ok-radius-surface-lg)" : "rounded-(--ok-radius-control)"}
-        className={open ? "bg-card shadow-md" : ""}
+        className={open ? "bg-popover shadow-lg" : ""}
       >
         <Face
           key={open ? "panel" : "pill"}
@@ -333,32 +333,50 @@ function Sequence({ t }: { t: MicroPageText }) {
     },
   ];
   const pct = (seconds: number) => `${(seconds / total) * 100}%`;
+  const ms = (seconds: number) => `${Math.round(seconds * 1000)} ms`;
   return (
-    <Card title={t.morphSequence}>
+    <div className="flex flex-col gap-4 rounded-(--ok-radius-surface) bg-card p-5 text-card-foreground shadow-md">
+      <p className="m-0 text-sm font-medium">{t.morphSequence}</p>
       <div className="flex w-full flex-col gap-4">
         {rows.map((row) => (
-          <div key={row.label} className="flex flex-col gap-1">
-            <p className="m-0 text-xs text-muted-foreground">{row.label}</p>
+          <div key={row.label} className="flex flex-col gap-2">
+            <p className="m-0 text-xs font-medium text-muted-foreground">{row.label}</p>
             {(
               [
-                [t.frame, row.order.frame, row.frame, "bg-foreground/70"],
+                [t.frame, row.order.frame, row.frame, "bg-primary"],
                 [t.content, row.order.content, row.content, "bg-foreground/35"],
               ] as const
             ).map(([name, start, length, tone]) => (
-              <div key={name} className="flex items-center gap-2">
+              <div key={name} className="flex items-center gap-3">
                 <span className="w-16 shrink-0 text-xs">{name}</span>
-                <div className="relative h-2 flex-1 rounded-full bg-muted">
+                <div className="relative h-2.5 flex-1 rounded-full bg-muted">
                   <span
                     className={`absolute inset-block-0 rounded-full ${tone}`}
                     style={{ insetInlineStart: pct(start), inlineSize: pct(length) }}
                   />
                 </div>
+                <span
+                  dir="ltr"
+                  className="w-14 shrink-0 text-end text-xs text-muted-foreground tabular-nums"
+                >
+                  {ms(length)}
+                </span>
               </div>
             ))}
           </div>
         ))}
+        <div
+          dir="ltr"
+          className="ms-19 me-17 flex justify-between text-[11px] text-muted-foreground tabular-nums"
+        >
+          <span>0 ms</span>
+          <span>100 ms</span>
+          <span>200 ms</span>
+          <span>300 ms</span>
+          <span>400 ms</span>
+        </div>
       </div>
-    </Card>
+    </div>
   );
 }
 

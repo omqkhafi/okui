@@ -383,6 +383,11 @@ describe("registry items", () => {
     expect(item("label").files.map((file) => file.target)).toEqual(["components/okui/label.tsx"]);
     expect(item("textarea").files.map((file) => file.target)).toEqual([
       "components/okui/textarea.tsx",
+      "components/okui/field-triggers.tsx",
+      "components/okui/mention-input.tsx",
+      "lib/okui/mentions.ts",
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/search.ts",
     ]);
     expect(item("input").files.map((file) => file.target)).toEqual([
       "components/okui/input.tsx",
@@ -401,14 +406,31 @@ describe("registry items", () => {
       "lib/okui/code.ts",
       "components/okui/date-input.tsx",
       "lib/okui/date.ts",
+      "components/okui/textarea.tsx",
+      "components/okui/field-triggers.tsx",
+      "components/okui/mention-input.tsx",
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/mentions.ts",
+      "lib/okui/search.ts",
     ]);
   });
 
-  test("input depends on foundation, feedback, icon and loader, and not on button or textarea", () => {
+  test("input depends on foundation, feedback, icon, loader and avatar, ships the trigger list, and not on button or textarea", () => {
     const own = ownDependencies(item("input").registryDependencies);
-    expect(own).toEqual(["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/loader"]);
+    expect(own).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+      "@okui/icon",
+      "@okui/loader",
+      "@okui/avatar",
+    ]);
     expect(item("label").registryDependencies).toEqual(["@okui/foundation"]);
-    expect(item("textarea").registryDependencies).toEqual(["@okui/foundation"]);
+    expect(ownDependencies(item("textarea").registryDependencies)).toEqual([
+      "@okui/foundation",
+      "@okui/input",
+      "@okui/icon",
+      "@okui/avatar",
+    ]);
   });
 
   test("foundation ships the shared control helpers", () => {

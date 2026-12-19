@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The words and the lists of the Reactions and Morph pages. The numbers are not here: the
+// The words and the lists of the Interaction page. The numbers are not here: the
 // dictionary is `registry/okui/lib/micro.ts` and the morph is `lib/morph.ts`, the files that ship, so
 // the tables, the live labs and the Markdown twins can never differ from what a project installs.
 import type { MicroName } from "@/lib/okui/micro";
@@ -351,7 +351,7 @@ export const MORPH_USES: { component: string; change: Pair; made: Pair }[] = [
     ],
   },
   {
-    component: "morph-select",
+    component: "select",
     change: ["A trigger grows into a list", "زناد ينمو إلى قائمة"],
     made: [
       "The frame is a CSS transition of four insets, the content is clipped to it",
@@ -424,7 +424,6 @@ export const MORPH_TOKENS: { token: string; use: Pair }[] = [
 /** Where the page of a component is, for the few that sit under another one. */
 const PAGES: Record<string, string> = {
   "expanding-search": "/docs/components/input/expanding-search",
-  "morph-select": "/docs/components/select/morph-select",
   "code-input": "/docs/components/input/code",
   "float-button": "/docs/components/button/float",
   input: "/docs/components/input",

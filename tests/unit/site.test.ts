@@ -308,9 +308,6 @@ describe("navigation and search", () => {
         "/docs/foundation/shape",
         "/docs/foundation/icons",
         "/docs/foundation/shadows",
-        "/docs/foundation/motion",
-        "/docs/foundation/micro-interactions",
-        "/docs/foundation/morph",
         "/docs/foundation/interaction",
         "/docs/foundation/sounds",
         "/docs/foundation/language",
@@ -339,6 +336,7 @@ describe("navigation and search", () => {
         "/docs/components/input/expanding-search",
         "/docs/components/input/email",
         "/docs/components/input/suggestions",
+        "/docs/components/input/triggers",
         "/docs/components/input/url",
         "/docs/components/input/telephone",
         "/docs/components/input/number",
@@ -348,12 +346,9 @@ describe("navigation and search", () => {
         "/docs/components/input/date",
         "/docs/components/input/time",
         "/docs/components/input/group",
+        "/docs/components/input/tag-input",
         "/docs/components/textarea",
-        "/docs/components/textarea/trigger-menu",
-        "/docs/components/textarea/mention-input",
         "/docs/components/select",
-        "/docs/components/select/morph-select",
-        "/docs/components/tag-input",
         "/docs/components/inline-edit",
         "/docs/components/rich-text-editor",
         "/docs/components/checkbox",
@@ -476,7 +471,7 @@ describe("navigation and search", () => {
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
         "/docs/components/input/text",
       );
-      expect(getNeighbours(locale, "/docs/components/input/group").next?.path).toBe(
+      expect(getNeighbours(locale, "/docs/components/input/tag-input").next?.path).toBe(
         "/docs/components/textarea",
       );
       expect(getNeighbours(locale, "/docs").previous).toBeUndefined();
@@ -489,9 +484,6 @@ describe("navigation and search", () => {
         "/docs/foundation/shape",
         "/docs/foundation/icons",
         "/docs/foundation/shadows",
-        "/docs/foundation/motion",
-        "/docs/foundation/micro-interactions",
-        "/docs/foundation/morph",
         "/docs/foundation/interaction",
         "/docs/foundation/sounds",
         "/docs/foundation/language",
@@ -512,7 +504,7 @@ describe("navigation and search", () => {
     const input = components.entries.find(
       (entry) => entry.type === "page" && entry.page.path === "/docs/components/input",
     );
-    expect(input?.type === "page" && input.children.length).toBe(14);
+    expect(input?.type === "page" && input.children.length).toBe(16);
     expect(
       components.entries.some(
         (entry) => entry.type === "page" && entry.page.path === "/docs/components/input/text",
@@ -560,9 +552,6 @@ describe("navigation and search", () => {
           "/docs/foundation/shape",
           "/docs/foundation/icons",
           "/docs/foundation/shadows",
-          "/docs/foundation/motion",
-          "/docs/foundation/micro-interactions",
-          "/docs/foundation/morph",
           "/docs/foundation/interaction",
           "/docs/foundation/sounds",
           "/docs/foundation/language",
@@ -913,6 +902,7 @@ describe("sidebar names of the pages below another page", () => {
       "Expanding",
       "Email",
       "Suggestions",
+      "Triggers",
       "URL",
       "Phone",
       "Number",
@@ -922,6 +912,7 @@ describe("sidebar names of the pages below another page", () => {
       "Date",
       "Time",
       "Group",
+      "Tag",
     ]);
   });
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
   { value: "noor", label: "Noor Haddad", description: "Product" },
@@ -21,24 +21,26 @@ const value = {
 // A disabled field cannot be focused or changed and is not submitted. A read-only one can be
 // focused and copied from but not changed. `aria-invalid` draws the error edge, as on every field.
 export default function MentionInputStatesExample() {
-  const triggers = [{ char: "@", type: "person", avatars: true, items: people }];
+  const triggers = [
+    { char: "@", insert: "token" as const, type: "person", avatars: true, items: people },
+  ];
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <MentionInput
+      <Textarea
         aria-label="Disabled"
         disabled
         fullWidth
-        defaultValue={value}
+        defaultMentions={value}
         triggers={triggers}
       />
-      <MentionInput
+      <Textarea
         aria-label="Read-only"
         readOnly
         fullWidth
-        defaultValue={value}
+        defaultMentions={value}
         triggers={triggers}
       />
-      <MentionInput
+      <Textarea
         aria-label="Invalid"
         aria-invalid="true"
         fullWidth

@@ -1,87 +1,277 @@
 ---
-title: Focus, press and hover
-nav: Interaction
-description: How a control of OKUI answers the keyboard and a hand, with its focus mark, its press and its hover, and the utilities and tokens behind them.
+title: Interaction
+description: One flat interaction model covering focus, press, motion physics, tactile reactions and surface morphing.
 kind: doc
 group: introduction
-order: 11
+order: 8
+status: beta
 parent: /docs/foundation
 related:
-  - /docs/foundation/motion
+  - /docs/foundation
+  - /docs/foundation/sounds
   - /docs/foundation/accessibility
   - /docs/components/button
+  - /docs/components/button/confirm
+  - /docs/components/select
 ---
 
-Every control answers a keyboard and a hand the same way. The components draw their focus mark themselves, and Foundation gives the press and the hover as utilities, with a focus ring for elements of your own.
+OKUI interactions follow one flat, borderless model. Controls answer through fill shifts, subtle scale, shared timing tokens and single-surface morphs — never decorative movement or outlines — and every motion adapts automatically to RTL and reduced-motion preferences.
 
-## Utilities {/* #utilities */}
+## Principles {/* #principles */}
 
-<PropsTable>
+- **Purpose over decoration.** Every movement answers input, reveals hierarchy, or confirms an outcome. Static surfaces stay still.
+- **One property per state.** `press` owns `transform`, `hover` owns `background-image`, `focus` owns `outline`, `success` owns `::before` opacity, and `error` owns `translate`. Simultaneous states never collide, and re-triggering restarts cleanly instead of queuing.
+- **Fast and interruptible.** Controls settle in 80–280 ms. Springs keep momentum when reversed mid-flight so rapid clicks never stutter.
+- **Logical direction.** Horizontal travel multiplies by `--ok-dir` (`1` in LTR, `-1` in RTL) so forward and back mirror naturally in Arabic.
+- **Reduced motion by default.** Under `prefers-reduced-motion: reduce`, durations collapse to `1ms`, travel and scale turn off, and state changes stay legible through instant swaps or brief opacity fades.
 
-| Utility         | Effect                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| `ok-focus-ring` | A focus ring on `:focus-visible`, for an element of your own.                                           |
-| `ok-press`      | Scales down while pressed, with the press duration and easing.                                          |
-| `ok-hover`      | A subtle overlay on hover, only on devices that can hover, and a deeper one while pressed.              |
-| `ok-text`       | Rules for Arabic and Latin text, described in [Language and direction](/docs/foundation/language#text). |
-| `ok-scrollbar`  | Gives a scrolling element a thin scrollbar again, as [Scrollbars](#scrollbars) shows.                   |
+## Focus, press and hover {/* #states */}
 
-</PropsTable>
+### Focus {/* #focus */}
 
-Foundation also reads two attributes. `data-ok-icon` applies the icon stroke token to an SVG. `data-ok-shape` sets the shape of everything inside an element, as [Shape and size](/docs/foundation/shape#shapes) shows. And `data-ok-mirror`, which flips an element in right-to-left, is in [Language and direction](/docs/foundation/language#direction).
-
-## Focus {/* #focus */}
-
-A control in OKUI is flat, so its focus mark is a thin line: 1px in the `ring` color of your theme, 2px outside the control, or just inside it where a line outside would be cut, as in a Segmented. It shows for the keyboard and stays away for a mouse click. The ring color has at least 3:1 contrast on every surface in every OKUI theme.
-
-A text field also deepens its fill. A browser shows keyboard focus on a field that was clicked, so OKUI notes what moved the focus: after a click the field shows the deeper fill alone, and <kbd>Tab</kbd> brings the line back. `focusRing` adds a soft halo around a field. It never turns the line off.
-
-For an element of your own that is not a component, `ok-focus-ring` draws a ring 3px wide, 2px away.
+`ok-focus-ring` draws a keyboard-only `:focus-visible` mark at 3:1 contrast on every surface, leaving mouse clicks clean. Under `prefers-contrast: more` the ring thickens and strengthens, and under `forced-colors` it adopts the system highlight.
 
 <ComponentPreview name="foundation/focus-ring" />
 
-Both answer the person's settings:
+### Press and hover {/* #press */}
 
-- With `prefers-contrast: more`, the line of a control is 2px in a color close to the text, `ok-focus-ring` is 4px wide and 3px away, and the halo of a field is 4px. The line of an invalid field stays red.
-- In forced colors, where the browser replaces every color, the ring and the line take the system's `Highlight` color.
-
-## Scrollbars {/* #scrollbars */}
-
-No scrollbar is drawn by default. Foundation sets `scrollbar-width: none` on every OKUI component and everything inside it, so a table, a list, a code block or a dialog scrolls with the wheel, touch, the keyboard and find in page, and shows no bar. The page itself and your own elements keep their scrollbars. The rule sits in the `ok` layer, so any class of yours beats it.
-
-To bring a scrollbar back, add `ok-scrollbar` to the element that scrolls, or to a component that takes a class on its scroller (Table, Data Grid, Toolbar, Breadcrumb with `overflow="scroll"`):
-
-```tsx
-<Table className="ok-scrollbar" />
-```
-
-A component that owns its scroller has a prop in place of the class: `scrollbar` on [Code](/docs/components/code) and [Gantt Chart](/docs/components/gantt-chart), and `scrollbar` or `native` on [Scroll Area](/docs/components/scroll-area).
-
-## Press and hover {/* #press */}
-
-`ok-press` gives a control weight under the finger, and `ok-hover` lays a faint wash of the control's text color over it. That wash is only for devices that can hover, so a touch screen never keeps a hover state after a tap. While the control is pressed, by a pointer or a finger, the wash is deeper, `--ok-press-overlay`, so it reads as gone in without a shadow.
-
-A pale fill, such as a secondary button's, takes a quieter pair, `--ok-hover-quiet` and `--ok-press-quiet`. On a dark page the quiet press steps back from its hover instead of going past it.
+`ok-press` scales a control to `0.97` on `--ok-dur-press`, while `ok-hover` washes the surface inside `@media (hover: hover)` so touch screens never hold a sticky hover state.
 
 <ComponentPreview name="foundation/press-hover" />
 
-How long a press takes is a motion token, `--ok-dur-press`, listed with the others in [Motion principles](/docs/foundation/motion#timing). Under `prefers-reduced-motion` the press scales become 1.
+## Scrollbars and utilities {/* #scrollbars */}
 
-## Tokens {/* #tokens */}
+`ok-scrollbar` draws a thin scrollbar in the theme's tokens and reserves its gutter so content never shifts when scrolling begins. All foundation interaction utilities are shipped in `foundation.css`:
+
+| Class                       | Role                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| `ok-focus-ring`             | Keyboard-only `:focus-visible` outline (`3:1` contrast, thicker under high contrast). |
+| `ok-press`                  | `scale(0.97)` on `:active` over `--ok-dur-press`.                                     |
+| `ok-hover`                  | Pointer-only surface wash inside `@media (hover: hover)`.                             |
+| `ok-rise`                   | Staggered entrance (`data-enter` + `--ok-i`), disabled under reduced motion.          |
+| `ok-slide`                  | Directional step transition (`data-flow="later" \| "earlier"`) driven by `--ok-dir`.  |
+| `ok-flash`                  | One-shot `success` or `error` tint wash over `--ok-dur-flash`.                        |
+| `ok-roll`                   | Single-digit vertical roll for changing counters.                                     |
+| `ok-morph`, `ok-morph-part` | Pure CSS shared-surface morphing without a runtime animation library.                 |
+
+## Motion physics {/* #motion */}
+
+### Timing {/* #timing */}
+
+Durations scale with surface area: direct manipulation reacts in 80–150 ms, popovers and menus land around 200–220 ms, and modals settle in 280 ms. Press Play to compare every rung side by side.
+
+<ComponentPreview name="foundation/motion-durations" />
+
+| Token              | Value   | Use                                              |
+| ------------------ | ------- | ------------------------------------------------ |
+| `--ok-dur-press`   | `80ms`  | Active press and release on buttons and toggles. |
+| `--ok-dur-hover`   | `150ms` | Hover fills, hover shadows, and color shifts.    |
+| `--ok-dur-popover` | `200ms` | Tooltips, popovers, and inline menus.            |
+| `--ok-dur-menu`    | `220ms` | Dropdowns, selects, and submenus.                |
+| `--ok-dur-modal`   | `280ms` | Dialogs, sheets, and drawers.                    |
+
+### Easing {/* #easing */}
+
+Entrances decelerate smoothly (`--ok-ease-out`), shifts between two on-screen positions balance both ends (`--ok-ease-in-out`), drawers sweep decisively (`--ok-ease-drawer`), and continuous progress stays `linear`.
+
+<ComponentPreview name="foundation/motion-easing" />
+
+| Token              | Curve                            | Use                                                 |
+| ------------------ | -------------------------------- | --------------------------------------------------- |
+| `--ok-ease-out`    | `cubic-bezier(0.22, 1, 0.36, 1)` | Default for entrances, hovers, popovers, and exits. |
+| `--ok-ease-in-out` | `cubic-bezier(0.45, 0, 0.55, 1)` | Moving an already-visible element to a new place.   |
+| `--ok-ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Sheets and drawers gliding from a viewport edge.    |
+| `linear`           | `linear`                         | Continuous loaders and scrubbable progress bars.    |
+
+### Springs {/* #springs */}
+
+Use springs from `lib/okui/motion.ts` when an element can be interrupted mid-flight — active tab indicators, morphing pills, or icon swaps. Press Play twice before the track finishes to see the spring bend smoothly while the tween restarts.
+
+<ComponentPreview name="foundation/motion-spring" />
+
+| Preset          | Physics                 | Use                                                |
+| --------------- | ----------------------- | -------------------------------------------------- |
+| `SPRING_SWAP`   | Fast, critically damped | Active indicators, sliding thumbs, and icon swaps. |
+| `SPRING_BOUNCE` | Slight overshoot        | Stateful feedback and playful tactile switches.    |
+
+### Stagger {/* #stagger */}
+
+`ok-rise` staggers incoming rows by `30ms` per item (`--ok-stagger` × `--ok-i`), capped at `150ms` so longer lists never feel sluggish. Nothing animates on initial paint; set `data-enter` when rows arrive after user action.
+
+<ComponentPreview name="foundation/motion-stagger" />
+
+## Reactions {/* #reactions */}
+
+Small tactile reactions confirm every interaction in place — a press, a toggle, a saved form, a validation shake, or a copied token. Try each specimen live below, switch speeds, or preview reduced motion directly.
+
+<MicroLab />
+
+### Vocabulary {/* #dictionary */}
+
+<MicroTable />
+
+### Where components use them {/* #reaction-uses */}
+
+<MicroUses />
+
+## Reaction recipes {/* #reaction-tools */}
+
+### Result flash {/* #flash */}
+
+`useFlash` plays a single `success` or `error` wash on any control carrying `ok-flash`. Always pair the wash with a word or icon so the outcome stays clear under reduced motion and screen readers.
+
+<ComponentPreview name="micro/flash" />
+
+### Copy swap {/* #copy */}
+
+`useCopy` tracks the copied state and automatic reset while `swapMotion` cross-fades and scales the icon cleanly in place.
+
+<ComponentPreview name="micro/copy" />
+
+### Rolling count {/* #count */}
+
+Key each digit by its column and value so only changed places roll in via `ok-roll`, keeping unchanged digits anchored and Latin numerals left-to-right.
+
+<ComponentPreview name="micro/count" />
+
+## Morph behavior {/* #morph */}
+
+When one control transforms into a new face — a delete button into a confirmation bar, a search icon into a field, or a pill into a detail card — keep it as one flat surface that changes size, radius, and elevation instead of cutting between two disconnected boxes.
+
+<MorphLab />
+
+### Five principles {/* #morph-principles */}
+
+1. **One continuous box.** Animate the container's measured dimensions so the eye tracks one object across states.
+2. **Grow smoothly, close briskly.** Expanding takes slightly more breathing room (`SPRING_MORPH_OPEN`) than collapsing (`SPRING_MORPH_CLOSE`).
+3. **Clear before arriving.** Outgoing content exits immediately and becomes `inert` so focus and clicks never land on leaving controls.
+4. **Arrive a beat after the shell.** Incoming parts fade and settle once the container has opened space for them (`partMotion`).
+5. **Carry focus and announce state.** Move focus deliberately into the new face, restore it on dismiss, and announce the transition in a polite status region.
+
+<MorphSequence />
+
+### Technique and usage {/* #morph-uses */}
+
+`useMorph` observes the active face with `ResizeObserver` and exposes `{ measure, size, transition, style }` for either Motion springs or CSS custom properties (`--ok-morph-w`, `--ok-morph-h`). Stack faces in a single CSS grid cell (`col-start-1 row-start-1`) so layout never jumps while measuring.
+
+<MorphUses />
+
+<MorphTokens />
+
+## Morph recipes {/* #morph-tools */}
+
+### Confirm bar {/* #confirm */}
+
+An inline destructive button widens into a confirmation pill in place, moves focus to Cancel, and returns focus to the trigger when dismissed.
+
+<ComponentPreview name="morph/confirm" />
+
+### Search pill {/* #search */}
+
+A circular icon button expands horizontally into an active search field and collapses back on Escape without shifting neighboring items.
+
+<ComponentPreview name="morph/search" />
+
+### Detail panel {/* #panel */}
+
+Pass `{ axis: "both" }` to `useMorph` when a pill grows in both width and height into a raised `bg-popover` panel with a larger corner radius.
+
+<ComponentPreview name="morph/panel" />
+
+### CSS only {/* #css */}
+
+For simple two-state morphs with zero JavaScript animation runtime, pair `useMorph` with `ok-morph` and `ok-morph-part` using `inert` and `data-ending-style`.
+
+<ComponentPreview name="morph/css" />
+
+## Direction and reduced motion {/* #accessibility */}
+
+### Direction and RTL {/* #direction */}
+
+Horizontal motion reads `--ok-dir` (`1` in LTR, `-1` in RTL) so forward steps always enter from the inline end. Switch the page direction in Preview settings to see `ok-slide` mirror automatically.
+
+<ComponentPreview name="foundation/motion-direction" />
+
+### Reduced motion {/* #reduced */}
+
+When `prefers-reduced-motion: reduce` is active, CSS duration tokens collapse to `1ms` and Motion helpers drop travel and scale in favor of a brief opacity fade (`--ok-popup-fade`). Toggle Reduce motion below to compare both paths.
+
+<ComponentPreview name="foundation/motion-reduced" />
+
+## Accessibility and performance {/* #access-checks */}
+
+- **Compositor-first properties.** Prefer `transform`, `translate`, `scale`, and `opacity`. Avoid animating `top`, `left`, `margin`, or `filter` on scrolling lists; limit measured width/height morphs to single local controls.
+- **Keyboard and screen readers.** Every morph moves focus intentionally on open and close, marks leaving faces `inert`, and reports state transitions with `role="status"` or `aria-live="polite"`.
+- **What stays alive under reduced motion.** Loaders and skeletons switch to a gentle opacity pulse or slow spin so active work never looks frozen; popups and morph faces keep a brief opacity fade with zero travel.
+
+## Tokens and setup {/* #tokens */}
+
+<InstallBlock item="foundation" />
 
 <PropsTable>
 
-| Token                      | Default | Use                                                    |
-| -------------------------- | ------- | ------------------------------------------------------ |
-| `--ok-press-scale`         | `0.97`  | Scale of a control while pressed.                      |
-| `--ok-press-scale-surface` | `0.985` | Scale of a surface that is pressed.                    |
-| `--ok-ring-width`          | `3px`   | Width of `ok-focus-ring` and of a field's halo.        |
-| `--ok-ring-offset`         | `2px`   | Distance between an element and its `ok-focus-ring`.   |
-| `--ok-hover-overlay`       | `8%`    | Share of the text color washed over a hovered control. |
-| `--ok-press-overlay`       | `16%`   | The same while it is pressed.                          |
-| `--ok-hover-quiet`         | `3%`    | The hover of a pale fill. `8%` in the dark.            |
-| `--ok-press-quiet`         | `10%`   | The press of a pale fill. `4%` in the dark.            |
-| `--ok-hit-min`             | `44px`  | The smallest touch target on a touch screen.           |
-| `--ok-icon-stroke`         | `1.5`   | Stroke width of an icon.                               |
+| Token                | Default                          | Role                                                      |
+| -------------------- | -------------------------------- | --------------------------------------------------------- |
+| `--ok-ring-width`    | `2px`                            | Keyboard focus outline width (`3px` under high contrast). |
+| `--ok-ring-offset`   | `2px`                            | Space between the control and its focus mark.             |
+| `--ok-hit-min`       | `2.75rem`                        | Minimum touch target size on coarse pointers (`44px`).    |
+| `--ok-hover-overlay` | `oklch(...)`                     | Subtle tint mixed on hover for filled surfaces.           |
+| `--ok-press-scale`   | `0.97`                           | Active press scale for `ok-press`.                        |
+| `--ok-dur-press`     | `80ms`                           | Direct press duration (`1ms` under reduced motion).       |
+| `--ok-dur-hover`     | `150ms`                          | Hover fill and shadow duration.                           |
+| `--ok-dur-popover`   | `200ms`                          | Popover and tooltip transition duration.                  |
+| `--ok-dur-menu`      | `220ms`                          | Menu and select transition duration.                      |
+| `--ok-dur-modal`     | `280ms`                          | Dialog, sheet, and drawer transition duration.            |
+| `--ok-dur-flash`     | `520ms`                          | One-shot `ok-flash` result wash duration.                 |
+| `--ok-dur-morph`     | `320ms`                          | Pure CSS `ok-morph` container transition duration.        |
+| `--ok-ease-out`      | `cubic-bezier(0.22, 1, 0.36, 1)` | Default deceleration curve.                               |
+| `--ok-ease-in-out`   | `cubic-bezier(0.45, 0, 0.55, 1)` | Symmetric repositioning curve.                            |
+| `--ok-ease-drawer`   | `cubic-bezier(0.32, 0.72, 0, 1)` | Edge-anchored sheet and drawer curve.                     |
+| `--ok-dir`           | `1` (`-1` in RTL)                | Direction multiplier for horizontal motion.               |
+| `--ok-stagger`       | `30ms`                           | Delay per step for `ok-rise` (`--ok-i`).                  |
+| `--ok-popup-scale`   | `0.96`                           | Starting scale for popovers and menus.                    |
+| `--ok-popup-slide`   | `4px`                            | Starting offset for popovers and menus.                   |
+| `--ok-popup-fade`    | `120ms`                          | Reduced-motion opacity fade duration.                     |
 
 </PropsTable>
+
+### Building your own {/* #own */}
+
+Read the same tokens in your own CSS so custom components inherit timing, RTL mirroring, and reduced-motion behavior automatically:
+
+```css
+.notice {
+  transition:
+    translate var(--ok-dur-popover) var(--ok-ease-out),
+    opacity var(--ok-dur-popover) var(--ok-ease-out);
+}
+
+.notice[data-starting-style] {
+  translate: calc(var(--ok-dir) * 8px) 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice[data-starting-style] {
+    translate: 0 0;
+  }
+}
+```
+
+## FAQ {/* #faq */}
+
+### Do I need Motion for every interaction? {/* #faq-1 */}
+
+No. Focus rings, press, hover, durations, easings, staggers, directional slides, flashes, rolling digits, and `ok-morph` are plain CSS utilities from `foundation.css`. Motion is only needed for spring-driven interruptions and multi-axis shared-surface morphs.
+
+### How does motion handle right to left pages? {/* #faq-2 */}
+
+`foundation.css` sets `--ok-dir: 1` by default and flips it to `-1` inside `[dir="rtl"]`. Multiply horizontal translations by `var(--ok-dir)` — or use `ok-slide` — and forward motion automatically reverses for Arabic layouts.
+
+### What changes when a person turns on reduced motion? {/* #faq-3 */}
+
+Duration tokens collapse to `1ms`, travel and scale utilities turn off, and JavaScript springs switch to immediate or fade-only transitions. Status words, focus transfers, and subtle opacity pulses remain active so nothing feels broken or frozen.
+
+### How do I morph a component without importing Motion? {/* #faq-4 */}
+
+Use `useMorph` for each face, pass `size.style` to a container carrying `ok-morph`, stack both faces inside the same grid cell with `ok-morph-part`, and toggle `inert` and `data-ending-style` on the inactive face.

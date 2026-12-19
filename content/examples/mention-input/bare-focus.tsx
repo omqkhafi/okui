@@ -1,8 +1,9 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import * as React from "react";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
 ];
@@ -23,32 +24,53 @@ export default function MentionInputBareFocusExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-5">
       <Option label="Caret only">
-        <MentionInput
+        <Textarea
           variant="bare"
           fullWidth
           aria-label="Comment"
           placeholder="Write a comment, @ to mention"
-          triggers={[{ char: "@", type: "person", items: people }]}
+          triggers={[
+            {
+              char: "@",
+              insert: "token",
+              type: "person",
+              items: people,
+            },
+          ]}
         />
       </Option>
       <Option label="With line">
-        <MentionInput
+        <Textarea
           variant="bare"
           focusLine
           fullWidth
           aria-label="Comment"
           placeholder="Write a comment, @ to mention"
-          triggers={[{ char: "@", type: "person", items: people }]}
+          triggers={[
+            {
+              char: "@",
+              insert: "token",
+              type: "person",
+              items: people,
+            },
+          ]}
         />
       </Option>
       <Option label="With ring">
-        <MentionInput
+        <Textarea
           variant="bare"
           focusRing
           fullWidth
           aria-label="Comment"
           placeholder="Write a comment, @ to mention"
-          triggers={[{ char: "@", type: "person", items: people }]}
+          triggers={[
+            {
+              char: "@",
+              insert: "token",
+              type: "person",
+              items: people,
+            },
+          ]}
         />
       </Option>
     </div>

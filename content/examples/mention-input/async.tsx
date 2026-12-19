@@ -1,9 +1,9 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
   { value: "noor", label: "Noor Haddad", description: "Product" },
@@ -15,7 +15,7 @@ const people: MentionOption[] = [
 // older one, so a request that is no longer wanted can be cancelled. The list is `aria-busy` and
 // fades while it loads, and a screen reader hears the count when it lands.
 function findPeople(query: string, { signal }: { signal: AbortSignal }) {
-  return new Promise<MentionOption[]>((resolve, reject) => {
+  return new Promise<FieldTriggerOption[]>((resolve, reject) => {
     const timer = setTimeout(
       () =>
         resolve(
@@ -34,11 +34,19 @@ export default function MentionInputAsyncExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="Comment"
         fullWidth
         placeholder="Type @ to search the team"
-        triggers={[{ char: "@", type: "person", avatars: true, items: findPeople }]}
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: findPeople,
+          },
+        ]}
         onMentionAdd={outcome} // @outcome
       />
     </div>

@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/okui/card";
 import { Icon } from "@/components/okui/icon";
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { ClockIcon } from "@/lib/okui/icons/clock";
 import { UserIcon } from "@/lib/okui/icons/user";
 
@@ -35,7 +35,8 @@ export default function MorphSelectPanelExample() {
     <Card className="w-full max-w-sm">
       <CardContent className="py-0">
         <Row name="Status">
-          <MorphSelect
+          <Select
+            morph
             label="Status"
             hideLabel
             fit
@@ -47,7 +48,8 @@ export default function MorphSelectPanelExample() {
           />
         </Row>
         <Row name="Assignee">
-          <MorphSelect
+          <Select
+            morph
             label="Assignee"
             hideLabel
             fit
@@ -59,7 +61,8 @@ export default function MorphSelectPanelExample() {
           />
         </Row>
         <Row name="Priority">
-          <MorphSelect
+          <Select
+            morph
             label="Priority"
             hideLabel
             fit

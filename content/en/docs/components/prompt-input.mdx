@@ -65,7 +65,7 @@ For writing at length, `submitOn="mod-enter"` makes Enter a new line and sends o
 
 ## Commands and files {/* #triggers */}
 
-Pass `triggers` to `PromptInputTextarea` and typing a trigger opens a list at the caret, as in [Trigger Menu](/docs/components/trigger-menu): `/` at the start of the text for commands, `@` anywhere for files or people. Each trigger is `{ char, items }`, with an optional `boundary`, `type` and `filter`, and `onSelect` is told which suggestion was chosen. While the list is open Enter and Tab choose from it and nothing is sent; once it closes, Enter sends as before. Escape closes it and keeps the text, and Control+Space opens it again.
+Pass `triggers` to `PromptInputTextarea` and typing a trigger opens a list at the caret, as on [Textarea](/docs/components/textarea#triggers): `/` at the start of the text for commands, `@` anywhere for files or people. Each trigger is `{ char, items }`, with an optional `boundary`, `type` and `filter`, and `onSelect` is told which suggestion was chosen. While the list is open Enter and Tab choose from it and nothing is sent; once it closes, Enter sends as before. Escape closes it and keeps the text, and Control+Space opens it again.
 
 <ComponentPreview name="prompt-input/triggers" />
 

@@ -1,16 +1,16 @@
 "use client";
 
+import { Button } from "@/components/okui/button";
 import * as React from "react";
 
-import { Button } from "@/components/okui/button";
 import {
-  MentionInput,
+  Textarea,
   createMentionController,
   createMentionMenuController,
-  type MentionOption,
-} from "@/components/okui/mention-input";
+  type FieldTriggerOption,
+} from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
   { value: "noor", label: "Noor Haddad", description: "Product" },
@@ -57,13 +57,21 @@ export default function MentionInputControllerExample() {
           Clear
         </Button>
       </div>
-      <MentionInput
+      <Textarea
         aria-label="Comment"
         controller={input}
         fullWidth
         menuController={menu}
         placeholder="Write a comment, @ to mention"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const zones = [
@@ -37,7 +37,8 @@ const zones = [
 export default function MorphSelectGroupsExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <MorphSelect
+    <Select
+      morph
       label="Time zone"
       name="timezone"
       items={zones}

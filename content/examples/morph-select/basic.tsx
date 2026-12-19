@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/okui/icon";
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { CheckCircleIcon } from "@/lib/okui/icons/check-circle";
 import { CircleIcon } from "@/lib/okui/icons/circle";
 import { CircleDashedIcon } from "@/lib/okui/icons/circle-dashed";
@@ -32,7 +32,8 @@ const status = [
 export default function MorphSelectBasicExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <MorphSelect
+    <Select
+      morph
       label="Status"
       items={status}
       defaultValue="progress"

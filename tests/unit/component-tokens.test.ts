@@ -27,7 +27,7 @@ const COMPONENTS = `
   avatar badge bar-chart beam breadcrumb button calendar card carousel chart checkbox
   choropleth-chart citation code collapsible color-picker command confirm-button confirmation
   context countdown data-grid data-table date-input date-picker dialog diff-review doubt-button
-  drawer editable-table empty-state expanding-search field file-dropzone float funnel-chart
+  drawer editable-table empty-state expanding-search field field-triggers file-dropzone float funnel-chart
   gantt-chart gauge-chart heatmap-chart hold-button icon image-cropper inline-edit input kbd
   label line-chart loader markdown marker marquee matrix-chart mention-input menu message meter
   model-picker morph-select number-input pagination password-input phone-input pie-chart plan

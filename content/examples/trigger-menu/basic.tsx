@@ -1,6 +1,6 @@
 "use client";
 
-import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -17,12 +17,13 @@ export default function TriggerMenuBasicExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <TriggerMenu
+      <Textarea
+        aria-label="Message"
+        fullWidth
+        placeholder="Type @ to mention someone"
         triggers={[{ char: "@", items: people }]}
         onSelect={outcome} // @outcome
-      >
-        <TriggerMenuInput aria-label="Message" fullWidth placeholder="Type @ to mention someone" />
-      </TriggerMenu>
+      />
     </div>
   );
 }

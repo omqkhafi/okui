@@ -1,9 +1,9 @@
 "use client";
 
+import { Label } from "@/components/okui/label";
 import * as React from "react";
 
-import { Label } from "@/components/okui/label";
-import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -25,7 +25,10 @@ export default function TriggerMenuControlledExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor="trigger-menu-controlled">Message</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-controlled"
+        fullWidth
+        placeholder="Type @, press Escape, then Control+J"
         triggers={[{ char: "@", items: people }]}
         open={open}
         onOpenChange={(next, details) => {
@@ -34,14 +37,8 @@ export default function TriggerMenuControlledExample() {
           outcome({ open: next, reason: details.reason }); // @outcome
         }}
         onQueryChange={setQuery}
-        shortcut="ctrl+j"
-      >
-        <TriggerMenuInput
-          id="trigger-menu-controlled"
-          fullWidth
-          placeholder="Type @, press Escape, then Control+J"
-        />
-      </TriggerMenu>
+        triggerShortcut="ctrl+j"
+      />
       <p className="text-sm text-muted-foreground">{open ? "Open" : "Closed"}</p>
       <p className="text-sm text-muted-foreground">
         “{query}” · {reason}

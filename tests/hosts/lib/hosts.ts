@@ -131,7 +131,6 @@ export const ITEMS = [
   "file-dropzone",
   "signature-pad",
   "select",
-  "morph-select",
   "tag-input",
   "inline-edit",
   "rich-text-editor",
@@ -152,7 +151,6 @@ export const ITEMS = [
   "command",
   "expanding-search",
   "trigger-menu",
-  "mention-input",
   "alert",
   "empty-state",
   "kbd",
@@ -398,12 +396,10 @@ import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, 
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
 import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
 import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
-import { MentionInput } from "${h.alias}components/okui/mention-input";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
 import { UndoToaster, undoToast } from "${h.alias}components/okui/undo-toast";
 import { EmptyState } from "${h.alias}components/okui/empty-state";
-import { MorphSelect } from "${h.alias}components/okui/morph-select";
 import { TagInput } from "${h.alias}components/okui/tag-input";
 import { ScrubInput } from "${h.alias}components/okui/scrub-input";
 import { InlineEdit } from "${h.alias}components/okui/inline-edit";
@@ -415,6 +411,7 @@ import { Resizable, ResizableHandle, ResizablePanel } from "${h.alias}components
 import { ImageCropper } from "${h.alias}components/okui/image-cropper";
 import { FileDropzone } from "${h.alias}components/okui/file-dropzone";
 import { SignaturePad } from "${h.alias}components/okui/signature-pad";
+import { Select } from "${h.alias}components/okui/select";
 import { Textarea } from "${h.alias}components/okui/textarea";
 import { Toggle, ToggleGroup, ToggleGroupItem } from "${h.alias}components/okui/toggle";
 import { ConfirmButton } from "${h.alias}components/okui/confirm-button";
@@ -622,7 +619,7 @@ function Probe() {
       <TriggerMenu triggers={[{ char: "@", items: ["Aisha", "Omar"] }]}>
         <TriggerMenuInput aria-label="Message" />
       </TriggerMenu>
-      <MentionInput aria-label="Comment" name="comment" triggers={[{ char: "@", type: "person", items: [{ value: "a", label: "Aisha" }] }]} />
+      <Textarea aria-label="Comment" name="comment" triggers={[{ char: "@", insert: "token", type: "person", items: [{ value: "a", label: "Aisha" }] }]} />
       <Drawer side="end">
         <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
         <DrawerContent showClose>
@@ -650,7 +647,7 @@ function Probe() {
       <Button onClick={() => undoToast.push({ key: "row", item: null })}>Delete row</Button>
       <UndoToaster position="bottom-start" />
       <EmptyState preset="no-results" size="sm" variant="dashed" />
-      <MorphSelect label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
+      <Select morph label="Status" items={[{ value: "todo", label: "Todo" }, { value: "done", label: "Done" }]} defaultValue="todo" name="status" />
       <TagInput aria-label="Tags" defaultValue={["a", "b"]} suggestions={["alpha", "beta"]} name="tags" />
       <ScrubInput label="W" aria-label="Width" defaultValue={24} min={0} max={100} unit="px" name="width" />
       <InlineEdit label="Name" defaultValue="Atlas" onSave={() => {}} />

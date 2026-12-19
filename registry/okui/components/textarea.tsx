@@ -26,13 +26,38 @@
 "use client";
 
 import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea";
+import { createTokenInputController, toLabel } from "@ui-sdk/react/token-input";
+import { createTriggerMenuController } from "@ui-sdk/react/trigger-menu";
 import * as React from "react";
 
+import type {
+  FieldTrigger,
+  FieldTriggerLoader,
+  FieldTriggerOption,
+  FieldTriggerProps,
+  TriggerMenuData,
+} from "@/components/okui/field-triggers";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { controlSize, FIELD_BOX, fieldFocus, type ControlSize } from "@/lib/okui/control";
+import {
+  fromMentionValue,
+  parseMentions,
+  serializeMentions,
+  toMentionValue,
+  type Mention,
+  type MentionValue,
+} from "@/lib/okui/mentions";
 import { warnWhenUnnamed } from "@/lib/okui/warn";
 import { cn } from "@/lib/utils";
+
+// The list and the token editor load when a field first has `triggers`, so a plain Textarea
+// carries none of that.
+const TriggeredTextarea = React.lazy(() =>
+  import("@/components/okui/field-triggers").then((module) => ({
+    default: module.TriggeredTextarea,
+  })),
+);
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 
@@ -64,24 +89,43 @@ const SIZE: Record<Size, string> = {
   "2xl": "min-h-[calc(var(--ok-textarea-min)*1.75)] py-2.5",
 };
 
-type TextareaProps = Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
-  className?: string;
-  /** Fills the width of its container. Left out, it is `20rem` wide. */
-  fullWidth?: boolean;
-  /** The height: the minimum grows with the size, from `xs` to `2xl`. Default `"default"`. */
-  size?: Size;
-  /** The look: `soft` (default), a fill with no edge, or `bare`, no box at all. */
-  variant?: FieldVariant;
-  /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
-  focusRing?: boolean;
-  /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
-   * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
-  focusLine?: boolean;
-  /** Keeps the text reading left to right and at the left, whatever the language of the page or of
-   * what is typed. For code, JSON or a list of links. Off by default: the direction follows what is
-   * typed. An explicit `dir` wins. */
-  alwaysLeft?: boolean;
-};
+type TextareaProps = Omit<
+  React.ComponentProps<typeof TextareaPrimitive>,
+  "className" | "controller" | "onSelect" | "onSubmit"
+> &
+  Omit<
+    FieldTriggerProps,
+    | "value"
+    | "defaultValue"
+    | "onValueChange"
+    | "onSubmit"
+    | "variant"
+    | "focusRing"
+    | "focusLine"
+    | "size"
+    | "fullWidth"
+  > & {
+    className?: string;
+    /** Fills the width of its container. Left out, it is `20rem` wide. */
+    fullWidth?: boolean;
+    /** The height: the minimum grows with the size, from `xs` to `2xl`. Default `"default"`. */
+    size?: Size;
+    /** The look: `soft` (default), a fill with no edge, or `bare`, no box at all. */
+    variant?: FieldVariant;
+    /** Shows the soft focus halo. Off by default for every variant, as on an `Input`. */
+    focusRing?: boolean;
+    /** A `bare` field only: a thin line under the text while it has the keyboard focus, in the mark
+     * color. Without it a bare field shows nothing but the caret. Means nothing on `soft`. */
+    focusLine?: boolean;
+    /** Keeps the text reading left to right and at the left, whatever the language of the page or of
+     * what is typed. For code, JSON or a list of links. Off by default: the direction follows what is
+     * typed. An explicit `dir` wins. */
+    alwaysLeft?: boolean;
+    /** Called by the shortcut with the text. Token triggers receive the mentions instead. */
+    onSubmit?:
+      | NonNullable<React.ComponentProps<typeof TextareaPrimitive>["onSubmit"]>
+      | ((value: MentionValue) => void);
+  };
 
 // Grows with its text from a minimum to a maximum, both from tokens, then scrolls. Free text, so
 // its direction follows what is typed. There is no counter: a counter is a line of text in the
@@ -97,11 +141,120 @@ function Textarea({
   alwaysLeft = false,
   dir = alwaysLeft ? "ltr" : "auto",
   ref,
+  triggers,
+  onSelect,
+  autoHighlight,
+  loop,
+  triggerShortcut,
+  dismissible,
+  onDismissAttempt,
+  open,
+  onOpenChange,
+  onOpenChangeComplete,
+  onQueryChange,
+  controller,
+  onSubmit,
+  pendingAnnouncement,
+  side,
+  align,
+  sideOffset,
+  alignOffset,
+  collisionPadding,
+  anchor,
+  keepMounted,
+  empty,
+  mentions,
+  defaultMentions,
+  onMentionsChange,
+  onMentionAdd,
+  maxMentions,
+  allowDuplicates,
+  removable,
+  tokenDeletion,
+  codec,
+  copy,
+  menuController,
+  minRows,
+  maxRows,
   ...props
 }: TextareaProps) {
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const composed = useComposedRefs(ref, warnWhenUnnamed);
   const { px, text } = controlSize(STEP[size]);
+  if (triggers && triggers.length > 0) {
+    return (
+      <React.Suspense
+        fallback={
+          <TextareaPrimitive
+            dir={dir}
+            ref={composed}
+            data-variant={variant}
+            autoResize={autoResize}
+            className={cn(
+              FIELD_BOX[variant],
+              "block min-w-0 overflow-y-auto placeholder:text-muted-foreground",
+              fullWidth ? "w-full" : "w-80",
+              text,
+              SIZE[size],
+              variant === "soft" && px,
+              fieldFocus("self", variant, { focusRing, focusLine }),
+              className,
+            )}
+            aria-label={props["aria-label"]}
+            placeholder={props.placeholder}
+          />
+        }
+      >
+        <TriggeredTextarea
+          {...props}
+          ref={composed}
+          dir={dir}
+          triggers={triggers}
+          onSelect={onSelect}
+          autoHighlight={autoHighlight}
+          loop={loop}
+          triggerShortcut={triggerShortcut}
+          dismissible={dismissible}
+          onDismissAttempt={onDismissAttempt}
+          open={open}
+          onOpenChange={onOpenChange}
+          onOpenChangeComplete={onOpenChangeComplete}
+          onQueryChange={onQueryChange}
+          controller={controller}
+          onSubmit={onSubmit}
+          pendingAnnouncement={pendingAnnouncement}
+          side={side}
+          align={align}
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+          collisionPadding={collisionPadding}
+          anchor={anchor}
+          keepMounted={keepMounted}
+          empty={empty}
+          mentions={mentions}
+          defaultMentions={defaultMentions}
+          onMentionsChange={onMentionsChange}
+          onMentionAdd={onMentionAdd}
+          maxMentions={maxMentions}
+          allowDuplicates={allowDuplicates}
+          removable={removable}
+          tokenDeletion={tokenDeletion}
+          codec={codec}
+          copy={copy}
+          menuController={menuController}
+          minRows={minRows}
+          maxRows={maxRows}
+          fullWidth={fullWidth}
+          size={size}
+          variant={variant}
+          focusRing={focusRing}
+          focusLine={focusLine}
+          alwaysLeft={alwaysLeft}
+          className={className}
+        />
+      </React.Suspense>
+    );
+  }
   return (
     <TextareaPrimitive
       ref={composed}
@@ -123,10 +276,29 @@ function Textarea({
         dir === "auto" && "not-data-filled:[direction:inherit]",
         className,
       )}
+      onSubmit={onSubmit as React.ComponentProps<typeof TextareaPrimitive>["onSubmit"] | undefined}
       {...props}
     />
   );
 }
 
-export { Textarea };
-export type { TextareaProps };
+export {
+  Textarea,
+  createTokenInputController as createMentionController,
+  createTriggerMenuController,
+  createTriggerMenuController as createMentionMenuController,
+  fromMentionValue,
+  parseMentions,
+  serializeMentions,
+  toLabel as mentionLabel,
+  toMentionValue,
+};
+export type {
+  FieldTrigger,
+  FieldTriggerLoader,
+  FieldTriggerOption,
+  Mention,
+  MentionValue,
+  TextareaProps,
+  TriggerMenuData,
+};

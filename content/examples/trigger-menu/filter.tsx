@@ -1,10 +1,10 @@
 "use client";
 
-import * as React from "react";
-
 import { Label } from "@/components/okui/label";
 import { Select, SelectTrigger } from "@/components/okui/select";
-import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import * as React from "react";
+
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -37,17 +37,14 @@ export default function TriggerMenuFilterExample() {
       </Select>
       <div className="flex flex-col gap-2">
         <Label htmlFor="trigger-menu-filter">Message</Label>
-        <TriggerMenu
+        <Textarea
+          id="trigger-menu-filter"
+          fullWidth
+          placeholder="Type @ine to find Inès"
           key={mode}
           triggers={[trigger]}
           onSelect={outcome} // @outcome
-        >
-          <TriggerMenuInput
-            id="trigger-menu-filter"
-            fullWidth
-            placeholder="Type @ine to find Inès"
-          />
-        </TriggerMenu>
+        />
       </div>
     </div>
   );

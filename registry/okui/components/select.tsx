@@ -62,6 +62,7 @@ import * as React from "react";
 import { buttonVariants } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
 import { Loader } from "@/components/okui/loader";
+import type { MorphSelectProps } from "@/components/okui/morph-select";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { useMessages } from "@/hooks/okui/use-messages";
 import {
@@ -87,6 +88,14 @@ import { CloseIcon } from "@/lib/okui/icons/close";
 import { MinusIcon } from "@/lib/okui/icons/minus";
 import { SearchIcon } from "@/lib/okui/icons/search";
 import { cn } from "@/lib/utils";
+
+// The morph, its motion and the search helper load when a Select first has `morph`, so a plain
+// Select carries none of that.
+const MorphSelect = React.lazy(() =>
+  import("@/components/okui/morph-select").then((module) => ({
+    default: module.MorphSelect,
+  })),
+);
 
 // The root takes a different value type for one value and for several; what is left of the props
 // after the extras are taken out has lost which, so they go on loosely.
@@ -305,36 +314,81 @@ type SelectProps<T = string, Multiple extends boolean | undefined = false> = Sel
   maxSelected?: number;
   /** Combobox with `multiple`: chips that do not fit on one line collapse into a count. */
   collapseChips?: boolean;
+  /**
+   * The trigger grows into the list instead of opening it beside the field. One value from a known
+   * list, given as `items` in the morph format: an option, a group `{ label, options }` or a
+   * separator. `label` names the field.
+   */
+  morph?: boolean;
+  /** Morph: the visible label, and the name of the trigger and of the list. */
+  label?: string;
+  /** Morph: keeps the label for assistive technology only. */
+  hideLabel?: boolean;
+  /** Morph: a search field in the header. `"auto"` turns it on above eight options. */
+  searchable?: boolean | "auto";
+  /** Morph: the search field's placeholder and name. */
+  searchPlaceholder?: string;
+  /** Morph: the width of the open surface in pixels. */
+  panelWidth?: number;
+  /** Morph: the tallest the list gets before it scrolls, in pixels. */
+  maxListHeight?: number;
+  /** Morph: which edge of the trigger stays put while the surface grows. */
+  align?: "start" | "end";
+  /** Morph: the trigger is as wide as its label, like a pill. */
+  fit?: boolean;
+  /** Morph: on the trigger's box. */
+  className?: string;
+  /** Morph: what the list says when the search finds nothing. */
+  emptyLabel?: React.ReactNode;
 };
 
 /**
  * Picks one value, or several with `multiple`, from a list in a popup. The options come from
  * `items`, or from the `SelectItem` parts in `SelectContent`. It opens below the field, or as a
  * sheet from the bottom of a small touch screen. Put a `SelectTrigger` and a `SelectContent` in it.
+ * With `morph`, the trigger grows into the list instead.
  */
-function Select<T = string, Multiple extends boolean | undefined = false>({
-  size = "default",
-  fullWidth = false,
-  invalid = false,
-  success = false,
-  loading = false,
-  clearable = false,
-  variant: ownVariant,
-  focusRing: ownRing,
-  focusLine = false,
-  combobox = false,
-  collapseChips = false,
-  placeholder,
-  presentation = "auto",
-  announcement,
-  items,
-  disabled = false,
-  readOnly = false,
-  children,
-  onOpenChange,
-  onValueChange,
-  ...options
-}: SelectProps<T, Multiple>) {
+function Select(props: MorphSelectProps & { morph: true }): React.ReactElement;
+function Select<T = string, Multiple extends boolean | undefined = false>(
+  props: SelectProps<T, Multiple>,
+): React.ReactElement;
+function Select<T = string, Multiple extends boolean | undefined = false>(
+  props: SelectProps<T, Multiple> | (MorphSelectProps & { morph: true }),
+) {
+  const {
+    size = "default",
+    fullWidth = false,
+    invalid = false,
+    success = false,
+    loading = false,
+    clearable = false,
+    variant: ownVariant,
+    focusRing: ownRing,
+    focusLine = false,
+    combobox = false,
+    collapseChips = false,
+    morph = false,
+    label,
+    hideLabel,
+    searchable,
+    searchPlaceholder,
+    panelWidth,
+    maxListHeight,
+    align,
+    fit,
+    className,
+    emptyLabel,
+    placeholder,
+    presentation = "auto",
+    announcement,
+    items,
+    disabled = false,
+    readOnly = false,
+    children,
+    onOpenChange,
+    onValueChange,
+    ...options
+  } = props as SelectProps<T, Multiple>;
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const messages = useMessages();
   const [shell, setShell] = React.useState<HTMLElement | null>(null);
@@ -397,6 +451,43 @@ function Select<T = string, Multiple extends boolean | undefined = false>({
   const handleValueChange = useSelectFeedback(
     onValueChange as ((...args: unknown[]) => unknown) | undefined,
   );
+  if (morph) {
+    return (
+      <React.Suspense fallback={null}>
+        <MorphSelect
+          label={label ?? ""}
+          hideLabel={hideLabel}
+          items={(items ?? []) as MorphSelectProps["items"]}
+          value={options.value as MorphSelectProps["value"]}
+          defaultValue={options.defaultValue as MorphSelectProps["defaultValue"]}
+          onValueChange={onValueChange as MorphSelectProps["onValueChange"]}
+          open={options.open as boolean | undefined}
+          defaultOpen={options.defaultOpen as boolean | undefined}
+          onOpenChange={onOpenChange as MorphSelectProps["onOpenChange"]}
+          placeholder={placeholder}
+          searchable={searchable}
+          searchPlaceholder={searchPlaceholder}
+          panelWidth={panelWidth}
+          maxListHeight={maxListHeight}
+          align={align}
+          name={options.name as string | undefined}
+          required={options.required as boolean | undefined}
+          disabled={disabled}
+          readOnly={readOnly}
+          invalid={invalid}
+          loading={loading}
+          size={size}
+          variant={ownVariant}
+          focusRing={ownRing}
+          focusLine={focusLine}
+          fullWidth={fullWidth}
+          fit={fit}
+          className={className}
+          emptyLabel={emptyLabel}
+        />
+      </React.Suspense>
+    );
+  }
   const rest = {
     ...options,
     onOpenChange: handleOpenChange,
