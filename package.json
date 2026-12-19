@@ -70,7 +70,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/d3-array": "3.2.2",
     "@types/d3-geo": "3.1.1",
     "@types/d3-sankey": "0.12.5",
@@ -89,5 +89,5 @@
     "typescript": "^7.0.2",
     "world-atlas": "2.0.2"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.5.0"
 }
