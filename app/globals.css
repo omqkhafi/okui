@@ -400,6 +400,16 @@
     display: flex;
     align-items: center;
   }
+  /* The settings button shows its name at rest. On a phone that word does not fit next to the logo
+     and the menu (the header ran 47px past the window), and a finger has no hover to read a name
+     with, so no label opens there; the names stay on the buttons for a screen reader. The Toolbar's
+     own classes are in a later layer, hence the importance. */
+  @media (max-width: 32rem) {
+    .site-tools [data-slot="toolbar-label"] {
+      grid-template-columns: 0fr !important;
+      opacity: 0 !important;
+    }
+  }
   .site-main {
     min-block-size: calc(100dvh - var(--header-h) - 12rem);
     outline: none;

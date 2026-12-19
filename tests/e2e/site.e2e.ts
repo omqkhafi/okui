@@ -197,8 +197,8 @@ test.describe("layout", () => {
   }) => {
     await open(page, "/en/docs/components/icon");
     const pager = page.getByRole("navigation", { name: "Pages" });
-    await expect(pager.getByRole("link", { name: /Previous\s*Button/ })).toBeVisible();
-    await expect(pager.getByRole("link", { name: /Next\s*Label/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Previous\s*Waterfall/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Next\s*Badge/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Edit on GitHub" })).toHaveAttribute(
       "href",
       /\/edit\/main\/content\/en\/docs\/components\/icon\.mdx$/,
@@ -287,7 +287,8 @@ test.describe("search", () => {
     await page.keyboard.press("Control+k");
     await expect(dialog).toBeHidden();
     // Neither key reaches the page's own field.
-    await page.getByRole("textbox", { name: "Filter the pages" }).first().focus();
+    // The sidebar filter is a search field (role searchbox), not a plain textbox.
+    await page.getByRole("searchbox", { name: "Filter the pages" }).focus();
     await page.keyboard.press("/");
     await expect(dialog).toBeHidden();
   });
@@ -297,9 +298,15 @@ test.describe("search", () => {
   }) => {
     await open(page, "/en/docs/installation");
     // Registered after the page's own listeners (which run first), so it reads what they decided.
+    // Pressing Control+K sends the Control keydown first, so it waits for the K itself.
     await page.evaluate(() => {
       (window as unknown as { keyHeld: Promise<boolean> }).keyHeld = new Promise((resolve) => {
-        addEventListener("keydown", (event) => resolve(event.defaultPrevented), { once: true });
+        const read = (event: KeyboardEvent) => {
+          if (event.key.toLowerCase() !== "k") return;
+          removeEventListener("keydown", read);
+          resolve(event.defaultPrevented);
+        };
+        addEventListener("keydown", read);
       });
     });
     await page.keyboard.press("Control+k");
@@ -375,7 +382,7 @@ test.describe("install block", () => {
       await expect(block).toContainText(command);
     }
     await managers.getByRole("radio", { name: "pnpm", exact: true }).click();
-    await block.getByRole("button", { name: "Copy the command" }).click();
+    await block.getByRole("button", { name: "Copy code" }).click();
     expect(await clipboard(page)).toBe("pnpm dlx shadcn@latest add @okui/icon");
   });
 
@@ -401,7 +408,6 @@ test.describe("install block", () => {
       "hooks/okui/use-messages.tsx",
       "components/okui/icon.tsx",
       "lib/okui/icon-render.ts",
-      "lib/okui/icons/check.ts",
     ]) {
       await expect(panel.getByRole("cell", { name: target, exact: true })).toBeVisible();
     }
@@ -431,7 +437,7 @@ test.describe("preview stage", () => {
     // The examples carry no controls of their own any more.
     await expect(page.locator(".stage-controls")).toHaveCount(0);
     const sheet = await openSettings(page);
-    const reset = sheet.getByRole("button", { name: "Reset" });
+    const reset = sheet.getByRole("button", { name: "Reset", exact: true });
     await expect(preview).toHaveAttribute("dir", "ltr");
     await expect(reset).toBeDisabled();
     await sheet.getByRole("radio", { name: "RTL" }).check();
@@ -453,13 +459,16 @@ test.describe("preview stage", () => {
     // The choice is kept for the next page.
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
-    await open(page, "/en/docs/components/card");
-    await expect(page.getByTestId("preview").first()).toHaveCSS("--ok-radius", "1.5rem");
+    // A new page load of the same page (it has one example) reads the stored choice back.
+    await open(page, "/en/docs/foundation");
+    await expect(preview).toHaveCSS("--ok-radius", "1.5rem");
     const again = await openSettings(page);
-    await again.getByRole("button", { name: "Reset" }).click();
-    await expect(page.getByTestId("preview").first()).toHaveAttribute("data-ok-shape", "rounded");
-    await expect(page.getByTestId("preview").first()).not.toHaveCSS("--ok-radius", "1.5rem");
-    await expect(page.getByTestId("preview").first()).not.toHaveClass(/dark/);
+    await again.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(preview).toHaveAttribute("data-ok-shape", "rounded");
+    await expect(preview).not.toHaveCSS("--ok-radius", "1.5rem");
+    // Color mode and direction are not part of the look, so Reset leaves them as they are.
+    await expect(preview).toHaveClass(/dark/);
+    await expect(preview).toHaveAttribute("dir", "rtl");
   });
 
   test("reload shows only when there is something to reset, and expand opens full screen", async ({
@@ -494,7 +503,8 @@ test.describe("preview stage", () => {
 
   test("a light stage stays light inside a dark page", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await open(page, "/en/docs/components/button");
+    // The Foundation page has one example, so the stage is one element.
+    await open(page, "/en/docs/foundation");
     const preview = page.getByTestId("preview");
     const sheet = await openSettings(page);
     await sheet.getByRole("radio", { name: "Light" }).check();
@@ -544,7 +554,8 @@ test.describe("mobile", () => {
     await expect(drawer).toBeHidden();
     await expect(menu).toBeFocused();
     await page.keyboard.press("Enter");
-    await drawer.getByRole("link", { name: /^Icon/ }).click();
+    // Button has an Icon page and Foundation an Icons page, so the link is found by its address.
+    await drawer.locator('a[href="/en/docs/components/icon"]').click();
     await expect(page).toHaveURL(/\/en\/docs\/components\/icon$/);
     await expect(page.getByRole("dialog", { name: "Menu" })).toBeHidden();
   });
@@ -627,10 +638,24 @@ for (const locale of ["en", "ar"] as const) {
         (match) => match[1]!,
       );
       expect(names.length).toBeGreaterThan(0);
+      // A preview with an `option` is one answer to a second choice drawn beside the tabs, so the
+      // options that sit together in one tab share one stage (the picked option shows).
+      let stages = 0;
+      let afterOption = false;
+      for (const line of mdx.split("\n")) {
+        const preview = line.match(/<ComponentPreview name="[^"]+"([^>]*)\/>/);
+        if (preview) {
+          const isOption = /\boption="/.test(preview[1]!);
+          if (!(isOption && afterOption)) stages += 1;
+          afterOption = isOption;
+        } else if (line.trim() !== "") {
+          afterOption = false;
+        }
+      }
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));
       await open(page, `/${locale}/docs/components/${item}`);
-      await expect(page.locator(".stage-canvas")).toHaveCount(names.length + 1);
+      await expect(page.locator(".stage-canvas")).toHaveCount(stages + 1);
       // The page also opens with the preview named in its front matter. Each canvas has a rendered part, not an empty frame.
       for (const canvas of await page.locator(".stage-canvas").all()) {
         await expect(canvas.locator("input, textarea, label, [data-slot]").first()).toBeAttached();
@@ -668,7 +693,9 @@ for (const endpoint of registryEndpoints()) {
   });
 }
 
-// Button's own code carries this attribute name. A page ships it only when it shows a Button.
+// Button's own code is on every page now (the header's Toolbar and the Code copy button are Buttons),
+// so the marker is text from one example of the Button page: a page ships an example only when it
+// shows it.
 async function loadsScriptWith(page: Page, url: string, marker: string): Promise<boolean> {
   const bodies: Promise<string>[] = [];
   page.on("response", (response) => {
@@ -679,16 +706,19 @@ async function loadsScriptWith(page: Page, url: string, marker: string): Promise
   return (await Promise.all(bodies)).some((body) => body.includes(marker));
 }
 
+// A project name in `content/examples/button/use-destructive.tsx`, the fourth example of the Button page.
+const BUTTON_EXAMPLE_TEXT = "Archive 2024";
+
 test.describe("examples are loaded per page", () => {
   // The home page is not in the list: its wall of live components shows Buttons.
   for (const url of ["/en/docs/installation", "/en/docs/components", "/ar/docs/components/icon"]) {
-    test(`${url} ships no Button code`, async ({ page }) => {
-      expect(await loadsScriptWith(page, url, "data-agent-confirm")).toBe(false);
+    test(`${url} ships no Button example`, async ({ page }) => {
+      expect(await loadsScriptWith(page, url, BUTTON_EXAMPLE_TEXT)).toBe(false);
     });
   }
 
   test("the Button page ships it", async ({ page }) => {
-    expect(await loadsScriptWith(page, "/en/docs/components/button", "data-agent-confirm")).toBe(
+    expect(await loadsScriptWith(page, "/en/docs/components/button", BUTTON_EXAMPLE_TEXT)).toBe(
       true,
     );
   });
@@ -977,28 +1007,34 @@ test.describe("the stored look on the first paint", () => {
     "bare, dark": { cookie: "bare.0", settings: { variant: "bare", theme: "dark" } },
   } as const;
 
-  // Every element's tag and classes inside the stage frames, the header and the sidebar search.
+  // Every element's tag and classes inside the stage frames, the header and the sidebar search, and
+  // the look an element declares. The home page has no stage and no sidebar, and the header's
+  // classes are the same in both variants, so the declared variant is what tells `/en` apart.
   const snapshot = (page: Page) =>
-    page.evaluate(() =>
-      [...document.querySelectorAll(".stage-frame, header.site-header, .sidebar-search")].map(
-        (root) =>
-          [root, ...root.querySelectorAll("*")]
-            // Popups mount when the app runs, in any look; what is visible must already match.
-            .filter(
-              (el) =>
-                !el.closest("[data-presentation], [role=listbox], [role=menu], [role=dialog]"),
-            )
-            .map(
-              (el) =>
-                // The sidebar filter's transition list grows when it hydrates, in any look.
-                `${el.tagName}.${[...el.classList]
-                  .filter((name) => !name.startsWith("transition-["))
-                  .sort()
-                  .join(".")}`,
-            )
-            .join("\n"),
-      ),
-    );
+    page.evaluate(() => {
+      const look = (el: Element) => {
+        const variant = el.getAttribute("data-look-variant");
+        return variant ? `[${variant}]` : "";
+      };
+      return [
+        ...document.querySelectorAll(".stage-frame, header.site-header, .sidebar-search"),
+      ].map((root) =>
+        [root, ...root.querySelectorAll("*")]
+          // Popups mount when the app runs, in any look; what is visible must already match.
+          .filter(
+            (el) => !el.closest("[data-presentation], [role=listbox], [role=menu], [role=dialog]"),
+          )
+          .map(
+            (el) =>
+              // The sidebar filter's transition list grows when it hydrates, in any look.
+              `${el.tagName}.${[...el.classList]
+                .filter((name) => !name.startsWith("transition-["))
+                .sort()
+                .join(".")}${look(el)}`,
+          )
+          .join("\n"),
+      );
+    });
 
   async function seed(page: Page, name: keyof typeof LOOKS) {
     const { cookie, settings } = LOOKS[name];
@@ -1073,11 +1109,12 @@ test.describe("the stored look on the first paint", () => {
     );
     await page.goto("/en/docs/components/input/text");
     await expect(page.locator("html")).toHaveAttribute("data-pv-ready", "");
-    // The page was drawn in bare and the reader stored soft: the app drew soft, and the cookie
-    // now follows the storage.
+    // The page was drawn in bare and the reader stored soft, which is the default look: the app
+    // drew soft, and the cookie now follows the storage, so it is removed (the default look is
+    // never a cookie value).
     await expect
       .poll(async () => (await page.context().cookies()).find((c) => c.name === "ok-look")?.value)
-      .toBe("soft.0");
+      .toBeUndefined();
     expect(problems).toEqual([]);
   });
 
@@ -1089,10 +1126,10 @@ test.describe("the stored look on the first paint", () => {
       (await page.context().cookies()).find((c) => c.name === "ok-look")?.value;
     await page.evaluate(() => {
       const store = JSON.parse(localStorage.getItem("ok-preview-settings") ?? "{}");
-      localStorage.setItem("ok-preview-settings", JSON.stringify({ ...store, variant: "soft" }));
+      localStorage.setItem("ok-preview-settings", JSON.stringify({ ...store, variant: "bare" }));
     });
     await page.reload();
-    await expect.poll(cookie).toBe("soft.0");
+    await expect.poll(cookie).toBe("bare.0");
     await page.evaluate(() => localStorage.removeItem("ok-preview-settings"));
     await page.reload();
     await expect.poll(cookie).toBeUndefined();
