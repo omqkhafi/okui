@@ -553,10 +553,12 @@ test.describe("textarea", () => {
       await fixtures(page, dir, "light");
       const area = page.getByTestId("grow");
       expect(await area.getAttribute("dir")).toBe("auto");
+      // The used direction, not :dir(), which Firefox does not update for dir=auto.
+      const direction = (el: HTMLElement) => getComputedStyle(el).direction;
       await area.fill("مرحبا");
-      expect(await area.evaluate((el) => el.matches(":dir(rtl)"))).toBe(true);
+      await expect.poll(() => area.evaluate(direction)).toBe("rtl");
       await area.fill("hello");
-      expect(await area.evaluate((el) => el.matches(":dir(ltr)"))).toBe(true);
+      await expect.poll(() => area.evaluate(direction)).toBe("ltr");
 
       const fixed = page.getByTestId("fixed");
       const before = await height(fixed);

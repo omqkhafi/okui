@@ -200,8 +200,8 @@ test.describe("layout", () => {
     await open(page, "/en/docs/foundation");
     const cards = page.locator("article ul.related-cards a.related-card");
     // The unit test in site.test.ts holds the hub to the page list; this is the count it has now
-    // (the page's own text says twelve).
-    await expect(cards).toHaveCount(12);
+    // (the page's own text says nine).
+    await expect(cards).toHaveCount(9);
     await cards.filter({ hasText: "Shape" }).first().click();
     await expect(page).toHaveURL(/\/en\/docs\/foundation\/shape$/);
   });
@@ -211,8 +211,8 @@ test.describe("layout", () => {
   }) => {
     await open(page, "/en/docs/components/icon");
     const pager = page.getByRole("navigation", { name: "Pages" });
-    await expect(pager.getByRole("link", { name: /Previous\s*Waterfall/ })).toBeVisible();
-    await expect(pager.getByRole("link", { name: /Next\s*Badge/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Previous\s*Avatar/ })).toBeVisible();
+    await expect(pager.getByRole("link", { name: /Next\s*Code/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "Edit on GitHub" })).toHaveAttribute(
       "href",
       /\/edit\/main\/content\/en\/docs\/components\/icon\.mdx$/,
@@ -1043,8 +1043,12 @@ test.describe("the stored look on the first paint", () => {
       ].map((root) =>
         [root, ...root.querySelectorAll("*")]
           // Popups mount when the app runs, in any look; what is visible must already match.
+          // A clear button is absent until the client sees that the field has text.
           .filter(
-            (el) => !el.closest("[data-presentation], [role=listbox], [role=menu], [role=dialog]"),
+            (el) =>
+              !el.closest(
+                "[data-presentation], [role=listbox], [role=menu], [role=dialog], [data-slot=input-clear]",
+              ),
           )
           .map(
             (el) =>

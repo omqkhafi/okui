@@ -1748,9 +1748,9 @@
 
 /* Every language written in Arabic script gets the Arabic line height, not only "ar": Persian, Urdu and
    the rest carry the same tall letters. The same list picks Estedad AR in font-estedad.css.
-   The leading is offered as `--ok-leading-run`, so `ok-step-*` reads it and a `leading-*` class still
-   wins through `--tw-leading`. The line height itself is set in `@layer components` below, so a heading
-   rule can keep its own. */
+   The leading is set here, in the utility, so it wins over `text-xs` and the other size utilities.
+   `--ok-leading-run` is the same value for `ok-step-*`. A `leading-*` class still wins through
+   `--tw-leading`, and a heading rule outside the utilities layer keeps its own line height. */
 @utility ok-text {
   &:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb)):not(
       .ok-figures
@@ -1767,19 +1767,6 @@
   &:lang(ug):not(.ok-figures),
   &:lang(ckb):not(.ok-figures) {
     --ok-leading-run: var(--ok-step-leading-ar);
-  }
-}
-
-/* The default Arabic line height: above the base layer, below a heading or a lead that sets its own,
-   and below every `leading-*` utility. One selector per language, so the list stays a set of classes. */
-@layer components {
-  .ok-text:where(:lang(ar)):where(:not(.ok-figures)),
-  .ok-text:where(:lang(fa)):where(:not(.ok-figures)),
-  .ok-text:where(:lang(ur)):where(:not(.ok-figures)),
-  .ok-text:where(:lang(ps)):where(:not(.ok-figures)),
-  .ok-text:where(:lang(sd)):where(:not(.ok-figures)),
-  .ok-text:where(:lang(ug)):where(:not(.ok-figures)),
-  .ok-text:where(:lang(ckb)):where(:not(.ok-figures)) {
     line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-step-leading-ar)));
   }
 }

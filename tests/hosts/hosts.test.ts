@@ -474,6 +474,7 @@ for (const def of selected(HOSTS)) {
       for (const file of [
         "components/okui/label.tsx",
         "components/okui/input.tsx",
+        "components/okui/input-control.tsx",
         "components/okui/textarea.tsx",
         "lib/okui/digits.ts",
         "lib/okui/control.ts",
@@ -486,9 +487,13 @@ for (const def of selected(HOSTS)) {
         join(r.host.dir, `${r.host.src}components/okui/input.tsx`),
       ).text();
       expect(input).toContain(`from "${r.host.alias}lib/utils"`);
-      expect(input).toContain(`from "${r.host.alias}lib/okui/control"`);
+      expect(input).toContain(`from "${r.host.alias}components/okui/input-control"`);
       expect(input).not.toContain("components/okui/button");
       expect(input).not.toContain("components/okui/textarea");
+      const control = await Bun.file(
+        join(r.host.dir, `${r.host.src}components/okui/input-control.tsx`),
+      ).text();
+      expect(control).toContain(`from "${r.host.alias}lib/okui/control"`);
       expect(Object.keys(r.items.files).some((path) => path.includes("components/ui/okui"))).toBe(
         false,
       );

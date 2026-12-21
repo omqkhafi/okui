@@ -1311,11 +1311,7 @@
             "text-transform": "none"
           },
           "&:lang(ar):not(.ok-figures), &:lang(fa):not(.ok-figures), &:lang(ur):not(.ok-figures), &:lang(ps):not(.ok-figures), &:lang(sd):not(.ok-figures), &:lang(ug):not(.ok-figures), &:lang(ckb):not(.ok-figures)": {
-            "--ok-leading-run": "var(--ok-step-leading-ar)"
-          }
-        },
-        "@layer components": {
-          ".ok-text:where(:lang(ar)):where(:not(.ok-figures)), .ok-text:where(:lang(fa)):where(:not(.ok-figures)), .ok-text:where(:lang(ur)):where(:not(.ok-figures)), .ok-text:where(:lang(ps)):where(:not(.ok-figures)), .ok-text:where(:lang(sd)):where(:not(.ok-figures)), .ok-text:where(:lang(ug)):where(:not(.ok-figures)), .ok-text:where(:lang(ckb)):where(:not(.ok-figures))": {
+            "--ok-leading-run": "var(--ok-step-leading-ar)",
             "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-step-leading-ar)))"
           }
         },
