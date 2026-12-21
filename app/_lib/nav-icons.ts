@@ -81,7 +81,6 @@ import { SplitIcon } from "@/lib/okui/icons/split";
 import { StarIcon } from "@/lib/okui/icons/star";
 import { TableIcon } from "@/lib/okui/icons/table";
 import { TagIcon } from "@/lib/okui/icons/tag";
-import { TagsIcon } from "@/lib/okui/icons/tags";
 import { TextCursorIcon } from "@/lib/okui/icons/text-cursor";
 import { TextFrameIcon } from "@/lib/okui/icons/text-frame";
 import { TimelineIcon } from "@/lib/okui/icons/timeline";
@@ -117,7 +116,6 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/input": TextCursorIcon,
   "/docs/components/textarea": AlignLeftIcon,
   "/docs/components/select": ChevronsUpDownIcon,
-  "/docs/components/tag-input": TagsIcon,
   "/docs/components/inline-edit": EditIcon,
   "/docs/components/rich-text-editor": AlphabetIcon,
   "/docs/components/checkbox": CheckSquareIcon,
@@ -184,6 +182,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/code": CodeIcon,
   "/docs/components/trace": StepsIcon,
   "/docs/components/markdown": Heading1Icon,
+  "/docs/components/chat": MessagesIcon,
   "/docs/components/message": MessageDotsIcon,
   "/docs/components/message-scroller": ArrowDownIcon,
   "/docs/components/prompt-input": SendIcon,
@@ -215,6 +214,4 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/dialog": WindowIcon,
   "/docs/components/drawer": PanelBottomIcon,
   "/docs/components/float": PinIcon,
-  "/docs/patterns": LayersIcon,
-  "/docs/patterns/chat": MessagesIcon,
 };

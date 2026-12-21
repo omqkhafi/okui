@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { useState, type ComponentType, type CSSProperties } from "react";
+import { useState, type ComponentType } from "react";
 
 import { Icon } from "../../site-icon";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
@@ -9,16 +9,14 @@ import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
 import { CopyIcon } from "@/lib/okui/icons/copy";
 
-import { DIRECTION, localePath, type Locale } from "../../../_lib/locale";
+import { localePath, type Locale } from "../../../_lib/locale";
 import { siteMessages } from "../../../_lib/messages";
-import { usePreviewSettings } from "../../../_lib/preview-settings";
 import { IntentLink as Link } from "../../layout/intent-link";
-import { WorksWith } from "../works-with";
+import { useHomeLang } from "../home-lang";
 
 import { BookingScene } from "./booking";
 import { CommandsScene } from "./commands";
 import { ComposerScene } from "./composer";
-import { HeroDots } from "./hero-dots";
 import { PreferencesScene } from "./preferences";
 import { ReleaseScene } from "./release";
 import { RevenueScene } from "./revenue";
@@ -53,8 +51,8 @@ export type WallTile = {
 
 const INSTALL = "bunx --bun shadcn@latest add";
 
-// The top of the home page: one claim, what it stands on, and the wall under them, pieces of a
-// product running on the page's own surface. All of it is in the page's language and direction.
+// The wall under the claim: pieces of a product running on the page's own surface. All of it is
+// in the page's language and direction.
 export function Wall({
   locale,
   count,
@@ -65,79 +63,52 @@ export function Wall({
   count: number;
   tiles: WallTile[];
 }) {
-  const settings = usePreviewSettings();
-  // The wall follows the page: its language, or the direction chosen in the preview settings.
-  const lang: SceneLang = (settings.dir ?? DIRECTION[locale]) === "rtl" ? "ar" : "en";
+  const { lang, dir } = useHomeLang(locale);
   const site = siteMessages[lang];
   const m = site.studio;
-  const dir = lang === "ar" ? "rtl" : "ltr";
 
   return (
-    <>
-      <div className="hero-stage">
-        <HeroDots />
-        <div className="hero-copy" lang={lang} dir={dir}>
-          <h1 id="hero-title" className="hero-title ok-text">
-            {site.heroTitle} <span className="hero-title-tail">{site.heroTitleTail}</span>
-          </h1>
-          <ul className="hero-checks">
-            {site.heroChecks.map((check) => (
-              <li key={check}>
-                <Icon icon={CheckIcon} size={16} />
-                {check}
-              </li>
-            ))}
-          </ul>
-          <WorksWith label={site.worksWith} />
+    <section className="showcase" aria-label={siteMessages[locale].studio.label}>
+      <MessagesProvider lang={lang}>
+        <div className="wall" dir={dir} lang={lang}>
+          {tiles.map((tile) => {
+            const Scene = SCENES[tile.scene];
+            return (
+              <article key={tile.scene} className="tile" data-span={tile.span}>
+                <div className="tile-stage">
+                  {/* A new language is a new scene, so no half-finished state is carried over. */}
+                  <Scene key={lang} lang={lang} />
+                </div>
+                <footer className="tile-foot">
+                  <ul className="tile-parts">
+                    {tile.parts[lang].map((part) => (
+                      <li key={part.href}>
+                        <Link href={part.href} className="tile-part ok-focus-ring">
+                          {part.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <CopyItems items={tile.items} label={m.copy} copied={m.copied} />
+                </footer>
+              </article>
+            );
+          })}
         </div>
-      </div>
-      <section className="showcase" aria-label={siteMessages[locale].studio.label}>
-        <MessagesProvider lang={lang}>
-          <div className="wall" dir={dir} lang={lang}>
-            {tiles.map((tile, index) => {
-              const Scene = SCENES[tile.scene];
-              return (
-                <article
-                  key={tile.scene}
-                  className="tile"
-                  data-span={tile.span}
-                  style={{ "--i": index } as CSSProperties}
-                >
-                  <div className="tile-stage">
-                    {/* A new language is a new scene, so no half-finished state is carried over. */}
-                    <Scene key={lang} lang={lang} />
-                  </div>
-                  <footer className="tile-foot">
-                    <ul className="tile-parts">
-                      {tile.parts[lang].map((part) => (
-                        <li key={part.href}>
-                          <Link href={part.href} className="tile-part ok-focus-ring">
-                            {part.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <CopyItems items={tile.items} label={m.copy} copied={m.copied} />
-                  </footer>
-                </article>
-              );
-            })}
-          </div>
-        </MessagesProvider>
-        {/* The wall ends where the rest of the components begin. */}
-        <Link
-          href={localePath(lang, "/docs/components")}
-          className="showcase-more ok-focus-ring"
-          lang={lang}
-          dir={dir}
-        >
-          <span>
-            {site.browseComponents.replace("{count}", String(count))}
-            <Icon icon={ChevronRightIcon} size={16} />
-          </span>
-        </Link>
-      </section>
-    </>
+      </MessagesProvider>
+      {/* The wall ends where the rest of the components begin. */}
+      <Link
+        href={localePath(lang, "/docs/components")}
+        className="showcase-more ok-focus-ring"
+        lang={lang}
+        dir={dir}
+      >
+        <span>
+          {site.browseComponents.replace("{count}", String(count))}
+          <Icon icon={ChevronRightIcon} size={16} />
+        </span>
+      </Link>
+    </section>
   );
 }
 

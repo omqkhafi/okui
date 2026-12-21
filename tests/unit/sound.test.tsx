@@ -532,7 +532,7 @@ describe("the choices a person makes in lists, menus and fields are answered", (
     expect(dropzone).toContain('emit("success"');
     expect(dropzone).toContain('emit("error"');
     expect(code("tag-input.tsx")).toContain('feedback("dismiss"');
-    expect(code("expanding-search.tsx")).toContain('emit(next ? "open" : "close"');
+    expect(code("input-expand.tsx")).toContain('emit(next ? "open" : "close"');
   });
 
   test("menu installs the feedback seam", () => {

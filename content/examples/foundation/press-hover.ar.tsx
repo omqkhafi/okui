@@ -1,26 +1,31 @@
-// ok-press scales a control while it is pressed. ok-hover adds a faint overlay on hover, and only on
-// a device that can hover, so a touch screen never keeps a hover state.
+// ok-press scales a control while it is pressed. ok-hover adds a faint overlay on hover, and only
+// on a device that can hover, so a touch screen never keeps a sticky hover state.
 export default function FoundationPressHoverExample() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      <button
-        type="button"
-        className="ok-focus-ring ok-press rounded-(--ok-radius-control) border border-border-strong px-4 py-2 text-sm"
-      >
-        ok-press
-      </button>
-      <button
-        type="button"
-        className="ok-focus-ring ok-hover rounded-(--ok-radius-control) border border-border-strong px-4 py-2 text-sm"
-      >
-        ok-hover
-      </button>
-      <button
-        type="button"
-        className="ok-focus-ring ok-press ok-hover rounded-(--ok-radius-control) bg-primary px-4 py-2 text-sm text-primary-foreground"
-      >
-        كلاهما
-      </button>
+    <div className="flex w-full max-w-md flex-col gap-4 rounded-(--ok-radius-surface-lg) bg-card p-5 shadow-md">
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          className="ok-focus-ring ok-press rounded-(--ok-radius-control) bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground"
+        >
+          ok-press
+        </button>
+        <button
+          type="button"
+          className="ok-focus-ring ok-hover rounded-(--ok-radius-control) bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground"
+        >
+          ok-hover
+        </button>
+        <button
+          type="button"
+          className="ok-focus-ring ok-press ok-hover rounded-(--ok-radius-control) bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+        >
+          كلاهما
+        </button>
+      </div>
+      <p className="text-xs text-muted-foreground">
+        مرّر المؤشر لترى تغشية السطح؛ اضغط واستمر لتشعر بتقليص 0.97.
+      </p>
     </div>
   );
 }

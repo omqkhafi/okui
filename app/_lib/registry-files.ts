@@ -55,11 +55,16 @@ export function getInstallPlan(name: string): InstallPlan {
     return iconItem(icon);
   };
   const order: string[] = [];
+  const visiting = new Set<string>();
   const visit = (current: string) => {
     if (order.includes(current)) return;
+    if (visiting.has(current))
+      throw new Error(`registry.json has a dependency cycle at "${current}"`);
+    visiting.add(current);
     const item = find(current);
     for (const dependency of item.registryDependencies ?? [])
       visit(dependency.replace(/^@okui\//, ""));
+    visiting.delete(current);
     order.push(current);
   };
   visit(name);

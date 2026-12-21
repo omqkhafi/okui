@@ -13,7 +13,7 @@ import { open } from "./helpers";
 //   - the browser's own focus outline (`outline-style: auto`), drawn as a rounded white and dark ring
 //     on a bare Input while it had the focus, because `outline-transparent` only sets its color;
 //   - a transparent border that still had a width (Select, Tag input);
-//   - a fill and a radius (Expanding search), padding at the end edge (Input group, Scrub input), a
+//   - a fill and a radius (an expanding field), padding at the end edge (Input group, Scrub input), a
 //     fill on hover (Inline edit's text);
 //   - the line under the text, which was the default mark of every bare field.
 
@@ -25,16 +25,17 @@ const FIELDS = [
   "input-clearable",
   "input-search",
   "input-email",
+  "input-url",
   "input-suggestions",
   "textarea",
   "input-group",
   "number-input",
-  "password-input",
+  "password-field",
   "phone-input",
   "tag-input",
   "mention-input",
   "inline-edit",
-  "expanding-search",
+  "expanding-field",
   "date-input",
   "time-input",
   "date-picker",
@@ -50,16 +51,17 @@ const FIELDS = [
 const ROOM: Partial<Record<(typeof FIELDS)[number], "start" | "end">> = {
   "input-clearable": "end",
   "input-search": "start",
+  "input-url": "start",
   "input-group": "start",
-  "password-input": "end",
+  "password-field": "end",
   "phone-input": "start",
   "inline-edit": "end",
   "scrub-input": "start",
 };
 // Fields whose own parts keep a little padding, radius or fill for something other than the box:
 // the segments of a date (the active one is filled, like selected text), the input among chips, and
-// the field of an Expanding search.
-const PARTS = new Set(["date-input", "time-input", "date-picker", "tag-input", "expanding-search"]);
+// the field of an expanding field.
+const PARTS = new Set(["date-input", "time-input", "date-picker", "tag-input", "expanding-field"]);
 // The text is not what takes the focus: a segment of a date has no caret, so it keeps its own fill.
 const OWN_FOCUS = new Set(["date-input", "time-input", "date-picker"]);
 

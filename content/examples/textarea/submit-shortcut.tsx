@@ -16,7 +16,7 @@ export default function TextareaSubmitShortcutExample() {
         aria-label="Message"
         placeholder="Press Ctrl or Command + Enter to send"
         submitShortcut="mod+enter"
-        onSubmit={(value) => setSent(value)}
+        onSubmit={(value: string) => setSent(value)}
       />
       <p className="text-sm text-muted-foreground">{sent ? `Sent: ${sent}` : "Nothing sent yet"}</p>
     </div>

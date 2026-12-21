@@ -1,0 +1,183 @@
+---
+title: متمدد
+nav: متمدد
+description: "زر يفتح في مكانه حقلًا، من البداية أو الوسط أو النهاية، وينطوي حين تنتهي منه."
+kind: component
+group: components
+category: forms
+order: 7
+status: beta
+parent: /docs/components/input
+item: input
+example: expanding/fields
+related:
+  - /docs/components/input
+  - /docs/components/input/search
+  - /docs/components/command
+---
+
+## الاستخدام {/* #usage */}
+
+أي حقل يمكن أن ينطوي إلى زر يفتح في مكانه، فيحتفظ الترويس أو شريط الأدوات بمساحته حتى يريد الشخص أن يكتب. غلّف `Input` أو `EmailInput` أو `SearchInput` أو `UrlInput` أو `PasswordField` أو `Textarea` بـ `ExpandingInput`. وافتراضيًا يتمدد الحقل نحو الجهة التي فيها متسع.
+
+- **استعمله حيث يزدحم التصميم بحقل كامل.** ترويسة أو شريط أدوات أو صف إجراءات جدول.
+- **استعمل الحقل بلا `ExpandingInput` حين يكون ظاهرًا دائمًا.** اسم في نموذج، أو بحث يصفّي قائمة في مكانها.
+- **استعمل [الأوامر](/docs/components/command) لإيجاد الأوامر وتنفيذها.** لوحة الأوامر تفتح في حوار وتحمل إجراءات لا قيمة تُكتب.
+
+تثبيت Input يثبّت `ExpandingInput` معه، ويضيف `motion`.
+
+```tsx
+import { ExpandingInput, Input } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
+
+<ExpandingInput>
+  <Input aria-label="Name" />
+</ExpandingInput>
+<ExpandingInput expandFrom="end" overlay={false}>
+  <SearchInput aria-label="Search projects and docs" />
+</ExpandingInput>
+```
+
+اضغط الزر فيفتح الحقل والتركيز فيه. وEscape ينطويه ويعيد التركيز إلى الزر. وحين يغادر التركيز وهو بلا نص ينطوي وحده.
+
+## أمثلة {/* #examples */}
+
+### أي حقل {/* #fields */}
+
+الغلاف نفسه يطوي Input وEmailInput وSearchInput وUrlInput وPasswordField وTextarea. والخيارات على `ExpandingInput`: اختر إلى أين يتمدد، وهل يغطي الحقل المفتوح جيرانه. و`auto` هو الافتراضي: إلى الجهتين إن كان هناك متسع، ونحو الجهة المفتوحة قرب الحافة. وكل زر مطوي يأخذ أيقونة حقله. ولكل حقل صفّه، فلا يغطي الحقل المفتوح غيره.
+
+<ComponentPreview name="expanding/fields" />
+
+### نتائج البحث {/* #results */}
+
+SearchInput مع `items` يعرض نتائج مجمّعة تحت الحقل المفتوح، ويعلّم الحروف المطابقة.
+
+<ComponentPreview name="expanding/basic" />
+
+### عمليات البحث الأخيرة {/* #suggestions */}
+
+تظهر `recent` قبل كتابة أي شيء. وتفتح حين يأخذ الحقل التركيز، وتتنحى للنتائج بمجرد وجود نص.
+
+<ComponentPreview name="expanding/suggestions" />
+
+### نتائج من خادم {/* #async */}
+
+النتائج المتأخرة تأتي من `useAsyncOptions` في UI SDK، ويعرضها `filter={false}` كما جاءت. و`status` يضع مؤشرًا في الحقل ويجعل القائمة مشغولة، وإذا كان `error` قال ذلك في القائمة.
+
+<ComponentPreview name="expanding/async" />
+
+### بحث عادي {/* #submit */}
+
+بلا `items` يكون SearchInput المتمدد الحقل وحده. يسمع `onSearch` Enter والضغط على العدسة، ومع `debounce` توقف الكتابة، ويُظهر `loading` المؤشر.
+
+<ComponentPreview name="expanding/submit" />
+
+### اختصار لوحة المفاتيح {/* #shortcut */}
+
+يفتح `shortcut="mod+k"` على `ExpandingInput` الحقل من أي مكان وينقل التركيز إليه. والزر المطوي العريض (`collapsedWidth`) يرسم غطاء المفتاح بحسب منصة القارئ.
+
+<ComponentPreview name="expanding/shortcut" />
+
+### إلى أين يتمدد {/* #expand-from */}
+
+`expandFrom` هو مكان الزر، ويتمدد الحقل بعيدًا عنه. والافتراضي `auto`: إلى الجهتين إن كان هناك متسع، ونحو الجهة المفتوحة إن كان الزر قرب حافة. ومع `fill` يأخذ الجذر الصف كله ويكون الحقل بعرضه.
+
+<ComponentPreview name="expanding/anchor" />
+
+### المحافظة على مكانه {/* #layout */}
+
+افتراضيًا يفتح الحقل فوق ما بجانبه فلا يتحرك شيء، ويحتفظ الجذر بمساحة الزر. و`overlay={false}` يتيح للجذر أن يكبر فتفسح الجيران له.
+
+<ComponentPreview name="expanding/layout" />
+
+### متى ينطوي {/* #behavior */}
+
+ينطوي الحقل عند Escape، وحين يغادره التركيز وهو بلا نص. و`keepOpenWhenFilled={false}` ينطويه مع الاحتفاظ بنصه، و`collapseOnBlur={false}` لا يترك غير Escape، و`openOn="focus"` يفتحه حين يأخذ الزر تركيز لوحة المفاتيح.
+
+<ComponentPreview name="expanding/behavior" />
+
+### متحكَّم به {/* #controlled */}
+
+<ComponentPreview name="expanding/controlled" />
+
+### الأشكال {/* #variants */}
+
+<ComponentPreview name="expanding/variants" />
+
+### المقاسات {/* #sizes */}
+
+<ComponentPreview name="expanding/sizes" />
+
+## لوحة المفاتيح {/* #keyboard */}
+
+| المفاتيح       | الإجراء                                            |
+| -------------- | -------------------------------------------------- |
+| Enter أو Space | على الزر، يفتح الحقل.                              |
+| `shortcut`     | يفتح الحقل ويركّز عليه، أو يركّز عليه إن كان مفتوحًا. |
+| Escape         | ينطوي الحقل ويعيد التركيز إلى الزر.                |
+
+على SearchInput مع `items`، السهمان لأسفل ولأعلى يتنقلان بين النتائج، وEnter يختار المظلّلة.
+
+## الحركة {/* #motion */}
+
+يتمدد الحقل على نابض لا يتجاوز مداه. وفي وضع تقليل الحركة يتغير العرض فورًا.
+
+## تركيز المجرد {/* #bare-focus */}
+
+الحقل `bare` هو النص وحده، فحين يأخذ تركيز لوحة المفاتيح لا يعرض غير مؤشر الكتابة: لا تعبئة ولا حدّ ولا خط. استعمله حيث يدلّ المكان نفسه على أن النص قابل للتحرير. وفي غير ذلك امنحه `focusLine`، وهو خطّ رفيع تحت النص ما دام الحقل في التركيز، أو `focusRing`، وهو صندوق مستدير بهالته، أو استعمل `soft`.
+
+<ComponentPreview name="expanding/bare-focus" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الزر المطوي اسمه `aria-label` للحقل وفيه `aria-expanded`.
+- الفتح ينقل التركيز إلى الحقل. وEscape ينطويه ويعيد التركيز إلى الزر. والحقل المطوي معطَّل التفاعل (`inert`) فلا يلقاه قارئ الشاشة ولا مفتاح Tab.
+- SearchInput مع `items` صندوق تحرير مركّب (combobox) والنتائج قائمة (listbox) مجموعاتها مسمّاة.
+- SearchInput المتمدد `role="search"` واسمه `aria-label`.
+
+## الاتجاه من اليمين إلى اليسار {/* #rtl */}
+
+كل شيء بخصائص منطقية. `expandFrom="start"` يتمدد نحو النهاية، و`end` نحو البداية، و`center` إلى الجهتين. و`auto` يقيس المتسع في كل جهة. وتنقلب البداية والنهاية في الصفحة من اليمين إلى اليسار.
+
+## مرجع الواجهة {/* #api */}
+
+### ExpandingInput {/* #api-expanding */}
+
+هذه الخيارات على `ExpandingInput`. والحقل داخله يحتفظ بخصائصه: تُقرأ منه `size` و`variant` و`focusRing` و`focusLine` و`disabled`.
+
+<PropsTable>
+
+| الخاصية              | النوع                                    | الافتراضي | الوصف                                                                                                                                                                                           |
+| -------------------- | ---------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `children`           | حقل                                      | لا شيء    | الحقل الذي ينطوي إلى الزر.                                                                                                                                                                      |
+| `label`              | `string`                                 | الحقل     | اسم الزر والحقل. يُؤخذ من `aria-label` أو placeholder للحقل إن تُرك.                                                                                                                              |
+| `icon`               | `ReactNode`                              | النوع     | أيقونة الزر المطوي. أيقونة الحقل نفسها إن لم تعطِ واحدة.                                                                                                                                         |
+| `shortcut`           | `string`                                 | لا شيء    | مفتاح يفتح الحقل من أي مكان. يُؤخذ من `shortcut` للحقل إن تُرك.                                                                                                                                   |
+| `expandFrom`         | `"auto" \| "start" \| "center" \| "end"` | `"auto"`  | مكان الزر. ويتمدد الحقل بعيدًا عنه: نحو النهاية أو إلى الجهتين أو نحو البداية. و`auto` يتمدد إلى الجهتين إن كان هناك متسع، ونحو الجهة المفتوحة قرب الحافة. ويُعكس في الصفحة من اليمين إلى اليسار. |
+| `collapsedWidth`     | `number \| string`                       | المقاس    | عرض الزر المطوي. إذا زاد على المربع أظهر اسم الحقل.                                                                                                                                             |
+| `expandedWidth`      | `number \| string`                       | `320`     | إلى أي عرض يكبر الحقل المفتوح، دون أن يتجاوز المساحة المتاحة له.                                                                                                                                |
+| `fill`               | `boolean`                                | `false`   | يأخذ الجذر الصف كله ويكون الحقل المفتوح بعرضه.                                                                                                                                                  |
+| `overlay`            | `boolean`                                | `true`    | يتمدد الحقل المفتوح فوق جيرانه فلا يتحرك شيء. و`false`: يكبر الجذر في التدفق.                                                                                                                   |
+| `collapseOnBlur`     | `boolean`                                | `true`    | ينطوي حين يغادره التركيز.                                                                                                                                                                       |
+| `keepOpenWhenFilled` | `boolean`                                | `true`    | يبقى مفتوحًا بعد مغادرة التركيز ما دام فيه نص.                                                                                                                                                   |
+| `openOn`             | `"press" \| "focus"`                     | `"press"` | ضغطة على الزر، أو أخذ الزر تركيز لوحة المفاتيح.                                                                                                                                                 |
+| `expanded`           | `boolean`                                | لا شيء    | هل الحقل مفتوح. مرّره لتتحكم فيه. و`defaultExpanded` يبدؤه مفتوحًا.                                                                                                                               |
+| `onExpandedChange`   | `(expanded, reason) => void`             | لا شيء    | `reason` هو `press` أو `focus` أو `shortcut` أو `escape` أو `blur` أو `select` أو `imperative`.                                                                                                 |
+
+</PropsTable>
+
+SearchInput مع `items` يأخذ أيضًا `recent` و`filter` و`maxResults` و`emptyHint` و`onResultSelect` و`status`. ويبقى `onSelect` حدث تحديد النص الأصلي.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستعمل حقلًا متمددًا؟ {/* #faq-1 */}
+
+استعمله حيث يأخذ الحقل مساحة لا يحتملها التصميم، مثل الترويسة. واستعمل الحقل بلا `ExpandingInput` حيث يكون ظاهرًا دائمًا.
+
+### كيف أمنعه من تحريك ما بجانبه؟ {/* #faq-2 */}
+
+افتراضيًا يفتح فوق جيرانه ويحتفظ بمساحة الزر. ضعه أخيرًا في شريط أدوات مع `expandFrom="end"` ليفتح فوق الأزرار التي قبله، أو ضعه في خلية مرنة مع `fill`.
+
+### هل يغني عن لوحة الأوامر؟ {/* #faq-3 */}
+
+لا. [الأوامر](/docs/components/command) تجد الأوامر وتنفذها في حوار. والحقل المتمدد يأخذ قيمة، في حقل يقع داخل التصميم.

@@ -1,6 +1,6 @@
 "use client";
 
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const fruit = [
@@ -23,14 +23,15 @@ export default function MorphSelectSearchExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-wrap items-start gap-4">
-      <MorphSelect
+      <Select
+        morph
         label="Searchable"
         items={items}
         searchable
         searchPlaceholder="Find a fruit"
         onValueChange={outcome} // @outcome
       />
-      <MorphSelect label="Not searchable" items={items} searchable={false} />
+      <Select morph label="Not searchable" items={items} searchable={false} />
     </div>
   );
 }

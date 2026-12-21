@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Avatar } from "@/components/okui/avatar";
 import { Badge } from "@/components/okui/badge";
@@ -235,8 +235,8 @@ export function ComposerScene({ lang }: SceneProps) {
               ) : (
                 <>
                   <ul className="flex flex-col gap-3">
-                    {ask.lines.map((line, at) => (
-                      <li key={line} className="scene-line" style={{ "--at": at } as CSSProperties}>
+                    {ask.lines.map((line) => (
+                      <li key={line} className="scene-line">
                         <Icon
                           icon={CheckIcon}
                           size={16}

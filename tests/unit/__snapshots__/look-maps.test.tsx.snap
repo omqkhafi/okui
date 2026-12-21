@@ -108,14 +108,14 @@ exports[`every look map renders the same classes in each look and size input fil
 exports[`every look map renders the same classes in each look and size input group xs 1`] = `
 {
   "bare": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xs) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xs-icon) [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xs) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xs-icon) [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 2,
-    "hash": "577021d27ccd8874",
+    "hash": "0b5a51f56da7f3c8",
   },
   "soft": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xs) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xs-icon) [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xs) text-(length:--ok-control-xs-text) leading-(--ok-control-xs-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xs-icon) [--ok-input-px:var(--ok-control-xs-px)] [--ok-input-gap:var(--ok-control-xs-gap)] [--ok-input-icon:var(--ok-control-xs-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
     "classes": 2,
-    "hash": "f8601f0bb924e101",
+    "hash": "a45b3c01452e4aa3",
   },
 }
 `;
@@ -123,14 +123,14 @@ exports[`every look map renders the same classes in each look and size input gro
 exports[`every look map renders the same classes in each look and size input group sm 1`] = `
 {
   "bare": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-sm) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-sm-icon) [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-sm) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-sm-icon) [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 2,
-    "hash": "1cb9af0e3f9da21a",
+    "hash": "09267bee29bfae2e",
   },
   "soft": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-sm) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-sm-icon) [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-sm) text-(length:--ok-control-sm-text) leading-(--ok-control-sm-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-sm-icon) [--ok-input-px:var(--ok-control-sm-px)] [--ok-input-gap:var(--ok-control-sm-gap)] [--ok-input-icon:var(--ok-control-sm-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
     "classes": 2,
-    "hash": "5e7e0db99d24441e",
+    "hash": "360c83cf90a2170e",
   },
 }
 `;
@@ -138,14 +138,14 @@ exports[`every look map renders the same classes in each look and size input gro
 exports[`every look map renders the same classes in each look and size input group default 1`] = `
 {
   "bare": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-md) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-md-icon) [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-md) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-md-icon) [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 2,
-    "hash": "f9bd1078785002fd",
+    "hash": "8c7117188bcaca5e",
   },
   "soft": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-md) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-md-icon) [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-md) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-md-icon) [--ok-input-px:var(--ok-control-md-px)] [--ok-input-gap:var(--ok-control-md-gap)] [--ok-input-icon:var(--ok-control-md-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
     "classes": 2,
-    "hash": "19357b2cb1cf54b8",
+    "hash": "e4bc2fdf4ed1de39",
   },
 }
 `;
@@ -153,14 +153,14 @@ exports[`every look map renders the same classes in each look and size input gro
 exports[`every look map renders the same classes in each look and size input group lg 1`] = `
 {
   "bare": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-lg) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-lg-icon) [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-lg) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-lg-icon) [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 2,
-    "hash": "899f80e35b4ad6e1",
+    "hash": "1830692c4e6072bd",
   },
   "soft": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-lg) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-lg-icon) [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-lg) text-(length:--ok-control-lg-text) leading-(--ok-control-lg-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-lg-icon) [--ok-input-px:var(--ok-control-lg-px)] [--ok-input-gap:var(--ok-control-lg-gap)] [--ok-input-icon:var(--ok-control-lg-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
     "classes": 2,
-    "hash": "54345e4172723e52",
+    "hash": "8c8b6453bd92591a",
   },
 }
 `;
@@ -168,14 +168,14 @@ exports[`every look map renders the same classes in each look and size input gro
 exports[`every look map renders the same classes in each look and size input group xl 1`] = `
 {
   "bare": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xl) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xl-icon) [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xl) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xl-icon) [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 2,
-    "hash": "4249ee3087d1fc27",
+    "hash": "c0fbf592fe912904",
   },
   "soft": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xl) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xl-icon) [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-xl) text-(length:--ok-control-xl-text) leading-(--ok-control-xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-xl-icon) [--ok-input-px:var(--ok-control-xl-px)] [--ok-input-gap:var(--ok-control-xl-gap)] [--ok-input-icon:var(--ok-control-xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
     "classes": 2,
-    "hash": "8a247c31808eca0b",
+    "hash": "da2f15f4876119ee",
   },
 }
 `;
@@ -183,14 +183,14 @@ exports[`every look map renders the same classes in each look and size input gro
 exports[`every look map renders the same classes in each look and size input group 2xl 1`] = `
 {
   "bare": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-2xl) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-2xl-icon) [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-2xl) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-2xl-icon) [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))]",
     "classes": 2,
-    "hash": "6e180404fbcb2364",
+    "hash": "4a55999a482f6589",
   },
   "soft": {
-    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-2xl) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-2xl-icon) [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
+    "box": "group/input-group relative min-w-0 flex-wrap items-center [--ok-edge:var(--border-strong,var(--border))] has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input]]:pe-(--ok-input-gap) has-[>[data-align=inline-start]]:[&>[data-slot=input-wrap]]:ps-(--ok-input-gap) has-[>[data-align=inline-end]]:[&>[data-slot=input-wrap]]:pe-(--ok-input-gap) [&>[data-slot=textarea]]:min-w-0 [&>[data-slot=textarea]]:flex-1 [&>[data-slot=textarea]]:rounded-none [&>[data-slot=textarea]]:border-0 [&>[data-slot=textarea]]:bg-transparent [&>[data-slot=textarea]]:shadow-none [&>[data-slot=textarea]]:outline-none [&>[data-slot=textarea]]:focus-visible:outline-none inline-flex w-80 h-(--ok-control-2xl) text-(length:--ok-control-2xl-text) leading-(--ok-control-2xl-leading) [&_svg:not([class*='size-'])]:size-(--ok-control-2xl-icon) [--ok-input-px:var(--ok-control-2xl-px)] [--ok-input-gap:var(--ok-control-2xl-gap)] [--ok-input-icon:var(--ok-control-2xl-icon)] [--ok-input-affix-gap:var(--ok-space-stack-sm)] [--ok-input-clear:calc(var(--ok-input-icon)+var(--ok-input-gap)*1.5)] ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-solid [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-1 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-offset-2 [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-(--ok-mark) [&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:[&:has(:is(input,textarea,[data-slot=select-trigger]):focus-visible)]:outline-2",
     "classes": 2,
-    "hash": "dd8195235a68afcf",
+    "hash": "c4a1680f8d7185c9",
   },
 }
 `;
@@ -964,182 +964,182 @@ exports[`every look map renders the same classes in each look and size mention i
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, open xs 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, open xs 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 9,
-    "hash": "9e7e5730e4e70b5b",
+    "box": "h-(--ok-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 7,
+    "hash": "90db134ca1c915e5",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
-    "classes": 9,
-    "hash": "fb4146636c53a364",
+    "box": "h-(--ok-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0 bg-background",
+    "classes": 7,
+    "hash": "4e63f63892136bf4",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, open sm 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, open sm 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 9,
-    "hash": "973a2befe0f5143c",
+    "box": "h-(--ok-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 7,
+    "hash": "203a82c5830d5a05",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
-    "classes": 9,
-    "hash": "b8781d7e76aae7eb",
+    "box": "h-(--ok-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0 bg-background",
+    "classes": 7,
+    "hash": "127bb16c30b37fdb",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, open default 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, open default 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 9,
-    "hash": "1e90dfa3535804bd",
+    "box": "h-(--ok-control-md) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 7,
+    "hash": "1ef08b15c502e12f",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
-    "classes": 9,
-    "hash": "a3275ad3a8e0c028",
+    "box": "h-(--ok-control-md) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0 bg-background",
+    "classes": 7,
+    "hash": "642e0bcc9845476a",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, open lg 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, open lg 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 9,
-    "hash": "82aba314ccd4d7ff",
+    "box": "h-(--ok-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 7,
+    "hash": "565a55cd406cb0c9",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
-    "classes": 9,
-    "hash": "070eed0a67b9be3c",
+    "box": "h-(--ok-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0 bg-background",
+    "classes": 7,
+    "hash": "ba17f1bca0d004c7",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, open xl 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, open xl 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 9,
-    "hash": "28ed06ac68f35efd",
+    "box": "h-(--ok-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 7,
+    "hash": "d0cb87c20d39f193",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
-    "classes": 9,
-    "hash": "d3fb16fcfad5b11c",
+    "box": "h-(--ok-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0 bg-background",
+    "classes": 7,
+    "hash": "200abe75519e671a",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, open 2xl 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, open 2xl 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 9,
-    "hash": "69a432cc778f727e",
+    "box": "h-(--ok-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 7,
+    "hash": "d89f37c087a5c21b",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0 bg-background",
-    "classes": 9,
-    "hash": "cebc76475b655f60",
+    "box": "h-(--ok-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0 bg-background",
+    "classes": 7,
+    "hash": "023390556e6e115e",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, closed xs 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, closed xs 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "dd27b2e9ba862443",
+    "box": "h-(--ok-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "c0bee8644af7c127",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-xs) rounded-(--ok-radius-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "cf4b6b5f3e1376d0",
+    "box": "h-(--ok-control-xs) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "f6e2c0c1316d2128",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, closed sm 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, closed sm 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "8bb78302172634dd",
+    "box": "h-(--ok-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "1f439f9ba0c9602a",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-sm) rounded-(--ok-radius-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "3ac6219790cc326f",
+    "box": "h-(--ok-control-sm) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "95947c145fcbdf12",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, closed default 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, closed default 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "f2a841398bb1ac18",
+    "box": "h-(--ok-control-md) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "6d0d5a176506cfad",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-md) rounded-(--ok-radius-control) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "2f91b53cdc89a0a2",
+    "box": "h-(--ok-control-md) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "a204617b33473dc0",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, closed lg 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, closed lg 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "b2356f80c960186b",
+    "box": "h-(--ok-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "6a9e4e08016495be",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-lg) rounded-(--ok-radius-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "d9245a541dd3792e",
+    "box": "h-(--ok-control-lg) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "652fbedf95c52722",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, closed xl 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, closed xl 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "1b2cc65b5207c6cc",
+    "box": "h-(--ok-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "506b0dea1681d88f",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-xl) rounded-(--ok-radius-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "077374cf1571bdc3",
+    "box": "h-(--ok-control-xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "eaf12696b1824a90",
   },
 }
 `;
 
-exports[`every look map renders the same classes in each look and size expanding search, closed 2xl 1`] = `
+exports[`every look map renders the same classes in each look and size expanding field, closed 2xl 1`] = `
 {
   "bare": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-none absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "6ad774128a2551a6",
+    "box": "h-(--ok-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "f42a7238159ae47b",
   },
   "soft": {
-    "box": "group/expanding-search h-(--ok-control-2xl) rounded-(--ok-radius-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-[calc(100vw-2rem)] start-0",
-    "classes": 14,
-    "hash": "0573e666de246ccd",
+    "box": "h-(--ok-control-2xl) absolute inset-y-0 z-(--ok-z-sticky) max-w-(--ok-popup-max-width) start-0",
+    "classes": 11,
+    "hash": "356749aa5cf85144",
   },
 }
 `;
@@ -1299,13 +1299,13 @@ exports[`every look map renders the same classes in each look and size color pic
   "bare": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill [&:is([aria-invalid=true],[data-invalid])]:text-destructive [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:shadow-[inset_0_-1px_0_0_var(--ok-mark)] contrast-more:focus-visible:shadow-[inset_0_-2px_0_0_var(--ok-mark)]",
     "classes": 27,
-    "hash": "15641e318f99748d",
+    "hash": "b5b92bba3428b6f3",
     "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width) rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] overflow-auto p-0 [--ok-edge:var(--border-strong,var(--border))] [--ok-color-picker-width:20rem] [--ok-color-picker-area:10rem]",
   },
   "soft": {
     "box": "ok-press ok-text pointer-events-auto inline-flex max-w-full cursor-pointer items-center justify-start text-start whitespace-nowrap ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) data-valid:bg-success/10 data-valid:hover:bg-success/15 [&:is([aria-invalid=true],[data-invalid])]:bg-destructive/12 [&:is([aria-invalid=true],[data-invalid])]:hover:bg-destructive/16 [&:is([aria-invalid=true],[data-invalid])]:[--ok-ring-color:var(--destructive)] [&:is([aria-invalid=true],[data-invalid])]:[--ok-mark-share:100%] data-readonly:bg-transparent data-readonly:hover:bg-transparent data-readonly:focus-visible:bg-transparent data-disabled:opacity-50 disabled:pointer-events-none min-h-(--ok-control-md) gap-(--ok-control-md-gap) py-(--ok-chip-room) px-(--ok-control-md-px) ps-(--ok-chip-room) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--ok-mark) focus-visible:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:focus-visible:outline-2",
     "classes": 27,
-    "hash": "803a8bd1015e57a2",
+    "hash": "e4a27076a29a941d",
     "popup": "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-(--ok-popup-max-width) rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg whitespace-normal data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] overflow-auto p-0 [--ok-edge:var(--border-strong,var(--border))] [--ok-color-picker-width:20rem] [--ok-color-picker-area:10rem]",
   },
 }

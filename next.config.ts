@@ -56,6 +56,58 @@ const config: NextConfig = {
           { source: `${source}.md`, destination: "/:locale/colors.md", permanent: true },
         ],
       ),
+      // Trigger Menu and Mention Input are the `triggers` of a Textarea, and of an Input for one line.
+      ...[
+        ["textarea/trigger-menu", "textarea"],
+        ["textarea/mention-input", "textarea"],
+        ["textarea/triggers", "textarea"],
+        ["trigger-menu", "textarea"],
+        ["mention-input", "textarea"],
+      ].flatMap(([from, to]) =>
+        ["/:locale(en|ar)", ""].flatMap((prefix) =>
+          ["/docs/components", "/components"].flatMap((base) => {
+            const source = `${prefix}${base}/${from}`;
+            const destination = `${prefix.replace("(en|ar)", "")}/docs/components/${to}`;
+            return [
+              { source, destination: `${destination}#triggers`, permanent: true },
+              { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+            ];
+          }),
+        ),
+      ),
+      // Tag Input sits under Input.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        ["/docs/components", "/components"].flatMap((base) => {
+          const source = `${prefix}${base}/tag-input`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/input/tag-input`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
+      // Expanding Search is now ExpandingInput around any field.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        ["/docs/components", "/components"].flatMap((base) => {
+          const source = `${prefix}${base}/input/expanding-search`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/input/expanding`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
+      // Morph Select is the `morph` of a Select.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        ["/docs/components", "/components"].flatMap((base) => {
+          const source = `${prefix}${base}/select/morph-select`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/select`;
+          return [
+            { source, destination: `${destination}#morph`, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
       // Expanding Toolbar is now the Toolbar's expanding labels.
       ...[
         "/:locale(en|ar)/docs/components/button/expanding",
@@ -112,6 +164,41 @@ const config: NextConfig = {
           { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
         ];
       }),
+      // Motion principles, Reactions and Morph behavior were merged into Interaction.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        [
+          ["motion", "interaction"],
+          ["micro-interactions", "interaction#reactions"],
+          ["morph", "interaction#morph"],
+        ].flatMap(([from, to]) =>
+          ["/docs/foundation", "/foundation"].flatMap((base) => {
+            const source = `${prefix}${base}/${from}`;
+            const destination = `${prefix.replace("(en|ar)", "")}/docs/foundation/${to}`;
+            return [
+              { source, destination, permanent: true },
+              {
+                source: `${source}.md`,
+                destination: `${destination.split("#")[0]}.md`,
+                permanent: true,
+              },
+            ];
+          }),
+        ),
+      ),
+      // Patterns was removed; Chat sits in the AI category of Components.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        [
+          ["/docs/patterns/chat", "/docs/components/chat"],
+          ["/docs/patterns", "/docs/components"],
+        ].flatMap(([from, to]) => {
+          const source = `${prefix}${from}`;
+          const destination = `${prefix.replace("(en|ar)", "")}${to}`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
       {
         source: `/:locale(en|ar)/:section(${sections})/:path*`,
         destination: "/:locale/docs/:section/:path*",

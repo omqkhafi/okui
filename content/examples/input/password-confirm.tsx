@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { PasswordInput } from "@/components/okui/password-input";
+import { PasswordField } from "@/components/okui/password-field";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputPasswordConfirmExample() {
@@ -10,14 +10,14 @@ export default function InputPasswordConfirmExample() {
   const [password, setPassword] = useState("");
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
-      <PasswordInput
+      <PasswordField
         fullWidth
         aria-label="Password"
         placeholder="Password"
         value={password}
         onValueChange={setPassword}
       />
-      <PasswordInput
+      <PasswordField
         onValueChange={outcome} // @outcome
         fullWidth
         aria-label="Repeat the password"

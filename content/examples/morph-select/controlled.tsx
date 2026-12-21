@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 
 const sizes = [
   { value: "s", label: "Small" },
@@ -17,7 +17,8 @@ export default function MorphSelectControlledExample() {
   const [open, setOpen] = useState(false);
   return (
     <div className="flex flex-col gap-3">
-      <MorphSelect
+      <Select
+        morph
         label="Size"
         items={sizes}
         value={size}

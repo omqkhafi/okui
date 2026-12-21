@@ -1,9 +1,9 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
   { value: "noor", label: "Noor Haddad", description: "Product" },
@@ -18,20 +18,28 @@ export default function MentionInputRemovableExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="Comment"
         fullWidth
         removable
         tokenDeletion="select"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
-        defaultValue={{
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
+        defaultMentions={{
           text: "Thanks @Maya Chen and @Theo Park for the review.",
           mentions: [
             { type: "person", id: "maya", label: "Maya Chen", start: 7, end: 17 },
             { type: "person", id: "theo", label: "Theo Park", start: 22, end: 32 },
           ],
         }}
-        onValueChange={(_, details) => outcome(details.reason)} // @outcome
+        onMentionsChange={(_, details) => outcome(details.reason)} // @outcome
       />
     </div>
   );

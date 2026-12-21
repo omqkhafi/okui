@@ -1,6 +1,6 @@
 "use client";
 
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const fruit = ["تفاح", "مشمش", "موز", "توت أزرق", "كرز", "تين", "عنب", "ليمون", "مانجو"];
@@ -13,14 +13,15 @@ export default function MorphSelectSearchExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex flex-wrap items-start gap-4">
-      <MorphSelect
+      <Select
+        morph
         label="مع بحث"
         items={items}
         searchable
         searchPlaceholder="ابحث عن فاكهة"
         onValueChange={outcome} // @outcome
       />
-      <MorphSelect label="بلا بحث" items={items} searchable={false} />
+      <Select morph label="بلا بحث" items={items} searchable={false} />
     </div>
   );
 }

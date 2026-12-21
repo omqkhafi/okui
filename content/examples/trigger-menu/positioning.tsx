@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { Label } from "@/components/okui/label";
-import { TriggerMenu, TriggerMenuContent, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -23,25 +23,20 @@ export default function TriggerMenuPositioningExample() {
   return (
     <div ref={setField} className="flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor="trigger-menu-position">Comment</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-position"
+        fullWidth
+        placeholder="Type @ to mention someone"
         triggers={[{ char: "@", items: people }]}
         onSelect={outcome} // @outcome
-      >
-        <TriggerMenuInput
-          id="trigger-menu-position"
-          fullWidth
-          placeholder="Type @ to mention someone"
-        />
-        <TriggerMenuContent
-          side="bottom"
-          align="end"
-          sideOffset={8}
-          alignOffset={0}
-          collisionPadding={16}
-          anchor={field}
-          keepMounted
-        />
-      </TriggerMenu>
+        side="bottom"
+        align="end"
+        sideOffset={8}
+        alignOffset={0}
+        collisionPadding={16}
+        anchor={field}
+        keepMounted
+      />
     </div>
   );
 }

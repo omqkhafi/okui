@@ -8,11 +8,8 @@ import {
   TokenInputTokenRemove,
   createTokenInputController,
   defaultCodec,
-  fromText,
   toLabel,
-  toText,
   type Token,
-  type TokenCodec,
   type TokenInputController,
   type TokenInputProps as TokenInputPrimitiveProps,
   type TokenInputValue,
@@ -46,34 +43,20 @@ import {
   fieldStep,
 } from "@/lib/okui/control";
 import { CloseIcon } from "@/lib/okui/icons/close";
+import {
+  fromMentionValue,
+  parseMentions,
+  sameMentions,
+  serializeMentions,
+  toMentionValue,
+  type Mention,
+  type MentionValue,
+} from "@/lib/okui/mentions";
 import { TONE as RECIPE } from "@/lib/okui/tone";
 import { cn } from "@/lib/utils";
 
 type Size = "xs" | "sm" | "default" | "lg" | "xl" | "2xl";
 type Tone = "neutral" | "info" | "success" | "warning" | "danger";
-
-// ---------------------------------------------------------------------------------------------
-// The value.
-// ---------------------------------------------------------------------------------------------
-
-/**
- * One mention in the text. `start` and `end` are offsets into `MentionValue.text`, which holds the
- * mention as it reads: the trigger and the label, such as `@Maya Chen`. `type` is the `type` of the
- * trigger it came from, and `id` is the `value` of the option that was chosen.
- */
-type Mention = {
-  type: string;
-  id: string;
-  label: string;
-  start: number;
-  end: number;
-};
-
-/** What a MentionInput holds: the text as it reads, and the mentions in it, in order. */
-type MentionValue = {
-  text: string;
-  mentions: Mention[];
-};
 
 /** One thing that can be mentioned: a person, a channel, a record. */
 type MentionOption = {
@@ -128,102 +111,6 @@ type MentionTrigger = TriggerRule & {
 };
 
 const key = (type: string, id: string) => `${type}\u0000${id}`;
-
-/**
- * Turns the value of the field into text and mentions. `charOf` gives the trigger of a mention's
- * type, so each mention reads as it does in the field. Mention ids are kept: a value read back
- * through `fromMentionValue` has the same mentions.
- */
-function toMentionValue(
-  value: TokenInputValue,
-  charOf: (type: string) => string = () => "@",
-): MentionValue {
-  let text = "";
-  const mentions: Mention[] = [];
-  for (const segment of value) {
-    if (typeof segment === "string") {
-      text += segment;
-      continue;
-    }
-    const start = text.length;
-    text += charOf(segment.type) + segment.label;
-    mentions.push({
-      type: segment.type,
-      id: segment.value,
-      label: segment.label,
-      start,
-      end: text.length,
-    });
-  }
-  return { text, mentions };
-}
-
-/**
- * Turns a value into the segments the field edits. A mention whose range is outside the text, or
- * inside another one, stays as the plain text it covers.
- */
-function fromMentionValue(value: MentionValue | undefined): TokenInputValue {
-  if (!value) return [];
-  const { text, mentions } = value;
-  const ordered = [...mentions].sort((a, b) => a.start - b.start);
-  const segments: TokenInputValue = [];
-  let cursor = 0;
-  for (const mention of ordered) {
-    if (mention.start < cursor || mention.end > text.length || mention.end <= mention.start) {
-      continue;
-    }
-    if (mention.start > cursor) segments.push(text.slice(cursor, mention.start));
-    segments.push({ type: mention.type, value: mention.id, label: mention.label });
-    cursor = mention.end;
-  }
-  if (cursor < text.length) segments.push(text.slice(cursor));
-  return segments;
-}
-
-/**
- * The value as text to store or send. Each mention is written as `[@label](type:id)` unless you
- * give a `format`, so the names can change and the ids still say who was meant. `codec` is the
- * form the field itself uses for `name`, the clipboard and `fromText`.
- */
-function serializeMentions(
-  value: MentionValue,
-  options: { format?: (mention: Mention) => string; codec?: TokenCodec } = {},
-): string {
-  const { format, codec = defaultCodec } = options;
-  if (!format) return toText(fromMentionValue(value), codec);
-  let out = "";
-  let cursor = 0;
-  for (const mention of [...value.mentions].sort((a, b) => a.start - b.start)) {
-    if (mention.start < cursor || mention.end > value.text.length) continue;
-    out += value.text.slice(cursor, mention.start) + format(mention);
-    cursor = mention.end;
-  }
-  return out + value.text.slice(cursor);
-}
-
-/** Text from `serializeMentions` back into a value, given the trigger of each type. */
-function parseMentions(
-  text: string,
-  charOf: (type: string) => string = () => "@",
-  codec: TokenCodec = defaultCodec,
-): MentionValue {
-  return toMentionValue(fromText(text, codec), charOf);
-}
-
-const sameMentions = (a: MentionValue, b: MentionValue) =>
-  a === b ||
-  (a.text === b.text &&
-    a.mentions.length === b.mentions.length &&
-    a.mentions.every((mention, index) => {
-      const other = b.mentions[index]!;
-      return (
-        mention.type === other.type &&
-        mention.id === other.id &&
-        mention.label === other.label &&
-        mention.start === other.start &&
-        mention.end === other.end
-      );
-    }));
 
 const tokensIn = (value: TokenInputValue): Token[] =>
   value.filter((segment): segment is Token => typeof segment !== "string");
@@ -362,6 +249,8 @@ type MentionInputProps = Omit<
   "aria-labelledby"?: string;
   "aria-describedby"?: string;
   "aria-invalid"?: boolean | "true" | "false";
+  /** The editable text. */
+  ref?: React.Ref<HTMLDivElement>;
 };
 
 const NO_TRIGGER = "@";
@@ -408,6 +297,7 @@ function MentionInput({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
   "aria-invalid": ariaInvalid,
+  ref,
   ...props
 }: MentionInputProps) {
   const messages = useMessages();
@@ -593,6 +483,7 @@ function MentionInput({
       }}
     >
       <TokenInputEditor
+        ref={ref}
         id={id}
         placeholder={placeholder}
         aria-label={ariaLabel}

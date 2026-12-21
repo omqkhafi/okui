@@ -43,7 +43,7 @@ function Scope({
 }) {
   return (
     <section
-      className={`${mode} flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-background px-5 pt-5 pb-12 text-foreground`}
+      className={`${mode} flex flex-col gap-4 overflow-hidden rounded-(--ok-radius-surface-lg) bg-background px-5 pt-5 pb-12 text-foreground shadow-md`}
       data-ok-scope=""
       aria-label={label}
     >
@@ -145,9 +145,9 @@ export function ShadowTokens({ locale }: { locale: Locale }) {
   const labels = { done: t.copied, failed: t.copyFailed };
   const rows = PAGE_RUNGS;
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border">
+    <div className="not-prose my-6 overflow-x-auto rounded-(--ok-radius-surface) bg-card shadow-md">
       <table className="w-full border-collapse text-sm">
-        <thead className="bg-muted text-xs text-muted-foreground">
+        <thead className="bg-muted/70 text-xs text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-2 text-start font-medium">
               {t.token}
@@ -162,7 +162,7 @@ export function ShadowTokens({ locale }: { locale: Locale }) {
         </thead>
         <tbody>
           {rows.map((name) => (
-            <tr key={name} className="border-t border-border align-top">
+            <tr key={name} className="align-top even:bg-muted/35">
               <th scope="row" className="px-4 py-3 text-start font-normal">
                 <span className="flex items-center gap-1">
                   <code dir="ltr" className="text-xs">{`--ok-shadow-${name}`}</code>
@@ -191,9 +191,9 @@ export function ShadowUses({ locale }: { locale: Locale }) {
   const t = SHADOW_PAGE[locale];
   const index = locale === "ar" ? 1 : 0;
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border">
+    <div className="not-prose my-6 overflow-x-auto rounded-(--ok-radius-surface) bg-card shadow-md">
       <table className="w-full border-collapse text-sm">
-        <thead className="bg-muted text-xs text-muted-foreground">
+        <thead className="bg-muted/70 text-xs text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-2 text-start font-medium">
               {t.level}
@@ -208,7 +208,7 @@ export function ShadowUses({ locale }: { locale: Locale }) {
         </thead>
         <tbody>
           {SHADOW_LEVELS.map((level) => (
-            <tr key={level.rung} className="border-t border-border align-top">
+            <tr key={level.rung} className="align-top even:bg-muted/35">
               <th scope="row" className="px-4 py-3 text-start font-normal">
                 <code dir="ltr" className="text-xs">
                   {RUNG_CLASS[level.rung]}

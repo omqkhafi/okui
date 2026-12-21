@@ -10,6 +10,8 @@ item: textarea
 example: textarea/basic
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
+  - /docs/components/input/triggers
   - /docs/components/label
 ---
 
@@ -22,8 +24,9 @@ related:
 - **منطقة النص** لنص حر قد يمتد إلى عدة أسطر.
 - **[حقل الإدخال](/docs/components/input)** لسطر واحد: اسم أو بريد أو رمز.
 - **محرر النص المنسّق** للتنسيق. ومنطقة النص تحمل نصًا عاديًا فقط.
+- **[المحفِّزات](#triggers)** تفتح اقتراحات عند المؤشر حين يُكتب `@` أو `/` أو `#`. ويُدرج الاختيار نصًا، أو يبقى إشارة بمعرّفها. ولسطر واحد استخدم [حقل إدخال](/docs/components/input/triggers).
 
-يثبّت تثبيت منطقة النص معها الأساس، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. وتستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون.
+يثبّت تثبيت منطقة النص معها الأساس والأيقونة وحقل الإدخال والصورة الرمزية، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. وتستورد `cn` من `@/lib/utils` الخاص بمشروعك، وهو غير مشحون. وتُحمَّل القائمة ومحرّر الإشارات حين يكون للحقل `triggers` أول مرة.
 
 <Callout type="note" title="المتطلبات">
   يجب أن يكون سجل `@okui` في ملف `components.json`، وأن يلفّ التطبيق الذي يعرض الرسائل شجرته
@@ -67,6 +70,18 @@ import { Textarea } from "@/components/okui/textarea";
 مع `focusRing`:
 
 <ComponentPreview name="textarea/variant-bare-ring" />
+
+### مع المحفِّزات {/* #variant-triggers */}
+
+منطقة النص ذات `triggers` تأخذ الأشكال نفسها. يرسم `soft` و`bare` الحقل، ويزيد `focusRing` الهالة، والقائمة سطح الطبقة العليا نفسه لـ Popover أيًّا كان الشكل.
+
+<ComponentPreview name="trigger-menu/variants" />
+
+<ComponentPreview name="mention-input/variants" />
+
+الحقل `bare` ذو الإشارات يعرض مؤشر الكتابة وحده ما دام في تركيز لوحة المفاتيح. امنحه `focusLine` أو `focusRing` إلا حيث يدلّ المكان نفسه على أن النص قابل للتحرير.
+
+<ComponentPreview name="mention-input/bare-focus" />
 
 ## الأحجام {/* #sizes */}
 
@@ -140,6 +155,12 @@ import { Textarea } from "@/components/okui/textarea";
 
 <ComponentPreview name="textarea/invalid" />
 
+### مع الإشارات {/* #states-mentions */}
+
+الحقل المعطّل ذو الإشارات لا يُركَّز ولا يُغيَّر. والحقل للقراءة فقط يمكن التركيز عليه والنسخ منه. و`aria-invalid` يلوّن الحقل بالأحمر.
+
+<ComponentPreview name="mention-input/states" />
+
 ## المضبوطة {/* #controlled */}
 
 مرّر `value` وحدّثها في `onChange`، أو في `onValueChange` التي تعطيك النص الجديد لا الحدث. استعملها لعدّاد أو معاينة حية أو مسودة تحفظها في مخزن.
@@ -170,6 +191,198 @@ import { Textarea } from "@/components/okui/textarea";
 
 <ComponentPreview name="textarea/always-left" />
 
+## المحفِّزات {/* #triggers */}
+
+أعطِ `Textarea` قائمة `triggers` فيفتح كتابةُ حرف مثل `@` للأشخاص أو `/` للأوامر أو `#` للقنوات اقتراحات عند المؤشر. وتضيق القائمة كلما كُتب، ثم يضع Enter أو Tab أو النقر الاختيار في النص. ولا يغادر التركيز الحقل.
+
+في الافتراضي يُكتب الاختيار حروفًا. اضبط `insert: "token"` على محفِّز حين يجب أن يبقى المختار قطعة واحدة لها معرّف: إشارة ملوّنة، يتحرك بها المؤشر كأنها حرف واحد، وتُحذف بضغطة Backspace واحدة، وتُحفظ فمن تتغير تسميته لاحقًا يبقى معروفًا.
+
+- **ليست اقتراحات حقل الإدخال.** [اقتراحات حقل الإدخال](/docs/components/input/suggestions) تعرض كلمات كاملة لحقل واحد. أما المحفِّزات فتعمل في أي موضع من نص أطول، وتبدأ من حرف، ويمكنها أن تسأل عن وسائط أمر.
+- **ليست لوحة أوامر.** [لوحة الأوامر](/docs/components/command) حقل بحث فوق قائمة تبقى مفتوحة، وهي تنفّذ أشياء.
+- **ليست حقل وسوم.** [حقل الوسوم](/docs/components/input/tag-input) قائمة وسوم بجانب الكتابة، لا داخل جملة.
+
+```tsx
+import { Textarea } from "@/components/okui/textarea";
+
+<Textarea
+  aria-label="Message"
+  placeholder="Type @ to mention someone"
+  triggers={[{ char: "@", items: people }]}
+/>;
+```
+
+والإشارة تحتفظ بمعرّفها:
+
+```tsx
+<Textarea
+  aria-label="Comment"
+  placeholder="Write a comment, @ to mention"
+  triggers={[{ char: "@", insert: "token", type: "person", items: people }]}
+  mentions={value}
+  onMentionsChange={setValue}
+/>
+```
+
+وتُصدّر `Textarea` أيضًا `createTriggerMenuController` و`createMentionController` و`createMentionMenuController` و`serializeMentions` و`parseMentions` و`toMentionValue` و`fromMentionValue` و`mentionLabel`.
+
+### النص {/* #trigger-text */}
+
+حقل والأشخاص الذين يعرضهم `@`. اكتب `@` واسمًا، وتحرّك بالأسهم، واضغط Enter أو Tab: يحلّ الاسم ومسافة محل المحفِّز وما بعده، ويبقى المؤشر بعده. و Escape تغلق القائمة وتُبقي النص.
+
+<ComponentPreview name="trigger-menu/basic" />
+
+### الإشارات {/* #mentions */}
+
+مع `insert: "token"` يصير اختيار اقتراح إشارة. وضغطة Backspace واحدة تحذف الإشارة كلها، والأسهم تعبر فوقها.
+
+<ComponentPreview name="mention-input/basic" />
+
+### عدة حروف {/* #trigger-chars */}
+
+المحفِّز هو `char` و`items`. ويجوز في حقل واحد عدة محفِّزات: أشخاص بعد `@` وأوامر بعد `/` وقنوات بعد `#`. والمحفِّز في وسط الكلمة لا يفتح، ولا الذي تتبعه مسافة. و`boundary: "start"` تجعل المحفِّز يطابق في أول النص فقط، فتهرب منه مسافة في البداية.
+
+و`items` بيانات أو دالة. والدالة هي السبيل لسؤال خادم: تُستدعى بالنص حين تتوقف الكتابة ومعها `AbortSignal`، والنص الأحدث يُلغي التحميل الأقدم.
+
+<ComponentPreview name="trigger-menu/triggers" />
+
+ولمحفِّز الرمز أيضًا `type` تحفظه كل إشارة، و`tone` يلوّنها.
+
+<ComponentPreview name="mention-input/triggers" />
+
+### الاقتراحات {/* #trigger-suggestions */}
+
+#### بيانات {/* #data */}
+
+أعطِ `items` نصوصًا وكائنات ومجموعات وفواصل. لكل كائن `value` و`label`، وقد يكون له `keywords` و`disabled` و`icon` و`mirror` و`hint`. والصفوف والمجموعات والفواصل تُرسم نيابةً عنك.
+
+<ComponentPreview name="trigger-menu/data" />
+
+#### التلميحات والمجموعات {/* #composed */}
+
+`spaces` و`pattern` و`maxLength` تقرّر ما يجوز أن يحويه النص، و`filter` كيف يضيّق العناصر، و`insertText` ما يحلّ محل المحفِّز وما كُتب بعده.
+
+<ComponentPreview name="trigger-menu/custom-items" />
+
+#### الأيقونات {/* #icons */}
+
+ضع `icon` على عنصر. يتجاهلها قارئ الشاشة، ويتجاهلها الترشيح والنص المُدرَج. والأيقونة التي تشير إلى اتجاه تأخذ `mirror`.
+
+<ComponentPreview name="trigger-menu/icons" />
+
+#### لا شيء وُجد {/* #empty */}
+
+بلا `empty` تُغلق القائمة ما دام لا شيء يطابق. ومعها تبقى مفتوحة وتقول ذلك.
+
+<ComponentPreview name="trigger-menu/empty" />
+
+#### التحميل {/* #async */}
+
+ما دام محمِّل يعمل تكون القائمة `aria-busy` وتخفت، وتبقى آخر النتائج حتى تصل التالية.
+
+<ComponentPreview name="trigger-menu/async" />
+
+<ComponentPreview name="mention-input/async" />
+
+#### البحث بالعربية {/* #filter */}
+
+يضيّق المحفِّز عناصره كما تفعل [لوحة الأوامر](/docs/components/command#arabic). يتجاهل حالة الأحرف والتشكيل والتطويل، ويعدّ كل ألف وهمزة حرفًا واحدًا، فالاسم المكتوب بلا همزة يجد الاسم المكتوب بها.
+
+<ComponentPreview name="trigger-menu/filter" />
+
+<ComponentPreview name="mention-input/filter" />
+
+### الأوامر {/* #commands */}
+
+العنصر الذي له `arguments` يسأل عن كل وسيط بالترتيب بعد اختياره. وTab تقبل الاقتراح المحدّد وتنتقل إلى الوسيط التالي، وEnter تنهي حين لا تبقى إلا وسائط اختيارية، وBackspace قبل بداية وسيط ترجع. و`after: "submit"` ترسل النموذج بعد إدراج العنصر.
+
+<ComponentPreview name="trigger-menu/commands" />
+
+#### المتابعة {/* #continue */}
+
+`after: "continue"` تُبقي القائمة مفتوحة بعد اختيار عنصر وتعرض عناصر المحفِّز نفسه للنص الذي يُكتب بعده.
+
+<ComponentPreview name="trigger-menu/continue" />
+
+### قيمة الإشارات {/* #value */}
+
+#### متحكَّم بها {/* #controlled-mentions */}
+
+`mentions` و`onMentionsChange` تحملان النص والإشارات. احفظ الإشارات، أو النص من `serializeMentions`، لا `mentions.text` وحدها.
+
+<ComponentPreview name="mention-input/value" />
+
+#### الإرسال {/* #submit */}
+
+Enter يرسل وShift+Enter يضيف سطرًا، إلا إذا كانت قائمة مفتوحة فيختار Enter. و`onSubmit` تتلقى قيمة الإشارات حين يُدرج محفِّز رموزًا.
+
+<ComponentPreview name="mention-input/submit" />
+
+#### في نموذج {/* #mention-form */}
+
+مع `name` يرسل الحقل نصه تحت هذا الاسم، و`required` تمنع حقلًا فارغًا. وتُكتب كل إشارة `[@label](type:id)`.
+
+<ComponentPreview name="mention-input/form" />
+
+### قواعد الإشارات {/* #mention-rules */}
+
+#### الحد {/* #limit */}
+
+`maxMentions` يحدّ الإشارات في النص.
+
+<ComponentPreview name="mention-input/limit" />
+
+#### التكرار {/* #duplicates */}
+
+في الافتراضي يُشار إلى الشخص مرة واحدة. و`allowDuplicates` تسمح بالإشارة إلى الشخص نفسه مرة أخرى.
+
+<ComponentPreview name="mention-input/duplicates" />
+
+#### الحذف {/* #removable */}
+
+`removable` يرسم زرًا صغيرًا في كل إشارة. و`tokenDeletion` تختار كيف تعمل Backspace بجانب واحدة. و`defaultMentions` تبدأ الحقل بنص وإشارات فيه.
+
+<ComponentPreview name="mention-input/removable" />
+
+#### الارتفاع {/* #rows */}
+
+الحقل متعدد الأسطر ذو محفِّزات الرموز يبدأ بـ `minRows` أسطر، وينمو مع نصه إلى `maxRows`، ثم يتمرّر.
+
+<ComponentPreview name="mention-input/rows" />
+
+### الموضع {/* #positioning */}
+
+تنفتح القائمة تحت المؤشر وتنقلب لتبقى على الشاشة. و`side` و`align` و`sideOffset` و`alignOffset` و`anchor` و`keepMounted` تضعها.
+
+<ComponentPreview name="trigger-menu/positioning" />
+
+### التحكم بها {/* #trigger-controlled */}
+
+#### حالة الفتح {/* #controlled-state */}
+
+مرّر `open` وحدّثه في `onOpenChange`. و`onQueryChange` تبلّغ بالنص بعد المحفِّز. و Escape تصرف المطابقة، و`triggerShortcut` تعيد فتحها: Control+Space في الافتراضي.
+
+<ComponentPreview name="trigger-menu/controlled" />
+
+#### وحدة تحكم {/* #controller */}
+
+`createTriggerMenuController()` تفتح القائمة وتُدرج نصًا وتقرأ المطابقة. و`createMentionController()` تُدرج إشارة وتقرأ الحقل وتمسحه. والزر الذي يقود أيًّا منهما يجب ألا يأخذ تركيز الحقل: أوقف `mousedown` عليه.
+
+<ComponentPreview name="trigger-menu/controller" />
+
+<ComponentPreview name="mention-input/controller" />
+
+#### رفض الصرف {/* #dismiss */}
+
+`dismissible={false}` تمنع Escape وضغطة خارج القائمة من إغلاقها، و`onDismissAttempt` تبلّغ بالمحاولة المرفوضة.
+
+<ComponentPreview name="trigger-menu/dismiss" />
+
+### الحركة {/* #motion */}
+
+تتكبّر القائمة من `--ok-popup-scale` نحو المؤشر، وتنزلق بضع بكسلات من الجهة التي حطّت عليها، وتظهر تدريجيًا خلال `--ok-dur-menu`. وتحت تقليل الحركة لا يبقى إلا الظهور التدريجي. ولون الإشارة يتغيّر خلال `--ok-dur-hover`.
+
+ولا تتحول إلى ورقة سفلية على شاشات اللمس: لوحة المفاتيح على الشاشة تغطي أسفلها أصلًا والشخص يكتب.
+
 ## في السياق {/* #context */}
 
 ### التواصل مع الدعم {/* #context-support */}
@@ -198,11 +411,29 @@ import { Textarea } from "@/components/okui/textarea";
 - نص الأحجام حتى `lg` بحجم `text-base` دون نقطة التوقف `md` حتى لا تكبّر متصفحات الجوال الصفحة عند التركيز.
 - داخل Field يُربط الوصف والخطأ بـ`aria-describedby`، ويضبط Field الخاصية `aria-invalid`.
 - اختصار الإرسال إضافة: النموذج الذي فيه زر إرسال ظاهر يعمل للجميع، فأبقِ الزر.
+- مع `triggers` يبقى التركيز في الحقل بينما تحرّك الأسهم التحديد. والقائمة `listbox` وعناصرها `option`. ويبقى الحقل متعدد الأسطر مربع نص ويشير إلى القائمة بـ `aria-controls`. والأعداد والتحميل تُقال عبر سطر حالة مهذّب، لا عبر الحقل.
+- تُقرأ الإشارة كتسميتها ونوعها، مثل «مايا تشن شخص». و`description` المحفِّز هو النوع.
+- يمكن تحديد العناصر المعطّلة، لكن لا تُختار.
+
+### لوحة المفاتيح {/* #keyboard */}
+
+| المفتاح                            | ما يفعله                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------- |
+| كتابة محفِّز                         | يفتح القائمة عند المؤشر، ويضيّقها كلما كُتب النص.                                  |
+| <kbd>↓</kbd> <kbd>↑</kbd>          | يحرّكان التحديد ما دامت القائمة مفتوحة. ويبقى المؤشر في الحقل.                    |
+| <kbd>Enter</kbd>                   | يختار العنصر المحدّد. ومع محفِّزات الرموز بلا قائمة مفتوحة يرسل Enter أو يضيف سطرًا. |
+| <kbd>Tab</kbd>                     | يختار العنصر المحدّد، أو يقبل وسيطًا وينتقل إلى التالي.                            |
+| <kbd>Esc</kbd>                     | يغلق القائمة ويصرف المطابقة. ويبقى النص.                                         |
+| <kbd>Ctrl</kbd> + <kbd>Space</kbd> | يعيد فتح مطابقة مصروفة والمؤشر فيها. و`triggerShortcut` تغيّر المفتاح.            |
+| <kbd>Backspace</kbd>               | بجانب إشارة يحذفها كما تقول `tokenDeletion`. وقبل بداية وسيط يرجع.               |
 
 ## الكتابة من اليمين إلى اليسار {/* #rtl */}
 
 - الاتجاه `auto`: منطقة النص التي فيها نص عربي تجري من اليمين إلى اليسار، والتي فيها نص إنجليزي من اليسار إلى اليمين، أيًّا كان اتجاه الصفحة.
 - تستخدم الحشوات خصائص منطقية.
+- مع `triggers` تنفتح القائمة عند المؤشر في أي من الاتجاهين. والإشارة مقطع معزول: اسم عربي داخل نص إنجليزي، أو لاتيني داخل عربي، يحفظ ترتيب حروفه. و`@` و`/` و`#` تعمل بعد الكلمات العربية.
+
+<ComponentPreview name="mention-input/direction" />
 
 ## مرجع الواجهة {/* #api */}
 
@@ -210,23 +441,83 @@ import { Textarea } from "@/components/okui/textarea";
 
 <PropsTable>
 
-| الخاصية          | النوع                                                | الافتراضي   | الوصف                                                                                                                                                                     |
-| ---------------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `autoResize`     | `boolean`                                            | `true`      | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.                                                                                                                                |
-| `fullWidth`      | `boolean`                                            | `false`     | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                                                                                                                              |
-| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | الحد الأدنى للارتفاع، مقيسًا من `--ok-textarea-min`: 3 أو 3.5 أو 4 أو 5 أو 6 أو 7rem. ويتبع نصف القطر والنص الحجم كما في حقل الإدخال.                                      |
-| `variant`        | `"soft" \| "bare"`                                   | `"soft"`    | الشكل: تعبئة بلا حافة، أو بلا صندوق إطلاقًا.                                                                                                                               |
-| `focusRing`      | `boolean`                                            | `false`     | يُظهر الهالة الناعمة حول الحقل أثناء تركيز لوحة المفاتيح. مطفأة افتراضيًا في كل الحقول كما في `Input`، ويمكن لـ `FieldLookProvider` ضبطها لشجرة كاملة.                      |
-| `focusLine`      | `boolean`                                            | `false`     | للشكل `bare` فقط: خطّ رفيع تحت النص ما دام الحقل في تركيز لوحة المفاتيح، بسمك 1px وبلون علامة التركيز. من دونه لا يعرض الحقل المجرد سوى مؤشر الكتابة. لا أثر له في `soft`. |
-| `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                                                                                                                                    |
-| `alwaysLeft`     | `boolean`                                            | `false`     | يُبقي النص يُقرأ من اليسار إلى اليمين وعند اليسار مهما كانت اللغة. وإن حُدّد `dir` فهو الأولى.                                                                                |
-| `onValueChange`  | `(value: string) => void`                            | لا شيء      | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.                                                                                                                  |
-| `submitShortcut` | `"enter" \| "mod+enter"`                             | لا شيء      | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.                                                                                                                   |
-| `onSubmit`       | `(value: string) => void`                            | لا شيء      | يستدعيها الاختصار بالنص. وبدونها يُرسَل النموذج.                                                                                                                            |
+| الخاصية              | النوع                                                | الافتراضي             | الوصف                                                                                                                                                                     |
+| -------------------- | ---------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `autoResize`         | `boolean`                                            | `true`                | تنمو مع النص بين رمزَي الحد الأدنى والأقصى.                                                                                                                                |
+| `fullWidth`          | `boolean`                                            | `false`               | يملأ عرض حاويته. وبدونها يكون العرض `20rem`.                                                                                                                              |
+| `size`               | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`           | الحد الأدنى للارتفاع، مقيسًا من `--ok-textarea-min`: 3 أو 3.5 أو 4 أو 5 أو 6 أو 7rem. ويتبع نصف القطر والنص الحجم كما في حقل الإدخال.                                      |
+| `variant`            | `"soft" \| "bare"`                                   | `"soft"`              | الشكل: تعبئة بلا حافة، أو بلا صندوق إطلاقًا.                                                                                                                               |
+| `focusRing`          | `boolean`                                            | `false`               | يُظهر الهالة الناعمة حول الحقل أثناء تركيز لوحة المفاتيح. مطفأة افتراضيًا في كل الحقول كما في `Input`، ويمكن لـ `FieldLookProvider` ضبطها لشجرة كاملة.                      |
+| `focusLine`          | `boolean`                                            | `false`               | للشكل `bare` فقط: خطّ رفيع تحت النص ما دام الحقل في تركيز لوحة المفاتيح، بسمك 1px وبلون علامة التركيز. من دونه لا يعرض الحقل المجرد سوى مؤشر الكتابة. لا أثر له في `soft`. |
+| `dir`                | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`              | تتبع أول حرف قوي يُكتب. اضبطها للتجاوز.                                                                                                                                    |
+| `alwaysLeft`         | `boolean`                                            | `false`               | يُبقي النص يُقرأ من اليسار إلى اليمين وعند اليسار مهما كانت اللغة. وإن حُدّد `dir` فهو الأولى.                                                                                |
+| `onValueChange`      | `(value: string) => void`                            | لا شيء                | تُستدعى بالنص الجديد. إضافة: تعمل `onChange` كما في HTML.                                                                                                                  |
+| `submitShortcut`     | `"enter" \| "mod+enter"`                             | لا شيء                | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.                                                                                                                   |
+| `onSubmit`           | `(value: string \| MentionValue) => void`            | لا شيء                | يستدعيها الاختصار بالنص، أو بقيمة الإشارات حين يُدرج محفِّز رموزًا. وبدونها يُرسَل النموذج.                                                                                     |
+| `triggers`           | `FieldTrigger[]`                                     | لا شيء                | الحروف التي تفتح قائمة اقتراحات عند المؤشر. انظر [المحفِّزات](#api-triggers).                                                                                               |
+| `onTriggerSelect`    | `(value, details) => void \| Promise`                | لا شيء                | تعمل حين يُختار اقتراح نصي. و`details.insert()` تُدرج نصًا آخر، و`details.preventDefault()` تتخطى الإدراج الافتراضي. و`onSelect` هو الحدث الأصلي في HTML.                    |
+| `onSelect`           | حدث التحديد الأصلي                                   | لا شيء                | حدث تحديد النص الأصلي في HTML.                                                                                                                                            |
+| `autoHighlight`      | `boolean`                                            | `true`                | تحدّد أول مطابقة، فيختارها Enter وTab.                                                                                                                                     |
+| `loop`               | `boolean`                                            | `true`                | هل تلفّ الأسهم من آخر عنصر إلى الأول.                                                                                                                                      |
+| `triggerShortcut`    | `string`                                             | `"ctrl+space"`        | تعيد فتح مطابقة صرفتها Escape.                                                                                                                                            |
+| `dismissible`        | `boolean`                                            | `true`                | هل يمكن لـ Escape وضغطة خارج القائمة إغلاقها.                                                                                                                             |
+| `open`               | `boolean`                                            | لا شيء                | تتحكم في فتح القائمة. ولا تظهر إلا ما دامت هناك مطابقة.                                                                                                                   |
+| `controller`         | وحدة تحكم                                            | لا شيء                | تفتح وتغلق وتُدرج من أي مكان.                                                                                                                                              |
+| `empty`              | `boolean \| ReactNode`                               | `false`               | تُبقي القائمة مفتوحة برسالة حين لا يطابق شيء. ومفعّلة افتراضيًا لمحفِّزات الرموز.                                                                                              |
+| `mentions`           | `MentionValue`                                       | لا شيء                | النص وإشاراته، حين يُدرج محفِّز رموزًا.                                                                                                                                       |
+| `defaultMentions`    | `MentionValue`                                       | فارغ                  | النص والإشارات في البداية، حين يملك الحقل قيمته.                                                                                                                          |
+| `onMentionsChange`   | `(value, details) => void`                           | لا شيء                | تعمل عند كل تغيّر في حقل الرموز.                                                                                                                                           |
+| `onMentionAdd`       | `(mention) => void`                                  | لا شيء                | تعمل حين يُختار اقتراح ويصير في النص.                                                                                                                                      |
+| `maxMentions`        | `number`                                             | لا شيء                | أكثر الإشارات التي يجوز أن يحملها النص.                                                                                                                                   |
+| `allowDuplicates`    | `boolean`                                            | `false`               | تسمح بالإشارة إلى الشخص نفسه مرة أخرى.                                                                                                                                    |
+| `removable`          | `boolean`                                            | `false`               | ترسم زر حذف صغيرًا في كل إشارة.                                                                                                                                            |
+| `tokenDeletion`      | `"whole" \| "select" \| "revert"`                    | `"whole"`             | ما تفعله Backspace وDelete بجانب إشارة.                                                                                                                                   |
+| `minRows`, `maxRows` | `number`                                             | لا شيء                | الأسطر التي يبدأ بها حقل الرموز والتي ينمو إليها قبل أن يتمرّر.                                                                                                            |
+| `side`, `align`      | موضع                                                 | `"bottom"`، `"start"` | أين تقف القائمة نسبةً إلى المؤشر، وكيف تصطف.                                                                                                                               |
+| `anchor`             | عنصر                                                 | لا شيء                | تضع القائمة مقابل عنصر آخر، كالحقل كله.                                                                                                                                   |
 
 </PropsTable>
 
 وتُمرَّر بقية خصائص `textarea` الأصلي كما هي. وتأتي الارتفاعات من `--ok-textarea-min` و`--ok-textarea-max`.
+
+### المحفِّزات {/* #api-triggers */}
+
+كل عنصر في `triggers` هو `FieldTrigger`.
+
+<PropsTable>
+
+| الخاصية       | النوع                                                       | الافتراضي              | الوصف                                                                     |
+| ------------- | ----------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------- |
+| `char`        | `string`                                                    | مطلوب                  | النص الذي يبدأ مطابقة: `"@"` أو `"/"` أو `"#"`.                           |
+| `items`       | بيانات أو محمِّل                                              | لا شيء                 | الاقتراحات، أو دالة تُعطى النص و`AbortSignal`.                             |
+| `insert`      | `"text" \| "token"`                                         | `"text"`               | `"text"` تكتب حروفًا. و`"token"` تكتب إشارة تحفظ `value` الخيار معرّفًا لها. |
+| `type`        | `string`                                                    | الـ `char`             | نوع الإشارة التي يصنعها محفِّز الرموز. فريد بين محفِّزات الرموز.              |
+| `tone`        | `"neutral" \| "info" \| "success" \| "warning" \| "danger"` | `"info"`               | لون إشارة الرمز.                                                          |
+| `avatars`     | `boolean`                                                   | `false`                | ترسم صورة رمزية مستديرة قبل كل اقتراح رمز.                                |
+| `description` | `string`                                                    | لا شيء                 | ما يقوله قارئ الشاشة بعد تسمية إشارة الرمز، مثل «شخص».                    |
+| `insertText`  | `(item, details) => string`                                 | المحفِّز والتسمية ومسافة | ما يحلّ محل المحفِّز والنص، لمحفِّز نصي.                                       |
+| `boundary`    | `"start" \| "line" \| "word" \| "anywhere"`                 | `"word"`               | أين يجوز أن تبدأ مطابقة.                                                  |
+| `filter`      | `"contains" \| "startsWith" \| false \| function`           | مرشّح البحث             | كيف تضيّق الكتابة عناصر البيانات.                                          |
+| `spaces`      | `number \| boolean`                                         | `false`                | هل يجوز أن يحوي النص مسافات.                                              |
+
+</PropsTable>
+
+### قيمة الإشارات {/* #api-value */}
+
+<PropsTable>
+
+| النوع          | الحقول                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `MentionValue` | `text`، النص كما يُقرأ مع كتابة كل إشارة كمحفِّزها وتسميتها، و`mentions`، قائمة الإشارات بالترتيب.    |
+| `Mention`      | `type` و`id` (`value` الخيار) و`label` و`start` و`end`، إزاحتا الإشارة في `text` بما فيهما المحفِّز. |
+
+</PropsTable>
+
+`serializeMentions(value, { format, codec })` تكتب القيمة نصًا للحفظ. و`parseMentions` تقرأ ذلك النص. و`toMentionValue` و`fromMentionValue` تحوّلان من القطع التي يحررها الحقل وإليها.
+
+### التنسيق {/* #api-styling */}
+
+القائمة سطح الطبقة العليا نفسه لـ Popover. وللإشارة `data-slot="token-input-token"` و`data-token-type` و`data-selected` و`data-pending` و`data-unresolved`. و`--ok-mention-input-chip` ارتفاع الإشارة، و`--ok-mention-input-tone` لون دور نبرتها.
 
 ## الأسئلة الشائعة {/* #faq */}
 
@@ -249,3 +540,11 @@ import { Textarea } from "@/components/okui/textarea";
 ### هل تحتاج منطقة النص إلى تسمية؟ {/* #faq-5 */}
 
 نعم. أعطها Label ظاهرة، أو تسمية Field، أو aria-label. وفي التطوير تُسجَّل رسالة تحذير لمنطقة نص بلا اسم خارج Field.
+
+### متى أدرج نصًا ومتى إشارة؟ {/* #faq-6 */}
+
+أدرج نصًا حين يكون الاختيار حروفًا فقط، كأمر يبدأ بشرطة مائلة أو اسم لا يحتاج أحد إلى تحديده لاحقًا. وأدرج رمزًا حين يجب أن يبقى المختار شيئًا واحدًا له معرّف، كشخص يُشعَر.
+
+### كيف أحمّل الاقتراحات من خادم؟ {/* #faq-7 */}
+
+أعطِ المحفِّز دالة عناصره. تتلقى النص وإشارة إلغاء حين تتوقف الكتابة، والنص الأحدث يلغي الطلب الأقدم.

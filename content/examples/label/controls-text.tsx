@@ -1,7 +1,7 @@
 import { Input } from "@/components/okui/input";
 import { Label } from "@/components/okui/label";
 import { NumberInput } from "@/components/okui/number-input";
-import { PasswordInput } from "@/components/okui/password-input";
+import { PasswordField } from "@/components/okui/password-field";
 import { PhoneInput } from "@/components/okui/phone-input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
@@ -33,7 +33,7 @@ export default function LabelControlsTextExample() {
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="text-password">Password</Label>
-        <PasswordInput
+        <PasswordField
           onValueChange={(value) => outcome(value, "passwordInput")} // @outcome
           fullWidth
           id="text-password"

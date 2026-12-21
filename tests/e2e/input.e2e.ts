@@ -616,7 +616,16 @@ test.describe("accessibility and rendering", () => {
     });
   }
 
-  for (const route of ["/lab/inputs", "/en/docs/components/input", "/ar/docs/components/input"]) {
+  for (const route of [
+    "/lab/inputs",
+    "/en/docs/components/input",
+    "/ar/docs/components/input",
+    "/en/docs/components/input/email",
+    "/en/docs/components/input/search",
+    "/en/docs/components/input/url",
+    "/en/docs/components/input/password",
+    "/ar/docs/components/input/password",
+  ]) {
     test(`${route} renders on the server and hydrates without errors`, async ({ page }) => {
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));
@@ -639,6 +648,31 @@ test.describe("accessibility and rendering", () => {
       "dir",
       "auto",
     );
+    await expect(page.getByTestId("email-input")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByTestId("password-field")).toHaveAttribute("type", "password");
+    const signup = page.getByTestId("password-signup");
+    const described = await signup.getAttribute("aria-describedby");
+    expect(described?.split(" ").length).toBeGreaterThanOrEqual(2);
     await context.close();
+  });
+
+  test("password strength and rules describe the field after hydration", async ({ page }) => {
+    const problems: string[] = [];
+    page.on("pageerror", (error) => problems.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") problems.push(message.text());
+    });
+    await open(page, "/lab/inputs");
+    const signup = page.getByTestId("password-signup");
+    const described = await signup.getAttribute("aria-describedby");
+    expect(described).toBeTruthy();
+    for (const id of described!.split(" ")) {
+      await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+    }
+    await page.getByRole("button", { name: "Toggle password rules" }).click();
+    const after = await signup.getAttribute("aria-describedby");
+    expect(after?.split(" ").length).toBe(1);
+    await expect(page.getByRole("list", { name: "Password requirements" })).toHaveCount(0);
+    expect(problems).toEqual([]);
   });
 });

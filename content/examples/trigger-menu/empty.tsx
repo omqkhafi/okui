@@ -1,13 +1,7 @@
 "use client";
 
 import { Label } from "@/components/okui/label";
-import {
-  TriggerMenu,
-  TriggerMenuContent,
-  TriggerMenuEmpty,
-  TriggerMenuInput,
-  TriggerMenuList,
-} from "@/components/okui/trigger-menu";
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -18,23 +12,21 @@ const people = [
   { value: "tomasz", label: "Tomasz Wójcik" },
 ];
 
-// Rendering a `TriggerMenuEmpty` keeps the list open when nothing matches, with its message.
-// Without one the list closes, and typing on or deleting back opens it again.
+// `empty` keeps the list open when nothing matches, with its message. Without it the list closes,
+// and typing on or deleting back opens it again.
 export default function TriggerMenuEmptyExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor="trigger-menu-empty">Message</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-empty"
+        fullWidth
+        placeholder="Type @zzz"
+        empty="No one found"
         triggers={[{ char: "@", items: people }]}
         onSelect={outcome} // @outcome
-      >
-        <TriggerMenuInput id="trigger-menu-empty" fullWidth placeholder="Type @zzz" />
-        <TriggerMenuContent>
-          <TriggerMenuEmpty>No one found</TriggerMenuEmpty>
-          <TriggerMenuList />
-        </TriggerMenuContent>
-      </TriggerMenu>
+      />
     </div>
   );
 }

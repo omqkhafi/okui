@@ -215,6 +215,13 @@
     --ok-switch-squish: 1.25;
     --ok-textarea-min: 4rem;
     --ok-textarea-max: 16rem;
+    /* Defaults of a field of the md size. Each field of another size overwrites them on its root. */
+    --ok-input-px: var(--ok-control-md-px);
+    --ok-input-gap: var(--ok-control-md-gap);
+    --ok-input-icon: var(--ok-control-md-icon);
+    --ok-input-affix-gap: var(--ok-space-stack-sm);
+    --ok-input-clear: calc(var(--ok-input-icon) + var(--ok-input-gap) * 1.5);
+    --ok-input-start-guess: 2.5rem;
     --ok-ring-width: 3px;
     --ok-ring-offset: 2px;
     --ok-ring-color: var(--ring, currentColor);

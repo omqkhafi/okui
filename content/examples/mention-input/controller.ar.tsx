@@ -1,16 +1,16 @@
 "use client";
 
+import { Button } from "@/components/okui/button";
 import * as React from "react";
 
-import { Button } from "@/components/okui/button";
 import {
-  MentionInput,
+  Textarea,
   createMentionController,
   createMentionMenuController,
-  type MentionOption,
-} from "@/components/okui/mention-input";
+  type FieldTriggerOption,
+} from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "مهندس" },
   { value: "eman", label: "إيمان العتيبي", description: "قائدة التصميم" },
   { value: "khalid", label: "خالد المطيري", description: "المنتج" },
@@ -57,13 +57,21 @@ export default function MentionInputControllerExample() {
           مسح
         </Button>
       </div>
-      <MentionInput
+      <Textarea
         aria-label="تعليق"
         controller={input}
         fullWidth
         menuController={menu}
         placeholder="اكتب تعليقًا، @ للإشارة"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
       />
     </div>
   );

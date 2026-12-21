@@ -1,6 +1,6 @@
 "use client";
 
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 
 const items = [
   { value: "a", label: "ألفا" },
@@ -11,10 +11,10 @@ const items = [
 export default function MorphSelectStatesExample() {
   return (
     <div className="grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
-      <MorphSelect label="معطّل" items={items} defaultValue="a" disabled />
-      <MorphSelect label="للقراءة فقط" items={items} defaultValue="b" readOnly />
-      <MorphSelect label="جارٍ التحميل" items={items} defaultValue="c" loading />
-      <MorphSelect label="غير صالح" items={items} invalid placeholder="مطلوب" />
+      <Select morph label="معطّل" items={items} defaultValue="a" disabled />
+      <Select morph label="للقراءة فقط" items={items} defaultValue="b" readOnly />
+      <Select morph label="جارٍ التحميل" items={items} defaultValue="c" loading />
+      <Select morph label="غير صالح" items={items} invalid placeholder="مطلوب" />
     </div>
   );
 }

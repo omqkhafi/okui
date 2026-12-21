@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/components/okui/button";
 import { Label } from "@/components/okui/label";
-import { TriggerMenu, TriggerMenuHint, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import { Button } from "@/components/okui/button";
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 import * as React from "react";
 
@@ -50,20 +50,16 @@ export default function TriggerMenuCommandsExample() {
       }}
     >
       <Label htmlFor="trigger-menu-commands">الرسالة</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-commands"
+        name="message"
+        fullWidth
+        placeholder="اكتب / للأوامر"
         triggers={[{ char: "/", boundary: "start", type: "command", items: commands }]}
-        onSelect={
+        onTriggerSelect={
           (value, details) => outcome({ command: value, ...details.arguments }) // @outcome
         }
-      >
-        <TriggerMenuInput
-          id="trigger-menu-commands"
-          name="message"
-          fullWidth
-          placeholder="اكتب / للأوامر"
-        />
-        <TriggerMenuHint />
-      </TriggerMenu>
+      />
       <div className="flex items-center gap-3">
         <Button type="submit">إرسال</Button>
         {sent ? <span className="text-sm text-muted-foreground">{sent}</span> : null}

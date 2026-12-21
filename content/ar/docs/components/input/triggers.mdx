@@ -1,0 +1,93 @@
+---
+title: محفِّزات حقل الإدخال
+nav: محفِّزات
+description: "حقل إدخال ذو محفِّزات يفتح اقتراحات عند المؤشر حين يُكتب حرف مثل @ أو /، ويُدرج الاختيار نصًا أو يبقى إشارة بمعرّفها."
+kind: component
+group: components
+category: forms
+order: 6
+status: beta
+parent: /docs/components/input
+item: input
+example: trigger-menu/single-line
+related:
+  - /docs/components/input
+  - /docs/components/textarea
+  - /docs/components/input/suggestions
+---
+
+## الاستخدام {/* #usage */}
+
+`Input` ذو `triggers` هو صورة السطر الواحد من [منطقة النص](/docs/components/textarea#triggers). اكتب `@` فتنفتح القائمة عند المؤشر. وكثيرًا ما يرسل Enter النموذج في سطر واحد، فلا يُحدَّد شيء حتى يحرّك سهم، ويختار Enter بعد ذلك فقط.
+
+في الافتراضي يُكتب الاختيار حروفًا. اضبط `insert: "token"` حين يجب أن يبقى الاختيار قطعة واحدة لها معرّف.
+
+```tsx
+import { Input } from "@/components/okui/input";
+
+<Input
+  aria-label="Assignee"
+  placeholder="Type @ to assign someone"
+  triggers={[{ char: "@", items: people }]}
+  autoHighlight={false}
+/>;
+```
+
+ويُصدّر `Input` المساعدات نفسها التي تصدّرها منطقة النص: `createTriggerMenuController` و`createMentionController` و`serializeMentions` و`parseMentions`.
+
+## أمثلة {/* #examples */}
+
+### سطر واحد {/* #single-line */}
+
+لا يُحدَّد شيء حتى يحرّك سهم (`autoHighlight={false}`)، وتتوقف الأسهم عند طرفي القائمة (`loop={false}`).
+
+<ComponentPreview name="trigger-menu/single-line" />
+
+### إشارات في سطر واحد {/* #mentions */}
+
+محفِّز الرموز على حقل إدخال لا يضيف سطرًا أبدًا. وEnter يرسل، أو يختار ما دامت قائمة مفتوحة وقد حدّد سهم اقتراحًا.
+
+<ComponentPreview name="mention-input/single-line" />
+
+### الأحجام {/* #sizes */}
+
+`size` تعطي الحقل ارتفاعه وصفوف القائمة ارتفاعها، من `xs` إلى `2xl`.
+
+<ComponentPreview name="trigger-menu/sizes" />
+
+<ComponentPreview name="mention-input/sizes" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- الحقل ذو السطر الواحد مربع تحرير مركّب مع `aria-expanded`. ويبقى التركيز في الحقل بينما تحرّك الأسهم التحديد.
+- أعطِ الحقل تسمية ظاهرة أو تسمية حقل أو `aria-label`.
+
+## RTL {/* #rtl */}
+
+- يتبع الحقل ما يُكتب، وتنفتح القائمة عند المؤشر في أي من الاتجاهين.
+- `align="start"` تتبع اتجاه القراءة.
+
+## مرجع الواجهة {/* #api */}
+
+هذه الخصائص فوق خصائص [حقل الإدخال](/docs/components/input#api). وخصائص المحفِّز والإشارة والموضع هي نفسها في [منطقة النص](/docs/components/textarea#api).
+
+<PropsTable>
+
+| الخاصية           | النوع                                 | الافتراضي | الوصف                                                                  |
+| ----------------- | ------------------------------------- | --------- | ---------------------------------------------------------------------- |
+| `triggers`        | `FieldTrigger[]`                      | لا شيء    | الحروف التي تفتح قائمة اقتراحات عند المؤشر.                            |
+| `onTriggerSelect` | `(value, details) => void \| Promise` | لا شيء    | تعمل حين يُختار اقتراح محفِّز. ويبقى `onSelect` حدث HTML الأصلي.          |
+| `autoHighlight`   | `boolean`                             | `false`   | تحدّد أول مطابقة. مطفأة في حقل الإدخال لأن Enter كثيرًا ما يرسل النموذج. |
+| `mentions`        | `MentionValue`                        | لا شيء    | النص وإشاراته، حين يُدرج محفِّز رموزًا.                                    |
+
+</PropsTable>
+
+## أسئلة شائعة {/* #faq */}
+
+### لماذا لا يُحدَّد شيء حين تنفتح القائمة؟ {/* #faq-1 */}
+
+كثيرًا ما يرسل Enter النموذج في سطر واحد، فلا تُحدَّد أول مطابقة حتى يحرّك سهم. شغّل التمييز التلقائي لتختار بـ Enter فورًا.
+
+### هل هذا مثل اقتراحات حقل الإدخال؟ {/* #faq-2 */}
+
+لا. الاقتراحات تعرض كلمات كاملة للحقل. أما المحفِّزات فتنفتح من حرف في أي موضع من النص، ومحفِّز الرموز يحفظ معرّفًا.

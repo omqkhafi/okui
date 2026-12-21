@@ -1,14 +1,10 @@
 "use client";
 
+import { Label } from "@/components/okui/label";
+import { Button } from "@/components/okui/button";
 import * as React from "react";
 
-import { Button } from "@/components/okui/button";
-import { Label } from "@/components/okui/label";
-import {
-  TriggerMenu,
-  TriggerMenuInput,
-  createTriggerMenuController,
-} from "@/components/okui/trigger-menu";
+import { Textarea, createTriggerMenuController } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -51,9 +47,13 @@ export default function TriggerMenuControllerExample() {
           إدراج التاريخ
         </Button>
       </div>
-      <TriggerMenu controller={menu} triggers={[{ char: "@", items: people }]}>
-        <TriggerMenuInput id="trigger-menu-controller" fullWidth placeholder="اكتب رسالة" />
-      </TriggerMenu>
+      <Textarea
+        id="trigger-menu-controller"
+        fullWidth
+        placeholder="اكتب رسالة"
+        controller={menu}
+        triggers={[{ char: "@", items: people }]}
+      />
     </div>
   );
 }

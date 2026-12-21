@@ -1,7 +1,7 @@
 "use client";
 
 import { Label } from "@/components/okui/label";
-import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import { Input } from "@/components/okui/input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -12,7 +12,7 @@ const people = [
   { value: "tomasz", label: "Tomasz Wójcik" },
 ];
 
-// `size` is set once on the TriggerMenu: it gives the field its height and the rows of the list
+// `size` is set once on the Input: it gives the field its height and the rows of the list
 // theirs, with the text of each, from `xs` to `2xl`.
 export default function TriggerMenuSizesExample() {
   const outcome = useOutcome(); // @outcome
@@ -21,18 +21,14 @@ export default function TriggerMenuSizesExample() {
       {(["sm", "default", "xl"] as const).map((size) => (
         <div key={size} className="flex flex-col gap-2">
           <Label htmlFor={`trigger-menu-size-${size}`}>{size}</Label>
-          <TriggerMenu
+          <Input
+            id={`trigger-menu-size-${size}`}
+            fullWidth
+            placeholder="Type @"
             size={size}
             triggers={[{ char: "@", items: people }]}
             onSelect={outcome} // @outcome
-          >
-            <TriggerMenuInput
-              id={`trigger-menu-size-${size}`}
-              multiline={false}
-              fullWidth
-              placeholder="Type @"
-            />
-          </TriggerMenu>
+          />
         </div>
       ))}
     </div>

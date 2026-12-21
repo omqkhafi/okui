@@ -12,36 +12,38 @@ item: input
 example: input/type-search
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
 ---
 
 ## Usage {/* #usage */}
 
-A search field is an `Input` with `type="search"`. It is installed with Input, and takes every option of a text field.
+A search field is `SearchInput`. It is installed with Input, and takes the text-field options that belong to search.
 
 ```tsx
-import { Input } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
 
-<Input
-  type="search"
-  aria-label="Search"
-  clearable
-  shortcut="/"
-  onSearch={(query) => search(query)}
-/>;
+<SearchInput aria-label="Search" clearable shortcut="/" onSearch={(query) => search(query)} />;
 ```
 
-A search field has a magnifier in its start edge and a Search key on a phone keyboard. `icon` hides or replaces the magnifier (see Magnifier). The X some browsers draw in a search field is never shown: `clearable` adds ours. Every option of a text field works on it, and they work together.
+A search field has a magnifier in its start edge and a Search key on a phone keyboard. `icon` hides or replaces the magnifier (see Magnifier). The X some browsers draw in a search field is never shown: `clearable` adds ours. A native `type="search"` on [Input](/docs/components/input) is the browser field, with no magnifier. Give it `items` to list grouped results under the field, and wrap it in `ExpandingInput` to fold it into a button: see [Expanding](/docs/components/input/expanding).
 
 ## API reference {/* #api */}
 
-These props come on top of the props of [Input](/docs/components/input#api), which this field also takes.
+SearchInput takes the look and the native attributes of a text field, plus these.
 
 <PropsTable>
 
-| Prop       | Type                      | Default | Description                                                                                                                    |
-| ---------- | ------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `onSearch` | `(query: string) => void` | none    | For `type="search"`: called with the trimmed text on Enter, on a press of the icon, and, with `debounce`, after typing pauses. |
-| `debounce` | `number`                  | none    | For `type="search"`: milliseconds of quiet after typing before `onSearch` is called.                                           |
+| Prop          | Type                         | Default   | Description                                                                                               |
+| ------------- | ---------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
+| `onSearch`    | `(query: string) => void`    | none      | Called with the trimmed text on Enter, on a press of the icon, and, with `debounce`, after typing pauses. |
+| `debounce`    | `number`                     | none      | Milliseconds of quiet after typing before `onSearch` is called.                                           |
+| `clearable`   | `boolean`                    | `false`   | Shows a button that clears the field once it has text.                                                    |
+| `icon`        | `ReactNode \| false`         | magnifier | An icon inside the start edge. `false` hides the magnifier.                                               |
+| `loading`     | `boolean`                    | none      | Shows a spinner in place of the icon and marks the field busy.                                            |
+| `shortcut`    | `string`                     | none      | A key that focuses the field from anywhere.                                                               |
+| `suffix`      | `ReactNode`                  | none      | Content inside the end edge, for display.                                                                 |
+| `suggestions` | `readonly string[]`          | none      | Words offered as the person types.                                                                        |
+| `items`       | `readonly SearchInputItem[]` | none      | Results the text is searched in. A choice is `onResultSelect`.                                            |
 
 </PropsTable>
 

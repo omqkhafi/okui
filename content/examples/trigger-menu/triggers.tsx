@@ -1,11 +1,7 @@
 "use client";
 
 import { Label } from "@/components/okui/label";
-import {
-  TriggerMenu,
-  TriggerMenuInput,
-  type TriggerDefinition,
-} from "@/components/okui/trigger-menu";
+import { Textarea, type FieldTrigger } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -37,7 +33,7 @@ function searchChannels(query: string, { signal }: { signal: AbortSignal }) {
 
 // One field, three triggers: people after `@`, commands after `/` at the very start (a leading
 // space escapes it), and channels from a loader after `#`.
-const triggers: TriggerDefinition[] = [
+const triggers: FieldTrigger[] = [
   { char: "@", items: people },
   { char: "/", boundary: "start", items: commands },
   { char: "#", items: searchChannels },
@@ -48,12 +44,13 @@ export default function TriggerMenuTriggersExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor="trigger-menu-triggers">Message</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-triggers"
+        fullWidth
+        placeholder="Type @, / or #"
         triggers={triggers}
         onSelect={outcome} // @outcome
-      >
-        <TriggerMenuInput id="trigger-menu-triggers" fullWidth placeholder="Type @, / or #" />
-      </TriggerMenu>
+      />
     </div>
   );
 }

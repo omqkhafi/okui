@@ -10,6 +10,8 @@ item: textarea
 example: textarea/basic
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
+  - /docs/components/input/triggers
   - /docs/components/label
 ---
 
@@ -22,8 +24,9 @@ Choose by the length of the text:
 - **A Textarea** is for free text that may run to several lines.
 - **An [Input](/docs/components/input)** is for one line: a name, an email, a code.
 - **A rich text editor** is for formatting. A Textarea holds plain text only.
+- **[Triggers](#triggers)** open suggestions at the caret when someone types `@`, `/` or `#`. A choice is inserted as text, or kept as a mention with its id. For one line, use an [Input](/docs/components/input/triggers).
 
-Installing Textarea also installs Foundation and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped.
+Installing Textarea also installs Foundation, Icon, Input and Avatar, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The list and the mention editor load when a field first has `triggers`.
 
 <Callout type="note" title="Prerequisites">
   The `@okui` registry must be in your `components.json`, and an app that shows messages wraps its
@@ -67,6 +70,18 @@ With `focusLine`:
 With `focusRing`:
 
 <ComponentPreview name="textarea/variant-bare-ring" />
+
+### With triggers {/* #variant-triggers */}
+
+A Textarea with `triggers` takes the same looks. `soft` and `bare` draw the field, `focusRing` adds the halo, and the list is the overlay surface of a Popover whatever the look.
+
+<ComponentPreview name="trigger-menu/variants" />
+
+<ComponentPreview name="mention-input/variants" />
+
+A `bare` field with mentions shows the caret alone while it has the keyboard focus. Give it `focusLine` or `focusRing` unless the place itself shows that the text can be edited.
+
+<ComponentPreview name="mention-input/bare-focus" />
 
 ## Sizes {/* #sizes */}
 
@@ -140,6 +155,12 @@ A read-only textarea stays focusable and keeps full-contrast text, with no fill.
 
 <ComponentPreview name="textarea/invalid" />
 
+### With mentions {/* #states-mentions */}
+
+A disabled field with mentions cannot be focused or changed. A read-only field can be focused and copied from. `aria-invalid` tints the field red.
+
+<ComponentPreview name="mention-input/states" />
+
 ## Controlled {/* #controlled */}
 
 Pass `value` and update it in `onChange`, or in `onValueChange`, which hands you the new text and not the event. Use it for a counter, a live preview or a draft that you keep in a store.
@@ -170,6 +191,198 @@ The textarea submits with its form under its `name`, and returns to its default 
 
 <ComponentPreview name="textarea/always-left" />
 
+## Triggers {/* #triggers */}
+
+Give a Textarea a list of `triggers` and typing a character such as `@` for people, `/` for commands or `#` for channels opens suggestions at the caret. The list narrows as they type, and Enter, Tab or a click puts the choice into the text. Focus never leaves the field.
+
+By default a choice is written as characters. Set `insert: "token"` on a trigger when what is chosen must stay one piece with an id: a mention that is colored, moves with the caret as one character, is removed with one Backspace and is stored so a person who is renamed still resolves.
+
+- **It is not Input suggestions.** [Input suggestions](/docs/components/input/suggestions) offer whole words for a single field. Triggers work anywhere in a longer text, start from a character, and can ask for the arguments of a command.
+- **It is not a Command.** A [Command](/docs/components/command) is a search field over a list that stays open, and it runs things.
+- **It is not a Tag Input.** A [Tag Input](/docs/components/input/tag-input) is a list of tags that sits beside the typing, not inside a sentence.
+
+```tsx
+import { Textarea } from "@/components/okui/textarea";
+
+<Textarea
+  aria-label="Message"
+  placeholder="Type @ to mention someone"
+  triggers={[{ char: "@", items: people }]}
+/>;
+```
+
+A mention keeps its id:
+
+```tsx
+<Textarea
+  aria-label="Comment"
+  placeholder="Write a comment, @ to mention"
+  triggers={[{ char: "@", insert: "token", type: "person", items: people }]}
+  mentions={value}
+  onMentionsChange={setValue}
+/>
+```
+
+`Textarea` also exports `createTriggerMenuController`, `createMentionController`, `createMentionMenuController`, `serializeMentions`, `parseMentions`, `toMentionValue`, `fromMentionValue` and `mentionLabel`.
+
+### Text {/* #trigger-text */}
+
+A field and the people that `@` lists. Type `@` and a name, move with the arrow keys, and press Enter or Tab: the trigger and what followed it are replaced by the name and a space, and the caret stays after it. Escape closes the list and keeps the text.
+
+<ComponentPreview name="trigger-menu/basic" />
+
+### Mentions {/* #mentions */}
+
+With `insert: "token"`, choosing a suggestion turns it into a mention. One Backspace removes the whole mention, and the arrow keys step over it.
+
+<ComponentPreview name="mention-input/basic" />
+
+### Several characters {/* #trigger-chars */}
+
+A trigger is a `char` and its `items`. One field can have several: people after `@`, commands after `/` and channels after `#`. A trigger mid-word does not open, and neither does one followed by a space. `boundary: "start"` makes a trigger match only at the start of the text, so a leading space escapes a command.
+
+`items` is data or a function. A function is the way to ask a server: it is called with the query once typing pauses and an `AbortSignal`, and a newer query aborts the older load.
+
+<ComponentPreview name="trigger-menu/triggers" />
+
+A token trigger also has a `type`, which each mention remembers, and a `tone` that colors it.
+
+<ComponentPreview name="mention-input/triggers" />
+
+### Suggestions {/* #trigger-suggestions */}
+
+#### As data {/* #data */}
+
+Give `items` as strings, objects, groups and separators. Each object has a `value` and a `label`, and may have `keywords`, `disabled`, `icon`, `mirror` and `hint`. The rows, the groups and the separators are drawn for you.
+
+<ComponentPreview name="trigger-menu/data" />
+
+#### Hints and groups {/* #composed */}
+
+`spaces`, `pattern` and `maxLength` decide what a query may hold, `filter` how it narrows the items, and `insertText` what replaces the trigger and the query.
+
+<ComponentPreview name="trigger-menu/custom-items" />
+
+#### Icons {/* #icons */}
+
+Put an `icon` on an item. Screen readers skip it, and filtering and the inserted text ignore it. An icon that points a way takes `mirror`.
+
+<ComponentPreview name="trigger-menu/icons" />
+
+#### Nothing found {/* #empty */}
+
+Without `empty` the list closes while nothing matches. With it, the list stays open and says so.
+
+<ComponentPreview name="trigger-menu/empty" />
+
+#### Loading {/* #async */}
+
+While a loader runs, the list is `aria-busy` and fades, and the last results stay until the next ones land.
+
+<ComponentPreview name="trigger-menu/async" />
+
+<ComponentPreview name="mention-input/async" />
+
+#### Searching Arabic {/* #filter */}
+
+A trigger narrows its items the way a [Command](/docs/components/command#arabic) does. It ignores case, accents, diacritics and tatweel, treats every alef and hamza as one letter, so a name typed without the hamza finds the name written with it.
+
+<ComponentPreview name="trigger-menu/filter" />
+
+<ComponentPreview name="mention-input/filter" />
+
+### Commands {/* #commands */}
+
+An item with `arguments` asks for each one in order once it is chosen. Tab accepts the highlighted suggestion and moves to the next argument, Enter finishes once only optional arguments remain, and Backspace past an argument's start goes back. `after: "submit"` sends the form once the item is inserted.
+
+<ComponentPreview name="trigger-menu/commands" />
+
+#### Continuing {/* #continue */}
+
+`after: "continue"` keeps the list open after an item is chosen and lists the same trigger's items for the text typed next.
+
+<ComponentPreview name="trigger-menu/continue" />
+
+### The mention value {/* #value */}
+
+#### Controlled {/* #controlled-mentions */}
+
+`mentions` and `onMentionsChange` hold the text and the mentions. Store the mentions, or the text from `serializeMentions`, not only `mentions.text`.
+
+<ComponentPreview name="mention-input/value" />
+
+#### Submitting {/* #submit */}
+
+Enter submits and Shift+Enter adds a line, unless a list is open, where Enter chooses. `onSubmit` receives the mention value when a trigger inserts tokens.
+
+<ComponentPreview name="mention-input/submit" />
+
+#### In a form {/* #mention-form */}
+
+With a `name` the field submits its text under it, and `required` blocks an empty field. Each mention is written as `[@label](type:id)`.
+
+<ComponentPreview name="mention-input/form" />
+
+### Mention rules {/* #mention-rules */}
+
+#### Limit {/* #limit */}
+
+`maxMentions` caps the mentions in the text.
+
+<ComponentPreview name="mention-input/limit" />
+
+#### Duplicates {/* #duplicates */}
+
+By default someone is mentioned once. `allowDuplicates` lets the same one be mentioned again.
+
+<ComponentPreview name="mention-input/duplicates" />
+
+#### Removing {/* #removable */}
+
+`removable` draws a small button in each mention. `tokenDeletion` chooses how Backspace works next to one. `defaultMentions` starts the field with text and mentions in it.
+
+<ComponentPreview name="mention-input/removable" />
+
+#### Height {/* #rows */}
+
+A multi-line field with token triggers starts at `minRows` lines, grows with its text to `maxRows`, then scrolls.
+
+<ComponentPreview name="mention-input/rows" />
+
+### Position {/* #positioning */}
+
+The list opens below the caret and flips to stay on screen. `side`, `align`, `sideOffset`, `alignOffset`, `anchor` and `keepMounted` place it.
+
+<ComponentPreview name="trigger-menu/positioning" />
+
+### Controlling it {/* #trigger-controlled */}
+
+#### Open state {/* #controlled-state */}
+
+Pass `open` and update it in `onOpenChange`. `onQueryChange` reports the text after the trigger. Escape dismisses a match, and `triggerShortcut` reopens it: Control+Space by default.
+
+<ComponentPreview name="trigger-menu/controlled" />
+
+#### A controller {/* #controller */}
+
+`createTriggerMenuController()` opens the list, inserts text and reads the match. `createMentionController()` inserts a mention, reads the field and clears it. A button that drives either must not take the field's focus: stop its `mousedown`.
+
+<ComponentPreview name="trigger-menu/controller" />
+
+<ComponentPreview name="mention-input/controller" />
+
+#### Refusing a dismissal {/* #dismiss */}
+
+`dismissible={false}` stops Escape and a press outside from closing the list, and `onDismissAttempt` reports the refused one.
+
+<ComponentPreview name="trigger-menu/dismiss" />
+
+### Motion {/* #motion */}
+
+The list scales from `--ok-popup-scale` toward the caret, slides a few pixels from the side it landed on and fades over `--ok-dur-menu`. Under reduced motion only the fade is left. A mention's color changes over `--ok-dur-hover`.
+
+It does not turn into a bottom sheet on touch screens: the on-screen keyboard already covers the bottom of the screen while the person types.
+
 ## In context {/* #context */}
 
 ### Contact support {/* #context-support */}
@@ -198,11 +411,29 @@ The bare variant has no box, so a Card around it is the box and draws the focus.
 - Text of the sizes up to `lg` is `text-base` below the `md` breakpoint, so mobile browsers do not zoom on focus.
 - Inside a Field, the description and the error are linked with `aria-describedby`, and the Field sets `aria-invalid`.
 - The submit shortcut is an addition: a form with a visible submit button works for everyone, so keep the button.
+- With `triggers`, focus stays in the field while the arrow keys move the highlight. The list is a `listbox` and its items are `option`s. A multi-line field stays a textbox and points at the list with `aria-controls`. Counts and loading are said through a polite status line, never through the field.
+- A mention reads as its label and its kind, such as "Maya Chen person". A trigger's `description` is the kind.
+- Disabled items can be highlighted, but not chosen.
+
+### Keyboard {/* #keyboard */}
+
+| Key                                | Does                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Typing a trigger                   | Opens the list at the caret, and narrows it as the query is typed.                                |
+| <kbd>↓</kbd> <kbd>↑</kbd>          | Move the highlight while the list is open. The caret stays in the field.                          |
+| <kbd>Enter</kbd>                   | Chooses the highlighted item. With token triggers and no list open, Enter submits or adds a line. |
+| <kbd>Tab</kbd>                     | Chooses the highlighted item, or accepts an argument and moves to the next.                       |
+| <kbd>Esc</kbd>                     | Closes the list and dismisses the match. The text stays.                                          |
+| <kbd>Ctrl</kbd> + <kbd>Space</kbd> | Reopens a dismissed match with the caret in it. `triggerShortcut` changes the key.                |
+| <kbd>Backspace</kbd>               | Next to a mention, removes it as `tokenDeletion` says. Past an argument's start, goes back.       |
 
 ## RTL {/* #rtl */}
 
 - Direction is `auto`: a textarea with Arabic text runs right-to-left and with English text left-to-right, whatever the page direction. `alwaysLeft` fixes it left to right for code and the like.
 - Padding uses logical properties.
+- With `triggers`, the list opens at the caret in either direction. A mention is an isolated run of text: an Arabic name inside English, or a Latin one inside Arabic, keeps its own letter order. `@`, `/` and `#` work after Arabic words.
+
+<ComponentPreview name="mention-input/direction" />
 
 ## API reference {/* #api */}
 
@@ -210,23 +441,83 @@ The bare variant has no box, so a Card around it is the box and draws the focus.
 
 <PropsTable>
 
-| Prop             | Type                                                 | Default     | Description                                                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `autoResize`     | `boolean`                                            | `true`      | Grows with the text between the minimum and maximum tokens.                                                                                                                                    |
-| `fullWidth`      | `boolean`                                            | `false`     | Fills the width of its container. Left out, the width is `20rem`.                                                                                                                              |
-| `size`           | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"` | The minimum height, scaled from `--ok-textarea-min`: 3, 3.5, 4, 5, 6 or 7rem. The side padding, the radius and the text follow the size as on an Input, from the same `--ok-control-*` tokens. |
-| `variant`        | `"soft" \| "bare"`                                   | `"soft"`    | The look: a fill with no edge, or no box at all.                                                                                                                                               |
-| `focusRing`      | `boolean`                                            | `false`     | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree.                          |
-| `focusLine`      | `boolean`                                            | `false`     | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`.             |
-| `dir`            | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`    | Follows the first strong letter typed. Set it to override.                                                                                                                                     |
-| `alwaysLeft`     | `boolean`                                            | `false`     | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins.                                                                                           |
-| `onValueChange`  | `(value: string) => void`                            | none        | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                                               |
-| `submitShortcut` | `"enter" \| "mod+enter"`                             | none        | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                                                                                                                    |
-| `onSubmit`       | `(value: string) => void`                            | none        | Called by the shortcut with the text. Without it, the form is submitted.                                                                                                                       |
+| Prop                 | Type                                                 | Default               | Description                                                                                                                                                                                    |
+| -------------------- | ---------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `autoResize`         | `boolean`                                            | `true`                | Grows with the text between the minimum and maximum tokens.                                                                                                                                    |
+| `fullWidth`          | `boolean`                                            | `false`               | Fills the width of its container. Left out, the width is `20rem`.                                                                                                                              |
+| `size`               | `"xs" \| "sm" \| "default" \| "lg" \| "xl" \| "2xl"` | `"default"`           | The minimum height, scaled from `--ok-textarea-min`: 3, 3.5, 4, 5, 6 or 7rem. The side padding, the radius and the text follow the size as on an Input, from the same `--ok-control-*` tokens. |
+| `variant`            | `"soft" \| "bare"`                                   | `"soft"`              | The look: a fill with no edge, or no box at all.                                                                                                                                               |
+| `focusRing`          | `boolean`                                            | `false`               | Shows the soft focus halo while the field has the keyboard focus. Off by default on every field, as on an `Input`; a `FieldLookProvider` can set it for a whole tree.                          |
+| `focusLine`          | `boolean`                                            | `false`               | A `bare` field only: a thin line under the text while it has the keyboard focus, 1px in the mark color. Without it a bare field shows the caret alone. It means nothing on `soft`.             |
+| `dir`                | `"ltr" \| "rtl" \| "auto"`                           | `"auto"`              | Follows the first strong letter typed. Set it to override.                                                                                                                                     |
+| `alwaysLeft`         | `boolean`                                            | `false`               | Keeps the text reading left to right and at the left, whatever the language. An explicit `dir` wins.                                                                                           |
+| `onValueChange`      | `(value: string) => void`                            | none                  | Called with the new text. An extra: `onChange` works as in HTML.                                                                                                                               |
+| `submitShortcut`     | `"enter" \| "mod+enter"`                             | none                  | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                                                                                                                    |
+| `onSubmit`           | `(value: string \| MentionValue) => void`            | none                  | Called by the shortcut with the text, or with the mention value when a trigger inserts tokens. Without it, the form is submitted.                                                              |
+| `triggers`           | `FieldTrigger[]`                                     | none                  | Characters that open a list of suggestions at the caret. See [Triggers](#api-triggers).                                                                                                        |
+| `onTriggerSelect`    | `(value, details) => void \| Promise`                | none                  | Runs when a text suggestion is chosen. `details.insert()` inserts other text, and `details.preventDefault()` skips the default insertion. `onSelect` is the native HTML event.                 |
+| `onSelect`           | native select event                                  | none                  | The native HTML text-selection event.                                                                                                                                                          |
+| `autoHighlight`      | `boolean`                                            | `true`                | Highlights the first match, so Enter and Tab choose it.                                                                                                                                        |
+| `loop`               | `boolean`                                            | `true`                | Whether the arrow keys wrap from the last item to the first.                                                                                                                                   |
+| `triggerShortcut`    | `string`                                             | `"ctrl+space"`        | Reopens a match dismissed with Escape.                                                                                                                                                         |
+| `dismissible`        | `boolean`                                            | `true`                | Whether Escape and a press outside can close the list.                                                                                                                                         |
+| `open`               | `boolean`                                            | none                  | Controls whether the list is open. It shows only while there is a match.                                                                                                                       |
+| `controller`         | controller                                           | none                  | Opens, closes and inserts from anywhere.                                                                                                                                                       |
+| `empty`              | `boolean \| ReactNode`                               | `false`               | Keeps the list open with a message when nothing matches. On by default for token triggers.                                                                                                     |
+| `mentions`           | `MentionValue`                                       | none                  | The text and its mentions, when a trigger inserts tokens.                                                                                                                                      |
+| `defaultMentions`    | `MentionValue`                                       | empty                 | The text and mentions at first, when the field holds its own.                                                                                                                                  |
+| `onMentionsChange`   | `(value, details) => void`                           | none                  | Runs on every change of a token field.                                                                                                                                                         |
+| `onMentionAdd`       | `(mention) => void`                                  | none                  | Runs once a suggestion has been chosen and is in the text.                                                                                                                                     |
+| `maxMentions`        | `number`                                             | none                  | The most mentions the text may hold.                                                                                                                                                           |
+| `allowDuplicates`    | `boolean`                                            | `false`               | Lets the same one be mentioned again.                                                                                                                                                          |
+| `removable`          | `boolean`                                            | `false`               | Draws a small remove button in each mention.                                                                                                                                                   |
+| `tokenDeletion`      | `"whole" \| "select" \| "revert"`                    | `"whole"`             | What Backspace and Delete do next to a mention.                                                                                                                                                |
+| `minRows`, `maxRows` | `number`                                             | none                  | The lines a token field starts with and grows to before it scrolls.                                                                                                                            |
+| `side`, `align`      | placement                                            | `"bottom"`, `"start"` | Where the list sits relative to the caret, and how it lines up.                                                                                                                                |
+| `anchor`             | element                                              | none                  | Positions the list against another element, such as the whole field.                                                                                                                           |
 
 </PropsTable>
 
 Other props of a native `textarea` pass through. Heights come from `--ok-textarea-min` and `--ok-textarea-max`.
+
+### Triggers {/* #api-triggers */}
+
+Each entry of `triggers` is a `FieldTrigger`.
+
+<PropsTable>
+
+| Prop          | Type                                                        | Default               | Description                                                                                       |
+| ------------- | ----------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------- |
+| `char`        | `string`                                                    | required              | The text that starts a match: `"@"`, `"/"`, `"#"`.                                                |
+| `items`       | data or a loader                                            | none                  | The suggestions, or a function given the query and an `AbortSignal`.                              |
+| `insert`      | `"text" \| "token"`                                         | `"text"`              | `"text"` writes characters. `"token"` writes a mention that keeps the option's `value` as its id. |
+| `type`        | `string`                                                    | the `char`            | The kind of mention a token trigger makes. Unique among the token triggers.                       |
+| `tone`        | `"neutral" \| "info" \| "success" \| "warning" \| "danger"` | `"info"`              | The color of a token mention.                                                                     |
+| `avatars`     | `boolean`                                                   | `false`               | Draws a round avatar before each token suggestion.                                                |
+| `description` | `string`                                                    | none                  | What screen readers say after the label of a token mention, such as "person".                     |
+| `insertText`  | `(item, details) => string`                                 | trigger, label, space | What replaces the trigger and the query, for a text trigger.                                      |
+| `boundary`    | `"start" \| "line" \| "word" \| "anywhere"`                 | `"word"`              | Where a match may start.                                                                          |
+| `filter`      | `"contains" \| "startsWith" \| false \| function`           | the search filter     | How typing narrows data items.                                                                    |
+| `spaces`      | `number \| boolean`                                         | `false`               | Whether the query may contain spaces.                                                             |
+
+</PropsTable>
+
+### The mention value {/* #api-value */}
+
+<PropsTable>
+
+| Type           | Fields                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `MentionValue` | `text`, the text as it reads with each mention written as its trigger and label, and `mentions`, the list of mentions in order. |
+| `Mention`      | `type`, `id` (the option's `value`), `label`, and `start` and `end`, the offsets of the mention in `text`, trigger included.    |
+
+</PropsTable>
+
+`serializeMentions(value, { format, codec })` writes the value as text to store. `parseMentions` reads that text back. `toMentionValue` and `fromMentionValue` convert to and from the segments the field edits.
+
+### Styling {/* #api-styling */}
+
+The list is the overlay surface of a Popover. A mention has `data-slot="token-input-token"`, `data-token-type`, `data-selected`, `data-pending` and `data-unresolved`. `--ok-mention-input-chip` is the height of a mention, and `--ok-mention-input-tone` is the role color of its tone.
 
 ## FAQ {/* #faq */}
 
@@ -249,3 +540,11 @@ Use submitShortcut with enter or with mod+enter, and onSubmit to receive the tex
 ### Does a Textarea need a label? {/* #faq-5 */}
 
 Yes. Give it a visible Label, or a Field label, or an aria-label. In development an unnamed textarea outside a Field logs a warning.
+
+### When do I insert text and when a mention? {/* #faq-6 */}
+
+Insert text when the choice is only characters, such as a slash command or a name nobody needs to resolve later. Insert a token when what is chosen must stay one thing with an id, such as a person who is notified.
+
+### How do I load suggestions from a server? {/* #faq-7 */}
+
+Give the trigger a function as its items. It receives the query and an abort signal once typing pauses, and a newer query cancels the older request.

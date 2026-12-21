@@ -10,7 +10,7 @@ item: rich-text-editor
 example: rich-text-editor/basic
 related:
   - /docs/components/textarea
-  - /docs/components/textarea/trigger-menu
+  - /docs/components/input/triggers
   - /docs/components/button/toolbar
   - /docs/components/field
   - /docs/components/inline-edit
@@ -22,7 +22,7 @@ A Rich Text Editor is for text that needs structure: release notes, comments wit
 
 - **Use a Rich Text Editor when the text keeps its formatting.** Headings, lists, quotes, code and links are part of what you save, show or send.
 - **Use a [Textarea](/docs/components/textarea) for plain text.** Notes, short descriptions and anything stored as characters need no toolbar and no document model.
-- **Use a [Trigger Menu](/docs/components/textarea/trigger-menu) when the only structure is a mention or a command typed with `@` or `/`.** It works on a Textarea and does not need an editor.
+- **Use a [Textarea with triggers](/docs/components/textarea#triggers) when the only structure is a mention or a command typed with `@` or `/`.** It does not need an editor.
 - **Use an [Inline Edit](/docs/components/inline-edit) for one line that is changed in place.**
 
 Installing Rich Text Editor also installs Foundation, Icon, Button, Input, Menu, Popover, Toggle, Toolbar and Tooltip, and adds `@ui-sdk/react`, `@ui-sdk/core` and Tiptap (`@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit` and six extensions, all MIT and all pinned to one exact version). It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is three files: `rich-text-editor.tsx`, `lib/okui/rich-text.ts` (formats, tools, cleaning and Markdown, with no browser code) and `lib/okui/rich-text-engine.ts`, the only file that imports Tiptap.
@@ -60,6 +60,10 @@ HTML is written from the editor's schema, never copied from what was loaded, so 
 `floatingToolbar` puts a small toolbar over the selected text, above it or below where there is no room, and kept inside the editor's width. It stands alone with `toolbar={false}` or sits beside the fixed one. On an empty line the caret shows a hint, and typing `/` at the start of a line or after a space opens the menu of blocks: paragraph, headings, lists, quote, code block, divider and, when they are on, the table. The menu is the UI SDK Trigger Menu reading the editor through an adapter, so its keys, its listbox and what a screen reader hears are the SDK's. Choosing a block removes the slash and what was typed after it.
 
 <ComponentPreview name="rich-text-editor/floating" />
+
+The same list can open on a field you draw yourself. An adapter reads the text and the selection, measures a rectangle at the caret and replaces a range. `textFieldAdapter()` makes one for a Textarea or an Input. A page that only needs `@` or `/` in a Textarea can use [`triggers`](/docs/components/textarea#triggers) instead.
+
+<ComponentPreview name="trigger-menu/editor" />
 
 ### Your own buttons {/* #history */}
 
@@ -225,4 +229,4 @@ Set `format="markdown"` and pass the string, or pass a JSON document as `value` 
 
 ### Can people mention others with @? {/* #faq-4 */}
 
-Not built in. The `/` menu is the UI SDK Trigger Menu on an adapter of the editor, and the `editor` on the ref is the Tiptap editor, so a second trigger such as `@` can be added the same way; use a Textarea with a Trigger Menu, or a Mention Input, when mentions are all you need.
+Not built in. The `/` menu reads the editor through an adapter, and the `editor` on the ref is the Tiptap editor, so a second trigger such as `@` can be added the same way. Use a [Textarea with token triggers](/docs/components/textarea#mentions) when mentions are all you need.

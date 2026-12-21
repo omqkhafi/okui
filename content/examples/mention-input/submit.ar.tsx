@@ -1,18 +1,18 @@
 "use client";
 
+import { Button } from "@/components/okui/button";
 import * as React from "react";
 
-import { Button } from "@/components/okui/button";
 import {
-  MentionInput,
+  Textarea,
   createMentionController,
   serializeMentions,
   toMentionValue,
-  type MentionOption,
+  type FieldTriggerOption,
   type MentionValue,
-} from "@/components/okui/mention-input";
+} from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "مهندس" },
   { value: "eman", label: "إيمان العتيبي", description: "قائدة التصميم" },
   { value: "khalid", label: "خالد المطيري", description: "المنتج" },
@@ -33,12 +33,20 @@ export default function MentionInputSubmitExample() {
   }
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
-      <MentionInput
+      <Textarea
         aria-label="تعليق"
         controller={input}
         fullWidth
         placeholder="اضغط Enter للنشر"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
         onSubmit={post}
       />
       <div className="flex justify-end">

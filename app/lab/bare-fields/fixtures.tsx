@@ -6,9 +6,10 @@ import type { ReactNode } from "react";
 import { ColorPicker, ColorPickerInput } from "@/components/okui/color-picker";
 import { DateInput, TimeInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
-import { ExpandingSearch } from "@/components/okui/expanding-search";
+import { EmailInput } from "@/components/okui/email-input";
 import { InlineEdit } from "@/components/okui/inline-edit";
 import {
+  ExpandingInput,
   Input,
   InputGroup,
   InputGroupAddon,
@@ -17,8 +18,10 @@ import {
 } from "@/components/okui/input";
 import { MentionInput } from "@/components/okui/mention-input";
 import { NumberInput } from "@/components/okui/number-input";
-import { PasswordInput } from "@/components/okui/password-input";
+import { PasswordField } from "@/components/okui/password-field";
 import { PhoneInput } from "@/components/okui/phone-input";
+import { SearchInput } from "@/components/okui/search-input";
+import { UrlInput } from "@/components/okui/url-input";
 import { RichTextEditor } from "@/components/okui/rich-text-editor";
 import { ScrubInput } from "@/components/okui/scrub-input";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/okui/select";
@@ -55,11 +58,10 @@ const FIELDS: Record<string, (mode: Mode, label: string) => ReactNode> = {
     <Input variant="bare" aria-label={label} clearable defaultValue="Clear" {...MODE_PROPS[m]} />
   ),
   "input-search": (m, label) => (
-    <Input variant="bare" aria-label={label} type="search" {...MODE_PROPS[m]} />
+    <SearchInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />
   ),
-  "input-email": (m, label) => (
-    <Input variant="bare" aria-label={label} type="email" {...MODE_PROPS[m]} />
-  ),
+  "input-email": (m, label) => <EmailInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />,
+  "input-url": (m, label) => <UrlInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />,
   "input-suggestions": (m, label) => (
     <Input
       variant="bare"
@@ -82,8 +84,8 @@ const FIELDS: Record<string, (mode: Mode, label: string) => ReactNode> = {
   "number-input": (m, label) => (
     <NumberInput variant="bare" aria-label={label} defaultValue={3} {...MODE_PROPS[m]} />
   ),
-  "password-input": (m, label) => (
-    <PasswordInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />
+  "password-field": (m, label) => (
+    <PasswordField variant="bare" aria-label={label} {...MODE_PROPS[m]} />
   ),
   "phone-input": (m, label) => <PhoneInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />,
   "tag-input": (m, label) => (
@@ -101,14 +103,15 @@ const FIELDS: Record<string, (mode: Mode, label: string) => ReactNode> = {
   "inline-edit": (m, label) => (
     <InlineEdit variant="bare" label={label} defaultValue="Atlas" {...MODE_PROPS[m]} />
   ),
-  "expanding-search": (m, label) => (
-    <ExpandingSearch
-      variant="bare"
-      label={label}
-      items={[{ id: "a", title: "Alpha" }]}
-      defaultOpen
-      {...MODE_PROPS[m]}
-    />
+  "expanding-field": (m, label) => (
+    <ExpandingInput defaultExpanded>
+      <SearchInput
+        variant="bare"
+        aria-label={label}
+        items={[{ id: "a", title: "Alpha" }]}
+        {...MODE_PROPS[m]}
+      />
+    </ExpandingInput>
   ),
   "date-input": (m, label) => <DateInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />,
   "time-input": (m, label) => <TimeInput variant="bare" aria-label={label} {...MODE_PROPS[m]} />,

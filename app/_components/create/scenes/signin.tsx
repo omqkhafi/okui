@@ -9,7 +9,7 @@ import { Field, FieldError, FieldLabel } from "@/components/okui/field";
 import { Icon } from "@/components/okui/icon";
 import { Input } from "@/components/okui/input";
 import { Label } from "@/components/okui/label";
-import { PasswordInput } from "@/components/okui/password-input";
+import { PasswordField } from "@/components/okui/password-field";
 import { Separator } from "@/components/okui/separator";
 import { Toaster, useToaster } from "@/components/okui/toast";
 
@@ -68,7 +68,7 @@ export default function SignInScene({ c }: { c: C }) {
                   {c.forgot}
                 </Button>
               </div>
-              <PasswordInput fullWidth required purpose="login" autoComplete="current-password" />
+              <PasswordField fullWidth required purpose="login" autoComplete="current-password" />
               <FieldError match="valueMissing">{c.errors.passwordRequired}</FieldError>
             </Field>
             <Label>

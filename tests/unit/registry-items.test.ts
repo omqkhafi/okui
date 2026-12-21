@@ -142,7 +142,6 @@ describe("registry items", () => {
         "loader",
         "radio",
         "select",
-        "morph-select",
         "tag-input",
         "inline-edit",
         "rich-text-editor",
@@ -160,9 +159,7 @@ describe("registry items", () => {
         "menu",
         "dialog",
         "command",
-        "expanding-search",
         "trigger-menu",
-        "mention-input",
         "alert",
         "empty-state",
         "kbd",
@@ -269,7 +266,7 @@ describe("registry items", () => {
   test("radio and segmented ask for motion, checkbox does not, and all pin UI SDK", () => {
     const sdk = (item: string) =>
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
-    expect(sdk("checkbox")).toEqual(["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"]);
+    expect(sdk("checkbox")).toEqual(["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"]);
     expect(sdk("radio")).toEqual(sdk("checkbox"));
     expect(byName["radio"]?.dependencies).toContain(MOTION);
     expect(byName["checkbox"]?.dependencies?.some((name) => name.startsWith("motion@"))).toBe(
@@ -286,7 +283,7 @@ describe("registry items", () => {
   test("switch asks for motion and toggle for cva, and both pin UI SDK", () => {
     const sdk = (item: string) =>
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
-    expect(sdk("switch")).toEqual(["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"]);
+    expect(sdk("switch")).toEqual(["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"]);
     expect(sdk("toggle")).toEqual(sdk("switch"));
     expect(byName["switch"]?.dependencies).toContain(MOTION);
     expect(byName["toggle"]?.dependencies).toContain("class-variance-authority@0.7.1");
@@ -305,7 +302,7 @@ describe("registry items", () => {
   test("separator and badge pin UI SDK, and only badge has cva and motion", () => {
     const sdk = (item: string) =>
       byName[item]?.dependencies?.filter((name) => name.startsWith("@ui-sdk/"));
-    expect(sdk("separator")).toEqual(["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"]);
+    expect(sdk("separator")).toEqual(["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"]);
     expect(sdk("badge")).toEqual(sdk("separator"));
     expect(byName["badge"]?.dependencies).toContain("class-variance-authority@0.7.1");
     expect(byName["badge"]?.dependencies).toContain(MOTION);
@@ -357,8 +354,8 @@ describe("registry items", () => {
 
   test("avatar pins UI SDK and its icon, and card has no behavior library", () => {
     expect(byName["avatar"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
       "class-variance-authority@0.7.1",
     ]);
     expect(byName["card"]?.dependencies).toEqual(["class-variance-authority@0.7.1"]);
@@ -389,8 +386,8 @@ describe("registry items", () => {
   test("tooltip depends on the foundation and UI SDK alone: no motion, no icon, no cva", () => {
     expect(byName["tooltip"]?.registryDependencies).toEqual(["@okui/foundation"]);
     expect(byName["tooltip"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["tooltip"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/tooltip.tsx",
@@ -404,8 +401,8 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["drawer"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["drawer"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/drawer.tsx",
@@ -420,8 +417,8 @@ describe("registry items", () => {
       "@okui/feedback",
     ]);
     expect(byName["menu"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["menu"]?.files?.map((file) => file.target)).toEqual(["components/okui/menu.tsx"]);
     // The Menubar is a part of Menu, not an item of its own.
@@ -438,8 +435,8 @@ describe("registry items", () => {
       "@okui/dialog",
     ]);
     expect(byName["command"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["command"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/command.tsx",
@@ -447,24 +444,6 @@ describe("registry items", () => {
     ]);
     // The palette is a part of Command, not an item of its own.
     expect(byName["command-dialog"]).toBeUndefined();
-  });
-
-  test("expanding-search depends on the foundation, icon, button and loader, and shares the search file with command", () => {
-    expect(byName["expanding-search"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/button",
-      "@okui/loader",
-    ]);
-    expect(byName["expanding-search"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
-      MOTION,
-    ]);
-    expect(byName["expanding-search"]?.files?.map((file) => file.target)).toEqual([
-      "components/okui/expanding-search.tsx",
-      "lib/okui/search.ts",
-    ]);
   });
 
   test("trigger-menu depends on the foundation, icon, input and textarea, and shares the search file with command", () => {
@@ -475,8 +454,8 @@ describe("registry items", () => {
       "@okui/textarea",
     ]);
     expect(byName["trigger-menu"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["trigger-menu"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/trigger-menu.tsx",
@@ -484,20 +463,38 @@ describe("registry items", () => {
     ]);
   });
 
-  test("mention-input builds on the trigger menu and the avatar, and installs one file", () => {
-    expect(byName["mention-input"]?.registryDependencies).toEqual([
+  test("textarea and input ship the trigger list and the mention editor, and neither is an item of its own", () => {
+    expect(byName["mention-input"]).toBeUndefined();
+    expect(byName["textarea"]?.registryDependencies).toEqual([
       "@okui/foundation",
+      "@okui/input",
       "@okui/icon",
       "@okui/avatar",
-      "@okui/trigger-menu",
     ]);
-    expect(byName["mention-input"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
-    ]);
-    expect(byName["mention-input"]?.files?.map((file) => file.target)).toEqual([
+    expect(byName["textarea"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/textarea.tsx",
+      "components/okui/field-triggers.tsx",
       "components/okui/mention-input.tsx",
+      "lib/okui/mentions.ts",
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/search.ts",
     ]);
+    expect(byName["input"]?.registryDependencies).toEqual(expect.arrayContaining(["@okui/avatar"]));
+    expect(byName["input"]?.registryDependencies).not.toEqual(
+      expect.arrayContaining(["@okui/textarea"]),
+    );
+    expect(byName["input"]?.files?.map((file) => file.target)).toEqual(
+      expect.arrayContaining([
+        "components/okui/textarea.tsx",
+        "components/okui/field-triggers.tsx",
+        "components/okui/mention-input.tsx",
+        "components/okui/trigger-menu.tsx",
+        "lib/okui/mentions.ts",
+        "lib/okui/search.ts",
+        "components/okui/input-expand.tsx",
+        "components/okui/search-items.tsx",
+      ]),
+    );
   });
 
   test("popover depends on the foundation, icon and button, and installs one file", () => {
@@ -507,8 +504,8 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["popover"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["popover"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/popover.tsx",
@@ -522,8 +519,8 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["dialog"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["dialog"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/dialog.tsx",
@@ -550,8 +547,8 @@ describe("registry items", () => {
       "@okui/badge",
     ]);
     expect(byName["announcement-bar"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
       "class-variance-authority@0.7.1",
       MOTION,
     ]);
@@ -575,8 +572,8 @@ describe("registry items", () => {
   test("kbd depends on the foundation, Icon and the UI SDK, and installs one file", () => {
     expect(byName["kbd"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
     expect(byName["kbd"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
       "class-variance-authority@0.7.1",
     ]);
     expect(byName["kbd"]?.files?.map((file) => file.target)).toEqual(["components/okui/kbd.tsx"]);
@@ -597,21 +594,16 @@ describe("registry items", () => {
     ]);
   });
 
-  test("morph-select builds on select, and ships the search helper it shares with command", () => {
-    expect(byName["morph-select"]?.registryDependencies).toEqual([
-      "@okui/foundation",
-      "@okui/icon",
-      "@okui/loader",
-      "@okui/select",
-    ]);
-    expect(byName["morph-select"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
-      MOTION,
-    ]);
-    expect(byName["morph-select"]?.files?.map((file) => file.target)).toEqual([
+  test("select ships the morph, and the search helper the morph shares with command", () => {
+    expect(byName["select"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/select.tsx",
       "components/okui/morph-select.tsx",
       "lib/okui/search.ts",
+    ]);
+    expect(byName["select"]?.dependencies).toEqual([
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
+      MOTION,
     ]);
   });
 
@@ -635,8 +627,8 @@ describe("registry items", () => {
       "@okui/loader",
     ]);
     expect(byName["tag-input"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
       MOTION,
     ]);
     expect(byName["tag-input"]?.files?.map((file) => file.target)).toEqual([
@@ -654,7 +646,7 @@ describe("registry items", () => {
       "@okui/select",
       "@okui/loader",
     ]);
-    expect(byName["inline-edit"]?.dependencies).toEqual(["@ui-sdk/core@0.1.0-beta.25", MOTION]);
+    expect(byName["inline-edit"]?.dependencies).toEqual(["@ui-sdk/core@0.1.0-beta.26", MOTION]);
     expect(byName["inline-edit"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/inline-edit.tsx",
       "lib/okui/inline-edit.ts",
@@ -678,7 +670,7 @@ describe("registry items", () => {
     const tiptap = dependencies.filter((one) => one.startsWith("@tiptap/"));
     expect(tiptap.length).toBeGreaterThan(5);
     // Every Tiptap package is pinned to one exact version: a range would let them drift apart.
-    for (const one of tiptap) expect(one).toMatch(/^@tiptap\/[\w-]+@3\.35\.2$/);
+    for (const one of tiptap) expect(one).toMatch(/^@tiptap\/[\w-]+@3\.35\.3$/);
     expect(byName["rich-text-editor"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/rich-text-editor.tsx",
       "lib/okui/rich-text.ts",
@@ -693,8 +685,8 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["toast"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["toast"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/toast.tsx",
@@ -710,8 +702,8 @@ describe("registry items", () => {
       "@okui/toast",
     ]);
     expect(byName["undo-toast"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["undo-toast"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/undo-toast.tsx",
@@ -726,8 +718,8 @@ describe("registry items", () => {
       "@okui/feedback",
     ]);
     expect(byName["segmented"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
       MOTION,
     ]);
     expect(byName["segmented"]?.files?.map((file) => file.target)).toEqual([
@@ -743,8 +735,8 @@ describe("registry items", () => {
       "@okui/feedback",
     ]);
     expect(byName["waterfall"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
       MOTION,
     ]);
     expect(byName["waterfall"]?.files?.map((file) => file.target)).toEqual([
@@ -759,8 +751,8 @@ describe("registry items", () => {
       "@okui/feedback",
     ]);
     expect(byName["tree"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["tree"]?.files?.map((file) => file.target)).toEqual(["components/okui/tree.tsx"]);
   });
@@ -768,8 +760,8 @@ describe("registry items", () => {
   test("resizable depends on the foundation and icon, and installs one file", () => {
     expect(byName["resizable"]?.registryDependencies).toEqual(["@okui/foundation", "@okui/icon"]);
     expect(byName["resizable"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["resizable"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/resizable.tsx",
@@ -792,8 +784,8 @@ describe("registry items", () => {
       "@okui/toggle",
     ]);
     expect(byName["image-cropper"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["image-cropper"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/image-cropper.tsx",
@@ -807,8 +799,8 @@ describe("registry items", () => {
       "@okui/button",
     ]);
     expect(byName["file-dropzone"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["file-dropzone"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/file-dropzone.tsx",
@@ -825,8 +817,8 @@ describe("registry items", () => {
       "@okui/toggle",
     ]);
     expect(byName["signature-pad"]?.dependencies).toEqual([
-      "@ui-sdk/react@0.1.0-beta.25",
-      "@ui-sdk/core@0.1.0-beta.25",
+      "@ui-sdk/react@0.1.0-beta.26",
+      "@ui-sdk/core@0.1.0-beta.26",
     ]);
     expect(byName["signature-pad"]?.files?.map((file) => file.target)).toEqual([
       "components/okui/signature-pad.tsx",

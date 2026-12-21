@@ -7,11 +7,25 @@ order: 9
 related:
   - /docs/foundation
   - /docs/foundation/shadows
-  - /docs/foundation/motion
+  - /docs/foundation/interaction
   - /docs/installation/presets
 ---
 
 OKUI is v0 and has no version number yet. Nothing is kept for compatibility: when something is replaced, the old form is gone, and this page says what to change.
+
+## Expanding fields {/* #expanding-fields */}
+
+The button that opens into a field is no longer a search component. Wrap [`Input`](/docs/components/input), [`EmailInput`](/docs/components/input/email), [`SearchInput`](/docs/components/input/search), [`UrlInput`](/docs/components/input/url), [`PasswordField`](/docs/components/input/password) or [`Textarea`](/docs/components/textarea) in `ExpandingInput`. `expandFrom` is `auto`, `start`, `center` or `end`, and the default is `auto`. Grouped search results are `items` on SearchInput; a choice is `onResultSelect`. Expanding Search is gone.
+
+## Semantic fields {/* #semantic-fields */}
+
+`Input` is the one-line primitive. Email, search and links are dedicated APIs, and a password with more than the browser gives is `PasswordField`.
+
+- Use [`EmailInput`](/docs/components/input/email), [`SearchInput`](/docs/components/input/search) and [`UrlInput`](/docs/components/input/url) instead of `Input` with `type="email"`, `type="search"` or `type="url"` and the old specialized props (`domains`, `onSearch`, `protocol`, `openable` and the rest). A native type on Input is the browser field, with no specialized chrome.
+- A fixed email ending is `EmailInput` `suffix`, a string. `Input` `suffix` is decoration and never part of the value.
+- [`PasswordField`](/docs/components/input/password) replaces the old password component. Default mode draws the input and the show button. Compound mode takes `PasswordFieldInput` and the other parts as children. `className` always targets the root.
+- The trigger callback on Input and Textarea is `onTriggerSelect`. Native `onSelect` is the HTML text-selection event again.
+- Install is still `@okui/input`. The free-text options that lived on a Text input page are on the [Input](/docs/components/input) page.
 
 ## The design system {/* #design-system */}
 
@@ -48,7 +62,7 @@ One flat style, one set of tokens. Every size, fill, surface, shadow and duratio
 
 ### Motion {/* #motion */}
 
-- Five base durations, 80, 150, 200, 300 and 500 ms, and three curves (`--ok-ease-out`, `--ok-ease-in-out`, `--ok-ease-drawer`). Every transition reads a use-name that points at a base, such as `--ok-dur-hover` or `--ok-dur-modal`, and no component writes a millisecond. See [Motion principles](/docs/foundation/motion).
+- Five base durations, 80, 150, 200, 300 and 500 ms, and three curves (`--ok-ease-out`, `--ok-ease-in-out`, `--ok-ease-drawer`). Every transition reads a use-name that points at a base, such as `--ok-dur-hover` or `--ok-dur-modal`, and no component writes a millisecond. See [Interaction](/docs/foundation/interaction#timing).
 - Under reduced motion every duration is 1ms. `lib/okui/motion.ts` holds the same numbers for JavaScript.
 
 ### Fonts {/* #fonts */}
@@ -63,3 +77,5 @@ One flat style, one set of tokens. Every size, fill, surface, shadow and duratio
 - **Outline.** There is no `outline` variant or border anywhere: not on a field, not on Accordion or Collapsible. Accordion's old default is `bare`. An `outline` that is stored, in a cookie or in code, is refused, not mapped to another look.
 - **Old preset codes.** A preset code has one version. A code of version 2, the one that carried depth, is refused, and the variant table has no `outline`, so a code made before this release may not read. Make it again in [Create](/create).
 - **Deleted tokens and classes.** These tokens, each written `--ok-` and the name: `lit`, `lit-bordered`, `lit-glow`, `lit-top-a`, `shadow-inset`, `shadow-pressed`, `lift-a` and `leading-ar`. And these classes: `shadow-inset`, `shadow-pressed`, `inset-shadow-lit` and `inset-shadow-lit-bordered`. The old names of the component tokens above are gone too. Run [`init`](/docs/installation) or add the item again to take the new foundation.
+- **Trigger Menu and Mention Input.** They are not items of their own. Give a [Textarea](/docs/components/textarea#triggers) or an [Input](/docs/components/input/triggers) a list of `triggers`. A choice is inserted as text by default. Set `insert: "token"` when it must stay a mention with an id, and hold the field with `mentions` and `onMentionsChange`.
+- **Morph Select.** It is not an item of its own. Give a [Select](/docs/components/select#morph) `morph`, with `label` and `items`. The trigger grows into the list.

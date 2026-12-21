@@ -45,7 +45,7 @@ function SoundCard({ name, locale }: { name: SoundName; locale: Locale }) {
     <li
       data-sound={name}
       data-playing={playing ? "" : undefined}
-      className="group m-0! flex min-w-0 items-stretch rounded-(--ok-radius-control) border border-border bg-card text-card-foreground data-playing:border-foreground"
+      className="group m-0! flex min-w-0 items-stretch rounded-(--ok-radius-surface) bg-card text-card-foreground shadow-md transition-colors duration-(--ok-dur-hover) ease-(--ok-ease-out) data-playing:bg-muted"
     >
       <button
         type="button"
@@ -150,7 +150,7 @@ export function SoundLibrary({ locale }: { locale: Locale }) {
   return (
     <SoundProvider enabled={enabled} volume={volume / 100}>
       <div role="region" aria-label={t.region} className="my-6 flex flex-col gap-6">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-(--ok-radius-control) border border-border bg-muted/40 p-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-(--ok-radius-surface) bg-muted p-3">
           <Label className="flex items-center gap-2 text-sm">
             <Switch checked={enabled} onCheckedChange={setEnabled} />
             {t.enabled}

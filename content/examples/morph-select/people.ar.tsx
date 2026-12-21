@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/okui/icon";
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 import { UserIcon } from "@/lib/okui/icons/user";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
@@ -32,7 +32,8 @@ const people = [
 export default function MorphSelectPeopleExample() {
   const outcome = useOutcome(); // @outcome
   return (
-    <MorphSelect
+    <Select
+      morph
       label="المسؤول"
       items={people}
       defaultValue="marcus"

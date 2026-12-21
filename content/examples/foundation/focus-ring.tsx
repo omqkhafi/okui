@@ -1,28 +1,30 @@
-// ok-focus-ring draws the ring on :focus-visible only, so a mouse click leaves nothing behind. Press
-// Tab to move through these.
+// ok-focus-ring draws the ring on :focus-visible only, so a mouse click leaves nothing behind.
+// Controls sit on flat fills with no borders. Press Tab to move through them.
 export default function FoundationFocusRingExample() {
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-4">
+    <div className="flex w-full max-w-md flex-col gap-4 rounded-(--ok-radius-surface-lg) bg-card p-5 shadow-md">
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className="ok-focus-ring rounded-(--ok-radius-control) border border-border-strong px-3 py-2 text-sm"
+          className="ok-focus-ring ok-press ok-hover rounded-(--ok-radius-control) bg-secondary px-3.5 py-2 text-sm font-medium text-secondary-foreground"
         >
-          First
+          Action
         </button>
         <a
-          href="#focus-ring"
-          className="ok-focus-ring rounded-(--ok-radius-control) px-1 text-sm underline underline-offset-4"
+          href="#focus"
+          className="ok-focus-ring rounded-(--ok-radius-control) px-2 py-1 text-sm font-medium underline underline-offset-4"
         >
-          A link
+          Inline link
         </a>
         <input
-          aria-label="A field"
-          placeholder="A field"
-          className="ok-focus-ring rounded-(--ok-radius-control) border border-border-strong bg-background px-3 py-2 text-sm"
+          aria-label="Filter items"
+          placeholder="Filter items"
+          className="ok-focus-ring min-w-36 flex-1 rounded-(--ok-radius-control) bg-muted px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
         />
       </div>
-      <p className="text-sm text-muted-foreground">Press Tab to move the focus.</p>
+      <p className="text-xs text-muted-foreground">
+        Click any control and no ring appears. Press Tab to see the keyboard mark.
+      </p>
     </div>
   );
 }

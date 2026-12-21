@@ -421,11 +421,11 @@ function press(target: HTMLElement, key: string, times = 1, init: KeyboardEventI
 }
 
 /**
- * A select whose trigger grows into the list. It is a `Select` (the same parts, the same keys, the
- * same form support) that opens over its own trigger instead of beside it: the surface grows from
- * the trigger's rectangle to the list's, the trigger's text stays where it was as the header, a
- * single highlight glides between the rows, and the chosen label rolls into the header as the
- * surface folds back.
+ * The morph of a `Select`: the trigger grows into the list. `Select` with `morph` loads this. It is
+ * a `Select` (the same parts, the same keys, the same form support) that opens over its own trigger
+ * instead of beside it: the surface grows from the trigger's rectangle to the list's, the trigger's
+ * text stays where it was as the header, a single highlight glides between the rows, and the chosen
+ * label rolls into the header as the surface folds back.
  */
 function MorphSelect({
   label,

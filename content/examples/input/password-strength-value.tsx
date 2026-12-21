@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 
-import { PasswordInput } from "@/components/okui/password-input";
+import {
+  PasswordField,
+  PasswordFieldInput,
+  PasswordFieldStrength,
+  PasswordFieldToggle,
+} from "@/components/okui/password-field";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputPasswordStrengthValueExample() {
@@ -10,13 +15,15 @@ export default function InputPasswordStrengthValueExample() {
   const [strength, setStrength] = useState(0);
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <PasswordInput
+      <PasswordField
         onValueChange={outcome} // @outcome
         fullWidth
-        aria-label="Password"
-        strength
         onStrengthChange={setStrength}
-      />
+      >
+        <PasswordFieldInput aria-label="Password" />
+        <PasswordFieldToggle />
+        <PasswordFieldStrength />
+      </PasswordField>
       <output className="text-sm text-muted-foreground">{strength} / 4</output>
     </div>
   );

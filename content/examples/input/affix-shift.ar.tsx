@@ -6,7 +6,6 @@ export default function InputAffixShiftExample() {
   return (
     <Input
       onValueChange={outcome} // @outcome
-      type="search"
       clearable
       prefix="في:"
       suffix="التوثيق"

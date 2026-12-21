@@ -1,19 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 "use client";
 
-import type { TriggerDefinition } from "@ui-sdk/react/trigger-menu";
 import * as React from "react";
 
 import { Button, type ButtonProps } from "@/components/okui/button";
+import type { FieldTrigger, FieldTriggerProps } from "@/components/okui/field-triggers";
 import { Icon } from "@/components/okui/icon";
 import { InputGroup, InputGroupAddon } from "@/components/okui/input";
 import { Loader } from "@/components/okui/loader";
 import { Textarea, type TextareaProps } from "@/components/okui/textarea";
-import {
-  TriggerMenu,
-  TriggerMenuInput,
-  type TriggerMenuProps,
-} from "@/components/okui/trigger-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/okui/tooltip";
 import { useFieldLook } from "@/hooks/okui/use-field-look";
 import { FieldSizeProvider } from "@/hooks/okui/use-field-size";
@@ -268,12 +263,12 @@ type PromptInputTextareaProps = Omit<
 > & {
   /**
    * Suggestions that open at the caret when a trigger is typed: `/` for commands and `@` for
-   * files or people, for example. Each is `{ char, items }` as on Trigger Menu. While the list is
+   * files or people, for example. Each is `{ char, items }` as on a Textarea. While the list is
    * open Enter and Tab choose a suggestion and nothing is sent; once it is closed Enter sends.
    */
-  triggers?: TriggerDefinition<string>[];
-  /** Called when a suggestion is chosen, with its value and the details Trigger Menu gives. */
-  onSelect?: TriggerMenuProps<string>["onSelect"];
+  triggers?: FieldTrigger[];
+  /** Called when a suggestion is chosen, with its value and the details a trigger gives. */
+  onSelect?: FieldTriggerProps["onTriggerSelect"];
 };
 
 function isComposing(event: React.KeyboardEvent) {
@@ -315,8 +310,8 @@ function PromptInputTextarea({
     onKeyDown: (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
       onKeyDown?.(event);
       if (event.defaultPrevented || event.key !== "Enter" || isComposing(event)) return;
-      // While a list of suggestions is open at the caret, Enter chooses from it (Trigger Menu marks
-      // the field with data-open), so it must not also send.
+      // While a list of suggestions is open at the caret, Enter chooses from it (the field is
+      // marked data-open), so it must not also send.
       if (event.currentTarget.hasAttribute("data-open")) return;
       const modifier = event.metaKey || event.ctrlKey;
       // On a touch screen Enter is a new line and the button sends.
@@ -337,13 +332,9 @@ function PromptInputTextarea({
     ...props,
   };
   if (triggers && triggers.length > 0) {
-    // The field's own submit event is not Trigger Menu's: the form sends, and Enter is handled above.
+    // The field's own submit event is not the list's: the form sends, and Enter is handled above.
     const { onSubmit: _own, ...field } = shared as typeof shared & { onSubmit?: unknown };
-    return (
-      <TriggerMenu<string> triggers={triggers} onSelect={onSelect} autoHighlight>
-        <TriggerMenuInput {...(field as React.ComponentProps<typeof TriggerMenuInput>)} />
-      </TriggerMenu>
-    );
+    return <Textarea {...field} triggers={triggers} onTriggerSelect={onSelect} autoHighlight />;
   }
   return <Textarea {...shared} />;
 }

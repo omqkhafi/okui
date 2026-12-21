@@ -39,16 +39,6 @@ type NumberInputProps = Omit<
   | "symbols"
   | "script"
   | "numerals"
-  | "protocol"
-  | "protocols"
-  | "openProtocols"
-  | "normalize"
-  | "openable"
-  | "onSearch"
-  | "debounce"
-  | "domains"
-  | "addDomains"
-  | "excludeDomains"
 > & {
   /** The number, or `null` for none. Use it with `onValueChange` to hold it yourself. */
   value?: number | null;

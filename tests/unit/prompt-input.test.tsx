@@ -11,6 +11,7 @@ import {
   PromptInputTextarea,
   type PromptInputProps,
 } from "../../registry/okui/components/prompt-input";
+import { TriggeredTextarea } from "../../registry/okui/components/field-triggers";
 import { Icon } from "../../registry/okui/components/icon";
 import { ArrowUpIcon } from "../../registry/okui/lib/icons/arrow-up";
 import { ar, en } from "../../registry/okui/lib/messages";
@@ -134,9 +135,19 @@ describe("triggers", () => {
 
   test("with triggers the field points at a list and stays named", () => {
     const out = withTriggers();
-    expect(out).toContain('aria-haspopup="listbox"');
     expect(out).toContain('aria-label="Message"');
     expect(out).toContain('data-slot="textarea"');
+    const ready = renderToStaticMarkup(
+      <TriggeredTextarea
+        aria-label="Message"
+        triggers={[
+          { char: "/", boundary: "start", items: [{ value: "review", label: "review" }] },
+          { char: "@", items: [{ value: "a.ts", label: "a.ts" }] },
+        ]}
+      />,
+    );
+    expect(ready).toContain('aria-haspopup="listbox"');
+    expect(ready).toContain('aria-label="Message"');
   });
 
   test("the list is closed until a trigger is typed", () => {

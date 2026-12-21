@@ -4,27 +4,39 @@ import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
 
-// `ok-rise` plays when the element has `data-enter`, and `--ok-i` is its place in the row: each one
-// starts 30ms after the one before. Nothing moves on the first paint; Replay mounts the list again.
-// Under "reduce motion" the utility has no rule, so the rows are simply there.
-const rows = ["Invoice 1042", "Invoice 1043", "Invoice 1044", "Invoice 1045", "Invoice 1046"];
+// `ok-rise` plays when the element carries `data-enter`, and `--ok-i` sets its 30ms stagger index.
+// Nothing moves on first paint; Replay mounts the rows again. Under reduced motion the utility
+// turns off and rows appear immediately.
+const rows = [
+  { id: "Invoice 1042", amount: "SAR 420" },
+  { id: "Invoice 1043", amount: "SAR 1,180" },
+  { id: "Invoice 1044", amount: "SAR 650" },
+  { id: "Invoice 1045", amount: "SAR 290" },
+  { id: "Invoice 1046", amount: "SAR 840" },
+] as const;
 
 export default function FoundationMotionStaggerExample() {
   const [run, setRun] = useState(0);
   return (
-    <div className="flex w-full max-w-sm flex-col gap-4">
-      <Button variant="secondary" onClick={() => setRun((now) => now + 1)}>
-        Replay
-      </Button>
-      <ul key={run} className="flex flex-col gap-2">
+    <div className="flex w-full max-w-sm flex-col gap-3 rounded-(--ok-radius-surface-lg) bg-card p-5 shadow-md">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-medium text-foreground">Recent invoices</span>
+        <Button variant="secondary" size="sm" onClick={() => setRun((now) => now + 1)}>
+          Replay
+        </Button>
+      </div>
+      <ul key={run} className="flex flex-col gap-1.5">
         {rows.map((row, index) => (
           <li
-            key={row}
+            key={row.id}
             data-enter={run > 0 ? "" : undefined}
-            className="ok-rise rounded-(--ok-radius-surface) border border-border-strong px-3 py-2 text-sm"
+            className="ok-rise flex items-center justify-between rounded-(--ok-radius-control) bg-muted/60 px-3 py-2 text-sm"
             style={{ "--ok-i": index } as React.CSSProperties}
           >
-            {row}
+            <span className="text-foreground">{row.id}</span>
+            <span dir="ltr" className="text-xs font-medium text-muted-foreground tabular-nums">
+              {row.amount}
+            </span>
           </li>
         ))}
       </ul>

@@ -19,7 +19,21 @@ test.describe("language", () => {
       ["/ar/installation", "/ar/docs/installation"],
       ["/en/themes", "/en/docs/themes"],
       ["/en/docs/components/confirm-morph", "/en/docs/components/button/confirm"],
-      ["/en/foundation/motion", "/en/docs/foundation/motion"],
+      ["/en/docs/components/textarea/trigger-menu", "/en/docs/components/textarea#triggers"],
+      ["/en/docs/components/textarea/triggers", "/en/docs/components/textarea#triggers"],
+      ["/en/docs/components/tag-input", "/en/docs/components/input/tag-input"],
+      ["/ar/docs/components/tag-input", "/ar/docs/components/input/tag-input"],
+      ["/en/components/tag-input.md", "/en/docs/components/input/tag-input.md"],
+      ["/en/docs/components/select/morph-select", "/en/docs/components/select#morph"],
+      ["/ar/docs/components/select/morph-select", "/ar/docs/components/select#morph"],
+      ["/en/components/select/morph-select.md", "/en/docs/components/select.md"],
+      ["/ar/docs/components/textarea/mention-input", "/ar/docs/components/textarea#triggers"],
+      ["/en/components/textarea/trigger-menu.md", "/en/docs/components/textarea.md"],
+      ["/en/foundation/motion", "/en/docs/foundation/interaction"],
+      ["/en/docs/foundation/motion", "/en/docs/foundation/interaction"],
+      ["/en/docs/foundation/micro-interactions", "/en/docs/foundation/interaction#reactions"],
+      ["/en/docs/foundation/morph", "/en/docs/foundation/interaction#morph"],
+      ["/ar/docs/foundation/morph.md", "/ar/docs/foundation/interaction.md"],
       // The Corrections page is gone: every address it had answers with the docs home.
       ["/en/corrections", "/en/docs"],
       ["/ar/docs/corrections", "/ar/docs"],
@@ -995,7 +1009,7 @@ test.describe("hydration with a stored look", () => {
 // compare whole subtrees, not named parts.
 test.describe("the stored look on the first paint", () => {
   const PAGES = [
-    "/en/docs/components/input/text",
+    "/en/docs/components/input",
     "/en/docs/components/button",
     "/en/docs/components/textarea",
     "/en/docs/components/switch",
@@ -1107,7 +1121,7 @@ test.describe("the stored look on the first paint", () => {
     await page.addInitScript(() =>
       localStorage.setItem("ok-preview-settings", JSON.stringify({ variant: "soft" })),
     );
-    await page.goto("/en/docs/components/input/text");
+    await page.goto("/en/docs/components/input");
     await expect(page.locator("html")).toHaveAttribute("data-pv-ready", "");
     // The page was drawn in bare and the reader stored soft, which is the default look: the app
     // drew soft, and the cookie now follows the storage, so it is removed (the default look is
@@ -1139,8 +1153,8 @@ test.describe("the stored look on the first paint", () => {
     request,
   }) => {
     const headers = { cookie: "ok-look=soft.1" };
-    const plain = await request.get("/en/docs/components/input/text");
-    const looked = await request.get("/en/docs/components/input/text", { headers });
+    const plain = await request.get("/en/docs/components/input");
+    const looked = await request.get("/en/docs/components/input", { headers });
     expect(plain.status()).toBe(200);
     expect(looked.status()).toBe(200);
     const plainHtml = await plain.text();
@@ -1148,7 +1162,7 @@ test.describe("the stored look on the first paint", () => {
     expect(lookedHtml).not.toBe(plainHtml);
     // The canonical page and its metadata are those of the page, not of the look's address.
     expect(lookedHtml).toContain(
-      'rel="canonical" href="https://ui.omqkhafi.dev/en/docs/components/input/text"',
+      'rel="canonical" href="https://ui.omqkhafi.dev/en/docs/components/input"',
     );
     expect(plainHtml).not.toContain("~soft");
     // The home page too, and an unknown cookie value is ignored.
@@ -1157,7 +1171,7 @@ test.describe("the stored look on the first paint", () => {
     );
     expect(
       await (
-        await request.get("/en/docs/components/input/text", {
+        await request.get("/en/docs/components/input", {
           headers: { cookie: "ok-look=../x.1" },
         })
       ).text(),
@@ -1168,13 +1182,11 @@ test.describe("the stored look on the first paint", () => {
       const b = await (await request.get(path)).text();
       expect(a).toBe(b);
     }
-    const md = await request.get("/en/docs/components/input/text", {
+    const md = await request.get("/en/docs/components/input", {
       headers: { ...headers, accept: "text/markdown" },
     });
     expect(md.headers()["content-type"]).toContain("markdown");
-    expect((await request.get("/en/docs/components/input/text.md", { headers })).status()).toBe(
-      200,
-    );
+    expect((await request.get("/en/docs/components/input.md", { headers })).status()).toBe(200);
   });
 });
 

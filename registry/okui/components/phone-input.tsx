@@ -65,20 +65,10 @@ type PhoneInputProps = Omit<
   | "defaultValue"
   | "onValueChange"
   | "name"
-  | "openable"
-  | "protocol"
-  | "protocols"
-  | "openProtocols"
-  | "normalize"
   | "characters"
   | "symbols"
   | "script"
   | "numerals"
-  | "onSearch"
-  | "debounce"
-  | "domains"
-  | "addDomains"
-  | "excludeDomains"
 > & {
   /** The number. Which form it is in is `valueFormat`: the national digits, or the whole number
    * with its calling code. A number with a `+` or `00` in front is read for its own country. */

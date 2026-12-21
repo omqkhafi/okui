@@ -317,6 +317,12 @@
             "--ok-switch-squish": "1.25",
             "--ok-textarea-min": "4rem",
             "--ok-textarea-max": "16rem",
+            "--ok-input-px": "var(--ok-control-md-px)",
+            "--ok-input-gap": "var(--ok-control-md-gap)",
+            "--ok-input-icon": "var(--ok-control-md-icon)",
+            "--ok-input-affix-gap": "var(--ok-space-stack-sm)",
+            "--ok-input-clear": "calc(var(--ok-input-icon) + var(--ok-input-gap) * 1.5)",
+            "--ok-input-start-guess": "2.5rem",
             "--ok-ring-width": "3px",
             "--ok-ring-offset": "2px",
             "--ok-ring-color": "var(--ring, currentColor)",
@@ -1660,10 +1666,10 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1",
-        "motion@15.0.2"
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -1736,7 +1742,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/feedback",
@@ -1825,7 +1831,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": ["@okui/foundation", "@okui/button", "@okui/float", "@okui/icon"],
       "files": [
         {
@@ -1865,7 +1871,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -1884,15 +1890,18 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "class-variance-authority@0.7.1"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "class-variance-authority@0.7.1",
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/feedback",
         "@okui/icon",
         "@okui/loader",
+        "@okui/avatar",
+        "@okui/button",
         "@okui/icon-add",
         "@okui/icon-arrow-up",
         "@okui/icon-check",
@@ -1900,21 +1909,65 @@
         "@okui/icon-circle",
         "@okui/icon-close",
         "@okui/icon-copy",
+        "@okui/icon-edit",
         "@okui/icon-external-link",
         "@okui/icon-eye",
         "@okui/icon-eye-off",
         "@okui/icon-link",
+        "@okui/icon-lock",
         "@okui/icon-magic-wand",
+        "@okui/icon-mail",
         "@okui/icon-message",
         "@okui/icon-minus",
         "@okui/icon-phone",
-        "@okui/icon-search"
+        "@okui/icon-search",
+        "@okui/icon-text"
       ],
       "files": [
         {
           "path": "registry/okui/components/input.tsx",
           "type": "registry:component",
           "target": "components/okui/input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/input-core.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/input-core.ts"
+        },
+        {
+          "path": "registry/okui/components/input-context.tsx",
+          "type": "registry:component",
+          "target": "components/okui/input-context.tsx"
+        },
+        {
+          "path": "registry/okui/components/input-control.tsx",
+          "type": "registry:component",
+          "target": "components/okui/input-control.tsx"
+        },
+        {
+          "path": "registry/okui/components/input-suggest.tsx",
+          "type": "registry:component",
+          "target": "components/okui/input-suggest.tsx"
+        },
+        {
+          "path": "registry/okui/components/input-group.tsx",
+          "type": "registry:component",
+          "target": "components/okui/input-group.tsx"
+        },
+        {
+          "path": "registry/okui/components/email-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/email-input.tsx"
+        },
+        {
+          "path": "registry/okui/components/search-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/search-input.tsx"
+        },
+        {
+          "path": "registry/okui/components/url-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/url-input.tsx"
         },
         {
           "path": "registry/okui/lib/digits.ts",
@@ -1962,9 +2015,9 @@
           "target": "lib/okui/inset.ts"
         },
         {
-          "path": "registry/okui/components/password-input.tsx",
+          "path": "registry/okui/components/password-field.tsx",
           "type": "registry:component",
-          "target": "components/okui/password-input.tsx"
+          "target": "components/okui/password-field.tsx"
         },
         {
           "path": "registry/okui/lib/password.ts",
@@ -1990,6 +2043,46 @@
           "path": "registry/okui/lib/date.ts",
           "type": "registry:lib",
           "target": "lib/okui/date.ts"
+        },
+        {
+          "path": "registry/okui/components/textarea.tsx",
+          "type": "registry:component",
+          "target": "components/okui/textarea.tsx"
+        },
+        {
+          "path": "registry/okui/components/field-triggers.tsx",
+          "type": "registry:component",
+          "target": "components/okui/field-triggers.tsx"
+        },
+        {
+          "path": "registry/okui/components/mention-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/mention-input.tsx"
+        },
+        {
+          "path": "registry/okui/components/trigger-menu.tsx",
+          "type": "registry:component",
+          "target": "components/okui/trigger-menu.tsx"
+        },
+        {
+          "path": "registry/okui/lib/mentions.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/mentions.ts"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
+        },
+        {
+          "path": "registry/okui/components/input-expand.tsx",
+          "type": "registry:component",
+          "target": "components/okui/input-expand.tsx"
+        },
+        {
+          "path": "registry/okui/components/search-items.tsx",
+          "type": "registry:component",
+          "target": "components/okui/search-items.tsx"
         }
       ]
     },
@@ -2001,13 +2094,44 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
-      "registryDependencies": ["@okui/foundation"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/input",
+        "@okui/icon",
+        "@okui/avatar",
+        "@okui/icon-close"
+      ],
       "files": [
         {
           "path": "registry/okui/components/textarea.tsx",
           "type": "registry:component",
           "target": "components/okui/textarea.tsx"
+        },
+        {
+          "path": "registry/okui/components/field-triggers.tsx",
+          "type": "registry:component",
+          "target": "components/okui/field-triggers.tsx"
+        },
+        {
+          "path": "registry/okui/components/mention-input.tsx",
+          "type": "registry:component",
+          "target": "components/okui/mention-input.tsx"
+        },
+        {
+          "path": "registry/okui/lib/mentions.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/mentions.ts"
+        },
+        {
+          "path": "registry/okui/components/trigger-menu.tsx",
+          "type": "registry:component",
+          "target": "components/okui/trigger-menu.tsx"
+        },
+        {
+          "path": "registry/okui/lib/search.ts",
+          "type": "registry:lib",
+          "target": "lib/okui/search.ts"
         }
       ]
     },
@@ -2020,10 +2144,10 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1",
-        "motion@15.0.2"
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/label", "@okui/icon", "@okui/icon-check"],
       "files": [
@@ -2047,7 +2171,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
         {
@@ -2066,9 +2190,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
@@ -2088,9 +2212,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
@@ -2110,8 +2234,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
@@ -2131,7 +2255,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/feedback",
@@ -2165,7 +2289,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -2192,9 +2316,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/feedback"],
       "files": [
@@ -2213,7 +2337,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -2232,10 +2356,10 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1",
-        "motion@15.0.2"
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-close"],
       "files": [
@@ -2265,8 +2389,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-user"],
@@ -2304,7 +2428,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2327,7 +2451,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2350,7 +2474,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2379,9 +2503,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -2445,7 +2569,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -2463,7 +2587,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2486,7 +2610,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2512,7 +2636,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.2"],
+      "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2541,8 +2665,8 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1"
       ],
       "registryDependencies": [
@@ -2569,7 +2693,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.2"],
+      "dependencies": ["class-variance-authority@0.7.1", "motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2598,7 +2722,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2625,7 +2749,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2657,10 +2781,10 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
         "class-variance-authority@0.7.1",
-        "motion@15.0.2"
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -2755,7 +2879,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2778,7 +2902,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2801,7 +2925,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -2825,48 +2949,14 @@
       ]
     },
     {
-      "name": "expanding-search",
-      "type": "registry:component",
-      "title": "Expanding Search",
-      "description": "A search button that opens into a field in the place it stands, with grouped results below it that mark what matched: it opens on a press, on the button getting focus or on a shortcut in the syntax of the UI SDK such as mod+k or /, grows toward the end of the line (flipped in right-to-left) from the start, the middle or the end of its place, and takes the focus on opening and gives it back to the button on Escape. It folds on Escape or when the focus leaves with no text, and can stay open while it has text. Controlled and uncontrolled open state and text, a clear button, a busy state, Enter or a debounced pause calls onSearch, results ranked by a filter that folds Arabic diacritics and the spellings of alef, ya and ta marbuta, with groups, icons, a second line, keywords, recent searches before anything is typed, results that arrive late with a loading and an error state, a count that is said politely, a width that springs and is instant under reduced motion, an overlay that never moves its neighbors or a width that fills a flexible cell, a closed button as wide as you like, six sizes, the three looks and the focus halo of every field, and text at 4.5:1 and the edge at 3:1 in light and dark.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
-      ],
-      "registryDependencies": [
-        "@okui/foundation",
-        "@okui/icon",
-        "@okui/button",
-        "@okui/loader",
-        "@okui/icon-close",
-        "@okui/icon-search"
-      ],
-      "files": [
-        {
-          "path": "registry/okui/components/expanding-search.tsx",
-          "type": "registry:component",
-          "target": "components/okui/expanding-search.tsx"
-        },
-        {
-          "path": "registry/okui/lib/search.ts",
-          "type": "registry:lib",
-          "target": "lib/okui/search.ts"
-        }
-      ]
-    },
-    {
       "name": "trigger-menu",
       "type": "registry:component",
       "title": "Trigger Menu",
-      "description": "Suggestions that open at the caret when someone types a trigger such as @, / or # in a Textarea or an Input, and narrow as they type, with the field's variants and sizes and a list that is the overlay level: triggers as data with items as strings, objects, groups or a loader that is aborted when a newer query comes, a filter that folds Arabic diacritics and every form of alef and hamza, rows with icons, hints, keywords and disabled choices, groups and separators, an empty and a loading line, commands that ask for arguments in order with ghost text for the one still to type, items that submit the form, a custom insertion, a trigger that spans words, a pattern or a length, a list placed by side, align, offsets or an anchor, a controlled open state with a shortcut to reopen a dismissed match, a controller to open it, insert at the caret and read the match, an adapter for any editor, a status line that screen readers hear, and a list that moves with a fade and scale that is only a fade under reduced motion.",
+      "description": "The list Input, Textarea and the Rich Text Editor draw when a trigger is typed. Install Input or Textarea for a field with triggers.",
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/input", "@okui/textarea"],
       "files": [
         {
@@ -2882,30 +2972,6 @@
       ]
     },
     {
-      "name": "mention-input",
-      "type": "registry:component",
-      "title": "Mention Input",
-      "description": "A text field where typing a trigger such as @ or # suggests people or things at the caret, and choosing one puts it in the text as a single mention that moves, deletes and copies as one piece, on the UI SDK Token Input with a Trigger Menu in it: several triggers with their own type and tone, suggestions as data or from a loader that is aborted when a newer query comes, rows with an avatar or an icon, a name and a second line, the Arabic search of Trigger Menu, a value that is the text and its mentions with ids and offsets, a controlled or uncontrolled value, text to store from serializeMentions, form support with a name and a codec, a limit on mentions and no duplicates unless allowed, a remove button, Backspace that removes, selects or reverts a mention, one line or several that grow, Enter or Command and Enter to submit, controllers that insert, clear and open a list from a button, the three looks and six sizes of a field, disabled, read-only and invalid states, a direction that follows the text with each mention isolated, and a status that screen readers hear.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
-      "registryDependencies": [
-        "@okui/foundation",
-        "@okui/icon",
-        "@okui/avatar",
-        "@okui/trigger-menu",
-        "@okui/icon-close"
-      ],
-      "files": [
-        {
-          "path": "registry/okui/components/mention-input.tsx",
-          "type": "registry:component",
-          "target": "components/okui/mention-input.tsx"
-        }
-      ]
-    },
-    {
       "name": "rich-text-editor",
       "type": "registry:component",
       "title": "Rich Text Editor",
@@ -2914,18 +2980,18 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@tiptap/core@3.35.2",
-        "@tiptap/pm@3.35.2",
-        "@tiptap/starter-kit@3.35.2",
-        "@tiptap/extensions@3.35.2",
-        "@tiptap/extension-list@3.35.2",
-        "@tiptap/extension-link@3.35.2",
-        "@tiptap/extension-image@3.35.2",
-        "@tiptap/extension-table@3.35.2",
-        "@tiptap/extension-subscript@3.35.2",
-        "@tiptap/extension-superscript@3.35.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@tiptap/core@3.35.3",
+        "@tiptap/pm@3.35.3",
+        "@tiptap/starter-kit@3.35.3",
+        "@tiptap/extensions@3.35.3",
+        "@tiptap/extension-list@3.35.3",
+        "@tiptap/extension-link@3.35.3",
+        "@tiptap/extension-image@3.35.3",
+        "@tiptap/extension-table@3.35.3",
+        "@tiptap/extension-subscript@3.35.3",
+        "@tiptap/extension-superscript@3.35.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -2998,7 +3064,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-grip"],
       "files": [
         {
@@ -3017,14 +3083,14 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@daypicker/react@10.0.2",
-        "@daypicker/hijri@10.0.2",
-        "@daypicker/persian@10.0.2",
-        "@daypicker/buddhist@10.0.2",
-        "@daypicker/ethiopic@10.0.2",
-        "@daypicker/hebrew@10.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@daypicker/react@10.0.3",
+        "@daypicker/hijri@10.0.3",
+        "@daypicker/persian@10.0.3",
+        "@daypicker/buddhist@10.0.3",
+        "@daypicker/ethiopic@10.0.3",
+        "@daypicker/hebrew@10.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -3060,7 +3126,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3087,7 +3153,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -3113,7 +3179,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -3142,7 +3208,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -3187,7 +3253,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/table",
@@ -3250,7 +3316,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/table",
@@ -3278,7 +3344,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/table",
@@ -3310,7 +3376,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/data-grid",
@@ -3333,7 +3399,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/data-table",
@@ -3361,7 +3427,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/data-table",
@@ -3390,7 +3456,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/data-grid",
@@ -3442,9 +3508,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
@@ -3473,7 +3539,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3501,7 +3567,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation"],
       "files": [
         {
@@ -3519,7 +3585,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": ["@okui/foundation", "@okui/feedback"],
       "files": [
         {
@@ -3558,9 +3624,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation", "@okui/icon", "@okui/icon-star"],
       "files": [
@@ -3580,9 +3646,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": ["@okui/foundation"],
       "files": [
@@ -3601,7 +3667,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3625,9 +3691,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -3655,7 +3721,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3688,7 +3754,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3732,7 +3798,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -3866,7 +3932,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart",
@@ -3982,7 +4048,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
       "files": [
         {
@@ -4057,7 +4123,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core"],
       "files": [
         {
@@ -4075,7 +4141,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2", "d3-shape@3.2.1"],
+      "dependencies": ["motion@15.0.3", "d3-shape@3.2.1"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core", "@okui/pie-chart-core"],
       "files": [
         {
@@ -4110,10 +4176,10 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "motion@15.0.2",
+        "motion@15.0.3",
         "d3-scale@4.0.3",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -4138,7 +4204,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["d3-shape@3.2.1", "motion@15.0.2"],
+      "dependencies": ["d3-shape@3.2.1", "motion@15.0.3"],
       "files": [
         {
           "path": "registry/okui/lib/radar-chart-core.ts",
@@ -4155,7 +4221,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2", "d3-scale@4.0.3", "d3-shape@3.2.1"],
+      "dependencies": ["motion@15.0.3", "d3-scale@4.0.3", "d3-shape@3.2.1"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core", "@okui/radar-chart-core"],
       "files": [
         {
@@ -4338,7 +4404,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart",
@@ -4361,7 +4427,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["d3-shape@3.2.1", "motion@15.0.2"],
+      "dependencies": ["d3-shape@3.2.1", "motion@15.0.3"],
       "files": [
         {
           "path": "registry/okui/lib/polar-core.tsx",
@@ -4395,7 +4461,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["d3-scale@4.0.3", "motion@15.0.2"],
+      "dependencies": ["d3-scale@4.0.3", "motion@15.0.3"],
       "registryDependencies": ["@okui/chart-core", "@okui/polar-core"],
       "files": [
         {
@@ -4413,7 +4479,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["d3-scale@4.0.3", "d3-shape@3.2.1", "motion@15.0.2"],
+      "dependencies": ["d3-scale@4.0.3", "d3-shape@3.2.1", "motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart-core",
@@ -4439,7 +4505,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["d3-shape@3.2.1", "motion@15.0.2"],
+      "dependencies": ["d3-shape@3.2.1", "motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart-core",
@@ -4478,7 +4544,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart-core",
@@ -4520,7 +4586,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": ["@okui/foundation", "@okui/chart-core", "@okui/sankey-chart-core"],
       "files": [
         {
@@ -4555,7 +4621,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart-core",
@@ -4578,7 +4644,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": ["@okui/chart-fills"],
       "files": [
         {
@@ -4597,9 +4663,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -4662,9 +4728,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "motion@15.0.2",
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25"
+        "motion@15.0.3",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -4761,7 +4827,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/breadcrumb",
@@ -4808,7 +4874,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2", "d3-geo@3.1.2"],
+      "dependencies": ["motion@15.0.3", "d3-geo@3.1.2"],
       "devDependencies": ["@types/d3-geo@3.1.1", "@types/geojson@7946.0.16"],
       "registryDependencies": [
         "@okui/foundation",
@@ -4883,7 +4949,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/chart-core",
@@ -4902,11 +4968,15 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "A field that picks one value or several from a list in a popup, in the order and language of the page, with options from data or parts, groups, icons, typeahead, a clear button, select all, a search field, async options, object values, long lists, a sheet on small touch screens, the sizes and states of a field, and form support.",
+      "description": "A field that picks one value or several from a list in a popup, in the order and language of the page, with options from data or parts, groups, icons, typeahead, a clear button, select all, a search field, async options, object values, long lists, a sheet on small touch screens, a morph that grows the trigger into the list, the sizes and states of a field, and form support.",
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
+      ],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -4925,30 +4995,7 @@
           "path": "registry/okui/components/select.tsx",
           "type": "registry:component",
           "target": "components/okui/select.tsx"
-        }
-      ]
-    },
-    {
-      "name": "morph-select",
-      "type": "registry:component",
-      "title": "Morph Select",
-      "description": "A Select whose trigger grows into its own list: the surface opens from the trigger's rectangle to the list's instead of appearing beside it, the trigger's text stays put as the header, and it folds back into the trigger with the chosen label rolling up or down by its place in the list. It grows toward the side with room and keeps the trigger's start or end edge, flipped in right-to-left, with a corner radius that morphs with it, options as data with icons, a second line, a trailing detail, keywords, groups, separators and unavailable rows, a search that replaces the trigger's text (on by itself above eight options) and an Arabic-aware filter, one highlight that glides between rows, the arrow keys, Home, End, Page Up and Page Down, Alt and the up arrow to choose, type-ahead, a letter typed on the closed trigger that starts the search, focus that stays on the trigger and an active-descendant pointer, a bottom sheet on small touch screens, a controlled value and open state, form support, the three looks, six sizes and the states of a field, a polite line that says the choice in English and Arabic, and a plain jump with a short fade under reduced motion.",
-      "meta": {
-        "license": "Apache-2.0"
-      },
-      "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
-      ],
-      "registryDependencies": [
-        "@okui/foundation",
-        "@okui/icon",
-        "@okui/loader",
-        "@okui/select",
-        "@okui/icon-chevron-down"
-      ],
-      "files": [
+        },
         {
           "path": "registry/okui/components/morph-select.tsx",
           "type": "registry:component",
@@ -4970,9 +5017,9 @@
         "license": "Apache-2.0"
       },
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.25",
-        "@ui-sdk/core@0.1.0-beta.25",
-        "motion@15.0.2"
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@15.0.3"
       ],
       "registryDependencies": [
         "@okui/foundation",
@@ -4998,7 +5045,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.25", "motion@15.0.2"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.26", "motion@15.0.3"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/icon",
@@ -6633,7 +6680,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "registryDependencies": [
         "@okui/button",
         "@okui/foundation",
@@ -6716,7 +6763,7 @@
       "meta": {
         "license": "Apache-2.0"
       },
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.25", "@ui-sdk/core@0.1.0-beta.25"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "@ui-sdk/core@0.1.0-beta.26"],
       "registryDependencies": [
         "@okui/foundation",
         "@okui/button",
@@ -6833,7 +6880,6 @@
         "@okui/loader",
         "@okui/textarea",
         "@okui/tooltip",
-        "@okui/trigger-menu",
         "@okui/icon-arrow-up",
         "@okui/icon-stop"
       ],
@@ -7175,7 +7221,7 @@
         "license": "Apache-2.0"
       },
       "registryDependencies": ["@okui/foundation"],
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "files": [
         {
           "path": "registry/okui/components/voice.tsx",
@@ -7216,7 +7262,7 @@
         "@okui/icon-mic",
         "@okui/icon-trash"
       ],
-      "dependencies": ["motion@15.0.2"],
+      "dependencies": ["motion@15.0.3"],
       "files": [
         {
           "path": "registry/okui/components/voice-note.tsx",

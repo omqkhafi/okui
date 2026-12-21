@@ -6,7 +6,6 @@ export default function InputAffixReplaceExample() {
   return (
     <Input
       onValueChange={outcome} // @outcome
-      type="search"
       clearable
       affixConflict="replace"
       prefix="in:"

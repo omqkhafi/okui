@@ -58,9 +58,9 @@ export function LabControls({
   lab: ReturnType<typeof useLab>;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="inline-flex w-fit flex-wrap items-center gap-1 rounded-(--ok-radius-control) bg-muted p-1">
       <Button
-        variant="secondary"
+        variant={lab.slow ? "default" : "ghost"}
         size="sm"
         aria-pressed={lab.slow}
         onClick={() => lab.setSlow((now) => !now)}
@@ -68,7 +68,7 @@ export function LabControls({
         {text.slow}
       </Button>
       <Button
-        variant="secondary"
+        variant={lab.reduced ? "default" : "ghost"}
         size="sm"
         aria-pressed={lab.reduced}
         onClick={() => lab.setReduced((now) => !now)}

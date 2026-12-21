@@ -1,8 +1,8 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "maya", label: "Maya Chen", description: "Design lead" },
   { value: "theo", label: "Theo Park", description: "Engineer" },
   { value: "noor", label: "Noor Haddad", description: "Product" },
@@ -13,17 +13,13 @@ const people: MentionOption[] = [
 // The two looks of every field: `soft` and `bare`. `focusRing` adds the soft halo while the field has
 // the keyboard focus, and `focusLine` a line under a bare one. The list that opens is the same for both.
 export default function MentionInputVariantsExample() {
-  const triggers = [{ char: "@", type: "person", avatars: true, items: people }];
+  const triggers = [
+    { char: "@", insert: "token" as const, type: "person", avatars: true, items: people },
+  ];
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
-      <MentionInput
-        aria-label="Soft"
-        fullWidth
-        placeholder="Soft"
-        variant="soft"
-        triggers={triggers}
-      />
-      <MentionInput
+      <Textarea aria-label="Soft" fullWidth placeholder="Soft" variant="soft" triggers={triggers} />
+      <Textarea
         aria-label="Bare"
         fullWidth
         placeholder="Bare"
@@ -31,7 +27,7 @@ export default function MentionInputVariantsExample() {
         focusLine
         triggers={triggers}
       />
-      <MentionInput
+      <Textarea
         aria-label="Soft with a focus ring"
         fullWidth
         variant="soft"

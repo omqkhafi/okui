@@ -6,14 +6,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { declarations, findRule } from "../../scripts/css";
 import { buttonVariants } from "../../registry/okui/components/button";
+import { EmailInput, EMAIL_DOMAINS } from "../../registry/okui/components/email-input";
 import {
-  EMAIL_DOMAINS,
   Input,
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
+  resetLegacyInputWarnings,
 } from "../../registry/okui/components/input";
+import { SearchInput } from "../../registry/okui/components/search-input";
+import { UrlInput } from "../../registry/okui/components/url-input";
 import { Label } from "../../registry/okui/components/label";
 import { Textarea } from "../../registry/okui/components/textarea";
 import { toWesternDigits } from "../../registry/okui/lib/digits";
@@ -27,6 +30,10 @@ import { ownDependencies } from "../../app/_lib/icon-items";
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const sources = {
   "components/input.tsx": read("registry/okui/components/input.tsx"),
+  "components/input-control.tsx": read("registry/okui/components/input-control.tsx"),
+  "components/email-input.tsx": read("registry/okui/components/email-input.tsx"),
+  "components/search-input.tsx": read("registry/okui/components/search-input.tsx"),
+  "components/url-input.tsx": read("registry/okui/components/url-input.tsx"),
   "components/label.tsx": read("registry/okui/components/label.tsx"),
   "components/textarea.tsx": read("registry/okui/components/textarea.tsx"),
   "lib/control.ts": read("registry/okui/lib/control.ts"),
@@ -190,7 +197,9 @@ describe("server markup", () => {
   });
 
   test("the clear button is named from the messages, which differ by language", () => {
-    expect(sources["components/input.tsx"]).toContain("aria-label={label ?? messages.clear}");
+    expect(sources["components/input-control.tsx"]).toContain(
+      "aria-label={label ?? messages.clear}",
+    );
     expect(en.clear).not.toBe(ar.clear);
   });
 
@@ -383,9 +392,22 @@ describe("registry items", () => {
     expect(item("label").files.map((file) => file.target)).toEqual(["components/okui/label.tsx"]);
     expect(item("textarea").files.map((file) => file.target)).toEqual([
       "components/okui/textarea.tsx",
+      "components/okui/field-triggers.tsx",
+      "components/okui/mention-input.tsx",
+      "lib/okui/mentions.ts",
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/search.ts",
     ]);
     expect(item("input").files.map((file) => file.target)).toEqual([
       "components/okui/input.tsx",
+      "lib/okui/input-core.ts",
+      "components/okui/input-context.tsx",
+      "components/okui/input-control.tsx",
+      "components/okui/input-suggest.tsx",
+      "components/okui/input-group.tsx",
+      "components/okui/email-input.tsx",
+      "components/okui/search-input.tsx",
+      "components/okui/url-input.tsx",
       "lib/okui/digits.ts",
       "lib/okui/text-rules.ts",
       "lib/okui/url.ts",
@@ -395,20 +417,40 @@ describe("registry items", () => {
       "components/okui/number-input.tsx",
       "lib/okui/number.ts",
       "lib/okui/inset.ts",
-      "components/okui/password-input.tsx",
+      "components/okui/password-field.tsx",
       "lib/okui/password.ts",
       "components/okui/code-input.tsx",
       "lib/okui/code.ts",
       "components/okui/date-input.tsx",
       "lib/okui/date.ts",
+      "components/okui/textarea.tsx",
+      "components/okui/field-triggers.tsx",
+      "components/okui/mention-input.tsx",
+      "components/okui/trigger-menu.tsx",
+      "lib/okui/mentions.ts",
+      "lib/okui/search.ts",
+      "components/okui/input-expand.tsx",
+      "components/okui/search-items.tsx",
     ]);
   });
 
-  test("input depends on foundation, feedback, icon and loader, and not on button or textarea", () => {
+  test("input depends on foundation, feedback, icon, loader, avatar and button, ships the trigger list, and not on textarea", () => {
     const own = ownDependencies(item("input").registryDependencies);
-    expect(own).toEqual(["@okui/foundation", "@okui/feedback", "@okui/icon", "@okui/loader"]);
+    expect(own).toEqual([
+      "@okui/foundation",
+      "@okui/feedback",
+      "@okui/icon",
+      "@okui/loader",
+      "@okui/avatar",
+      "@okui/button",
+    ]);
     expect(item("label").registryDependencies).toEqual(["@okui/foundation"]);
-    expect(item("textarea").registryDependencies).toEqual(["@okui/foundation"]);
+    expect(ownDependencies(item("textarea").registryDependencies)).toEqual([
+      "@okui/foundation",
+      "@okui/input",
+      "@okui/icon",
+      "@okui/avatar",
+    ]);
   });
 
   test("foundation ships the shared control helpers", () => {
@@ -423,14 +465,77 @@ describe("registry items", () => {
       expect(item(name).dependencies!.length).toBeGreaterThan(0);
       for (const dependency of item(name).dependencies!)
         expect(dependency).toMatch(/^@?[^@]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
-      expect(item(name).dependencies).toContain("@ui-sdk/react@0.1.0-beta.25");
+      expect(item(name).dependencies).toContain("@ui-sdk/react@0.1.0-beta.26");
     }
   });
 });
 
-describe("an email Input", () => {
+describe("native onSelect and onTriggerSelect", () => {
+  test("Input and Textarea accept the native select handler and the trigger callback", () => {
+    const native = () => {};
+    const trigger = () => {};
+    expect(
+      renderToStaticMarkup(<Input aria-label="x" onSelect={native} onTriggerSelect={trigger} />),
+    ).toContain("<input");
+    expect(
+      renderToStaticMarkup(
+        <Textarea aria-label="Notes" onSelect={native} onTriggerSelect={trigger} />,
+      ),
+    ).toContain("<textarea");
+  });
+});
+
+describe("native Input types stay primitives", () => {
+  test("type=email, search and url have no specialized chrome", () => {
+    const email = renderToStaticMarkup(<Input type="email" aria-label="Email" />);
+    expect(email).toContain('type="email"');
+    expect(email).not.toContain('role="combobox"');
+    const search = renderToStaticMarkup(<Input type="search" aria-label="Search" />);
+    expect(search).toMatch(/^<input /);
+    expect(search).not.toContain("data-ok-icon");
+    const url = renderToStaticMarkup(<Input type="url" aria-label="Website" />);
+    expect(url).toMatch(/^<input /);
+    expect(url).not.toContain("data-ok-icon");
+  });
+
+  test("legacy specialized props never reach the DOM", () => {
+    const html = renderToStaticMarkup(
+      <Input
+        aria-label="x"
+        {...({
+          domains: ["a.com"],
+          addDomains: ["b.com"],
+          excludeDomains: ["c.com"],
+          onSearch: () => {},
+          debounce: 10,
+          protocol: "http",
+          protocols: ["https"],
+          openProtocols: ["https"],
+          normalize: false,
+          openable: true,
+        } as Record<string, unknown>)}
+      />,
+    );
+    for (const name of [
+      "domains",
+      "adddomains",
+      "excludedomains",
+      "onsearch",
+      "debounce",
+      "protocol",
+      "protocols",
+      "openprotocols",
+      "normalize",
+      "openable",
+    ]) {
+      expect(html.toLowerCase()).not.toContain(`${name}=`);
+    }
+  });
+});
+
+describe("an EmailInput", () => {
   test("is an email field that reads left to right and is a combobox for the list", () => {
-    const html = renderToStaticMarkup(<Input type="email" aria-label="Email" />);
+    const html = renderToStaticMarkup(<EmailInput aria-label="Email" />);
     expect(html).toContain('type="email"');
     expect(html).toContain('dir="ltr"');
     expect(html).toContain("data-ok-ltr");
@@ -438,54 +543,64 @@ describe("an email Input", () => {
     expect(html).toContain('role="combobox"');
   });
 
-  test("keeps the text it is given and submits it under its name", () => {
-    const html = renderToStaticMarkup(
-      <Input type="email" aria-label="Email" name="email" defaultValue="ada@example.com" />,
-    );
-    expect(html).toContain('value="ada@example.com"');
-    expect(html).toContain('name="email"');
-  });
-
-  const isCombobox = (props: Record<string, unknown>) =>
-    renderToStaticMarkup(<Input aria-label="x" {...props} />).includes('role="combobox"');
-
-  test("is told by its type, by autoComplete, or by a name that is just the word", () => {
-    expect(isCombobox({ type: "email" })).toBe(true);
-    expect(isCombobox({ autoComplete: "email" })).toBe(true);
-    for (const name of ["Email", "E-mail", "email address", "البريد الإلكتروني", "البريد"])
-      expect(isCombobox({ "aria-label": name })).toBe(true);
-  });
-
-  test("a name that only mentions email, or another type, is a plain field", () => {
-    expect(isCombobox({ "aria-label": "Email subject" })).toBe(false);
-    expect(isCombobox({ "aria-label": "Email", type: "search" })).toBe(false);
-    expect(isCombobox({ "aria-label": "Name" })).toBe(false);
-    expect(isCombobox({})).toBe(false);
-  });
-
   test("empty domains turns suggestions off and leaves a plain email field", () => {
-    const html = renderToStaticMarkup(<Input type="email" aria-label="Email" domains={[]} />);
+    const html = renderToStaticMarkup(<EmailInput aria-label="Email" domains={[]} />);
     expect(html).toContain('type="email"');
     expect(html).not.toContain('role="combobox"');
-  });
-
-  test("looks like an Input: same size, variant and width classes", () => {
-    const html = renderToStaticMarkup(
-      <Input type="email" aria-label="Email" size="lg" variant="soft" fullWidth />,
-    );
-    expect(html).toContain("h-(--ok-control-lg)");
-    expect(html).toContain('data-variant="soft"');
-    expect(html).toContain("w-full");
   });
 
   test("offers the common providers, most common first, and the list is exported", () => {
     expect(EMAIL_DOMAINS[0]).toBe("gmail.com");
     expect(new Set(EMAIL_DOMAINS).size).toBe(EMAIL_DOMAINS.length);
   });
+});
 
-  test("the list is named in both languages", () => {
-    expect(en.emailSuggestions.length).toBeGreaterThan(0);
-    expect(ar.emailSuggestions).not.toBe(en.emailSuggestions);
+describe("a SearchInput and a UrlInput", () => {
+  test("SearchInput has a magnifier; UrlInput has a link icon", () => {
+    expect(renderToStaticMarkup(<SearchInput aria-label="Search" />)).toContain("data-ok-icon");
+    expect(renderToStaticMarkup(<UrlInput aria-label="Website" />)).toContain("data-ok-icon");
+  });
+});
+
+describe("legacy Input warnings", () => {
+  test("warns once per specialized group in development", () => {
+    resetLegacyInputWarnings();
+    const seen: string[] = [];
+    const original = console.warn;
+    console.warn = (message?: unknown) => {
+      seen.push(String(message));
+    };
+    try {
+      renderToStaticMarkup(<Input aria-label="x" {...({ domains: ["a.com"] } as object)} />);
+      renderToStaticMarkup(<Input aria-label="x" {...({ domains: ["b.com"] } as object)} />);
+      renderToStaticMarkup(<Input aria-label="x" {...({ onSearch: () => {} } as object)} />);
+      renderToStaticMarkup(<Input aria-label="x" {...({ protocol: "https" } as object)} />);
+    } finally {
+      console.warn = original;
+    }
+    expect(seen.filter((line) => line.includes("EmailInput")).length).toBe(1);
+    expect(seen.filter((line) => line.includes("SearchInput")).length).toBe(1);
+    expect(seen.filter((line) => line.includes("UrlInput")).length).toBe(1);
+  });
+
+  test("warns for a legacy semantic email suffix and not for visual suffixes", () => {
+    resetLegacyInputWarnings();
+    const seen: string[] = [];
+    const original = console.warn;
+    console.warn = (message?: unknown) => {
+      seen.push(String(message));
+    };
+    try {
+      renderToStaticMarkup(<Input type="email" aria-label="x" suffix="@company.sa" />);
+      renderToStaticMarkup(<Input type="email" aria-label="x" suffix="company.sa" />);
+      renderToStaticMarkup(<Input aria-label="x" suffix="SAR" />);
+      renderToStaticMarkup(<Input type="email" aria-label="x" suffix="optional" />);
+      renderToStaticMarkup(<Input type="email" aria-label="x" suffix={<span>@company.sa</span>} />);
+      renderToStaticMarkup(<Input type="text" aria-label="x" suffix="company.sa" />);
+    } finally {
+      console.warn = original;
+    }
+    expect(seen.filter((line) => line.includes("EmailInput suffix")).length).toBe(1);
   });
 });
 

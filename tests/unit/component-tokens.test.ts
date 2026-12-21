@@ -27,10 +27,12 @@ const COMPONENTS = `
   avatar badge bar-chart beam breadcrumb button calendar card carousel chart checkbox
   choropleth-chart citation code collapsible color-picker command confirm-button confirmation
   context countdown data-grid data-table date-input date-picker dialog diff-review doubt-button
-  drawer editable-table empty-state expanding-search field file-dropzone float funnel-chart
+  drawer editable-table email-input empty-state field field-triggers file-dropzone float funnel-chart
+  input-expand
   gantt-chart gauge-chart heatmap-chart hold-button icon image-cropper inline-edit input kbd
   label line-chart loader markdown marker marquee matrix-chart mention-input menu message meter
-  model-picker morph-select number-input pagination password-input phone-input pie-chart plan
+  model-picker morph-select number-input pagination password-field phone-input pie-chart plan
+  search-input search-items url-input
   polar-stat popover prompt-input question radar-chart radial-chart radio rating reasoning
   resizable reveal-button rich-text-editor ring-chart sankey-chart scroll-area scrub-input
   segmented select separator signature-pad skeleton slide-button slider slot-picker split-button
@@ -66,7 +68,7 @@ const ALLOWED: Allowed[] = [
   ...listed("edge", SHARED, {
     "components/color-picker.tsx": 1,
     "components/file-dropzone.tsx": 1,
-    "components/input.tsx": 1,
+    "components/input-group.tsx": 1,
     "components/slot-picker.tsx": 1,
     "components/switch.tsx": 1,
     "components/tree.tsx": 1,

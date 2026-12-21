@@ -36,31 +36,39 @@ function Specimen({
 }) {
   const entry = MICRO.find((item) => item.name === name)!;
   return (
-    <div className="flex min-h-40 flex-col justify-between gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground">
+    <div className="flex min-h-44 min-w-0 flex-col justify-between gap-3 rounded-(--ok-radius-surface) bg-card p-4 text-card-foreground shadow-md">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <code dir="ltr" className="text-sm font-medium">
+          <span dir="ltr" className="font-mono text-sm font-semibold text-foreground">
             {name}
-          </code>
-          <span dir="ltr" className="text-xs text-muted-foreground tabular-nums">
-            {entry.ms === 0 ? "0 ms" : `${entry.ms} ms`} ·{" "}
-            {entry.token === "none" ? "instant" : entry.token}
+          </span>
+          <span
+            dir="ltr"
+            className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground tabular-nums"
+          >
+            <span className="whitespace-nowrap">{entry.ms === 0 ? "0 ms" : `${entry.ms} ms`}</span>
+            <span aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">
+              {entry.token === "none" ? "instant" : entry.token}
+            </span>
           </span>
         </div>
         {replay ? (
-          <Button variant="ghost" size="sm" onClick={replay}>
+          <Button variant="ghost" size="sm" className="shrink-0" onClick={replay}>
             {replayLabel}
           </Button>
         ) : null}
       </div>
-      <div className="flex min-h-12 flex-wrap items-center gap-3">{children}</div>
+      <div className="flex min-h-14 min-w-0 flex-wrap items-center gap-3 rounded-(--ok-radius-control) bg-muted/45 px-3 py-2.5">
+        {children}
+      </div>
       {hint ? <p className="m-0 text-xs text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
 
 // The copy button of the dictionary: an icon swapped for another in place, and the word spoken.
-function CopySpecimen({ text }: { text: MicroPageText }) {
+function CopySpecimen({ text, reduced }: { text: MicroPageText; reduced: boolean }) {
   const { copied, failed, copy } = useCopy();
   const word = failed ? text.copyFailed : copied ? text.copied : text.copy;
   return (
@@ -71,7 +79,7 @@ function CopySpecimen({ text }: { text: MicroPageText }) {
             <m.span
               key={copied ? "done" : "copy"}
               className="col-start-1 row-start-1 inline-flex"
-              {...swapMotion({ reduced: false })}
+              {...swapMotion({ reduced })}
             >
               <Icon icon={copied ? CheckIcon : CopyIcon} />
             </m.span>
@@ -156,8 +164,9 @@ export function MicroLab({ locale }: { locale: Locale }) {
           }}
           replayLabel={t.replay}
         >
-          <div className="w-full max-w-56">
+          <div className="w-full min-w-0">
             <Input
+              fullWidth
               aria-label={t.name}
               defaultValue="ali@"
               aria-invalid={bad || undefined}
@@ -177,16 +186,16 @@ export function MicroLab({ locale }: { locale: Locale }) {
           </Button>
         </Specimen>
         <Specimen name="copy" replayLabel={t.replay}>
-          <CopySpecimen text={t} />
+          <CopySpecimen text={t} reduced={lab.reduced} />
         </Specimen>
         <Specimen name="enter" replay={() => setRound((now) => now + 1)} replayLabel={t.replay}>
-          <ul key={round} className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+          <ul key={round} className="m-0 flex w-full list-none flex-col gap-1 p-0 text-sm">
             {t.items.map((item, index) => (
               <li
                 key={item}
                 data-enter=""
                 style={{ "--ok-i": index } as React.CSSProperties}
-                className="ok-rise rounded-md bg-muted px-3 py-1"
+                className="ok-rise rounded-(--ok-radius-control) bg-card px-3 py-1"
               >
                 {item}
               </li>

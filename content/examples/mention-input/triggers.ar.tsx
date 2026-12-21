@@ -1,9 +1,9 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "مهندس" },
   { value: "eman", label: "إيمان العتيبي", description: "قائدة التصميم" },
   { value: "khalid", label: "خالد المطيري", description: "المنتج" },
@@ -11,7 +11,7 @@ const people: MentionOption[] = [
   { value: "abdullah", label: "عبدالله الحربي", description: "البحث" },
 ];
 
-const channels: MentionOption[] = [
+const channels: FieldTriggerOption[] = [
   { value: "launch", label: "الإطلاق", description: "تخطيط الإصدار" },
   { value: "design", label: "التصميم", description: "مراجعات التصميم" },
   { value: "support", label: "الدعم", description: "أسئلة العملاء" },
@@ -24,22 +24,30 @@ export default function MentionInputTriggersExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="رسالة"
         fullWidth
         placeholder="@ للأشخاص، # للقنوات"
         triggers={[
           {
             char: "@",
+            insert: "token",
             type: "person",
             tone: "info",
             avatars: true,
             description: "شخص",
             items: people,
           },
-          { char: "#", type: "channel", tone: "success", description: "قناة", items: channels },
+          {
+            char: "#",
+            insert: "token",
+            type: "channel",
+            tone: "success",
+            description: "قناة",
+            items: channels,
+          },
         ]}
-        onValueChange={outcome} // @outcome
+        onMentionsChange={outcome} // @outcome
       />
     </div>
   );

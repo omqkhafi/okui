@@ -1,9 +1,9 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "مهندس" },
   { value: "eman", label: "إيمان العتيبي", description: "قائدة التصميم" },
   { value: "khalid", label: "خالد المطيري", description: "المنتج" },
@@ -18,14 +18,22 @@ export default function MentionInputLimitExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="flex w-full max-w-sm flex-col gap-1.5">
-      <MentionInput
+      <Textarea
         aria-label="رسالة"
         aria-describedby="mention-limit-help"
         fullWidth
         maxMentions={2}
         placeholder="أشِر إلى شخصين كحد أقصى"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
-        onValueChange={outcome} // @outcome
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
+        onMentionsChange={outcome} // @outcome
       />
       <p id="mention-limit-help" className="text-xs text-muted-foreground">
         يمكن ذكر شخصين كحد أقصى.

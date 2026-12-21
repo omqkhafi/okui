@@ -1,5 +1,5 @@
 import { Icon } from "@/components/okui/icon";
-import { Input } from "@/components/okui/input";
+import { UrlInput } from "@/components/okui/url-input";
 import { GlobeIcon } from "@/lib/okui/icons/globe";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
@@ -7,10 +7,9 @@ export default function InputUrlIconCustomExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input
+      <UrlInput
         onValueChange={outcome} // @outcome
         fullWidth
-        type="url"
         aria-label="Website"
         icon={<Icon icon={GlobeIcon} />}
         placeholder="example.com"

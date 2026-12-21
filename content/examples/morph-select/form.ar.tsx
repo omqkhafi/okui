@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
-import { MorphSelect } from "@/components/okui/morph-select";
+import { Select } from "@/components/okui/select";
 
 const plans = [
   { value: "free", label: "مجانية", meta: "٠ ر.س" },
@@ -28,7 +28,7 @@ export default function MorphSelectFormExample() {
       }}
       onReset={() => setSent("")}
     >
-      <MorphSelect label="الباقة" name="plan" required items={plans} placeholder="اختر باقة" />
+      <Select morph label="الباقة" name="plan" required items={plans} placeholder="اختر باقة" />
       <div className="flex items-center gap-2">
         <Button type="submit" size="sm">
           اشتراك

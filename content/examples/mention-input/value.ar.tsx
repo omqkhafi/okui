@@ -2,14 +2,10 @@
 
 import * as React from "react";
 
-import {
-  MentionInput,
-  type MentionOption,
-  type MentionValue,
-} from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption, type MentionValue } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "مهندس" },
   { value: "eman", label: "إيمان العتيبي", description: "قائدة التصميم" },
   { value: "khalid", label: "خالد المطيري", description: "المنتج" },
@@ -25,13 +21,21 @@ export default function MentionInputValueExample() {
   const [value, setValue] = React.useState<MentionValue>({ text: "", mentions: [] });
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="تعليق"
         fullWidth
         placeholder="اكتب تعليقًا، @ للإشارة"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
-        value={value}
-        onValueChange={(next) => {
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
+        mentions={value}
+        onMentionsChange={(next) => {
           setValue(next);
           outcome(next); // @outcome
         }}

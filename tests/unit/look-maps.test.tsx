@@ -11,7 +11,7 @@
 // Popover, Dialog, Command dialog, Date picker, Color picker. Five lists open only on a pointer or a
 // key, which a server render does not have, so they are not here: the suggestions of an Input, the
 // country list of a Phone input, the list of a Tag input, the list of a Trigger menu and the list of
-// an Expanding search. Their maps are the same constants as the popups that are drawn here.
+// an expanding SearchInput with items. Their maps are the same constants as the popups that are drawn here.
 import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -45,10 +45,15 @@ import {
   EmptyStateDescription,
   EmptyStateTitle,
 } from "../../registry/okui/components/empty-state";
-import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
+import { SearchInput } from "../../registry/okui/components/search-input";
 import { FileDropzone } from "../../registry/okui/components/file-dropzone";
 import { InlineEdit } from "../../registry/okui/components/inline-edit";
-import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
+import {
+  ExpandingInput,
+  Input,
+  InputGroup,
+  InputGroupInput,
+} from "../../registry/okui/components/input";
 import { MentionInput } from "../../registry/okui/components/mention-input";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../../registry/okui/components/menu";
 import { Menubar } from "../../registry/okui/components/menu";
@@ -227,22 +232,20 @@ eachSize("mention input", FIELD_SIZES, (size) => ({
     />
   ),
 }));
-eachSize("expanding search, open", FIELD_SIZES, (size) => ({
-  box: "expanding-search-field",
+eachSize("expanding field, open", FIELD_SIZES, (size) => ({
+  box: "expanding-field-box",
   render: () => (
-    <ExpandingSearch size={size as "sm"} label="x" defaultOpen items={[]} expandedWidth={220} />
+    <ExpandingInput defaultExpanded expandedWidth={220}>
+      <SearchInput size={size as "sm"} aria-label="x" />
+    </ExpandingInput>
   ),
 }));
-eachSize("expanding search, closed", FIELD_SIZES, (size) => ({
-  box: "expanding-search-field",
+eachSize("expanding field, closed", FIELD_SIZES, (size) => ({
+  box: "expanding-field-box",
   render: () => (
-    <ExpandingSearch
-      size={size as "sm"}
-      label="x"
-      items={[]}
-      shortcut="mod+k"
-      collapsedWidth={200}
-    />
+    <ExpandingInput shortcut="mod+k" collapsedWidth={200}>
+      <SearchInput size={size as "sm"} aria-label="x" />
+    </ExpandingInput>
   ),
 }));
 eachSize("rich text editor", THREE, (size) => ({

@@ -1,8 +1,8 @@
 "use client";
 
-import { MentionInput, type MentionOption } from "@/components/okui/mention-input";
+import { Textarea, type FieldTriggerOption } from "@/components/okui/textarea";
 
-const people: MentionOption[] = [
+const people: FieldTriggerOption[] = [
   { value: "ahmad", label: "أحمد الغامدي", description: "مهندس" },
   { value: "eman", label: "إيمان العتيبي", description: "قائدة التصميم" },
   { value: "khalid", label: "خالد المطيري", description: "المنتج" },
@@ -15,12 +15,20 @@ const people: MentionOption[] = [
 export default function MentionInputDuplicatesExample() {
   return (
     <div className="w-full max-w-sm">
-      <MentionInput
+      <Textarea
         aria-label="رسالة"
         allowDuplicates
         fullWidth
         placeholder="يمكن ذكر الشخص نفسه مرتين"
-        triggers={[{ char: "@", type: "person", avatars: true, items: people }]}
+        triggers={[
+          {
+            char: "@",
+            insert: "token",
+            type: "person",
+            avatars: true,
+            items: people,
+          },
+        ]}
       />
     </div>
   );

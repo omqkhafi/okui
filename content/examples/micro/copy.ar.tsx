@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
+import { AnimatePresence, LazyMotion, domAnimation, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 
 import { Button } from "@/components/okui/button";
@@ -10,29 +10,34 @@ import { CheckIcon } from "@/lib/okui/icons/check";
 import { CopyIcon } from "@/lib/okui/icons/copy";
 import { swapMotion } from "@/lib/okui/micro";
 
-// A copy button is two things: the icon is swapped for a check in place (`swapMotion`, the same
-// swap a Button uses for loading and done), and the word is spoken, since the icon alone says
-// nothing to a screen reader. `useCopy` says when to show them and when to put them back.
+// A copy button swaps the icon for a check in place (`swapMotion`) and announces the state to
+// screen readers. `useCopy` manages the copied window and automatic reset.
 export default function MicroCopyExample() {
   const { copied, failed, copy } = useCopy();
+  const reduced = useReducedMotion() ?? false;
   return (
     <LazyMotion features={domAnimation}>
-      <Button variant="secondary" onClick={() => copy("var(--ok-dur-flash)")}>
-        <span className="relative grid size-4 place-items-center" aria-hidden="true">
-          <AnimatePresence initial={false} mode="popLayout">
-            <m.span
-              key={copied ? "done" : "copy"}
-              className="col-start-1 row-start-1 inline-flex"
-              {...swapMotion({ reduced: false })}
-            >
-              <Icon icon={copied ? CheckIcon : CopyIcon} />
-            </m.span>
-          </AnimatePresence>
-        </span>
-        {failed ? "تعذّر النسخ" : copied ? "تم النسخ" : "انسخ الرمز"}
-      </Button>
+      <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-(--ok-radius-surface-lg) bg-card p-4 shadow-md">
+        <code dir="ltr" className="rounded-(--ok-radius-control) bg-muted px-2.5 py-1.5 text-xs">
+          var(--ok-dur-flash)
+        </code>
+        <Button variant="secondary" size="sm" onClick={() => copy("var(--ok-dur-flash)")}>
+          <span className="relative grid size-4 place-items-center" aria-hidden="true">
+            <AnimatePresence initial={false} mode="popLayout">
+              <m.span
+                key={copied ? "done" : "copy"}
+                className="col-start-1 row-start-1 inline-flex"
+                {...swapMotion({ reduced })}
+              >
+                <Icon icon={copied ? CheckIcon : CopyIcon} />
+              </m.span>
+            </AnimatePresence>
+          </span>
+          {failed ? "تعذّر النسخ" : copied ? "نُسخ" : "نسخ الرمز"}
+        </Button>
+      </div>
       <span role="status" className="sr-only">
-        {copied ? "تم النسخ" : ""}
+        {copied ? "نُسخ" : ""}
       </span>
     </LazyMotion>
   );

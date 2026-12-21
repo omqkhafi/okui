@@ -7,11 +7,25 @@ order: 9
 related:
   - /docs/foundation
   - /docs/foundation/shadows
-  - /docs/foundation/motion
+  - /docs/foundation/interaction
   - /docs/installation/presets
 ---
 
 OKUI في النسخة v0 وليس له رقم إصدار بعد. لا يُحفظ شيء من أجل التوافق: إذا استُبدل شيء ذهبت صورته القديمة، وتقول هذه الصفحة ما عليك تغييره.
+
+## الحقول المتمددة {/* #expanding-fields */}
+
+الزر الذي يفتح حقلًا لم يعد مكوّن بحث. غلّف [`Input`](/docs/components/input) أو [`EmailInput`](/docs/components/input/email) أو [`SearchInput`](/docs/components/input/search) أو [`UrlInput`](/docs/components/input/url) أو [`PasswordField`](/docs/components/input/password) أو [`Textarea`](/docs/components/textarea) بـ `ExpandingInput`. و`expandFrom` هو `auto` أو `start` أو `center` أو `end`، والافتراضي `auto`. ونتائج البحث المجمّعة هي `items` على SearchInput، والاختيار `onResultSelect`. وذهب البحث المتمدد.
+
+## الحقول الدلالية {/* #semantic-fields */}
+
+`Input` هو الحقل الأصلي لسطر واحد. والبريد والبحث والرابط واجهات مخصّصة، وكلمة المرور بما يزيد على المتصفح هي `PasswordField`.
+
+- استخدم [`EmailInput`](/docs/components/input/email) و[`SearchInput`](/docs/components/input/search) و[`UrlInput`](/docs/components/input/url) بدل `Input` مع `type="email"` أو `type="search"` أو `type="url"` والخصائص المخصّصة القديمة (`domains` و`onSearch` و`protocol` و`openable` وغيرها). والنوع الأصلي على Input هو حقل المتصفح بلا زينة مخصّصة.
+- النهاية الثابتة للبريد هي `suffix` على `EmailInput`، وهي نص. و`suffix` على `Input` للعرض وليس جزءًا من القيمة.
+- [`PasswordField`](/docs/components/input/password) يحل محل مكوّن كلمة المرور القديم. والوضع الافتراضي يرسم الحقل وزر الإظهار. والوضع المركّب يأخذ `PasswordFieldInput` والأجزاء الأخرى أبناءً. و`className` يستهدف الجذر دائمًا.
+- استدعاء المحفِّز على Input وTextarea هو `onTriggerSelect`. وعاد `onSelect` حدث تحديد النص الأصلي في HTML.
+- التثبيت ما زال `@okui/input`. وخيارات النص الحر التي كانت في صفحة حقل النص صارت في صفحة [حقل الإدخال](/docs/components/input).
 
 ## نظام التصميم {/* #design-system */}
 
@@ -48,7 +62,7 @@ OKUI في النسخة v0 وليس له رقم إصدار بعد. لا يُحف�
 
 ### الحركة {/* #motion */}
 
-- خمس مدد أساسية: 80 و150 و200 و300 و500 مللي ثانية، وثلاثة منحنيات (`--ok-ease-out` و`--ok-ease-in-out` و`--ok-ease-drawer`). كل انتقال يقرأ اسم استعمال يشير إلى أساس، مثل `--ok-dur-hover` أو `--ok-dur-modal`، ولا يكتب مكوّن مللي ثانية. انظر [مبادئ الحركة](/docs/foundation/motion).
+- خمس مدد أساسية: 80 و150 و200 و300 و500 مللي ثانية، وثلاثة منحنيات (`--ok-ease-out` و`--ok-ease-in-out` و`--ok-ease-drawer`). كل انتقال يقرأ اسم استعمال يشير إلى أساس، مثل `--ok-dur-hover` أو `--ok-dur-modal`، ولا يكتب مكوّن مللي ثانية. انظر [التفاعل](/docs/foundation/interaction#timing).
 - تحت الحركة المخفَّضة تصير كل مدة 1ms. ويحمل `lib/okui/motion.ts` الأرقام نفسها لحركة JavaScript.
 
 ### الخطوط {/* #fonts */}
@@ -63,3 +77,5 @@ OKUI في النسخة v0 وليس له رقم إصدار بعد. لا يُحف�
 - **الحد (outline).** لا نوع `outline` ولا حد في أي مكان: لا في الحقل ولا في Accordion ولا Collapsible. وصار الافتراضي القديم لـ Accordion هو `bare`. وأي `outline` مخزَّن، في كوكي أو في الشيفرة، يُرفض ولا يُحوَّل إلى مظهر آخر.
 - **رموز الإعدادات القديمة.** لرمز الإعداد إصدار واحد. الرمز من الإصدار 2، الذي كان يحمل العمق، يُرفض، وجدول الأنواع لا فيه `outline`، فقد لا يُقرأ رمز صُنع قبل هذا الإصدار. أعد صنعه في [أنشئ](/create).
 - **رموز وأصناف محذوفة.** هذه الرموز، يُكتب كل منها `--ok-` ثم الاسم: `lit` و`lit-bordered` و`lit-glow` و`lit-top-a` و`shadow-inset` و`shadow-pressed` و`lift-a` و`leading-ar`. وهذه الأصناف: `shadow-inset` و`shadow-pressed` و`inset-shadow-lit` و`inset-shadow-lit-bordered`. وذهبت الأسماء القديمة لرموز المكوّنات أعلاه. شغّل [`init`](/docs/installation) أو أضف العنصر من جديد لتأخذ الأساس الجديد.
+- **قائمة المحفِّز وحقل الإشارات.** ليسا عنصرين مستقلين. أعطِ [منطقة النص](/docs/components/textarea#triggers) أو [حقل الإدخال](/docs/components/input/triggers) قائمة `triggers`. ويُدرج الاختيار نصًا في الافتراضي. اضبط `insert: "token"` حين يجب أن يبقى إشارة بمعرّف، وامسك الحقل بـ `mentions` و`onMentionsChange`.
+- **الاختيار المتحوِّل.** ليس عنصرًا مستقلًا. أعطِ [قائمة الاختيار](/docs/components/select#morph) الخاصية `morph` مع `label` و`items`. يتمدد المُشغِّل ليصير القائمة.

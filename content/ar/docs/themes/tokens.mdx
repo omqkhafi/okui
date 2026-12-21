@@ -25,7 +25,7 @@ related:
 
 ## الخطوط والتركيز {/* #lines */}
 
-`border-strong` حافة عنصر التحكم الذي له حافة، كمربع اختيار أو زر راديو أو مفتاح، بتباين لا يقل عن 3:1. أما الأزرار والحقول الافتراضية فبلا حافة. و`border` خط دقيق يفصل المناطق ولا يلزم أن يُرى وحده.
+مكوّنات OKUI مسطّحة ولا ترسم حدودًا افتراضيًا. `ring` هي علامة تركيز لوحة المفاتيح بتباين لا يقل عن 3:1 على كل سطح، ويبقى `border-strong` (3:1) و`border` في السمة لحواف التباين العالي والفواصل وعناصرك الخاصة.
 
 <ThemeTokens group="lines" />
 
@@ -53,7 +53,7 @@ related:
 .panel {
   background: var(--card);
   color: var(--card-foreground);
-  border: 1px solid var(--border);
+  box-shadow: var(--ok-shadow-md);
 }
 ```
 

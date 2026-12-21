@@ -1,4 +1,5 @@
-import { InputClear, InputGroup, InputGroupInput } from "@/components/okui/input";
+import { InputGroup } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputGroupClearExample() {
@@ -6,13 +7,12 @@ export default function InputGroupClearExample() {
   return (
     <div className="w-full max-w-xs">
       <InputGroup fullWidth>
-        <InputGroupInput
+        <SearchInput
           onValueChange={outcome} // @outcome
           aria-label="Search people"
-          type="search"
+          clearable
           defaultValue="Omar"
         />
-        <InputClear />
       </InputGroup>
     </div>
   );

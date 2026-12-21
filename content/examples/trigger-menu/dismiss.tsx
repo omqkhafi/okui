@@ -1,9 +1,9 @@
 "use client";
 
+import { Label } from "@/components/okui/label";
 import * as React from "react";
 
-import { Label } from "@/components/okui/label";
-import { TriggerMenu, TriggerMenuInput } from "@/components/okui/trigger-menu";
+import { Textarea } from "@/components/okui/textarea";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const people = [
@@ -23,20 +23,17 @@ export default function TriggerMenuDismissExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor="trigger-menu-dismiss">Message</Label>
-      <TriggerMenu
+      <Textarea
+        id="trigger-menu-dismiss"
+        fullWidth
+        placeholder="Type @, then press Escape"
         triggers={[{ char: "@", items: people }]}
         dismissible={false}
         onDismissAttempt={(details) => {
           setAttempts((count) => count + 1);
           outcome({ refused: details.reason }); // @outcome
         }}
-      >
-        <TriggerMenuInput
-          id="trigger-menu-dismiss"
-          fullWidth
-          placeholder="Type @, then press Escape"
-        />
-      </TriggerMenu>
+      />
       <p className="text-sm text-muted-foreground" aria-label="Refused attempts">
         {attempts}
       </p>

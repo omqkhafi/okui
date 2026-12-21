@@ -1,3 +1,4 @@
+import { EmailInput } from "@/components/okui/email-input";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/okui/field";
 import { Input } from "@/components/okui/input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
@@ -21,10 +22,9 @@ export default function InputDirectionExample() {
         </Field>
         <Field>
           <FieldLabel>Email</FieldLabel>
-          <Input
+          <EmailInput
             onValueChange={(value) => outcome(value, "input 2")} // @outcome
             fullWidth
-            type="email"
             defaultValue="ada@example.com"
           />
           <FieldDescription>An address always reads in one direction.</FieldDescription>

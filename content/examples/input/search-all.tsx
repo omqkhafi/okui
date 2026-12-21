@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { Input } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputSearchAllExample() {
@@ -13,9 +13,8 @@ export default function InputSearchAllExample() {
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <Input
+      <SearchInput
         onValueChange={outcome} // @outcome
-        type="search"
         fullWidth
         clearable
         shortcut="/"

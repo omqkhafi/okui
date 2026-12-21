@@ -1,6 +1,5 @@
-import { Icon } from "@/components/okui/icon";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
-import { SearchIcon } from "@/lib/okui/icons/search";
+import { InputGroup } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputGroupIconStartExample() {
@@ -8,15 +7,11 @@ export default function InputGroupIconStartExample() {
   return (
     <div className="w-full max-w-xs">
       <InputGroup fullWidth>
-        <InputGroupInput
+        <SearchInput
           onValueChange={outcome} // @outcome
           aria-label="بحث"
-          type="search"
           placeholder="بحث"
         />
-        <InputGroupAddon>
-          <Icon icon={SearchIcon} />
-        </InputGroupAddon>
       </InputGroup>
     </div>
   );

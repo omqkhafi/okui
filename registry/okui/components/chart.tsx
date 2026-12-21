@@ -1249,7 +1249,15 @@ function Chart(props: ChartProps) {
                   )}
                   style={
                     animate
-                      ? { clipPath: revealed ? REVEAL_OPEN : rtl ? REVEAL_SHUT_RTL : REVEAL_SHUT }
+                      ? {
+                          // The loading placeholder is drawn in this layer, so the clip stays open
+                          // while it loads. Leaving loading snaps the clip shut: easing it shut
+                          // would wipe the series from the end, and the entrance would open it
+                          // again from the start.
+                          clipPath:
+                            revealed || loading ? REVEAL_OPEN : rtl ? REVEAL_SHUT_RTL : REVEAL_SHUT,
+                          transitionDuration: revealed ? undefined : "0s",
+                        }
                       : undefined
                   }
                 />

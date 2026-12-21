@@ -9,8 +9,6 @@ import { DiamondIcon } from "@/lib/okui/icons/diamond";
 import { EqualizerIcon } from "@/lib/okui/icons/equalizer";
 import { LayersIcon } from "@/lib/okui/icons/layers";
 import { PaletteIcon } from "@/lib/okui/icons/palette";
-import { PlayCircleIcon } from "@/lib/okui/icons/play-circle";
-import { TransferHorizontalIcon } from "@/lib/okui/icons/transfer-horizontal";
 import { TranslateIcon } from "@/lib/okui/icons/translate";
 import { VolumeHighIcon } from "@/lib/okui/icons/volume-high";
 
@@ -27,9 +25,6 @@ const OBJECT_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/foundation/shape": DiamondIcon,
   "/docs/foundation/icons": ComponentIcon,
   "/docs/foundation/shadows": LayersIcon,
-  "/docs/foundation/motion": PlayCircleIcon,
-  "/docs/foundation/micro-interactions": CursorClickIcon,
-  "/docs/foundation/morph": TransferHorizontalIcon,
   "/docs/foundation/interaction": CursorClickIcon,
   "/docs/foundation/sounds": VolumeHighIcon,
   "/docs/foundation/language": TranslateIcon,

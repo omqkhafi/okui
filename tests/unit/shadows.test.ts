@@ -322,17 +322,26 @@ describe("the components", () => {
     for (const level of SHADOW_LEVELS) {
       for (const use of level.uses) {
         const source = readFileSync(`${root}/components/${use.component}.tsx`, "utf8");
+        const related =
+          use.component === "input"
+            ? [
+                readFileSync(`${root}/lib/input-core.ts`, "utf8"),
+                readFileSync(`${root}/components/input-suggest.tsx`, "utf8"),
+                readFileSync(`${root}/components/email-input.tsx`, "utf8"),
+              ].join("\n")
+            : "";
         const lookMaps = readFileSync(`${root}/lib/look-maps.ts`, "utf8");
         const controlLib = readFileSync(`${root}/lib/control.ts`, "utf8");
+        const text = `${source}\n${related}`;
         expect({
           rung: level.rung,
           use: use.component,
           ok:
-            source.includes(use.className) ||
+            text.includes(use.className) ||
             // A popup takes its look from the shared maps, which write the class out.
-            (source.includes("POPUP_LOOK") && lookMaps.includes(use.className)) ||
+            (text.includes("POPUP_LOOK") && lookMaps.includes(use.className)) ||
             // An open list is the overlay surface of lib/control.ts.
-            (source.includes("LIST_SURFACE") && controlLib.includes(use.className)),
+            (text.includes("LIST_SURFACE") && controlLib.includes(use.className)),
         }).toEqual({
           rung: level.rung,
           use: use.component,
@@ -368,8 +377,15 @@ describe("the components", () => {
         maps,
       );
     expect(soft?.[1]).toBe("shadow-lg");
-    for (const name of ["input", "expanding-search"]) {
-      const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
+    for (const name of ["input", "search-items"]) {
+      const source =
+        name === "input"
+          ? [
+              readFileSync(`${root}/components/input.tsx`, "utf8"),
+              readFileSync(`${root}/lib/input-core.ts`, "utf8"),
+              readFileSync(`${root}/components/input-suggest.tsx`, "utf8"),
+            ].join("\n")
+          : readFileSync(`${root}/components/${name}.tsx`, "utf8");
       expect({ name, shared: /\bPOPUP_LOOK\b/.test(source) }).toEqual({ name, shared: true });
     }
     // A menu and a command palette are the overlay level on their own: the float surface, the

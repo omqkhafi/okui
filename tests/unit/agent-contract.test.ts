@@ -52,17 +52,11 @@ import { allElements } from "./helpers/jsx";
 type Allowed = { file: string; rule: RuleId; count: number; reason: string };
 
 // Files other work is changing: the field files (Input and its types, Textarea, Phone input, Mention
-// input, Select, Date input, Date picker, Tag input, Code input, Input group, Expanding search),
+// input, Select, Date input, Date picker, Tag input, Code input, Input group, an expanding field),
 // Segmented and Waterfall. Their findings are listed here, not fixed.
 const FIELD = "In a field file another change is editing; fix it there";
 
 const ALLOWED: Allowed[] = [
-  {
-    file: "input.tsx",
-    rule: 3,
-    count: 1,
-    reason: `${FIELD}: the Input group's link is a raw <a> with its own look, not the render of a Button.`,
-  },
   {
     file: "mention-input.tsx",
     rule: 2,

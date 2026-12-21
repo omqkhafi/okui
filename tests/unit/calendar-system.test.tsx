@@ -28,7 +28,7 @@ describe("Calendar systems", () => {
   test("the calendar item ships the system file and pins every DayPicker package", () => {
     expect(item.files?.map((file) => file.target)).toContain("lib/okui/calendar-system.tsx");
     for (const name of ["react", "hijri", "persian", "buddhist", "ethiopic", "hebrew"]) {
-      expect(item.dependencies).toContain(`@daypicker/${name}@10.0.2`);
+      expect(item.dependencies).toContain(`@daypicker/${name}@10.0.3`);
     }
   });
 

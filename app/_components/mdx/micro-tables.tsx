@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The tables of the Reactions and Morph pages. Every number is read from the files that
+// The tables of the Interaction page. Every number is read from the files that
 // ship (lib/okui/micro.ts, foundation.css), so a table cannot say something the library does not do.
 import { IntentLink as Link } from "../layout/intent-link";
 
@@ -21,12 +21,12 @@ import { CopyButton } from "../copy-button";
 
 function Frame({ head, children }: { head: string[]; children: React.ReactNode }) {
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border">
+    <div className="not-prose my-6 overflow-x-auto rounded-(--ok-radius-surface) bg-card shadow-md">
       <table className="w-full border-collapse text-sm">
-        <thead className="bg-muted text-xs text-muted-foreground">
+        <thead className="bg-muted/70 text-xs text-muted-foreground">
           <tr>
             {head.map((name) => (
-              <th key={name} scope="col" className="px-4 py-2 text-start font-medium">
+              <th key={name} scope="col" className="px-4 py-2.5 text-start font-medium">
                 {name}
               </th>
             ))}
@@ -73,7 +73,7 @@ export function MicroTable({ locale }: { locale: Locale }) {
         const label = MICRO_LABELS[entry.name];
         const curve = curveLabel(entry.curve);
         return (
-          <tr key={entry.name} className="border-t border-border align-top">
+          <tr key={entry.name} className="align-top even:bg-muted/35">
             <th scope="row" className="px-4 py-3 text-start font-normal">
               <code dir="ltr" className="text-xs font-medium">
                 {entry.name}
@@ -122,7 +122,7 @@ export function MicroUses({ locale }: { locale: Locale }) {
   return (
     <Frame head={[t.behavior, t.components]}>
       {MICRO_USES.map((row) => (
-        <tr key={row.behavior} className="border-t border-border align-top">
+        <tr key={row.behavior} className="align-top even:bg-muted/35">
           <th scope="row" className="px-4 py-3 text-start font-normal">
             <code dir="ltr" className="text-xs font-medium">
               {row.behavior}
@@ -154,7 +154,7 @@ export function MorphTokens({ locale }: { locale: Locale }) {
   return (
     <Frame head={[t.token, t.value, t.use]}>
       {MORPH_TOKENS.map((row) => (
-        <tr key={row.token} className="border-t border-border align-top">
+        <tr key={row.token} className="align-top even:bg-muted/35">
           <th scope="row" className="px-4 py-3 text-start font-normal">
             <Token name={row.token} locale={locale} />
           </th>
@@ -176,7 +176,7 @@ export function MorphUses({ locale }: { locale: Locale }) {
   return (
     <Frame head={[t.components, t.behavior, t.use]}>
       {MORPH_USES.map((row) => (
-        <tr key={row.component} className="border-t border-border align-top">
+        <tr key={row.component} className="align-top even:bg-muted/35">
           <th scope="row" className="px-4 py-3 text-start font-normal">
             <ComponentLink locale={locale} component={row.component} />
           </th>

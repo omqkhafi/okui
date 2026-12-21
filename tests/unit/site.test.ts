@@ -290,7 +290,7 @@ describe("navigation and search", () => {
   test("a component page has an Arabic title in Arabic, and the code name still finds it", () => {
     const arabic = /[\u0600-\u06FF]/;
     for (const page of getPages("ar")) {
-      if (page.kind !== "component" && page.path !== "/docs/patterns/chat") continue;
+      if (page.kind !== "component" && page.path !== "/docs/components/chat") continue;
       expect(arabic.test(page.title), `${page.path} has an English title`).toBe(true);
     }
   });
@@ -308,9 +308,6 @@ describe("navigation and search", () => {
         "/docs/foundation/shape",
         "/docs/foundation/icons",
         "/docs/foundation/shadows",
-        "/docs/foundation/motion",
-        "/docs/foundation/micro-interactions",
-        "/docs/foundation/morph",
         "/docs/foundation/interaction",
         "/docs/foundation/sounds",
         "/docs/foundation/language",
@@ -334,26 +331,23 @@ describe("navigation and search", () => {
         "/docs/components/label",
         "/docs/components/field",
         "/docs/components/input",
-        "/docs/components/input/text",
+        "/docs/components/input/group",
         "/docs/components/input/search",
-        "/docs/components/input/expanding-search",
         "/docs/components/input/email",
-        "/docs/components/input/suggestions",
         "/docs/components/input/url",
+        "/docs/components/input/suggestions",
+        "/docs/components/input/triggers",
+        "/docs/components/input/expanding",
+        "/docs/components/input/password",
         "/docs/components/input/telephone",
         "/docs/components/input/number",
         "/docs/components/input/scrub",
-        "/docs/components/input/password",
         "/docs/components/input/code",
         "/docs/components/input/date",
         "/docs/components/input/time",
-        "/docs/components/input/group",
+        "/docs/components/input/tag-input",
         "/docs/components/textarea",
-        "/docs/components/textarea/trigger-menu",
-        "/docs/components/textarea/mention-input",
         "/docs/components/select",
-        "/docs/components/select/morph-select",
-        "/docs/components/tag-input",
         "/docs/components/inline-edit",
         "/docs/components/rich-text-editor",
         "/docs/components/checkbox",
@@ -388,6 +382,7 @@ describe("navigation and search", () => {
         "/docs/components/code",
         "/docs/components/avatar",
         "/docs/components/marquee",
+        "/docs/components/chat",
         "/docs/components/message",
         "/docs/components/message-scroller",
         "/docs/components/prompt-input",
@@ -470,14 +465,12 @@ describe("navigation and search", () => {
         "/docs/components/float",
         "/docs/components/beam",
         "/docs/components/wave",
-        "/docs/patterns",
-        "/docs/patterns/chat",
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
-        "/docs/components/input/text",
+        "/docs/components/input/group",
       );
-      expect(getNeighbours(locale, "/docs/components/input/group").next?.path).toBe(
+      expect(getNeighbours(locale, "/docs/components/input/tag-input").next?.path).toBe(
         "/docs/components/textarea",
       );
       expect(getNeighbours(locale, "/docs").previous).toBeUndefined();
@@ -490,9 +483,6 @@ describe("navigation and search", () => {
         "/docs/foundation/shape",
         "/docs/foundation/icons",
         "/docs/foundation/shadows",
-        "/docs/foundation/motion",
-        "/docs/foundation/micro-interactions",
-        "/docs/foundation/morph",
         "/docs/foundation/interaction",
         "/docs/foundation/sounds",
         "/docs/foundation/language",
@@ -504,8 +494,7 @@ describe("navigation and search", () => {
       for (const [index, path] of foundationChain.slice(0, -1).entries()) {
         expect(getNeighbours(locale, path).next?.path).toBe(foundationChain[index + 1]);
       }
-      expect(getNeighbours(locale, "/docs/components/wave").next?.path).toBe("/docs/patterns");
-      expect(getNeighbours(locale, "/docs/patterns/chat").next).toBeUndefined();
+      expect(getNeighbours(locale, "/docs/components/wave").next).toBeUndefined();
     }
   });
 
@@ -514,10 +503,10 @@ describe("navigation and search", () => {
     const input = components.entries.find(
       (entry) => entry.type === "page" && entry.page.path === "/docs/components/input",
     );
-    expect(input?.type === "page" && input.children.length).toBe(14);
+    expect(input?.type === "page" && input.children.length).toBe(15);
     expect(
       components.entries.some(
-        (entry) => entry.type === "page" && entry.page.path === "/docs/components/input/text",
+        (entry) => entry.type === "page" && entry.page.path === "/docs/components/input/search",
       ),
     ).toBe(false);
   });
@@ -550,7 +539,7 @@ describe("navigation and search", () => {
   test("every page of Foundation is listed below it, in the order of the groups on its page", () => {
     for (const locale of LOCALES) {
       const nav = getNav(locale);
-      expect(nav.map((group) => group.id)).toEqual(["introduction", "components", "patterns"]);
+      expect(nav.map((group) => group.id)).toEqual(["introduction", "components"]);
       const foundation = nav
         .find((group) => group.id === "introduction")!
         .entries.find((entry) => entry.type === "page" && entry.page.path === "/docs/foundation");
@@ -562,9 +551,6 @@ describe("navigation and search", () => {
           "/docs/foundation/shape",
           "/docs/foundation/icons",
           "/docs/foundation/shadows",
-          "/docs/foundation/motion",
-          "/docs/foundation/micro-interactions",
-          "/docs/foundation/morph",
           "/docs/foundation/interaction",
           "/docs/foundation/sounds",
           "/docs/foundation/language",
@@ -910,20 +896,21 @@ describe("sidebar names of the pages below another page", () => {
 
   test("Input lists its types without repeating the word input", () => {
     expect(labels("en", "/docs/components/input")).toEqual([
-      "Text",
+      "Group",
       "Search",
-      "Expanding",
       "Email",
-      "Suggestions",
       "URL",
+      "Suggestions",
+      "Triggers",
+      "Expanding",
+      "Password",
       "Phone",
       "Number",
       "Scrub",
-      "Password",
       "Code",
       "Date",
       "Time",
-      "Group",
+      "Tag",
     ]);
   });
 
@@ -943,7 +930,6 @@ describe("sidebar names of the pages below another page", () => {
       expect(group("/docs/foundation/shape")).toBe(m.sections.foundation);
       expect(group("/docs/themes")).toBe(m.sections.themes);
       expect(group("/docs/installation")).toBe(m.sections.installation);
-      expect(group("/docs/patterns")).toBe(m.sections.patterns);
       expect(group("/docs")).toBe(m.sections.docs);
       expect(group("/colors")).toBe(m.sections.colors);
       expect(group("/icons")).toBe(m.sections.icons);
