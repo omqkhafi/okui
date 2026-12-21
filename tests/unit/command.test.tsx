@@ -185,15 +185,10 @@ describe("Command on the server (the real UI SDK)", () => {
 
   test("the box is the overlay level, and a bare one takes none because its container is one", () => {
     const soft = classesOf(tag(server(basic()), "command"));
-    for (const name of [
-      "ok-edge-contrast",
-      "border",
-      "border-(--ok-edge-overlay)",
-      "bg-(--ok-surface-float)",
-      "shadow-lg",
-    ]) {
+    for (const name of ["ok-edge-contrast", "bg-(--ok-surface-float)", "shadow-lg"]) {
       expect(soft).toContain(name);
     }
+    expect(soft).not.toContain("border");
     const bare = classesOf(tag(server(basic({ surface: "bare" })), "command"));
     expect(bare).toContain("bg-transparent");
     for (const name of ["border", "shadow-lg", "bg-(--ok-surface-float)"]) {

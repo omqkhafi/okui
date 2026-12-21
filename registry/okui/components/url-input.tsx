@@ -119,7 +119,7 @@ export function UrlInput(all: UrlInputProps) {
         variant="ghost"
         size="icon-xs"
         aria-label={messages.openLink}
-        className="size-(--ok-input-clear) text-muted-foreground hover:text-foreground"
+        className="size-(--ok-input-clear) rounded-inner text-muted-foreground hover:text-foreground"
         render={<a href={openHref} target="_blank" rel="noopener noreferrer" />}
       >
         <Icon icon={ExternalLinkIcon} className="size-(--ok-input-icon)" />

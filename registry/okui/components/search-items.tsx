@@ -26,7 +26,7 @@ import { controlSize, GROUP_SURFACE, fieldFocus } from "@/lib/okui/control";
 import { useFeedback } from "@/lib/okui/feedback";
 import { CloseIcon } from "@/lib/okui/icons/close";
 import { SearchIcon } from "@/lib/okui/icons/search";
-import { INPUT_STEP } from "@/lib/okui/input-core";
+import { INPUT_STEP, INPUT_TOKENS } from "@/lib/okui/input-core";
 import type { FieldSize } from "@/lib/okui/inset";
 import { matchSearchText, searchFilter } from "@/lib/okui/search";
 import { cn } from "@/lib/utils";
@@ -325,7 +325,8 @@ export function SearchItems({
         className={cn(
           GROUP_SURFACE,
           look.height,
-          "relative flex items-center",
+          "relative flex items-center [--ok-radius-outer:var(--ok-radius-control)] [--ok-inset:var(--ok-chip-room)]",
+          INPUT_TOKENS[size],
           fullWidth ? "w-full" : "w-80",
           VARIANT[variant],
           fieldFocus("within", variant, { focusRing, focusLine }),
@@ -354,7 +355,7 @@ export function SearchItems({
         {clearable ? (
           <AutocompleteClear
             aria-label={messages.clear}
-            className="ok-press ok-focus-ring ok-hover relative me-1 inline-flex size-(--ok-control-xs) shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground"
+            className="ok-press ok-focus-ring ok-hover relative me-(--ok-chip-room) inline-flex size-(--ok-input-clear) shrink-0 items-center justify-center rounded-inner text-muted-foreground transition-colors hover:text-foreground"
           >
             <Icon icon={CloseIcon} className="size-3.5" />
           </AutocompleteClear>

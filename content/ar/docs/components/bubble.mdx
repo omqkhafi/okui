@@ -1,0 +1,226 @@
+---
+title: الفقاعة
+description: "تعرض الفقاعة (Bubble) محتوى المحادثة داخل فقاعة مسطّحة بتنويعات أساسية ومحايدة وهادئة ومصبوغة وشبحية ونغمات حالة، ومحاذاة منطقية للبداية والنهاية، وتجميع متقارب للمرسل، وذيل اختياري للفقاعة، واقتباسات للردّ، وأوقات وحالات تسليم، وتفاعلات تفاعلية على الحافة، ومؤشر كتابة، وعرض متعدّد العناصر."
+kind: component
+group: components
+order: 1000.5
+category: ai-chat
+status: beta
+item: bubble
+example: bubble/overview
+related:
+  - /docs/components/message
+  - /docs/components/chat
+  - /docs/components/message-scroller
+---
+
+## الاستخدام {/* #usage */}
+
+ترسم الفقاعة السطح المؤطّر للمحادثة في الدردشات وخيوط المساعد: ردود قصيرة، ورسائل متتالية مجمّعة، واقتباسات للردّ، وشرائح ردّ سريع، وتفاعلات، ومؤشرات كتابة. كل تنويع مسطّح يعتمد على خطوات التعبئة والنغمات الدلالية بدل الحدود أو الظلال.
+
+استعمل [الرسالة](/docs/components/message) عندما تحتاج إلى دور محادثة كامل بصورة رمزية ورأس وإجراءات نسخ وتقييم ونسخ متعدّدة. تقتصر الفقاعة على سطح الرسالة نفسه وتتركّب بسلاسة داخل الرسالة أو بمفردها.
+
+```tsx
+import {
+  Bubble,
+  BubbleContent,
+  BubbleMeta,
+  BubbleReaction,
+  BubbleReactions,
+} from "@/components/okui/bubble";
+
+<Bubble variant="default" align="end" shape="tail">
+  <BubbleContent>
+    I checked the registry output and removed the stale route.
+    <BubbleMeta time="14:03" status="read" />
+  </BubbleContent>
+  <BubbleReactions>
+    <BubbleReaction label="Thumbs up" count={2} pressed onPressedChange={toggle}>
+      👍
+    </BubbleReaction>
+  </BubbleReactions>
+</Bubble>;
+```
+
+يثبّت تثبيت الفقاعة معه Foundation وIcon وLoader. ويستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تبيّن صفحة التثبيت.
+</Callout>
+
+## التنويعات {/* #variants */}
+
+تختلف التنويعات بخطوة التعبئة ولون النص، لا بحدود. وتتبع نغمات الحالة (`info` و`success` و`warning` و`destructive`) وصفة النغمة المشتركة، وتبدّل بين `soft` و`solid` عبر `appearance`. بدّل الخيار في التذييل لمقارنة المظهرين.
+
+<ComponentPreview name="bubble/variants" />
+
+## المحاذاة والتجميع {/* #grouping */}
+
+اضبط `align` (`start` أو `end`) على `Bubble` أو كقيمة افتراضية مشتركة على `BubbleGroup`. عند تفعيل `compact` (الافتراضي)، تتقارب الفقاعات المتتالية في الجهة نفسها وتنعم زواياها الداخلية المتلامسة. بدّل `shape="tail"` لإعطاء الفقاعة الأخيرة زاوية ناطقة في جهتها.
+
+<ComponentPreview name="bubble/alignment-and-group" />
+
+## الاقتباسات وحالات التسليم {/* #quotes-meta */}
+
+ضع `BubbleQuote` داخل `BubbleContent` للاستشهاد برسالة سابقة، ومرّر `render` عند الحاجة للانتقال إلى الرسالة الأصلية. ورافق `BubbleMeta` داخل `BubbleContent` أو تحته مباشرة للأوقات وعلامة التعديل المترجمة وحالات التسليم (`sending` و`sent` و`delivered` و`read` و`failed`). اضغط على الاقتباس أو أعد الإرسال أدناه.
+
+<ComponentPreview name="bubble/quotes-and-meta" />
+
+## التفاعلات {/* #reactions */}
+
+ثبّت `BubbleReactions` على الحافة العلوية أو السفلية (`top` أو `bottom`) وعند البداية أو النهاية (`start` أو `end`). واستعمل `BubbleReaction` لأزرار تفاعل قابلة للتبديل مع `aria-pressed` وعدادات منسّقة، أو لشرائح تأكيد سريعة على حافة الفقاعة.
+
+<ComponentPreview name="bubble/reactions" />
+
+## الفقاعات التفاعلية {/* #interactive */}
+
+مرّر `render` إلى `BubbleContent` لتحويل الفقاعة إلى `<button>` أو `<a>` حقيقي مع غسلة التمرير واستجابة الضغط وحلقة التركيز بتباين 3:1. اختر أي فقاعة ردّ سريع أدناه لإرسالها.
+
+<ComponentPreview name="bubble/interactive" />
+
+## الطيّ ومؤشر الكتابة {/* #collapsible */}
+
+ركّب `BubbleContent` مع [القابل للطيّ](/docs/components/collapsible) لطيّ المقاطع الطويلة خلف زر عرض المزيد، واعرض `BubbleTyping` داخل `Bubble` لمؤشر كتابة مباشر من ثلاث نقاط يُعلن لقارئات الشاشة.
+
+<ComponentPreview name="bubble/collapsible" />
+
+## الطبقات المنبثقة {/* #overlays */}
+
+مرّر `BubbleContent` كـ `render` لـ [TooltipTrigger](/docs/components/tooltip) لإظهار وقت القراءة عند التمرير أو التركيز، أو لـ [PopoverTrigger](/docs/components/popover) لاستعراض تفاصيل الخطأ الكاملة وإعادة المحاولة عند الطلب.
+
+<ComponentPreview name="bubble/overlays" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- ترسم الفقاعة السطح العرضي؛ أبقِ دلالات المحادثة (`role="log"` و`<article>` لكل دور) على `MessageScroller` و`Message` المحيطَين بها.
+- عند تمرير `render={<button type="button" />}` أو `render={<a />}` إلى `BubbleContent`، يأخذ الدور الأصلي للعنصر، ويستمد اسمه من نص الفقاعة، ويرسم حلقة التركيز `CONTROL_FOCUS` بتباين 3:1 (وبسُمك 2 بكسل مع `prefers-contrast: more`).
+- يأخذ كل `BubbleReaction` خاصية `label` مطلوبة تُدمج مع `count` ليسمع قارئ الشاشة «إعجاب، 3» بدل الرموز المجرّدة، ويضبط `aria-pressed` عند التبديل.
+- تعرض كل حالة تسليم في `BubbleMeta` تسمية مترجمة لقارئ الشاشة («جارٍ الإرسال»، «أُرسلت»، «وصلت»، «قُرئت»، «فشل الإرسال») إلى جانب أيقونتها فلا تُنقل الحالة باللون أو الشكل وحدهما.
+- يعلن `BubbleTyping` عبارة «يكتب الآن» أو «فلان يكتب الآن» مرة واحدة عبر منطقة الحالة في Loader، وتهدأ حركته مع `prefers-reduced-motion`.
+
+## اتجاه الكتابة {/* #rtl */}
+
+- كل محاذاة وهامش وحشو وشريط اقتباس ونصف قطر زاوية منطقي (`start` و`end` و`rounded-ss` و`rounded-se` و`rounded-es` و`rounded-ee`)، فيقف `align="end"` على اليسار في العربية وينقلب `shape="tail"` تلقائيًا.
+- يضبط `BubbleContent` القيمة `dir="auto"` افتراضيًا، فتُقرأ جملة إنجليزية داخل محادثة عربية (أو العكس) باتجاه حروفها.
+- تستعمل الأوقات وعدادات التفاعل `ok-figures` و`tabular-nums` لتصطف الأرقام بوضوح في العربية والإنجليزية.
+
+## مرجع الواجهة {/* #api */}
+
+### Bubble {/* #api-bubble */}
+
+الغلاف الجذري للفقاعة. يقبل جميع خصائص `div`.
+
+<PropsTable>
+
+| Prop         | Type                                                                                                              | Default                                 | Description                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------- |
+| `variant`    | `"default" \| "secondary" \| "muted" \| "tinted" \| "ghost" \| "info" \| "success" \| "warning" \| "destructive"` | `"default"`                             | المعالجة البصرية المسطّحة لسطح الفقاعة.                                     |
+| `appearance` | `"soft" \| "solid"`                                                                                               | `"soft"`                                | نمط التعبئة لتنويعات الحالة (`info` و`success` و`warning` و`destructive`). |
+| `align`      | `"start" \| "end"`                                                                                                | موروثة من `BubbleGroup`، `"start"`      | المحاذاة الأفقية داخل المحادثة وفق اتجاه القراءة.                          |
+| `size`       | `"sm" \| "default" \| "lg"`                                                                                       | `"default"`                             | درجة الحشو وسلم النص.                                                      |
+| `shape`      | `"default" \| "tail"`                                                                                             | `"default"`                             | زوايا متماثلة أو زاوية ناطقة أضيق في جهة المحاذاة.                         |
+| `maxWidth`   | `"compact" \| "default" \| "wide" \| "full"`                                                                      | `"full"` لـ `ghost`، و`"default"` (80%) | الحد الأقصى للعرض بالنسبة للحاوية.                                         |
+| `selected`   | `boolean`                                                                                                         | `false`                                 | يميّز الفقاعة بإطار خارجي أساسي عند التحديد أو القفز إليها.                 |
+| `dir`        | `"auto" \| "ltr" \| "rtl"`                                                                                        | `"auto"` للفقاعات المؤطّرة               | تجاوز اتجاه النص المُمرّر إلى `BubbleContent`.                               |
+
+</PropsTable>
+
+### BubbleContent {/* #api-content */}
+
+سطح الفقاعة المؤطّر. يقبل جميع خصائص `div`.
+
+<PropsTable>
+
+| Prop     | Type         | Default | Description                                                                                        |
+| -------- | ------------ | ------- | -------------------------------------------------------------------------------------------------- |
+| `render` | `RenderProp` | لا يوجد | يعرض السطح كعنصر آخر (مثل `<button type="button" />` أو `<a />`) مع أنماط التمرير والضغط والتركيز. |
+
+</PropsTable>
+
+### BubbleQuote {/* #api-quote */}
+
+ردّ مقتبس داخل `BubbleContent`. يقبل جميع خصائص `div`.
+
+<PropsTable>
+
+| Prop     | Type              | Default | Description                                                  |
+| -------- | ----------------- | ------- | ------------------------------------------------------------ |
+| `author` | `React.ReactNode` | لا يوجد | اسم صاحب الرسالة المُقتبسة.                                   |
+| `render` | `RenderProp`      | لا يوجد | يعرض الاقتباس كعنصر تفاعلي، مثل زر يقفز إلى الرسالة الأصلية. |
+
+</PropsTable>
+
+### BubbleMeta {/* #api-meta */}
+
+صف الوقت وعلامة التعديل وحالة التسليم. يقبل جميع خصائص `div`.
+
+<PropsTable>
+
+| Prop     | Type                                                       | Default | Description                                            |
+| -------- | ---------------------------------------------------------- | ------- | ------------------------------------------------------ |
+| `time`   | `React.ReactNode`                                          | لا يوجد | نص الوقت معروضًا بـ `ok-figures` و`tabular-nums`.       |
+| `edited` | `boolean`                                                  | `false` | يعرض علامة «مُعدَّلة» المترجمة.                           |
+| `status` | `"sending" \| "sent" \| "delivered" \| "read" \| "failed"` | لا يوجد | أيقونة حالة التسليم مقترنة بتسمية مترجمة لقارئ الشاشة. |
+
+</PropsTable>
+
+### BubbleReactions وBubbleReaction {/* #api-reactions */}
+
+يثبّت `BubbleReactions` صف التفاعلات أو الإجراءات السريعة على حافة الفقاعة. ويعرض `BubbleReaction` شريحة تفاعل واحدة داخله.
+
+<PropsTable>
+
+| الجزء             | Prop              | Type                         | Default    | Description                                               |
+| ----------------- | ----------------- | ---------------------------- | ---------- | --------------------------------------------------------- |
+| `BubbleReactions` | `side`            | `"top" \| "bottom"`          | `"bottom"` | الحافة العمودية للفقاعة التي يتداخل معها الصف.            |
+| `BubbleReactions` | `align`           | `"start" \| "end"`           | `"end"`    | الحافة الأفقية التي يرتكز عليها الصف.                     |
+| `BubbleReaction`  | `label`           | `string`                     | مطلوب      | الاسم الوصولي للتفاعل (يُدمج مع `count` عند وجوده).        |
+| `BubbleReaction`  | `count`           | `number`                     | لا يوجد    | عدّاد اختياري للتفاعل منسّق بـ `ok-figures`.                |
+| `BubbleReaction`  | `pressed`         | `boolean`                    | لا يوجد    | حالة التبديل (`aria-pressed`)؛ يحوّل العنصر إلى زر تفاعلي. |
+| `BubbleReaction`  | `onPressedChange` | `(pressed: boolean) => void` | لا يوجد    | يُستدعى بالحالة الجديدة عند النقر.                         |
+
+</PropsTable>
+
+### BubbleGroup وBubbleTyping {/* #api-group-typing */}
+
+<PropsTable>
+
+| الجزء          | Prop      | Type               | Default | Description                                                        |
+| -------------- | --------- | ------------------ | ------- | ------------------------------------------------------------------ |
+| `BubbleGroup`  | `align`   | `"start" \| "end"` | لا يوجد | محاذاة افتراضية ترثها الفقاعات الأبناء ما لم يُحدَّد غيرها على فقاعة. |
+| `BubbleGroup`  | `compact` | `boolean`          | `true`  | يقرّب المسافة وينعّم الزوايا الداخلية المتلامسة للفقاعات المتتالية.  |
+| `BubbleTyping` | `sender`  | `string`           | لا يوجد | اسم المرسل المعلن لقارئ الشاشة («فلان يكتب الآن»).                 |
+| `BubbleTyping` | `label`   | `string`           | مترجم   | إعلان مخصّص لقارئ الشاشة يحلّ محل الافتراضي.                         |
+
+</PropsTable>
+
+### الرموز {/* #api-tokens */}
+
+تُضبط على `Bubble` وتقرؤها أجزاؤه. يمكنك تجاوز أي رمز بصنف على `Bubble`.
+
+<PropsTable>
+
+| Token                 | Set by  | Description                                                               |
+| --------------------- | ------- | ------------------------------------------------------------------------- |
+| `--ok-bubble-radius`  | افتراضي | نصف قطر الزاوية الخارجية (`--ok-radius-surface-lg`، و`0` تحت `sharp`).    |
+| `--ok-bubble-tail`    | افتراضي | نصف قطر الزاوية الناطقة الأضيق عند `shape="tail"`.                        |
+| `--ok-bubble-cluster` | افتراضي | نصف قطر الزاوية الداخلية الملطّفة للفقاعات المتتالية في `BubbleGroup`.     |
+| `--ok-bubble-px`      | `size`  | الحشو الأفقي لـ `BubbleContent`.                                          |
+| `--ok-bubble-py`      | `size`  | الحشو العمودي لـ `BubbleContent` (ويضبط `--ok-inset` لـ `rounded-inner`). |
+| `--ok-bubble-gap`     | `size`  | المسافة العمودية بين الأجزاء داخل `BubbleContent`.                        |
+
+</PropsTable>
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستعمل الفقاعة بدل الرسالة؟ {/* #faq-1 */}
+
+استعمل الفقاعة عندما تريد تحكمًا كاملًا في سطح الرسالة المؤطّر: فقاعات مجمّعة، وذيل للفقاعة، وردود مقتبسة، وحالات تسليم، وتفاعلات، أو اقتراحات ردّ سريع. واستعمل الرسالة عندما تحتاج إلى بنية دور كاملة بصورة رمزية ورأس وإجراءات نسخ وتقييم وتبديل نسخ.
+
+### لماذا لا يوجد تنويع بإطار محيطي؟ {/* #faq-2 */}
+
+يتبع OKUI لغة بصرية مسطّحة تفرّق بين التنويعات بخطوات التعبئة والنغمات الدلالية لا بالحدود. استعمل secondary أو muted للأسطح الهادئة، ويعيد وضع التباين العالي الحواف تلقائيًا.
+
+### هل يمكن وضع BubbleMeta داخل الفقاعة أو خارجها؟ {/* #faq-3 */}
+
+نعم. ضع BubbleMeta داخل BubbleContent لعرض الوقت وحالة التسليم بداخلها، أو مباشرة داخل Bubble بعد BubbleContent لبيانات خارجية. ويتكيّف تباينه تلقائيًا في الموضعين.

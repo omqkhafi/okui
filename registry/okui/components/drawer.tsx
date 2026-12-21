@@ -83,15 +83,14 @@ type DrawerSize = "sm" | "default" | "lg" | "xl" | "full";
 type DrawerHandleStyle = "grip" | "button" | false;
 
 // The sheet. It is the modal level of the layer rules: the modal surface (`--ok-surface-modal`) under
-// exactly `shadow-xl`, with the hairline of a modal (`--ok-edge-overlay`, clear in light, a faint line
-// of the text color in dark) on the side that faces the page, and the edge `ok-edge-contrast` gives
-// back under more contrast and in forced colors. Nothing inside it casts a shadow. It sits on the
-// overlay layer, below a popover or a tooltip opened from it. `data-side` is the physical edge it
-// comes from, whatever `start` and `end` resolved to, so the edge on the page's side is chosen with
-// `ltr:` and `rtl:`. The drawer places the sheet and moves it with `translate`; it only has a size, a
-// surface and corners here. The text is `ok-text` so Arabic gets its line height, and the sheet is a
-// column so the body can scroll between a header and a footer that stay. A part set into the sheet
-// rounds by what is left of its corner (`rounded-inner`), from the two numbers set here.
+// exactly `shadow-xl`, with no always-on edge and the edge `ok-edge-contrast` gives back under more
+// contrast and in forced colors. Nothing inside it casts a shadow. It sits on the overlay layer, below
+// a popover or a tooltip opened from it. `data-side` is the physical edge it comes from, whatever
+// `start` and `end` resolved to. The drawer places the sheet and moves it with `translate`; it only
+// has a size, a surface and corners here. The text is `ok-text` so Arabic gets its line height, and
+// the sheet is a column so the body can scroll between a header and a footer that stay. A part set
+// into the sheet rounds by what is left of its corner (`rounded-inner`), from the two numbers set
+// here.
 //
 // Component tokens (rule 13), set on the sheet and read by its parts:
 //   --ok-drawer-pad    the padding of the sheet at the sides and at its edge.
@@ -99,14 +98,12 @@ type DrawerHandleStyle = "grip" | "button" | false;
 //   --ok-drawer-title-end  the room the title leaves at its end for the close button. Set only while
 //                      the close button is there; the title reads it with 0 as its fallback.
 const SHEET = [
-  "group/drawer ok-text ok-edge-contrast relative z-(--ok-z-overlay) flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none border-(--ok-edge-overlay)",
+  "group/drawer ok-text ok-edge-contrast relative z-(--ok-z-overlay) flex flex-col gap-(--ok-drawer-gap) py-(--ok-drawer-pad) bg-(--ok-surface-modal) text-sm text-popover-foreground shadow-xl outline-none",
   "[--ok-drawer-pad:var(--ok-space-inset-lg)] [--ok-drawer-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-drawer-pad)]",
   "data-[side=bottom]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=top]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)] data-[side=bottom]:mx-auto data-[side=top]:mx-auto data-[side=bottom]:w-full data-[side=top]:w-full",
   "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg) data-[side=top]:rounded-b-(--ok-radius-surface-lg)",
-  "data-[side=bottom]:border-t data-[side=top]:border-b",
   "data-[side=bottom]:pb-[max(var(--ok-drawer-pad),env(safe-area-inset-bottom))] data-[side=top]:pt-[max(var(--ok-drawer-pad),env(safe-area-inset-top))]",
   "data-[side=left]:h-full data-[side=right]:h-full data-[side=left]:max-w-[calc(100vw-var(--ok-space-inset-xl))] data-[side=right]:max-w-[calc(100vw-var(--ok-space-inset-xl))]",
-  "data-[side=left]:ltr:border-e data-[side=left]:rtl:border-s data-[side=right]:ltr:border-s data-[side=right]:rtl:border-e",
   // A sheet with another open above it steps back as that one rises, by `--drawer-stack`, which the
   // drawer eases from 0 to 1. Reduced motion leaves it where it is.
   "[scale:calc(1-var(--drawer-stack,0)*0.04)] motion-reduce:[scale:none] data-[side=bottom]:origin-bottom data-[side=top]:origin-top",

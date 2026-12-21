@@ -138,7 +138,8 @@
     --ok-space-stack-xl: 1.5rem;
 
     /* The type scale: Tailwind's sizes and line heights, and 2xs below them. The Arabic line height
-       of each step is its own token; `ok-text` reads the one of the step an element is in (ok-step-*). */
+       of each step is its own token; `ok-text` offers it as the default leading of the step an
+       element is in (ok-step-*), and a heading or a `leading-*` class can still set its own. */
     --ok-text-2xs: 0.6875rem;
     --ok-text-xs: 0.75rem;
     --ok-text-sm: 0.875rem;
@@ -184,9 +185,6 @@
     --ok-surface-raised: var(--card);
     --ok-surface-float: var(--popover);
     --ok-surface-modal: var(--popover);
-    /* The hairline of an overlay or a modal. A shadow barely shows in the dark, so there the edge is
-       a faint line of the text color; in light the shadow is enough and the edge is clear. */
-    --ok-edge-overlay: transparent;
 
     --ok-disabled-opacity: 0.5;
     --ok-z-raised: 1;
@@ -220,7 +218,7 @@
     --ok-input-gap: var(--ok-control-md-gap);
     --ok-input-icon: var(--ok-control-md-icon);
     --ok-input-affix-gap: var(--ok-space-stack-sm);
-    --ok-input-clear: calc(var(--ok-input-icon) + var(--ok-input-gap) * 1.5);
+    --ok-input-clear: var(--ok-chip-md);
     --ok-input-start-guess: 2.5rem;
     --ok-ring-width: 3px;
     --ok-ring-offset: 2px;
@@ -334,7 +332,6 @@
        the cards it may cover, and what floats (a menu inside a dialog) a step more. */
     --ok-surface-modal: color-mix(in oklab, var(--popover), var(--popover-foreground) 3%);
     --ok-surface-float: color-mix(in oklab, var(--popover), var(--popover-foreground) 6%);
-    --ok-edge-overlay: color-mix(in oklab, var(--foreground) 12%, transparent);
   }
 
   [dir="ltr"] {
@@ -362,7 +359,6 @@
     --ok-dark: 0;
     --ok-surface-float: var(--popover);
     --ok-surface-modal: var(--popover);
-    --ok-edge-overlay: transparent;
   }
 
   /* Declared again wherever the colors can change, so a scope that wears its own theme (data-ok-scope)
@@ -1742,65 +1738,93 @@
 }
 
 /* Content that is all figures or marks (a date, a number, a page, a color code): the Latin line whatever
-   the language, so the figures sit in the middle of the box by their own band, which is 2px higher than
-   the Arabic one (font-estedad.css, "Where text is centered"). It also keeps the ordinary line height of
-   its step in an Arabic page (ok-text below), which is what the Latin baseline was tuned with. */
+   the language, so the figures sit in the middle of the box by their own band. It also keeps the
+   ordinary line height of its step in an Arabic page (ok-text below). `--ok-leading-run` is reset so a
+   figure line does not keep the Arabic leading of an ancestor. */
 @utility ok-figures {
   font-family: var(--ok-font-latin);
+  --ok-leading-run: initial;
 }
 
 /* Every language written in Arabic script gets the Arabic line height, not only "ar": Persian, Urdu and
-   the rest carry the same tall letters. The same list picks the Arabic-tuned Estedad in font-estedad.css. */
+   the rest carry the same tall letters. The same list picks Estedad AR in font-estedad.css.
+   The leading is offered as `--ok-leading-run`, so `ok-step-*` reads it and a `leading-*` class still
+   wins through `--tw-leading`. The line height itself is set in `@layer components` below, so a heading
+   rule can keep its own. */
 @utility ok-text {
   &:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb)):not(
       .ok-figures
     ) {
     letter-spacing: 0;
     text-transform: none;
-    line-height: var(--ok-step-leading-ar);
+  }
+
+  &:lang(ar):not(.ok-figures),
+  &:lang(fa):not(.ok-figures),
+  &:lang(ur):not(.ok-figures),
+  &:lang(ps):not(.ok-figures),
+  &:lang(sd):not(.ok-figures),
+  &:lang(ug):not(.ok-figures),
+  &:lang(ckb):not(.ok-figures) {
+    --ok-leading-run: var(--ok-step-leading-ar);
+  }
+}
+
+/* The default Arabic line height: above the base layer, below a heading or a lead that sets its own,
+   and below every `leading-*` utility. One selector per language, so the list stays a set of classes. */
+@layer components {
+  .ok-text:where(:lang(ar)):where(:not(.ok-figures)),
+  .ok-text:where(:lang(fa)):where(:not(.ok-figures)),
+  .ok-text:where(:lang(ur)):where(:not(.ok-figures)),
+  .ok-text:where(:lang(ps)):where(:not(.ok-figures)),
+  .ok-text:where(:lang(sd)):where(:not(.ok-figures)),
+  .ok-text:where(:lang(ug)):where(:not(.ok-figures)),
+  .ok-text:where(:lang(ckb)):where(:not(.ok-figures)) {
+    line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-step-leading-ar)));
   }
 }
 
 /* The step of the type scale an element is in: its size, its line height, and the Arabic line height
-   that ok-text reads. */
+   that ok-text reads. `--tw-leading` is set by a leading class; `--ok-leading-run` is the Arabic value
+   when ok-text set it. */
 @utility ok-step-2xs {
   font-size: var(--ok-text-2xs);
-  line-height: var(--ok-leading-2xs);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-2xs)));
   --ok-step-leading-ar: var(--ok-leading-2xs-ar);
 }
 @utility ok-step-xs {
   font-size: var(--ok-text-xs);
-  line-height: var(--ok-leading-xs);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-xs)));
   --ok-step-leading-ar: var(--ok-leading-xs-ar);
 }
 @utility ok-step-sm {
   font-size: var(--ok-text-sm);
-  line-height: var(--ok-leading-sm);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-sm)));
   --ok-step-leading-ar: var(--ok-leading-sm-ar);
 }
 @utility ok-step-base {
   font-size: var(--ok-text-base);
-  line-height: var(--ok-leading-base);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-base)));
   --ok-step-leading-ar: var(--ok-leading-base-ar);
 }
 @utility ok-step-lg {
   font-size: var(--ok-text-lg);
-  line-height: var(--ok-leading-lg);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-lg)));
   --ok-step-leading-ar: var(--ok-leading-lg-ar);
 }
 @utility ok-step-xl {
   font-size: var(--ok-text-xl);
-  line-height: var(--ok-leading-xl);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-xl)));
   --ok-step-leading-ar: var(--ok-leading-xl-ar);
 }
 @utility ok-step-2xl {
   font-size: var(--ok-text-2xl);
-  line-height: var(--ok-leading-2xl);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-2xl)));
   --ok-step-leading-ar: var(--ok-leading-2xl-ar);
 }
 @utility ok-step-3xl {
   font-size: var(--ok-text-3xl);
-  line-height: var(--ok-leading-3xl);
+  line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-3xl)));
   --ok-step-leading-ar: var(--ok-leading-3xl-ar);
 }
 

@@ -97,7 +97,7 @@ describe("Menu on the server (the real UI SDK)", () => {
     expect(tag(kept, "menu-content")).toContain('hidden=""');
   });
 
-  test("the popup is the overlay level: the float surface, one shadow, the overlay edge, the popup layer", () => {
+  test("the popup is the overlay level: the float surface, one shadow, the contrast edge, the popup layer", () => {
     const classes = classesOf(tag(server(basic), "menu-content"));
     for (const name of [
       "ok-popup",
@@ -105,7 +105,6 @@ describe("Menu on the server (the real UI SDK)", () => {
       "ok-edge-contrast",
       "z-(--ok-z-popup)",
       "bg-(--ok-surface-float)",
-      "border-(--ok-edge-overlay)",
       "text-popover-foreground",
       "shadow-lg",
       "rounded-(--ok-radius-surface)",
@@ -118,8 +117,9 @@ describe("Menu on the server (the real UI SDK)", () => {
     ]) {
       expect(classes).toContain(name);
     }
-    // No look, no depth and no swap of the surface.
+    // No look, no depth, no always-on edge and no swap of the surface.
     expect(classes).not.toContain("bg-popover");
+    expect(classes).not.toContain("border");
     expect(classes).not.toContain("border-transparent");
     expect(attr(tag(server(basic), "menu-content"), "data-variant")).toBeUndefined();
   });

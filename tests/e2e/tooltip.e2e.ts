@@ -755,17 +755,9 @@ for (const dir of ["ltr", "rtl"] as const) {
       expect(await arrow.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
         await box.evaluate((el) => getComputedStyle(el).backgroundColor),
       );
-      // The two sides that show have the box's hairline, the same token.
-      const edges = await Promise.all(
-        [box, arrow].map((node) =>
-          node.evaluate((el) => {
-            const style = getComputedStyle(el);
-            return [style.borderTopColor, style.borderBottomColor, style.borderInlineStartColor];
-          }),
-        ),
-      );
-      expect(edges[1]![1]).toBe(edges[0]![1]);
-      expect(edges[1]![0]).toBe(edges[0]![0]);
+      // The box and the arrow have no always-on edge.
+      expect(await box.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
+      expect(await arrow.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
     });
   });
 }

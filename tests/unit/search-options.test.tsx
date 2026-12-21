@@ -18,7 +18,9 @@ describe("search field", () => {
     expect(out).toMatch(/^<div [^>]*relative inline-flex/);
     expect(out).toContain("data-ok-icon");
     expect(out).toContain("start-(--ok-input-px)");
-    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(out).toContain(
+      "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))",
+    );
     expect(out).toContain('enterKeyHint="search"');
   });
 
@@ -55,7 +57,9 @@ describe("icon", () => {
       <UrlInput aria-label="Website" icon={<svg data-test="mine" />} />,
     );
     expect(out).toContain('data-test="mine"');
-    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(out).toContain(
+      "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))",
+    );
     expect(out).toContain('aria-hidden="true"');
     expect(out).not.toContain("<button");
   });
@@ -67,7 +71,9 @@ describe("icon", () => {
       ["2xl", "2xl"],
     ] as const) {
       const out = html({ icon: <i />, size });
-      expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+      expect(out).toContain(
+        "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))",
+      );
       expect(out).toContain(`[--ok-input-icon:var(--ok-control-${step}-icon)]`);
       expect(out).toContain(`[--ok-input-px:var(--ok-control-${step}-px)]`);
     }
@@ -91,7 +97,9 @@ describe("loading", () => {
   test("loading={false} on a field with an icon keeps the room, and shows the icon", () => {
     const idle = search({ loading: false });
     expect(idle).not.toContain("aria-busy");
-    expect(idle).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(idle).toContain(
+      "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))",
+    );
     expect(idle).toContain("data-ok-icon");
   });
 
@@ -105,7 +113,9 @@ describe("loading", () => {
   test("a field with no icon still shows the spinner while it loads", () => {
     const out = html({ type: "text", loading: true });
     expect(out).toContain('data-slot="loader"');
-    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(out).toContain(
+      "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))",
+    );
   });
 
   test("a native email Input can show a spinner", () => {
@@ -130,7 +140,9 @@ describe("shortcut", () => {
   test("with clearable they share the end edge, and the room is kept for both", () => {
     const out = search({ shortcut: "/", clearable: true });
     expect(out).toContain("<kbd");
-    expect(out).toContain("--ok-input-pe:calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))");
+    expect(out).toContain(
+      "--ok-input-pe:calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap))",
+    );
     // The clear button itself is drawn only once the field has text.
   });
 
@@ -178,7 +190,9 @@ describe("options that meet", () => {
     expect(out.match(/<kbd/g)).toHaveLength(1);
     expect(out.match(/data-slot="loader"/g)).toHaveLength(1);
     expect(out).toContain("max-w-full w-full");
-    expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(out).toContain(
+      "--ok-input-ps:calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))",
+    );
     expect(out).toContain("--ok-input-pe:calc(var(--spacing) * 16)");
   });
 
@@ -245,7 +259,7 @@ describe("prefix and suffix", () => {
     expect(out.indexOf("data-ok-icon")).toBeLessThan(out.indexOf(">in:<"));
     expect(out).toContain(">SAR<");
     expect(out).toContain(
-      "--ok-input-pe:calc(var(--ok-input-suffix) + calc(var(--ok-input-gap) * 2 + var(--ok-input-clear)))",
+      "--ok-input-pe:calc(var(--ok-input-suffix) + calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap)))",
     );
   });
 
@@ -293,7 +307,7 @@ describe("prefix and suffix", () => {
     expect(out).toContain('data-slot="loader"');
     expect(out).toContain('data-slot="input-end"');
     expect(out).toContain(
-      "--ok-input-pe:calc(var(--ok-input-suffix) + calc(var(--ok-input-gap) * 2 + var(--ok-input-clear)))",
+      "--ok-input-pe:calc(var(--ok-input-suffix) + calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap)))",
     );
   });
 

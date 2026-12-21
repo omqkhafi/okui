@@ -60,6 +60,7 @@ import { MapIcon } from "@/lib/okui/icons/map";
 import { MegaphoneIcon } from "@/lib/okui/icons/megaphone";
 import { MenuIcon } from "@/lib/okui/icons/menu";
 import { MessagesIcon } from "@/lib/okui/icons/messages";
+import { MessageDotIcon } from "@/lib/okui/icons/message-dot";
 import { MessageDotsIcon } from "@/lib/okui/icons/message-dots";
 import { MessageIcon } from "@/lib/okui/icons/message";
 import { MessageTextIcon } from "@/lib/okui/icons/message-text";
@@ -184,6 +185,7 @@ export const NAV_ICONS: Readonly<Record<string, IconData>> = {
   "/docs/components/markdown": Heading1Icon,
   "/docs/components/chat": MessagesIcon,
   "/docs/components/message": MessageDotsIcon,
+  "/docs/components/bubble": MessageDotIcon,
   "/docs/components/message-scroller": ArrowDownIcon,
   "/docs/components/prompt-input": SendIcon,
   "/docs/components/attachment": AttachmentIcon,

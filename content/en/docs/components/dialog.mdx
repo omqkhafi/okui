@@ -66,7 +66,7 @@ A Dialog, its trigger and its content. The trigger is a Button, the title and th
 
 ## Surface {/* #surface */}
 
-The panel is the modal level of the layer rules: `--ok-surface-modal` under exactly `shadow-xl`, with a dim over the page behind it. It has no edge in light. In dark it has the 1px hairline `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the overlay layer, `--ok-z-overlay`, so a [Popover](/docs/components/popover), a menu or a tooltip opened from it sits above. Nothing inside it draws a shadow of its own, and a part set into it takes `rounded-inner`: the panel sets `--ok-radius-outer` and `--ok-inset` (its padding). The footer holds the actions as Buttons on the control ladder, the one that backs out first and the one that goes on last in reading order, so it ends the row in English and in Arabic. There is no `look` to choose.
+The panel is the modal level of the layer rules: `--ok-surface-modal` under exactly `shadow-xl`, with a dim over the page behind it. It has no always-on edge. Under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the overlay layer, `--ok-z-overlay`, so a [Popover](/docs/components/popover), a menu or a tooltip opened from it sits above. Nothing inside it draws a shadow of its own, and a part set into it takes `rounded-inner`: the panel sets `--ok-radius-outer` and `--ok-inset` (its padding). The footer holds the actions as Buttons on the control ladder, the one that backs out first and the one that goes on last in reading order, so it ends the row in English and in Arabic. There is no `look` to choose.
 
 ## Sizes {/* #sizes */}
 
@@ -208,7 +208,7 @@ Under `prefers-reduced-motion: reduce` there is no scale and no rise. The fade s
 - **Touch.** Opening with touch focuses the panel itself, so no on-screen keyboard appears. A sheet can be swiped down.
 - An icon-only trigger needs an `aria-label`. The close button of `showClose` has one, in the page's language.
 - A destructive action carries `data-agent-confirm`, so an agent asks a person first.
-- The panel is `text-popover-foreground` on the modal surface, the ink the cards use, in light and in dark. Its edge is the hairline in dark and `border-strong` under more contrast and in forced colors.
+- The panel is `text-popover-foreground` on the modal surface, the ink the cards use, in light and in dark. It has no always-on edge; `border-strong` comes back under more contrast and in forced colors.
 
 ## RTL {/* #rtl */}
 
@@ -295,17 +295,16 @@ The trigger has `data-open` while its dialog is open from it, and `aria-expanded
 - **DialogClose** is the unstyled Close part, for an answer of your own.
 - **createConfirm** makes a function that asks through an alert dialog connected to `confirm.controller` and resolves `true` for `"confirm"`. **createAlertDialogController** is the plain controller of an alert dialog.
 
-| Token                    | Default                        | What it is                                                                                           |
-| ------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `--ok-dialog-pad`        | `var(--ok-space-inset-lg)`     | The padding of the panel, set on the content. The body's edges use the same one.                     |
-| `--ok-dialog-gap`        | `var(--ok-space-stack-lg)`     | The space between the parts stacked in the panel.                                                    |
-| `--ok-dialog-title-end`  | `var(--ok-control-md)`         | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0. |
-| `--ok-surface-modal`     | the popover color              | The surface. In dark it is a step lighter than a card.                                               |
-| `--ok-edge-overlay`      | clear; 12% of the text in dark | The hairline of a modal.                                                                             |
-| `--ok-z-overlay`         | `40`                           | The layer of the panel and its dim.                                                                  |
-| `--ok-dur-modal`         | `300ms`                        | The enter. It leaves in `--ok-popup-exit-ratio` of that.                                             |
-| `--ok-popup-fade`        | `100ms`                        | The fade under reduced motion, which has no duration token of its own to borrow.                     |
-| `--ok-radius-surface-lg` | `1.5 × --ok-radius`            | The corners, which follow the page's shape.                                                          |
+| Token                    | Default                    | What it is                                                                                           |
+| ------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--ok-dialog-pad`        | `var(--ok-space-inset-lg)` | The padding of the panel, set on the content. The body's edges use the same one.                     |
+| `--ok-dialog-gap`        | `var(--ok-space-stack-lg)` | The space between the parts stacked in the panel.                                                    |
+| `--ok-dialog-title-end`  | `var(--ok-control-md)`     | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0. |
+| `--ok-surface-modal`     | the popover color          | The surface. In dark it is a step lighter than a card.                                               |
+| `--ok-z-overlay`         | `40`                       | The layer of the panel and its dim.                                                                  |
+| `--ok-dur-modal`         | `300ms`                    | The enter. It leaves in `--ok-popup-exit-ratio` of that.                                             |
+| `--ok-popup-fade`        | `100ms`                    | The fade under reduced motion, which has no duration token of its own to borrow.                     |
+| `--ok-radius-surface-lg` | `1.5 × --ok-radius`        | The corners, which follow the page's shape.                                                          |
 
 ## FAQ {/* #faq */}
 

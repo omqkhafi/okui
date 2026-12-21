@@ -289,7 +289,6 @@
             "--ok-surface-raised": "var(--card)",
             "--ok-surface-float": "var(--popover)",
             "--ok-surface-modal": "var(--popover)",
-            "--ok-edge-overlay": "transparent",
             "--ok-disabled-opacity": "0.5",
             "--ok-z-raised": "1",
             "--ok-z-sticky": "10",
@@ -321,7 +320,7 @@
             "--ok-input-gap": "var(--ok-control-md-gap)",
             "--ok-input-icon": "var(--ok-control-md-icon)",
             "--ok-input-affix-gap": "var(--ok-space-stack-sm)",
-            "--ok-input-clear": "calc(var(--ok-input-icon) + var(--ok-input-gap) * 1.5)",
+            "--ok-input-clear": "var(--ok-chip-md)",
             "--ok-input-start-guess": "2.5rem",
             "--ok-ring-width": "3px",
             "--ok-ring-offset": "2px",
@@ -407,7 +406,6 @@
             "--ok-dark": "1",
             "--ok-surface-modal": "color-mix(in oklab, var(--popover), var(--popover-foreground) 3%)",
             "--ok-surface-float": "color-mix(in oklab, var(--popover), var(--popover-foreground) 6%)",
-            "--ok-edge-overlay": "color-mix(in oklab, var(--foreground) 12%, transparent)",
             "--ok-beam-strength": "0.7"
           },
           "[dir=\"ltr\"]": {
@@ -423,8 +421,7 @@
             "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
             "--ok-dark": "0",
             "--ok-surface-float": "var(--popover)",
-            "--ok-surface-modal": "var(--popover)",
-            "--ok-edge-overlay": "transparent"
+            "--ok-surface-modal": "var(--popover)"
           },
           ":where(:root, .dark, .light, [data-ok-scope])": {
             "--ok-shadow-ink": "var(--shadow-ink, var(--ok-shadow-ink-fallback))",
@@ -1305,53 +1302,61 @@
           }
         },
         "@utility ok-figures": {
-          "font-family": "var(--ok-font-latin)"
+          "font-family": "var(--ok-font-latin)",
+          "--ok-leading-run": "initial"
         },
         "@utility ok-text": {
           "&:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(sd), :lang(ug), :lang(ckb)):not( .ok-figures )": {
             "letter-spacing": "0",
-            "text-transform": "none",
-            "line-height": "var(--ok-step-leading-ar)"
+            "text-transform": "none"
+          },
+          "&:lang(ar):not(.ok-figures), &:lang(fa):not(.ok-figures), &:lang(ur):not(.ok-figures), &:lang(ps):not(.ok-figures), &:lang(sd):not(.ok-figures), &:lang(ug):not(.ok-figures), &:lang(ckb):not(.ok-figures)": {
+            "--ok-leading-run": "var(--ok-step-leading-ar)"
+          }
+        },
+        "@layer components": {
+          ".ok-text:where(:lang(ar)):where(:not(.ok-figures)), .ok-text:where(:lang(fa)):where(:not(.ok-figures)), .ok-text:where(:lang(ur)):where(:not(.ok-figures)), .ok-text:where(:lang(ps)):where(:not(.ok-figures)), .ok-text:where(:lang(sd)):where(:not(.ok-figures)), .ok-text:where(:lang(ug)):where(:not(.ok-figures)), .ok-text:where(:lang(ckb)):where(:not(.ok-figures))": {
+            "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-step-leading-ar)))"
           }
         },
         "@utility ok-step-2xs": {
           "font-size": "var(--ok-text-2xs)",
-          "line-height": "var(--ok-leading-2xs)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-2xs)))",
           "--ok-step-leading-ar": "var(--ok-leading-2xs-ar)"
         },
         "@utility ok-step-xs": {
           "font-size": "var(--ok-text-xs)",
-          "line-height": "var(--ok-leading-xs)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-xs)))",
           "--ok-step-leading-ar": "var(--ok-leading-xs-ar)"
         },
         "@utility ok-step-sm": {
           "font-size": "var(--ok-text-sm)",
-          "line-height": "var(--ok-leading-sm)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-sm)))",
           "--ok-step-leading-ar": "var(--ok-leading-sm-ar)"
         },
         "@utility ok-step-base": {
           "font-size": "var(--ok-text-base)",
-          "line-height": "var(--ok-leading-base)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-base)))",
           "--ok-step-leading-ar": "var(--ok-leading-base-ar)"
         },
         "@utility ok-step-lg": {
           "font-size": "var(--ok-text-lg)",
-          "line-height": "var(--ok-leading-lg)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-lg)))",
           "--ok-step-leading-ar": "var(--ok-leading-lg-ar)"
         },
         "@utility ok-step-xl": {
           "font-size": "var(--ok-text-xl)",
-          "line-height": "var(--ok-leading-xl)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-xl)))",
           "--ok-step-leading-ar": "var(--ok-leading-xl-ar)"
         },
         "@utility ok-step-2xl": {
           "font-size": "var(--ok-text-2xl)",
-          "line-height": "var(--ok-leading-2xl)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-2xl)))",
           "--ok-step-leading-ar": "var(--ok-leading-2xl-ar)"
         },
         "@utility ok-step-3xl": {
           "font-size": "var(--ok-text-3xl)",
-          "line-height": "var(--ok-leading-3xl)",
+          "line-height": "var(--tw-leading, var(--ok-leading-run, var(--ok-leading-3xl)))",
           "--ok-step-leading-ar": "var(--ok-leading-3xl-ar)"
         },
         "@utility rounded-inner": {
@@ -2625,6 +2630,24 @@
           "path": "registry/okui/components/menu.tsx",
           "type": "registry:component",
           "target": "components/okui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "A list of actions that opens at the pointer on a right-click or a long press, with the same items, groups, shortcuts and submenus as a Menu, always as a popup.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [],
+      "registryDependencies": ["@okui/menu"],
+      "files": [
+        {
+          "path": "registry/okui/components/context-menu.tsx",
+          "type": "registry:component",
+          "target": "components/okui/context-menu.tsx"
         }
       ]
     },
@@ -6833,6 +6856,35 @@
           "path": "registry/okui/components/message.tsx",
           "type": "registry:component",
           "target": "components/okui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:component",
+      "title": "Bubble",
+      "description": "Framed conversational content in a flat message bubble: primary, neutral, muted, tinted, ghost and status-tone variants, logical start and end alignment, compact sender grouping, optional speaking tails, quoted replies, timestamps and delivery receipts, anchored interactive reactions, typing indicators, and polymorphic rendering via render.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check",
+        "@okui/icon-clock"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/bubble.tsx",
+          "type": "registry:component",
+          "target": "components/okui/bubble.tsx"
         }
       ]
     },

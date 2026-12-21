@@ -49,7 +49,7 @@ A Tooltip, its trigger and its content. The trigger is a Button, and the content
 
 ## Surface {/* #surface */}
 
-The tooltip is the overlay level of the layer rules, the same as a [Popover](/docs/components/popover): `--ok-surface-float` under exactly `shadow-lg`, with the text at the `xs` step in `text-popover-foreground`. It has no edge in light. In dark it has the 1px hairline `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back. Its padding is two inset tokens, `--ok-space-inset-sm` at the sides and `--ok-space-inset-xs` above and below. It is on the popup layer, `--ok-z-popup`, so it shows above a dialog. The arrow takes the surface and the edge of the body.
+The tooltip is the overlay level of the layer rules, the same as a [Popover](/docs/components/popover): `--ok-surface-float` under exactly `shadow-lg`, with the text at the `xs` step in `text-popover-foreground`. It has no always-on edge. Under more contrast and in forced colors a `border-strong` edge comes back. Its padding is two inset tokens, `--ok-space-inset-sm` at the sides and `--ok-space-inset-xs` above and below. It is on the popup layer, `--ok-z-popup`, so it shows above a dialog. The arrow takes the surface of the body.
 
 ## Label or description {/* #label */}
 
@@ -236,7 +236,7 @@ Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade 
 - **WCAG 1.4.13, content on hover or focus.** It is dismissible without moving the pointer or focus (Escape). It is hoverable: the pointer can move from the trigger onto the tooltip, and the tooltip stays. It is persistent: it stays until the pointer and focus have left, or it is dismissed.
 - A press on the trigger runs the button and closes the tooltip, so it does not cover what the press changed. It stays closed until the pointer comes back.
 - **Touch.** A tap only presses the trigger. `toggleable` opens it by tap.
-- The text of the tooltip is `text-popover-foreground` on the float surface, the ink the cards use, in light and in dark: more than 4.5:1 in both. The shortcut is `text-muted-foreground`, which is above 4.5:1 too. Its edge is the hairline in dark and `border-strong` under more contrast and in forced colors.
+- The text of the tooltip is `text-popover-foreground` on the float surface, the ink the cards use, in light and in dark: more than 4.5:1 in both. The shortcut is `text-muted-foreground`, which is above 4.5:1 too. It has no always-on edge; `border-strong` comes back under more contrast and in forced colors.
 - Do not put anything essential only in a tooltip.
 
 ## RTL {/* #rtl */}
@@ -302,18 +302,17 @@ Shows the keys of the Tooltip's `shortcut`, after the text. Its own `shortcut` p
 
 </PropsTable>
 
-| Token                   | Default                        | What it is                                                                       |
-| ----------------------- | ------------------------------ | -------------------------------------------------------------------------------- |
-| `--ok-surface-float`    | the popover color              | The surface. In dark it is a step lighter than a card.                           |
-| `--ok-edge-overlay`     | clear; 12% of the text in dark | The hairline of an overlay.                                                      |
-| `--ok-space-inset-sm`   | `0.75rem`                      | The padding at the sides of the text.                                            |
-| `--ok-space-inset-xs`   | `0.5rem`                       | The padding above and below the text.                                            |
-| `--ok-z-popup`          | `50`                           | The layer, above a dialog.                                                       |
-| `--ok-popup-scale`      | `0.96`                         | The scale it grows from and shrinks to.                                          |
-| `--ok-popup-slide`      | `4px`                          | How far it slides in from its side.                                              |
-| `--ok-popup-exit-ratio` | `0.65`                         | The exit's share of the enter's duration.                                        |
-| `--ok-popup-fade`       | `100ms`                        | The fade under reduced motion, which has no duration token of its own to borrow. |
-| `--ok-popup-duration`   | `var(--ok-dur-popover)`        | The enter. A popup that is not a tooltip sets its own on the element.            |
+| Token                   | Default                 | What it is                                                                       |
+| ----------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `--ok-surface-float`    | the popover color       | The surface. In dark it is a step lighter than a card.                           |
+| `--ok-space-inset-sm`   | `0.75rem`               | The padding at the sides of the text.                                            |
+| `--ok-space-inset-xs`   | `0.5rem`                | The padding above and below the text.                                            |
+| `--ok-z-popup`          | `50`                    | The layer, above a dialog.                                                       |
+| `--ok-popup-scale`      | `0.96`                  | The scale it grows from and shrinks to.                                          |
+| `--ok-popup-slide`      | `4px`                   | How far it slides in from its side.                                              |
+| `--ok-popup-exit-ratio` | `0.65`                  | The exit's share of the enter's duration.                                        |
+| `--ok-popup-fade`       | `100ms`                 | The fade under reduced motion, which has no duration token of its own to borrow. |
+| `--ok-popup-duration`   | `var(--ok-dur-popover)` | The enter. A popup that is not a tooltip sets its own on the element.            |
 
 ## FAQ {/* #faq */}
 

@@ -46,17 +46,8 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   // The band of the words (see "Where text is centered" in docs/design-system.md) is within
   // `CENTER_TOLERANCE` of the middle of the box, in every script Estedad draws and in both languages.
   centered: {
-    // Why they stay: figures in an Arabic line. One baseline serves a whole line, and the Arabic band is 0.1245em (1.3
-    // to 2.9px) lower than the figure band, so a Button or an Input whose label is only figures, in
-    // Arabic or Persian, sits with the Arabic words around it. A control that shows nothing but
-    // figures (the date, number, phone, page and color fields) takes the Latin line with `ok-figures`
-    // and is not listed.
-    "script-button/arabic-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-input/arabic-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-badge/arabic-figures": ["sm", "md", "lg", "xl"],
-    "script-button/persian-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-input/persian-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-badge/persian-figures": ["sm", "md", "lg", "xl"],
+    // Figures in an Arabic line used to sit high, because the Arabic baseline was raised to center
+    // the teeth. Arabic now shares the Latin baseline, and the figure band is within the tolerance.
   },
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
@@ -272,11 +263,12 @@ test.describe("size geometry", () => {
 
   test("every script is measured against its own band", () => {
     // A band that is not the height of the letters would hide an offset: the cap height of Estedad is
-    // 0.655em and the height of its figures 0.66em (0.69em for the Arabic-Indic ones), the teeth of its Arabic 0.406em.
+    // 0.655em and the height of its figures 0.66em (0.69em for the Arabic-Indic ones). Arabic is held
+    // to that same cap band, because it sits on the Latin baseline.
     const heights: Record<string, [number, number]> = {
       cap: [0.64, 0.68],
       figure: [0.64, 0.7],
-      arabic: [0.39, 0.42],
+      arabic: [0.64, 0.68],
     };
     const wrong: string[] = [];
     for (const s of scripts.filter((one) => ASSERTED.includes(one.component.split("/")[1]!))) {
@@ -301,11 +293,9 @@ test.describe("size geometry", () => {
       for (const run of s.runs) {
         expect(run.also, `${s.component}/${s.size} has two scripts`).not.toBeNull();
         const gap = Math.abs(run.also!.offset - run.offset);
-        const size = run.fontSize;
-        // 0.261em between the middle of the Latin cap band and of the Arabic teeth, and what the
-        // browser rounds.
-        if (gap > size * 0.27 + 1)
-          spread.push(`${s.component}/${s.size}: ${gap.toFixed(2)}px apart`);
+        // Arabic and Latin share a baseline and the cap band, so the two words of a mixed line
+        // sit together. The bound is what the browser rounds.
+        if (gap > 1) spread.push(`${s.component}/${s.size}: ${gap.toFixed(2)}px apart`);
       }
     }
     expect(spread).toEqual([]);
@@ -1230,7 +1220,7 @@ test.describe("layers", () => {
 });
 
 // The popup surfaces, on `/lab/geometry/popups`. The overlay level (a popover and a tooltip) is the
-// float surface under exactly `shadow-lg`, with the overlay edge in dark and `--ok-z-popup` as its layer.
+// float surface under exactly `shadow-lg`, with no always-on edge and `--ok-z-popup` as its layer.
 // The modal level (a dialog and a drawer) is the modal surface under exactly `shadow-xl` on
 // `--ok-z-overlay`. Nothing inside any of them casts a shadow, the main action of a footer is last in
 // reading order, and a popover or a tooltip opened from the dialog sits above it.
@@ -1474,7 +1464,7 @@ test.describe("the popup surfaces", () => {
 });
 
 // The toasts, on `/lab/geometry/toasts`. A toast is the overlay level: the float surface under exactly
-// `shadow-lg`, with the overlay hairline (`--ok-edge-overlay`, a visible one only in dark) and no shadow
+// `shadow-lg`, with no always-on edge and no shadow
 // inside it. Each toast in a stack is on the toast layer less its place (`--ok-z-toast` - index), and one
 // behind the newest steps back by a fill, so it is not the front's fill. The row is centered: the icon,
 // the words and the buttons share the middle of the toast, a button is `--ok-control-sm` high, and the
@@ -1499,7 +1489,7 @@ type ToastMeasure = {
   parts: { name: string; middle: number; height: number; width: number; left: number }[];
 };
 
-// What a probe says `shadow-lg`, the surfaces, the overlay edge, the layers and the fill steps are.
+// What a probe says `shadow-lg`, the surfaces, the layers and the fill steps are.
 async function readToastScale(page: Page) {
   return page.evaluate(() => {
     const probe = (
@@ -1527,7 +1517,6 @@ async function readToastScale(page: Page) {
         (node) => (node.style.backgroundColor = "var(--ok-surface-float)"),
         (style) => style.backgroundColor,
       ),
-      edge: color("--ok-edge-overlay"),
       fill2: color("--ok-fill-2"),
       primary: color("--primary"),
       z: Number(
@@ -1626,8 +1615,7 @@ test.describe("the toasts", () => {
           // The surface of the overlay level, and nothing inside it casts a shadow.
           expect(one.shadow, `${text}: shadow`).toBe(scale.lg);
           expect(one.fill, `${text}: fill`).toBe(scale.float);
-          expect(one.edge, `${text}: edge`).toBe(scale.edge);
-          expect(one.edgeWidth, `${text}: edge width`).toBe("1px");
+          expect(one.edgeWidth, `${text}: edge width`).toBe("0px");
           expect(one.inner, `${text}: inner shadows`).toEqual([]);
           expect(one.zIndex, `${text}: layer`).toBe(String(scale.z - index));
           expect(one.step, `${text}: no step back in front`).toBe("rgba(0, 0, 0, 0)");
@@ -1651,9 +1639,9 @@ test.describe("the toasts", () => {
           }
           const close = rows.find((row) => row.name === `button:${copy.close}`);
           if (close) expect(close.width, `${text}: close is square`).toBe(close.height);
-          // The toast is as high as its tallest part and its padding and edge.
+          // The toast is as high as its tallest part and its padding.
           const tallest = Math.max(...one.parts.map((part) => part.height));
-          expect(one.height, `${text}: height`).toBeCloseTo(tallest + 24 + 2, 0);
+          expect(one.height, `${text}: height`).toBeCloseTo(tallest + 24, 0);
         }
 
         // The main action is last in reading order, so it is the nearer to the end of the row in both
@@ -1728,7 +1716,7 @@ test.describe("the toasts", () => {
         const one = await toastMeasure(undo);
         expect(one.shadow, "undo toast: shadow").toBe(scale.lg);
         expect(one.fill, "undo toast: fill").toBe(scale.float);
-        expect(one.edge, "undo toast: edge").toBe(scale.edge);
+        expect(one.edgeWidth, "undo toast: edge width").toBe("0px");
         expect(one.zIndex, "undo toast: layer").toBe(String(scale.z));
         expect(one.inner, "undo toast: inner shadows").toEqual([]);
         for (const part of one.parts) {

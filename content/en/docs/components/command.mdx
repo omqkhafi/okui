@@ -219,7 +219,7 @@ The Command follows the WAI-ARIA combobox pattern with a listbox that is always 
 - **Pending** commands are `aria-busy` and `aria-disabled`, with a spoken message after a second.
 - **Destructive** commands carry `data-agent-confirm`.
 - A command with a shortcut has `aria-keyshortcuts`, and the keys drawn are hidden from screen readers so they are not read twice.
-- The box is the overlay level, the same fill, edge and shadow as a menu and a popover, and the text on it is `text-popover-foreground`. The highlighted row is told by one step of fill, and under more contrast the divider under the field has an edge in the strong border color.
+- The box is the overlay level, the same fill and shadow as a menu and a popover, and the text on it is `text-popover-foreground`. The highlighted row is told by one step of fill, and under more contrast the divider under the field has an edge in the strong border color.
 
 ## RTL {/* #rtl */}
 
@@ -248,13 +248,13 @@ Everything follows the page direction and nothing is mirrored by hand. The searc
 | `pendingAnnouncement` | `string`                                                     | built in        | What a screen reader hears once a command has been pending for a second.                                                                                                                 |
 | `controller`          | `CommandController`                                          | none            | Reads and drives the Command from anywhere. Create one with `createCommandController()`.                                                                                                 |
 | `size`                | `"sm" \| "default" \| "lg"`                                  | `"default"`     | The height of a row, on the row ladder: 28, 32 or 36px, with the text and the icon of the size. A [CommandDialog](#api-dialog) takes it as `rowSize`.                                    |
-| `surface`             | `"soft" \| "bare"`                                           | `"soft"`        | `soft` is the box of the overlay level: the float fill, an edge in dark, one large shadow. `bare` has none, for a Command set into a popover, a card or a sheet that is already one.     |
+| `surface`             | `"soft" \| "bare"`                                           | `"soft"`        | `soft` is the box of the overlay level: the float fill, no always-on edge, one large shadow. `bare` has none, for a Command set into a popover, a card or a sheet that is already one.   |
 | `focusLine`           | `boolean`                                                    | `false`         | The divider under the field takes the mark color while the field has the keyboard focus: 1px, 2px under more contrast. Without it the field shows the caret alone, as a bare field does. |
 | `className`           | `string`                                                     | none            | Merged after the defaults.                                                                                                                                                               |
 
 </PropsTable>
 
-The Command is a `div` with `data-slot="command"` and `data-loading` while it loads. It is the overlay level: a float fill with the surface radius, one large shadow and, in dark, a light edge. The field is a bare one with a divider under it, not a box in a box, and every row rounds to the box's radius minus the list's padding.
+The Command is a `div` with `data-slot="command"` and `data-loading` while it loads. It is the overlay level: a float fill with the surface radius, one large shadow and no always-on edge. The field is a bare one with a divider under it, not a box in a box, and every row rounds to the box's radius minus the list's padding.
 
 ### The other parts {/* #api-parts */}
 

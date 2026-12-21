@@ -1226,7 +1226,7 @@
     font-weight: 600;
     white-space: nowrap;
   }
-  .table-wrap tbody tr:nth-child(even) td {
+  .table-wrap:not(.table-props) tbody tr:nth-child(even) td {
     background-color: color-mix(in oklab, var(--muted) 35%, transparent);
   }
   .table-wrap td:first-child code {
@@ -2433,9 +2433,9 @@
     font-weight: 300;
     color: var(--muted-foreground);
   }
-  /* ok-text sets the Arabic leading from a later layer; display type needs a tighter one. */
+  /* Display type needs a tighter Arabic leading than the running-text default. */
   .hero-title:lang(ar) {
-    line-height: 1.35 !important;
+    line-height: 1.35;
     letter-spacing: 0;
   }
   /* What it stands on: one small surface, only as wide as what it holds. */

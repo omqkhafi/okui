@@ -135,9 +135,9 @@ function PopoverAnchor({ ref, ...props }: React.ComponentProps<"div">) {
 }
 
 // The panel. It is the overlay level of the layer rules: the float surface (`--ok-surface-float`)
-// under exactly `shadow-lg`, with the hairline of an overlay (`--ok-edge-overlay`, clear in light, a
-// faint line of the text color in dark) and the edge `ok-edge-contrast` gives back under more
-// contrast and in forced colors. It sits on the popup layer, so one opened from a dialog is above it.
+// under exactly `shadow-lg`, with no always-on edge and the edge `ok-edge-contrast` gives back under
+// more contrast and in forced colors. It sits on the popup layer, so one opened from a dialog is
+// above it.
 // A sheet fills the width and loses its lower corners, and gets a handle to swipe by. The enter and exit are Foundation's `ok-popup`, so reduced motion keeps only a fade.
 // `flex` is set only while the panel is shown: a `display` of its own would replace the browser's
 // `display: none` for a closed one. A part set into the panel rounds by what is left of its corner
@@ -149,7 +149,7 @@ function PopoverAnchor({ ref, ...props }: React.ComponentProps<"div">) {
 //   --ok-popover-title-end  the room the title leaves at its end for the close button. Set only while
 //                       the close button is there; the title reads it with 0 as its fallback.
 const POPUP = [
-  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-(--ok-popover-gap) [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-popover-pad) text-sm whitespace-normal text-popover-foreground shadow-lg",
+  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 w-72 max-w-[calc(100vw-1rem)] max-h-(--available-height) flex-col gap-(--ok-popover-gap) [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface) bg-(--ok-surface-float) p-(--ok-popover-pad) text-sm whitespace-normal text-popover-foreground shadow-lg",
   "[--ok-popover-pad:var(--ok-space-inset-md)] [--ok-popover-gap:var(--ok-space-stack-md)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-popover-pad)]",
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-popover-pad),env(safe-area-inset-bottom))]",
   "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:-mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:shrink-0 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4)",
@@ -267,19 +267,18 @@ function PopoverContent<Payload = unknown>({
   );
 }
 
-// The arrow is a square turned 45 degrees with the panel's surface and edge on the two sides that
-// show. UI SDK puts --arrow-offset on the content: how far along the edge the trigger's center is.
-// The arrow's own direction is pinned to ltr, so its logical offsets are the edge offsets whatever
-// the page direction is. The square is 0.625rem and the panel's edge 1px, so the start is half the
-// square and the edge before the measured offset. A sheet has no trigger to point at, so it has no
-// arrow.
+// The arrow is a square turned 45 degrees with the panel's surface. Under more contrast it takes an
+// edge on the two sides that show. UI SDK puts --arrow-offset on the content: how far along the edge
+// the trigger's center is. The arrow's own direction is pinned to ltr, so its logical offsets are the
+// edge offsets whatever the page direction is. The square is 0.625rem, so the start is half the
+// square before the measured offset. A sheet has no trigger to point at, so it has no arrow.
 const ARROW = [
-  "pointer-events-none absolute size-2.5 rotate-45 rounded-[1px] border-(--ok-edge-overlay) bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "pointer-events-none absolute size-2.5 rotate-45 rounded-[1px] bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.3125rem)] [direction:ltr]",
   "group-data-[presentation=sheet]/popup:hidden",
-  "data-[side=top]:-bottom-1.5 data-[side=top]:start-(--arrow-from) data-[side=top]:border-e data-[side=top]:border-b",
-  "data-[side=bottom]:-top-1.5 data-[side=bottom]:start-(--arrow-from) data-[side=bottom]:border-s data-[side=bottom]:border-t",
-  "data-[side=left]:-end-1.5 data-[side=left]:top-(--arrow-from) data-[side=left]:border-e data-[side=left]:border-t",
-  "data-[side=right]:-start-1.5 data-[side=right]:top-(--arrow-from) data-[side=right]:border-s data-[side=right]:border-b",
+  "data-[side=top]:-bottom-1.5 data-[side=top]:start-(--arrow-from) contrast-more:data-[side=top]:border-e contrast-more:data-[side=top]:border-b",
+  "data-[side=bottom]:-top-1.5 data-[side=bottom]:start-(--arrow-from) contrast-more:data-[side=bottom]:border-s contrast-more:data-[side=bottom]:border-t",
+  "data-[side=left]:-end-1.5 data-[side=left]:top-(--arrow-from) contrast-more:data-[side=left]:border-e contrast-more:data-[side=left]:border-t",
+  "data-[side=right]:-start-1.5 data-[side=right]:top-(--arrow-from) contrast-more:data-[side=right]:border-s contrast-more:data-[side=right]:border-b",
 ].join(" ");
 
 /**

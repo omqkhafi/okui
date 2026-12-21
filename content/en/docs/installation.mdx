@@ -75,7 +75,7 @@ import "@/styles/okui/font-estedad.css";
   another language.
 </Callout>
 
-To check that it worked, open your page and paste this in the DevTools console. It lists the faces with their status and overrides. The Latin and Arabic faces show `loaded` once a character of that script is on the page, with `96.5%` / `30%` on the three faces of "Estedad" and `90%` / `48%` on the three of "Estedad AR":
+To check that it worked, open your page and paste this in the DevTools console. It lists the faces with their status and overrides. The Latin and Arabic faces show `loaded` once a character of that script is on the page, with `96.5%` / `30%` on the three faces of "Estedad" and on the three of "Estedad AR":
 
 ```js
 [...document.fonts]
@@ -89,12 +89,12 @@ In the Network tab the `.woff2` files come from your own origin. In Elements, Co
   The geometry numbers of OKUI assume Estedad with these overrides: text is centered in its box by
   the band of its script, within half a pixel, and an Input and a Button of one size share a
   baseline. The band is baseline to cap height for Latin, Cyrillic and Greek, baseline to figure
-  height for figures, and baseline to the top of the teeth for Arabic script. If you set
-  `--ok-font-sans` to another font, give each of its faces an `ascent-override` and a
-  `descent-override` and measure again, once for Latin and once for Arabic: the middle of the band
-  should sit at the middle of the box at 12, 12.8, 14, 16 and 18px, and the ascent less the descent,
-  each rounded to whole pixels, should be even. Check with a Button and an Input side by side at
-  each size. `registry/okui/styles/font-estedad.css` explains how the numbers were chosen.
+  height for figures. Arabic script sits on that same baseline. If you set `--ok-font-sans` to
+  another font, give each of its faces an `ascent-override` and a `descent-override` and measure
+  again, once for Latin and once for Arabic: the middle of the band should sit at the middle of the
+  box at 12, 12.8, 14, 16 and 18px, and the ascent less the descent, each rounded to whole pixels,
+  should be even. Check with a Button and an Input side by side at each size.
+  `registry/okui/styles/font-estedad.css` explains how the numbers were chosen.
 </Callout>
 
 Estedad is licensed under the SIL Open Font License 1.1 (OFL). Keep `public/fonts/OFL.txt` with the font files, also if you copy them elsewhere.

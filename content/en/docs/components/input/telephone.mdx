@@ -24,7 +24,7 @@ import { PhoneInput } from "@/components/okui/phone-input";
 <PhoneInput aria-label="Phone" defaultCountry="SA" withCountryCode onValueChange={setPhone} />;
 ```
 
-`type="tel"` on an `Input` is a plain text field with a phone keypad: it reads left to right, writes digits as Western ones, and takes every option of a text field. A number with its country is `PhoneInput`, which is an `Input` and adds the options below. The calling code is at the start. With more than one country it opens a list that is searched by the name of the country, in the language of the page, or by its code. What is typed is the national number, written in groups as it goes. The country button is a quiet `Button` and the call and WhatsApp buttons are `ghost` `Button`s, all two control sizes below the field. The list of countries is a popup at the overlay level: a float surface with `shadow-lg`, no border in light, a faint hairline in dark.
+`type="tel"` on an `Input` is a plain text field with a phone keypad: it reads left to right, writes digits as Western ones, and takes every option of a text field. A number with its country is `PhoneInput`, which is an `Input` and adds the options below. The calling code is at the start. With more than one country it opens a list that is searched by the name of the country, in the language of the page, or by its code. What is typed is the national number, written in groups as it goes. The country button is a quiet `Button` and the call and WhatsApp buttons are `ghost` `Button`s, all two control sizes below the field. The list of countries is a popup at the overlay level: a float surface with `shadow-lg` and no always-on edge.
 
 ## Examples {/* #examples */}
 

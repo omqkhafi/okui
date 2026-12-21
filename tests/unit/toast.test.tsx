@@ -445,14 +445,12 @@ describe("the toast's look", () => {
     return [...match[1]!.matchAll(/"([^"]*)"/g)].flatMap((m) => m[1]!.split(" "));
   };
 
-  test("the surface is the overlay level: the float surface, exactly shadow-lg and the overlay edge", () => {
+  test("the surface is the overlay level: the float surface, exactly shadow-lg and the contrast edge", () => {
     const toast = classes("TOAST");
     for (const name of [
       "rounded-(--ok-radius-surface)",
       "shadow-lg",
       "bg-(--ok-surface-float)",
-      "border",
-      "border-(--ok-edge-overlay)",
       "ok-edge-contrast",
       "text-popover-foreground",
       "ok-text",
@@ -460,9 +458,10 @@ describe("the toast's look", () => {
     ]) {
       expect(toast).toContain(name);
     }
-    // One shadow, and no other fill or edge of its own: the dark fill and the high contrast edge come
-    // from the surface token and from ok-edge-contrast.
+    // One shadow, no always-on edge, and no other fill of its own: the dark fill and the high
+    // contrast edge come from the surface token and from ok-edge-contrast.
     expect(toast.filter((name) => name.includes("shadow"))).toEqual(["shadow-lg"]);
+    expect(toast).not.toContain("border");
     expect(toast.some((name) => name.includes("color-mix") || name.startsWith("dark:"))).toBe(
       false,
     );

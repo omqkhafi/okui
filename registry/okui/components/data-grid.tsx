@@ -1266,7 +1266,7 @@ function DataGridView<T>(props: DataGridViewProps<T>) {
         {wrong ? (
           <span
             id={problemId}
-            className="ok-step-xs absolute start-1 top-full z-(--ok-z-float) rounded-(--ok-radius-control) border border-(--ok-edge-overlay) bg-(--ok-surface-float) px-2 py-1 text-destructive-text shadow-lg ok-edge-contrast"
+            className="ok-step-xs absolute start-1 top-full z-(--ok-z-float) rounded-(--ok-radius-control) bg-(--ok-surface-float) px-2 py-1 text-destructive-text shadow-lg ok-edge-contrast"
           >
             {wrong}
           </span>

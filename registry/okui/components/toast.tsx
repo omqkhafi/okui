@@ -130,8 +130,7 @@ function ToastRegion({
 }
 
 // One toast: the overlay level of the layer rules, so the float surface (`--ok-surface-float`, a step
-// lighter than a card in dark) under exactly `shadow-lg`, with the hairline of an overlay
-// (`--ok-edge-overlay`, clear in light, a faint line of the text color in dark) and the edge
+// lighter than a card in dark) under exactly `shadow-lg`, with no always-on edge and the edge
 // `ok-edge-contrast` gives back under more contrast and in forced colors. Nothing inside it casts a
 // shadow. The two numbers a part set into it rounds by (`rounded-inner`) are set here. Its text is
 // the `sm` step of the type scale (`ok-step-sm`, with `ok-text` for the taller Arabic line height),
@@ -149,7 +148,7 @@ function ToastRegion({
 // content and clip to the toast's corners, so neither is a box of its own.
 const TOAST = [
   "group/toast ok-text ok-focus-ring ok-edge-contrast pointer-events-auto absolute inset-x-0 z-[calc(var(--ok-z-toast)_-_var(--toast-index,0))] box-border flex h-(--toast-height) select-none items-center gap-(--ok-toast-gap) overflow-hidden p-(--ok-toast-pad) ok-step-sm text-popover-foreground",
-  "rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  "rounded-(--ok-radius-surface) bg-(--ok-surface-float) shadow-lg",
   "[--ok-toast-pad:var(--ok-space-inset-sm)] [--ok-toast-gap:var(--ok-space-stack-md)] [--ok-toast-icon:var(--ok-control-2xl-icon)] [--ok-radius-outer:var(--ok-radius-surface)] [--ok-inset:var(--ok-toast-pad)]",
   "before:pointer-events-none before:absolute before:inset-0 before:-z-(--ok-z-raised) group-data-[variant=tinted]/toast-region:before:bg-(--ok-fill-1)",
   "after:pointer-events-none after:absolute after:inset-0 after:-z-(--ok-z-raised) not-data-front:not-data-expanded:after:bg-(--ok-fill-2)",

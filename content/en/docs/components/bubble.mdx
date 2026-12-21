@@ -1,0 +1,226 @@
+---
+title: Bubble
+description: "Bubble displays conversational content in a flat message bubble with primary, neutral, muted, tinted, ghost and status-tone variants, logical start and end alignment, compact sender grouping, optional speaking tails, quoted replies, timestamps and delivery receipts, anchored interactive reactions, typing indicators, and polymorphic rendering."
+kind: component
+group: components
+order: 1000.5
+category: ai-chat
+status: beta
+item: bubble
+example: bubble/overview
+related:
+  - /docs/components/message
+  - /docs/components/chat
+  - /docs/components/message-scroller
+---
+
+## Usage {/* #usage */}
+
+Bubble draws the framed conversational surface of a chat or assistant thread: short replies, grouped turns, quoted excerpts, quick-reply chips, reactions, and typing indicators. Every variant is flat, with fill steps and semantic tones in place of borders or shadows.
+
+Use [Message](/docs/components/message) when you need a full conversation turn with avatars, headers, copy, feedback, and version branches. Bubble is scoped to the bubble surface itself and composes cleanly inside Message or on its own.
+
+```tsx
+import {
+  Bubble,
+  BubbleContent,
+  BubbleMeta,
+  BubbleReaction,
+  BubbleReactions,
+} from "@/components/okui/bubble";
+
+<Bubble variant="default" align="end" shape="tail">
+  <BubbleContent>
+    I checked the registry output and removed the stale route.
+    <BubbleMeta time="14:03" status="read" />
+  </BubbleContent>
+  <BubbleReactions>
+    <BubbleReaction label="Thumbs up" count={2} pressed onPressedChange={toggle}>
+      👍
+    </BubbleReaction>
+  </BubbleReactions>
+</Bubble>;
+```
+
+Installing Bubble also installs Foundation, Icon, and Loader. It imports `cn` from your project's `@/lib/utils`, which is not shipped.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+## Variants {/* #variants */}
+
+Variants differ by fill step and ink, never by a border. Status tones (`info`, `success`, `warning`, `destructive`) follow the shared tone recipe and switch between `soft` and `solid` through `appearance`. Switch the toggle in the footer to compare both appearances.
+
+<ComponentPreview name="bubble/variants" />
+
+## Alignment and grouping {/* #grouping */}
+
+Use `align` (`start` or `end`) on `Bubble` or as a shared default on `BubbleGroup`. With `compact` enabled (the default), consecutive same-side bubbles tighten their spacing and soften touching inner corners. Toggle `shape="tail"` to give the final bubble a speaking corner on its aligned edge.
+
+<ComponentPreview name="bubble/alignment-and-group" />
+
+## Quotes and receipts {/* #quotes-meta */}
+
+Place `BubbleQuote` inside `BubbleContent` to cite an earlier message, optionally passing `render` to jump to the original bubble. Pair `BubbleMeta` inside or right below `BubbleContent` for timestamps, the localized `edited` mark, and delivery statuses (`sending`, `sent`, `delivered`, `read`, `failed`). Press the quote or retry sending below.
+
+<ComponentPreview name="bubble/quotes-and-meta" />
+
+## Reactions {/* #reactions */}
+
+Anchor `BubbleReactions` to the `top` or `bottom` and `start` or `end` edge of a bubble. Use `BubbleReaction` for interactive toggle pills with `aria-pressed` and formatted counts, or for quick confirmation chips right on the bubble edge.
+
+<ComponentPreview name="bubble/reactions" />
+
+## Interactive bubbles {/* #interactive */}
+
+Pass `render` to `BubbleContent` to turn a bubble into a real `<button>` or `<a>` with hover washes, press feedback, and a 3:1 keyboard focus mark built in. Pick any quick-reply bubble below to send it.
+
+<ComponentPreview name="bubble/interactive" />
+
+## Collapsible and typing {/* #collapsible */}
+
+Compose `BubbleContent` with [Collapsible](/docs/components/collapsible) to fold long excerpts behind a show-more trigger, and render `BubbleTyping` inside a `Bubble` for a live three-dot typing indicator announced to screen readers.
+
+<ComponentPreview name="bubble/collapsible" />
+
+## Overlays {/* #overlays */}
+
+Pass `BubbleContent` as the `render` of [TooltipTrigger](/docs/components/tooltip) to reveal read timestamps on hover or focus, or [PopoverTrigger](/docs/components/popover) to inspect full error details and retry on demand.
+
+<ComponentPreview name="bubble/overlays" />
+
+## Accessibility {/* #accessibility */}
+
+- Bubble renders the presentational surface; keep conversation-level semantics (`role="log"`, `<article>` per turn) on the surrounding `MessageScroller` and `Message`.
+- `BubbleContent` with `render={<button type="button" />}` or `render={<a />}` exposes the native control role, gets its accessible name from the bubble text, and draws the `CONTROL_FOCUS` 3:1 focus ring (2px under `prefers-contrast: more`).
+- Each `BubbleReaction` takes a required `label` that combines with `count` so screen readers hear `"Thumbs up, 3"` instead of bare emoji glyphs, and sets `aria-pressed` when toggleable.
+- Every `BubbleMeta` delivery status renders a localized screen-reader label (`Sending`, `Sent`, `Delivered`, `Read`, `Failed to send`) alongside its icon so status is never conveyed by color or shape alone.
+- `BubbleTyping` announces `"Typing"` or `"<name> is typing"` once through Loader's status region, and stills its motion under `prefers-reduced-motion`.
+
+## RTL {/* #rtl */}
+
+- Every alignment, margin, padding, quote bar, and corner radius is logical (`start`, `end`, `rounded-ss`, `rounded-se`, `rounded-es`, `rounded-ee`), so `align="end"` sits on the left in Arabic and `shape="tail"` flips automatically.
+- `BubbleContent` sets `dir="auto"` by default so an English snippet inside an Arabic thread (or the reverse) reads in the direction of its own script.
+- Timestamps and reaction counts use `ok-figures` and `tabular-nums` so digits align cleanly in both English and Arabic.
+
+## API reference {/* #api */}
+
+### Bubble {/* #api-bubble */}
+
+The root bubble wrapper. Takes all props of `div`.
+
+<PropsTable>
+
+| Prop         | Type                                                                                                              | Default                                 | Description                                                                       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| `variant`    | `"default" \| "secondary" \| "muted" \| "tinted" \| "ghost" \| "info" \| "success" \| "warning" \| "destructive"` | `"default"`                             | Flat visual treatment of the bubble surface.                                      |
+| `appearance` | `"soft" \| "solid"`                                                                                               | `"soft"`                                | Fill treatment for status variants (`info`, `success`, `warning`, `destructive`). |
+| `align`      | `"start" \| "end"`                                                                                                | inherited from `BubbleGroup`, `"start"` | Inline alignment in the conversation, following reading direction.                |
+| `size`       | `"sm" \| "default" \| "lg"`                                                                                       | `"default"`                             | Padding and type scale step.                                                      |
+| `shape`      | `"default" \| "tail"`                                                                                             | `"default"`                             | Uniform corners or a tightened speaking corner on the aligned edge.               |
+| `maxWidth`   | `"compact" \| "default" \| "wide" \| "full"`                                                                      | `"full"` for `ghost`, `"default"` (80%) | Width cap relative to the container.                                              |
+| `selected`   | `boolean`                                                                                                         | `false`                                 | Highlights the bubble with a primary outline for selection or focus jump.         |
+| `dir`        | `"auto" \| "ltr" \| "rtl"`                                                                                        | `"auto"` on framed bubbles              | Text direction override forwarded to `BubbleContent`.                             |
+
+</PropsTable>
+
+### BubbleContent {/* #api-content */}
+
+The framed bubble surface. Takes all props of `div`.
+
+<PropsTable>
+
+| Prop     | Type         | Default | Description                                                                                                                 |
+| -------- | ------------ | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `render` | `RenderProp` | none    | Renders the surface as another element (such as `<button type="button" />` or `<a />`) with hover, press, and focus styles. |
+
+</PropsTable>
+
+### BubbleQuote {/* #api-quote */}
+
+A quoted reply inside `BubbleContent`. Takes all props of `div`.
+
+<PropsTable>
+
+| Prop     | Type              | Default | Description                                                                                    |
+| -------- | ----------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `author` | `React.ReactNode` | none    | Name of the sender being quoted.                                                               |
+| `render` | `RenderProp`      | none    | Renders the quote as an interactive element, such as a button that jumps to the cited message. |
+
+</PropsTable>
+
+### BubbleMeta {/* #api-meta */}
+
+Timestamp, edited label, and delivery receipt row. Takes all props of `div`.
+
+<PropsTable>
+
+| Prop     | Type                                                       | Default | Description                                                        |
+| -------- | ---------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| `time`   | `React.ReactNode`                                          | none    | Timestamp text rendered with `ok-figures` and `tabular-nums`.      |
+| `edited` | `boolean`                                                  | `false` | Displays the localized `"Edited"` mark.                            |
+| `status` | `"sending" \| "sent" \| "delivered" \| "read" \| "failed"` | none    | Delivery receipt icon paired with a localized screen-reader label. |
+
+</PropsTable>
+
+### BubbleReactions and BubbleReaction {/* #api-reactions */}
+
+`BubbleReactions` anchors a row of reactions or quick actions to the bubble edge. `BubbleReaction` renders one reaction pill inside it.
+
+<PropsTable>
+
+| Part              | Prop              | Type                         | Default    | Description                                                               |
+| ----------------- | ----------------- | ---------------------------- | ---------- | ------------------------------------------------------------------------- |
+| `BubbleReactions` | `side`            | `"top" \| "bottom"`          | `"bottom"` | Vertical edge of the bubble to overlap.                                   |
+| `BubbleReactions` | `align`           | `"start" \| "end"`           | `"end"`    | Inline edge of the bubble to anchor to.                                   |
+| `BubbleReaction`  | `label`           | `string`                     | required   | Accessible name for the reaction (combined with `count` when present).    |
+| `BubbleReaction`  | `count`           | `number`                     | none       | Optional reaction counter formatted with `ok-figures`.                    |
+| `BubbleReaction`  | `pressed`         | `boolean`                    | none       | Toggle state (`aria-pressed`); turns the item into an interactive button. |
+| `BubbleReaction`  | `onPressedChange` | `(pressed: boolean) => void` | none       | Called with the next pressed state on click.                              |
+
+</PropsTable>
+
+### BubbleGroup and BubbleTyping {/* #api-group-typing */}
+
+<PropsTable>
+
+| Part           | Prop      | Type               | Default   | Description                                                                           |
+| -------------- | --------- | ------------------ | --------- | ------------------------------------------------------------------------------------- |
+| `BubbleGroup`  | `align`   | `"start" \| "end"` | none      | Default alignment inherited by child bubbles unless overridden on a child.            |
+| `BubbleGroup`  | `compact` | `boolean`          | `true`    | Tightens spacing and softens touching inner corners of consecutive same-side bubbles. |
+| `BubbleTyping` | `sender`  | `string`           | none      | Sender name announced to screen readers (`"<name> is typing"`).                       |
+| `BubbleTyping` | `label`   | `string`           | localized | Custom screen-reader announcement overriding the default.                             |
+
+</PropsTable>
+
+### Tokens {/* #api-tokens */}
+
+Declared on `Bubble` and read by its parts. Override any token with a class on `Bubble`.
+
+<PropsTable>
+
+| Token                 | Set by  | Description                                                                    |
+| --------------------- | ------- | ------------------------------------------------------------------------------ |
+| `--ok-bubble-radius`  | default | Outer corner radius (`--ok-radius-surface-lg`, `0` under `sharp`).             |
+| `--ok-bubble-tail`    | default | Tightened speaking corner radius when `shape="tail"`.                          |
+| `--ok-bubble-cluster` | default | Softened inner corner radius of consecutive bubbles in a `BubbleGroup`.        |
+| `--ok-bubble-px`      | `size`  | Inline padding of `BubbleContent`.                                             |
+| `--ok-bubble-py`      | `size`  | Block padding of `BubbleContent` (also sets `--ok-inset` for `rounded-inner`). |
+| `--ok-bubble-gap`     | `size`  | Stack gap between parts inside `BubbleContent`.                                |
+
+</PropsTable>
+
+## FAQ {/* #faq */}
+
+### When should I use Bubble instead of Message? {/* #faq-1 */}
+
+Use Bubble when you want full control over the framed message surface: grouped chat bubbles, speaking tails, quoted replies, delivery receipts, reactions, or quick-reply suggestions. Use Message when you need turn-level structure such as avatars, headers, copy and feedback actions, or version branches, or compose Bubble inside a chat layout.
+
+### Why is there no outline variant? {/* #faq-2 */}
+
+OKUI follows a flat visual language where variants are told apart by fill steps and semantic tones rather than borders. Use secondary or muted for quiet surfaces, and high-contrast mode restores edges automatically.
+
+### Can I place BubbleMeta inside or outside the bubble? {/* #faq-3 */}
+
+Yes. Place BubbleMeta inside BubbleContent for inline timestamps and receipts, or directly inside Bubble right after BubbleContent for external metadata. It adapts its contrast automatically in both positions.

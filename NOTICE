@@ -6,7 +6,7 @@ OKUI distributes source adapted from, or built on, the projects below. A source
 is listed here in the same PR that first uses it. Each entry names the upstream
 license; the full upstream notice is kept in any file adapted from that source.
 
-- shadcn/ui (https://ui.shadcn.com) - MIT. Adapted: button, button group, label, input, input group, textarea, field, checkbox, radio group, switch, toggle, toggle group, separator, badge, avatar, card, skeleton, table, tooltip.
+- shadcn/ui (https://ui.shadcn.com) - MIT. Adapted: button, button group, label, input, input group, textarea, field, checkbox, radio group, switch, toggle, toggle group, separator, badge, avatar, card, skeleton, table, tooltip, bubble.
 - motion (https://motion.dev) - MIT
 - Hugeicons, free icons (https://hugeicons.com) - MIT, Copyright (c) 2025 Hugeicons. Adapted: the Rounded drawings of the icons marked `adapted` in icons/source. The full upstream notice is kept in icons/THIRD-PARTY-NOTICE.md and at the top of each of their modules.
 - Tailwind CSS (https://tailwindcss.com) - MIT. The color palette (OKLCH values of each step), read from tailwindcss/theme.css into the theme generator and the theme items; no Tailwind source is distributed.

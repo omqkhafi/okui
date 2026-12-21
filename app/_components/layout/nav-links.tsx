@@ -136,6 +136,27 @@ const WITHIN = [
 
 const MAX_CHIPS = 7;
 
+// A fill hairline between groups. The panel itself stays without a border; these only part zones
+// that sit on the same surface. Decorative, so assistive technology skips them.
+function MenuRule({
+  orientation = "horizontal",
+  className,
+}: {
+  orientation?: "horizontal" | "vertical";
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "shrink-0 bg-(--ok-fill-2)",
+        orientation === "vertical" ? "w-px self-stretch" : "h-px w-full",
+        className,
+      )}
+    />
+  );
+}
+
 // Copyable CLI snippet inside the inspector rail. Always LTR so commands read naturally in Arabic.
 function InstallSnippet({
   item,
@@ -164,7 +185,8 @@ function InstallSnippet({
   };
 
   return (
-    <div className="mt-auto flex flex-col gap-1.5 pt-3 [border-top:1px_solid_var(--ok-fill-2)]">
+    <div className="mt-auto flex flex-col gap-3">
+      <MenuRule />
       <div className="flex items-center justify-between gap-2">
         <span className="ok-text text-[11px] font-medium text-muted-foreground">
           {strings.install}
@@ -302,7 +324,7 @@ function SectionPanel({
   return (
     <div className="flex h-[min(30.5rem,calc(100dvh-10rem))] gap-3 p-1">
       {/* Zone 1: Category rail */}
-      <ul className="m-0 flex w-44 shrink-0 list-none flex-col justify-between gap-0.5 overflow-y-auto pe-2.5 [border-inline-end:1px_solid_var(--ok-fill-2)] p-0 lg:w-52">
+      <ul className="m-0 flex w-44 shrink-0 list-none flex-col justify-between gap-0.5 overflow-y-auto p-0 lg:w-52">
         {sections.map((section, index) => {
           const on = section.id === open.id;
           return (
@@ -344,13 +366,15 @@ function SectionPanel({
         })}
       </ul>
 
+      <MenuRule orientation="vertical" />
+
       {/* Zone 2: Editorial category header + adaptive grouped component grid */}
       <section
         id={`nav-${id}-panel`}
         aria-labelledby={`nav-${id}-${open.id}`}
         className="flex min-w-0 flex-1 flex-col"
       >
-        <div className="mb-2 flex items-baseline justify-between gap-3 px-2 pb-2 [border-bottom:1px_solid_var(--ok-fill-2)]">
+        <div className="mb-2 flex items-baseline justify-between gap-3 px-2 pb-2">
           <div className="min-w-0">
             <div className="ok-text truncate text-sm font-semibold text-popover-foreground leading-snug">
               {open.label}
@@ -362,6 +386,7 @@ function SectionPanel({
             ) : null}
           </div>
         </div>
+        <MenuRule className="mb-2" />
 
         <div ref={gridContainerRef} className="min-h-0 flex-1 overflow-y-auto">
           <div className="flex flex-col gap-3 pb-1">
@@ -536,7 +561,7 @@ export function NavLinks({
   const uid = useId();
   return (
     <div
-      className="site-nav"
+      className="site-nav [&_[data-slot=navigation-menu-viewport]]:border-0"
       ref={(node) => {
         const box = node?.closest<HTMLElement>(".site-header-inner") ?? null;
         setHeader((current) => (current === box ? current : box));
@@ -571,7 +596,10 @@ export function NavLinks({
                 <NavigationMenuContent className="w-(--anchor-width,min(72rem,calc(100vw-2rem)))">
                   <SectionPanel id={item.id} sections={item.sections} strings={strings} />
                   {item.all ? (
-                    <div className="mt-1.5 flex items-center justify-between gap-3 px-1 pt-1.5 [border-top:1px_solid_var(--ok-fill-2)]">
+                    // A band of fill-1, like a card footer: it reaches the panel edge and takes the
+                    // bottom corners. The inspector beside it is the same fill step, so a strip of
+                    // the menu surface stays between the two.
+                    <div className="-mx-(--ok-menu-pad) mt-2 -mb-(--ok-menu-pad) flex items-center justify-between gap-3 rounded-b-(--ok-radius-surface) bg-(--ok-fill-1) px-3 py-1.5">
                       <NavigationMenuLink
                         render={<Link href={item.all.href} />}
                         current={item.all.current}
@@ -586,7 +614,7 @@ export function NavLinks({
                         <span id={`${uid}-${item.id}-all`}>{item.all.label}</span>
                         <span
                           aria-hidden="true"
-                          className="rounded-inner bg-(--ok-fill-1) px-1.5 py-px text-xs font-normal text-muted-foreground tabular-nums"
+                          className="rounded-inner bg-(--ok-fill-2) px-1.5 py-px text-xs font-normal text-muted-foreground tabular-nums"
                         >
                           {item.sections.reduce(
                             (total, section) => total + section.links.length,
@@ -616,7 +644,7 @@ export function NavLinks({
                             {shortcut.label}
                           </NavigationMenuLink>
                         ))}
-                        <span aria-hidden="true" className="mx-1 h-4 w-px bg-(--ok-fill-2)" />
+                        <MenuRule orientation="vertical" className="mx-1 h-4 self-center" />
                         <button
                           type="button"
                           onClick={openSearch}

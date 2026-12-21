@@ -186,7 +186,7 @@ const ALLOWED = [
     "components/float-button.tsx": 2,
     "components/hold-button.tsx": 1,
     "components/inline-edit.tsx": 1,
-    "components/menu.tsx": 9,
+    "components/menu.tsx": 8,
     "components/popover.tsx": 1,
     "components/rating.tsx": 2,
     "components/rich-text-editor.tsx": 1,

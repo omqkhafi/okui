@@ -117,15 +117,11 @@ describe("Morph Select source", () => {
   });
 
   test("the surface is the overlay level, whatever the trigger's variant", () => {
-    for (const name of [
-      "bg-(--ok-surface-float)",
-      "shadow-lg",
-      "border-(--ok-edge-overlay)",
-      "ok-edge-contrast",
-    ]) {
+    for (const name of ["bg-(--ok-surface-float)", "shadow-lg", "ok-edge-contrast"]) {
       expect(code).toContain(name);
     }
     expect(code).not.toMatch(/depth|inset-shadow-lit|group-data-\[variant|data-variant|POPUP_LOOK/);
+    expect(code).not.toContain("border-(--ok-edge-overlay)");
     expect(code).not.toContain("color-mix(");
     // A bare trigger starts the header with no padding, said by a class and not by an attribute.
     expect(code).toContain("BARE_HEAD");

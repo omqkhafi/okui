@@ -63,7 +63,7 @@ A Popover, its trigger and its content. The trigger is a Button, the title and t
 
 ## Surface {/* #surface */}
 
-The panel is the overlay level of the layer rules: `--ok-surface-float` under exactly `shadow-lg`, white in light and a step lighter than a card in dark. It has no edge in light. In dark it has a 1px hairline, `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the popup layer, `--ok-z-popup`, so a popover opened from a [Dialog](/docs/components/dialog) or a [Drawer](/docs/components/drawer) sits above it. Nothing inside it draws a shadow of its own: a field is a fill step, and a part set into the panel takes `rounded-inner`, because the panel sets `--ok-radius-outer` and `--ok-inset` for its children. There is no `look` to choose.
+The panel is the overlay level of the layer rules: `--ok-surface-float` under exactly `shadow-lg`, white in light and a step lighter than a card in dark. It has no always-on edge. Under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the popup layer, `--ok-z-popup`, so a popover opened from a [Dialog](/docs/components/dialog) or a [Drawer](/docs/components/drawer) sits above it. Nothing inside it draws a shadow of its own: a field is a fill step, and a part set into the panel takes `rounded-inner`, because the panel sets `--ok-radius-outer` and `--ok-inset` for its children. There is no `look` to choose.
 
 ## A form {/* #form */}
 
@@ -308,7 +308,7 @@ Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade 
 - **Touch.** Opening with touch focuses the panel itself, so no on-screen keyboard appears. A sheet can be swiped down, and it is also closed by Escape, a Close part and the dimmed area.
 - **Hover.** `openOnHover` is an addition: press, Enter, Space and touch still open it, and the panel stays while the pointer is on it (WCAG 1.4.13).
 - An icon-only trigger needs an `aria-label`. The close button of `showClose` has one, in the page's language.
-- The panel is `text-popover-foreground` on the float surface, the ink the cards use, in light and in dark. Its edge is the hairline in dark and `border-strong` under more contrast and in forced colors, so a person who asks for an edge gets one at 3:1.
+- The panel is `text-popover-foreground` on the float surface, the ink the cards use, in light and in dark. It has no always-on edge; `border-strong` comes back under more contrast and in forced colors, so a person who asks for an edge gets one at 3:1.
 
 ## RTL {/* #rtl */}
 
@@ -394,19 +394,18 @@ The trigger has `data-open` while its popover is open from it, and `aria-expande
 - **PopoverShortcut** shows the keys of the trigger's `shortcut` inside the trigger. It has `dir="ltr"` and `aria-hidden`.
 - **createPopoverController** is the UI SDK's, re-exported.
 
-| Token                    | Default                        | What it is                                                                                           |
-| ------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `--ok-popover-pad`       | `var(--ok-space-inset-md)`     | The padding of the panel, and the space between its edge and a part set into it (`rounded-inner`).   |
-| `--ok-popover-gap`       | `var(--ok-space-stack-md)`     | The space between the parts stacked in the panel.                                                    |
-| `--ok-popover-title-end` | `var(--ok-control-sm)`         | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0. |
-| `--ok-surface-float`     | the popover color              | The surface. In dark it is a step lighter than a card.                                               |
-| `--ok-edge-overlay`      | clear; 12% of the text in dark | The hairline of an overlay.                                                                          |
-| `--ok-z-popup`           | `50`                           | The layer. A popover opened from a dialog sits above it.                                             |
-| `--ok-popup-scale`       | `0.96`                         | The scale it grows from and shrinks to.                                                              |
-| `--ok-popup-slide`       | `4px`                          | How far it slides in from its side.                                                                  |
-| `--ok-popup-exit-ratio`  | `0.65`                         | The exit's share of the enter's duration.                                                            |
-| `--ok-popup-fade`        | `100ms`                        | The fade under reduced motion, which has no duration token of its own to borrow.                     |
-| `--ok-popup-duration`    | `var(--ok-dur-popover)`        | The enter. Set it on the content to make this one slower or faster.                                  |
+| Token                    | Default                    | What it is                                                                                           |
+| ------------------------ | -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--ok-popover-pad`       | `var(--ok-space-inset-md)` | The padding of the panel, and the space between its edge and a part set into it (`rounded-inner`).   |
+| `--ok-popover-gap`       | `var(--ok-space-stack-md)` | The space between the parts stacked in the panel.                                                    |
+| `--ok-popover-title-end` | `var(--ok-control-sm)`     | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0. |
+| `--ok-surface-float`     | the popover color          | The surface. In dark it is a step lighter than a card.                                               |
+| `--ok-z-popup`           | `50`                       | The layer. A popover opened from a dialog sits above it.                                             |
+| `--ok-popup-scale`       | `0.96`                     | The scale it grows from and shrinks to.                                                              |
+| `--ok-popup-slide`       | `4px`                      | How far it slides in from its side.                                                                  |
+| `--ok-popup-exit-ratio`  | `0.65`                     | The exit's share of the enter's duration.                                                            |
+| `--ok-popup-fade`        | `100ms`                    | The fade under reduced motion, which has no duration token of its own to borrow.                     |
+| `--ok-popup-duration`    | `var(--ok-dur-popover)`    | The enter. Set it on the content to make this one slower or faster.                                  |
 
 ## FAQ {/* #faq */}
 

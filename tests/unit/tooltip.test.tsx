@@ -100,7 +100,6 @@ describe("Tooltip on the server (the real UI SDK)", () => {
       "ok-edge-contrast",
       "z-(--ok-z-popup)",
       "bg-(--ok-surface-float)",
-      "border-(--ok-edge-overlay)",
       "text-popover-foreground",
       "shadow-lg",
       "px-(--ok-space-inset-sm)",
@@ -111,6 +110,7 @@ describe("Tooltip on the server (the real UI SDK)", () => {
     ]) {
       expect(classes.split(" ")).toContain(name);
     }
+    expect(classes.split(" ")).not.toContain("border");
   });
 
   test("a className after the defaults replaces a conflicting default", () => {
@@ -356,22 +356,22 @@ describe("the shipped source", () => {
     expect(source).not.toMatch(/bg-foreground|text-background/);
   });
 
-  test("the arrow takes the surface and the edge of the body, on the two sides that show", () => {
+  test("the arrow takes the surface of the body, and an edge under more contrast on the two sides that show", () => {
     const arrow = source.slice(
       source.indexOf("const ARROW"),
       source.indexOf("].join", source.indexOf("const ARROW")),
     );
     for (const name of [
       "bg-(--ok-surface-float)",
-      "border-(--ok-edge-overlay)",
       "contrast-more:border-(--border-strong)",
-      "data-[side=top]:border-b",
-      "data-[side=top]:border-e",
-      "data-[side=bottom]:border-t",
-      "data-[side=bottom]:border-s",
+      "contrast-more:data-[side=top]:border-b",
+      "contrast-more:data-[side=top]:border-e",
+      "contrast-more:data-[side=bottom]:border-t",
+      "contrast-more:data-[side=bottom]:border-s",
     ]) {
       expect(arrow).toContain(name);
     }
+    expect(arrow).not.toContain("border-(--ok-edge-overlay)");
     expect(source).not.toMatch(/["' ]z-\d/);
   });
 

@@ -1119,7 +1119,7 @@ function FloatingLayer({
       popover="manual"
       data-slot="rich-text-editor-floating"
       className={cn(
-        "ok-popup ok-text ok-edge-contrast inset-auto start-0 top-0 m-0 w-max max-w-screen overflow-visible rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-0 text-popover-foreground shadow-lg",
+        "ok-popup ok-text ok-edge-contrast inset-auto start-0 top-0 m-0 w-max max-w-screen overflow-visible rounded-(--ok-radius-surface) bg-(--ok-surface-float) p-0 text-popover-foreground shadow-lg",
         "opacity-0 transition-opacity duration-(--ok-dur-hover) [&:popover-open]:opacity-100 starting:[&:popover-open]:opacity-0",
       )}
       // A press on a tool must not take the focus from the text, or the selection would blur.

@@ -158,11 +158,13 @@ export function EmailInput(all: EmailInputProps) {
   const edge = lookVariant === "bare" && !focusRing ? "0px" : "var(--ok-input-px)";
   const padStart =
     shownIcon !== null || loading
-      ? "calc(var(--ok-input-px) * 2 + var(--ok-input-icon))"
+      ? "calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))"
       : holds
         ? edge
         : edge;
-  const padEnd = clearable ? "calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))" : edge;
+  const padEnd = clearable
+    ? "calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap))"
+    : edge;
   const box = group
     ? groupedFieldClass(lookSize)
     : fieldClass({
@@ -231,7 +233,7 @@ export function EmailInput(all: EmailInputProps) {
   );
   const wrap = suffix || shownIcon !== null || loading !== undefined || clearable;
   const clearClass =
-    "ok-press ok-focus-ring ok-hover relative inline-flex size-(--ok-input-clear) shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground";
+    "ok-press ok-focus-ring ok-hover relative inline-flex size-(--ok-input-clear) shrink-0 items-center justify-center rounded-inner text-muted-foreground transition-colors hover:text-foreground";
   const tree = wrap ? (
     <div
       data-slot={group ? "input-wrap" : undefined}
@@ -242,7 +244,7 @@ export function EmailInput(all: EmailInputProps) {
         } as React.CSSProperties
       }
       className={cn(
-        "relative inline-flex max-w-full",
+        "relative inline-flex max-w-full [--ok-radius-outer:var(--ok-radius-control)] [--ok-inset:var(--ok-chip-room)]",
         INPUT_TOKENS[lookSize],
         fullWidth && !group && "w-full",
         group && "h-full min-w-0 flex-1",
@@ -292,7 +294,7 @@ export function EmailInput(all: EmailInputProps) {
         </span>
       ) : null}
       {clearable ? (
-        <span className="absolute inset-y-0 end-(--ok-input-gap) flex items-center">
+        <span className="absolute inset-y-0 end-(--ok-chip-room) flex items-center">
           {suggest ? (
             <AutocompleteClear
               aria-label={messages.clear}
