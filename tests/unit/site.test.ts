@@ -331,20 +331,20 @@ describe("navigation and search", () => {
         "/docs/components/label",
         "/docs/components/field",
         "/docs/components/input",
+        "/docs/components/input/group",
         "/docs/components/input/search",
-        "/docs/components/input/expanding",
         "/docs/components/input/email",
+        "/docs/components/input/url",
         "/docs/components/input/suggestions",
         "/docs/components/input/triggers",
-        "/docs/components/input/url",
+        "/docs/components/input/expanding",
+        "/docs/components/input/password",
         "/docs/components/input/telephone",
         "/docs/components/input/number",
         "/docs/components/input/scrub",
-        "/docs/components/input/password",
         "/docs/components/input/code",
         "/docs/components/input/date",
         "/docs/components/input/time",
-        "/docs/components/input/group",
         "/docs/components/input/tag-input",
         "/docs/components/textarea",
         "/docs/components/select",
@@ -468,7 +468,7 @@ describe("navigation and search", () => {
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
-        "/docs/components/input/search",
+        "/docs/components/input/group",
       );
       expect(getNeighbours(locale, "/docs/components/input/tag-input").next?.path).toBe(
         "/docs/components/textarea",
@@ -896,20 +896,20 @@ describe("sidebar names of the pages below another page", () => {
 
   test("Input lists its types without repeating the word input", () => {
     expect(labels("en", "/docs/components/input")).toEqual([
+      "Group",
       "Search",
-      "Expanding",
       "Email",
+      "URL",
       "Suggestions",
       "Triggers",
-      "URL",
+      "Expanding",
+      "Password",
       "Phone",
       "Number",
       "Scrub",
-      "Password",
       "Code",
       "Date",
       "Time",
-      "Group",
       "Tag",
     ]);
   });
