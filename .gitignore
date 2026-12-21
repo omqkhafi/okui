@@ -163,6 +163,10 @@ next-env.d.ts
 playwright-report
 test-results
 
+# Local one-off runners, not part of the suite
+/.axe-one.ts
+/playwright.local.config.ts
+
 # P02 install harness: generated host projects
 /tests/hosts/.work
 
