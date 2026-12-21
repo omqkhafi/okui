@@ -15,6 +15,16 @@
       "source": "./skills",
       "sourceType": "local"
     },
+    "perf-bench": {
+      "computedHash": "1fa7a59e70a8b55f3e503f01cd90dc9d2ac0c974838774ccecdd5436f066ded1",
+      "source": "./skills",
+      "sourceType": "local"
+    },
+    "perf-review": {
+      "computedHash": "434a1661b160c4e0145abd36b264fa265a29acb5b1bab74d1ac065185454c818",
+      "source": "./skills",
+      "sourceType": "local"
+    },
     "shadcn": {
       "commit": "b37b8de86abf8da35698ac8a0249118959330ed6",
       "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",

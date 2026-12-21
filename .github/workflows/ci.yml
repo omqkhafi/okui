@@ -50,8 +50,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Two commits of history: the size report compares with HEAD^1 (the base of a PR's merge commit).
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -59,6 +61,12 @@ jobs:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: bun run verify
+      # The size report of PERF.md, to the job summary. It reads the public/r that `verify` built and builds
+      # only the base's. Report only: neither a size nor a failure of the report fails the job.
+      - name: perf-report
+        continue-on-error: true
+        timeout-minutes: 5
+        run: bun run report:size --base HEAD^1
       # The site build is not part of `verify`; run it here so a broken app cannot merge.
       - run: bun run build
 

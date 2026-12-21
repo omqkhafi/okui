@@ -14,20 +14,20 @@ Components install into the user's project at `components/okui/<name>.tsx`, neve
 
 One Next.js app (App Router, run on Bun) that is both the docs site and the registry host. No monorepo.
 
-| Path                                           | Purpose                                                                                                                      |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                                                                       |
-| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                                                                     |
-| `icons/`                                       | The OKUI icon set: `source/` (one JSON per icon, the designer's), `GUIDELINES.md`, `reference/` (SVG build, golden).         |
-| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                                                                   |
-| `app/`                                         | The Next.js app (docs site + registry host).                                                                                 |
-| `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files.          |
-| `docs/`                                        | Design documents. Do not edit unless the step says so.                                                                       |
-| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                            |
-| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                                   |
-| `skills/`                                      | Our own agent skills (`okui`, `okui-component`, `okui-showcase`): the source, edited here, installed into the agent folders. |
-| `.agents/skills/`, `.claude/skills/`           | Installed skills, third-party and ours (CLI output, see "Agent skills"). Not edited.                                         |
-| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                                       |
+| Path                                           | Purpose                                                                                                                                                   |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registry.json`                                | Registry index (shadcn schema). Valid with zero items.                                                                                                    |
+| `registry/okui/{components,lib,hooks,styles}/` | Shipped source. Everything here is distributed to users.                                                                                                  |
+| `icons/`                                       | The OKUI icon set: `source/` (one JSON per icon, the designer's), `GUIDELINES.md`, `reference/` (SVG build, golden).                                      |
+| `public/r/`                                    | Built registry output. Generated, git-ignored (see below).                                                                                                |
+| `app/`                                         | The Next.js app (docs site + registry host).                                                                                                              |
+| `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files.                                       |
+| `docs/`                                        | Design documents. Do not edit unless the step says so.                                                                                                    |
+| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                                                         |
+| `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                                                                |
+| `skills/`                                      | Our own agent skills (`okui`, `okui-component`, `okui-showcase`, `perf-review`, `perf-bench`): the source, edited here, installed into the agent folders. |
+| `.agents/skills/`, `.claude/skills/`           | Installed skills, third-party and ours (CLI output, see "Agent skills"). Not edited.                                                                      |
+| `skills-lock.json`                             | Skills CLI lock file: source, commit and hash of each installed skill.                                                                                    |
 
 `public/r/` is git-ignored: it is derived from `registry.json` and `registry/`, so committing it would add generated diffs and stale-output risk to every PR. `bun run build` runs `registry:build` first, so every deploy and CI run produces it fresh.
 
@@ -49,6 +49,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job                                                      | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
 | `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job                                                          | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
 | `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                                                                              | humans                                                     |
+| `bun run report:size`    | Size report of `PERF.md` (run after `registry:build`; `--base <ref>` compares)                                                                                  | humans, a step of CI job `verify` (report only)            |
 | `bun run registry:sync`  | Copies the foundation CSS into `registry.json`, pins its dependencies to `package.json`, and writes every theme item and `theme-neutral.css` from the generator | humans, after editing a style or the generator             |
 | `bun run icons:sync`     | Writes `registry/okui/lib/icons/` from `icons/source` for the names in `scripts/icons-list.ts`                                                                  | humans, after using a new icon or changing a drawing       |
 | `bun run colors:sync`    | Writes `app/_lib/tailwind-colors.ts` from Tailwind's `theme.css`                                                                                                | humans, after a Tailwind upgrade                           |
@@ -123,6 +124,8 @@ Installed with the skills CLI (`bunx skills@latest add ...`) for Claude Code, Cu
 | `okui`           | `skills/okui`           | Using OKUI in a project: the `@okui` registry, `init` and presets, the looks, RTL, messages, icons, the docs and `llms.txt`. |
 | `okui-component` | `skills/okui-component` | Adding or changing a component in this repo: the order of steps and the traps, pointing here for each rule.                  |
 | `okui-showcase`  | `skills/okui-showcase`  | Redesigning or polishing a component's page and examples: the bar the Float Button page set.                                 |
+| `perf-review`    | `skills/perf-review`    | Reviewing a change for its size cost: dependencies, imports, registry chains, icons.                                         |
+| `perf-bench`     | `skills/perf-bench`     | Running the size report, reading it, and what a PR body says about it.                                                       |
 
 Our own skills live in `skills/`, which is the only place to edit them. After a change, install them again with the command in `skills/README.md`, and commit the copies and `skills-lock.json` with it. They add no rule to this file: they give the order of steps and the traps, and point here for each rule. Change a rule here, then check the skills still say the same.
 
@@ -225,7 +228,7 @@ The docs site lets a reader change the look at runtime, and the field variant an
 - Title: `type(scope): summary`. Types: feat, fix, perf, docs, test, chore, refactor, security. Squash merges.
 - Labels: one `type:` label matching the title, plus `area:` and optionally `needs:` labels.
 - One theme per PR. Docs and decision lines are part of the step.
-- Size and speed are measured and reported in the PR, never used as a failing gate.
+- Size and speed are measured and reported in the PR, never used as a failing gate. What is measured and the budgets are in `PERF.md`; OKUI runs no timing benchmarks until a real problem shows.
 - `.github/workflows/pr-metadata.yml` checks title and type label from the event payload only; it must never check out PR code.
 
 ## Claude Code Cloud
