@@ -39,6 +39,17 @@ describe("the active item of the header", () => {
   });
 });
 
+describe("the header mega menu", () => {
+  test("is a flat panel: no outer border, with fill separators between zones", () => {
+    expect(nav).not.toContain("[border-");
+    expect(nav).toContain("[&_[data-slot=navigation-menu-viewport]]:border-0");
+    expect(nav).toContain("bg-(--ok-fill-1)");
+    expect(nav).toContain("rounded-b-(--ok-radius-surface)");
+    expect(nav).toContain("bg-(--ok-fill-2)");
+    expect(nav).toContain('orientation === "vertical" ? "w-px self-stretch" : "h-px w-full"');
+  });
+});
+
 describe("the current page of the sidebar", () => {
   test("is a flat pill; soft has no edge and bare no box", () => {
     expect(css).toMatch(
