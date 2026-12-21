@@ -35,7 +35,7 @@ const rounded: IconData["families"]["rounded"] = {
     },
     { d: "M2.5 9L21.5 9", role: "in", sec: true },
     { d: "M2.5 13L21.5 13", role: "in", sec: true },
-    { d: "M2.5 17L21.5 17", role: "in", sec: true },
+    { d: "M2.646 17L21.356 17", role: "in", sec: true },
     { d: "M12 21.5L12 9", role: "in", sec: true },
   ],
 };

@@ -20,7 +20,7 @@
           "duo": true
         },
         {
-          "d": "M12 16L12 20",
+          "d": "M12 16L12 19.001",
           "role": "out",
           "sec": true,
           "fade": true
