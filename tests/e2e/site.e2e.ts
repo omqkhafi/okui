@@ -750,7 +750,15 @@ test.describe("header menu", () => {
     const panel = page.locator('[data-slot="navigation-menu-viewport"]');
     await expect(panel).toBeVisible();
     // One category at a time: the list is at the start, the links of the chosen one beside it.
-    for (const category of ["Actions", "Form controls", "AI", "Charts", "Effects"]) {
+    for (const category of [
+      "Actions",
+      "Forms & inputs",
+      "Pickers & media",
+      "Charts",
+      "AI chat",
+      "AI agents",
+      "Effects",
+    ]) {
       await expect(panel.getByRole("button", { name: new RegExp(`^${category}`) })).toBeVisible();
     }
     await expect(panel.getByRole("link", { name: "Line Chart" })).toHaveCount(0);

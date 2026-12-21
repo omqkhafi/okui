@@ -243,6 +243,7 @@ export const ICON_LIST: readonly string[] = [
   "timeline",
   "timer",
   "toolbox",
+  "transfer-horizontal",
   "translate",
   "trash",
   "undo",
