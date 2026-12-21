@@ -359,7 +359,7 @@ describe("registry item", () => {
     expect(item.dependencies!.length).toBeGreaterThan(0);
     for (const dependency of item.dependencies!)
       expect(dependency).toMatch(/^@?[^@]+@\d+\.\d+\.\d+(-[\w.]+)?$/);
-    expect(item.dependencies).toContain("@ui-sdk/react@0.1.0-beta.25");
+    expect(item.dependencies).toContain("@ui-sdk/react@0.1.0-beta.26");
   });
 });
 
