@@ -185,9 +185,6 @@
     --ok-surface-raised: var(--card);
     --ok-surface-float: var(--popover);
     --ok-surface-modal: var(--popover);
-    /* The hairline of an overlay or a modal. A shadow barely shows in the dark, so there the edge is
-       a faint line of the text color; in light the shadow is enough and the edge is clear. */
-    --ok-edge-overlay: transparent;
 
     --ok-disabled-opacity: 0.5;
     --ok-z-raised: 1;
@@ -335,7 +332,6 @@
        the cards it may cover, and what floats (a menu inside a dialog) a step more. */
     --ok-surface-modal: color-mix(in oklab, var(--popover), var(--popover-foreground) 3%);
     --ok-surface-float: color-mix(in oklab, var(--popover), var(--popover-foreground) 6%);
-    --ok-edge-overlay: color-mix(in oklab, var(--foreground) 12%, transparent);
   }
 
   [dir="ltr"] {
@@ -363,7 +359,6 @@
     --ok-dark: 0;
     --ok-surface-float: var(--popover);
     --ok-surface-modal: var(--popover);
-    --ok-edge-overlay: transparent;
   }
 
   /* Declared again wherever the colors can change, so a scope that wears its own theme (data-ok-scope)

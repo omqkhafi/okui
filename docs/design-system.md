@@ -107,7 +107,7 @@ From the lowest layer to the highest:
 | `--ok-surface-float`  | `--popover`; in dark, 6% off it | The overlay level: a menu, a popover, a toast |
 | `--ok-surface-modal`  | `--popover`; in dark, 3% off it | A dialog, a drawer                            |
 
-A higher level is a lighter surface: white in light, a step off the card's fill in dark, and an overlay one step more than a modal so a menu opened inside a dialog reads on it. `--ok-edge-overlay` is the hairline of an overlay and a modal: clear in light, 12% of the text color in dark. "Layers" below states the rules.
+A higher level is a lighter surface: white in light, a step off the card's fill in dark, and an overlay one step more than a modal so a menu opened inside a dialog reads on it. An overlay and a modal have no always-on edge: the fill and the shadow tell them. "Layers" below states the rules.
 
 ## Shadows
 
@@ -281,14 +281,14 @@ A filled radio dot or a check, at 3:1 or more against what is next to it. The ro
 <Field className="has-data-checked:bg-foreground has-data-checked:text-background" />
 ```
 
-### 7. Dark mode: higher is lighter, and an overlay has an edge
+### 7. Dark mode: higher is lighter
 
-A higher level is a lighter surface (`--ok-surface-modal`, then `--ok-surface-float`). Shadows stay but are weak in the dark, so an overlay and a modal also get a 1px hairline of `--ok-edge-overlay`, clear in light. There is no lit edge: a raised surface is told by its fill and one rung.
+A higher level is a lighter surface (`--ok-surface-modal`, then `--ok-surface-float`). An overlay and a modal are told by that fill and their shadow, with no always-on edge. There is no lit edge: a raised surface is told by its fill and one rung.
 
 ```tsx
-// Do: the one token.
-<div className="border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg">…</div>
-// Don't: a hand-mixed hairline.
+// Do: the fill and the shadow of the level.
+<div className="bg-(--ok-surface-float) shadow-lg ok-edge-contrast">…</div>
+// Don't: a hairline that is always on.
 <div className="border border-foreground/10 …">…</div>
 ```
 

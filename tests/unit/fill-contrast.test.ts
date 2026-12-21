@@ -105,11 +105,6 @@ test("in the dark a higher level is a lighter surface", () => {
   expect(light(s.float)).toBeGreaterThan(light(s.modal));
 });
 
-test("the overlay edge is clear in light and a faint line of the text color in dark", () => {
-  expect(root["--ok-edge-overlay"]).toBe("transparent");
-  expect(dark["--ok-edge-overlay"]).toBe("color-mix(in oklab, var(--foreground) 12%, transparent)");
-});
-
 test("fills step up", () => {
   const shares = FILLS.map((fill) => share(`--ok-fill-${fill}`));
   expect(shares).toEqual([...shares].sort((a, b) => a - b));

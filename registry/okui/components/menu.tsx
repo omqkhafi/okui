@@ -76,10 +76,10 @@ import { cn } from "@/lib/utils";
 //                      an icon and a gap in
 //   --ok-menu-bar-pad  the padding of a Menubar, and the space between its edge and a trigger
 //
-// The popup is the overlay level of the layer rules: the float surface under exactly `shadow-lg`, the
-// hairline of an overlay (`--ok-edge-overlay`, clear in light, a faint line of the text color in
-// dark) and the edge `ok-edge-contrast` gives back under more contrast. A row is lit by one step of
-// fill (`--ok-fill-2`) in every case, and a checked row says so by its mark and then by weight 500.
+// The popup is the overlay level of the layer rules: the float surface under exactly `shadow-lg`, no
+// always-on edge, and the edge `ok-edge-contrast` gives back under more contrast. A row is lit by one
+// step of fill (`--ok-fill-2`) in every case, and a checked row says so by its mark and then by weight
+// 500.
 // Class names are written out in full, since Tailwind finds classes by reading the source.
 type BarContextValue = { size: ControlSize };
 
@@ -112,7 +112,7 @@ const MENU_VARS =
 // swipe by and rows as tall as a finger. It sits on the popup layer, so a submenu, opened later, is
 // above its parent and a menu opened from a dialog is above the dialog.
 const POPUP = [
-  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-(--ok-menu-pad) whitespace-normal text-popover-foreground shadow-lg outline-none",
+  "group/popup ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 min-w-[max(var(--anchor-width),10rem)] max-w-[calc(100vw-1rem)] max-h-(--available-height) overflow-y-auto overscroll-contain rounded-(--ok-radius-surface) bg-(--ok-surface-float) p-(--ok-menu-pad) whitespace-normal text-popover-foreground shadow-lg outline-none",
   `${MENU_VARS} [--ok-popup-duration:var(--ok-dur-menu)]`,
   "data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-menu-pad),env(safe-area-inset-bottom))] data-[presentation=sheet]:[--ok-menu-pad:var(--ok-space-inset-xs)]",
   "data-[presentation=sheet]:before:mx-auto data-[presentation=sheet]:before:mb-1 data-[presentation=sheet]:before:block data-[presentation=sheet]:before:h-1 data-[presentation=sheet]:before:w-10 data-[presentation=sheet]:before:rounded-full data-[presentation=sheet]:before:bg-(--ok-fill-4)",
@@ -122,19 +122,19 @@ const POPUP = [
 // element there.
 const NO_CLIP = "overflow-visible data-[presentation=sheet]:overflow-y-auto";
 
-// The arrow is a square turned 45 degrees with the popup's surface and edge on the two sides that
-// show. UI SDK puts --arrow-offset on the popup: how far along the edge the trigger's center is. Its
-// own direction is pinned to ltr, so the logical offsets are the edge offsets whatever the page
-// direction is. The square is 0.625rem and the edge 1px, so the start is half the square and the
-// edge before the measured offset. A sheet has no trigger to point at, and a submenu points at
-// nothing, so neither has one.
+// The arrow is a square turned 45 degrees with the popup's surface. Under more contrast it takes an
+// edge on the two sides that show, so only its tip does. UI SDK puts --arrow-offset on the popup: how
+// far along the edge the trigger's center is. Its own direction is pinned to ltr, so the logical
+// offsets are the edge offsets whatever the page direction is. The square is 0.625rem, so the start
+// is half the square before the measured offset. A sheet has no trigger to point at, and a submenu
+// points at nothing, so neither has one.
 const ARROW = [
-  "pointer-events-none absolute size-2.5 rotate-45 border-(--ok-edge-overlay) bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.3125rem-1px)] [direction:ltr]",
+  "pointer-events-none absolute size-2.5 rotate-45 bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.3125rem)] [direction:ltr]",
   "group-data-[presentation=sheet]/popup:hidden group-data-nested/popup:hidden",
-  "group-data-[side=top]/popup:-bottom-1.5 group-data-[side=top]/popup:start-(--arrow-from) group-data-[side=top]/popup:border-e group-data-[side=top]/popup:border-b",
-  "group-data-[side=bottom]/popup:-top-1.5 group-data-[side=bottom]/popup:start-(--arrow-from) group-data-[side=bottom]/popup:border-s group-data-[side=bottom]/popup:border-t",
-  "group-data-[side=left]/popup:-end-1.5 group-data-[side=left]/popup:top-(--arrow-from) group-data-[side=left]/popup:border-e group-data-[side=left]/popup:border-t",
-  "group-data-[side=right]/popup:-start-1.5 group-data-[side=right]/popup:top-(--arrow-from) group-data-[side=right]/popup:border-s group-data-[side=right]/popup:border-b",
+  "group-data-[side=top]/popup:-bottom-1.5 group-data-[side=top]/popup:start-(--arrow-from) contrast-more:group-data-[side=top]/popup:border-e contrast-more:group-data-[side=top]/popup:border-b",
+  "group-data-[side=bottom]/popup:-top-1.5 group-data-[side=bottom]/popup:start-(--arrow-from) contrast-more:group-data-[side=bottom]/popup:border-s contrast-more:group-data-[side=bottom]/popup:border-t",
+  "group-data-[side=left]/popup:-end-1.5 group-data-[side=left]/popup:top-(--arrow-from) contrast-more:group-data-[side=left]/popup:border-e contrast-more:group-data-[side=left]/popup:border-t",
+  "group-data-[side=right]/popup:-start-1.5 group-data-[side=right]/popup:top-(--arrow-from) contrast-more:group-data-[side=right]/popup:border-s contrast-more:group-data-[side=right]/popup:border-b",
 ].join(" ");
 
 // Children of a part may be a function of its state. These add something before or after them
@@ -311,7 +311,7 @@ function Popup<Payload = unknown>({
   const wrapped = (state?: MenuContentState<Payload>) => (
     <>
       {arrow ? (
-        <div className="max-h-[calc(var(--available-height)-2*var(--ok-menu-pad)-2px)] overflow-y-auto overscroll-contain data-[presentation=sheet]:max-h-none">
+        <div className="max-h-[calc(var(--available-height)-2*var(--ok-menu-pad))] overflow-y-auto overscroll-contain data-[presentation=sheet]:max-h-none">
           {typeof body === "function" ? body(state as MenuContentState<Payload>) : body}
         </div>
       ) : typeof body === "function" ? (
@@ -746,7 +746,7 @@ const PanelContext = React.createContext(false);
 // panel sliding in or out stays inside. The enter and exit are the popup's (a scale and a fade) over
 // --ok-dur-menu, which is 1ms under reduced motion.
 const NAV_VIEWPORT = [
-  "group/viewport ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-popover-foreground shadow-lg outline-none",
+  "group/viewport ok-text ok-edge-contrast z-(--ok-z-popup) pointer-events-auto m-0 box-border h-(--viewport-height) w-(--viewport-width) max-w-[calc(100vw-1rem)] origin-(--transform-origin) overflow-hidden rounded-(--ok-radius-surface) bg-(--ok-surface-float) text-popover-foreground shadow-lg outline-none",
   "[--panel-height:var(--available-height)]",
   "transition-[width,height,inset,opacity,scale] duration-(--ok-dur-menu) ease-(--ok-ease-out) data-starting-style:scale-(--ok-popup-scale) data-starting-style:opacity-0 data-ending-style:scale-(--ok-popup-scale) data-ending-style:opacity-0",
 ].join(" ");

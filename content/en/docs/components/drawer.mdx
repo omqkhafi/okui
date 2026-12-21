@@ -100,7 +100,7 @@ A Drawer, its trigger and its content. The trigger is a Button, the title and th
 
 ## Surface {/* #surface */}
 
-The sheet is the modal level of the layer rules: `--ok-surface-modal` under exactly `shadow-xl`, with a dim over the page behind it. It has no edge in light. In dark it has the 1px hairline `--ok-edge-overlay` on the side that faces the page, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the overlay layer, `--ok-z-overlay`, so a [Popover](/docs/components/popover) or a tooltip opened from it sits above. Nothing inside it draws a shadow of its own, and a part set into it takes `rounded-inner`: the sheet sets `--ok-radius-outer` and `--ok-inset` (its padding). The top corners of a sheet from the bottom, and the bottom corners of one from the top, are `--ok-radius-surface-lg`. There is no `variant` to choose: a sheet on a page of its own color is the same sheet.
+The sheet is the modal level of the layer rules: `--ok-surface-modal` under exactly `shadow-xl`, with a dim over the page behind it. It has no always-on edge. Under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the overlay layer, `--ok-z-overlay`, so a [Popover](/docs/components/popover) or a tooltip opened from it sits above. Nothing inside it draws a shadow of its own, and a part set into it takes `rounded-inner`: the sheet sets `--ok-radius-outer` and `--ok-inset` (its padding). The top corners of a sheet from the bottom, and the bottom corners of one from the top, are `--ok-radius-surface-lg`. There is no `variant` to choose: a sheet on a page of its own color is the same sheet.
 
 ## Snap points {/* #snap-points */}
 
@@ -239,7 +239,7 @@ Under `prefers-reduced-motion: reduce` there is no slide: the sheet and the dim 
 - **Escape** closes it, and only the topmost drawer. The page behind is inert and hidden from assistive technology while it is modal.
 - **The handle** is a button with a name that controls the drawer. The arrow keys along the drawer's axis step through the snap points, Home and End go to the ends, and a screen reader on a phone adjusts it like a slider.
 - **A swipe is never the only way.** Every drawer closes with Escape, a Close part or the close button; give it one of them, since a sheet without a visible control is closed by pointer users with a swipe or a press outside.
-- The sheet is `text-popover-foreground` on the modal surface, the ink the cards use, in light and in dark. Its edge is the hairline in dark and `border-strong` under more contrast and in forced colors.
+- The sheet is `text-popover-foreground` on the modal surface, the ink the cards use, in light and in dark. It has no always-on edge; `border-strong` comes back under more contrast and in forced colors.
 
 ## RTL {/* #rtl */}
 
@@ -324,17 +324,16 @@ The trigger has `data-open` while its drawer is open from it, and `aria-expanded
 - **DrawerHandle** is a button that resizes the sheet: a press moves to the next larger snap point and wraps, the arrow keys along the axis step without wrapping, and Home and End go to the ends. `DrawerContent` adds one with `handle="button"`. **DrawerGrip** is a decorative bar for a sheet with one resting place.
 - **DrawerBackdrop** is the dim. **DrawerOutlet** is an element that follows the sheet as it opens. **DrawerShortcut** shows the keys of the trigger's `shortcut`. **createDrawerController** is the UI SDK's, re-exported.
 
-| Token                   | Default                        | What it is                                                                                                      |
-| ----------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `--ok-drawer-pad`       | `var(--ok-space-inset-lg)`     | The padding at the sides of the header, the body and the footer, and above and below the sheet.                 |
-| `--ok-drawer-gap`       | `var(--ok-space-stack-lg)`     | The space between the parts stacked in the sheet.                                                               |
-| `--ok-drawer-title-end` | `var(--ok-control-md)`         | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0.            |
-| `--ok-surface-modal`    | the popover color              | The surface. In dark it is a step lighter than a card.                                                          |
-| `--ok-edge-overlay`     | clear; 12% of the text in dark | The hairline of a modal.                                                                                        |
-| `--ok-z-overlay`        | `40`                           | The layer of the sheet and its dim.                                                                             |
-| `--drawer-progress`     | none                           | Set by the drawer on the content: how far open it is, from 0 to 1 at its largest snap point.                    |
-| `--drawer-stack`        | none                           | Set by the drawer on the content: how many sheets opened from inside it are open, for a parent to step back by. |
-| `--keyboard-inset`      | none                           | Set by the drawer: how many pixels the on-screen keyboard covers, so the sheet rises above it.                  |
+| Token                   | Default                    | What it is                                                                                                      |
+| ----------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `--ok-drawer-pad`       | `var(--ok-space-inset-lg)` | The padding at the sides of the header, the body and the footer, and above and below the sheet.                 |
+| `--ok-drawer-gap`       | `var(--ok-space-stack-lg)` | The space between the parts stacked in the sheet.                                                               |
+| `--ok-drawer-title-end` | `var(--ok-control-md)`     | The room the title leaves at its end for the close button. Set only while `showClose` is on; else 0.            |
+| `--ok-surface-modal`    | the popover color          | The surface. In dark it is a step lighter than a card.                                                          |
+| `--ok-z-overlay`        | `40`                       | The layer of the sheet and its dim.                                                                             |
+| `--drawer-progress`     | none                       | Set by the drawer on the content: how far open it is, from 0 to 1 at its largest snap point.                    |
+| `--drawer-stack`        | none                       | Set by the drawer on the content: how many sheets opened from inside it are open, for a parent to step back by. |
+| `--keyboard-inset`      | none                       | Set by the drawer: how many pixels the on-screen keyboard covers, so the sheet rises above it.                  |
 
 ## FAQ {/* #faq */}
 

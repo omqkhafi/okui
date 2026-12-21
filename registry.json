@@ -289,7 +289,6 @@
             "--ok-surface-raised": "var(--card)",
             "--ok-surface-float": "var(--popover)",
             "--ok-surface-modal": "var(--popover)",
-            "--ok-edge-overlay": "transparent",
             "--ok-disabled-opacity": "0.5",
             "--ok-z-raised": "1",
             "--ok-z-sticky": "10",
@@ -407,7 +406,6 @@
             "--ok-dark": "1",
             "--ok-surface-modal": "color-mix(in oklab, var(--popover), var(--popover-foreground) 3%)",
             "--ok-surface-float": "color-mix(in oklab, var(--popover), var(--popover-foreground) 6%)",
-            "--ok-edge-overlay": "color-mix(in oklab, var(--foreground) 12%, transparent)",
             "--ok-beam-strength": "0.7"
           },
           "[dir=\"ltr\"]": {
@@ -423,8 +421,7 @@
             "--ok-press-quiet": "color-mix(in oklab, currentColor 10%, transparent)",
             "--ok-dark": "0",
             "--ok-surface-float": "var(--popover)",
-            "--ok-surface-modal": "var(--popover)",
-            "--ok-edge-overlay": "transparent"
+            "--ok-surface-modal": "var(--popover)"
           },
           ":where(:root, .dark, .light, [data-ok-scope])": {
             "--ok-shadow-ink": "var(--shadow-ink, var(--ok-shadow-ink-fallback))",

@@ -98,10 +98,9 @@ const EmbeddedContext = React.createContext(false);
 //   --ok-command-mark    the color of the line under the field while it has the keyboard focus
 //
 // The box is the overlay level of the layer rules: the float surface under exactly `shadow-lg`, with
-// the hairline of an overlay (`--ok-edge-overlay`, clear in light, a faint line of the text color in
-// dark) and the edge `ok-edge-contrast` gives back under more contrast. In a CommandDialog the
-// dialog's panel is the surface, so the box has none of it, and a `bare` one, set into a popover or
-// a card, has none either. A row is lit by one step of fill (`--ok-fill-2`).
+// no always-on edge and the edge `ok-edge-contrast` gives back under more contrast. In a CommandDialog
+// the dialog's panel is the surface, so the box has none of it, and a `bare` one, set into a popover
+// or a card, has none either. A row is lit by one step of fill (`--ok-fill-2`).
 const SURFACE = [
   "group/command ok-text flex w-full min-w-0 flex-col overflow-hidden text-popover-foreground outline-transparent",
   "[--ok-command-pad:var(--ok-space-stack-xs)] [--ok-command-px:var(--ok-space-inset-xs)] [--ok-command-gap:var(--ok-space-stack-sm)] [--ok-command-inset:calc(var(--ok-command-px)+var(--ok-command-icon)+var(--ok-command-gap))] [--ok-command-gutter:calc(var(--ok-command-pad)+var(--ok-command-px))] [--ok-command-input:var(--ok-control-xl)] [--ok-command-list-height:18rem]",
@@ -111,7 +110,7 @@ const SURFACE = [
 
 // The two boxes: its own surface, or none (set into a surface of the page's, or the dialog's).
 const BOX = {
-  soft: "ok-edge-contrast border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  soft: "ok-edge-contrast bg-(--ok-surface-float) shadow-lg",
   bare: "bg-transparent",
 } as const;
 

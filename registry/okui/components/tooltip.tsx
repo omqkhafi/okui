@@ -41,28 +41,27 @@ import { cn } from "@/lib/utils";
 // Class names are written out in full: Tailwind finds classes by reading the source.
 //
 // A tooltip is the overlay level of the layer rules: the float surface (`--ok-surface-float`) under
-// exactly `shadow-lg`, with the hairline of an overlay (`--ok-edge-overlay`, clear in light, a faint
-// line of the text color in dark) and the edge `ok-edge-contrast` gives back under more contrast and
-// in forced colors. It sits on the popup layer, above a dialog.
+// exactly `shadow-lg`, with no always-on edge and the edge `ok-edge-contrast` gives back under more
+// contrast and in forced colors. It sits on the popup layer, above a dialog.
 // Its padding is two inset tokens: `--ok-space-inset-sm` at the sides and `--ok-space-inset-xs`
 // above and below, around text at the `xs` step.
 const BODY = [
   "ok-popup ok-text ok-edge-contrast z-(--ok-z-popup) m-0 w-fit max-w-xs overflow-visible",
-  "rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) text-xs text-balance text-popover-foreground shadow-lg",
+  "rounded-(--ok-radius-surface) bg-(--ok-surface-float) text-xs text-balance text-popover-foreground shadow-lg",
   "px-(--ok-space-inset-sm) py-(--ok-space-inset-xs)",
 ].join(" ");
 
-// The arrow is a square turned 45 degrees with the body's surface and edge on the two sides that
-// show, so only its tip does. UI SDK puts --arrow-offset on the content: how far along the edge the
-// trigger's center is. The arrow's own direction is pinned to ltr, so its logical offsets are the edge
-// offsets whatever the page direction is. The measured offset is the middle of the arrow, so the
-// square starts half its size before it, and the body's 1px edge is taken off the start as well.
+// The arrow is a square turned 45 degrees with the body's surface. Under more contrast it takes an
+// edge on the two sides that show, so only its tip does. UI SDK puts --arrow-offset on the content:
+// how far along the edge the trigger's center is. The arrow's own direction is pinned to ltr, so its
+// logical offsets are the edge offsets whatever the page direction is. The measured offset is the
+// middle of the arrow, so the square starts half its size before it.
 const ARROW = [
-  "pointer-events-none absolute size-2 rotate-45 rounded-[1px] border-(--ok-edge-overlay) bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.25rem-1px)] [direction:ltr]",
-  "data-[side=top]:-bottom-1.25 data-[side=top]:start-(--arrow-from) data-[side=top]:border-e data-[side=top]:border-b",
-  "data-[side=bottom]:-top-1.25 data-[side=bottom]:start-(--arrow-from) data-[side=bottom]:border-s data-[side=bottom]:border-t",
-  "data-[side=left]:-end-1.25 data-[side=left]:top-(--arrow-from) data-[side=left]:border-e data-[side=left]:border-t",
-  "data-[side=right]:-start-1.25 data-[side=right]:top-(--arrow-from) data-[side=right]:border-s data-[side=right]:border-b",
+  "pointer-events-none absolute size-2 rotate-45 rounded-[1px] bg-(--ok-surface-float) contrast-more:border-(--border-strong) [--arrow-from:calc(var(--arrow-offset)-0.25rem)] [direction:ltr]",
+  "data-[side=top]:-bottom-1.25 data-[side=top]:start-(--arrow-from) contrast-more:data-[side=top]:border-e contrast-more:data-[side=top]:border-b",
+  "data-[side=bottom]:-top-1.25 data-[side=bottom]:start-(--arrow-from) contrast-more:data-[side=bottom]:border-s contrast-more:data-[side=bottom]:border-t",
+  "data-[side=left]:-end-1.25 data-[side=left]:top-(--arrow-from) contrast-more:data-[side=left]:border-e contrast-more:data-[side=left]:border-t",
+  "data-[side=right]:-start-1.25 data-[side=right]:top-(--arrow-from) contrast-more:data-[side=right]:border-s contrast-more:data-[side=right]:border-b",
 ].join(" ");
 
 // D51: the pointer rests 200 ms before a tooltip opens (UI SDK's own default is 600), keyboard focus

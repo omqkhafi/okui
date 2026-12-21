@@ -191,11 +191,10 @@ const TRIGGER = [
   CONTROL_FOCUS,
 ].join(" ");
 
-// The list is the overlay level: the float surface, the larger shadow and the hairline of an overlay
-// (clear in light, a faint edge in dark), and a real edge under more contrast. What is set into it
-// rounds by what is left of its corner (layer rule 8).
+// The list is the overlay level: the float surface, the larger shadow, no always-on edge, and a real
+// edge under more contrast. What is set into it rounds by what is left of its corner (layer rule 8).
 const LIST =
-  "ok-popup ok-text ok-edge-contrast pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-64 flex-col overflow-hidden rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(--ok-surface-float) p-0 text-popover-foreground shadow-lg whitespace-normal";
+  "ok-popup ok-text ok-edge-contrast pointer-events-auto m-0 flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-64 flex-col overflow-hidden rounded-(--ok-radius-surface) bg-(--ok-surface-float) p-0 text-popover-foreground shadow-lg whitespace-normal";
 
 // The search row of the list is a control of its own size, and sits on the list with a divider.
 const SEARCH_ROW = [

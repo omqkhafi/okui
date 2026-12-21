@@ -87,7 +87,7 @@ describe("Popover on the server (the real UI SDK)", () => {
     expect(content(kept)).toContain('hidden=""');
   });
 
-  test("the panel is the overlay level: the float surface, exactly shadow-lg, the overlay hairline and the contrast edge", () => {
+  test("the panel is the overlay level: the float surface, exactly shadow-lg and the contrast edge", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "ok-popup",
@@ -96,8 +96,6 @@ describe("Popover on the server (the real UI SDK)", () => {
       "w-72",
       "bg-(--ok-surface-float)",
       "text-popover-foreground",
-      "border",
-      "border-(--ok-edge-overlay)",
       "shadow-lg",
       "rounded-(--ok-radius-surface)",
       "max-h-(--available-height)",
@@ -107,9 +105,10 @@ describe("Popover on the server (the real UI SDK)", () => {
     ]) {
       expect(classes).toContain(name);
     }
-    // One flat surface: no look, no depth, no other shadow and no lit edge.
+    // One flat surface: no look, no depth, no always-on edge, no other shadow and no lit edge.
     expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-lg"]);
     expect(classes.some((name) => /lit/.test(name))).toBe(false);
+    expect(classes).not.toContain("border");
   });
 
   test("it sits on the popup layer by token, above a dialog, never by a number", () => {
@@ -218,14 +217,14 @@ describe("Popover on the server (the real UI SDK)", () => {
         ),
       )![0],
     );
-    expect(classes).toContain("data-[side=bottom]:border-t");
-    expect(classes).toContain("data-[side=bottom]:border-s");
-    expect(classes).toContain("data-[side=top]:border-b");
-    expect(classes).toContain("data-[side=top]:border-e");
+    expect(classes).toContain("contrast-more:data-[side=bottom]:border-t");
+    expect(classes).toContain("contrast-more:data-[side=bottom]:border-s");
+    expect(classes).toContain("contrast-more:data-[side=top]:border-b");
+    expect(classes).toContain("contrast-more:data-[side=top]:border-e");
     expect(classes).toContain("group-data-[presentation=sheet]/popup:hidden");
-    // The surface and the edge of the body: the same tokens, the contrast edge included.
+    // The surface of the body, with an edge only under more contrast.
     expect(classes).toContain("bg-(--ok-surface-float)");
-    expect(classes).toContain("border-(--ok-edge-overlay)");
+    expect(classes).not.toContain("border-(--ok-edge-overlay)");
     expect(classes).toContain("contrast-more:border-(--border-strong)");
   });
 

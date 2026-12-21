@@ -117,7 +117,7 @@ const PARTS = "flex min-w-0 items-center";
 // is entering or leaving. A field wider than the calendar is clamped, so no inset is negative.
 const POPUP = [
   "group/popup ok-popup ok-text z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto whitespace-normal text-popover-foreground",
-  "data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:border data-[presentation=sheet]:border-(--ok-edge-overlay) data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg",
+  "data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg",
   "[--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px]",
   "data-[presentation=popover]:overflow-visible",
   "data-ending-style:opacity-0",
@@ -132,12 +132,12 @@ const POPUP = [
 const MORPH =
   "duration-(--ok-dur-modal) ease-(--ok-ease-out) group-data-[ending-style]/popup:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]";
 
-// The surface: the edge, the fill and the shadow of the popup, from the field's rectangle to the
-// popup's. It is drawn under the panel and never takes a press.
+// The surface: the fill and the shadow of the popup, from the field's rectangle to the popup's. It
+// is drawn under the panel and never takes a press.
 const SKIN = [
-  "ok-edge-contrast pointer-events-none absolute z-0 rounded-(--m-r) border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  "ok-edge-contrast pointer-events-none absolute z-0 rounded-(--m-r) bg-(--ok-surface-float) shadow-lg",
   "[inset-block-start:var(--m-bs)] [inset-block-end:var(--m-be)] [inset-inline-start:var(--m-is)] [inset-inline-end:var(--m-ie)]",
-  "transition-[inset-block-start,inset-block-end,inset-inline-start,inset-inline-end,border-radius,box-shadow,border-color]",
+  "transition-[inset-block-start,inset-block-end,inset-inline-start,inset-inline-end,border-radius,box-shadow]",
   "group-data-[presentation=sheet]/popup:hidden",
   "group-data-[starting-style]/popup:shadow-none group-data-[ending-style]/popup:shadow-none",
   MORPH,

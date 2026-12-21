@@ -257,7 +257,7 @@ describe("Select open list", () => {
     for (const html of [soft, bare]) {
       expect(html).toContain("bg-(--ok-surface-float)");
       expect(html).toContain("shadow-lg");
-      expect(html).toContain("border-(--ok-edge-overlay)");
+      expect(html).not.toContain("border-(--ok-edge-overlay)");
       expect(html).toContain("ok-edge-contrast");
       expect(html).toContain("z-(--ok-z-popup)");
     }

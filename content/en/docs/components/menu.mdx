@@ -173,7 +173,7 @@ Return a promise from `onAction` or an item's `onSelect` and the item is pending
 
 ## Sizes {/* #sizes */}
 
-A row is a step of the row ladder: `sm` is 28px, `default` 32px and `lg` 36px, each with the text and the icon of its size. Set `size` on the Menu and its submenus follow. The popup is the overlay level, the same as a popover: the float fill under one large shadow, with a light edge in dark mode. The row that is highlighted takes one step of fill, whatever it is, and a checked row is told by its check or dot first and a heavier weight second.
+A row is a step of the row ladder: `sm` is 28px, `default` 32px and `lg` 36px, each with the text and the icon of its size. Set `size` on the Menu and its submenus follow. The popup is the overlay level, the same as a popover: the float fill under one large shadow, with no always-on edge. The row that is highlighted takes one step of fill, whatever it is, and a checked row is told by its check or dot first and a heavier weight second.
 
 <ComponentPreview name="menu/sizes" />
 
@@ -391,7 +391,7 @@ Under `prefers-reduced-motion: reduce` there is no scale and no slide. The fade 
 - **Pending** items are `aria-busy` and `aria-disabled`, with a spoken message after a second.
 - An icon-only trigger needs an `aria-label`, and so does an icon-only item.
 - A NavigationMenu is a `<nav>` landmark with buttons that disclose lists of links, not a `menu` role; see [its keys](#nav-motion).
-- The popup is `text-popover-foreground` on the float surface, with a light edge in dark mode and the strong border color under more contrast. A highlighted row is told by one step of fill, and a checked row by its check or dot before its weight.
+- The popup is `text-popover-foreground` on the float surface, with no always-on edge and the strong border color under more contrast. A highlighted row is told by one step of fill, and a checked row by its check or dot before its weight.
 
 ## RTL {/* #rtl */}
 

@@ -147,15 +147,15 @@ const BARE_HEAD = "[&:is([data-starting-style],[data-ending-style])]:[--ok-morph
 const MORPH =
   "duration-(--ok-dur-modal) ease-(--ok-ease-out) group-data-[ending-style]/popup:duration-[calc(var(--ok-dur-modal)*var(--ok-popup-exit-ratio))]";
 
-// The surface: the fill, the hairline and the shadow of an overlay, from the trigger's rectangle to
-// the popup's. It is drawn under the panel and never takes a press. It has no edge and no shadow
-// while it is the size of the trigger, which has neither.
+// The surface: the fill and the shadow of an overlay, from the trigger's rectangle to the popup's.
+// It is drawn under the panel and never takes a press. It has no shadow while it is the size of the
+// trigger, which has none.
 const SKIN = [
-  "ok-edge-contrast pointer-events-none absolute z-0 rounded-(--ok-morph-select-r) border border-(--ok-edge-overlay) bg-(--ok-surface-float) shadow-lg",
+  "ok-edge-contrast pointer-events-none absolute z-0 rounded-(--ok-morph-select-r) bg-(--ok-surface-float) shadow-lg",
   "inset-bs-(--ok-morph-select-bs) inset-be-(--ok-morph-select-be) inset-s-(--ok-morph-select-is) inset-e-(--ok-morph-select-ie)",
-  "transition-[inset-block-start,inset-block-end,inset-inline-start,inset-inline-end,border-radius,box-shadow,border-color]",
+  "transition-[inset-block-start,inset-block-end,inset-inline-start,inset-inline-end,border-radius,box-shadow]",
   "group-data-[presentation=sheet]/popup:hidden",
-  "group-data-[starting-style]/popup:border-transparent group-data-[starting-style]/popup:shadow-none group-data-[ending-style]/popup:border-transparent group-data-[ending-style]/popup:shadow-none",
+  "group-data-[starting-style]/popup:shadow-none group-data-[ending-style]/popup:shadow-none",
   MORPH,
 ].join(" ");
 

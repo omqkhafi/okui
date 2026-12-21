@@ -92,12 +92,10 @@ describe("Dialog on the server (the real UI SDK)", () => {
     expect(content(kept)).toContain('hidden=""');
   });
 
-  test("the panel is the modal level: the modal surface, exactly shadow-xl, the overlay hairline and the contrast edge", () => {
+  test("the panel is the modal level: the modal surface, exactly shadow-xl and the contrast edge", () => {
     const classes = classesOf(content(server(basic)));
     for (const name of [
       "ok-text",
-      "border",
-      "border-(--ok-edge-overlay)",
       "ok-edge-contrast",
       "bg-(--ok-surface-modal)",
       "text-popover-foreground",
@@ -110,6 +108,7 @@ describe("Dialog on the server (the real UI SDK)", () => {
     }
     // One flat surface: no look, no depth, no other shadow, no edge of its own and no lit edge.
     expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-xl"]);
+    expect(classes).not.toContain("border");
     expect(classes.some((name) => /lit|bg-popover$|--ok-edge\)/.test(name))).toBe(false);
   });
 

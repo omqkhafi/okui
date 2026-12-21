@@ -887,9 +887,9 @@ function seriesDash(index: number): string | undefined {
 // Everything a chart floats above its plot (the tooltip card, a callout, a marker's note) wears one
 // flat surface, the one of the library's Popover and Menu: the overlay fill (`--ok-surface-float`,
 // the lightest layer, white in light and a step off the card's fill in dark), `shadow-lg` and the
-// corner of the theme's surfaces. Its edge is `--ok-edge-overlay` (clear in light, a hairline of the
-// text color in dark, where a shadow is weak), and `ok-edge-contrast` makes it a strong one under more
-// contrast and in forced colors. Colors are tokens only, so mode, accent and Preview settings reach it.
+// corner of the theme's surfaces. It has no always-on edge, and `ok-edge-contrast` makes a strong one
+// under more contrast and in forced colors. Colors are tokens only, so mode, accent and Preview
+// settings reach it.
 // Written out in full here, once: Tailwind reads the source.
 // The card takes the width of its text up to `--ok-chart-tooltip-max` (24rem, and never past the
 // viewport), then the text goes to the next line: it never overflows or is clipped, in either
@@ -897,7 +897,7 @@ function seriesDash(index: number): string | undefined {
 // narrowest. A part that must not break (a value) is `CHART_FLOAT_VALUE`; a part that may (a label, a
 // title, a description) is `CHART_FLOAT_TEXT`.
 const CHART_FLOAT =
-  "ok-text ok-edge-contrast max-w-(--ok-chart-tooltip-max) shrink-0 rounded-(--ok-radius-surface) border border-(--ok-edge-overlay) bg-(color:--chart-tooltip-background,var(--ok-surface-float)) text-(color:--chart-tooltip-foreground,var(--popover-foreground)) shadow-lg break-words whitespace-normal";
+  "ok-text ok-edge-contrast max-w-(--ok-chart-tooltip-max) shrink-0 rounded-(--ok-radius-surface) bg-(color:--chart-tooltip-background,var(--ok-surface-float)) text-(color:--chart-tooltip-foreground,var(--popover-foreground)) shadow-lg break-words whitespace-normal";
 const CHART_FLOAT_TEXT = "min-w-0 text-pretty wrap-anywhere";
 const CHART_FLOAT_VALUE = "shrink-0 whitespace-nowrap";
 // The parts of the card every chart's default tooltip is made of: the body (its padding, the gap between

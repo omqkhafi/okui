@@ -174,10 +174,9 @@ const SIZES: Record<Size, string> = {
 };
 
 // The panel. It is the modal level of the layer rules: the modal surface (`--ok-surface-modal`) under
-// exactly `shadow-xl`, with the hairline of a modal (`--ok-edge-overlay`, clear in light, a faint line
-// of the text color in dark) and the edge `ok-edge-contrast` gives back under more contrast and in
-// forced colors. Nothing inside it casts a shadow. It sits on the overlay layer, below a popover or a
-// tooltip opened from it. `flex` is set only while the panel is shown: a `display` of its own would
+// exactly `shadow-xl`, with no always-on edge and the edge `ok-edge-contrast` gives back under more
+// contrast and in forced colors. Nothing inside it casts a shadow. It sits on the overlay layer, below
+// a popover or a tooltip opened from it. `flex` is set only while the panel is shown: a `display` of its own would
 // replace the browser's `display: none` for a closed one. A dialog is centered: its edges and its
 // margin are explicit, because UI SDK takes the browser's popover placement away, its width is what
 // is left between the edges up to the size's maximum (auto margins center it), and its height is its
@@ -193,7 +192,7 @@ const SIZES: Record<Size, string> = {
 //   --ok-dialog-title-end  the room the title leaves at its end for the close button. Set only while
 //                      the close button is there; the title reads it with 0 as its fallback.
 const PANEL = [
-  "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col gap-(--ok-dialog-gap) overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) border border-(--ok-edge-overlay) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none",
+  "group/dialog ok-text ok-edge-contrast z-(--ok-z-overlay) pointer-events-auto flex-col gap-(--ok-dialog-gap) overflow-y-auto [&:is(:popover-open,:not([popover],[hidden]))]:flex rounded-(--ok-radius-surface-lg) bg-(--ok-surface-modal) p-(--ok-dialog-pad) text-sm whitespace-normal text-popover-foreground shadow-xl outline-none",
   "[--ok-dialog-pad:var(--ok-space-inset-lg)] [--ok-dialog-gap:var(--ok-space-stack-lg)] [--ok-radius-outer:var(--ok-radius-surface-lg)] [--ok-inset:var(--ok-dialog-pad)]",
   "not-data-[presentation=sheet]:inset-(--ok-space-inset-md) not-data-[presentation=sheet]:m-auto not-data-[presentation=sheet]:h-fit not-data-[presentation=sheet]:w-auto not-data-[presentation=sheet]:max-h-[calc(100dvh-var(--ok-space-inset-md)*2)]",
   "data-[presentation=sheet]:m-0 data-[presentation=sheet]:max-h-(--available-height) data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[max(var(--ok-dialog-pad),env(safe-area-inset-bottom))]",

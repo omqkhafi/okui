@@ -61,7 +61,7 @@ A `Toaster` and a button that calls the toaster. The toast has the title and the
 
 ## Surface {/* #surface */}
 
-A toast is the overlay level of the layer rules: `--ok-surface-float` under exactly `shadow-lg`, white in light and a step lighter than a card in dark. It has no edge in light. In dark it has a 1px hairline, `--ok-edge-overlay`, and under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the toast layer, `--ok-z-toast`, above every other layer, and each toast in a stack is one step under the one in front of it. Nothing inside it draws a shadow of its own. The toast sets `--ok-radius-outer` and `--ok-inset`, so a part you set into it in a layout of your own takes `rounded-inner`. There is no `look` to choose.
+A toast is the overlay level of the layer rules: `--ok-surface-float` under exactly `shadow-lg`, white in light and a step lighter than a card in dark. It has no always-on edge. Under more contrast and in forced colors a `border-strong` edge comes back (`ok-edge-contrast`). It is on the toast layer, `--ok-z-toast`, above every other layer, and each toast in a stack is one step under the one in front of it. Nothing inside it draws a shadow of its own. The toast sets `--ok-radius-outer` and `--ok-inset`, so a part you set into it in a layout of your own takes `rounded-inner`. There is no `look` to choose.
 
 Its padding is `--ok-space-inset-sm` and the space between the icon, the words and the buttons is `--ok-space-stack-md`. The text is the `sm` step of the type scale, with the taller Arabic line height. The action and the close button are Buttons on the control ladder at `sm`, so they are 28px high, and the whole row is centered: the icon, the words and the buttons share one middle line.
 
@@ -268,22 +268,21 @@ The region has `data-side`, `data-align`, `data-variant`, `data-expanded` while 
 - **ToastClose** closes the toast. With no children it is a ghost icon Button named from the page's language, and with children it is a quiet text Button, both `sm` on the control ladder. `action` runs first, and a Promise from it keeps the toast open.
 - **useToaster** makes a toaster for one component, and closes its toasts when the component goes away.
 
-| Token                 | Default                        | What it is                                                                         |
-| --------------------- | ------------------------------ | ---------------------------------------------------------------------------------- |
-| `--ok-toast-peek`     | `var(--ok-space-stack-md)`     | How much of each older toast shows behind the newest, and the gap when open.       |
-| `--ok-toast-pad`      | `var(--ok-space-inset-sm)`     | The space between a toast's edge and what is in it (`rounded-inner`).              |
-| `--ok-toast-gap`      | `var(--ok-space-stack-md)`     | The space between the icon, the words and the buttons.                             |
-| `--ok-toast-icon`     | `var(--ok-control-2xl-icon)`   | The box of the type's icon.                                                        |
-| `--ok-toast-width`    | `min(24rem, 100vw - 2rem)`     | How wide the region is: one toast, or the page less 2rem where that is less.       |
-| `--ok-toast-slide`    | `100%`                         | How far the newest toast slides in from its edge and out again, of its own height. |
-| `--ok-toast-swipe`    | `120%`                         | How far a swiped toast goes on, of its own size.                                   |
-| `--ok-surface-float`  | the popover color              | The surface. In dark it is a step lighter than a card.                             |
-| `--ok-edge-overlay`   | clear; 12% of the text in dark | The hairline of an overlay.                                                        |
-| `--ok-z-toast`        | `60`                           | The layer. Each toast in a stack is one step under the one in front.               |
-| `--ok-fill-1`, `-2`   | washes of the text color       | The tint of `variant="tinted"` and the step back of a toast behind the newest.     |
-| `--ok-dur-modal`      | `300ms`                        | How long the stack takes to move, grow and shrink.                                 |
-| `--ok-popup-fade`     | `100ms`                        | The fade under reduced motion, which has no duration token of its own to use.      |
-| `--ok-radius-surface` | the theme's                    | The radius of the toast.                                                           |
+| Token                 | Default                      | What it is                                                                         |
+| --------------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| `--ok-toast-peek`     | `var(--ok-space-stack-md)`   | How much of each older toast shows behind the newest, and the gap when open.       |
+| `--ok-toast-pad`      | `var(--ok-space-inset-sm)`   | The space between a toast's edge and what is in it (`rounded-inner`).              |
+| `--ok-toast-gap`      | `var(--ok-space-stack-md)`   | The space between the icon, the words and the buttons.                             |
+| `--ok-toast-icon`     | `var(--ok-control-2xl-icon)` | The box of the type's icon.                                                        |
+| `--ok-toast-width`    | `min(24rem, 100vw - 2rem)`   | How wide the region is: one toast, or the page less 2rem where that is less.       |
+| `--ok-toast-slide`    | `100%`                       | How far the newest toast slides in from its edge and out again, of its own height. |
+| `--ok-toast-swipe`    | `120%`                       | How far a swiped toast goes on, of its own size.                                   |
+| `--ok-surface-float`  | the popover color            | The surface. In dark it is a step lighter than a card.                             |
+| `--ok-z-toast`        | `60`                         | The layer. Each toast in a stack is one step under the one in front.               |
+| `--ok-fill-1`, `-2`   | washes of the text color     | The tint of `variant="tinted"` and the step back of a toast behind the newest.     |
+| `--ok-dur-modal`      | `300ms`                      | How long the stack takes to move, grow and shrink.                                 |
+| `--ok-popup-fade`     | `100ms`                      | The fade under reduced motion, which has no duration token of its own to use.      |
+| `--ok-radius-surface` | the theme's                  | The radius of the toast.                                                           |
 
 ## FAQ {/* #faq */}
 

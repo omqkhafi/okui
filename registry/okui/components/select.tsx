@@ -1115,13 +1115,13 @@ function SelectScrollDownArrow({
   );
 }
 
-/** An arrow on the edge of the popup that points at the field, on the overlay's surface and edge. */
+/** An arrow on the edge of the popup that points at the field, on the overlay's surface. */
 function SelectArrow({ className, ...props }: React.ComponentProps<typeof SelectArrowPrimitive>) {
   const P = partsOf(useSelectState().combobox);
   return (
     <P.Arrow
       className={cn(
-        "size-2 rotate-45 border border-(--ok-edge-overlay) bg-(--ok-surface-float)",
+        "size-2 rotate-45 bg-(--ok-surface-float) contrast-more:border contrast-more:border-(--border-strong)",
         className,
       )}
       {...props}

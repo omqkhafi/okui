@@ -90,7 +90,7 @@ Put related items in a `SelectGroup` and name it with a `SelectGroupLabel`, whic
 
 ## Looks {/* #variants */}
 
-`variant` is `soft` (the default) or `bare`. `soft` is a fill and no edge, like a soft Input: a step of the text color at rest, one more under the pointer, with the focus mark on the keyboard. `bare` has no box at all, for a container that draws its own: inside a Card, put the field on `bare` and let the card be the surface. An invalid field turns its fill red in `soft` and its text in `bare`. `focusRing` adds the soft halo around the field while it has the keyboard focus, and `focusLine` gives a bare field a line under its text; both are off by default, as on every field. A combobox takes the same looks, and the Calendar's month and year selects follow the field look like any other select. The open list is the same overlay whatever the look of the field: the float surface, `shadow-lg` and, in dark mode, the hairline of an overlay.
+`variant` is `soft` (the default) or `bare`. `soft` is a fill and no edge, like a soft Input: a step of the text color at rest, one more under the pointer, with the focus mark on the keyboard. `bare` has no box at all, for a container that draws its own: inside a Card, put the field on `bare` and let the card be the surface. An invalid field turns its fill red in `soft` and its text in `bare`. `focusRing` adds the soft halo around the field while it has the keyboard focus, and `focusLine` gives a bare field a line under its text; both are off by default, as on every field. A combobox takes the same looks, and the Calendar's month and year selects follow the field look like any other select. The open list is the same overlay whatever the look of the field: the float surface and `shadow-lg`, with no always-on edge.
 
 <ComponentPreview name="select/variants" />
 
@@ -338,7 +338,7 @@ Give it a `name` and its value is submitted with the form. `required` blocks the
 
 ### Looks {/* #morph-looks */}
 
-The two looks every field has: `soft`, with a fill and no edge, and `bare`, with no box, where the text slides in as the surface opens. The surface that grows is the same overlay, the float surface with `shadow-lg` and, in dark mode, the hairline of an overlay, whichever look the trigger has. The focus halo is off unless `focusRing` asks for it, and a bare trigger can show a line under its text with `focusLine`.
+The two looks every field has: `soft`, with a fill and no edge, and `bare`, with no box, where the text slides in as the surface opens. The surface that grows is the same overlay, the float surface with `shadow-lg` and no always-on edge, whichever look the trigger has. The focus halo is off unless `focusRing` asks for it, and a bare trigger can show a line under its text with `focusLine`.
 
 <ComponentPreview name="morph-select/looks" />
 

@@ -90,9 +90,9 @@ describe("Drawer on the server (the real UI SDK)", () => {
     expect(without).not.toContain('data-slot="drawer-backdrop"');
   });
 
-  test("the sheet is the modal level: the modal surface, exactly shadow-xl, the overlay hairline and the contrast edge", () => {
+  test("the sheet is the modal level: the modal surface, exactly shadow-xl and the contrast edge", () => {
     const classes = classesOf(content(server(basic)));
-    // One flat surface: no variant, no depth, no other shadow and no lit edge.
+    // One flat surface: no variant, no depth, no always-on edge, no other shadow and no lit edge.
     expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-xl"]);
     expect(classes.some((name) => /lit/.test(name))).toBe(false);
     for (const name of [
@@ -100,7 +100,6 @@ describe("Drawer on the server (the real UI SDK)", () => {
       "ok-edge-contrast",
       "bg-(--ok-surface-modal)",
       "z-(--ok-z-overlay)",
-      "border-(--ok-edge-overlay)",
       "text-popover-foreground",
       "shadow-xl",
       "gap-(--ok-drawer-gap)",
@@ -109,22 +108,10 @@ describe("Drawer on the server (the real UI SDK)", () => {
       "[--ok-inset:var(--ok-drawer-pad)]",
       "data-[side=bottom]:rounded-t-(--ok-radius-surface-lg)",
       "data-[side=top]:rounded-b-(--ok-radius-surface-lg)",
-      "data-[side=bottom]:border-t",
     ]) {
       expect(classes).toContain(name);
     }
-  });
-
-  test("the edge that faces the page follows the direction, for a sheet from a physical side", () => {
-    const classes = classesOf(content(server(basic)));
-    for (const name of [
-      "data-[side=left]:ltr:border-e",
-      "data-[side=left]:rtl:border-s",
-      "data-[side=right]:ltr:border-s",
-      "data-[side=right]:rtl:border-e",
-    ]) {
-      expect(classes).toContain(name);
-    }
+    expect(classes.some((name) => name.includes("border"))).toBe(false);
   });
 
   test("size is data on the content and classes on it, and there is no variant", () => {

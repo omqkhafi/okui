@@ -1220,7 +1220,7 @@ test.describe("layers", () => {
 });
 
 // The popup surfaces, on `/lab/geometry/popups`. The overlay level (a popover and a tooltip) is the
-// float surface under exactly `shadow-lg`, with the overlay edge in dark and `--ok-z-popup` as its layer.
+// float surface under exactly `shadow-lg`, with no always-on edge and `--ok-z-popup` as its layer.
 // The modal level (a dialog and a drawer) is the modal surface under exactly `shadow-xl` on
 // `--ok-z-overlay`. Nothing inside any of them casts a shadow, the main action of a footer is last in
 // reading order, and a popover or a tooltip opened from the dialog sits above it.
@@ -1464,7 +1464,7 @@ test.describe("the popup surfaces", () => {
 });
 
 // The toasts, on `/lab/geometry/toasts`. A toast is the overlay level: the float surface under exactly
-// `shadow-lg`, with the overlay hairline (`--ok-edge-overlay`, a visible one only in dark) and no shadow
+// `shadow-lg`, with no always-on edge and no shadow
 // inside it. Each toast in a stack is on the toast layer less its place (`--ok-z-toast` - index), and one
 // behind the newest steps back by a fill, so it is not the front's fill. The row is centered: the icon,
 // the words and the buttons share the middle of the toast, a button is `--ok-control-sm` high, and the
@@ -1489,7 +1489,7 @@ type ToastMeasure = {
   parts: { name: string; middle: number; height: number; width: number; left: number }[];
 };
 
-// What a probe says `shadow-lg`, the surfaces, the overlay edge, the layers and the fill steps are.
+// What a probe says `shadow-lg`, the surfaces, the layers and the fill steps are.
 async function readToastScale(page: Page) {
   return page.evaluate(() => {
     const probe = (
@@ -1517,7 +1517,6 @@ async function readToastScale(page: Page) {
         (node) => (node.style.backgroundColor = "var(--ok-surface-float)"),
         (style) => style.backgroundColor,
       ),
-      edge: color("--ok-edge-overlay"),
       fill2: color("--ok-fill-2"),
       primary: color("--primary"),
       z: Number(
@@ -1616,8 +1615,7 @@ test.describe("the toasts", () => {
           // The surface of the overlay level, and nothing inside it casts a shadow.
           expect(one.shadow, `${text}: shadow`).toBe(scale.lg);
           expect(one.fill, `${text}: fill`).toBe(scale.float);
-          expect(one.edge, `${text}: edge`).toBe(scale.edge);
-          expect(one.edgeWidth, `${text}: edge width`).toBe("1px");
+          expect(one.edgeWidth, `${text}: edge width`).toBe("0px");
           expect(one.inner, `${text}: inner shadows`).toEqual([]);
           expect(one.zIndex, `${text}: layer`).toBe(String(scale.z - index));
           expect(one.step, `${text}: no step back in front`).toBe("rgba(0, 0, 0, 0)");
@@ -1641,9 +1639,9 @@ test.describe("the toasts", () => {
           }
           const close = rows.find((row) => row.name === `button:${copy.close}`);
           if (close) expect(close.width, `${text}: close is square`).toBe(close.height);
-          // The toast is as high as its tallest part and its padding and edge.
+          // The toast is as high as its tallest part and its padding.
           const tallest = Math.max(...one.parts.map((part) => part.height));
-          expect(one.height, `${text}: height`).toBeCloseTo(tallest + 24 + 2, 0);
+          expect(one.height, `${text}: height`).toBeCloseTo(tallest + 24, 0);
         }
 
         // The main action is last in reading order, so it is the nearer to the end of the row in both
@@ -1718,7 +1716,7 @@ test.describe("the toasts", () => {
         const one = await toastMeasure(undo);
         expect(one.shadow, "undo toast: shadow").toBe(scale.lg);
         expect(one.fill, "undo toast: fill").toBe(scale.float);
-        expect(one.edge, "undo toast: edge").toBe(scale.edge);
+        expect(one.edgeWidth, "undo toast: edge width").toBe("0px");
         expect(one.zIndex, "undo toast: layer").toBe(String(scale.z));
         expect(one.inner, "undo toast: inner shadows").toEqual([]);
         for (const part of one.parts) {

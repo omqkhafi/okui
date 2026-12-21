@@ -202,6 +202,6 @@ describe("the popup of a field is flat", () => {
     expect(source).not.toContain("useFieldLook");
     expect(source).not.toContain("POPUP_LOOK");
     expect(source).toContain("bg-(--ok-surface-float)");
-    expect(source).toContain("border-(--ok-edge-overlay)");
+    expect(source).not.toContain("border-(--ok-edge-overlay)");
   });
 });

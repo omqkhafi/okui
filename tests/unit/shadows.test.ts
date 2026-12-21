@@ -388,8 +388,8 @@ describe("the components", () => {
           : readFileSync(`${root}/components/${name}.tsx`, "utf8");
       expect({ name, shared: /\bPOPUP_LOOK\b/.test(source) }).toEqual({ name, shared: true });
     }
-    // A menu and a command palette are the overlay level on their own: the float surface, the
-    // overlay edge and the shadow of a popover, with no look to choose.
+    // A menu and a command palette are the overlay level on their own: the float surface and the
+    // shadow of a popover, with no look to choose.
     for (const name of ["menu", "command"]) {
       const source = readFileSync(`${root}/components/${name}.tsx`, "utf8");
       expect({
