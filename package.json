@@ -9,6 +9,7 @@
     "dev": "bun --bun next dev",
     "build": "bun run registry:build && bun --bun next build",
     "report:js": "bun scripts/js-weight.ts",
+    "report:size": "bun scripts/perf-report.ts",
     "typecheck": "bun --bun tsc --noEmit",
     "lint": "bun --bun oxlint",
     "format": "bun --bun oxfmt",
