@@ -7,7 +7,7 @@ import { PLANNED } from "../../_lib/planned";
 import { JsonLd } from "../json-ld";
 import { SiteFrame } from "../layout/site-frame";
 import { PlannedList } from "../mdx/page-lists";
-import { LazyWall } from "./wall-lazy";
+import { LazyHero, LazyWall } from "./wall-lazy";
 import { HomeLook } from "./home-look";
 import type { WallTile } from "./wall/wall";
 
@@ -21,7 +21,12 @@ const WALL: [scene: WallTile["scene"], span: WallTile["span"], items: string[], 
       ["beam", "wave", "textarea", "segmented", "button", "badge", "card", "kbd", "loader"],
       ["beam", "wave", "textarea", "kbd"],
     ],
-    ["revenue", 5, ["area-chart", "badge", "segmented", "card"], ["area-chart", "badge"]],
+    [
+      "revenue",
+      5,
+      ["area-chart", "badge", "segmented", "card", "skeleton"],
+      ["area-chart", "badge"],
+    ],
     [
       "transfer",
       5,
@@ -65,6 +70,7 @@ export function HomePage({ page }: { page: Page }) {
       <SiteFrame locale={locale} current="/">
         <JsonLd data={pageJsonLd(page)} />
         <section className="hero" aria-labelledby="hero-title">
+          <LazyHero locale={locale} />
           <LazyWall locale={locale} count={components.length} tiles={tiles} />
         </section>
 

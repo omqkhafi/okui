@@ -2402,6 +2402,17 @@
     color: var(--foreground);
     caret-color: var(--primary);
   }
+  /* First paint, before the canvas has drawn: the same 24px grid, fading out from the claim. */
+  .hero-dots:not([data-drawn]) {
+    background-image: radial-gradient(
+      circle closest-side,
+      color-mix(in oklab, currentColor 34%, transparent) 0.9px,
+      transparent 1.1px
+    );
+    background-size: 24px 24px;
+    background-position: center;
+    mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0%, transparent 100%);
+  }
   .hero-copy {
     display: flex;
     flex-direction: column;
@@ -2596,8 +2607,6 @@
     padding: 0.5rem;
     border-radius: calc(var(--ok-radius-surface) * 2.25);
     background: var(--tray);
-    animation: wall-rise 0.6s var(--ok-ease-out) backwards;
-    animation-delay: calc(var(--i) * 45ms);
   }
   /* A column of the tray's width, not of the scene's, so a scene shrinks on a narrow phone. */
   .tile-stage {
@@ -2611,6 +2620,11 @@
   .tile-stage > * {
     inline-size: 100%;
     max-inline-size: 27rem;
+  }
+  /* The chart keeps its height while it is measured, then loads, then reveals. */
+  .revenue-plot {
+    position: relative;
+    min-block-size: 150px;
   }
   .tile[data-span="7"] .tile-stage > * {
     block-size: 100%;
@@ -2655,13 +2669,10 @@
     background: color-mix(in oklab, var(--foreground) 6%, transparent);
     color: var(--foreground);
   }
-  /* The composer: the answer's lines arrive one after another, and its field is a surface of its
-     own for the light to run in. */
+  /* The composer: the answer's lines, and its field is a surface of its own for the light to run in. */
   .scene-line {
     display: flex;
     gap: 0.625rem;
-    animation: wall-rise 0.45s var(--ok-ease-out) backwards;
-    animation-delay: calc(var(--at) * 140ms);
   }
   /* Six boxes, and three people, have to fit the narrowest tile. The utilities of the components
      sit in a later layer, hence !important. */
@@ -2689,13 +2700,6 @@
     border-radius: var(--ok-radius-surface);
     background: color-mix(in oklab, var(--muted) 55%, transparent);
   }
-  @keyframes wall-rise {
-    from {
-      opacity: 0;
-      translate: 0 1.25rem;
-    }
-  }
-
   /* ---------- Home: sections ---------- */
   .home-section {
     max-inline-size: var(--site-max);
