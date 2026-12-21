@@ -56,7 +56,7 @@ export default function TriggerMenuCommandsExample() {
         fullWidth
         placeholder="اكتب / للأوامر"
         triggers={[{ char: "/", boundary: "start", type: "command", items: commands }]}
-        onSelect={
+        onTriggerSelect={
           (value, details) => outcome({ command: value, ...details.arguments }) // @outcome
         }
       />

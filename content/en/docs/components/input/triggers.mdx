@@ -73,11 +73,12 @@ These props come on top of the props of [Input](/docs/components/input#api). The
 
 <PropsTable>
 
-| Prop            | Type             | Default | Description                                                                      |
-| --------------- | ---------------- | ------- | -------------------------------------------------------------------------------- |
-| `triggers`      | `FieldTrigger[]` | none    | Characters that open a list of suggestions at the caret.                         |
-| `autoHighlight` | `boolean`        | `false` | Highlights the first match. Off on an Input, because Enter often submits a form. |
-| `mentions`      | `MentionValue`   | none    | The text and its mentions, when a trigger inserts tokens.                        |
+| Prop              | Type                                  | Default | Description                                                                       |
+| ----------------- | ------------------------------------- | ------- | --------------------------------------------------------------------------------- |
+| `triggers`        | `FieldTrigger[]`                      | none    | Characters that open a list of suggestions at the caret.                          |
+| `onTriggerSelect` | `(value, details) => void \| Promise` | none    | Runs when a trigger suggestion is chosen. Native `onSelect` stays the HTML event. |
+| `autoHighlight`   | `boolean`                             | `false` | Highlights the first match. Off on an Input, because Enter often submits a form.  |
+| `mentions`        | `MentionValue`                        | none    | The text and its mentions, when a trigger inserts tokens.                         |
 
 </PropsTable>
 

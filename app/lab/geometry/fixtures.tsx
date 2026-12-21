@@ -21,8 +21,8 @@ import { DateInput } from "@/components/okui/date-input";
 import { DatePicker } from "@/components/okui/date-picker";
 import { Icon } from "@/components/okui/icon";
 import { ColorPicker } from "@/components/okui/color-picker";
-import { ExpandingSearch } from "@/components/okui/expanding-search";
-import { Input } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
+import { ExpandingInput, Input } from "@/components/okui/input";
 import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/resizable";
 import {
   Menu,
@@ -46,7 +46,7 @@ import {
 import { MentionInput } from "@/components/okui/mention-input";
 import { ModelPicker } from "@/components/okui/model-picker";
 import { NumberInput } from "@/components/okui/number-input";
-import { PasswordInput } from "@/components/okui/password-input";
+import { PasswordField } from "@/components/okui/password-field";
 import { PhoneInput } from "@/components/okui/phone-input";
 import { Line, LineChart } from "@/components/okui/line-chart";
 import { Code } from "@/components/okui/code";
@@ -348,8 +348,8 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
         >
           <NumberInput size={size.field} aria-label={name("Quantity")} defaultValue={40} stepper />
         </Sample>
-        <Sample component="password-input" size={size.name} lang={lang} token={token}>
-          <PasswordInput
+        <Sample component="password-field" size={size.name} lang={lang} token={token}>
+          <PasswordField
             size={size.field}
             aria-label={name("Password")}
             defaultValue={WORDS[lang].secret}
@@ -383,13 +383,15 @@ function Controls({ lang, size }: { lang: Lang; size: Size }) {
           <Skeleton size={size.token} className="w-24" />
         </Sample>
         <Sample
-          component="expanding-search"
+          component="expanding-field"
           size={size.name}
           lang={lang}
           token={token}
-          box="[data-slot=expanding-search-field]"
+          box="[data-slot=expanding-field-box]"
         >
-          <ExpandingSearch label={name(words.label)} size={size.field} />
+          <ExpandingInput>
+            <SearchInput aria-label={name(words.label)} size={size.field} />
+          </ExpandingInput>
         </Sample>
         {/* The trigger of a Menubar and the one of a NavigationMenu sit on the control ladder. */}
         <Sample

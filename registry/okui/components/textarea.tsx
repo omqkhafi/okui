@@ -37,6 +37,7 @@ import type {
   FieldTriggerProps,
   TriggerMenuData,
 } from "@/components/okui/field-triggers";
+import type { ExpandingKind } from "@/components/okui/input-expand";
 import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
 import { useFieldLook, type FieldVariant } from "@/hooks/okui/use-field-look";
 import { controlSize, FIELD_BOX, fieldFocus, type ControlSize } from "@/lib/okui/control";
@@ -89,9 +90,9 @@ const SIZE: Record<Size, string> = {
   "2xl": "min-h-[calc(var(--ok-textarea-min)*1.75)] py-2.5",
 };
 
-type TextareaProps = Omit<
+export type TextareaProps = Omit<
   React.ComponentProps<typeof TextareaPrimitive>,
-  "className" | "controller" | "onSelect" | "onSubmit"
+  "className" | "controller" | "onSubmit"
 > &
   Omit<
     FieldTriggerProps,
@@ -130,54 +131,55 @@ type TextareaProps = Omit<
 // Grows with its text from a minimum to a maximum, both from tokens, then scrolls. Free text, so
 // its direction follows what is typed. There is no counter: a counter is a line of text in the
 // group around it.
-function Textarea({
-  className,
-  autoResize = true,
-  fullWidth = false,
-  size = "default",
-  variant: ownVariant,
-  focusRing: ownRing,
-  focusLine = false,
-  alwaysLeft = false,
-  dir = alwaysLeft ? "ltr" : "auto",
-  ref,
-  triggers,
-  onSelect,
-  autoHighlight,
-  loop,
-  triggerShortcut,
-  dismissible,
-  onDismissAttempt,
-  open,
-  onOpenChange,
-  onOpenChangeComplete,
-  onQueryChange,
-  controller,
-  onSubmit,
-  pendingAnnouncement,
-  side,
-  align,
-  sideOffset,
-  alignOffset,
-  collisionPadding,
-  anchor,
-  keepMounted,
-  empty,
-  mentions,
-  defaultMentions,
-  onMentionsChange,
-  onMentionAdd,
-  maxMentions,
-  allowDuplicates,
-  removable,
-  tokenDeletion,
-  codec,
-  copy,
-  menuController,
-  minRows,
-  maxRows,
-  ...props
-}: TextareaProps) {
+function Textarea(all: TextareaProps) {
+  const {
+    className,
+    autoResize = true,
+    fullWidth = false,
+    size = "default",
+    variant: ownVariant,
+    focusRing: ownRing,
+    focusLine = false,
+    alwaysLeft = false,
+    dir = alwaysLeft ? "ltr" : "auto",
+    ref,
+    triggers,
+    onTriggerSelect,
+    autoHighlight,
+    loop,
+    triggerShortcut,
+    dismissible,
+    onDismissAttempt,
+    open,
+    onOpenChange,
+    onOpenChangeComplete,
+    onQueryChange,
+    controller,
+    onSubmit,
+    pendingAnnouncement,
+    side,
+    align,
+    sideOffset,
+    alignOffset,
+    collisionPadding,
+    anchor,
+    keepMounted,
+    empty,
+    mentions,
+    defaultMentions,
+    onMentionsChange,
+    onMentionAdd,
+    maxMentions,
+    allowDuplicates,
+    removable,
+    tokenDeletion,
+    codec,
+    copy,
+    menuController,
+    minRows,
+    maxRows,
+    ...props
+  } = all;
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const composed = useComposedRefs(ref, warnWhenUnnamed);
   const { px, text } = controlSize(STEP[size]);
@@ -210,7 +212,7 @@ function Textarea({
           ref={composed}
           dir={dir}
           triggers={triggers}
-          onSelect={onSelect}
+          onTriggerSelect={onTriggerSelect}
           autoHighlight={autoHighlight}
           loop={loop}
           triggerShortcut={triggerShortcut}
@@ -282,6 +284,8 @@ function Textarea({
   );
 }
 
+Textarea.expandKind = "textarea" satisfies ExpandingKind;
+
 export {
   Textarea,
   createTokenInputController as createMentionController,
@@ -299,6 +303,5 @@ export type {
   FieldTriggerOption,
   Mention,
   MentionValue,
-  TextareaProps,
   TriggerMenuData,
 };

@@ -1,8 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
 import { describe, expect, test } from "bun:test";
+import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { PasswordInput } from "../../registry/okui/components/password-input";
+import { InputGroup, InputGroupAddon } from "../../registry/okui/components/input";
+import {
+  PasswordField,
+  PasswordFieldCopy,
+  PasswordFieldGenerate,
+  PasswordFieldInput,
+  PasswordFieldRules,
+  PasswordFieldStrength,
+  PasswordFieldToggle,
+} from "../../registry/okui/components/password-field";
 import { ar, en } from "../../registry/okui/lib/messages";
 import {
   classesOf,
@@ -83,39 +93,109 @@ describe("generating", () => {
   });
 });
 
-describe("PasswordInput markup", () => {
-  const html = (props: Parameters<typeof PasswordInput>[0]) =>
-    renderToStaticMarkup(<PasswordInput aria-label="Password" {...props} />);
+describe("PasswordField markup", () => {
+  const html = (node: React.ReactElement) => renderToStaticMarkup(node);
 
-  test("a password field with a button that shows it, named, and not pressed", () => {
-    const out = html({});
+  test("default mode puts className on the root and inputClassName on the input", () => {
+    const out = html(
+      <PasswordField
+        aria-label="Password"
+        className="password-root"
+        inputClassName="password-input"
+        name="password"
+        id="pw"
+      />,
+    );
+    expect(out).toContain('data-slot="password-field"');
+    expect(out).toMatch(/data-slot="password-field"[^>]*password-root/);
+    expect(out).toContain("password-input");
+    expect(out).toContain('name="password"');
+    expect(out).toContain('id="pw"');
     expect(out).toContain('type="password"');
     expect(out).toContain(`aria-label="${en.showPassword}"`);
     expect(out).toContain('aria-pressed="false"');
     expect(out).toContain('autoComplete="current-password"');
     expect(out).toContain('spellCheck="false"');
+    const root = /<div[^>]*data-slot="password-field"[^>]*>/.exec(out)![0]!;
+    expect(root).not.toContain('name="password"');
+    expect(root).not.toContain('id="pw"');
   });
 
-  test("the button can be left out", () => {
-    expect(html({ revealable: false })).not.toContain(en.showPassword);
+  test("compound mode puts className on the root and PasswordFieldInput.className on the input", () => {
+    const out = html(
+      <PasswordField className="password-root">
+        <PasswordFieldInput aria-label="Password" className="password-input" name="password" />
+        <PasswordFieldToggle />
+      </PasswordField>,
+    );
+    expect(out).toMatch(/data-slot="password-field"[^>]*password-root/);
+    expect(out).toContain("password-input");
+    expect(out).toContain('name="password"');
+  });
+
+  test("the toggle can be left out", () => {
+    const out = html(
+      <PasswordField>
+        <PasswordFieldInput aria-label="Password" />
+      </PasswordField>,
+    );
+    expect(out).not.toContain(en.showPassword);
   });
 
   test("a field with strength, rules, matches or generate is for signing up", () => {
-    for (const props of [
-      { strength: true },
-      { rules: ["length" as const] },
-      { matches: "x" },
-      { minStrength: 2 as const },
-      { generate: true },
-    ])
-      expect(html(props)).toContain('autoComplete="new-password"');
-    expect(html({ strength: true, purpose: "login" })).toContain('autoComplete="current-password"');
-    expect(html({ purpose: "signup" })).toContain('autoComplete="new-password"');
-    expect(html({ purpose: "signup", autoComplete: "off" })).toContain('autoComplete="off"');
+    expect(
+      html(
+        <PasswordField>
+          <PasswordFieldInput aria-label="Password" />
+          <PasswordFieldStrength />
+        </PasswordField>,
+      ),
+    ).toContain('autoComplete="new-password"');
+    expect(
+      html(
+        <PasswordField>
+          <PasswordFieldInput aria-label="Password" />
+          <PasswordFieldRules rules={["length"]} />
+        </PasswordField>,
+      ),
+    ).toContain('autoComplete="new-password"');
+    expect(html(<PasswordField aria-label="Password" matches="x" />)).toContain(
+      'autoComplete="new-password"',
+    );
+    expect(html(<PasswordField aria-label="Password" minStrength={2} />)).toContain(
+      'autoComplete="new-password"',
+    );
+    expect(
+      html(
+        <PasswordField>
+          <PasswordFieldInput aria-label="Password" />
+          <PasswordFieldGenerate />
+        </PasswordField>,
+      ),
+    ).toContain('autoComplete="new-password"');
+    expect(
+      html(
+        <PasswordField purpose="login">
+          <PasswordFieldInput aria-label="Password" />
+          <PasswordFieldStrength />
+        </PasswordField>,
+      ),
+    ).toContain('autoComplete="current-password"');
+    expect(html(<PasswordField aria-label="Password" purpose="signup" />)).toContain(
+      'autoComplete="new-password"',
+    );
+    expect(
+      html(<PasswordField aria-label="Password" purpose="signup" autoComplete="off" />),
+    ).toContain('autoComplete="off"');
   });
 
   test("the meter has a name, a value and the word for it", () => {
-    const out = html({ strength: true, defaultValue: "Abcdefghij1" });
+    const out = html(
+      <PasswordField defaultValue="Abcdefghij1">
+        <PasswordFieldInput aria-label="Password" />
+        <PasswordFieldStrength />
+      </PasswordField>,
+    );
     expect(out).toContain('role="meter"');
     expect(out).toContain(`aria-label="${en.passwordStrength}"`);
     expect(out).toContain('aria-valuenow="3"');
@@ -123,7 +203,12 @@ describe("PasswordInput markup", () => {
   });
 
   test("the rules are a named list tied to the field, each saying whether it is met", () => {
-    const out = html({ rules: ["length", "number"], defaultValue: "abcdefgh" });
+    const out = html(
+      <PasswordField defaultValue="abcdefgh">
+        <PasswordFieldInput aria-label="Password" />
+        <PasswordFieldRules rules={["length", "number"]} />
+      </PasswordField>,
+    );
     expect(out).toContain(`aria-label="${en.passwordRequirements}"`);
     expect(out).toContain("aria-describedby=");
     expect(out).toContain(en.ruleLength(8));
@@ -132,22 +217,164 @@ describe("PasswordInput markup", () => {
     expect(out).toContain(en.ruleUnmet);
   });
 
-  test("the peek puts the field in a box of its own, and goes with the button or by itself", () => {
-    const boxes = (out: string) => out.match(/relative inline-flex max-w-full/g)?.length ?? 0;
-    // The group around a field with buttons is one box; the peek adds the one around it.
-    expect(boxes(html({}))).toBe(2);
-    expect(boxes(html({ peek: false }))).toBe(1);
-    expect(boxes(html({ revealable: false }))).toBe(0);
+  test("SSR describedby includes meter and rules ids only for direct parts", () => {
+    const withParts = html(
+      <PasswordField>
+        <PasswordFieldInput aria-label="Password" />
+        <PasswordFieldStrength />
+        <PasswordFieldRules rules={["length"]} />
+      </PasswordField>,
+    );
+    const described = /aria-describedby="([^"]+)"/.exec(withParts)?.[1] ?? "";
+    expect(described.split(" ").length).toBeGreaterThanOrEqual(2);
+    const plain = html(<PasswordField aria-label="Password" />);
+    expect(plain).not.toContain("aria-describedby=");
   });
 
   test("generate and copy are named buttons", () => {
-    const out = html({ generate: true, copyable: true });
+    const out = html(
+      <PasswordField>
+        <PasswordFieldInput aria-label="Password" />
+        <PasswordFieldGenerate />
+        <PasswordFieldCopy />
+        <PasswordFieldToggle />
+      </PasswordField>,
+    );
     expect(out).toContain(`aria-label="${en.generatePassword}"`);
     expect(out).toContain(`aria-label="${en.copyPassword}"`);
   });
 
   test("it reads left to right in every language", () => {
-    expect(html({})).toContain("data-ok-ltr");
+    expect(html(<PasswordField aria-label="Password" />)).toContain("data-ok-ltr");
+  });
+
+  test("a Fragment around direct parts still counts as direct", () => {
+    const out = html(
+      <PasswordField>
+        <>
+          <PasswordFieldInput aria-label="Password" />
+          <PasswordFieldToggle />
+          <PasswordFieldStrength />
+        </>
+      </PasswordField>,
+    );
+    expect(out).toContain('role="meter"');
+    expect(out).toContain("aria-describedby=");
+  });
+
+  test("parts throw outside the root", () => {
+    expect(() => html(<PasswordFieldInput aria-label="Password" />)).toThrow(
+      /inside PasswordField/,
+    );
+    expect(() => html(<PasswordFieldToggle />)).toThrow(/inside PasswordField/);
+  });
+
+  test("duplicate direct inputs throw", () => {
+    expect(() =>
+      html(
+        <PasswordField>
+          <PasswordFieldInput aria-label="One" />
+          <PasswordFieldInput aria-label="Two" />
+        </PasswordField>,
+      ),
+    ).toThrow(/single PasswordFieldInput/);
+  });
+
+  test("nested Strength and Rules throw", () => {
+    expect(() =>
+      html(
+        <PasswordField>
+          <PasswordFieldInput aria-label="Password" />
+          <div>
+            <PasswordFieldStrength />
+          </div>
+        </PasswordField>,
+      ),
+    ).toThrow(/direct child/);
+    expect(() =>
+      html(
+        <PasswordField>
+          <PasswordFieldInput aria-label="Password" />
+          <div>
+            <PasswordFieldRules rules={["length"]} />
+          </div>
+        </PasswordField>,
+      ),
+    ).toThrow(/direct child/);
+  });
+
+  test("grouped compound PasswordField keeps one group box and describedby ids", () => {
+    const out = html(
+      <PasswordField>
+        <InputGroup>
+          <PasswordFieldInput aria-label="Password" />
+          <InputGroupAddon align="inline-end">
+            <PasswordFieldGenerate />
+            <PasswordFieldToggle />
+          </InputGroupAddon>
+        </InputGroup>
+        <PasswordFieldStrength />
+        <PasswordFieldRules rules={["length"]} />
+      </PasswordField>,
+    );
+    expect(out.match(/data-slot="input-group"/g)?.length).toBe(1);
+    expect(out).toContain('role="meter"');
+    expect(out).toContain("aria-describedby=");
+    expect(out).toContain(`aria-label="${en.generatePassword}"`);
+    expect(out).toContain(`aria-label="${en.showPassword}"`);
+  });
+
+  test("StrictMode SSR of default, compound and grouped fields stays single-input", () => {
+    const cases = [
+      html(
+        <React.StrictMode>
+          <PasswordField aria-label="Password" />
+        </React.StrictMode>,
+      ),
+      html(
+        <React.StrictMode>
+          <PasswordField>
+            <PasswordFieldInput aria-label="Password" />
+            <PasswordFieldToggle />
+            <PasswordFieldStrength />
+            <PasswordFieldRules rules={["length"]} />
+          </PasswordField>
+        </React.StrictMode>,
+      ),
+      html(
+        <React.StrictMode>
+          <PasswordField>
+            <InputGroup>
+              <PasswordFieldInput aria-label="Password" />
+              <InputGroupAddon align="inline-end">
+                <PasswordFieldGenerate />
+                <PasswordFieldToggle />
+              </InputGroupAddon>
+            </InputGroup>
+            <PasswordFieldStrength />
+            <PasswordFieldRules rules={["length"]} />
+          </PasswordField>
+        </React.StrictMode>,
+      ),
+    ];
+    for (const out of cases) {
+      expect(out.match(/<input[^>]*type="password"/g)?.length).toBe(1);
+    }
+    expect(cases[1]).toContain("aria-describedby=");
+    expect(cases[2]).toContain("aria-describedby=");
+  });
+
+  test("nested actions render in place", () => {
+    const out = html(
+      <PasswordField>
+        <div data-wrap="">
+          <PasswordFieldInput aria-label="Password" />
+          <PasswordFieldToggle />
+        </div>
+      </PasswordField>,
+    );
+    expect(out).toContain("data-wrap");
+    expect(out).toContain(`aria-label="${en.showPassword}"`);
   });
 });
 

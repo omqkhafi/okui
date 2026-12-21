@@ -4,13 +4,17 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
+import { SearchInput } from "../../registry/okui/components/search-input";
+import { UrlInput } from "../../registry/okui/components/url-input";
 
 const html = (props: Record<string, unknown>) =>
   renderToStaticMarkup(<Input aria-label="Search" {...props} />);
+const search = (props: Record<string, unknown> = {}) =>
+  renderToStaticMarkup(<SearchInput aria-label="Search" {...props} />);
 
 describe("search field", () => {
   test("has a magnifier by default, in the start slot, with room for it", () => {
-    const out = html({ type: "search" });
+    const out = search();
     expect(out).toMatch(/^<div [^>]*relative inline-flex/);
     expect(out).toContain("data-ok-icon");
     expect(out).toContain("start-(--ok-input-px)");
@@ -19,21 +23,21 @@ describe("search field", () => {
   });
 
   test("icon={false} takes the magnifier away and leaves a plain input", () => {
-    const out = html({ type: "search", icon: false });
+    const out = search({ icon: false });
     expect(out).toMatch(/^<input /);
     expect(out).not.toContain("data-ok-icon");
   });
 
   test("the magnifier is decoration until onSearch makes it a button with a name", () => {
-    expect(html({ type: "search" })).not.toContain("<button");
-    const out = html({ type: "search", onSearch: () => {} });
+    expect(search()).not.toContain("<button");
+    const out = search({ onSearch: () => {} });
     expect(out).toContain("<button");
     expect(out).toContain('aria-label="Search"');
     expect(out).toContain('tabindex="-1"');
   });
 
   test("onSearch and debounce never reach the DOM", () => {
-    const out = html({ type: "search", onSearch: () => {}, debounce: 300 });
+    const out = search({ onSearch: () => {}, debounce: 300 });
     expect(out.toLowerCase()).not.toContain("onsearch");
     expect(out.toLowerCase()).not.toContain("debounce");
   });
@@ -47,7 +51,9 @@ describe("search field", () => {
 
 describe("icon", () => {
   test("any field can have one, with room for it, as decoration", () => {
-    const out = html({ type: "url", icon: <svg data-test="mine" /> });
+    const out = renderToStaticMarkup(
+      <UrlInput aria-label="Website" icon={<svg data-test="mine" />} />,
+    );
     expect(out).toContain('data-test="mine"');
     expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
     expect(out).toContain('aria-hidden="true"');
@@ -67,16 +73,15 @@ describe("icon", () => {
     }
   });
 
-  test("it is not for an email field, which has its own layout", () => {
+  test("a native email Input can show a visual icon", () => {
     const out = html({ type: "email", icon: <svg data-test="mine" /> });
-    expect(out).not.toContain('data-test="mine"');
-    expect(out).not.toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
+    expect(out).toContain('data-test="mine"');
   });
 });
 
 describe("loading", () => {
   test("shows a quiet spinner in place of the icon and marks the field busy", () => {
-    const out = html({ type: "search", loading: true });
+    const out = search({ loading: true });
     expect(out).toContain('aria-busy="true"');
     expect(out).toContain('data-slot="loader"');
     expect(out).not.toContain('role="status"');
@@ -84,7 +89,7 @@ describe("loading", () => {
   });
 
   test("loading={false} on a field with an icon keeps the room, and shows the icon", () => {
-    const idle = html({ type: "search", loading: false });
+    const idle = search({ loading: false });
     expect(idle).not.toContain("aria-busy");
     expect(idle).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
     expect(idle).toContain("data-ok-icon");
@@ -103,8 +108,8 @@ describe("loading", () => {
     expect(out).toContain("--ok-input-ps:calc(var(--ok-input-px) * 2 + var(--ok-input-icon))");
   });
 
-  test("it is not for an email field", () => {
-    expect(html({ type: "email", loading: true })).not.toContain('data-slot="loader"');
+  test("a native email Input can show a spinner", () => {
+    expect(html({ type: "email", loading: true })).toContain('data-slot="loader"');
   });
 });
 
@@ -123,14 +128,14 @@ describe("shortcut", () => {
   });
 
   test("with clearable they share the end edge, and the room is kept for both", () => {
-    const out = html({ type: "search", shortcut: "/", clearable: true });
+    const out = search({ shortcut: "/", clearable: true });
     expect(out).toContain("<kbd");
     expect(out).toContain("--ok-input-pe:calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))");
     // The clear button itself is drawn only once the field has text.
   });
 
-  test("it is not for an email field", () => {
-    expect(html({ type: "email", shortcut: "/" })).not.toContain("<kbd");
+  test("a native email Input can show a key cap", () => {
+    expect(html({ type: "email", shortcut: "/" })).toContain("<kbd");
   });
 
   test("the key cap and aria-keyshortcuts come from the UI SDK, and the key cap is isolated from the page direction", () => {
@@ -151,7 +156,7 @@ describe("shortcut", () => {
   });
 
   test("the field keeps no key handling of its own", () => {
-    const source = readFileSync("registry/okui/components/input.tsx", "utf8");
+    const source = readFileSync("registry/okui/components/input-control.tsx", "utf8");
     expect(source).not.toContain("@/lib/okui/shortcut");
     expect(source).toContain('from "@ui-sdk/react/shortcuts"');
   });
@@ -159,8 +164,7 @@ describe("shortcut", () => {
 
 describe("options that meet", () => {
   test("a search field with every option is one group with each part once", () => {
-    const out = html({
-      type: "search",
+    const out = search({
       clearable: true,
       shortcut: "mod+k",
       loading: true,
@@ -229,7 +233,13 @@ describe("prefix and suffix", () => {
   });
 
   test("shift is the default: the prefix sits beside the icon, the suffix beside the clear button", () => {
-    const out = html({ type: "search", prefix: "in:", suffix: "SAR", clearable: true });
+    const out = html({
+      type: "search",
+      icon: <i data-ok-icon="" />,
+      prefix: "in:",
+      suffix: "SAR",
+      clearable: true,
+    });
     expect(out).toContain("data-ok-icon");
     expect(out).toContain(">in:<");
     expect(out.indexOf("data-ok-icon")).toBeLessThan(out.indexOf(">in:<"));
@@ -248,6 +258,7 @@ describe("prefix and suffix", () => {
   test("replace puts the prefix where the icon was, and the suffix where the key cap was", () => {
     const out = html({
       type: "search",
+      icon: <i data-ok-icon="" />,
       affixConflict: "replace",
       prefix: "in:",
       suffix: "SAR",
@@ -260,13 +271,19 @@ describe("prefix and suffix", () => {
   });
 
   test("replace leaves the icon alone when there is no prefix", () => {
-    const out = html({ type: "search", affixConflict: "replace", suffix: "SAR" });
+    const out = html({
+      type: "search",
+      icon: <i data-ok-icon="" />,
+      affixConflict: "replace",
+      suffix: "SAR",
+    });
     expect(out).toContain("data-ok-icon");
   });
 
   test("replace never takes away a spinner or the clear button", () => {
     const out = html({
       type: "search",
+      icon: <i data-ok-icon="" />,
       affixConflict: "replace",
       prefix: "in:",
       loading: true,
@@ -280,21 +297,16 @@ describe("prefix and suffix", () => {
     );
   });
 
-  test("the prefix never reaches the DOM as an attribute, and an email field ignores it", () => {
+  test("the prefix never reaches the DOM as an attribute", () => {
     const out = html({ type: "email", prefix: "+966" });
-    expect(out).not.toContain("+966");
+    expect(out).toContain("+966");
     expect(out).not.toContain("prefix=");
   });
 
-  test("on an email field a string suffix is still the fixed ending of the address", () => {
+  test("on a native email Input a string suffix is visual only", () => {
     const out = html({ type: "email", suffix: "@sac.com.sa" });
-    expect(out).not.toContain('data-slot="input-suffix"');
+    expect(out).toContain('data-slot="input-suffix"');
     expect(out).toContain("@sac.com.sa");
-  });
-
-  test("a suffix that is not text is not an email ending, and the email field ignores it", () => {
-    const out = html({ type: "email", suffix: <i data-test="yours" /> });
-    expect(out).not.toContain('data-test="yours"');
   });
 });
 

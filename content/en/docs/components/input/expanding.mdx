@@ -1,0 +1,183 @@
+---
+title: Expanding
+nav: Expanding
+description: "A button that opens in place into a field, from the start, the center or the end, and folds back when you are done."
+kind: component
+group: components
+category: forms
+order: 2.5
+status: beta
+parent: /docs/components/input
+item: input
+example: expanding/fields
+related:
+  - /docs/components/input
+  - /docs/components/input/search
+  - /docs/components/command
+---
+
+## Usage {/* #usage */}
+
+Any field can fold into a button that opens where it stands, so a header or a toolbar keeps its room until the person wants to type. Wrap `Input`, `EmailInput`, `SearchInput`, `UrlInput`, `PasswordField` or `Textarea` in `ExpandingInput`. By default the field grows toward the side that has room.
+
+- **Use it where a full field would crowd the layout.** A header, a toolbar, a table's actions row.
+- **Use the field without `ExpandingInput` when it is always there.** A name in a form, a search that filters a list in place.
+- **Use a [Command](/docs/components/command) to find and run commands.** A palette opens in a dialog and holds actions, not a value to type.
+
+Installing Input also installs `ExpandingInput`. It adds `motion`.
+
+```tsx
+import { ExpandingInput, Input } from "@/components/okui/input";
+import { SearchInput } from "@/components/okui/search-input";
+
+<ExpandingInput>
+  <Input aria-label="Name" />
+</ExpandingInput>
+<ExpandingInput expandFrom="end" overlay={false}>
+  <SearchInput aria-label="Search projects and docs" />
+</ExpandingInput>
+```
+
+Press the button and the field opens, with the focus in it. Escape folds it and puts the focus back on the button. When the focus leaves with no text, it folds on its own.
+
+## Examples {/* #examples */}
+
+### Any field {/* #fields */}
+
+The same wrapper folds Input, EmailInput, SearchInput, UrlInput, PasswordField and Textarea. The options sit on `ExpandingInput`: pick where it grows, and whether the open field covers its neighbors. `auto` is the default: both ways when there is room, and toward the open side near an edge. Each closed button takes the icon of its field. Each field has its own row, so an open field does not cover the others.
+
+<ComponentPreview name="expanding/fields" />
+
+### Search results {/* #results */}
+
+A SearchInput with `items` lists grouped results under the open field, and marks the letters that matched.
+
+<ComponentPreview name="expanding/basic" />
+
+### Recent searches {/* #suggestions */}
+
+`recent` is shown before anything is typed. It opens as the field gets focus, and gives way to the results as soon as there is text.
+
+<ComponentPreview name="expanding/suggestions" />
+
+### Results from a server {/* #async */}
+
+Results that arrive late come from `useAsyncOptions` of the UI SDK, and `filter={false}` shows them as they came. `status` puts a spinner in the field, sets the list busy and, when it is `error`, says so in the list.
+
+<ComponentPreview name="expanding/async" />
+
+### A plain search {/* #submit */}
+
+With no `items` an expanding SearchInput is only the field. `onSearch` hears Enter, a press of the magnifier and, with `debounce`, a pause in typing, and `loading` shows the spinner.
+
+<ComponentPreview name="expanding/submit" />
+
+### A shortcut {/* #shortcut */}
+
+`shortcut="mod+k"` on `ExpandingInput` opens the field from anywhere and puts the focus in it. A wide closed button (`collapsedWidth`) draws the key cap for the platform of the reader.
+
+<ComponentPreview name="expanding/shortcut" />
+
+### Where it grows {/* #expand-from */}
+
+`expandFrom` is where the button sits, and the field grows away from it. The default is `auto`: both ways when there is room, and toward the open side when the button is near an edge. With `fill` the root takes the whole row and the field is as wide as it.
+
+<ComponentPreview name="expanding/anchor" />
+
+### Keeping its place {/* #layout */}
+
+By default the field opens over what is beside it, so nothing moves, and the root keeps the room of the button. `overlay={false}` lets the root grow, and the neighbors make room.
+
+<ComponentPreview name="expanding/layout" />
+
+### When it folds {/* #behavior */}
+
+The field folds on Escape, and when the focus leaves it with no text. `keepOpenWhenFilled={false}` folds it with its text kept, `collapseOnBlur={false}` leaves only Escape, and `openOn="focus"` opens it as the button gets keyboard focus.
+
+<ComponentPreview name="expanding/behavior" />
+
+### Controlled {/* #controlled */}
+
+<ComponentPreview name="expanding/controlled" />
+
+### Looks {/* #variants */}
+
+<ComponentPreview name="expanding/variants" />
+
+### Sizes {/* #sizes */}
+
+<ComponentPreview name="expanding/sizes" />
+
+## Keyboard {/* #keyboard */}
+
+| Keys           | Action                                                       |
+| -------------- | ------------------------------------------------------------ |
+| Enter or Space | On the button, opens the field.                              |
+| The `shortcut` | Opens the field and focuses it, or focuses it if it is open. |
+| Escape         | Folds the field and puts the focus back on the button.       |
+
+On a SearchInput with `items`, Down and Up Arrow move through the results, and Enter chooses the highlighted one.
+
+## Motion {/* #motion */}
+
+The field grows on a spring that does not overshoot. Under reduced motion the width changes at once.
+
+## Bare focus {/* #bare-focus */}
+
+A `bare` field is the text alone, so while it has the keyboard focus it shows the caret and nothing else: no fill, no edge, no line. Use it only where the place itself shows that the text can be edited. Anywhere else give it `focusLine`, a thin line under the text while it has the focus, or `focusRing`, a rounded box with its halo, or use `soft`.
+
+<ComponentPreview name="expanding/bare-focus" />
+
+## Accessibility {/* #accessibility */}
+
+- The closed button is named by the field's `aria-label` and has `aria-expanded`.
+- Opening moves the focus into the field. Escape folds it and puts the focus back on the button. The closed field is inert, so a screen reader and the Tab key do not meet it.
+- A SearchInput with `items` is a combobox, and the results are a listbox with its groups named.
+- An expanding SearchInput is `role="search"`, named by `aria-label`.
+
+## RTL {/* #rtl */}
+
+Everything uses logical properties. `expandFrom="start"` grows toward the end, `end` toward the start, and `center` both ways. `auto` measures the room on each side. The start and the end swap in a right-to-left page.
+
+## API reference {/* #api */}
+
+### ExpandingInput {/* #api-expanding */}
+
+These options sit on `ExpandingInput`. The field inside keeps its own props: `size`, `variant`, `focusRing`, `focusLine` and `disabled` are read from it.
+
+<PropsTable>
+
+| Prop                 | Type                                     | Default   | Description                                                                                                                                                                                                              |
+| -------------------- | ---------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `children`           | a field                                  | none      | The field that folds into the button.                                                                                                                                                                                    |
+| `label`              | `string`                                 | the field | The name of the button and of the field. Taken from the field's `aria-label` or placeholder when left out.                                                                                                               |
+| `icon`               | `ReactNode`                              | the kind  | The closed button's icon. The field's own icon unless you give one.                                                                                                                                                      |
+| `shortcut`           | `string`                                 | none      | A key that opens the field from anywhere. Taken from the field's `shortcut` when left out.                                                                                                                               |
+| `expandFrom`         | `"auto" \| "start" \| "center" \| "end"` | `"auto"`  | Where the button sits. The field grows away from it: toward the end, both ways, or toward the start. `auto` grows both ways when there is room, and toward the open side near an edge. Reversed in a right-to-left page. |
+| `collapsedWidth`     | `number \| string`                       | the size  | How wide the closed button is. Wider than a square, it shows the field's name.                                                                                                                                           |
+| `expandedWidth`      | `number \| string`                       | `320`     | How wide the open field grows, never past the room it has.                                                                                                                                                               |
+| `fill`               | `boolean`                                | `false`   | The root takes the whole row, and the open field is as wide as it.                                                                                                                                                       |
+| `overlay`            | `boolean`                                | `true`    | The open field grows over its neighbors, so nothing moves. `false`: the root grows in the flow.                                                                                                                          |
+| `collapseOnBlur`     | `boolean`                                | `true`    | Folds when the focus leaves the field.                                                                                                                                                                                   |
+| `keepOpenWhenFilled` | `boolean`                                | `true`    | Stays open after the focus has left, while there is text.                                                                                                                                                                |
+| `openOn`             | `"press" \| "focus"`                     | `"press"` | A press on the button, or the button getting keyboard focus.                                                                                                                                                             |
+| `expanded`           | `boolean`                                | none      | Whether the field is open. Pass it to control it. `defaultExpanded` starts it open.                                                                                                                                      |
+| `onExpandedChange`   | `(expanded, reason) => void`             | none      | `reason` is `press`, `focus`, `shortcut`, `escape`, `blur`, `select` or `imperative`.                                                                                                                                    |
+
+</PropsTable>
+
+A SearchInput with `items` also takes `recent`, `filter`, `maxResults`, `emptyHint`, `onResultSelect` and `status`. Native `onSelect` stays the text-selection event.
+
+## FAQ {/* #faq */}
+
+### When do I use an expanding field? {/* #faq-1 */}
+
+Use it where a field would take room the layout cannot spare, such as a header. Use the field without `ExpandingInput` where it is always there.
+
+### How do I keep it from moving what is next to it? {/* #faq-2 */}
+
+By default it opens over its neighbors and keeps the room of the button. Put it last in a toolbar with `expandFrom="end"` so it opens over the buttons before it, or put it in a flexible cell with `fill`.
+
+### Does it replace a command palette? {/* #faq-3 */}
+
+No. A [Command](/docs/components/command) finds and runs commands in a dialog. An expanding field takes a value, in a field that sits in the layout.

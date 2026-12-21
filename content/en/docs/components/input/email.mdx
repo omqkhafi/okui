@@ -12,33 +12,38 @@ item: input
 example: input/type-email
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
 ---
 
 ## Usage {/* #usage */}
 
-An email field is an `Input` with `type="email"`. It is installed with Input, and offers the common providers as the person types.
+An email field is `EmailInput`. It is installed with Input, and offers the common providers as the person types.
 
 ```tsx
-import { Input } from "@/components/okui/input";
+import { EmailInput } from "@/components/okui/email-input";
 
-<Input type="email" aria-label="Email" onValueChange={setEmail} />;
+<EmailInput aria-label="Email" onValueChange={setEmail} />;
 ```
 
-An Input is an email field when its `type` is `email`, its `autoComplete` is `email`, or its name is just the word, like `aria-label="Email"`. A name that only mentions it, like "Email subject", does not count. `domains={[]}` turns the suggestions off and leaves a plain field.
+`domains={[]}` turns the suggestions off and leaves a plain email field. A native `type="email"` on [Input](/docs/components/input) is the browser field, with no suggestions.
 
-Type a name in an email field and an Input offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and stays at the left, like every email field.
+Type a name in an email field and EmailInput offers the common providers below the field; type part of a provider after the @ and the list narrows. Arrow keys move through it, Enter fills the address in, and Escape closes it. The text stays free, so an address on any other domain is just typed out, and the field is a plain `type="email"` input to the form and the browser. It reads left to right and stays at the left, like every email field.
 
 ## API reference {/* #api */}
 
-These props come on top of the props of [Input](/docs/components/input#api), which this field also takes.
+EmailInput takes the look and the native attributes of a text field, plus these.
 
 <PropsTable>
 
-| Prop             | Type                | Default         | Description                                                                                                       |
-| ---------------- | ------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `addDomains`     | `readonly string[]` | none            | For an email field: providers offered before the common ones.                                                     |
-| `excludeDomains` | `readonly string[]` | none            | For an email field: providers left out of the list.                                                               |
-| `domains`        | `readonly string[]` | `EMAIL_DOMAINS` | For an email field: the providers offered after the @, in place of the common ones. An empty list turns them off. |
+| Prop             | Type                 | Default         | Description                                                                                                              |
+| ---------------- | -------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `clearable`      | `boolean`            | `false`         | Shows a button that clears the field once it has text.                                                                   |
+| `icon`           | `ReactNode \| false` | none            | An icon inside the start edge.                                                                                           |
+| `loading`        | `boolean`            | none            | Shows a spinner in place of the icon and marks the field busy.                                                           |
+| `suffix`         | `string`             | none            | A fixed ending, like `"@sac.com.sa"` or `"sac.com.sa"`. Only the first part is typed and the value is the whole address. |
+| `addDomains`     | `readonly string[]`  | none            | Providers offered before the common ones.                                                                                |
+| `excludeDomains` | `readonly string[]`  | none            | Providers left out of the list.                                                                                          |
+| `domains`        | `readonly string[]`  | `EMAIL_DOMAINS` | The providers offered after the @, in place of the common ones. An empty list turns them off.                            |
 
 </PropsTable>
 

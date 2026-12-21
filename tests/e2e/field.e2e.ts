@@ -107,8 +107,8 @@ for (const { dir, theme } of COMBOS) {
     }) => {
       await fixtures(page, dir, theme);
       const login = form(page, "login");
-      // An email field offers domain suggestions, so it is a combobox, not a plain textbox.
-      const email = login.getByRole("combobox", { name: "Email", exact: true });
+      // Input type="email" is a native email field, not EmailInput's suggestion combobox.
+      const email = login.getByRole("textbox", { name: "Email", exact: true });
       await expect(email).toHaveCount(1);
       await login.getByText("Email", { exact: true }).click();
       await expect(email).toBeFocused();
@@ -125,7 +125,7 @@ for (const { dir, theme } of COMBOS) {
     }) => {
       await fixtures(page, dir, theme);
       const login = form(page, "login");
-      const email = login.getByRole("combobox", { name: "Email", exact: true });
+      const email = login.getByRole("textbox", { name: "Email", exact: true });
       const area = field(login, "Email");
       // Nothing before a submit attempt, however the person types.
       await email.fill("nope");

@@ -331,9 +331,8 @@ describe("navigation and search", () => {
         "/docs/components/label",
         "/docs/components/field",
         "/docs/components/input",
-        "/docs/components/input/text",
         "/docs/components/input/search",
-        "/docs/components/input/expanding-search",
+        "/docs/components/input/expanding",
         "/docs/components/input/email",
         "/docs/components/input/suggestions",
         "/docs/components/input/triggers",
@@ -469,7 +468,7 @@ describe("navigation and search", () => {
       ]);
       // A page is followed by the pages listed below it, and the last of them by the next page.
       expect(getNeighbours(locale, "/docs/components/input").next?.path).toBe(
-        "/docs/components/input/text",
+        "/docs/components/input/search",
       );
       expect(getNeighbours(locale, "/docs/components/input/tag-input").next?.path).toBe(
         "/docs/components/textarea",
@@ -504,10 +503,10 @@ describe("navigation and search", () => {
     const input = components.entries.find(
       (entry) => entry.type === "page" && entry.page.path === "/docs/components/input",
     );
-    expect(input?.type === "page" && input.children.length).toBe(16);
+    expect(input?.type === "page" && input.children.length).toBe(15);
     expect(
       components.entries.some(
-        (entry) => entry.type === "page" && entry.page.path === "/docs/components/input/text",
+        (entry) => entry.type === "page" && entry.page.path === "/docs/components/input/search",
       ),
     ).toBe(false);
   });
@@ -897,7 +896,6 @@ describe("sidebar names of the pages below another page", () => {
 
   test("Input lists its types without repeating the word input", () => {
     expect(labels("en", "/docs/components/input")).toEqual([
-      "Text",
       "Search",
       "Expanding",
       "Email",

@@ -79,8 +79,8 @@ export type FieldTrigger = TriggerRule & {
 export type FieldTriggerProps = {
   /** Characters that open a list of suggestions at the caret. */
   triggers?: FieldTrigger[];
-  /** Called when a suggestion is chosen, with its value and the details of the match. */
-  onSelect?: TriggerMenuProps["onSelect"];
+  /** Called when a trigger suggestion is chosen, with its value and selection details. */
+  onTriggerSelect?: TriggerMenuProps["onSelect"];
   /** Highlights the first match, so Enter and Tab choose it. On for a Textarea, off for an Input. */
   autoHighlight?: boolean;
   /** Whether the arrow keys wrap from the last item to the first. */
@@ -107,7 +107,7 @@ export type FieldTriggerProps = {
   /** Runs on Enter (or Command and Enter), unless a list is open. Text triggers receive the text;
    * token triggers receive the mentions. */
   onSubmit?: ((value: string, details?: unknown) => void) | ((value: MentionValue) => void);
-  /** What screen readers hear once an `onSelect` promise has been pending for a second. */
+  /** What screen readers hear once an `onTriggerSelect` promise has been pending for a second. */
   pendingAnnouncement?: string;
   /** Where the list sits relative to the caret. `"bottom"` unless set. */
   side?: "top" | "bottom" | "left" | "right" | "inline-start" | "inline-end";
@@ -207,7 +207,7 @@ type Shared = FieldTriggerProps & {
 function TriggeredField({
   triggers = [],
   multiline,
-  onSelect,
+  onTriggerSelect,
   autoHighlight,
   loop,
   triggerShortcut,
@@ -318,7 +318,7 @@ function TriggeredField({
   return (
     <TriggerMenu
       triggers={asTextTriggers(triggers)}
-      onSelect={onSelect}
+      onSelect={onTriggerSelect}
       autoHighlight={highlight}
       loop={loop}
       shortcut={triggerShortcut}

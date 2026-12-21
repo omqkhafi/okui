@@ -12,8 +12,8 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/okui/field";
-import { Input } from "@/components/okui/input";
-import { PasswordInput } from "@/components/okui/password-input";
+import { EmailInput } from "@/components/okui/email-input";
+import { PasswordField } from "@/components/okui/password-field";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -43,10 +43,9 @@ export default function InputContextSignInExample() {
       <FieldGroup>
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
-          <Input
+          <EmailInput
             onValueChange={(value) => outcome(value, "input")} // @outcome
             fullWidth
-            type="email"
             required
             autoComplete="username"
             placeholder="name@example.com"
@@ -55,7 +54,7 @@ export default function InputContextSignInExample() {
         </Field>
         <Field name="password" invalid={refused ? true : undefined}>
           <FieldLabel>Password</FieldLabel>
-          <PasswordInput
+          <PasswordField
             fullWidth
             required
             autoComplete="current-password"

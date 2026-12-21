@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { EmailInput } from "@/components/okui/email-input";
 import {
   Input,
   InputClear,
@@ -14,7 +15,16 @@ import {
   InputGroupText,
 } from "@/components/okui/input";
 import { Label } from "@/components/okui/label";
+import {
+  PasswordField,
+  PasswordFieldInput,
+  PasswordFieldRules,
+  PasswordFieldStrength,
+  PasswordFieldToggle,
+} from "@/components/okui/password-field";
+import { SearchInput } from "@/components/okui/search-input";
 import { Textarea } from "@/components/okui/textarea";
+import { UrlInput } from "@/components/okui/url-input";
 import { MessagesProvider } from "@/hooks/okui/use-messages";
 import { FeedbackProvider, type FeedbackHandlers } from "@/lib/okui/feedback";
 import { SearchIcon } from "@/lib/okui/icons/search";
@@ -52,6 +62,7 @@ export function Fixtures() {
   const [width, setWidth] = useState(480);
   const [bio, setBio] = useState("");
   const [unnamed, setUnnamed] = useState(false);
+  const [showRules, setShowRules] = useState(true);
   return (
     <FeedbackProvider handlers={handlers}>
       <main className="mx-auto flex max-w-3xl flex-col gap-8 p-6">
@@ -121,6 +132,22 @@ export function Fixtures() {
             />
           ))}
           <Input fullWidth aria-label="Code" inputMode="numeric" data-testid="type-code" />
+        </section>
+
+        <section aria-label="Semantic fields" className="flex flex-col gap-3">
+          <EmailInput fullWidth aria-label="Email field" data-testid="email-input" />
+          <SearchInput fullWidth aria-label="Search field" data-testid="search-input" />
+          <UrlInput fullWidth aria-label="URL field" data-testid="url-input" />
+          <PasswordField fullWidth aria-label="Password field" data-testid="password-field" />
+          <PasswordField fullWidth>
+            <PasswordFieldInput aria-label="Signup password" data-testid="password-signup" />
+            <PasswordFieldToggle />
+            <PasswordFieldStrength />
+            {showRules ? <PasswordFieldRules rules={["length"]} /> : null}
+          </PasswordField>
+          <Button variant="secondary" onClick={() => setShowRules((value) => !value)}>
+            Toggle password rules
+          </Button>
         </section>
 
         <section aria-label="Digits" className="flex flex-col gap-3">

@@ -10,6 +10,7 @@ item: textarea
 example: textarea/basic
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
   - /docs/components/input/triggers
   - /docs/components/label
 ---
@@ -454,7 +455,8 @@ Enter يرسل وShift+Enter يضيف سطرًا، إلا إذا كانت قائ
 | `submitShortcut`     | `"enter" \| "mod+enter"`                             | لا شيء                | المفاتيح التي ترسل. مع `"enter"` يضيف Shift+Enter سطرًا.                                                                                                                   |
 | `onSubmit`           | `(value: string \| MentionValue) => void`            | لا شيء                | يستدعيها الاختصار بالنص، أو بقيمة الإشارات حين يُدرج محفِّز رموزًا. وبدونها يُرسَل النموذج.                                                                                     |
 | `triggers`           | `FieldTrigger[]`                                     | لا شيء                | الحروف التي تفتح قائمة اقتراحات عند المؤشر. انظر [المحفِّزات](#api-triggers).                                                                                               |
-| `onSelect`           | `(value, details) => void \| Promise`                | لا شيء                | تعمل حين يُختار اقتراح نصي. و`details.insert()` تُدرج نصًا آخر، و`details.preventDefault()` تتخطى الإدراج الافتراضي.                                                         |
+| `onTriggerSelect`    | `(value, details) => void \| Promise`                | لا شيء                | تعمل حين يُختار اقتراح نصي. و`details.insert()` تُدرج نصًا آخر، و`details.preventDefault()` تتخطى الإدراج الافتراضي. و`onSelect` هو الحدث الأصلي في HTML.                    |
+| `onSelect`           | حدث التحديد الأصلي                                   | لا شيء                | حدث تحديد النص الأصلي في HTML.                                                                                                                                            |
 | `autoHighlight`      | `boolean`                                            | `true`                | تحدّد أول مطابقة، فيختارها Enter وTab.                                                                                                                                     |
 | `loop`               | `boolean`                                            | `true`                | هل تلفّ الأسهم من آخر عنصر إلى الأول.                                                                                                                                      |
 | `triggerShortcut`    | `string`                                             | `"ctrl+space"`        | تعيد فتح مطابقة صرفتها Escape.                                                                                                                                            |

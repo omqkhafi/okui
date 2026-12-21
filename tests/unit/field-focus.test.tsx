@@ -23,8 +23,16 @@ import { Checkbox } from "../../registry/okui/components/checkbox";
 import { CodeInput } from "../../registry/okui/components/code-input";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
 import { DatePicker } from "../../registry/okui/components/date-picker";
-import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
-import { Input, InputGroup, InputGroupInput } from "../../registry/okui/components/input";
+import { EmailInput } from "../../registry/okui/components/email-input";
+import {
+  ExpandingInput,
+  Input,
+  InputGroup,
+  InputGroupInput,
+} from "../../registry/okui/components/input";
+import { PasswordField } from "../../registry/okui/components/password-field";
+import { SearchInput } from "../../registry/okui/components/search-input";
+import { UrlInput } from "../../registry/okui/components/url-input";
 import { PromptInput, PromptInputTextarea } from "../../registry/okui/components/prompt-input";
 import { Menu, Menubar, MenuTrigger } from "../../registry/okui/components/menu";
 import { MentionInput } from "../../registry/okui/components/mention-input";
@@ -174,6 +182,10 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   "Input type=date": (p) => <Input type="date" aria-label="x" {...p} />,
   "Input type=time": (p) => <Input type="time" aria-label="x" {...p} />,
   "Input type=email": (p) => <Input type="email" aria-label="x" {...p} />,
+  EmailInput: (p) => <EmailInput aria-label="x" {...p} />,
+  SearchInput: (p) => <SearchInput aria-label="x" {...p} />,
+  UrlInput: (p) => <UrlInput aria-label="x" {...p} />,
+  PasswordField: (p) => <PasswordField aria-label="x" {...p} />,
   Textarea: (p) => <Textarea aria-label="x" {...p} />,
   PromptInput: (p) => (
     <PromptInput {...p}>
@@ -199,7 +211,11 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,
   CodeInput: (p) => <CodeInput aria-label="x" {...p} />,
-  ExpandingSearch: (p) => <ExpandingSearch label="x" {...p} />,
+  "Input expanding": (p) => (
+    <ExpandingInput>
+      <Input aria-label="x" {...p} />
+    </ExpandingInput>
+  ),
 };
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);

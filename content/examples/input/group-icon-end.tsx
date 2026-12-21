@@ -1,5 +1,6 @@
+import { EmailInput } from "@/components/okui/email-input";
 import { Icon } from "@/components/okui/icon";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/okui/input";
+import { InputGroup, InputGroupAddon } from "@/components/okui/input";
 import { MailIcon } from "@/lib/okui/icons/mail";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
@@ -8,10 +9,9 @@ export default function InputGroupIconEndExample() {
   return (
     <div className="w-full max-w-xs">
       <InputGroup fullWidth>
-        <InputGroupInput
+        <EmailInput
           onValueChange={outcome} // @outcome
           aria-label="Email"
-          type="email"
           placeholder="name@example.com"
         />
         <InputGroupAddon align="inline-end">

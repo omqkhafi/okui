@@ -10,6 +10,7 @@ item: textarea
 example: textarea/basic
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
   - /docs/components/input/triggers
   - /docs/components/label
 ---
@@ -454,7 +455,8 @@ The bare variant has no box, so a Card around it is the box and draws the focus.
 | `submitShortcut`     | `"enter" \| "mod+enter"`                             | none                  | Which keys submit. With `"enter"`, Shift+Enter adds a line.                                                                                                                                    |
 | `onSubmit`           | `(value: string \| MentionValue) => void`            | none                  | Called by the shortcut with the text, or with the mention value when a trigger inserts tokens. Without it, the form is submitted.                                                              |
 | `triggers`           | `FieldTrigger[]`                                     | none                  | Characters that open a list of suggestions at the caret. See [Triggers](#api-triggers).                                                                                                        |
-| `onSelect`           | `(value, details) => void \| Promise`                | none                  | Runs when a text suggestion is chosen. `details.insert()` inserts other text, and `details.preventDefault()` skips the default insertion.                                                      |
+| `onTriggerSelect`    | `(value, details) => void \| Promise`                | none                  | Runs when a text suggestion is chosen. `details.insert()` inserts other text, and `details.preventDefault()` skips the default insertion. `onSelect` is the native HTML event.                 |
+| `onSelect`           | native select event                                  | none                  | The native HTML text-selection event.                                                                                                                                                          |
 | `autoHighlight`      | `boolean`                                            | `true`                | Highlights the first match, so Enter and Tab choose it.                                                                                                                                        |
 | `loop`               | `boolean`                                            | `true`                | Whether the arrow keys wrap from the last item to the first.                                                                                                                                   |
 | `triggerShortcut`    | `string`                                             | `"ctrl+space"`        | Reopens a match dismissed with Escape.                                                                                                                                                         |

@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { Input } from "../../registry/okui/components/input";
+import { UrlInput } from "../../registry/okui/components/url-input";
 import {
   completeUrl,
   defaultProtocol,
@@ -13,7 +14,7 @@ import {
 } from "../../registry/okui/lib/url";
 
 const html = (props: Record<string, unknown>) =>
-  renderToStaticMarkup(<Input aria-label="Website" type="url" {...props} />);
+  renderToStaticMarkup(<UrlInput aria-label="Website" {...props} />);
 
 describe("completeUrl", () => {
   test("writes https in front of a link that has no protocol", () => {
@@ -123,7 +124,7 @@ describe("a url Input", () => {
   });
 
   test("other types ignore the url options", () => {
-    const out = renderToStaticMarkup(<Input aria-label="x" type="text" openable protocol="http" />);
+    const out = renderToStaticMarkup(<Input aria-label="x" type="text" />);
     expect(out).not.toContain("noopener");
   });
 });

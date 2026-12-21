@@ -58,8 +58,8 @@ describe("an Input with suggestions", () => {
     expect(out).toContain('type="search"');
   });
 
-  test("a search field keeps its magnifier unless it is turned off", () => {
-    expect(html({ type: "search" })).toContain("<svg");
+  test("a search field with suggestions keeps a magnifier when an icon is given", () => {
+    expect(html({ type: "search", icon: <svg /> })).toContain("<svg");
     expect(html({ type: "search", icon: false })).not.toContain("<svg");
     expect(html()).not.toContain("<svg");
   });
@@ -70,8 +70,8 @@ describe("an Input with suggestions", () => {
     expect(html({ type: "password" })).not.toContain('role="combobox"');
   });
 
-  test("an email field keeps its own list", () => {
-    expect(html({ type: "email" })).toContain('inputMode="email"');
+  test("an email type with suggestions stays a text suggestion field, not an email list", () => {
+    expect(html({ type: "email" })).not.toContain('role="combobox"');
   });
 
   test("follows what is typed, and asks the browser for no autofill of its own", () => {

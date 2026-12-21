@@ -13,6 +13,20 @@ related:
 
 OKUI في النسخة v0 وليس له رقم إصدار بعد. لا يُحفظ شيء من أجل التوافق: إذا استُبدل شيء ذهبت صورته القديمة، وتقول هذه الصفحة ما عليك تغييره.
 
+## الحقول المتمددة {/* #expanding-fields */}
+
+الزر الذي يفتح حقلًا لم يعد مكوّن بحث. غلّف [`Input`](/docs/components/input) أو [`EmailInput`](/docs/components/input/email) أو [`SearchInput`](/docs/components/input/search) أو [`UrlInput`](/docs/components/input/url) أو [`PasswordField`](/docs/components/input/password) أو [`Textarea`](/docs/components/textarea) بـ `ExpandingInput`. و`expandFrom` هو `auto` أو `start` أو `center` أو `end`، والافتراضي `auto`. ونتائج البحث المجمّعة هي `items` على SearchInput، والاختيار `onResultSelect`. وذهب البحث المتمدد.
+
+## الحقول الدلالية {/* #semantic-fields */}
+
+`Input` هو الحقل الأصلي لسطر واحد. والبريد والبحث والرابط واجهات مخصّصة، وكلمة المرور بما يزيد على المتصفح هي `PasswordField`.
+
+- استخدم [`EmailInput`](/docs/components/input/email) و[`SearchInput`](/docs/components/input/search) و[`UrlInput`](/docs/components/input/url) بدل `Input` مع `type="email"` أو `type="search"` أو `type="url"` والخصائص المخصّصة القديمة (`domains` و`onSearch` و`protocol` و`openable` وغيرها). والنوع الأصلي على Input هو حقل المتصفح بلا زينة مخصّصة.
+- النهاية الثابتة للبريد هي `suffix` على `EmailInput`، وهي نص. و`suffix` على `Input` للعرض وليس جزءًا من القيمة.
+- [`PasswordField`](/docs/components/input/password) يحل محل مكوّن كلمة المرور القديم. والوضع الافتراضي يرسم الحقل وزر الإظهار. والوضع المركّب يأخذ `PasswordFieldInput` والأجزاء الأخرى أبناءً. و`className` يستهدف الجذر دائمًا.
+- استدعاء المحفِّز على Input وTextarea هو `onTriggerSelect`. وعاد `onSelect` حدث تحديد النص الأصلي في HTML.
+- التثبيت ما زال `@okui/input`. وخيارات النص الحر التي كانت في صفحة حقل النص صارت في صفحة [حقل الإدخال](/docs/components/input).
+
 ## نظام التصميم {/* #design-system */}
 
 أسلوب واحد مسطّح، ومجموعة واحدة من الرموز. كل مقاس وتعبئة وسطح وظل ومدة يستعملها مكوّن هي الآن رمز مسمّى، والمكوّنات تقرؤها. إن كنت تثبّت المكوّنات ولا تلمس أنماطها فستحصل على الشكل الجديد حين تثبّتها من جديد. وإن كنت تقرأ رموز OKUI في CSS الخاص بك فاقرأ قسم «المحذوف» أدناه أولًا.

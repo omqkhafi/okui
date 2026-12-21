@@ -1,13 +1,12 @@
-import { Input } from "@/components/okui/input";
+import { EmailInput } from "@/components/okui/email-input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputEmailDomainsAddExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <Input
+      <EmailInput
         onValueChange={outcome} // @outcome
-        type="email"
         fullWidth
         aria-label="Email"
         placeholder="name@example.com"

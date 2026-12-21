@@ -1,17 +1,23 @@
-import { PasswordInput } from "@/components/okui/password-input";
+import {
+  PasswordField,
+  PasswordFieldInput,
+  PasswordFieldRules,
+  PasswordFieldToggle,
+} from "@/components/okui/password-field";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputPasswordRulesExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-xs">
-      <PasswordInput
+      <PasswordField
         onValueChange={outcome} // @outcome
         fullWidth
-        aria-label="Password"
-        placeholder="Password"
-        rules={["length", "lower", "upper", "number", "symbol"]}
-      />
+      >
+        <PasswordFieldInput aria-label="Password" placeholder="Password" />
+        <PasswordFieldToggle />
+        <PasswordFieldRules rules={["length", "lower", "upper", "number", "symbol"]} />
+      </PasswordField>
     </div>
   );
 }

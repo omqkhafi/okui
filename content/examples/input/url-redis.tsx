@@ -1,14 +1,13 @@
-import { Input } from "@/components/okui/input";
+import { UrlInput } from "@/components/okui/url-input";
 import { useOutcome } from "@/docs/outcome"; // @outcome
 
 export default function InputUrlRedisExample() {
   const outcome = useOutcome(); // @outcome
   return (
     <div className="w-full max-w-sm">
-      <Input
+      <UrlInput
         onValueChange={outcome} // @outcome
         fullWidth
-        type="url"
         protocol="redis"
         protocols={["redis", "rediss"]}
         aria-label="Redis server"

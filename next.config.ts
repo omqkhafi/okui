@@ -86,6 +86,17 @@ const config: NextConfig = {
           ];
         }),
       ),
+      // Expanding Search is now ExpandingInput around any field.
+      ...["/:locale(en|ar)", ""].flatMap((prefix) =>
+        ["/docs/components", "/components"].flatMap((base) => {
+          const source = `${prefix}${base}/input/expanding-search`;
+          const destination = `${prefix.replace("(en|ar)", "")}/docs/components/input/expanding`;
+          return [
+            { source, destination, permanent: true },
+            { source: `${source}.md`, destination: `${destination}.md`, permanent: true },
+          ];
+        }),
+      ),
       // Morph Select is the `morph` of a Select.
       ...["/:locale(en|ar)", ""].flatMap((prefix) =>
         ["/docs/components", "/components"].flatMap((base) => {

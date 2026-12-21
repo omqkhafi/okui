@@ -12,33 +12,34 @@ item: input
 example: input/type-url
 related:
   - /docs/components/input
+  - /docs/components/input/expanding
 ---
 
 ## Usage {/* #usage */}
 
-A link field is an `Input` with `type="url"`. It is installed with Input, and completes and checks the link when the person leaves it.
+A link field is `UrlInput`. It is installed with Input, and completes and checks the link when the person leaves it.
 
 ```tsx
-import { Input } from "@/components/okui/input";
+import { UrlInput } from "@/components/okui/url-input";
 
-<Input type="url" aria-label="Website" openable onValueChange={setUrl} />;
+<UrlInput aria-label="Website" openable onValueChange={setUrl} />;
 ```
 
-A link field is completed and checked when the person leaves it, with no option to turn on. `example.com` is held as `https://example.com`, a link that is not one the field accepts is marked invalid, and the field has a link icon. Every option of a text field works on it, and the options below are for links.
+A link field is completed and checked when the person leaves it, with no option to turn on. `example.com` is held as `https://example.com`, a link that is not one the field accepts is marked invalid, and the field has a link icon. A native `type="url"` on [Input](/docs/components/input) is the browser field, with no completion.
 
 ## API reference {/* #api */}
 
-These props come on top of the props of [Input](/docs/components/input#api), which this field also takes.
+UrlInput takes the look and the native attributes of a text field, plus these.
 
 <PropsTable>
 
-| Prop            | Type                              | Default                                     | Description                                                                                                  |
-| --------------- | --------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `protocol`      | `string \| false`                 | `https` if accepted, else `http`, else none | For `type="url"`: written in front of a link that has none once the field is left. `false` writes none.      |
-| `protocols`     | `string[] \| "web" \| "database"` | `["https", "http"]`                         | For `type="url"`: the protocols the field accepts. Another one makes it invalid when it is left.             |
-| `normalize`     | `boolean`                         | `true`                                      | For `type="url"`: trims the link and writes its protocol and host in lower case when the field is left.      |
-| `openable`      | `boolean`                         | `false`                                     | For `type="url"`: a button at the end that opens the link in a new tab, once it is a link the field accepts. |
-| `openProtocols` | `string[]`                        | `["https", "http", "mailto", "tel"]`        | For `type="url"`: the protocols the button of `openable` opens. A database link gets no button.              |
+| Prop            | Type                              | Default                                     | Description                                                                                |
+| --------------- | --------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `protocol`      | `string \| false`                 | `https` if accepted, else `http`, else none | Written in front of a link that has none once the field is left. `false` writes none.      |
+| `protocols`     | `string[] \| "web" \| "database"` | `["https", "http"]`                         | The protocols the field accepts. Another one makes it invalid when it is left.             |
+| `normalize`     | `boolean`                         | `true`                                      | Trims the link and writes its protocol and host in lower case when the field is left.      |
+| `openable`      | `boolean`                         | `false`                                     | A Button at the end that opens the link in a new tab, once it is a link the field accepts. |
+| `openProtocols` | `string[]`                        | `["https", "http", "mailto", "tel"]`        | The protocols the button of `openable` opens. A database link gets no button.              |
 
 </PropsTable>
 

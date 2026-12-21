@@ -8,16 +8,18 @@ import { ColorPicker } from "../../registry/okui/components/color-picker";
 import { DateInput, TimeInput } from "../../registry/okui/components/date-input";
 import { DatePicker } from "../../registry/okui/components/date-picker";
 import { FileDropzone } from "../../registry/okui/components/file-dropzone";
-import { ExpandingSearch } from "../../registry/okui/components/expanding-search";
 import { InlineEdit } from "../../registry/okui/components/inline-edit";
-import { Input, InputGroup } from "../../registry/okui/components/input";
+import { ExpandingInput, Input, InputGroup } from "../../registry/okui/components/input";
 import {
   Pagination,
   PaginationGoto,
   PaginationPageSize,
 } from "../../registry/okui/components/pagination";
 import { NumberInput } from "../../registry/okui/components/number-input";
-import { PasswordInput } from "../../registry/okui/components/password-input";
+import { EmailInput } from "../../registry/okui/components/email-input";
+import { PasswordField } from "../../registry/okui/components/password-field";
+import { SearchInput } from "../../registry/okui/components/search-input";
+import { UrlInput } from "../../registry/okui/components/url-input";
 import { PromptInput, PromptInputTextarea } from "../../registry/okui/components/prompt-input";
 import { PhoneInput } from "../../registry/okui/components/phone-input";
 import { MorphSelect } from "../../registry/okui/components/morph-select";
@@ -71,10 +73,17 @@ const FIELDS: Record<string, (props: Record<string, unknown>) => React.ReactElem
     </Pagination>
   ),
   NumberInput: (p) => <NumberInput aria-label="x" {...p} />,
-  PasswordInput: (p) => <PasswordInput aria-label="x" {...p} />,
+  EmailInput: (p) => <EmailInput aria-label="x" {...p} />,
+  SearchInput: (p) => <SearchInput aria-label="x" {...p} />,
+  UrlInput: (p) => <UrlInput aria-label="x" {...p} />,
+  PasswordField: (p) => <PasswordField aria-label="x" {...p} />,
   PhoneInput: (p) => <PhoneInput aria-label="x" {...p} />,
   ScrubInput: (p) => <ScrubInput aria-label="x" label="x" {...p} />,
-  ExpandingSearch: (p) => <ExpandingSearch label="x" {...p} />,
+  "Input expanding": (p) => (
+    <ExpandingInput>
+      <Input aria-label="x" {...p} />
+    </ExpandingInput>
+  ),
   DateInput: (p) => <DateInput aria-label="x" {...p} />,
   TimeInput: (p) => <TimeInput aria-label="x" {...p} />,
   DatePicker: (p) => <DatePicker aria-label="x" {...p} />,
@@ -95,7 +104,10 @@ const FLAT = new Set([
   "TriggerMenu",
   "PaginationGoto",
   "NumberInput",
-  "PasswordInput",
+  "EmailInput",
+  "SearchInput",
+  "UrlInput",
+  "PasswordField",
   "PhoneInput",
   "ScrubInput",
   "DateInput",
@@ -110,6 +122,7 @@ const FLAT = new Set([
   "MentionInput",
   "DatePicker",
   "PaginationPageSize",
+  "Input expanding",
 ]);
 
 describe("every field has the same variant and focusRing options", () => {

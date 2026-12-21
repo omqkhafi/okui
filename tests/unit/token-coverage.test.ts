@@ -45,7 +45,6 @@ const READS = [
     "components/badge-animated.tsx": 1,
     "components/field.tsx": 2,
     "components/hold-button.tsx": 2,
-    "components/input.tsx": 1,
     "components/toolbar.tsx": 1,
     "lib/control.ts": 1,
     "lib/look-maps.ts": 1,

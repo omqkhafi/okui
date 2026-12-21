@@ -13,7 +13,7 @@ export default function InputOnValueChangeExample() {
         aria-label="الاسم"
         placeholder="الاسم"
         value={value}
-        onValueChange={(next, details) => setValue(details.reason === "clear-press" ? "" : next)}
+        onValueChange={(next, details) => setValue(details?.reason === "clear-press" ? "" : next)}
       />
       <p className="text-sm text-muted-foreground">كتبتَ: {value || "لا شيء بعد"}</p>
     </div>

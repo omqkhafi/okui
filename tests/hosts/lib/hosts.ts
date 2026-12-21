@@ -149,7 +149,6 @@ export const ITEMS = [
   "menu",
   "dialog",
   "command",
-  "expanding-search",
   "trigger-menu",
   "alert",
   "empty-state",
@@ -350,6 +349,7 @@ import { ChevronLeftIcon } from "${h.alias}lib/okui/icons/chevron-left";
 import { Button, ButtonGroup, ButtonGroupSeparator } from "${h.alias}components/okui/button";
 import { Icon } from "${h.alias}components/okui/icon";
 import {
+  ExpandingInput,
   Input,
   InputClear,
   InputGroup,
@@ -357,6 +357,7 @@ import {
   InputGroupInput,
   InputGroupText,
 } from "${h.alias}components/okui/input";
+import { SearchInput } from "${h.alias}components/okui/search-input";
 import {
   Field,
   FieldDescription,
@@ -394,7 +395,6 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipShortcut, TooltipTrigg
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "${h.alias}components/okui/popover";
 import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Menubar } from "${h.alias}components/okui/menu";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "${h.alias}components/okui/command";
-import { ExpandingSearch } from "${h.alias}components/okui/expanding-search";
 import { TriggerMenu, TriggerMenuInput } from "${h.alias}components/okui/trigger-menu";
 import { Dialog, DialogAction, DialogCancel, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "${h.alias}components/okui/dialog";
 import { Toaster, toast } from "${h.alias}components/okui/toast";
@@ -615,7 +615,9 @@ function Probe() {
           <CommandItem value="open">Open</CommandItem>
         </CommandList>
       </Command>
-      <ExpandingSearch label="Search docs" items={[{ id: "a", title: "Alpha", group: "Docs" }]} />
+      <ExpandingInput>
+        <SearchInput aria-label="Search docs" items={[{ id: "a", title: "Alpha", group: "Docs" }]} />
+      </ExpandingInput>
       <TriggerMenu triggers={[{ char: "@", items: ["Aisha", "Omar"] }]}>
         <TriggerMenuInput aria-label="Message" />
       </TriggerMenu>

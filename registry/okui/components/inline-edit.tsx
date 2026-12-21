@@ -863,7 +863,6 @@ function InlineEdit({
         inputMode={inputMode}
         autoComplete={autoComplete}
         numerals={numerals}
-        domains={[]}
         {...(fieldProps as Partial<InputProps>)}
         className={cn(fieldClass, TEXT_FIT, fieldProps?.className)}
       />

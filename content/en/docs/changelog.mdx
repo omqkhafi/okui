@@ -13,6 +13,20 @@ related:
 
 OKUI is v0 and has no version number yet. Nothing is kept for compatibility: when something is replaced, the old form is gone, and this page says what to change.
 
+## Expanding fields {/* #expanding-fields */}
+
+The button that opens into a field is no longer a search component. Wrap [`Input`](/docs/components/input), [`EmailInput`](/docs/components/input/email), [`SearchInput`](/docs/components/input/search), [`UrlInput`](/docs/components/input/url), [`PasswordField`](/docs/components/input/password) or [`Textarea`](/docs/components/textarea) in `ExpandingInput`. `expandFrom` is `auto`, `start`, `center` or `end`, and the default is `auto`. Grouped search results are `items` on SearchInput; a choice is `onResultSelect`. Expanding Search is gone.
+
+## Semantic fields {/* #semantic-fields */}
+
+`Input` is the one-line primitive. Email, search and links are dedicated APIs, and a password with more than the browser gives is `PasswordField`.
+
+- Use [`EmailInput`](/docs/components/input/email), [`SearchInput`](/docs/components/input/search) and [`UrlInput`](/docs/components/input/url) instead of `Input` with `type="email"`, `type="search"` or `type="url"` and the old specialized props (`domains`, `onSearch`, `protocol`, `openable` and the rest). A native type on Input is the browser field, with no specialized chrome.
+- A fixed email ending is `EmailInput` `suffix`, a string. `Input` `suffix` is decoration and never part of the value.
+- [`PasswordField`](/docs/components/input/password) replaces the old password component. Default mode draws the input and the show button. Compound mode takes `PasswordFieldInput` and the other parts as children. `className` always targets the root.
+- The trigger callback on Input and Textarea is `onTriggerSelect`. Native `onSelect` is the HTML text-selection event again.
+- Install is still `@okui/input`. The free-text options that lived on a Text input page are on the [Input](/docs/components/input) page.
+
 ## The design system {/* #design-system */}
 
 One flat style, one set of tokens. Every size, fill, surface, shadow and duration that a component uses is now a named token, and the components read them. If you only install components and never touch their CSS, you get the new look when you install them again. If you read OKUI's tokens in your own CSS, read Removed below first.

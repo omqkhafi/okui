@@ -90,10 +90,10 @@ const CONTROLS = [
   "model-picker",
   "scrub-input",
   "number-input",
-  "password-input",
+  "password-field",
   "phone-input",
   "pagination",
-  "expanding-search",
+  "expanding-field",
   "menubar-trigger",
   "nav-trigger",
   "prompt-input",
@@ -117,7 +117,7 @@ const LAYOUT_UNIT = 1 / 64;
 /** Controls whose words are not drawn: an icon button, a search that is closed, a placeholder. */
 const NO_WORDS = [
   "button-icon",
-  "expanding-search",
+  "expanding-field",
   "prompt-input",
   "prompt-input-bare",
   "skeleton",

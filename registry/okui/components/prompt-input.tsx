@@ -268,7 +268,7 @@ type PromptInputTextareaProps = Omit<
    */
   triggers?: FieldTrigger[];
   /** Called when a suggestion is chosen, with its value and the details a trigger gives. */
-  onSelect?: FieldTriggerProps["onSelect"];
+  onSelect?: FieldTriggerProps["onTriggerSelect"];
 };
 
 function isComposing(event: React.KeyboardEvent) {
@@ -334,7 +334,7 @@ function PromptInputTextarea({
   if (triggers && triggers.length > 0) {
     // The field's own submit event is not the list's: the form sends, and Enter is handled above.
     const { onSubmit: _own, ...field } = shared as typeof shared & { onSubmit?: unknown };
-    return <Textarea {...field} triggers={triggers} onSelect={onSelect} autoHighlight />;
+    return <Textarea {...field} triggers={triggers} onTriggerSelect={onSelect} autoHighlight />;
   }
   return <Textarea {...shared} />;
 }

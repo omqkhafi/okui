@@ -100,7 +100,7 @@ type FocusMap = Record<FieldVariant, { quiet: string; ring: string }>;
  *
  * - `self`: the field is the focused element (an Input, a Textarea, a mention editor).
  * - `within`: the field is a box around the focused control (a group, a Select, a Tag input, an
- *   Expanding search). The focused part is the text control or the trigger inside, so a clear
+ *   expanding field). The focused part is the text control or the trigger inside, so a clear
  *   button keeps its own ring.
  * - `part`: the focus is one part of the field (a segment of a date).
  * - `editor`: the field holds a rich text editor, whose focus is its editable area.

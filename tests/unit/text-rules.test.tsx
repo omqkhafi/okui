@@ -2,7 +2,12 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { EMAIL_DOMAINS, Input, resolveEmailDomains } from "../../registry/okui/components/input";
+import {
+  EMAIL_DOMAINS,
+  EmailInput,
+  resolveEmailDomains,
+} from "../../registry/okui/components/email-input";
+import { Input } from "../../registry/okui/components/input";
 import { toNumerals } from "../../registry/okui/lib/digits";
 import { applyTextRules, hasTextRules } from "../../registry/okui/lib/text-rules";
 
@@ -132,7 +137,7 @@ describe("clearable", () => {
 
 describe("email domains", () => {
   const html = (props: Record<string, unknown>) =>
-    renderToStaticMarkup(<Input type="email" aria-label="Email" {...props} />);
+    renderToStaticMarkup(<EmailInput aria-label="Email" {...props} />);
 
   test("the common ones by default, added ones first, excluded ones out", () => {
     expect(resolveEmailDomains()).toEqual([...EMAIL_DOMAINS]);
@@ -173,7 +178,7 @@ describe("email domains", () => {
 describe("a fixed ending on an email Input", () => {
   const html = (props: Record<string, unknown>) =>
     renderToStaticMarkup(
-      <Input type="email" aria-label="Email" suffix="@sac.com.sa" name="email" {...props} />,
+      <EmailInput aria-label="Email" suffix="@sac.com.sa" name="email" {...props} />,
     );
 
   test("shows the name and the ending, and the form gets the whole address", () => {
@@ -200,7 +205,7 @@ describe("a fixed ending on an email Input", () => {
   });
 
   test("without an ending, the field is as before", () => {
-    const out = renderToStaticMarkup(<Input type="email" aria-label="Email" name="email" />);
+    const out = renderToStaticMarkup(<EmailInput aria-label="Email" name="email" />);
     expect(out).toContain('type="email"');
     expect(out).not.toContain('type="hidden"');
   });

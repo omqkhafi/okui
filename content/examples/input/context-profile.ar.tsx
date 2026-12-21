@@ -19,6 +19,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/okui/field";
+import { EmailInput } from "@/components/okui/email-input";
 import {
   Input,
   InputGroup,
@@ -81,10 +82,9 @@ export default function InputContextProfileExample() {
             </Field>
             <Field name="email">
               <FieldLabel>البريد الإلكتروني</FieldLabel>
-              <Input
+              <EmailInput
                 onValueChange={(value) => outcome(value, "input 2")} // @outcome
                 fullWidth
-                type="email"
                 required
                 autoComplete="email"
                 defaultValue="nora@example.com"
