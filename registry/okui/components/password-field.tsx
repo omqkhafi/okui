@@ -79,11 +79,9 @@ const PART: Record<
   },
 };
 
-const END_ROOM =
-  "me-[calc((var(--ok-password-field-field)-var(--ok-password-field-part))/2-var(--ok-password-field-gap)*2)]";
 const MARK =
   "inline-flex size-(--ok-password-field-part) shrink-0 items-center justify-center text-muted-foreground";
-const BUTTON = "text-muted-foreground hover:text-foreground";
+const BUTTON = "rounded-inner text-muted-foreground hover:text-foreground";
 const LEVEL_COLOR = ["", "bg-destructive", "bg-warning", "bg-success/70", "bg-success"];
 
 const has = (node: React.ReactNode) => node !== undefined && node !== null && node !== false;
@@ -543,12 +541,7 @@ function PasswordFieldInputInner({
     (ctx.capsLockWarning || matched || ctx.hoisted.length > 0 || has(suffix)) ? (
       <span className={cn("flex items-center gap-(--ok-password-field-gap)", part.tokens)}>
         {has(suffix) ? <span>{suffix}</span> : null}
-        <span
-          className={cn(
-            "pointer-events-auto flex items-center gap-(--ok-space-stack-xs)",
-            END_ROOM,
-          )}
-        >
+        <span className="pointer-events-auto flex items-center gap-(--ok-space-stack-xs)">
           {ctx.capsLockWarning && ctx.caps ? (
             <span aria-hidden="true" title={messages.capsLockOn} className={MARK}>
               <Icon icon={ArrowUpIcon} className="size-(--ok-password-field-icon)" />

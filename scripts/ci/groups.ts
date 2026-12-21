@@ -145,6 +145,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
   "bar-chart": ["bar-chart"],
   beam: ["a11y"],
   breadcrumb: ["a11y"],
+  bubble: ["a11y"],
   button: ["button"],
   calendar: ["a11y"],
   card: ["card"],

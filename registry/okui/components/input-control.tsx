@@ -226,6 +226,7 @@ export function AdornedFieldShell({
   const startWidth = useWidth(startBox, hasPrefix);
   const suffixWidth = useWidth(suffixBox, hasSuffix);
 
+  const startButton = !loading && shown !== null && Boolean(onIconPress) && !hasPrefix;
   const slot =
     "flex size-(--ok-input-icon) shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-full";
   let lead: React.ReactNode = null;
@@ -263,8 +264,10 @@ export function AdornedFieldShell({
         tabIndex={-1}
         aria-label={messages.search}
         className={cn(
-          slot,
-          "ok-press ok-focus-ring ok-hover rounded-(--ok-radius-control) hover:text-foreground",
+          startButton
+            ? "inline-flex size-(--ok-input-clear) shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-(--ok-input-icon)"
+            : slot,
+          "ok-press ok-focus-ring ok-hover rounded-inner hover:text-foreground",
         )}
         onClick={(event) => {
           emit("press", { source: event.detail === 0 ? "keyboard" : "pointer" });
@@ -293,11 +296,16 @@ export function AdornedFieldShell({
   const edge = lookVariant === "bare" && !focusRing ? "0px" : "var(--ok-input-px)";
   const padStart = hasPrefix
     ? sum("var(--ok-input-px)", "var(--ok-input-start)", "var(--ok-input-affix-gap)")
-    : holds
-      ? "calc(var(--ok-input-px) * 2 + var(--ok-input-icon))"
-      : edge;
+    : startButton
+      ? "calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap))"
+      : holds
+        ? "calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))"
+        : edge;
+  const hasEndControl = keyCap || clearable || Boolean(end);
   const endControl = keyCap || clearable;
-  const endRoom = wide ? KBD_WIDE_ROOM : "calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))";
+  const endRoom = wide
+    ? KBD_WIDE_ROOM
+    : "calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap))";
   const padEnd = hasSuffix
     ? sum("var(--ok-input-suffix)", endControl ? endRoom : "var(--ok-input-px)", extraEnd)
     : sum(endControl ? endRoom : edge, extraEnd);
@@ -335,6 +343,7 @@ export function AdornedFieldShell({
     "relative inline-flex max-w-full",
     fullWidth && !group && "w-full",
     group && "relative flex h-full min-w-0 flex-1 items-center",
+    "[--ok-radius-outer:var(--ok-radius-control)] [--ok-inset:var(--ok-chip-room)]",
     INPUT_TOKENS[lookSize],
   );
 
@@ -346,7 +355,8 @@ export function AdornedFieldShell({
           ref={startBox}
           data-slot="input-start"
           className={cn(
-            "absolute inset-y-0 start-(--ok-input-px) flex items-center gap-(--ok-input-gap)",
+            "absolute inset-y-0 flex items-center gap-(--ok-input-gap)",
+            startButton ? "start-(--ok-chip-room)" : "start-(--ok-input-px)",
             !onIconPress && "pointer-events-none",
           )}
         >
@@ -358,18 +368,16 @@ export function AdornedFieldShell({
           ) : null}
         </div>
       ) : null}
-      {hasSuffix || keyCap || clearable || end ? (
+      {hasSuffix || hasEndControl ? (
         <div
           data-slot="input-end"
-          className="absolute inset-y-0 end-(--ok-input-gap) flex items-center gap-(--ok-input-gap)"
+          className={cn(
+            "absolute inset-y-0 flex items-center gap-(--ok-input-gap)",
+            hasEndControl ? "end-(--ok-chip-room)" : "end-(--ok-input-px)",
+          )}
         >
           {hasSuffix ? (
-            <span
-              ref={suffixBox}
-              dir="auto"
-              data-slot="input-suffix"
-              className={cn(affixText, !(keyCap || clearable) && "me-(--ok-input-gap)")}
-            >
+            <span ref={suffixBox} dir="auto" data-slot="input-suffix" className={affixText}>
               {suffix}
             </span>
           ) : null}
@@ -381,7 +389,7 @@ export function AdornedFieldShell({
                 <kbd
                   aria-hidden
                   dir="ltr"
-                  className="ok-step-2xs pointer-events-none me-1 inline-flex h-(--ok-badge-md) items-center gap-0.5 rounded-(--ok-radius-control) bg-(--ok-fill-1) px-1.5 font-sans leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
+                  className="ok-step-2xs pointer-events-none inline-flex h-(--ok-badge-md) items-center gap-0.5 rounded-inner bg-(--ok-fill-1) px-1.5 font-sans leading-none text-muted-foreground [.peer:is(:focus,[data-filled])~div_&]:invisible"
                 >
                   {hint.text}
                 </kbd>
@@ -433,7 +441,7 @@ export function InputClear({
     <InputClearPrimitive
       aria-label={label ?? messages.clear}
       className={cn(
-        "ok-press ok-focus-ring ok-hover relative order-1 me-1 inline-flex size-(--ok-control-xs) shrink-0 items-center justify-center rounded-(--ok-radius-control) text-muted-foreground transition-colors hover:text-foreground",
+        "ok-press ok-focus-ring ok-hover relative order-1 me-(--ok-chip-room) inline-flex size-(--ok-input-clear) shrink-0 items-center justify-center rounded-inner text-muted-foreground transition-colors hover:text-foreground",
         "pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:m-auto pointer-coarse:after:size-full pointer-coarse:after:min-h-(--ok-control-xs) pointer-coarse:after:min-w-(--ok-control-xs)",
         className,
       )}

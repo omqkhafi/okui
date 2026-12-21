@@ -24,7 +24,7 @@ import { foundationTokens, tokenUses, tokenUsesOf } from "./helpers/tokens";
 // One name per component family: a file named `<name>-*.tsx` (gantt-chart-axis) is a part of it.
 const COMPONENTS = `
   accordion activity agent-status alert announcement-bar area-chart async-table attachment
-  avatar badge bar-chart beam breadcrumb button calendar card carousel chart checkbox
+  avatar badge bar-chart beam breadcrumb bubble button calendar card carousel chart checkbox
   choropleth-chart citation code collapsible color-picker command confirm-button confirmation
   context countdown data-grid data-table date-input date-picker dialog diff-review doubt-button
   drawer editable-table email-input empty-state field field-triggers file-dropzone float funnel-chart

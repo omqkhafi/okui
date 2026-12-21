@@ -227,6 +227,26 @@ export type MessageMessages = {
   stopped: string;
 };
 
+/** Localized strings for the Bubble component and its parts. */
+export type BubbleMessages = {
+  /** Shown beside a timestamp when a message has been edited. */
+  edited: string;
+  /** Accessible delivery receipt labels for a bubble's status icon. */
+  sending: string;
+  sent: string;
+  delivered: string;
+  read: string;
+  failed: string;
+  /** Announced by a typing indicator when no sender name is given. */
+  typing: string;
+  /** Announced by a typing indicator with a sender name, e.g. "Sara is typing". */
+  typingBy: (name: string) => string;
+  /** Accessible name for a quoted reply when no custom label is provided. */
+  replyTo: (author: string) => string;
+  /** Accessible label combining a reaction name and its count. */
+  reactionCount: (label: string, count: number) => string;
+};
+
 export type MessageScrollerMessages = {
   /** The name of the log that holds a conversation. */
   label: string;
@@ -1482,6 +1502,7 @@ export type Messages = {
   trace: TraceMessages;
   markdown: MarkdownMessages;
   message: MessageMessages;
+  bubble: BubbleMessages;
   messageScroller: MessageScrollerMessages;
   promptInput: PromptInputMessages;
   attachment: AttachmentMessages;
@@ -2590,6 +2611,18 @@ export const en: Messages = {
     error: "Something went wrong.",
     stopped: "Stopped.",
   },
+  bubble: {
+    edited: "Edited",
+    sending: "Sending",
+    sent: "Sent",
+    delivered: "Delivered",
+    read: "Read",
+    failed: "Failed to send",
+    typing: "Typing",
+    typingBy: (name) => `${name} is typing`,
+    replyTo: (author) => `Replying to ${author}`,
+    reactionCount: (label, count) => `${label}, ${count}`,
+  },
   messageScroller: { label: "Conversation", jumpToLatest: "Jump to latest" },
   promptInput: { label: "Message", placeholder: "Write a message", send: "Send", stop: "Stop" },
   attachment: {
@@ -3695,6 +3728,18 @@ export const ar: Messages = {
     pending: "في انتظار الردّ",
     error: "حدث خطأ ما.",
     stopped: "تم الإيقاف.",
+  },
+  bubble: {
+    edited: "مُعدَّلة",
+    sending: "جارٍ الإرسال",
+    sent: "أُرسلت",
+    delivered: "وصلت",
+    read: "قُرئت",
+    failed: "فشل الإرسال",
+    typing: "يكتب الآن",
+    typingBy: (name) => `${name} يكتب الآن`,
+    replyTo: (author) => `ردّ على ${author}`,
+    reactionCount: (label, count) => `${label}، ${count}`,
   },
   messageScroller: { label: "المحادثة", jumpToLatest: "الانتقال إلى الأحدث" },
   promptInput: { label: "الرسالة", placeholder: "اكتب رسالة", send: "إرسال", stop: "إيقاف" },

@@ -123,7 +123,8 @@ export function SuggestField({
   };
   const variant = group?.variant ?? look.variant ?? "soft";
   const edge = variant === "bare" && !look.focusRing ? "0px" : "var(--ok-input-px)";
-  const lead = shown !== null ? "calc(var(--ok-input-px) * 2 + var(--ok-input-icon))" : edge;
+  const lead =
+    shown !== null ? "calc(var(--ok-input-px) + var(--ok-input-icon) + var(--ok-input-gap))" : edge;
   const box = group ? groupedFieldClass(size) : fieldClass({ ...look, size, variant });
   const field = (
     <AutocompleteInput

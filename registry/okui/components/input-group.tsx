@@ -56,7 +56,7 @@ function groupSize(size: FieldSize) {
 export const inputGroupVariants = cva(
   [
     "group/input-group relative flex w-full min-w-0 flex-wrap items-center",
-    "[--ok-edge:var(--border-strong,var(--border))]",
+    "[--ok-edge:var(--border-strong,var(--border))] [--ok-radius-outer:var(--ok-radius-control)] [--ok-inset:var(--ok-chip-room)]",
     "has-[>[data-align^=block]]:h-auto has-[>[data-slot=textarea]]:h-auto",
     // The control gives up its own start padding to an addon that sits before it.
     "has-[>[data-align=inline-start]]:[&>[data-slot=input]]:ps-(--ok-input-gap)",
@@ -148,8 +148,10 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "-order-1 ps-(--ok-input-px)",
-        "inline-end": "order-1 pe-(--ok-input-px)",
+        "inline-start":
+          "-order-1 ps-(--ok-input-px) has-[>button,>a]:ps-(--ok-chip-room) [&>button]:rounded-inner [&>a]:rounded-inner",
+        "inline-end":
+          "order-1 pe-(--ok-input-px) has-[>button,>a]:pe-(--ok-chip-room) [&>button]:rounded-inner [&>a]:rounded-inner",
         "block-start": "-order-2 w-full basis-full justify-start px-(--ok-input-px) pt-2",
         "block-end": "order-2 w-full basis-full justify-start px-(--ok-input-px) pb-2",
       },

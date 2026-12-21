@@ -440,6 +440,7 @@ describe("navigation and search", () => {
         "/docs/components/chart-utilities/custom-indicator",
         "/docs/components/chat",
         "/docs/components/message",
+        "/docs/components/bubble",
         "/docs/components/prompt-input",
         "/docs/components/message-scroller",
         "/docs/components/markdown",

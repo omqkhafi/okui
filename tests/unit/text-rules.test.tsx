@@ -124,7 +124,9 @@ describe("clearable", () => {
   test("a clearable field is wrapped with room for the button, and hides the native one", () => {
     const out = html({ clearable: true });
     expect(out).toMatch(/^<div [^>]*relative inline-flex/);
-    expect(out).toContain("--ok-input-pe:calc(var(--ok-input-gap) * 2 + var(--ok-input-clear))");
+    expect(out).toContain(
+      "--ok-input-pe:calc(var(--ok-chip-room) + var(--ok-input-clear) + var(--ok-input-gap))",
+    );
     expect(out).toContain("[&amp;::-webkit-search-cancel-button]:appearance-none");
     expect(out).not.toContain("clearable=");
   });

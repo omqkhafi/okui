@@ -321,7 +321,7 @@
             "--ok-input-gap": "var(--ok-control-md-gap)",
             "--ok-input-icon": "var(--ok-control-md-icon)",
             "--ok-input-affix-gap": "var(--ok-space-stack-sm)",
-            "--ok-input-clear": "calc(var(--ok-input-icon) + var(--ok-input-gap) * 1.5)",
+            "--ok-input-clear": "var(--ok-chip-md)",
             "--ok-input-start-guess": "2.5rem",
             "--ok-ring-width": "3px",
             "--ok-ring-offset": "2px",
@@ -6833,6 +6833,35 @@
           "path": "registry/okui/components/message.tsx",
           "type": "registry:component",
           "target": "components/okui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:component",
+      "title": "Bubble",
+      "description": "Framed conversational content in a flat message bubble: primary, neutral, muted, tinted, ghost and status-tone variants, logical start and end alignment, compact sender grouping, optional speaking tails, quoted replies, timestamps and delivery receipts, anchored interactive reactions, typing indicators, and polymorphic rendering via render.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@okui/foundation",
+        "@okui/icon",
+        "@okui/loader",
+        "@okui/icon-alert-circle",
+        "@okui/icon-check",
+        "@okui/icon-clock"
+      ],
+      "files": [
+        {
+          "path": "registry/okui/components/bubble.tsx",
+          "type": "registry:component",
+          "target": "components/okui/bubble.tsx"
         }
       ]
     },
