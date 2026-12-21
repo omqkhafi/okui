@@ -9,27 +9,27 @@
    Where text is centered. Text in a box of fixed height (a Button, an Input, a Badge, a row) is
    centered by the optical band of its script, the part of the letters the eye centers, not by the
    ink: Latin, Cyrillic and Greek from the baseline to the cap height (0.655em in Estedad); figures,
-   Western and Arabic-Indic, from the baseline to the figure height (0.66em); Arabic script (Arabic,
-   Persian, Urdu) from the baseline to the top of its teeth, the height of the dotless beh (0.406em),
-   the body of the letters without the tall strokes above the line and the tails and bowls below it.
-   So the middle of the band is 0.3275em above the baseline for Latin and 0.203em for Arabic, 0.1245em
-   (about 1.7px at 14px) apart. tests/e2e/geometry.e2e.ts holds every control to 0.5px of it.
+   Western and Arabic-Indic, from the baseline to the figure height (0.66em). Arabic script sits on
+   that same baseline. Centering the teeth of the dotless beh (0.406em, middle 0.203em above the
+   baseline) lifts an Arabic label until its letter bodies sit above the middle of the box and above
+   the icons beside them. The shared baseline puts those bodies on the middle, the way the cap band
+   does for Latin. tests/e2e/geometry.e2e.ts holds every control to 0.5px of it.
 
    How the metrics do it. Every face carries ascent-override and descent-override: the browser
    rounds them to whole pixels and puts the baseline of a line (ascent - descent) / 2 below its
    middle, so the pair is what moves the text up or down in the box. A line in a box takes its
    baseline from the Latin faces, even for Arabic words, and a native input from the face of the text
    it shows, so each pair is chosen with its Arabic twin to put an input's text where a Button's is
-   with no padding (a field and a Button side by side share a baseline). One pair cannot serve both
-   bands, so there are two families of the same files, and the language of the element picks one:
-   - "Estedad", the first name of --ok-font-sans: the baseline is put where the middle of the cap band is the middle of the box.
-     Latin, Cyrillic, Greek and every language not written in Arabic script. 96.5% and 30%.
+   with no padding (a field and a Button side by side share a baseline). There are two families of
+   the same files, and the language of the element picks one. Both use 96.5% and 30%, so Arabic and
+   Latin share a baseline:
+   - "Estedad", the first name of --ok-font-sans: Latin, Cyrillic, Greek and every language not
+     written in Arabic script.
    - "Estedad AR", for an element whose lang is an Arabic-script language (ar, fa, ur, ps, sd, ug,
-     ckb), or a page with dir="rtl" and no lang: the baseline is put where the middle of the teeth band is. 90% and 48%.
+     ckb), or a page with dir="rtl" and no lang.
    A lang attribute on a subtree picks again (a Latin word in an Arabic page, lang="en", is drawn by
-   "Estedad"). What no CSS can do: one baseline serves a whole line, so a word of the other script
-   inside it sits where its own band falls, and figures in an Arabic line sit with the Arabic band
-   (the Latin band is about 1.7px higher); both are listed in the geometry spec.
+   "Estedad"). One baseline serves a whole line, so a word of the other script inside it sits on that
+   same baseline. Content that is only figures takes "Estedad" through ok-figures.
    Scripts Estedad does not draw (Cyrillic, Greek, Hebrew, CJK, Devanagari) falls back to a system
    font on the baseline of the family above.
    The browser rounds, so a value that looks close can measure the same: change them with
@@ -79,8 +79,8 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/estedad-arabic.woff2") format("woff2");
-  ascent-override: 90%;
-  descent-override: 48%;
+  ascent-override: 96.5%;
+  descent-override: 30%;
   unicode-range:
     U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E,
     U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
@@ -91,8 +91,8 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/estedad-latin-ext.woff2") format("woff2");
-  ascent-override: 90%;
-  descent-override: 48%;
+  ascent-override: 96.5%;
+  descent-override: 30%;
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -104,8 +104,8 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/estedad-latin.woff2") format("woff2");
-  ascent-override: 90%;
-  descent-override: 48%;
+  ascent-override: 96.5%;
+  descent-override: 30%;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;

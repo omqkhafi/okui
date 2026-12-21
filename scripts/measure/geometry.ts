@@ -110,9 +110,10 @@ export function readSamples(mode: string): SampleGeometry[] {
   };
   // The optical band of a run, per script, measured in the font the page draws it in: Latin, Cyrillic
   // and Greek from baseline to cap height; figures (Western and Arabic-Indic) from baseline to figure
-  // height; Arabic script (Arabic, Persian, Urdu) from baseline to the top of its teeth, the body of
-  // the letters without the tall strokes above and the tails and bowls below the line. Any other
-  // script has no band OKUI could name, so its own ink is taken (read and reported, not asserted).
+  // height. Arabic script sits on that same baseline, so its run is held to the cap band of the font
+  // it is drawn in: centering the teeth of the dotless beh lifts the letter bodies above the middle
+  // of the box. Any other script has no band OKUI could name, so its own ink is taken (read and
+  // reported, not asserted).
   const countLetters = (text: string) => {
     const found = { arabic: 0, cap: 0, other: 0 };
     for (const letter of text.match(/\p{L}/gu) ?? []) {
@@ -131,8 +132,7 @@ export function readSamples(mode: string): SampleGeometry[] {
     const scale = size / 1000;
     const up = (sample: string) => context.measureText(sample).actualBoundingBoxAscent * scale;
     const band = (script: Script): [number, number] => {
-      if (script === "arabic") return [0, up("\u066E")];
-      if (script === "cap") {
+      if (script === "arabic" || script === "cap") {
         const capital = /[\u0400-\u04FF]/.test(text)
           ? "\u041D"
           : /[\u0370-\u03FF]/.test(text)

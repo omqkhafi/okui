@@ -46,17 +46,8 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   // The band of the words (see "Where text is centered" in docs/design-system.md) is within
   // `CENTER_TOLERANCE` of the middle of the box, in every script Estedad draws and in both languages.
   centered: {
-    // Why they stay: figures in an Arabic line. One baseline serves a whole line, and the Arabic band is 0.1245em (1.3
-    // to 2.9px) lower than the figure band, so a Button or an Input whose label is only figures, in
-    // Arabic or Persian, sits with the Arabic words around it. A control that shows nothing but
-    // figures (the date, number, phone, page and color fields) takes the Latin line with `ok-figures`
-    // and is not listed.
-    "script-button/arabic-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-input/arabic-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-badge/arabic-figures": ["sm", "md", "lg", "xl"],
-    "script-button/persian-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-input/persian-figures": ["xs", "sm", "md", "lg", "xl", "2xl"],
-    "script-badge/persian-figures": ["sm", "md", "lg", "xl"],
+    // Figures in an Arabic line used to sit high, because the Arabic baseline was raised to center
+    // the teeth. Arabic now shares the Latin baseline, and the figure band is within the tolerance.
   },
   // Every icon is a whole number of pixels wide, high and from the edge it sits against.
   icons: {},
@@ -272,11 +263,12 @@ test.describe("size geometry", () => {
 
   test("every script is measured against its own band", () => {
     // A band that is not the height of the letters would hide an offset: the cap height of Estedad is
-    // 0.655em and the height of its figures 0.66em (0.69em for the Arabic-Indic ones), the teeth of its Arabic 0.406em.
+    // 0.655em and the height of its figures 0.66em (0.69em for the Arabic-Indic ones). Arabic is held
+    // to that same cap band, because it sits on the Latin baseline.
     const heights: Record<string, [number, number]> = {
       cap: [0.64, 0.68],
       figure: [0.64, 0.7],
-      arabic: [0.39, 0.42],
+      arabic: [0.64, 0.68],
     };
     const wrong: string[] = [];
     for (const s of scripts.filter((one) => ASSERTED.includes(one.component.split("/")[1]!))) {
@@ -301,11 +293,9 @@ test.describe("size geometry", () => {
       for (const run of s.runs) {
         expect(run.also, `${s.component}/${s.size} has two scripts`).not.toBeNull();
         const gap = Math.abs(run.also!.offset - run.offset);
-        const size = run.fontSize;
-        // 0.261em between the middle of the Latin cap band and of the Arabic teeth, and what the
-        // browser rounds.
-        if (gap > size * 0.27 + 1)
-          spread.push(`${s.component}/${s.size}: ${gap.toFixed(2)}px apart`);
+        // Arabic and Latin share a baseline and the cap band, so the two words of a mixed line
+        // sit together. The bound is what the browser rounds.
+        if (gap > 1) spread.push(`${s.component}/${s.size}: ${gap.toFixed(2)}px apart`);
       }
     }
     expect(spread).toEqual([]);

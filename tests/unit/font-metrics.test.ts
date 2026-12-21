@@ -8,11 +8,12 @@ import { existsSync, readFileSync } from "node:fs";
 //
 // The rule they serve (written in the file and in docs/design-system.md, "Where text is centered"):
 // text is centered in its box by the optical band of its script, not by its ink: baseline to cap
-// height for Latin, Cyrillic and Greek (0.655em), baseline to figure height for figures (0.66em),
-// baseline to the top of the teeth for Arabic script (0.406em). The middle of the band is 0.3275em
-// above the baseline for Latin and 0.203em for Arabic. One pair of overrides cannot serve both, so
-// there are two families of the same files, and the language of an element picks one: "Estedad" for
-// everything but Arabic script, "Estedad AR" for Arabic, Persian, Urdu and the rest.
+// height for Latin, Cyrillic and Greek (0.655em), baseline to figure height for figures (0.66em).
+// The middle of the cap band is 0.3275em above the baseline. Centering the Arabic teeth lifts the
+// letter bodies above the middle of a control, so both families use the pair that centers the cap
+// band, and Arabic sits on the Latin baseline. There are two families of the same files, and the
+// language of an element picks one: "Estedad" for everything but Arabic script, "Estedad AR" for
+// Arabic, Persian, Urdu and the rest.
 //
 // The browser rounds the ascent and the descent to whole pixels (`floor(x + 0.5)`) and puts the
 // baseline `ascent - descent` / 2 below the middle of the line. A flex box takes the baseline from the
@@ -57,15 +58,15 @@ const FAMILIES = [
   },
   {
     name: "Estedad AR",
-    ascent: 90,
-    descent: 48,
+    ascent: 96.5,
+    descent: 30,
     rounded: [
-      [10, 5],
-      [11, 6],
-      [12, 6],
-      [13, 7],
-      [14, 8],
-      [16, 9],
+      [11, 3],
+      [12, 4],
+      [12, 4],
+      [14, 4],
+      [15, 5],
+      [17, 5],
     ],
   },
 ];
@@ -90,29 +91,35 @@ describe("the two families of Estedad", () => {
     });
   }
 
-  test("the Latin family has an even leading sum at every size, so an input does not sit a pixel off a Button", () => {
+  test("each family has an even leading sum at every size, so an input does not sit a pixel off a Button", () => {
     // `ascent + descent` even makes a flex box and an input put the baseline on the same pixel.
-    for (const size of SIZES) {
-      const [up, down] = pair(facesOf("Estedad")[0]!, size);
-      expect((up! - down!) % 2, `${size}px`).toBe(0);
+    for (const family of ["Estedad", "Estedad AR"] as const) {
+      for (const size of SIZES) {
+        const [up, down] = pair(facesOf(family)[0]!, size);
+        expect((up! - down!) % 2, `${family} ${size}px`).toBe(0);
+      }
     }
   });
 
-  test("the Latin family puts the baseline where the middle of the cap band is, within half a pixel", () => {
+  test("each family puts the baseline where the middle of the cap band is, within half a pixel", () => {
     // baseline below the middle of the line = (ascent - descent) / 2; the middle of the cap band is
-    // 0.3275em above the baseline.
-    for (const size of SIZES) {
-      const [up, down] = pair(facesOf("Estedad")[0]!, size);
-      expect(Math.abs((up! - down!) / 2 - 0.3275 * size), `${size}px`).toBeLessThanOrEqual(0.5);
+    // 0.3275em above the baseline. Arabic uses the same baseline, so its letter bodies sit with it.
+    for (const family of ["Estedad", "Estedad AR"] as const) {
+      for (const size of SIZES) {
+        const [up, down] = pair(facesOf(family)[0]!, size);
+        expect(
+          Math.abs((up! - down!) / 2 - 0.3275 * size),
+          `${family} ${size}px`,
+        ).toBeLessThanOrEqual(0.5);
+      }
     }
   });
 
-  test("the Arabic family sits lower in the box than the Latin one, by about 0.1245em", () => {
+  test("the Arabic family shares the Latin baseline", () => {
     for (const size of SIZES) {
-      const latin = pair(facesOf("Estedad")[0]!, size);
-      const arabic = pair(facesOf("Estedad AR")[0]!, size);
-      const drop = (latin[0]! - latin[1]!) / 2 - (arabic[0]! - arabic[1]!) / 2;
-      expect(Math.abs(drop - 0.1245 * size), `${size}px`).toBeLessThanOrEqual(1);
+      expect(pair(facesOf("Estedad AR")[0]!, size), `${size}px`).toEqual(
+        pair(facesOf("Estedad")[0]!, size),
+      );
     }
   });
 });
@@ -136,14 +143,31 @@ describe("the language picks the family", () => {
   });
 
   test("the Arabic line height of ok-text is for the same languages", () => {
-    const block = /@utility ok-text {[^}]*}/.exec(foundation)?.[0] ?? "";
-    expect([...block.matchAll(/:lang\((\w+)\)/g)].map((match) => match[1])).toEqual(LANGS);
+    const block = /@utility ok-text {[\s\S]*?\n}/.exec(foundation)?.[0] ?? "";
+    expect([...new Set([...block.matchAll(/:lang\((\w+)\)/g)].map((match) => match[1]))]).toEqual(
+      LANGS,
+    );
+    // The utility offers the leading; it does not set line-height, so a heading rule can keep its own.
+    expect(block).toContain("--ok-leading-run: var(--ok-step-leading-ar);");
+    expect(block).not.toContain("line-height:");
+    expect(block).not.toContain("--tw-leading:");
   });
 
   test("ok-figures is the Latin line, and the foundation names the fallback once", () => {
-    expect(foundation).toMatch(/@utility ok-figures {\s*font-family: var\(--ok-font-latin\);\s*}/);
+    expect(foundation).toMatch(
+      /@utility ok-figures {\s*font-family: var\(--ok-font-latin\);\s*--ok-leading-run: initial;\s*}/,
+    );
     expect(foundation).toContain('--ok-font-latin: "Estedad", var(--ok-font-fallback);');
     expect(foundation).toContain("--ok-font-sans: var(--ok-font-latin);");
+  });
+
+  test("a type step reads the leading ok-text offered, and a leading class still wins", () => {
+    expect(foundation).toContain(
+      "line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-sm)));",
+    );
+    expect(foundation).toMatch(
+      /@layer components \{\s*\.ok-text:where\(:lang\(ar\)\):where\(:not\(\.ok-figures\)\),[\s\S]*?line-height: var\(--tw-leading, var\(--ok-leading-run, var\(--ok-step-leading-ar\)\)\);/,
+    );
   });
 });
 
