@@ -30,17 +30,7 @@
           "dot": true
         },
         {
-          "d": "M13 14h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M11.062 18h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M11 18h.01",
           "role": "out",
           "dot": true
         }
@@ -68,17 +58,7 @@
           "dot": true
         },
         {
-          "d": "M13 14h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M11.062 18h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M11 18h.01",
           "role": "out",
           "dot": true
         }

@@ -25,7 +25,8 @@
           "d": "M10.25 7h3.5L12 9.5Z",
           "role": "shape",
           "duo": true,
-          "b1": true
+          "b1": true,
+          "ink": true
         },
         {
           "d": "M8.5 20.5v-5h7v5",
@@ -54,7 +55,8 @@
           "d": "M10.25 7L13.75 7L12 9.5L10.25 7Z",
           "role": "shape",
           "duo": true,
-          "b1": true
+          "b1": true,
+          "ink": true
         },
         {
           "d": "M8.5 20.5L8.5 15.5L15.5 15.5L15.5 20.5",

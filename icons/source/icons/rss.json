@@ -24,11 +24,6 @@
           "sec": true,
           "fade": true,
           "dot": true
-        },
-        {
-          "d": "M5 19h.01",
-          "role": "out",
-          "dot": true
         }
       ]
     },
@@ -47,11 +42,6 @@
           "role": "out",
           "sec": true,
           "fade": true,
-          "dot": true
-        },
-        {
-          "d": "M5 19h.01",
-          "role": "out",
           "dot": true
         }
       ]

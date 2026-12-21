@@ -17,11 +17,6 @@
           "dot": true
         },
         {
-          "d": "M12 5.75h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M9 9L9 19",
           "role": "out",
           "sec": true,
@@ -54,11 +49,6 @@
       "layers": [
         {
           "d": "M12.05 6.984h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M12 6.984h.01",
           "role": "out",
           "dot": true
         },

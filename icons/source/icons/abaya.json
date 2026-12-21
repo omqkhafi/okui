@@ -1,0 +1,39 @@
+{
+  "name": "abaya",
+  "category": "events",
+  "subcategory": "fashion-beauty",
+  "tags": {
+    "en": ["abaya", "robe", "cloak"],
+    "ar": ["عباية", "عباءة"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M10 3L5 11.5L7.3 13.2L8.8 10.8L6 21.5H18L15.2 10.8L16.7 13.2L19 11.5L14 3C13.3 4.4 10.7 4.4 10 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 4.9V21.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M10 3L5 11.5L7.3 13.2L8.8 10.8L6 21.5H18L15.2 10.8L16.7 13.2L19 11.5L14 3C13.3 4.4 10.7 4.4 10 3Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M12 4.9V21.5",
+          "role": "in",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

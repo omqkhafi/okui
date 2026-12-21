@@ -29,11 +29,6 @@
           "sec": true,
           "fade": true,
           "dot": true
-        },
-        {
-          "d": "M12.001 19.25h.01",
-          "role": "out",
-          "dot": true
         }
       ]
     },
@@ -56,11 +51,6 @@
           "role": "out",
           "sec": true,
           "fade": true,
-          "dot": true
-        },
-        {
-          "d": "M12.001 19.25h.01",
-          "role": "out",
           "dot": true
         }
       ]

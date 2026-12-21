@@ -21,12 +21,14 @@
         {
           "d": "M8 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M14 13a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M8 17.75h8",
@@ -49,12 +51,14 @@
         {
           "d": "M8 7.5A1 1 0 0 0 10 7.5A1 1 0 0 0 8 7.5Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M14 13A1 1 0 0 0 16 13A1 1 0 0 0 14 13Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M8 17.75L16 17.75",

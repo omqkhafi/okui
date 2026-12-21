@@ -111,6 +111,8 @@ Rules for `line` (the generator applies them; follow them when you write one by 
 
 `dot` layers are filled in every style.
 
+`ink` marks a closed part that is too small to keep an open inside: with a stroke of 1.5 its counter would be a sliver under 0.75 units, which shows as a white fleck. In Stroke, Twotone and Duotone an `ink` part is filled as well as stroked. Solid and Bulk are not affected. It is set on the AI mark, the pencil badge, the dots of a percent sign, a keyhole, a small bolt or crescent. A small ring that reads as a ring (a head, a wheel, a lens) stays open.
+
 Whenever a layer is drawn only as a line (everything in Stroke and Twotone, the outline in Duotone, `out` and `cross` in Solid, the strokes in Bulk, line-only icons), its `line` path is used when it has one. Whenever it is filled, `d` is used and the part's `cut` circle masks the fill. The `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
 
 `reference/render.mjs` is these rules as code (it draws parts, not sketches). `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.
@@ -127,24 +129,29 @@ Derived icons are composed from a base and a modifier. Draw the base once; never
 | `<symbol>-circle`, `<symbol>-square` | The symbol at the center with half-size 3.4 inside the circle (r 9.25) or the square (3.75 – 20.25).                                                                                                                                                                                                              |
 | `<base>-off`                         | The base unchanged plus one `cross` layer from (4, 3.5) to (20, 20.5).                                                                                                                                                                                                                                            |
 | `ai-<base>`                          | The base scaled to 86 % toward the bottom-left (2, 22), cut by a circle, and the four-point AI mark in the top-right: center (18.5, 5.5), radius 3.75 `rounded`; (18.25, 5.75), 3.1 `sharp`. Cut radius is the mark radius + 2.1. When the base needs the top-right corner, mirror the placement to the top-left. |
-| `file-<ext>`                         | The top of an open page (down to y 11.5) and, under it with no box, the extension in the shared alphabet between y 15 and 21: two or three characters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                                     |
+| `file-<ext>`                         | The top of an open page (down to y 12) and, under it with no box, the extension in the shared alphabet, its ink between y 14.25 and 21.75: two or three characters only. A longer name gets a symbol instead (`file-html` is `</>`, `file-json` is `{ }`).                                                        |
 
 The modifier vocabulary is fixed: `add`, `minus`, `check`, `close`, `search`, `lock`, `edit`, `heart`, `star`, `alert`, `question`, `clock`, `up`, `down`, `settings`, `user`, `off`, plus `dot`, `code`, `play` where they make sense. Add a new modifier to the vocabulary before using it on one icon.
 
 ## Lettering
 
-Every letter and digit inside an icon comes from one alphabet, `icons/reference/glyphs.json`: one glyph per character and family. A glyph is only moved and scaled; it is never redrawn inside an icon.
+Every letter and digit inside an icon comes from one alphabet, `icons/reference/glyphs.json`: one skeleton per character, built for each family. A glyph is never redrawn by hand inside an icon.
 
-| Case                                                       | Glyph height                               | Glyph width                  | Gap between glyphs |
-| ---------------------------------------------------------- | ------------------------------------------ | ---------------------------- | ------------------ |
-| File type, 2 characters                                    | 6                                          | 4.5                          | 3                  |
-| File type, 3 characters                                    | 6                                          | 4                            | 3                  |
-| Text alone (`signal-5g`)                                   | 8                                          | 4.5 (4 for three characters) | 3                  |
-| A character with a shape (`grade`, `heading-1`, `parking`) | scaled to fit, both axes from the same box |                              |                    |
+- **Every glyph touches the cap line and the baseline with its ink.** A glyph is placed by the box of its ink, not of its centre line. A flat bar, a round end, a butt end, a corner and a point all reach the same two lines; in `sharp` a butt end is lengthened by half a stroke and a cut or pointed vertex is pushed out until its ink reaches the line.
+- **One height and one baseline per icon.** No small digit beside a large letter (`heading-1` is H and 1 at one height, `oxygen` is O and 2).
+- **One stroke of clear space between glyphs** (1.5 at stroke 1.5).
+- Width classes: I is a single stem, 1 is 0.65 of the standard width, 0 is 0.85, M is 1.2, W is 1.3.
 
-- Text is centered on x = 12. Three characters at most.
+| Case                                                 | Ink height | Standard ink width       | Clear gap |
+| ---------------------------------------------------- | ---------- | ------------------------ | --------- |
+| Three characters (`file-pdf`, `bmi`, `signal-lte`)   | 7.5        | 4.5, up to 5.5 with room | 1.5       |
+| One or two characters (`ad`, `signal-5g`, `file-js`) | 7.5        | 5.25 to 6                | 1.5       |
+| Characters alone in the icon (`heading-1`, `oxygen`) | 12.5       | 7.4                      | 1.5       |
+
+- Text is centered on x = 12 unless a shape beside it takes the room. Three characters at most; a longer name gets a symbol.
 - Lettered icons never get `rtl: "mirror"`.
 - Arabic letters are outside this alphabet.
+- A single large letter that is the whole subject of an icon (`text-bold`, `parking`, `heading`) is a drawing of its own and does not use the alphabet.
 
 ## 5. Names and metadata
 

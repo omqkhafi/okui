@@ -23,6 +23,6 @@ test("the renderer draws every icon, family and style as golden.json has it", as
       got[goldenKey(family, variant)] = hashes;
     }
   }
-  expect(count).toBe(18_670);
+  expect(count).toBe(18_880);
   expect(got).toEqual(golden);
 });

@@ -8,7 +8,7 @@ const rounded: IconData["families"]["rounded"] = {
     { d: "M12 4v11", role: "out" },
     { d: "M16 4v11", role: "out" },
     { d: "M4 19h16.5", role: "out", sec: true, fade: true },
-    { d: "M17.5 16l3 3l-3 3", role: "out", sec: true, fade: true },
+    { d: "M18 16.5L20.5 19L17.5 22", role: "out", sec: true, fade: true },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
@@ -17,7 +17,7 @@ const sharp: IconData["families"]["sharp"] = {
     { d: "M12 4L12 15", role: "out" },
     { d: "M16 4L16 15", role: "out" },
     { d: "M4 19L20.5 19", role: "out", sec: true, fade: true },
-    { d: "M17.5 16L20.5 19L17.5 22", role: "out", sec: true, fade: true },
+    { d: "M18 16.5L20.5 19L17.5 22", role: "out", sec: true, fade: true },
   ],
 };
 

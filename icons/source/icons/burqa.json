@@ -1,0 +1,57 @@
+{
+  "name": "burqa",
+  "category": "events",
+  "subcategory": "fashion-beauty",
+  "tags": {
+    "en": ["burqa", "face veil"],
+    "ar": ["برقع"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M3.5 21C3.5 16 5.5 15.5 5.5 9.5A6.5 6.5 0 0 1 18.5 9.5C18.5 15.5 20.5 16 20.5 21Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M9.8 8.2H14.2A1.6 1.6 0 0 1 15.8 9.8V9.8A1.6 1.6 0 0 1 14.2 11.4H9.8A1.6 1.6 0 0 1 8.2 9.8V9.8A1.6 1.6 0 0 1 9.8 8.2Z",
+          "role": "hole"
+        },
+        {
+          "d": "M12 5.5L12 8.2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 8.2V11.4",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M3.5 21C3.5 16 5.5 15.5 5.5 9.5A6.5 6.5 0 0 1 18.5 9.5C18.5 15.5 20.5 16 20.5 21Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M8.2 8.2H15.8V11.4H8.2Z",
+          "role": "hole"
+        },
+        {
+          "d": "M12 5.5L12 8.2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M12 8.2V11.4",
+          "role": "out",
+          "sec": true
+        }
+      ]
+    }
+  }
+}

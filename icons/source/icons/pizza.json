@@ -36,12 +36,6 @@
           "role": "in",
           "sec": true,
           "dot": true
-        },
-        {
-          "d": "M14 9h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
         }
       ]
     },
@@ -70,12 +64,6 @@
         },
         {
           "d": "M14.062 9h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M14 9h.01",
           "role": "in",
           "sec": true,
           "dot": true

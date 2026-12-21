@@ -54,7 +54,10 @@ export function IconsPanelSkeleton() {
           </div>
         ))}
       </div>
-      <Skeleton className="h-36 w-full shrink-0 rounded-(--ok-radius-surface)" />
+      <div className="icons-code-group">
+        <Skeleton size="sm" className="w-full" />
+        <Skeleton className="h-36 w-full rounded-(--ok-radius-surface)" />
+      </div>
       <div className="flex gap-2">
         <Skeleton size="sm" className="flex-1" />
         <Skeleton size="sm" className="flex-1" />

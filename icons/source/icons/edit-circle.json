@@ -31,7 +31,7 @@
           "styles": "fill"
         },
         {
-          "d": "M21.888 13.49A10 10 0 0 0 22 12A10 10 0 0 0 2 12A10 10 0 0 0 15.106 21.505",
+          "d": "M21.953 12.961A10 10 0 0 0 22 12A10 10 0 0 0 2 12A10 10 0 0 0 13 21.949",
           "role": "shape",
           "duo": true,
           "styles": "line",
@@ -42,7 +42,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     },
@@ -56,7 +57,7 @@
           "styles": "fill"
         },
         {
-          "d": "M21.888 13.49A10 10 0 0 0 22 12A10 10 0 0 0 2 12A10 10 0 0 0 15.106 21.505",
+          "d": "M21.953 12.961A10 10 0 0 0 22 12A10 10 0 0 0 2 12A10 10 0 0 0 13 21.949",
           "role": "shape",
           "duo": true,
           "styles": "line",
@@ -67,7 +68,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     }

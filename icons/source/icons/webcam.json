@@ -22,12 +22,6 @@
           "dot": true
         },
         {
-          "d": "M15 6.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M10 10A2 2 0 0 0 14 10A2 2 0 0 0 10 10Z",
           "role": "hole",
           "sec": true
@@ -51,12 +45,6 @@
         },
         {
           "d": "M15.062 6.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M15 6.25h.01",
           "role": "in",
           "sec": true,
           "dot": true

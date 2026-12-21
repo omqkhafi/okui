@@ -35,12 +35,6 @@
           "role": "in",
           "sec": true,
           "dot": true
-        },
-        {
-          "d": "M12 7h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
         }
       ]
     },
@@ -68,12 +62,6 @@
         },
         {
           "d": "M12.058 7.285h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 7.285h.01",
           "role": "in",
           "sec": true,
           "dot": true

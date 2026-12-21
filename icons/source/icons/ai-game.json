@@ -37,19 +37,7 @@
           "dot": true
         },
         {
-          "d": "M7.25 12.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M16.812 12.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16.75 12.25h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -83,19 +71,7 @@
           "dot": true
         },
         {
-          "d": "M7.966 12.213h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M16.087 12.213h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16.034 12.213h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -110,7 +86,8 @@
         },
         {
           "d": "M14.548 6.479L12.636 5.842L12 3.932L11.364 5.842L9.452 6.479L11.364 7.119L12 9.027L12.636 7.119L14.548 6.479Z",
-          "role": "out"
+          "role": "out",
+          "ink": true
         }
       ]
     }

@@ -15,7 +15,7 @@
           "duo": true
         },
         {
-          "d": "M12 3.5V21",
+          "d": "M12 3.856L12 21",
           "role": "out",
           "sec": true,
           "fade": true

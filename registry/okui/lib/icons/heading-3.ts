@@ -28,14 +28,31 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M3.5 5L3.5 19", role: "out", sec: true, fade: true },
-    { d: "M13.5 5L13.5 19", role: "out" },
     {
-      d: "M16.5 17C16.5 18.105 17.395 19 18.5 19C19.605 19 20.5 18.105 20.5 17C20.5 15.895 19.605 15 18.5 15C19.605 15 20.5 14.105 20.5 13C20.5 11.895 19.605 11 18.5 11C17.395 11 16.5 11.895 16.5 13",
+      d: "M4.6 6.5L4.6 17.5M10.5 6.5L10.5 17.5M4.6 12L10.5 12",
+      role: "out",
+      sec: true,
+      fade: true,
+    },
+    {
+      d: "M13.5 8.883L13.5 7.6Q13.5 6.5 14.6 6.5L18.3 6.5Q19.4 6.5 19.4 7.6L19.4 11.817L15.713 11.817M19.4 11.817L19.4 16.4Q19.4 17.5 18.3 17.5L14.6 17.5Q13.5 17.5 13.5 16.4L13.5 15.117",
       role: "out",
     },
-    { d: "M3.5 12L13.5 12", role: "out" },
+  ],
+};
+const sharp: IconData["families"]["sharp"] = {
+  layers: [
+    {
+      d: "M4.6 5.75L4.6 18.25M10.5 5.75L10.5 18.25M3.85 12L11.25 12",
+      role: "out",
+      sec: true,
+      fade: true,
+    },
+    {
+      d: "M13.5 8.883L13.5 7.4L14.4 6.5L18.5 6.5L19.4 7.4L19.4 11.817L15.713 11.817M19.4 11.817L19.4 16.6L18.5 17.5L14.4 17.5L13.5 16.6L13.5 15.117",
+      role: "out",
+    },
   ],
 };
 
-export const Heading3Icon: IconData = { name: "heading-3", families: { rounded, sharp: rounded } };
+export const Heading3Icon: IconData = { name: "heading-3", families: { rounded, sharp } };

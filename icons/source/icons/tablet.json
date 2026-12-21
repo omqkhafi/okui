@@ -21,12 +21,6 @@
           "role": "in",
           "sec": true,
           "dot": true
-        },
-        {
-          "d": "M12 19h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
         }
       ]
     },
@@ -39,12 +33,6 @@
         },
         {
           "d": "M12.062 19h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 19h.01",
           "role": "in",
           "sec": true,
           "dot": true

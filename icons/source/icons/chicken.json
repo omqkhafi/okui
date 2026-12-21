@@ -31,7 +31,8 @@
         },
         {
           "d": "M10.5 15h3L12 17.25Z",
-          "role": "hole"
+          "role": "hole",
+          "ink": true
         }
       ]
     },
@@ -59,7 +60,8 @@
         },
         {
           "d": "M10.5 15L13.5 15L12 17.25L10.5 15Z",
-          "role": "hole"
+          "role": "hole",
+          "ink": true
         }
       ]
     }

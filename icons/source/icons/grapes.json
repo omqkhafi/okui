@@ -54,7 +54,7 @@
     "sharp": {
       "layers": [
         {
-          "d": "M4 6L20 6L12 20L4 6Z",
+          "d": "M4 6L20 6L12 21L4 6Z",
           "role": "shape",
           "duo": true
         },
@@ -89,7 +89,7 @@
           "dot": true
         },
         {
-          "d": "M12 16.5h.01",
+          "d": "M12 16.25h.01",
           "role": "in",
           "dot": true
         }

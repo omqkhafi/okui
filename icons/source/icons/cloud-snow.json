@@ -71,41 +71,6 @@
           "d": "M8.062 18.75h.01",
           "role": "out",
           "dot": true
-        },
-        {
-          "d": "M8 14.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 16.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 14.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 18.75h.01",
-          "role": "out",
-          "sec": true,
-          "halo": true,
-          "dot": true
-        },
-        {
-          "d": "M12 20.75h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M8 18.75h.01",
-          "role": "out",
-          "dot": true
         }
       ]
     },
@@ -159,41 +124,6 @@
         },
         {
           "d": "M8.062 18.75h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M8 14.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 16.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 14.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 18.75h.01",
-          "role": "out",
-          "sec": true,
-          "halo": true,
-          "dot": true
-        },
-        {
-          "d": "M12 20.75h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M8 18.75h.01",
           "role": "out",
           "dot": true
         }

@@ -28,24 +28,37 @@ import type { IconData } from "@/lib/okui/icon-render";
 
 const rounded: IconData["families"]["rounded"] = {
   layers: [
-    { d: "M13 3v3c0 2 1 3 3 3h3.5", role: "region", rd: "M13 3v3c0 2 1 3 3 3h3.5L13 3Z" },
-    { d: "M4.5 12V6.5C4.5 4.3 5.8 3 8 3h5l6.5 6.5V12", role: "shape", sec: true, duo: true },
-    { d: "M3 15L5 21L7 15", role: "out", thin: true },
     {
-      d: "M10 15V18.9C10 20.22 10.8 21 12 21C13.2 21 14 20.22 14 18.9V15",
-      role: "out",
-      thin: true,
+      d: "M13 3L13 6C13 8 14 9 16 9L19.003 9",
+      role: "region",
+      rd: "M13 3v3c0 2 1 3 3 3h3.5L13 3Z",
+      e: 0.5,
     },
-    { d: "M21 15H17V21H21M17 18H20.2", role: "out", thin: true },
+    {
+      d: "M4.5 12V6.5C4.5 4.3 5.8 3 8 3h5l6.5 6.5V12",
+      role: "shape",
+      sec: true,
+      duo: true,
+      solid: "M4.5 12V6.5C4.5 4.3 5.8 3 8 3h5l6.5 6.5V12Z",
+    },
+    { d: "M3 15L4.677 20.47Q5 21.522 5.323 20.47L7 15", role: "out", thin: true },
+    { d: "M10 15L10 19.9Q10 21 11.1 21L12.9 21Q14 21 14 19.9L14 15", role: "out", thin: true },
+    { d: "M21 15L17 15L17 21L21 21M17 17.9L20.2 17.9", role: "out", thin: true },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
-    { d: "M13 3L13 9.5L19.5 9.5", role: "region", rd: "M13 3v6.5h6.5Z" },
-    { d: "M4.5 12L4.5 3L13 3L19.5 9.5L19.5 12", role: "shape", sec: true, duo: true },
-    { d: "M3 15L3 18.3L4.6 21L5.4 21L7 18.3L7 15", role: "out", thin: true },
-    { d: "M10 15L10 21L14 21L14 15", role: "out", thin: true },
-    { d: "M21 15L17 15L17 21L21 21M17 18L20.2 18", role: "out", thin: true },
+    { d: "M13 3L13 9.5L19.5 9.5", role: "region", rd: "M13 3v6.5h6.5Z", e: 1 },
+    {
+      d: "M4.5 12L4.5 3L13 3L19.5 9.5L19.5 12",
+      role: "shape",
+      sec: true,
+      duo: true,
+      solid: "M4.5 12L4.5 3L13 3L19.5 9.5L19.5 12Z",
+    },
+    { d: "M2.842 14.46L4.748 20.99L5.252 20.99L7.158 14.46", role: "out", thin: true },
+    { d: "M10 14.25L10 20.1L10.9 21L13.1 21L14 20.1L14 14.25", role: "out", thin: true },
+    { d: "M21.75 15L17 15L17 21L21.75 21M16.25 17.9L20.2 17.9", role: "out", thin: true },
   ],
 };
 

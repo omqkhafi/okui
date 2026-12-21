@@ -22,19 +22,7 @@
           "dot": true
         },
         {
-          "d": "M15 10.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M9 10.188h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M9 10.25h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -55,19 +43,7 @@
           "dot": true
         },
         {
-          "d": "M15 10.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M9 10.188h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M9 10.25h.01",
           "role": "in",
           "sec": true,
           "dot": true

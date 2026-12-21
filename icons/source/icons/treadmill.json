@@ -25,7 +25,7 @@
           "role": "out"
         },
         {
-          "d": "M15 16L20 5.5",
+          "d": "M15.086 15.819L20 5.5",
           "role": "out",
           "sec": true,
           "fade": true

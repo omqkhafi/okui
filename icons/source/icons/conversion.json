@@ -16,7 +16,7 @@
           "fade": true
         },
         {
-          "d": "M20.5 3v4.75h-4.75",
+          "d": "M20.5 3L20.5 7.75L16.75 7.75",
           "role": "out",
           "sec": true,
           "fade": true
@@ -28,12 +28,14 @@
         {
           "d": "M8.25 9.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
           "role": "out",
-          "duo": true
+          "duo": true,
+          "ink": true
         },
         {
           "d": "M13.75 14.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
           "role": "out",
-          "duo": true
+          "duo": true,
+          "ink": true
         }
       ]
     },
@@ -46,7 +48,7 @@
           "fade": true
         },
         {
-          "d": "M20.5 3L20.5 7.75L15.75 7.75",
+          "d": "M20.5 3L20.5 7.75L16.75 7.75",
           "role": "out",
           "sec": true,
           "fade": true
@@ -57,11 +59,13 @@
         },
         {
           "d": "M8.25 9.5A1 1 0 0 0 10.25 9.5A1 1 0 0 0 8.25 9.5Z",
-          "role": "out"
+          "role": "out",
+          "ink": true
         },
         {
           "d": "M13.75 14.5A1 1 0 0 0 15.75 14.5A1 1 0 0 0 13.75 14.5Z",
-          "role": "out"
+          "role": "out",
+          "ink": true
         }
       ]
     }
