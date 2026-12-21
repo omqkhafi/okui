@@ -31,6 +31,10 @@ test.describe("the Icons page", () => {
     await expect(page.getByRole("navigation", { name: "Documentation" })).toHaveCount(0);
     await expect(count(page)).toHaveText(/^\d+ icons$/);
     await expect(panel(page)).toContainText("home");
+    // Raised surfaces: fill and shadow, no always-on edge.
+    await expect(panel(page)).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+    await expect(panel(page)).not.toHaveCSS("box-shadow", "none");
+    await expect(page.locator(".icons-bar")).toHaveCSS("border-left-color", "rgba(0, 0, 0, 0)");
     // Only the rows near the window are drawn.
     expect(await page.locator(".icons-button").count()).toBeLessThan(400);
   });

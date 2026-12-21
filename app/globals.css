@@ -3353,7 +3353,8 @@
     padding-inline: 0.75rem;
     /* The extra height is the part behind the header, so nothing below it moves. */
     margin-block-end: calc(var(--dock-tuck) * -1);
-    border-color: var(--border);
+    /* Flat, like the floating header in the current looks: fill and shadow, no edge. */
+    border-color: transparent;
     border-block-start-width: 0;
     border-end-start-radius: var(--dock-radius);
     border-end-end-radius: var(--dock-radius);
@@ -3382,6 +3383,17 @@
         border-radius, background-color, backdrop-filter, box-shadow;
       transition-duration: var(--ok-dur-modal);
       transition-timing-function: var(--ok-ease-out);
+    }
+  }
+  /* A fill and a shadow are not an edge at 3:1: more contrast and forced colors get the sides back. */
+  @media (prefers-contrast: more) {
+    .docked-bar[data-stuck] {
+      border-color: var(--border-strong, var(--border));
+    }
+  }
+  @media (forced-colors: active) {
+    .docked-bar[data-stuck] {
+      border-color: CanvasText;
     }
   }
   @media (max-width: 39.999rem) {
@@ -3690,13 +3702,13 @@
    (icons-vars.ts), so a dragged slider restyles what is on screen without drawing it again. */
 @layer components {
   .icons-page {
-    --icons-gutter: clamp(1rem, 3vw, 2.5rem);
     padding-block: 1.5rem 3rem;
   }
   .icons-main {
-    padding-inline: var(--icons-gutter);
+    padding-inline: var(--site-gutter);
   }
   .docked-bar.icons-bar {
+    --dock-gutter: var(--site-gutter);
     flex-direction: column;
     align-items: stretch;
   }
@@ -3893,9 +3905,21 @@
       min-block-size: 30rem;
       overflow-y: auto;
       overscroll-behavior: contain;
-      border: 1px solid var(--border);
+      /* A raised surface: the card fill and shadow-md, with no edge of its own. */
+      border: 1px solid transparent;
       border-radius: var(--ok-radius-surface-lg);
       background: var(--card);
+      box-shadow: var(--shadow-md);
+    }
+    @media (prefers-contrast: more) {
+      .icons-panel {
+        border-color: var(--border-strong, var(--border));
+      }
+    }
+    @media (forced-colors: active) {
+      .icons-panel {
+        border-color: CanvasText;
+      }
     }
     .icons-head {
       inset-block-start: var(--icons-bar-bottom, var(--header-h));
@@ -3992,17 +4016,18 @@
   .icons-size-picker [data-checked] .icons-size {
     font-weight: 700;
   }
-  /* One height for every source, so the panel does not move when another is chosen. The install
-     command has the row of package managers above it, and the others take that room. */
+  /* One height for every source, so the panel does not move when another is chosen. */
+  .icons-code-group {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
   .icons-code-block {
     flex: none;
   }
   .icons-code-block [data-slot="code-source"] {
-    --icons-code-height: clamp(4.25rem, 11dvh, 6rem);
-    block-size: calc(var(--icons-code-height) + 2.375rem);
-  }
-  .icons-code-block [data-slot="code-toolbar"] + * [data-slot="code-source"] {
-    block-size: var(--icons-code-height);
+    block-size: clamp(5.75rem, 13dvh, 7.5rem);
   }
 
   .icons-export {

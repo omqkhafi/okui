@@ -8,6 +8,7 @@ import { memo, useState, type ElementType } from "react";
 
 import { Button } from "@/components/okui/button";
 import { Code } from "@/components/okui/code";
+import { CodeCommand } from "@/components/okui/code-command";
 import { Icon } from "@/components/okui/icon";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu";
 import { Segmented, SegmentedItem } from "@/components/okui/segmented";
@@ -26,7 +27,6 @@ import {
   type Drawn,
   type SetIcon,
 } from "../../_lib/icons-view";
-import { PACKAGE_MANAGERS } from "../../_lib/package-managers";
 import { installToken } from "../../_lib/site";
 import { CopyButton } from "../copy-button";
 import type { IconsMessages } from "./icons-toolbar";
@@ -97,7 +97,6 @@ export const IconDetails = memo(function IconDetails({
   title?: ElementType;
 }) {
   const [size, setSize] = useState<number>(DEFAULT_EXPORT_SIZE);
-  const [manager, setManager] = useState<string>(PACKAGE_MANAGERS[0].name);
   const [failed, setFailed] = useState(false);
   const [kind, setKind] = useState<SourceKind>("install");
   const data = iconData(name, icon);
@@ -112,8 +111,7 @@ export const IconDetails = memo(function IconDetails({
       style={{ inlineSize: pixels, blockSize: pixels }}
     />
   );
-  const run = PACKAGE_MANAGERS.find((entry) => entry.name === manager) ?? PACKAGE_MANAGERS[0];
-  const command = `${run.run} add ${installToken(iconItemName(name))}`;
+  const command = `npx shadcn@latest add ${installToken(iconItemName(name))}`;
   const react = reactCode(name, view, size);
   const svg = svgCode(name, icon, view, size);
 
@@ -128,12 +126,6 @@ export const IconDetails = memo(function IconDetails({
       setFailed(true);
     }
   }
-
-  const source = {
-    install: { code: command, copy: m.copyCommand },
-    react: { code: react, copy: m.copyReact },
-    svg: { code: svg.trimEnd(), copy: m.copySvg },
-  }[kind];
 
   return (
     <div className="icons-details" style={iconVars(view)}>
@@ -187,42 +179,45 @@ export const IconDetails = memo(function IconDetails({
         ))}
       </Segmented>
 
-      <Code
-        code={source.code}
-        language={SOURCES[kind]}
-        copyLabel={source.copy}
-        aria-label={m.code}
-        variant="soft"
-        wrap
-        className="icons-code"
-        header={
-          <Segmented
+      <div className="icons-code-group">
+        <Segmented
+          size="sm"
+          fullWidth
+          aria-label={m.code}
+          value={kind}
+          onValueChange={(next) => next && setKind(next as SourceKind)}
+          options={(Object.keys(SOURCES) as SourceKind[]).map((id) => ({
+            value: id,
+            label: m[id],
+          }))}
+        />
+
+        {kind === "install" ? (
+          <CodeCommand
+            command={command}
+            copyLabel={m.copyCommand}
+            aria-label={m.install}
+            variant="soft"
             size="sm"
-            aria-label={m.code}
-            value={kind}
-            onValueChange={(next) => next && setKind(next as SourceKind)}
-            options={(Object.keys(SOURCES) as SourceKind[]).map((id) => ({
-              value: id,
-              label: m[id],
-            }))}
+            wrap
+            scrollbar
+            className="icons-code-block"
           />
-        }
-        toolbar={
-          kind === "install" ? (
-            <Segmented
-              size="sm"
-              fullWidth
-              aria-label={m.packageManager}
-              value={manager}
-              onValueChange={(next) => next && setManager(next)}
-              options={PACKAGE_MANAGERS.map((entry) => ({
-                value: entry.name,
-                label: entry.name,
-              }))}
-            />
-          ) : null
-        }
-      />
+        ) : (
+          <Code
+            code={kind === "react" ? react : svg.trimEnd()}
+            language={SOURCES[kind]}
+            filename={kind === "react" ? `${name}.tsx` : svgFileName(name, view, "svg")}
+            copyLabel={kind === "react" ? m.copyReact : m.copySvg}
+            aria-label={m[kind]}
+            variant="soft"
+            size="sm"
+            wrap
+            scrollbar
+            className="icons-code-block"
+          />
+        )}
+      </div>
 
       <div className="icons-export">
         <Button size="sm" onClick={() => void download("svg", size)}>
