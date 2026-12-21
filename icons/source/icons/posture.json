@@ -37,7 +37,7 @@
           "fade": true
         },
         {
-          "d": "M16.5 10l2-2l2 2",
+          "d": "M17 9.5L18.5 8L20.5 10",
           "role": "out",
           "sec": true,
           "fade": true
@@ -74,7 +74,7 @@
           "fade": true
         },
         {
-          "d": "M16.5 10L18.5 8L20.5 10",
+          "d": "M17 9.5L18.5 8L20.5 10",
           "role": "out",
           "sec": true,
           "fade": true

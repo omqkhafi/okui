@@ -34,24 +34,6 @@
           "dot": true
         },
         {
-          "d": "M12 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M8 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M12 17.938h.01",
           "role": "in",
           "sec": true,
@@ -65,24 +47,6 @@
         },
         {
           "d": "M8 17.938h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 18h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 18h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M8 18h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -125,24 +89,6 @@
           "dot": true
         },
         {
-          "d": "M12 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M8 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M12 17.938h.01",
           "role": "in",
           "sec": true,
@@ -156,24 +102,6 @@
         },
         {
           "d": "M8 17.938h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 18h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16 18h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M8 18h.01",
           "role": "in",
           "sec": true,
           "dot": true

@@ -31,16 +31,6 @@
           "d": "M18.817 12h.01",
           "role": "out",
           "dot": true
-        },
-        {
-          "d": "M5.255 12h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M18.755 12h.01",
-          "role": "out",
-          "dot": true
         }
       ]
     },
@@ -64,16 +54,6 @@
         },
         {
           "d": "M18.817 12h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M5.255 12h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M18.755 12h.01",
           "role": "out",
           "dot": true
         }

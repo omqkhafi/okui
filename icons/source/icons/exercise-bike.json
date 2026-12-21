@@ -19,7 +19,7 @@
           "role": "out"
         },
         {
-          "d": "M11 8h4",
+          "d": "M11 8L14 8",
           "role": "out"
         },
         {
@@ -31,7 +31,7 @@
           "role": "out"
         },
         {
-          "d": "M3.5 21.5h17",
+          "d": "M3.5 20h17",
           "role": "out",
           "sec": true,
           "fade": true
@@ -50,7 +50,7 @@
           "role": "out"
         },
         {
-          "d": "M11 8L15 8",
+          "d": "M11 8L14 8",
           "role": "out"
         },
         {
@@ -58,7 +58,7 @@
           "role": "out"
         },
         {
-          "d": "M3.5 21.5L20.5 21.5",
+          "d": "M3.5 20L20.5 20",
           "role": "out",
           "sec": true,
           "fade": true

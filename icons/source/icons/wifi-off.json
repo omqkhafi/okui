@@ -41,11 +41,6 @@
           "dot": true
         },
         {
-          "d": "M12.001 19.25h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M2 2L22 22",
           "role": "out",
           "slash": true
@@ -71,11 +66,6 @@
           "role": "out",
           "sec": true,
           "fade": true,
-          "dot": true
-        },
-        {
-          "d": "M12.001 19.25h.01",
-          "role": "out",
           "dot": true
         },
         {

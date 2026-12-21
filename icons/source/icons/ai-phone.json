@@ -36,12 +36,6 @@
           "dot": true
         },
         {
-          "d": "M12 18.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M12 8.125L12 10L12 11.875",
           "role": "in",
           "sec": true
@@ -67,12 +61,6 @@
         },
         {
           "d": "M12.062 18.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M12 18.75h.01",
           "role": "in",
           "sec": true,
           "dot": true

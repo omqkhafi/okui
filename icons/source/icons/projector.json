@@ -43,17 +43,11 @@
           "dot": true
         },
         {
-          "d": "M15.5 4L15.5 2",
+          "d": "M15.5 3.5L15.5 2",
           "role": "out"
         },
         {
           "d": "M6.062 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M6 14h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -95,17 +89,11 @@
           "dot": true
         },
         {
-          "d": "M15.5 4L15.5 2",
+          "d": "M15.5 3.5L15.5 2",
           "role": "out"
         },
         {
           "d": "M6.062 14h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M6 14h.01",
           "role": "in",
           "sec": true,
           "dot": true

@@ -23,19 +23,7 @@
           "dot": true
         },
         {
-          "d": "M7.242 7.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M7.305 15.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M7.242 15.75h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -47,19 +35,7 @@
           "dot": true
         },
         {
-          "d": "M11.742 5.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M16.305 7.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16.242 7.75h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -71,19 +47,7 @@
           "dot": true
         },
         {
-          "d": "M18.242 11.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M5.805 11.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M5.742 11.75h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -104,19 +68,7 @@
           "dot": true
         },
         {
-          "d": "M7.242 7.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M7.305 15.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M7.242 15.75h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -128,19 +80,7 @@
           "dot": true
         },
         {
-          "d": "M11.742 5.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M16.305 7.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16.242 7.75h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -152,19 +92,7 @@
           "dot": true
         },
         {
-          "d": "M18.242 11.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M5.805 11.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M5.742 11.75h.01",
           "role": "in",
           "sec": true,
           "dot": true

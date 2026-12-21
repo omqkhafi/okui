@@ -26,12 +26,6 @@
           "role": "in",
           "sec": true,
           "dot": true
-        },
-        {
-          "d": "M19 9.5h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
         }
       ]
     },
@@ -49,12 +43,6 @@
         },
         {
           "d": "M19.063 9.5h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M19 9.5h.01",
           "role": "in",
           "sec": true,
           "dot": true

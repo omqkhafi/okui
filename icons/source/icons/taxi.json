@@ -31,19 +31,7 @@
           "dot": true
         },
         {
-          "d": "M6 15h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M18.062 15h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M18 15h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -73,19 +61,7 @@
           "dot": true
         },
         {
-          "d": "M6 15h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M18.062 15h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M18 15h.01",
           "role": "in",
           "sec": true,
           "dot": true

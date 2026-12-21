@@ -28,18 +28,7 @@
           "dot": true
         },
         {
-          "d": "M5.992 8h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M6.055 16h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M5.992 16h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -50,18 +39,7 @@
           "dot": true
         },
         {
-          "d": "M9.992 8h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M10.055 16h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M9.992 16h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -87,18 +65,7 @@
           "dot": true
         },
         {
-          "d": "M5.992 8h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M6.055 16h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M5.992 16h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -109,18 +76,7 @@
           "dot": true
         },
         {
-          "d": "M9.992 8h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
           "d": "M10.055 16h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M9.992 16h.01",
           "role": "in",
           "sec": true,
           "dot": true

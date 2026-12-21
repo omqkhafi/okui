@@ -16,7 +16,7 @@
           "fade": true
         },
         {
-          "d": "M20.5 3v4.75h-4.75",
+          "d": "M20.5 3L20.5 7.75L16.75 7.75",
           "role": "out",
           "sec": true,
           "fade": true
@@ -46,7 +46,7 @@
           "fade": true
         },
         {
-          "d": "M20.5 3L20.5 7.75L15.75 7.75",
+          "d": "M20.5 3L20.5 7.75L16.75 7.75",
           "role": "out",
           "sec": true,
           "fade": true

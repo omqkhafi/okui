@@ -14,21 +14,21 @@
           "role": "out"
         },
         {
-          "d": "M4.11 5.81L5.99 11.44L7.86 6.89",
+          "d": "M4.11 5.81L5.75 11.2L7.2 6.75",
           "role": "out",
           "sec": true,
           "fade": true,
           "duo": true
         },
         {
-          "d": "M9.91 7.16L12.00 12.25L14.09 7.16",
+          "d": "M10.4 7.21L12 12.1L13.6 7.21",
           "role": "out",
           "sec": true,
           "fade": true,
           "duo": true
         },
         {
-          "d": "M16.14 6.89L18.01 11.44L19.89 5.81",
+          "d": "M16.8 6.75L18.25 11.2L19.89 5.81",
           "role": "out",
           "sec": true,
           "fade": true,
@@ -43,21 +43,21 @@
           "role": "out"
         },
         {
-          "d": "M4 6L6.25 11.5L8.5 6",
+          "d": "M4 6L5.75 11L7.5 6",
           "role": "out",
           "sec": true,
           "fade": true,
           "duo": true
         },
         {
-          "d": "M9.75 6L12 11.5L14.25 6",
+          "d": "M10.25 6L12 11L13.75 6",
           "role": "out",
           "sec": true,
           "fade": true,
           "duo": true
         },
         {
-          "d": "M15.5 6L17.75 11.5L20 6",
+          "d": "M16.5 6L18.25 11L20 6",
           "role": "out",
           "sec": true,
           "fade": true,

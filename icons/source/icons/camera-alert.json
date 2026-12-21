@@ -49,12 +49,6 @@
           "dot": true
         },
         {
-          "d": "M19 9.5h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M18.5 14.5v3.75",
           "role": "out",
           "sec": true,
@@ -91,12 +85,6 @@
         },
         {
           "d": "M19.063 9.5h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M19 9.5h.01",
           "role": "in",
           "sec": true,
           "dot": true

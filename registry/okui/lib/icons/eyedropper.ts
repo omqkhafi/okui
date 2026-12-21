@@ -6,14 +6,14 @@ const rounded: IconData["families"]["rounded"] = {
   layers: [
     { d: "M11.5 5.5l7 7", role: "out" },
     { d: "M14 8l3.5-3.5a2.1 2.1 0 0 1 3 3L17 11", role: "out" },
-    { d: "M13 9.5L4.5 18v2.5H7l8.5-8.5", role: "out", sec: true, fade: true },
+    { d: "M12.5 10L4.5 18L4.5 20.5L7 20.5L15 12.5", role: "out", sec: true, fade: true },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
     { d: "M11.5 5.5L18.5 12.5", role: "out" },
     { d: "M14 8L18.5 3.5L20.5 5.5L16 10", role: "out" },
-    { d: "M13 9.5L4.5 18L4.5 20.5L7 20.5L15.5 12", role: "out", sec: true, fade: true },
+    { d: "M12.5 10L4.5 18L4.5 20.5L7 20.5L15.149 12.351", role: "out", sec: true, fade: true },
   ],
 };
 

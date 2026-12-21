@@ -28,19 +28,7 @@
           "dot": true
         },
         {
-          "d": "M9.25 9.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M14.812 14.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M14.75 14.75h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -66,19 +54,7 @@
           "dot": true
         },
         {
-          "d": "M9.25 9.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M14.812 14.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M14.75 14.75h.01",
           "role": "in",
           "sec": true,
           "dot": true

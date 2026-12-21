@@ -45,11 +45,6 @@
           "d": "M19.062 9.5h.01",
           "role": "out",
           "dot": true
-        },
-        {
-          "d": "M19 9.5h.01",
-          "role": "out",
-          "dot": true
         }
       ]
     },
@@ -75,11 +70,6 @@
         },
         {
           "d": "M19.062 9.5h.01",
-          "role": "out",
-          "dot": true
-        },
-        {
-          "d": "M19 9.5h.01",
           "role": "out",
           "dot": true
         }

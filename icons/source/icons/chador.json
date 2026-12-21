@@ -19,7 +19,7 @@
           "role": "hole"
         },
         {
-          "d": "M12 15.6V21",
+          "d": "M12 16L12 21",
           "role": "in",
           "sec": true
         }
@@ -37,7 +37,7 @@
           "role": "hole"
         },
         {
-          "d": "M12 15.6V21",
+          "d": "M12 16L12 21",
           "role": "in",
           "sec": true
         }

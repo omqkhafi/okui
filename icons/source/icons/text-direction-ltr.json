@@ -28,7 +28,7 @@
           "fade": true
         },
         {
-          "d": "M17.5 16l3 3l-3 3",
+          "d": "M18 16.5L20.5 19L17.5 22",
           "role": "out",
           "sec": true,
           "fade": true
@@ -56,7 +56,7 @@
           "fade": true
         },
         {
-          "d": "M17.5 16L20.5 19L17.5 22",
+          "d": "M18 16.5L20.5 19L17.5 22",
           "role": "out",
           "sec": true,
           "fade": true

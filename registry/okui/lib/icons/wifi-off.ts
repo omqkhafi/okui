@@ -41,7 +41,6 @@ const rounded: IconData["families"]["rounded"] = {
       role: "out",
     },
     { d: "M12.063 19.25h.01", role: "out", sec: true, fade: true, dot: true },
-    { d: "M12.001 19.25h.01", role: "out", dot: true },
     { d: "M2 2L22 22", role: "out", slash: true },
   ],
 };
@@ -60,7 +59,6 @@ const sharp: IconData["families"]["sharp"] = {
       role: "out",
     },
     { d: "M12.063 19.25h.01", role: "out", sec: true, fade: true, dot: true },
-    { d: "M12.001 19.25h.01", role: "out", dot: true },
     { d: "M2 2L22 22", role: "out", slash: true },
   ],
 };

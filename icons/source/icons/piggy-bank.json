@@ -22,12 +22,6 @@
           "dot": true
         },
         {
-          "d": "M15.75 9.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M2 8L2 10C2 11.105 2.895 12 4 12",
           "role": "out"
         }
@@ -42,12 +36,6 @@
         },
         {
           "d": "M15.812 9.75h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M15.75 9.75h.01",
           "role": "in",
           "sec": true,
           "dot": true

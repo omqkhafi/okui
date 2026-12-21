@@ -37,19 +37,7 @@
           "dot": true
         },
         {
-          "d": "M7.25 12.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M16.812 12.25h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16.75 12.25h.01",
           "role": "in",
           "sec": true,
           "dot": true
@@ -83,19 +71,7 @@
           "dot": true
         },
         {
-          "d": "M7.966 12.213h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
           "d": "M16.087 12.213h.01",
-          "role": "in",
-          "sec": true,
-          "dot": true
-        },
-        {
-          "d": "M16.034 12.213h.01",
           "role": "in",
           "sec": true,
           "dot": true
