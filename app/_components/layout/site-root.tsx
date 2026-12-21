@@ -9,6 +9,7 @@ import { lightScopeCss } from "../../_lib/light-scope";
 import { PREVIEW_BODY_SCRIPT, PREVIEW_HEAD_SCRIPT } from "../../_lib/preview-init";
 import { THEME_INIT_SCRIPT } from "../../_lib/theme";
 import "../../globals.css";
+import { FaviconCycle } from "../favicon-cycle";
 import { Ready } from "./ready";
 import { SiteLook } from "./site-look";
 import { SiteSoundProvider } from "./site-sound";
@@ -41,6 +42,7 @@ export function SiteRoot({ locale, children }: { locale: Locale; children: React
           </SiteSoundProvider>
         </MessagesProvider>
         <script dangerouslySetInnerHTML={{ __html: PREVIEW_BODY_SCRIPT }} />
+        <FaviconCycle />
         <Ready />
       </body>
     </html>
