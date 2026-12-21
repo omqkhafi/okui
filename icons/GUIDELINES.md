@@ -111,6 +111,8 @@ Rules for `line` (the generator applies them; follow them when you write one by 
 
 `dot` layers are filled in every style.
 
+`ink` marks a closed part that is too small to keep an open inside: with a stroke of 1.5 its counter would be a sliver under 0.75 units, which shows as a white fleck. In Stroke, Twotone and Duotone an `ink` part is filled as well as stroked. Solid and Bulk are not affected. It is set on the AI mark, the pencil badge, the dots of a percent sign, a keyhole, a small bolt or crescent. A small ring that reads as a ring (a head, a wheel, a lens) stays open.
+
 Whenever a layer is drawn only as a line (everything in Stroke and Twotone, the outline in Duotone, `out` and `cross` in Solid, the strokes in Bulk, line-only icons), its `line` path is used when it has one. Whenever it is filled, `d` is used and the part's `cut` circle masks the fill. The `cut` circle grows and shrinks with the stroke: `r + (w − 1.5) / 2`.
 
 `reference/render.mjs` is these rules as code (it draws parts, not sketches). `reference/golden.json` holds a hash of its output for every icon, family and style at stroke 1.5; any other implementation must produce the same markup.

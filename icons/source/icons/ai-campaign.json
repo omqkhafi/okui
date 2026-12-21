@@ -46,7 +46,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     },
@@ -78,7 +79,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     }

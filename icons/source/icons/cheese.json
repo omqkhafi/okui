@@ -21,11 +21,13 @@
         },
         {
           "d": "M7 16.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
-          "role": "hole"
+          "role": "hole",
+          "ink": true
         },
         {
           "d": "M14.5 16.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
-          "role": "hole"
+          "role": "hole",
+          "ink": true
         }
       ]
     },
@@ -43,11 +45,13 @@
         },
         {
           "d": "M7 16.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
-          "role": "hole"
+          "role": "hole",
+          "ink": true
         },
         {
           "d": "M14.5 16.25a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
-          "role": "hole"
+          "role": "hole",
+          "ink": true
         }
       ]
     }

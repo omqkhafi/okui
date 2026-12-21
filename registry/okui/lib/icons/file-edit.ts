@@ -51,6 +51,7 @@ const rounded: IconData["families"]["rounded"] = {
       b1: true,
       sec: true,
       halo: true,
+      ink: true,
     },
   ],
 };
@@ -71,6 +72,7 @@ const sharp: IconData["families"]["sharp"] = {
       b1: true,
       sec: true,
       halo: true,
+      ink: true,
     },
   ],
 };

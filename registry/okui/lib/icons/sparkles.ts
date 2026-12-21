@@ -53,6 +53,7 @@ const sharp: IconData["families"]["sharp"] = {
       b1: true,
       sec: true,
       fade: true,
+      ink: true,
     },
   ],
 };

@@ -60,7 +60,8 @@
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     },
@@ -95,14 +96,16 @@
           "d": "M19.029 19.217L4.971 19.217L6.933 17.255L17.067 17.255L19.029 19.217Z",
           "role": "out",
           "fade": true,
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M17.958 3.658L18.783 5.217L20.342 6.042L18.783 6.867L17.958 8.425L17.133 6.867L15.575 6.042L17.133 5.217L17.958 3.658Z",
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     }

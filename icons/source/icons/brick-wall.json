@@ -18,7 +18,8 @@
         {
           "d": "M16.5 9L21 9L12 9L3 9L7.5 9L16.5 9Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M12 9L12 15",
@@ -28,7 +29,8 @@
         {
           "d": "M16.5 15L21 15L12 15L3 15L7.5 15L16.5 15Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M7.5 3.5L7.5 9",
@@ -62,7 +64,8 @@
         {
           "d": "M16.5 9L21 9L3 9L16.5 9Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M12 9L12 15",
@@ -72,7 +75,8 @@
         {
           "d": "M16.5 15L21 15L3 15L16.5 15Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M7.5 3L7.5 9",

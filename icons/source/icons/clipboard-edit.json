@@ -42,14 +42,16 @@
           "d": "M10 2.5h4c.83 0 1.5.67 1.5 1.5v.5c0 .83-.67 1.5-1.5 1.5h-4c-.83 0-1.5-.67-1.5-1.5V4c0-.83.67-1.5 1.5-1.5Z",
           "role": "shape",
           "b1": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         },
         {
           "d": "M15.75 20.75l.5-2.25l3.5-3.5l1.75 1.75l-3.5 3.5Z",
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     },
@@ -72,14 +74,16 @@
           "d": "M8.5 2.5L15.5 2.5L15.5 6L8.5 6L8.5 2.5Z",
           "role": "shape",
           "b1": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         },
         {
           "d": "M15.75 20.75L16.25 18.5L19.75 15L21.5 16.75L18 20.25L15.75 20.75Z",
           "role": "shape",
           "b1": true,
           "sec": true,
-          "halo": true
+          "halo": true,
+          "ink": true
         }
       ]
     }

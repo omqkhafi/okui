@@ -78,6 +78,8 @@ export type IconStroke = {
   white?: boolean;
   /** Drawn only in the line styles, or only in the filled ones. */
   styles?: "line" | "fill";
+  /** A closed part too small to keep an open inside: filled in the line styles. */
+  ink?: boolean;
 };
 
 export type IconSketch = { layers: readonly IconStroke[] };
@@ -317,19 +319,33 @@ function renderSketch(
   const tone = paint.tone(SKETCH.tone);
   const halos = layers.filter((layer) => layer.halo);
 
-  if (variant === "stroke") return draw(layers, []);
+  // The lines of a line style: an `ink` part is filled as well as stroked.
+  const inked = (strokes: readonly IconStroke[], marks: readonly IconMark[]) =>
+    draw(
+      strokes.filter((layer) => !layer.ink),
+      marks,
+    ) +
+    path(
+      strokes
+        .filter((layer) => layer.ink)
+        .map((layer) => layer.d)
+        .join(""),
+      [...marks, FILL],
+    );
+
+  if (variant === "stroke") return inked(layers, []);
   if (variant === "twotone") {
     const half = layers.filter((layer) => layer.halfsec);
     const rest = layers.filter((layer) => !layer.halfsec);
     const split = half.length
-      ? `${draw(half, [tone])}<clipPath id="${id}c"><rect x="0" y="0" width="12" height="24"/></clipPath><g clip-path="url(#${id}c)">${draw(half, [])}</g>`
+      ? `${inked(half, [tone])}<clipPath id="${id}c"><rect x="0" y="0" width="12" height="24"/></clipPath><g clip-path="url(#${id}c)">${inked(half, [])}</g>`
       : "";
     return (
-      draw(
+      inked(
         rest.filter((layer) => layer.sec),
         [tone],
       ) +
-      draw(
+      inked(
         rest.filter((layer) => !layer.sec),
         [],
       ) +
@@ -357,7 +373,7 @@ function renderSketch(
       .filter((layer) => layer.duo)
       .map((layer) => layer.rd ?? filledPath(layer))
       .join("");
-    return `${mask(`${id}h`, cuts)}<g mask="url(#${id}h)">${path(body, [FILL, NO_STROKE, tone])}</g>${draw(layers, [])}`;
+    return `${mask(`${id}h`, cuts)}<g mask="url(#${id}h)">${path(body, [FILL, NO_STROKE, tone])}</g>${inked(layers, [])}`;
   }
 
   const solid = variant === "solid";

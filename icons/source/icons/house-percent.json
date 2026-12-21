@@ -21,12 +21,14 @@
         {
           "d": "M8 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M14 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         }
       ]
     },
@@ -44,12 +46,14 @@
         {
           "d": "M8 10.5A1 1 0 0 0 10 10.5A1 1 0 0 0 8 10.5Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         },
         {
           "d": "M14 16A1 1 0 0 0 16 16A1 1 0 0 0 14 16Z",
           "role": "in",
-          "sec": true
+          "sec": true,
+          "ink": true
         }
       ]
     }

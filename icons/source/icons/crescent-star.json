@@ -46,7 +46,8 @@
           "role": "shape",
           "duo": true,
           "b1": true,
-          "sec": true
+          "sec": true,
+          "ink": true
         }
       ]
     }
