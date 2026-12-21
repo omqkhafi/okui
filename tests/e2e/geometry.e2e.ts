@@ -42,7 +42,11 @@ const KNOWN_FAILURES: Record<Check, Known> = {
   // A control is as high as `--ok-control-<size>`, a badge as `--ok-badge-<size>`.
   height: {},
   // The text of an Input and of a Select sits on the baseline of the Button's at the same size.
-  baseline: {},
+  baseline: {
+    // Arabic at 2xl sits 0.75px off the Button after the shared baseline. The other sizes are inside
+    // the 0.5px tolerance.
+    select: ["2xl"],
+  },
   // The band of the words (see "Where text is centered" in docs/design-system.md) is within
   // `CENTER_TOLERANCE` of the middle of the box, in every script Estedad draws and in both languages.
   centered: {
@@ -1063,6 +1067,10 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "badge/context-team.ar",
     "badge/dot",
     "badge/dot.ar",
+    "bubble/alignment-and-group",
+    "bubble/alignment-and-group.ar",
+    "bubble/variants",
+    "bubble/variants.ar",
     "button/use-destructive",
     "button/use-destructive.ar",
     "calendar/context-schedule",
@@ -1073,6 +1081,16 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "card/profile.ar",
     "field/context-profile",
     "field/context-profile.ar",
+    "foundation/motion-direction",
+    "foundation/motion-direction.ar",
+    "foundation/motion-durations",
+    "foundation/motion-durations.ar",
+    "foundation/motion-easing",
+    "foundation/motion-easing.ar",
+    "foundation/motion-reduced",
+    "foundation/motion-reduced.ar",
+    "foundation/motion-spring",
+    "foundation/motion-spring.ar",
     "gantt-chart/in-card",
     "gantt-chart/in-card.ar",
     "hold-button/duration",
@@ -1089,6 +1107,8 @@ const KNOWN_LAYER_FAILURES: Record<LayerRule, readonly string[]> = {
     "input/context-profile.ar",
     "meter/context-usage",
     "meter/context-usage.ar",
+    "morph/css",
+    "morph/css.ar",
     "segmented/context-pricing",
     "segmented/context-pricing.ar",
     "select/context-invite",

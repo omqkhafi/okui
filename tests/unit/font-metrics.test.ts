@@ -147,9 +147,12 @@ describe("the language picks the family", () => {
     expect([...new Set([...block.matchAll(/:lang\((\w+)\)/g)].map((match) => match[1]))]).toEqual(
       LANGS,
     );
-    // The utility offers the leading; it does not set line-height, so a heading rule can keep its own.
+    // The utility sets the line height, so it wins over `text-xs`. A leading class still wins
+    // through `--tw-leading`, and a heading rule outside the utilities layer keeps its own.
     expect(block).toContain("--ok-leading-run: var(--ok-step-leading-ar);");
-    expect(block).not.toContain("line-height:");
+    expect(block).toContain(
+      "line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-step-leading-ar)));",
+    );
     expect(block).not.toContain("--tw-leading:");
   });
 
@@ -165,9 +168,8 @@ describe("the language picks the family", () => {
     expect(foundation).toContain(
       "line-height: var(--tw-leading, var(--ok-leading-run, var(--ok-leading-sm)));",
     );
-    expect(foundation).toMatch(
-      /@layer components \{\s*\.ok-text:where\(:lang\(ar\)\):where\(:not\(\.ok-figures\)\),[\s\S]*?line-height: var\(--tw-leading, var\(--ok-leading-run, var\(--ok-step-leading-ar\)\)\);/,
-    );
+    // The Arabic line height stays inside the utility. A separate layer is dropped by the shadcn CLI.
+    expect(foundation).not.toContain("@layer components");
   });
 });
 
