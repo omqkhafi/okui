@@ -7,7 +7,7 @@
       "dependencies": {
         "@daypicker/buddhist": "10.0.2",
         "@daypicker/ethiopic": "10.0.2",
-        "@daypicker/hebrew": "10.0.2",
+        "@daypicker/hebrew": "10.0.3",
         "@daypicker/hijri": "10.0.2",
         "@daypicker/persian": "10.0.2",
         "@daypicker/react": "10.0.2",
@@ -139,7 +139,7 @@
 
     "@daypicker/ethiopic": ["@daypicker/ethiopic@10.0.2", "", { "dependencies": { "@daypicker/react": "10.0.2", "date-fns": "^4.1.0" }, "peerDependencies": { "@types/react": ">=16.8.0", "react": ">=16.8.0" }, "optionalPeers": ["@types/react"] }, "sha512-nWEGi2PuisOoGUgqL4zzwXunir5GP3x+68yfWMKZ30nAMDEQ6YVIFpK/qFPf5GFEzoLzgtWKjsATolOcehJrng=="],
 
-    "@daypicker/hebrew": ["@daypicker/hebrew@10.0.2", "", { "dependencies": { "@daypicker/react": "10.0.2", "date-fns": "^4.1.0" }, "peerDependencies": { "@types/react": ">=16.8.0", "react": ">=16.8.0" }, "optionalPeers": ["@types/react"] }, "sha512-hr2HOSj4X3shB72zexE6whnjGKOD4Gc0yDYozK0rRjLBbI2CYs6gyadhiugtD/RH746qerU4aRQ25Fr4a2rDGQ=="],
+    "@daypicker/hebrew": ["@daypicker/hebrew@10.0.3", "", { "dependencies": { "@daypicker/react": "10.0.3", "date-fns": "^4.1.0" }, "peerDependencies": { "@types/react": ">=16.8.0", "react": ">=16.8.0" }, "optionalPeers": ["@types/react"] }, "sha512-G1ac/rIOt++OZGPjSpSNvqIz4JJq8W2iCNmoy+bQ5+Rd9wwH6nbQqZQOwROrcAzFGEZNHXRraKxsQ8rhyTuVBA=="],
 
     "@daypicker/hijri": ["@daypicker/hijri@10.0.2", "", { "dependencies": { "@daypicker/react": "10.0.2", "@tabby_ai/hijri-converter": "1.0.5", "date-fns": "^4.1.0" }, "peerDependencies": { "@types/react": ">=16.8.0", "react": ">=16.8.0" }, "optionalPeers": ["@types/react"] }, "sha512-ZhCUb1q5g32ev3/S0DXpVbZEgKE5LF7/vvoJHpbt7LRHunhAO9tRCI+bNc2QQSdGgIgqARJy3y1jegfYH/KMNg=="],
 
@@ -1237,6 +1237,8 @@
 
     "zwitch": ["zwitch@2.0.4", "", {}, "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="],
 
+    "@daypicker/hebrew/@daypicker/react": ["@daypicker/react@10.0.3", "", { "dependencies": { "react-day-picker": "10.0.3" }, "peerDependencies": { "@types/react": ">=16.8.0", "react": ">=16.8.0" }, "optionalPeers": ["@types/react"] }, "sha512-utFwEaHXWfmd4YoBNuSNZVfLxhTwngDVj94lAYworGV0y1uXEQ8GIvpAN8c1z5GydpUb0REBLE0bS8AbtbFEgA=="],
+
     "@dotenvx/dotenvx/commander": ["commander@11.1.0", "", {}, "sha512-yPVavfyCcRhmorC7rWlkHn15b4wDVgVmBA7kV4QVBsF7kv/9TKJAbAXVTxvTnwP8HHKjRCJDClKbciiYS7p0DQ=="],
 
     "@dotenvx/dotenvx/execa": ["execa@5.1.1", "", { "dependencies": { "cross-spawn": "^7.0.3", "get-stream": "^6.0.0", "human-signals": "^2.1.0", "is-stream": "^2.0.0", "merge-stream": "^2.0.0", "npm-run-path": "^4.0.1", "onetime": "^5.1.2", "signal-exit": "^3.0.3", "strip-final-newline": "^2.0.0" } }, "sha512-8uSpZZocAZRBAPIEINJj3Lo9HyGitllczc27Eh5YYojjMFMn8yHMDMaUHE2Jqfq05D/wucwI4JGURyXt1vchyg=="],
@@ -1294,6 +1296,8 @@
     "topojson-client/commander": ["commander@2.20.3", "", {}, "sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ=="],
 
     "wsl-utils/is-wsl": ["is-wsl@3.1.1", "", { "dependencies": { "is-inside-container": "^1.0.0" } }, "sha512-e6rvdUCiQCAuumZslxRJWR/Doq4VpPR82kqclvcS0efgt430SlGIk05vdCN58+VrzgtIcfNODjozVielycD4Sw=="],
+
+    "@daypicker/hebrew/@daypicker/react/react-day-picker": ["react-day-picker@10.0.3", "", { "dependencies": { "@date-fns/tz": "^1.5.0", "date-fns": "^4.1.0" }, "peerDependencies": { "@types/react": ">=16.8.0", "react": ">=16.8.0" }, "optionalPeers": ["@types/react"] }, "sha512-FIKiz+fa1xZfxaPV16vTuVwFMjGh+XCNcRNVht7wIyXjHUc+9ITlWAB5AqfuTMbAo0RKsl/9Vp0coWPJjVxBAA=="],
 
     "@dotenvx/dotenvx/execa/get-stream": ["get-stream@6.0.1", "", {}, "sha512-ts6Wi+2j3jQjqi70w5AlN8DFnkSwC+MqmxEzdEALB2qXZYV3X/b1CTfgPLGJNMeAWxdPfU8FO1ms3NUfaHCPYg=="],
 

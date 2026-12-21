@@ -26,7 +26,7 @@
   "dependencies": {
     "@daypicker/buddhist": "10.0.2",
     "@daypicker/ethiopic": "10.0.2",
-    "@daypicker/hebrew": "10.0.2",
+    "@daypicker/hebrew": "10.0.3",
     "@daypicker/hijri": "10.0.2",
     "@daypicker/persian": "10.0.2",
     "@daypicker/react": "10.0.2",
