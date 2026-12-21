@@ -1,0 +1,57 @@
+{
+  "name": "gele",
+  "category": "events",
+  "subcategory": "fashion-beauty",
+  "tags": {
+    "en": ["gele", "head wrap", "head tie", "african"],
+    "ar": ["جيلي", "ربطة رأس", "لفة رأس أفريقية"]
+  },
+  "families": {
+    "rounded": {
+      "layers": [
+        {
+          "d": "M7.2 11.8C5 9.6 3 7 2.75 4.2C5.8 2.6 9 3.6 12 3C15 3.6 18.2 2.6 21.25 4.2C21 7 19 9.6 16.8 11.8Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 9.8L8.9 6.2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14 9.8L15.1 6.2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M7.8 11.8V15.6A4.2 4.2 0 0 0 16.2 15.6V11.8",
+          "role": "out"
+        }
+      ]
+    },
+    "sharp": {
+      "layers": [
+        {
+          "d": "M7.2 11.8C5 9.6 3 7 2.75 4.2C5.8 2.6 9 3.6 12 3C15 3.6 18.2 2.6 21.25 4.2C21 7 19 9.6 16.8 11.8Z",
+          "role": "shape",
+          "duo": true
+        },
+        {
+          "d": "M10 9.8L8.9 6.2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M14 9.8L15.1 6.2",
+          "role": "in",
+          "sec": true
+        },
+        {
+          "d": "M7.8 11.8V15.6A4.2 4.2 0 0 0 16.2 15.6V11.8",
+          "role": "out"
+        }
+      ]
+    }
+  }
+}

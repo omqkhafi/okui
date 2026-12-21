@@ -31,19 +31,23 @@ const rounded: IconData["families"]["rounded"] = {
     { d: "M13 3v3c0 2 1 3 3 3h3.5", role: "region", rd: "M13 3v3c0 2 1 3 3 3h3.5L13 3Z" },
     { d: "M4.5 12V6.5C4.5 4.3 5.8 3 8 3h5l6.5 6.5V12", role: "shape", sec: true, duo: true },
     {
-      d: "M6 21V15H8.7C9.825 15 10.5 15.6 10.5 16.68C10.5 17.76 9.825 18.36 8.7 18.36H6",
+      d: "M6 21L6 15L9.4 15Q10.5 15 10.5 16.1L10.5 17.3Q10.5 18.4 9.4 18.4L6 18.4",
       role: "out",
       thin: true,
     },
-    { d: "M13.5 15L15.75 18L18 15M15.75 18V21", role: "out", thin: true },
+    { d: "M13.5 15L15.75 18.1L18 15M15.75 18.1L15.75 21", role: "out", thin: true },
   ],
 };
 const sharp: IconData["families"]["sharp"] = {
   layers: [
     { d: "M13 3L13 9.5L19.5 9.5", role: "region", rd: "M13 3v6.5h6.5Z" },
     { d: "M4.5 12L4.5 3L13 3L19.5 9.5L19.5 12", role: "shape", sec: true, duo: true },
-    { d: "M6 21L6 15L10.5 15L10.5 18.36L6 18.36", role: "out", thin: true },
-    { d: "M13.5 15L15.75 18L18 15M15.75 18L15.75 21", role: "out", thin: true },
+    { d: "M6 21.75L6 15L9.6 15L10.5 15.9L10.5 17.5L9.6 18.4L5.25 18.4", role: "out", thin: true },
+    {
+      d: "M13.275 14.691L15.75 18.1L18.225 14.691M15.75 18.1L15.75 21.75",
+      role: "out",
+      thin: true,
+    },
   ],
 };
 
