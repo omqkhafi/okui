@@ -9,6 +9,7 @@ status: beta
 item: menu
 example: menu/basic
 related:
+  - /docs/components/menu/context-menu
   - /docs/components/popover
   - /docs/components/button
   - /docs/components/select
@@ -129,7 +130,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/okui/menu
 
 ## قائمة السياق {/* #context-menu */}
 
-`MenuContextTrigger` يفتح القائمة حيث المؤشر، بنقرة يمنى أو ضغطة مطوّلة على اللمس. أعطِ المنطقة `tabIndex` فيفتحها Shift+F10 أو مفتاح قائمة السياق من لوحة المفاتيح؛ والنقر الأيمن في مكان آخر من المنطقة ينقل القائمة المفتوحة. و`disabled` يترك قائمة المتصفح الأصلية. وقائمة السياق منبثقة دائمًا ولا تكون ورقة سفلية.
+`MenuContextTrigger` يفتح القائمة حيث المؤشر، بنقرة يمنى أو ضغطة مطوّلة على اللمس. أعطِ المنطقة `tabIndex` فيفتحها Shift+F10 أو مفتاح قائمة السياق من لوحة المفاتيح؛ والنقر الأيمن في مكان آخر من المنطقة ينقل القائمة المفتوحة. و`disabled` يترك قائمة المتصفح الأصلية. وقائمة السياق منبثقة دائمًا ولا تكون ورقة سفلية. و[قائمة السياق](/docs/components/menu/context-menu) المستقلة تسمّي الأجزاء نفسها للنقر الأيمن.
 
 <ComponentPreview name="menu/context-menu" />
 
@@ -584,7 +585,7 @@ import {
 
 ### كيف أفتح قائمة بالنقر الأيمن؟ {/* #faq-3 */}
 
-استخدم MenuContextTrigger بدل MenuTrigger. يفتح القائمة عند المؤشر بنقرة يمنى أو ضغطة مطوّلة، ومن لوحة المفاتيح بـ Shift وF10 حين يكون للمنطقة tabIndex. والمحتوى والعناصر هي نفسها.
+استخدم MenuContextTrigger بدل MenuTrigger، أو ثبّت قائمة السياق للأجزاء نفسها بأسماء قائمة السياق. يفتح القائمة عند المؤشر بنقرة يمنى أو ضغطة مطوّلة، ومن لوحة المفاتيح بـ Shift وF10 حين يكون للمنطقة tabIndex. والمحتوى والعناصر هي نفسها.
 
 ### كيف أبقي القائمة مفتوحة بعد اختيار عنصر؟ {/* #faq-4 */}
 

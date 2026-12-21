@@ -1,0 +1,163 @@
+---
+title: Context Menu
+nav: Context
+description: A Context Menu is a list of actions that opens at the pointer on a right-click or a long press, with the same items, groups, shortcuts and submenus as a Menu.
+kind: component
+group: components
+category: navigation
+order: 1
+status: beta
+parent: /docs/components/menu
+item: context-menu
+example: context-menu/overview
+related:
+  - /docs/components/menu
+  - /docs/components/popover
+  - /docs/components/select
+---
+
+## Usage {/* #usage */}
+
+A Context Menu is a [Menu](/docs/components/menu) opened at the pointer: a right-click, a long press on touch, or Shift+F10 while the area has focus. The arrow keys move through it, typing a letter jumps to an item, Enter or a click runs one, and Escape or a press outside closes it with focus back on the area.
+
+- **Use it for commands on the thing under the pointer.** Rename, Duplicate and Delete on a file, a row or a canvas. For a menu opened from a button, use a Menu.
+- **It is for commands, not for choosing a value.** To pick a value for a form, use a [Select](/docs/components/select).
+- **It holds items, not controls.** A text field or a form belongs in a [Popover](/docs/components/popover).
+- **It is always a popup.** A context menu never becomes a bottom sheet: it opens with its corner at the pointer.
+
+Installing Context Menu also installs Menu, Foundation, Icon and Kbd, and adds `@ui-sdk/react` and `@ui-sdk/core`. It imports `cn` from your project's own `@/lib/utils`, which is not shipped. The item is one file, `context-menu.tsx`, a dedicated API over Menu.
+
+<Callout type="note" title="Prerequisites">
+  The `@okui` registry must be in your `components.json`, as the installation page shows.
+</Callout>
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/okui/context-menu";
+
+<ContextMenu onAction={(value) => run(value)}>
+  <ContextMenuTrigger>Right-click this note</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuItem value="duplicate">Duplicate</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>;
+```
+
+The trigger is the area, not a button. It is a tab stop by default, so give it the look of the thing it wraps. There is no `asChild`. The exports are `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuItemIcon`, `ContextMenuItemIndicator`, `ContextMenuGroup`, `ContextMenuGroupLabel` (also `ContextMenuLabel`), `ContextMenuSeparator`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent`, `ContextMenuItems` and `createContextMenuController`.
+
+`shortcut` on an item draws the keys. There is no separate shortcut part: the hint is a prop, as on a Menu.
+
+## A file list {/* #files */}
+
+Right-click a file, or focus its row and press Shift+F10. Duplicate adds a copy, Rename and Pin edit the row, Delete strikes it through, and each change flashes, then settles. One menu serves the list: each row is a trigger with that file as its `payload`, and the content reads the open row from its state.
+
+<ComponentPreview name="context-menu/overview" />
+
+## Basic {/* #basic */}
+
+A few actions on one area. `onAction` hears the `value` of whichever item runs.
+
+<ComponentPreview name="context-menu/basic" />
+
+## Submenu {/* #submenu */}
+
+A `ContextMenuSub` holds a `ContextMenuSubTrigger` and a `ContextMenuSubContent`. The submenu opens toward the end of the line, the other way in right-to-left text.
+
+<ComponentPreview name="context-menu/submenu" />
+
+## Shortcuts {/* #shortcuts */}
+
+An item's `shortcut` shows the keys for the platform as [Kbd](/docs/components/kbd) caps and sets `aria-keyshortcuts`. `mod+s` reads as `⌘S` on Apple platforms and `Ctrl+S` elsewhere.
+
+<ComponentPreview name="context-menu/shortcuts" />
+
+## Groups {/* #groups */}
+
+A `ContextMenuLabel` names the group around it, and a `ContextMenuSeparator` divides groups. Neither is a stop for the arrow keys.
+
+<ComponentPreview name="context-menu/groups" />
+
+## Icons {/* #icons */}
+
+Put an icon in a `ContextMenuItemIcon`. It is left out of the item's name and of typeahead.
+
+<ComponentPreview name="context-menu/icons" />
+
+## Checkboxes {/* #checkboxes */}
+
+Checkbox items toggle on their own and keep the menu open. Right-click the canvas and turn Grid, Rulers and Guides on or off: the line on the canvas names what is showing.
+
+<ComponentPreview name="context-menu/checkboxes" />
+
+## Radio {/* #radio */}
+
+Radio items choose one value in their group and keep the menu open. Right-click the folder and change the sort or the view.
+
+<ComponentPreview name="context-menu/radio" />
+
+## Destructive {/* #destructive */}
+
+`destructive` colors an item red and marks it `data-agent-confirm`, so an agent that drives the page asks a person before pressing it. Put destructive items last, after a separator. Delete strikes the note through, then takes it away.
+
+<ComponentPreview name="context-menu/destructive" />
+
+## Sides {/* #sides */}
+
+`side` is where the menu starts from the pointer. It flips when there is no room. Use the logical `inline-start` and `inline-end`, which follow the page direction.
+
+<ComponentPreview name="context-menu/sides" />
+
+## Accessibility {/* #accessibility */}
+
+- **Roles.** The popup has the `menu` role and the items have `menuitem`, `menuitemcheckbox` or `menuitemradio` with `aria-checked`.
+- **Opening.** A right-click or a long press opens it at the pointer. Give the area a tab stop, which `ContextMenuTrigger` does by default, and Shift+F10 or the context-menu key opens it from the keyboard.
+- **Focus.** Opening focuses the first item. Closing returns focus to the area, or to `finalFocus`.
+- **Keys.** Down and Up move between items. Home and End go to the first and last. A letter jumps to the next item that starts with it. Enter and Space run the focused item. The arrow toward a submenu opens it. Escape closes the menu, or the submenu first.
+- **Disabled items** stay focusable and are announced as disabled.
+- **The area** draws `ok-focus-ring` for keyboard focus. Give an area with no visible text an `aria-label`.
+- A context menu is always a popup, never a sheet. Leave the arrow out: it opens at the pointer, not against a button.
+
+## RTL {/* #rtl */}
+
+Submenus open toward the end of the line, and the arrow keys swap with it: in Arabic the left arrow enters a submenu and the right arrow leaves it. `inline-start` and `inline-end` follow the page direction. Shortcuts keep their left-to-right direction and Western digits at the end of the row. Arabic text in the menu has no letter spacing and a taller line height.
+
+## API reference {/* #api */}
+
+### ContextMenu {/* #api-menu */}
+
+The props of [Menu](/docs/components/menu#api-menu), without `presentation`: a context menu is always a popup. `size`, `onAction`, `items`, `controller`, `open` and `onOpenChange` work as they do on a Menu.
+
+### ContextMenuTrigger {/* #api-trigger */}
+
+The area that opens the menu. `tabIndex` defaults to `0`. It takes `disabled` (the browser's own menu shows instead), `payload` and `controller`. It has no box of its own.
+
+### ContextMenuContent {/* #api-content */}
+
+The props of [MenuContent](/docs/components/menu#api-content). A context menu opens at the pointer, so leave `arrow` off. `children` may be a function that receives the state, whose `payload` is the one of the area that opened it.
+
+### Items {/* #api-items */}
+
+The items, groups, checkboxes, radio choices, icons, separators and submenus are the Menu parts under Context Menu names. `shortcut` is a prop on the item. `destructive` colors the item and marks it `data-agent-confirm`.
+
+### Styling tokens {/* #api-tokens */}
+
+The tokens are the Menu's: `--ok-menu-row`, `--ok-menu-icon`, `--ok-menu-pad`, `--ok-menu-px`, `--ok-menu-gap` and `--ok-menu-inset`. The popup is the overlay level, with `--ok-dur-menu`.
+
+## FAQ {/* #faq */}
+
+### When should I use a Context Menu instead of a Menu? {/* #faq-1 */}
+
+Use a Context Menu when the actions belong to the thing under the pointer, such as a file, a row or a canvas. Use a Menu when a button opens the list.
+
+### How do I open it from the keyboard? {/* #faq-2 */}
+
+Focus the area and press Shift and F10, or the context-menu key. ContextMenuTrigger is a tab stop by default.
+
+### Why is there no ContextMenuShortcut part? {/* #faq-3 */}
+
+The keys are a prop on the item, `shortcut="mod+s"`, the same as on a Menu. The item draws the caps and sets aria-keyshortcuts.

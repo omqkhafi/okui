@@ -365,6 +365,7 @@ describe("navigation and search", () => {
         "/docs/components/signature-pad",
         "/docs/components/command",
         "/docs/components/menu",
+        "/docs/components/menu/context-menu",
         "/docs/components/breadcrumb",
         "/docs/components/pagination",
         "/docs/components/tree",

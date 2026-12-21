@@ -242,6 +242,7 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
   "matrix-chart": ["a11y"],
   "mention-input": ["a11y", "bare-fields"],
   menu: ["a11y"],
+  "context-menu": ["a11y"],
   message: ["a11y"],
   "message-scroller": ["a11y"],
   meter: ["a11y"],

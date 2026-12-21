@@ -157,6 +157,7 @@ describe("registry items", () => {
         "tooltip",
         "popover",
         "menu",
+        "context-menu",
         "dialog",
         "command",
         "trigger-menu",
@@ -425,6 +426,14 @@ describe("registry items", () => {
     // The Menubar is a part of Menu, not an item of its own.
     expect(byName["menubar"]).toBeUndefined();
     expect(byName["navigation-menu"]).toBeUndefined();
+  });
+
+  test("context-menu depends on menu and installs one file", () => {
+    expect(byName["context-menu"]?.registryDependencies).toEqual(["@okui/menu"]);
+    expect(byName["context-menu"]?.dependencies).toEqual([]);
+    expect(byName["context-menu"]?.files?.map((file) => file.target)).toEqual([
+      "components/okui/context-menu.tsx",
+    ]);
   });
 
   test("command, with its CommandDialog, depends on the foundation, icon, kbd, loader and dialog, and installs one file", () => {

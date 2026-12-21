@@ -2634,6 +2634,24 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "A list of actions that opens at the pointer on a right-click or a long press, with the same items, groups, shortcuts and submenus as a Menu, always as a popup.",
+      "meta": {
+        "license": "Apache-2.0"
+      },
+      "dependencies": [],
+      "registryDependencies": ["@okui/menu"],
+      "files": [
+        {
+          "path": "registry/okui/components/context-menu.tsx",
+          "type": "registry:component",
+          "target": "components/okui/context-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:component",
       "title": "Alert",

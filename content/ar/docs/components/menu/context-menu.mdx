@@ -1,0 +1,163 @@
+---
+title: قائمة السياق
+nav: السياق
+description: قائمة السياق لائحة إجراءات تُفتح عند المؤشر بنقرة يمنى أو ضغطة مطوّلة، وفيها العناصر والمجموعات والاختصارات والقوائم الفرعية نفسها التي في القائمة.
+kind: component
+group: components
+category: navigation
+order: 1
+status: beta
+parent: /docs/components/menu
+item: context-menu
+example: context-menu/overview
+related:
+  - /docs/components/menu
+  - /docs/components/popover
+  - /docs/components/select
+---
+
+## الاستخدام {/* #usage */}
+
+قائمة السياق [قائمة](/docs/components/menu) تُفتح عند المؤشر: بنقرة يمنى، أو ضغطة مطوّلة على اللمس، أو Shift+F10 حين تكون المنطقة في التركيز. تتنقّل فيها بالأسهم، وحرف تكتبه يقفز إلى عنصر، وEnter أو النقر ينفّذ عنصرًا، وEscape أو نقرة خارجها تغلقها ويعود التركيز إلى المنطقة.
+
+- **استخدمها لأوامر على الشيء تحت المؤشر.** إعادة التسمية والتكرار والحذف على ملف أو صف أو لوحة. أما قائمة يفتحها زر فاستخدم لها القائمة.
+- **هي للأوامر لا لاختيار قيمة.** لاختيار قيمة لنموذج استخدم [الاختيار](/docs/components/select).
+- **تحمل عناصر لا عناصر تحكّم.** حقل النص أو النموذج مكانه [المنبثقة](/docs/components/popover).
+- **هي منبثقة دائمًا.** قائمة السياق لا تصير ورقة سفلية: تُفتح وزاويتها عند المؤشر.
+
+تثبيت قائمة السياق يثبّت أيضًا القائمة والأساس والأيقونة وKbd، ويضيف `@ui-sdk/react` و`@ui-sdk/core`. وتستورد `cn` من `@/lib/utils` في مشروعك، وهو غير مشحون. والعنصر ملف واحد، `context-menu.tsx`، واجهة مستقلة فوق القائمة.
+
+<Callout type="note" title="المتطلبات">
+  يجب أن يكون سجل `@okui` في `components.json`، كما تعرض صفحة التثبيت.
+</Callout>
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@/components/okui/context-menu";
+
+<ContextMenu onAction={(value) => run(value)}>
+  <ContextMenuTrigger>Right-click this note</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem value="rename">Rename</ContextMenuItem>
+    <ContextMenuItem value="duplicate">Duplicate</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>;
+```
+
+المُشغِّل هو المنطقة لا زر. وهو محطة Tab افتراضيًا، فأعطه مظهر الشيء الذي يلفّه. ولا يوجد `asChild`. والتصديرات هي `ContextMenu` و`ContextMenuTrigger` و`ContextMenuContent` و`ContextMenuItem` و`ContextMenuCheckboxItem` و`ContextMenuRadioGroup` و`ContextMenuRadioItem` و`ContextMenuItemIcon` و`ContextMenuItemIndicator` و`ContextMenuGroup` و`ContextMenuGroupLabel` (وأيضًا `ContextMenuLabel`) و`ContextMenuSeparator` و`ContextMenuSub` و`ContextMenuSubTrigger` و`ContextMenuSubContent` و`ContextMenuItems` و`createContextMenuController`.
+
+`shortcut` على العنصر يرسم المفاتيح. ولا يوجد جزء اختصار منفصل: التلميح خاصية، كما في القائمة.
+
+## قائمة ملفات {/* #files */}
+
+انقر بزر الفأرة الأيمن على ملف، أو ركّز صفّه واضغط Shift+F10. التكرار يضيف نسخة، وإعادة التسمية والتثبيت يعدّلان الصف، والحذف يشطبه، وكل تغيير يومض ثم يستقر. قائمة واحدة تخدم اللائحة: كل صف مُشغِّل يحمل ذلك الملف في `payload`، والمحتوى يقرأ الصف المفتوح من حالته.
+
+<ComponentPreview name="context-menu/overview" />
+
+## أساسي {/* #basic */}
+
+بضعة إجراءات على منطقة واحدة. `onAction` يسمع `value` العنصر الذي يُنفَّذ.
+
+<ComponentPreview name="context-menu/basic" />
+
+## قائمة فرعية {/* #submenu */}
+
+`ContextMenuSub` يحمل `ContextMenuSubTrigger` و`ContextMenuSubContent`. والقائمة الفرعية تُفتح نحو نهاية السطر، أي الجهة الأخرى في النص من اليمين إلى اليسار.
+
+<ComponentPreview name="context-menu/submenu" />
+
+## الاختصارات {/* #shortcuts */}
+
+`shortcut` على العنصر يعرض المفاتيح للمنصة كأغطية [Kbd](/docs/components/kbd) ويضبط `aria-keyshortcuts`. و`mod+s` يُقرأ `⌘S` على منصات Apple و`Ctrl+S` في غيرها.
+
+<ComponentPreview name="context-menu/shortcuts" />
+
+## المجموعات {/* #groups */}
+
+`ContextMenuLabel` يسمّي المجموعة حوله، و`ContextMenuSeparator` يفصل المجموعات. ولا يكون أي منهما محطة للأسهم.
+
+<ComponentPreview name="context-menu/groups" />
+
+## الأيقونات {/* #icons */}
+
+ضع الأيقونة في `ContextMenuItemIcon`. تُستبعد من اسم العنصر ومن البحث بالكتابة.
+
+<ComponentPreview name="context-menu/icons" />
+
+## مربعات الاختيار {/* #checkboxes */}
+
+عناصر مربعات الاختيار تتبدّل وحدها وتُبقي القائمة مفتوحة. انقر بزر الفأرة الأيمن على اللوحة وشغّل الشبكة والمساطر والأدلة أو أطفئها: السطر على اللوحة يسمّي الظاهر.
+
+<ComponentPreview name="context-menu/checkboxes" />
+
+## الراديو {/* #radio */}
+
+عناصر الراديو تختار قيمة واحدة في مجموعتها وتُبقي القائمة مفتوحة. انقر بزر الفأرة الأيمن على المجلد وغيّر الترتيب أو العرض.
+
+<ComponentPreview name="context-menu/radio" />
+
+## المدمِّر {/* #destructive */}
+
+`destructive` يلوّن العنصر بالأحمر ويعلّمه `data-agent-confirm`، ليسأل الوكيل الذي يقود الصفحة شخصًا قبل ضغطه. ضع العناصر المدمِّرة في الآخر بعد فاصل. والحذف يشطب الملاحظة ثم يزيلها.
+
+<ComponentPreview name="context-menu/destructive" />
+
+## الجهات {/* #sides */}
+
+`side` هو موضع بدء القائمة من المؤشر. وتنقلب حين لا يتسع المكان. استخدم القيمتين المنطقيتين `inline-start` و`inline-end` اللتين تتبعان اتجاه الصفحة.
+
+<ComponentPreview name="context-menu/sides" />
+
+## إمكانية الوصول {/* #accessibility */}
+
+- **الأدوار.** للمنبثقة دور `menu` وللعناصر `menuitem` أو `menuitemcheckbox` أو `menuitemradio` مع `aria-checked`.
+- **الفتح.** النقرة اليمنى أو الضغطة المطوّلة تفتحها عند المؤشر. أعطِ المنطقة محطة Tab، وهذا ما يفعله `ContextMenuTrigger` افتراضيًا، فيفتحها Shift+F10 أو مفتاح قائمة السياق من لوحة المفاتيح.
+- **التركيز.** الفتح يركّز العنصر الأول. والإغلاق يعيد التركيز إلى المنطقة، أو إلى `finalFocus`.
+- **المفاتيح.** أسفل وأعلى ينقلان بين العناصر. وHome وEnd يذهبان إلى الأول والأخير. وحرف يقفز إلى العنصر التالي الذي يبدأ به. وEnter والمسافة ينفّذان العنصر المركّز. والسهم نحو قائمة فرعية يفتحها. وEscape يغلق القائمة، أو القائمة الفرعية أولًا.
+- **العناصر المعطّلة** تبقى قابلة للتركيز وتُعلَن معطّلة.
+- **المنطقة** ترسم `ok-focus-ring` لتركيز لوحة المفاتيح. وأعطِ منطقة بلا نص ظاهر `aria-label`.
+- قائمة السياق منبثقة دائمًا وليست ورقة. واترك السهم: تُفتح عند المؤشر لا مقابل زر.
+
+## RTL {/* #rtl */}
+
+القوائم الفرعية تُفتح نحو نهاية السطر، والأسهم تنعكس معه: في العربية السهم الأيسر يدخل القائمة الفرعية والأيمن يخرج منها. و`inline-start` و`inline-end` تتبعان اتجاه الصفحة. والاختصارات تبقي اتجاهها من اليسار إلى اليمين وأرقامها الغربية في آخر الصف. والنص العربي في القائمة بلا تباعد حروف وبارتفاع سطر أعلى.
+
+## مرجع الواجهة {/* #api */}
+
+### ContextMenu {/* #api-menu */}
+
+خاصيات [القائمة](/docs/components/menu#api-menu) بلا `presentation`: قائمة السياق منبثقة دائمًا. و`size` و`onAction` و`items` و`controller` و`open` و`onOpenChange` تعمل كما في القائمة.
+
+### ContextMenuTrigger {/* #api-trigger */}
+
+المنطقة التي تفتح القائمة. `tabIndex` افتراضه `0`. وتأخذ `disabled` (فتظهر قائمة المتصفح الأصلية) و`payload` و`controller`. وليس لها صندوق خاص.
+
+### ContextMenuContent {/* #api-content */}
+
+خاصيات [MenuContent](/docs/components/menu#api-content). قائمة السياق تُفتح عند المؤشر، فاترك `arrow`. وقد يكون `children` دالة تتلقى الحالة، و`payload` فيها هو حمولة المنطقة التي فتحتها.
+
+### العناصر {/* #api-items */}
+
+العناصر والمجموعات ومربعات الاختيار وخيارات الراديو والأيقونات والفواصل والقوائم الفرعية هي أجزاء القائمة بأسماء قائمة السياق. و`shortcut` خاصية على العنصر. و`destructive` يلوّن العنصر ويعلّمه `data-agent-confirm`.
+
+### رموز التنسيق {/* #api-tokens */}
+
+الرموز هي رموز القائمة: `--ok-menu-row` و`--ok-menu-icon` و`--ok-menu-pad` و`--ok-menu-px` و`--ok-menu-gap` و`--ok-menu-inset`. والمنبثقة مستوى الطبقة العائمة، مع `--ok-dur-menu`.
+
+## الأسئلة الشائعة {/* #faq */}
+
+### متى أستخدم قائمة السياق بدل القائمة؟ {/* #faq-1 */}
+
+استخدم قائمة السياق حين تخص الإجراءات الشيء تحت المؤشر، مثل ملف أو صف أو لوحة. واستخدم القائمة حين يفتح زر اللائحة.
+
+### كيف أفتحها من لوحة المفاتيح؟ {/* #faq-2 */}
+
+ركّز المنطقة واضغط Shift وF10، أو مفتاح قائمة السياق. وContextMenuTrigger محطة Tab افتراضيًا.
+
+### لماذا لا يوجد جزء ContextMenuShortcut؟ {/* #faq-3 */}
+
+المفاتيح خاصية على العنصر، `shortcut="mod+s"`، كما في القائمة. والعنصر يرسم الأغطية ويضبط aria-keyshortcuts.
