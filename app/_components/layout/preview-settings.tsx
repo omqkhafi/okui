@@ -5,12 +5,10 @@ import { Suspense, lazy, useEffect, useImperativeHandle, useRef, useState, type 
 
 import { Icon } from "../site-icon";
 import { CloseIcon } from "@/lib/okui/icons/close";
-import { PaletteIcon } from "@/lib/okui/icons/palette";
 
 import type { Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { setPreviewSettings, usePreviewSettings } from "../../_lib/preview-settings";
-import { CONTROL_ICON } from "../control";
 import { PreviewThemeStyle } from "./preview-theme-style";
 
 /** What the header holds to open the sheet from a button of its own. */
@@ -64,24 +62,23 @@ export function PreviewSettingsMenu({
           if (event.target === dialog.current) dialog.current?.close();
         }}
       >
-        <div className="settings-head">
-          <Icon icon={PaletteIcon} className="size-5" />
-          <div className="settings-heading">
+        <header className="cp-head">
+          <div className="cp-title">
             <p className="settings-title">{m.previewControls}</p>
             <p className="settings-note" title={m.previewControlsNote}>
               {m.previewControlsNote}
             </p>
           </div>
+          <div className="settings-actions" ref={setActions} />
           <button
             type="button"
-            className={CONTROL_ICON}
+            className="settings-close ok-focus-ring"
             aria-label={m.closeSettings}
             onClick={() => dialog.current?.close()}
           >
             <Icon icon={CloseIcon} />
           </button>
-        </div>
-        <div className="settings-actions" ref={setActions} />
+        </header>
         {opened ? (
           <Suspense fallback={null}>
             <Panel locale={locale} actions={actions} />

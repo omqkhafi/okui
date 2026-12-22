@@ -75,11 +75,13 @@ export function PresetsSection({
   const apply = (look: PresetSettings) => setPreviewSettings(look);
 
   return (
-    <fieldset className="setting presets">
-      <legend>
-        <Icon icon={BookmarkAddIcon} className="size-3.5" />
-        {m.presets}
-      </legend>
+    <section className="cp-group presets">
+      <div className="cp-label">
+        <h3>
+          <Icon icon={BookmarkAddIcon} size={14} />
+          {m.presets}
+        </h3>
+      </div>
       <PresetLoad locale={locale} />
       {saved ? (
         <PresetResult
@@ -171,6 +173,6 @@ export function PresetsSection({
           </Button>
         </p>
       ) : null}
-    </fieldset>
+    </section>
   );
 }

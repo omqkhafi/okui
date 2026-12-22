@@ -1632,69 +1632,49 @@
     }
   }
   .sheet.settings-sheet {
-    inline-size: min(27rem, 94vw);
-    padding: 0;
+    box-sizing: border-box;
     overflow: hidden;
+    border: 0;
+    background: var(--popover);
+    box-shadow: var(--shadow-xl);
+    margin-inline: auto 0.5rem;
+    margin-block: 0.5rem;
+    inline-size: min(24rem, calc(100vw - 1rem));
+    block-size: calc(100dvh - 1rem);
+    max-block-size: none;
+    padding: 0;
+    border-radius: var(--ok-radius-surface-lg);
   }
   .sheet.settings-sheet[open] {
-    grid-template-rows: auto auto minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     align-content: stretch;
     gap: 0;
   }
-  .settings-head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
-    border-block-end: 1px solid var(--border);
-  }
-  /* With a description under the title the icon sits at the top, level with the title; a title
-     alone is centered with the icon. */
-  .settings-head:has(.settings-note) > svg:first-child {
-    align-self: start;
-    margin-block-start: 0.125rem;
-  }
-  /* The group sits at the end of the header row. An open label makes it wider and the title block
-     gives way: the note clamps to one line with an ellipsis, so nothing overlaps or wraps. */
-  /* The actions are a row of their own under the header, with their own rule. The group opens its
-     labels inside the row, so they never push or cover the title. It is empty until the panel loads. */
   .settings-actions {
     display: flex;
-    align-items: center;
-    padding: 0.25rem 1.25rem;
-    border-block-end: 1px solid var(--border);
-  }
-  /* One line: the legend at the start, the group at the end. A legend cannot be a flex item, so it
-     is placed over the row's start side; the group sits at the end and its open label grows toward
-     the legend, which has room for it. */
-  .settings-actions > .setting {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    inline-size: 100%;
-    min-block-size: 2.25rem;
-  }
-  .settings-actions > .setting > legend {
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block: 0;
-    margin: 0;
+    flex: none;
     align-items: center;
   }
   .settings-actions:empty {
     display: none;
   }
-  .settings-heading .settings-note {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  .settings-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ok-control-sm);
+    block-size: var(--ok-control-sm);
+    border: 0;
+    border-radius: var(--ok-radius-control);
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
   }
-  .settings-heading {
-    display: grid;
-    gap: 0.125rem;
-    min-inline-size: 0;
+  .settings-close:hover {
+    color: var(--foreground);
+    background: var(--ok-hover-overlay);
   }
   .settings-title {
     font-size: 0.875rem;
@@ -1703,25 +1683,6 @@
   .settings-note {
     font-size: 0.75rem;
     color: var(--muted-foreground);
-  }
-  .settings-body {
-    display: grid;
-    align-content: start;
-    padding: 1rem 1.25rem 1.5rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  /* Spacing is a margin, not a grid gap, so a folded group can give its share back. */
-  .settings-body.settings-body > * + * {
-    margin-block-start: 1.25rem;
-  }
-  .setting {
-    display: grid;
-    gap: 0.5rem;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
   }
   /* Radius folds away under Sharp: the row collapses to nothing (its flex gap too), then leaves
      the accessibility tree. Without motion it just switches. */
@@ -1762,23 +1723,15 @@
         visibility 0s var(--ok-dur-modal);
     }
   }
-  .setting legend {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-block-end: 0.5rem;
-    padding: 0;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--muted-foreground);
-  }
   .color-card {
     display: grid;
     gap: 0.5rem;
     padding: 0.625rem;
-    border: 1px solid var(--border);
     border-radius: var(--ok-radius-surface);
-    background: color-mix(in oklab, var(--muted) 45%, transparent);
+    background: var(--muted);
+  }
+  .cp-group .color-card + .color-card {
+    margin-block-start: 0.25rem;
   }
   .color-card-label {
     display: inline-flex;
@@ -1796,79 +1749,6 @@
   }
   .shade-strip > i {
     flex: 1;
-  }
-  .opt-grid {
-    display: grid;
-    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
-    gap: 0.375rem;
-  }
-  .opt {
-    position: relative;
-    cursor: pointer;
-  }
-  .opt input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    margin: 0;
-    cursor: pointer;
-  }
-  .opt-face {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    block-size: 100%;
-    padding: 0.75rem 0.25rem 0.625rem;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-control);
-    font-size: 0.75rem;
-    line-height: 1.2;
-    text-align: center;
-    color: var(--muted-foreground);
-    transition:
-      border-color var(--ok-dur-hover) var(--ok-ease-out),
-      background-color var(--ok-dur-hover) var(--ok-ease-out),
-      color var(--ok-dur-hover) var(--ok-ease-out);
-  }
-  .opt:hover .opt-face {
-    border-color: var(--border-strong, var(--border));
-    color: var(--foreground);
-  }
-  .opt input:checked + .opt-face {
-    border-color: transparent;
-    background: var(--foreground);
-    color: var(--background);
-    font-weight: 600;
-  }
-  /* The cards and the color boxes wear the field variant chosen here, as the fields do: soft is a
-     fill with no edge, bare neither. A chosen card is the text color as its fill, in both. */
-  .settings-sheet[data-look-variant="soft"] .opt-face {
-    border-color: transparent;
-    background: var(--muted);
-  }
-  .settings-sheet[data-look-variant="soft"] .opt:hover .opt-face {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--muted), var(--foreground) 5%);
-  }
-  .settings-sheet[data-look-variant="bare"] .opt-face,
-  .settings-sheet[data-look-variant="soft"] .color-card,
-  .settings-sheet[data-look-variant="bare"] .color-card {
-    border-color: transparent;
-    background: transparent;
-  }
-  .settings-sheet[data-look-variant="bare"] .opt:hover .opt-face {
-    border-color: transparent;
-    background: var(--muted);
-  }
-  .settings-sheet[data-look-variant] .opt input:checked + .opt-face {
-    border-color: transparent;
-    background: var(--foreground);
-  }
-  .opt input:focus-visible + .opt-face {
-    outline: var(--ok-ring-width) solid var(--ok-ring-color);
-    outline-offset: 2px;
   }
   .glyph-shape {
     display: block;
@@ -1910,18 +1790,9 @@
     border-inline-start: 2px solid currentColor;
     border-start-start-radius: var(--r);
   }
-  /* The presets section: the load row, the saved list and the empty line are one stack, with the
-     same gap as the other groups. A row wears the field look chosen in the sheet, as the option
-     cards do: soft is a fill with no edge, bare neither. */
+  /* The presets section: the load row, the saved list and the empty line are one stack. */
   .presets {
     gap: 0.5rem;
-    /* A rule under the section, edge to edge like the one under the actions: the section reaches
-       the sheet's sides, takes its own padding back, and keeps the same space above and below it
-       (the next group's margin is the space below). */
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
-    padding-block-end: 1.25rem;
-    border-block-end: 1px solid var(--border);
   }
   .preset-list {
     display: grid;
@@ -1935,21 +1806,16 @@
     align-items: center;
     gap: 0.25rem;
     padding-inline-end: 0.25rem;
-    border: 1px solid var(--border);
     border-radius: var(--ok-radius-control);
-    background: color-mix(in oklab, var(--input) 30%, transparent);
+    background: var(--muted);
     font-size: 0.8125rem;
-    transition:
-      border-color var(--ok-dur-hover) var(--ok-ease-out),
-      background-color var(--ok-dur-hover) var(--ok-ease-out);
+    transition: background-color var(--ok-dur-hover) var(--ok-ease-out);
   }
   .preset:hover {
-    border-color: var(--border-strong, var(--border));
+    background: color-mix(in oklab, var(--muted), var(--foreground) 5%);
   }
   .preset[data-current] {
-    border-color: var(--foreground);
     background: var(--accent);
-    box-shadow: inset 0 0 0 1px var(--foreground);
   }
   .preset-apply {
     display: flex;
@@ -2004,8 +1870,8 @@
   .preset-empty {
     margin: 0;
     padding: 0.625rem 0.75rem;
-    border: 1px dashed var(--border);
     border-radius: var(--ok-radius-control);
+    background: var(--muted);
     font-size: 0.75rem;
     color: var(--muted-foreground);
   }
@@ -2018,38 +1884,13 @@
     font-size: 0.75rem;
     color: var(--muted-foreground);
   }
-  .settings-sheet[data-look-variant="soft"] .preset {
-    border-color: transparent;
-    background: var(--muted);
-  }
-  .settings-sheet[data-look-variant="bare"] .preset {
-    border-color: transparent;
-    background: transparent;
-  }
-  .settings-sheet[data-look-variant="soft"] .preset:hover,
-  .settings-sheet[data-look-variant="bare"] .preset:hover {
-    border-color: transparent;
-    background: color-mix(in oklab, var(--muted), var(--foreground) 5%);
-  }
-  .settings-sheet[data-look-variant] .preset[data-current] {
-    border-color: var(--foreground);
-    background: var(--accent);
-  }
-  .settings-sheet[data-look-variant="soft"] .preset-empty,
-  .settings-sheet[data-look-variant="bare"] .preset-empty {
-    border-color: transparent;
-    background: var(--muted);
-  }
-  .settings-sheet[data-look-variant="bare"] .preset-empty {
-    background: transparent;
-  }
   .preset-result {
     display: grid;
     gap: 0.5rem;
     padding: 0.75rem;
-    border: 1px solid var(--border);
     border-radius: var(--ok-radius-surface);
     background: var(--card);
+    box-shadow: var(--shadow-md);
     font-size: 0.8125rem;
   }
   .preset-result-head {
@@ -2079,11 +1920,10 @@
   }
   .preset-form {
     position: sticky;
-    inset-block-start: -1rem;
+    inset-block-start: 0;
     z-index: 1;
-    margin: -1rem -1.25rem 0;
-    padding: 0.75rem 1.25rem;
-    border-block-end: 1px solid var(--border);
+    padding: 0.5rem;
+    border-radius: var(--ok-radius-surface);
     background: var(--popover);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;

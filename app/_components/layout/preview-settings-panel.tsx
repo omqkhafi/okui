@@ -8,6 +8,7 @@ import { Button } from "@/components/okui/button";
 import { Toolbar, ToolbarButton } from "@/components/okui/toolbar";
 import { Icon } from "../site-icon";
 import { Input } from "@/components/okui/input";
+import { Segmented } from "@/components/okui/segmented";
 import {
   Select,
   SelectContent,
@@ -31,10 +32,10 @@ import { ShuffleIcon } from "@/lib/okui/icons/shuffle";
 import { SquareIcon } from "@/lib/okui/icons/square";
 import { SunIcon } from "@/lib/okui/icons/sun";
 import { TextCursorIcon } from "@/lib/okui/icons/text-cursor";
-import { ZapIcon } from "@/lib/okui/icons/zap";
 
 import { DIRECTION, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { SHAPES } from "../../_lib/preview-options";
 import { TAILWIND_COLORS } from "../../_lib/tailwind-colors";
 import { ACCENT_HEX, BASE_HEX, PREVIEW_ACCENTS, PREVIEW_BASES } from "../../_lib/preview-colors";
 import {
@@ -47,6 +48,8 @@ import {
   type PresetSettings,
 } from "../../_lib/preview-presets";
 import {
+  DEFAULT_RADIUS,
+  DEFAULT_SETTINGS,
   FIELD_VARIANTS,
   RADII,
   RADIUS_REM,
@@ -57,17 +60,22 @@ import {
   type FieldVariant,
   type PreviewAccent,
   type PreviewBase,
+  type Radius,
   type Shape,
 } from "../../_lib/preview-settings";
 
 import { encodePreset } from "../../_lib/preset-code";
+import { cornerGlyph, fieldGlyph, shapeGlyph } from "../create/glyphs";
 import { PresetsSection } from "./presets-section";
 import { SoundVolume } from "./sound-volume";
 
 const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 const SAME = "same";
 
-// ---- Pieces ---------------------------------------------------------------------------------
+/** A message with `{name}` slots filled in. */
+function fill(text: string, values: Record<string, string>) {
+  return text.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
+}
 
 function Dot({ color }: { color?: string }) {
   return (
@@ -78,73 +86,6 @@ function Dot({ color }: { color?: string }) {
     />
   );
 }
-
-/** A group of cards, one of which is chosen: a radio group drawn as tiles with a picture each. */
-function Cards<T extends string>({
-  legend,
-  icon,
-  name,
-  value,
-  options,
-  onChange,
-  collapsed,
-}: {
-  collapsed?: boolean;
-  legend: string;
-  icon: IconData;
-  name: string;
-  value: T;
-  options: { value: T; label: string; glyph: ReactNode }[];
-  onChange: (value: T) => void;
-}) {
-  const group = (
-    <fieldset className="setting">
-      <legend>
-        <Icon icon={icon} className="size-3.5" />
-        {legend}
-      </legend>
-      <div className="opt-grid" style={{ "--cols": options.length } as React.CSSProperties}>
-        {options.map((option) => (
-          <label key={option.value} className="opt">
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-            />
-            <span className="opt-face">
-              {option.glyph}
-              {option.label}
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-  // A collapsible group stays mounted, so its choice and its place survive; `inert` takes it out
-  // of the tab order and the accessibility tree while it is folded.
-  return collapsed === undefined ? (
-    group
-  ) : (
-    <div className="setting-fold" data-collapsed={collapsed || undefined} inert={collapsed}>
-      <div className="setting-fold-inner">{group}</div>
-    </div>
-  );
-}
-
-const shapeGlyph = (shape: Shape) => (
-  <i className="glyph-shape" data-shape={shape} aria-hidden="true" />
-);
-const fieldGlyph = (variant: FieldVariant, ring = false) => (
-  <i
-    className="glyph-field"
-    data-variant={variant}
-    data-ring={ring || undefined}
-    aria-hidden="true"
-  />
-);
-const iconGlyph = (icon: IconData) => <Icon icon={icon} className="size-5" />;
 
 // The eleven steps of a palette, light to dark: what choosing it gives the examples.
 function shades(name: string): string[] {
@@ -179,6 +120,51 @@ function ColorCard({
   );
 }
 
+/**
+ * One part of the sheet: a quiet row with the icon and the name of the choice, and at its end a
+ * button that puts the choice back as it was, which is only there while it differs.
+ */
+function Group({
+  id,
+  title,
+  icon,
+  changed,
+  onReset,
+  resetLabel,
+  children,
+}: {
+  id: string;
+  title: string;
+  icon: IconData;
+  changed: boolean;
+  onReset: () => void;
+  resetLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="cp-group" aria-labelledby={id}>
+      <div className="cp-label">
+        <h3 id={id}>
+          <Icon icon={icon} size={14} />
+          {title}
+        </h3>
+        {changed ? (
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            aria-label={resetLabel}
+            title={resetLabel}
+            onClick={onReset}
+          >
+            <Icon icon={RefreshIcon} size={12} />
+          </Button>
+        ) : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 // Shuffle keeps the stored radius while the Sharp shape hides it, so nothing changes that the
 // reader cannot see or undo; the radius returns with the shape they pick next.
 function shuffleLook(): Partial<PresetSettings> {
@@ -188,8 +174,6 @@ function shuffleLook(): Partial<PresetSettings> {
   return rest;
 }
 
-// ---- The panel ------------------------------------------------------------------------------
-
 // The body and the footer of the settings sheet. It loads the first time the sheet opens: the
 // select, the input and the buttons are not part of the page's own code.
 export default function PreviewSettingsPanel({
@@ -197,7 +181,7 @@ export default function PreviewSettingsPanel({
   actions,
 }: {
   locale: Locale;
-  /** The row under the sheet's header the action group (Shuffle, Save preset, Reset) is drawn into. */
+  /** The row in the sheet's header the action group (Shuffle, Save preset, Reset) is drawn into. */
   actions: HTMLElement | null;
 }) {
   const m = siteMessages[locale];
@@ -207,6 +191,10 @@ export default function PreviewSettingsPanel({
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState("");
   const nameId = useId();
+  const ids = useId();
+  const id = (key: string) => `${ids}-${key}`;
+  const named = (key: string) => ({ "aria-labelledby": id(key) });
+  const reset = (title: string) => fill(m.resetGroup, { name: title });
   // The preset just saved, with its code and the command that applies it: shown until dismissed.
   const [saved, setSaved] = useState<{ name: string; code: string } | null>(null);
 
@@ -220,236 +208,364 @@ export default function PreviewSettingsPanel({
 
   return (
     <>
-      <div className="settings-body">
-        {naming ? (
-          <form
-            className="preset-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const label = name.trim() || `${m.presetDefault} ${presets.length + 1}`;
-              const look = presetOf(settings);
-              savePreset(label, look);
-              setSaved({ name: label, code: codeOf(look) });
-              setNaming(false);
-              setName("");
-            }}
-          >
-            <Input
-              id={nameId}
-              fullWidth
-              autoFocus
-              maxLength={MAX_NAME}
-              aria-label={m.presetName}
-              placeholder={`${m.presetDefault} ${presets.length + 1}`}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-            <Button type="submit" size="icon" aria-label={m.presetSave}>
-              <Icon icon={CheckIcon} />
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="icon"
-              aria-label={m.presetCancel}
-              onClick={() => setNaming(false)}
+      <div className="cp-scroll">
+        <div className="cp-body">
+          {naming ? (
+            <form
+              className="preset-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const label = name.trim() || `${m.presetDefault} ${presets.length + 1}`;
+                const look = presetOf(settings);
+                savePreset(label, look);
+                setSaved({ name: label, code: codeOf(look) });
+                setNaming(false);
+                setName("");
+              }}
             >
-              <Icon icon={CloseIcon} />
-            </Button>
-          </form>
-        ) : null}
-        {naming && presets.length >= MAX_PRESETS ? (
-          <p className="settings-note">{m.presetsFull}</p>
-        ) : null}
-        <PresetsSection
-          locale={locale}
-          settings={settings}
-          saved={saved}
-          onCloseSaved={() => setSaved(null)}
-        />
-
-        <Cards<FieldVariant>
-          legend={m.variant}
-          icon={TextCursorIcon}
-          name="settings-variant"
-          value={settings.variant}
-          onChange={(variant) => setPreviewSettings({ variant })}
-          options={FIELD_VARIANTS.map((variant) => ({
-            value: variant,
-            label: m.variants[variant],
-            glyph: fieldGlyph(variant),
-          }))}
-        />
-        <p className="settings-note">
-          {FIELD_VARIANTS.map((variant) => (
-            <span key={variant} className="block">
-              {m.variantNotes[variant]}
-            </span>
-          ))}
-        </p>
-
-        <Cards<Shape>
-          legend={m.shape}
-          icon={SquareIcon}
-          name="settings-shape"
-          value={settings.shape}
-          onChange={(shape) => setPreviewSettings({ shape })}
-          options={(["sharp", "rounded"] as const).map((shape) => ({
-            value: shape,
-            label: m[shape],
-            glyph: shapeGlyph(shape),
-          }))}
-        />
-
-        <Cards
-          collapsed={settings.shape === "sharp"}
-          legend={m.radius}
-          icon={LayoutDashboardIcon}
-          name="settings-radius"
-          value={settings.radius}
-          onChange={(radius) => setPreviewSettings({ radius })}
-          options={RADII.map((radius) => ({
-            value: radius,
-            label: m.radii[radius],
-            glyph: (
-              <i
-                className="glyph-corner"
-                aria-hidden="true"
-                style={{ "--r": `${RADIUS_REM[radius]}rem` } as React.CSSProperties}
+              <Input
+                id={nameId}
+                fullWidth
+                autoFocus
+                maxLength={MAX_NAME}
+                aria-label={m.presetName}
+                placeholder={`${m.presetDefault} ${presets.length + 1}`}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
               />
-            ),
-          }))}
-        />
+              <Button type="submit" size="icon" aria-label={m.presetSave}>
+                <Icon icon={CheckIcon} />
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                aria-label={m.presetCancel}
+                onClick={() => setNaming(false)}
+              >
+                <Icon icon={CloseIcon} />
+              </Button>
+            </form>
+          ) : null}
+          {naming && presets.length >= MAX_PRESETS ? (
+            <p className="settings-note">{m.presetsFull}</p>
+          ) : null}
+          <PresetsSection
+            locale={locale}
+            settings={settings}
+            saved={saved}
+            onCloseSaved={() => setSaved(null)}
+          />
 
-        <Cards<"on" | "off">
-          legend={m.focusRing}
-          icon={FocusIcon}
-          name="settings-ring"
-          value={settings.ring ? "on" : "off"}
-          onChange={(value) => setPreviewSettings({ ring: value === "on" })}
-          options={[
-            { value: "off", label: m.ringOff, glyph: fieldGlyph("soft") },
-            { value: "on", label: m.ringOn, glyph: fieldGlyph("soft", true) },
-          ]}
-        />
+          <Group
+            id={id("variant")}
+            title={m.variant}
+            icon={TextCursorIcon}
+            changed={settings.variant !== DEFAULT_SETTINGS.variant}
+            onReset={() => setPreviewSettings({ variant: DEFAULT_SETTINGS.variant })}
+            resetLabel={reset(m.variant)}
+          >
+            <Segmented
+              size="sm"
+              fullWidth
+              {...named("variant")}
+              value={settings.variant}
+              onValueChange={(next) =>
+                next && setPreviewSettings({ variant: next as FieldVariant })
+              }
+              options={FIELD_VARIANTS.map((variant) => ({
+                value: variant,
+                label: (
+                  <>
+                    {fieldGlyph(variant)}
+                    {m.variants[variant]}
+                  </>
+                ),
+              }))}
+            />
+          </Group>
 
-        <fieldset className="setting">
-          <legend>
-            <Icon icon={ColorWheelIcon} className="size-3.5" />
-            {m.colors}
-          </legend>
-          <ColorCard label={m.previewBase} scale={shades(settings.base)}>
-            <Select
-              combobox
+          <Group
+            id={id("shape")}
+            title={m.shape}
+            icon={SquareIcon}
+            changed={settings.shape !== DEFAULT_SETTINGS.shape}
+            onReset={() => setPreviewSettings({ shape: DEFAULT_SETTINGS.shape })}
+            resetLabel={reset(m.shape)}
+          >
+            <Segmented
+              size="sm"
               fullWidth
-              items={bases}
-              value={settings.base}
-              placeholder={m.previewBase}
-              onValueChange={(value) => value && setPreviewSettings({ base: value as PreviewBase })}
-            >
-              <SelectTrigger />
-              <SelectContent>
-                {bases.map((item) => (
-                  <SelectItem key={item.value} value={item.value} label={item.label}>
-                    <SelectItemIcon>
-                      <Dot color={BASE_HEX[item.value]} />
-                    </SelectItemIcon>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </ColorCard>
-          <ColorCard label={m.previewAccent} scale={shades(settings.accent ?? settings.base)}>
-            <Select
-              combobox
+              {...named("shape")}
+              value={settings.shape}
+              onValueChange={(next) => next && setPreviewSettings({ shape: next as Shape })}
+              options={SHAPES.map((shape) => ({
+                value: shape,
+                label: (
+                  <>
+                    {shapeGlyph(shape)}
+                    {m[shape]}
+                  </>
+                ),
+              }))}
+            />
+          </Group>
+
+          <div
+            className="setting-fold"
+            data-collapsed={settings.shape === "sharp" || undefined}
+            inert={settings.shape === "sharp"}
+          >
+            <div className="setting-fold-inner">
+              <Group
+                id={id("radius")}
+                title={m.radius}
+                icon={LayoutDashboardIcon}
+                changed={settings.radius !== DEFAULT_RADIUS}
+                onReset={() => setPreviewSettings({ radius: DEFAULT_RADIUS })}
+                resetLabel={reset(m.radius)}
+              >
+                <Segmented
+                  size="sm"
+                  fullWidth
+                  {...named("radius")}
+                  value={settings.radius}
+                  onValueChange={(next) => next && setPreviewSettings({ radius: next as Radius })}
+                  options={RADII.map((radius) => ({
+                    value: radius,
+                    label: (
+                      <>
+                        {cornerGlyph(RADIUS_REM[radius])}
+                        <span className="sr-only">{m.radii[radius]}</span>
+                      </>
+                    ),
+                  }))}
+                />
+              </Group>
+            </div>
+          </div>
+
+          <Group
+            id={id("ring")}
+            title={m.focusRing}
+            icon={FocusIcon}
+            changed={settings.ring !== DEFAULT_SETTINGS.ring}
+            onReset={() => setPreviewSettings({ ring: DEFAULT_SETTINGS.ring })}
+            resetLabel={reset(m.focusRing)}
+          >
+            <Segmented
+              size="sm"
               fullWidth
-              items={accents}
-              value={settings.accent ?? SAME}
-              placeholder={m.previewAccent}
-              onValueChange={(value) =>
+              {...named("ring")}
+              value={settings.ring ? "on" : "off"}
+              onValueChange={(next) => next && setPreviewSettings({ ring: next === "on" })}
+              options={[
+                { value: "off", label: m.ringOff },
+                { value: "on", label: m.ringOn },
+              ]}
+            />
+          </Group>
+
+          <Group
+            id={id("colors")}
+            title={m.colors}
+            icon={ColorWheelIcon}
+            changed={
+              settings.base !== DEFAULT_SETTINGS.base ||
+              settings.accent !== DEFAULT_SETTINGS.accent ||
+              Boolean(settings.tint) ||
+              Boolean(settings.color)
+            }
+            onReset={() =>
+              setPreviewSettings({
+                base: DEFAULT_SETTINGS.base,
+                accent: DEFAULT_SETTINGS.accent,
+                tint: null,
+                color: null,
+              })
+            }
+            resetLabel={reset(m.colors)}
+          >
+            <ColorCard label={m.previewBase} scale={shades(settings.base)}>
+              <Select
+                combobox
+                fullWidth
+                items={bases}
+                value={settings.base}
+                placeholder={m.previewBase}
+                onValueChange={(value) =>
+                  value && setPreviewSettings({ base: value as PreviewBase, tint: null })
+                }
+              >
+                <SelectTrigger />
+                <SelectContent>
+                  {bases.map((item) => (
+                    <SelectItem key={item.value} value={item.value} label={item.label}>
+                      <SelectItemIcon>
+                        <Dot color={BASE_HEX[item.value]} />
+                      </SelectItemIcon>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </ColorCard>
+            <ColorCard label={m.previewAccent} scale={shades(settings.accent ?? settings.base)}>
+              <Select
+                combobox
+                fullWidth
+                items={accents}
+                value={settings.accent ?? SAME}
+                placeholder={m.previewAccent}
+                onValueChange={(value) =>
+                  setPreviewSettings({
+                    accent: value && value !== SAME ? (value as PreviewAccent) : null,
+                    color: null,
+                  })
+                }
+              >
+                <SelectTrigger />
+                <SelectContent>
+                  {accents.map((item) => (
+                    <SelectItem key={item.value} value={item.value} label={item.label}>
+                      <SelectItemIcon>
+                        <Dot
+                          color={
+                            item.value === SAME
+                              ? BASE_HEX[settings.base]
+                              : ACCENT_HEX[item.value as PreviewAccent]
+                          }
+                        />
+                      </SelectItemIcon>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </ColorCard>
+          </Group>
+
+          <Group
+            id={id("theme")}
+            title={m.colorMode}
+            icon={SunIcon}
+            changed={settings.theme !== null}
+            onReset={() => setPreviewSettings({ theme: null })}
+            resetLabel={reset(m.colorMode)}
+          >
+            <Segmented
+              size="sm"
+              fullWidth
+              {...named("theme")}
+              value={settings.theme ?? "auto"}
+              onValueChange={(next) =>
+                next &&
                 setPreviewSettings({
-                  accent: value && value !== SAME ? (value as PreviewAccent) : null,
+                  theme: next === "auto" ? null : (next as "light" | "dark"),
                 })
               }
-            >
-              <SelectTrigger />
-              <SelectContent>
-                {accents.map((item) => (
-                  <SelectItem key={item.value} value={item.value} label={item.label}>
-                    <SelectItemIcon>
-                      <Dot
-                        color={
-                          item.value === SAME
-                            ? BASE_HEX[settings.base]
-                            : ACCENT_HEX[item.value as PreviewAccent]
-                        }
-                      />
-                    </SelectItemIcon>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </ColorCard>
-        </fieldset>
+              options={[
+                {
+                  value: "auto",
+                  label: (
+                    <>
+                      <Icon icon={MonitorIcon} className="size-3.5" />
+                      {m.auto}
+                    </>
+                  ),
+                },
+                {
+                  value: "light",
+                  label: (
+                    <>
+                      <Icon icon={SunIcon} className="size-3.5" />
+                      {m.light}
+                    </>
+                  ),
+                },
+                {
+                  value: "dark",
+                  label: (
+                    <>
+                      <Icon icon={MoonIcon} className="size-3.5" />
+                      {m.dark}
+                    </>
+                  ),
+                },
+              ]}
+            />
+          </Group>
 
-        <Cards
-          legend={m.colorMode}
-          icon={SunIcon}
-          name="settings-theme"
-          value={settings.theme ?? "auto"}
-          onChange={(value) => setPreviewSettings({ theme: value === "auto" ? null : value })}
-          options={[
-            { value: "auto", label: m.auto, glyph: iconGlyph(MonitorIcon) },
-            { value: "light", label: m.light, glyph: iconGlyph(SunIcon) },
-            { value: "dark", label: m.dark, glyph: iconGlyph(MoonIcon) },
-          ]}
-        />
+          <Group
+            id={id("dir")}
+            title={m.direction}
+            icon={AlignLeftIcon}
+            changed={settings.dir !== null}
+            onReset={() => setPreviewSettings({ dir: null, dirLocale: null })}
+            resetLabel={reset(m.direction)}
+          >
+            <Segmented
+              size="sm"
+              fullWidth
+              {...named("dir")}
+              value={dir}
+              onValueChange={(next) =>
+                next &&
+                setPreviewSettings(
+                  next === DIRECTION[locale]
+                    ? { dir: null, dirLocale: null }
+                    : { dir: next as "ltr" | "rtl", dirLocale: locale },
+                )
+              }
+              options={[
+                {
+                  value: "ltr",
+                  label: (
+                    <>
+                      <Icon icon={AlignLeftIcon} className="size-3.5" />
+                      {m.ltr}
+                    </>
+                  ),
+                },
+                {
+                  value: "rtl",
+                  label: (
+                    <>
+                      <Icon icon={AlignRightIcon} className="size-3.5" />
+                      {m.rtl}
+                    </>
+                  ),
+                },
+              ]}
+            />
+          </Group>
 
-        <Cards
-          legend={m.direction}
-          icon={AlignLeftIcon}
-          name="settings-dir"
-          value={dir}
-          onChange={(value) =>
-            setPreviewSettings(
-              value === DIRECTION[locale]
-                ? { dir: null, dirLocale: null }
-                : { dir: value, dirLocale: locale },
-            )
-          }
-          options={[
-            { value: "ltr", label: m.ltr, glyph: iconGlyph(AlignLeftIcon) },
-            { value: "rtl", label: m.rtl, glyph: iconGlyph(AlignRightIcon) },
-          ]}
-        />
-
-        <SoundVolume locale={locale} />
+          <SoundVolume locale={locale} />
+        </div>
       </div>
       {actions
         ? createPortal(
-            <fieldset className="setting">
-              <legend>
-                <Icon icon={ZapIcon} className="size-3.5" />
-                {m.settingsActions}
-              </legend>
-              <Toolbar aria-label={m.previewControls} surface="bare" expandLabels spacing={0}>
-                <ToolbarButton label={m.shuffle} onClick={() => apply(shuffleLook())}>
-                  <Icon icon={ShuffleIcon} />
-                </ToolbarButton>
-                <ToolbarButton label={m.savePreset} onClick={() => setNaming(true)}>
-                  <Icon icon={BookmarkAddIcon} />
-                </ToolbarButton>
-                <ToolbarButton
-                  label={m.reset}
-                  disabled={isDefaultSettings(settings)}
-                  onClick={resetPreviewSettings}
-                >
-                  <Icon icon={RefreshIcon} />
-                </ToolbarButton>
-              </Toolbar>
-            </fieldset>,
+            <Toolbar
+              aria-label={m.previewControls}
+              size="sm"
+              surface="bare"
+              expandLabels
+              spacing={0}
+            >
+              <ToolbarButton label={m.shuffle} onClick={() => apply(shuffleLook())}>
+                <Icon icon={ShuffleIcon} />
+              </ToolbarButton>
+              <ToolbarButton label={m.savePreset} onClick={() => setNaming(true)}>
+                <Icon icon={BookmarkAddIcon} />
+              </ToolbarButton>
+              <ToolbarButton
+                label={m.reset}
+                disabled={isDefaultSettings(settings)}
+                onClick={resetPreviewSettings}
+              >
+                <Icon icon={RefreshIcon} />
+              </ToolbarButton>
+            </Toolbar>,
             actions,
           )
         : null}
