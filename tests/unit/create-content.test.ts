@@ -59,7 +59,7 @@ describe("the content of the scenes", () => {
 
   test("the Arabic is Arabic and the English is English, apart from names of things that are not translated", () => {
     // Words that stay as they are in both: file names, emails, ids, codes, figures and brands.
-    const keeps = /^[\s\d$%+−.,:/@#()\-–_a-z A-Z·]*$/;
+    const keeps = /^[\s\d$%+−.,:/@#()\-–_a-z A-Z·•]*$/;
     for (const text of strings(CREATE_CONTENT.en)) {
       if (text === "العربية") continue;
       expect(ARABIC.test(text), text).toBe(false);
@@ -73,17 +73,18 @@ describe("the content of the scenes", () => {
   test("each scene's tables are not empty and use unique keys", () => {
     for (const lang of ["en", "ar"] as const) {
       const c = CREATE_CONTENT[lang];
-      expect(c.dashboard.orders.rows.length).toBeGreaterThan(5);
-      expect(new Set(c.dashboard.orders.rows.map((row) => row.id)).size).toBe(
-        c.dashboard.orders.rows.length,
-      );
-      expect(new Set(c.inbox.messages.map((message) => message.id)).size).toBe(
-        c.inbox.messages.length,
-      );
-      expect(c.dashboard.chart.months).toHaveLength(12);
-      for (const row of c.dashboard.orders.rows) {
-        expect(Object.keys(c.dashboard.orders.statuses)).toContain(row.status);
+      expect(c.analytics.rows.length).toBeGreaterThan(5);
+      expect(new Set(c.analytics.rows.map((row) => row.id)).size).toBe(c.analytics.rows.length);
+      expect(c.analytics.points).toHaveLength(12);
+      for (const row of c.analytics.rows) {
+        expect(Object.keys(c.analytics.statuses)).toContain(row.status);
       }
+      expect(new Set(c.assistant.threads.map((t) => t.id)).size).toBe(c.assistant.threads.length);
+      expect(new Set(c.finance.cards.map((card) => card.id)).size).toBe(c.finance.cards.length);
+      expect(new Set(c.finance.transactions.map((tx) => tx.id)).size).toBe(
+        c.finance.transactions.length,
+      );
+      expect(new Set(c.launch.gates.map((gate) => gate.id)).size).toBe(c.launch.gates.length);
     }
   });
 

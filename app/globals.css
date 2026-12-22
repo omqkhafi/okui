@@ -3014,9 +3014,8 @@
     align-items: center;
     min-block-size: var(--ok-control-sm);
     padding-inline: 0.625rem;
-    border: 1px solid var(--border);
     border-radius: var(--ok-radius-control-sm);
-    background: var(--muted);
+    background: var(--ok-fill-1);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     white-space: nowrap;
@@ -3033,9 +3032,14 @@
   .create-frame {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--ok-radius-surface);
+    border-radius: var(--ok-radius-surface-lg);
     background: var(--background);
+    box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
+  }
+  @media (forced-colors: active) {
+    .create-frame {
+      border: 1px solid CanvasText;
+    }
   }
   .create-frame[data-ready="false"] > :not(.create-skeleton) {
     visibility: hidden;
@@ -3051,8 +3055,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.5rem;
-    border-block-end: 1px solid var(--border);
+    padding: 0.5rem 0.625rem;
+    background: var(--ok-fill-1);
   }
   .create-scenes {
     min-inline-size: 0;
@@ -3087,8 +3091,8 @@
     .create-stage:not([data-device="desktop"]) .create-canvas {
       margin-inline: auto;
       overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: var(--ok-radius-surface);
+      border-radius: var(--ok-radius-surface-lg);
+      box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
     }
     .create-stage[data-device="tablet"] .create-canvas {
       max-inline-size: 48rem;

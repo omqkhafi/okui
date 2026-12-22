@@ -76,9 +76,9 @@ export const DEVICES = ["desktop", "tablet", "mobile"] as const;
 export type Device = (typeof DEVICES)[number];
 
 /** The screens the preview can show. The first is the one it opens on. */
-export const SCENES = ["dashboard", "settings", "signin", "inbox", "billing"] as const;
+export const SCENES = ["assistant", "analytics", "booking", "finance", "launch"] as const;
 export type Scene = (typeof SCENES)[number];
-export const DEFAULT_SCENE: Scene = "dashboard";
+export const DEFAULT_SCENE: Scene = "assistant";
 
 /** The color mode of the preview: `null` follows the page. */
 export type Mode = "light" | "dark";
