@@ -1,77 +1,121 @@
 // SPDX-License-Identifier: Apache-2.0
-import { getPageByPath, getPages, type Page } from "../../_lib/content";
-import { localePath } from "../../_lib/locale";
-import { siteMessages } from "../../_lib/messages";
+import { CATEGORIES, getPageByPath, getPages, type Category, type Page } from "../../_lib/content";
+import { readIconCategories } from "../../_lib/icon-set";
 import { pageJsonLd } from "../../_lib/jsonld";
+import { siteMessages } from "../../_lib/messages";
 import { PLANNED } from "../../_lib/planned";
 import { JsonLd } from "../json-ld";
 import { SiteFrame } from "../layout/site-frame";
 import { PlannedList } from "../mdx/page-lists";
-import { LazyHero, LazyWall } from "./wall-lazy";
 import { HomeLook } from "./home-look";
-import type { WallTile } from "./wall/wall";
+import type { ShowcaseCategory, ShowcaseItem } from "./home-showcase";
+import type { SpecimenId } from "./specimens";
+import { LazyHero, LazyShowcase } from "./wall-lazy";
 
-// The scenes of the wall, in order: how many of the twelve columns each takes, the registry items
-// it is built from, and the pages named under it.
-const WALL: [scene: WallTile["scene"], span: WallTile["span"], items: string[], pages: string[]][] =
-  [
-    [
-      "composer",
-      7,
-      ["beam", "wave", "textarea", "segmented", "button", "badge", "card", "kbd", "loader"],
-      ["beam", "wave", "textarea", "kbd"],
-    ],
-    [
-      "revenue",
-      5,
-      ["area-chart", "badge", "segmented", "card", "skeleton"],
-      ["area-chart", "badge"],
-    ],
-    [
-      "transfer",
-      5,
-      ["slide-button", "input", "avatar", "segmented", "beam"],
-      ["button/slide", "input/number", "avatar"],
-    ],
-    ["booking", 4, ["slot-picker", "wave", "avatar", "button"], ["slot-picker", "wave"]],
-    ["release", 4, ["timeline", "hold-button", "beam", "card"], ["timeline", "button/hold"]],
-    ["commands", 4, ["command", "kbd", "card"], ["command", "kbd"]],
-    ["storage", 4, ["gauge-chart", "button", "card"], ["gauge-chart"]],
-    ["verify", 4, ["input", "button", "card"], ["input/code"]],
-    [
-      "preferences",
-      4,
-      ["switch", "slider", "segmented", "field"],
-      ["switch", "slider", "segmented"],
-    ],
-  ];
+// Sixteen curated featured specimens covering all twelve component categories.
+// Four columns on desktop = four full rows with zero orphans.
+const FEATURED: ReadonlyArray<[path: string, specimen: SpecimenId]> = [
+  ["/docs/components/prompt-input", "chat"],
+  ["/docs/components/area-chart", "area-chart"],
+  ["/docs/components/button/hold", "hold-button"],
+  ["/docs/components/command", "command"],
+  ["/docs/components/slot-picker", "slot-picker"],
+  ["/docs/components/input/code", "code-input"],
+  ["/docs/components/gauge-chart", "gauge-chart"],
+  ["/docs/components/timeline", "timeline"],
+  ["/docs/components/trace", "trace"],
+  ["/docs/components/table", "table"],
+  ["/docs/components/slider", "slider"],
+  ["/docs/components/dialog", "dialog"],
+  ["/docs/components/undo-toast", "undo-toast"],
+  ["/docs/components/date-picker", "date-picker"],
+  ["/docs/components/beam", "beam"],
+  ["/docs/components/card", "card"],
+];
 
-const WALL_LANGS = ["en", "ar"] as const;
+function summarize(text: string, max = 105): string {
+  if (text.length <= max) return text;
+  const slice = text.slice(0, max);
+  const space = slice.lastIndexOf(" ");
+  return `${(space > 0 ? slice.slice(0, space) : slice).trimEnd()}…`;
+}
+
+function buildShowcaseData() {
+  const enPages = getPages("en");
+  const arByPath = new Map(getPages("ar").map((p) => [p.path, p]));
+  const topComponents = enPages.filter((p) => p.kind === "component" && !p.parent);
+
+  const seen = new Set<string>();
+  const items: ShowcaseItem[] = [];
+
+  const pushEntry = (enPage: Page, specimen?: SpecimenId) => {
+    if (!enPage.item || seen.has(enPage.path)) return;
+    const parent = enPage.parent ? getPageByPath("en", enPage.parent) : undefined;
+    const category = enPage.category ?? parent?.category;
+    if (!category) return;
+    seen.add(enPage.path);
+    const arPage = arByPath.get(enPage.path);
+    items.push({
+      id: enPage.path,
+      path: enPage.path,
+      item: enPage.item,
+      category,
+      ...(specimen ? { specimen } : {}),
+      title: { en: enPage.title, ar: arPage?.title ?? enPage.title },
+      description: {
+        en: summarize(enPage.description),
+        ar: summarize(arPage?.description ?? enPage.description),
+      },
+    });
+  };
+
+  for (const [path, specimen] of FEATURED) {
+    const page = getPageByPath("en", path);
+    if (page) pushEntry(page, specimen);
+  }
+  for (const page of topComponents) {
+    pushEntry(page);
+  }
+
+  const counts = new Map<Category, number>();
+  for (const entry of items) {
+    counts.set(entry.category, (counts.get(entry.category) ?? 0) + 1);
+  }
+  const categories: ShowcaseCategory[] = CATEGORIES.filter((id) => (counts.get(id) ?? 0) > 0).map(
+    (id) => ({ id, count: counts.get(id) ?? 0 }),
+  );
+
+  const iconCount = readIconCategories().reduce(
+    (total, cat) => total + cat.subcategories.reduce((sum, sub) => sum + sub.icons.length, 0),
+    0,
+  );
+
+  return {
+    items,
+    categories,
+    componentCount: topComponents.length,
+    iconCount,
+  };
+}
 
 export function HomePage({ page }: { page: Page }) {
   const { locale } = page;
   const m = siteMessages[locale];
-  // One entry for each registry item that has a page: a page below another shares its item.
-  const components = getPages(locale).filter(
-    (entry) => entry.kind === "component" && !entry.parent,
-  );
-  // The wall turns between the languages, so each tile takes its links in both.
-  const tiles: WallTile[] = WALL.map(([scene, span, items, pages]) => {
-    const parts = (lang: (typeof WALL_LANGS)[number]) =>
-      pages.flatMap((page) => {
-        const path = `/docs/components/${page}`;
-        const entry = getPageByPath(lang, path);
-        return entry ? [{ title: entry.title, href: localePath(lang, path) }] : [];
-      });
-    return { scene, span, items, parts: { en: parts("en"), ar: parts("ar") } };
-  });
+  const { items, categories, componentCount, iconCount } = buildShowcaseData();
+
   return (
     <HomeLook>
       <SiteFrame locale={locale} current="/">
         <JsonLd data={pageJsonLd(page)} />
         <section className="hero" aria-labelledby="hero-title">
-          <LazyHero locale={locale} />
-          <LazyWall locale={locale} count={components.length} tiles={tiles} />
+          <LazyHero locale={locale} componentCount={componentCount} iconCount={iconCount} />
+          <LazyShowcase
+            locale={locale}
+            items={items}
+            categories={categories}
+            componentCount={componentCount}
+            iconCount={iconCount}
+          />
         </section>
 
         {PLANNED.length > 0 ? (

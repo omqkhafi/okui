@@ -584,29 +584,40 @@ test.describe("mobile", () => {
 });
 
 test.describe("home", () => {
-  test("the claim, the wall of live components, the page that wears the chosen theme, and no coming soon section", async ({
+  test("the claim, the lightweight showcase gallery, category filtering, the theme box, and no coming soon section", async ({
     page,
   }) => {
     await open(page, "/en");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Not another starting point.",
     );
-    await expect(page.getByText("Full RTL")).toBeVisible();
+    await expect(page.getByText("Full RTL", { exact: true })).toBeVisible();
     await expect(page.getByText("Works with")).toBeVisible();
     await expect(page.getByRole("link", { name: /Browse all \d+ components/ })).toHaveAttribute(
       "href",
       "/en/docs/components",
     );
 
-    // The wall runs product pieces built from the components, each with links to their pages.
-    const wall = page.getByRole("region", { name: "Live components" });
-    await expect(wall.getByRole("link", { name: "Timeline" })).toHaveAttribute(
+    // Lightweight opening: zero canvas loops on the home page.
+    await expect(page.locator("canvas")).toHaveCount(0);
+
+    // The showcase gallery renders curated specimens with links to component pages and live controls.
+    const gallery = page.getByRole("region", { name: "Live components" });
+    await expect(gallery.getByRole("link", { name: "Timeline" })).toHaveAttribute(
       "href",
       "/en/docs/components/timeline",
     );
-    await expect(wall.getByRole("button", { name: /Hold to deploy/ })).toBeVisible();
+    await expect(gallery.getByRole("button", { name: /Hold to deploy/ })).toBeVisible();
 
-    // The page, header included, sits in the box that wears the theme, and ends with the wall.
+    // Filtering by category narrows the showcase immediately.
+    await page
+      .getByRole("group", { name: "Filter by category" })
+      .getByRole("button", { name: "Charts" })
+      .click();
+    await expect(gallery.getByRole("link", { name: "Area Chart" })).toBeVisible();
+    await expect(gallery.getByRole("link", { name: "Timeline" })).toHaveCount(0);
+
+    // The page, header included, sits in the box that wears the theme.
     const look = page.locator(".site-look");
     await expect(look.getByRole("banner")).toBeVisible();
     await expect(look).not.toHaveAttribute("data-ok-colors");
@@ -616,11 +627,11 @@ test.describe("home", () => {
     await expect(page.getByRole("region", { name: "Coming soon" })).toHaveCount(0);
     await expect(page.getByText("Coming soon")).toHaveCount(0);
 
-    // The Arabic page has the same claim and pieces in its own language, right to left.
+    // The Arabic page has the same claim and gallery in its own language, right to left.
     await open(page, "/ar");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("ليست نقطة بداية أخرى.");
     await expect(page.getByRole("button", { name: /اضغط مطولًا للنشر/ })).toBeVisible();
-    await expect(page.locator(".wall")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator(".home-body")).toHaveAttribute("dir", "rtl");
   });
 });
 
