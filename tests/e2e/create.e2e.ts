@@ -53,8 +53,10 @@ test.describe("the Create page", () => {
     expect(top!.y + top!.height).toBeLessThanOrEqual(box!.y);
     expect(box!.width).toBeGreaterThan(1300);
     await expect(code(page)).toHaveText(DEFAULT_CODE);
-    // The first screen is a dashboard, and it is a real one.
-    await expect(canvas(page).getByRole("heading", { name: "Overview" })).toBeVisible();
+    // The first screen is AI Studio, and it is a real one.
+    await expect(
+      canvas(page).getByRole("heading", { name: "Audit RTL contrast tokens" }),
+    ).toBeVisible();
     await expect(canvas(page).getByRole("table", { name: "Orders" })).toBeVisible();
   });
 
@@ -520,13 +522,16 @@ test.describe("the Create page", () => {
       .browser()!
       .newContext({ viewport: { width: 1440, height: 900 } });
     const visitor = await other.newPage();
-    await open(visitor, `/en/create?preset=${preset}&scene=inbox&device=tablet&mode=dark&dir=rtl`);
+    await open(
+      visitor,
+      `/en/create?preset=${preset}&scene=finance&device=tablet&mode=dark&dir=rtl`,
+    );
     await expect(canvas(visitor)).toHaveCSS("--ok-radius", "1.5rem");
     await expect(code(visitor)).toHaveText(preset);
     await expect(visitor.locator(".create-stage")).toHaveAttribute("data-device", "tablet");
     await expect(canvas(visitor)).toHaveClass(/dark/);
     await expect(canvas(visitor)).toHaveAttribute("dir", "rtl");
-    await expect(scene(visitor, "Inbox")).toBeChecked();
+    await expect(scene(visitor, "Finance")).toBeChecked();
     await other.close();
 
     // Shuffle and Start over are icon buttons at the end of the bar.
@@ -643,9 +648,13 @@ test.describe("the Create page", () => {
     await expect(canvas(page)).toHaveAttribute("dir", "rtl");
     await expect(canvas(page)).toHaveAttribute("lang", "ar");
     // The screen's own text is Arabic, from its labels to its names.
-    await expect(canvas(page).getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
-    await expect(canvas(page).getByText("ليلى حسن").first()).toBeVisible();
-    await expect(canvas(page).getByText("Overview", { exact: true })).toHaveCount(0);
+    await expect(
+      canvas(page).getByRole("heading", { name: "فحص تباين الألوان العربية" }),
+    ).toBeVisible();
+    await expect(canvas(page).getByText("خُطوة").first()).toBeVisible();
+    await expect(canvas(page).getByText("Audit RTL contrast tokens", { exact: true })).toHaveCount(
+      0,
+    );
     // The page around it, and the preset, do not change; the address says what the view is.
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -659,7 +668,9 @@ test.describe("the Create page", () => {
     await frameSwitch(page, /Preview direction/, "Left to right").click();
     await expect(canvas(page)).toHaveAttribute("lang", "en");
     await expect(page).not.toHaveURL(/dir=/);
-    await expect(canvas(page).getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(
+      canvas(page).getByRole("heading", { name: "Audit RTL contrast tokens" }),
+    ).toBeVisible();
   });
 
   test("the color mode switch changes the preview only, and not the preset or the page", async ({
@@ -694,16 +705,16 @@ test.describe("the Create page", () => {
     expect(desktop).toBeCloseTo((await frame(page).boundingBox())!.width, -1);
     await frameSwitch(page, /Preview width/, "Tablet").click();
     await expect.poll(async () => (await canvas(page).boundingBox())!.width).toBe(768);
-    // At the tablet's width the dashboard has no sidebar, and a button for the menu instead.
-    await expect(canvas(page).getByRole("navigation", { name: "Acme" })).toBeHidden();
-    await expect(canvas(page).getByRole("button", { name: "Open the menu" })).toBeVisible();
+    // At the tablet's width AI Studio hides its sidebar and shows a thread menu button instead.
+    await expect(canvas(page).getByRole("navigation", { name: "Khatwa" })).toBeHidden();
+    await expect(canvas(page).getByRole("button", { name: "Recent runs" })).toBeVisible();
     await frameSwitch(page, /Preview width/, "Mobile").click();
     await expect.poll(async () => (await canvas(page).boundingBox())!.width).toBe(384);
     await frameSwitch(page, /Preview width/, "Desktop").click();
     await expect
       .poll(async () => (await canvas(page).boundingBox())!.width)
       .toBeCloseTo(desktop, -1);
-    await expect(canvas(page).getByRole("navigation", { name: "Acme" })).toBeVisible();
+    await expect(canvas(page).getByRole("navigation", { name: "Khatwa" })).toBeVisible();
   });
 
   test("copy buttons copy the code, the command and the link", async ({ page, context }) => {
@@ -723,13 +734,13 @@ test.describe("the Create page", () => {
     await page.getByRole("button", { name: "Copy the install command" }).click();
     expect((await read()).startsWith("pnpm dlx shadcn@latest init --preset ")).toBe(true);
     await controls(page).getByRole("radio", { name: "Max", exact: true }).check();
-    await scene(page, "Inbox").click();
+    await scene(page, "Finance").click();
     await frameSwitch(page, /Preview color mode/, "Dark").click();
     await frameSwitch(page, /Preview direction/, "Right to left").click();
     await page.getByRole("button", { name: "Copy share link" }).click();
     // The link holds the preset and, apart from it, which screen and how it is shown.
     expect(await read()).toBe(
-      `https://ui.omqkhafi.dev/en/create?preset=${await code(page).textContent()}&scene=inbox&mode=dark&dir=rtl`,
+      `https://ui.omqkhafi.dev/en/create?preset=${await code(page).textContent()}&scene=finance&mode=dark&dir=rtl`,
     );
   });
 
@@ -794,149 +805,115 @@ test.describe("the screens", () => {
       .evaluateAll((els) =>
         els.map((el) => el.getAttribute("aria-label") ?? el.textContent?.trim()),
       );
-    expect(names).toEqual(["Dashboard", "Settings", "Sign in", "Inbox", "Billing"]);
-    await scene(page, "Settings").click();
-    await expect(canvas(page).getByRole("heading", { name: "Profile" })).toBeVisible();
-    expect(new URL(page.url()).searchParams.get("scene")).toBe("settings");
-    await scene(page, "Dashboard").click();
+    expect(names).toEqual(["AI Studio", "Analytics", "Booking", "Finance", "Launch"]);
+    await scene(page, "Analytics").click();
+    await expect(canvas(page).getByRole("heading", { name: "Live Telemetry" })).toBeVisible();
+    expect(new URL(page.url()).searchParams.get("scene")).toBe("analytics");
+    await scene(page, "AI Studio").click();
     await expect(page).not.toHaveURL(/scene=/);
-    await open(page, "/en/create?scene=billing");
-    await expect(canvas(page).getByRole("heading", { name: "Upgrade your plan" })).toBeVisible();
-    await expect(scene(page, "Billing")).toBeChecked();
+    await open(page, "/en/create?scene=launch");
+    await expect(canvas(page).getByRole("heading", { name: "Release Control" })).toBeVisible();
+    await expect(scene(page, "Launch")).toBeChecked();
     // A wrong name is the default screen, not an error.
     await open(page, "/en/create?scene=checkout");
-    await expect(canvas(page).getByRole("heading", { name: "Overview" })).toBeVisible();
-  });
-
-  test("dashboard: the orders filter, the empty state, the selection and the row menu", async ({
-    page,
-  }) => {
-    await open(page, "/en/create");
-    const table = canvas(page).getByRole("table", { name: "Orders" });
-    await expect(table.getByRole("row")).toHaveCount(6);
-    await canvas(page).getByRole("searchbox", { name: "Filter by customer" }).fill("noor");
-    await expect(table.getByRole("row")).toHaveCount(2);
-    await canvas(page).getByRole("searchbox", { name: "Filter by customer" }).fill("zzz");
-    await expect(canvas(page).getByText("No orders found")).toBeVisible();
-    await canvas(page).getByRole("button", { name: "Clear filters" }).click();
-    await expect(table.getByRole("row")).toHaveCount(6);
-    await table.getByRole("checkbox", { name: "#4021 Omar Said" }).check();
-    await expect(canvas(page).getByText("1 of 5 selected")).toBeVisible();
-    await table.getByRole("checkbox", { name: "Select all" }).check();
-    await expect(canvas(page).getByText("5 of 5 selected")).toBeVisible();
-    await table.getByRole("button", { name: "Actions: #4021" }).click();
-    await page.getByRole("menuitem", { name: "Copy order ID" }).click();
-    await expect(page.getByText("Order ID copied")).toBeVisible();
-  });
-
-  test("dashboard: the chart range switches between a year and six months", async ({ page }) => {
-    await open(page, "/en/create");
-    const chart = canvas(page).getByRole("img", { name: "Revenue" });
-    const bars = () => chart.locator("[data-bar]").count();
-    expect(await bars()).toBe(12);
-    await canvas(page).getByRole("radio", { name: "6 months" }).click();
-    await expect.poll(bars).toBe(6);
-  });
-
-  test("settings: a wrong email says so, a disabled switch stays off, and deleting the account asks first", async ({
-    page,
-  }) => {
-    await open(page, "/en/create?scene=settings");
-    const email = canvas(page).locator('input[type="email"]');
-    await email.fill("layla");
-    await canvas(page).getByRole("button", { name: "Save changes" }).click();
-    await expect(canvas(page).getByText("Enter a valid email address.")).toBeVisible();
-    await email.fill("layla@acme.com");
-    await canvas(page).getByRole("button", { name: "Save changes" }).click();
-    await expect(page.getByText("Profile saved")).toBeVisible();
-    await expect(canvas(page).getByRole("switch", { name: "Text message" })).toBeDisabled();
-    await canvas(page).getByRole("switch", { name: "Push notifications" }).click();
     await expect(
-      canvas(page).getByRole("switch", { name: "Push notifications" }),
-    ).not.toBeChecked();
-    // Confirm Button asks first and does nothing until it is confirmed.
-    await canvas(page).getByRole("button", { name: "Delete account" }).click();
-    await expect(canvas(page).getByRole("group", { name: "Delete your account?" })).toBeVisible();
-    await expect(canvas(page).getByRole("button", { name: "Delete", exact: true })).toBeVisible();
-    // Escape is no, and nothing is deleted.
-    await page.keyboard.press("Escape");
-    await expect(canvas(page).getByRole("button", { name: "Delete account" })).toBeVisible();
-  });
-
-  test("sign in: empty fields are named, a wrong email is named, a right form signs in", async ({
-    page,
-  }) => {
-    await open(page, "/en/create?scene=signin");
-    await canvas(page).getByRole("button", { name: "Sign in" }).click();
-    await expect(canvas(page).getByText("Enter your email address.")).toBeVisible();
-    await expect(canvas(page).getByText("Enter your password.")).toBeVisible();
-    await canvas(page).getByLabel("Email").fill("name@");
-    await canvas(page).getByLabel("Password", { exact: true }).fill("a-long-password");
-    await canvas(page).getByRole("button", { name: "Sign in" }).click();
-    await expect(canvas(page).getByText("Enter a valid email address.")).toBeVisible();
-    await canvas(page).getByLabel("Email").fill("name@acme.com");
-    await canvas(page).getByRole("button", { name: "Sign in" }).click();
-    await expect(canvas(page).getByText("Taking you to your dashboard.")).toBeVisible();
-  });
-
-  test("inbox: a message opens and is read, Unread filters, and a reply needs text", async ({
-    page,
-  }) => {
-    await open(page, "/en/create?scene=inbox");
-    await expect(
-      canvas(page).getByRole("heading", { name: "Quarterly review on Thursday" }),
+      canvas(page).getByRole("heading", { name: "Audit RTL contrast tokens" }),
     ).toBeVisible();
-    await canvas(page).getByRole("radio", { name: "Unread" }).click();
-    await expect(canvas(page).getByRole("button", { name: /Launch checklist/ })).toHaveCount(0);
-    await canvas(page).getByRole("radio", { name: "All" }).click();
-    await canvas(page)
-      .getByRole("button", { name: /Launch checklist/ })
-      .click();
-    await expect(canvas(page).getByRole("heading", { name: "Launch checklist" })).toBeVisible();
+  });
+
+  test("ai studio: suggestions append turns, send needs text, and apply patch asks first", async ({
+    page,
+  }) => {
+    await open(page, "/en/create");
     const send = canvas(page).getByRole("button", { name: "Send" });
     await expect(send).toBeDisabled();
-    await canvas(page).getByRole("textbox", { name: "Reply" }).fill("Thank you, Noor.");
-    await expect(send).toBeEnabled();
-    await send.click();
-    await expect(page.getByText("Reply sent")).toBeVisible();
+    await canvas(page).getByRole("button", { name: "Check mobile spacing at 375px" }).click();
+    await expect(page.getByText("Prompt sent to agent")).toBeVisible();
+    await canvas(page).getByRole("button", { name: "Apply patch" }).click();
+    await expect(canvas(page).getByRole("group", { name: "Apply 2 edits?" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(canvas(page).getByRole("button", { name: "Apply patch" })).toBeVisible();
   });
 
-  test("billing: the plan and cycle set the total, a code is checked, and the terms are needed", async ({
+  test("analytics: timeframe switches metrics and events filter, empty state, and row menu work", async ({
     page,
   }) => {
-    await open(page, "/en/create?scene=billing");
-    const totals = canvas(page).locator("dl");
-    await expect(canvas(page).getByText("Team plan, Yearly")).toBeVisible();
-    await canvas(page).getByRole("radio", { name: "Monthly" }).click();
-    await canvas(page).getByText("Business", { exact: true }).click();
-    await expect(canvas(page).getByRole("radio", { name: "Business" })).toBeChecked();
-    await expect(totals).toContainText("$79.00");
-    await canvas(page).getByRole("textbox", { name: "Promo code" }).fill("nope");
-    await canvas(page).getByRole("button", { name: "Apply" }).click();
-    await expect(canvas(page).getByText("That code is not valid.")).toBeVisible();
-    await canvas(page).getByRole("textbox", { name: "Promo code" }).fill("spring10");
-    await canvas(page).getByRole("button", { name: "Apply" }).click();
-    await expect(canvas(page).getByText("SPRING10 applied: 10% off")).toBeVisible();
-    await expect(totals).toContainText("−$7.90");
-    // Pay needs the terms, and the card's fields.
-    const pay = canvas(page).getByRole("button", { name: /^Pay / });
-    await pay.click();
-    await expect(page.getByText("Payment received")).toHaveCount(0);
+    await open(page, "/en/create?scene=analytics");
+    await expect(canvas(page).getByText("$128,450")).toBeVisible();
+    await canvas(page).getByRole("radio", { name: "30d" }).click();
+    await expect(canvas(page).getByText("$512,900")).toBeVisible();
+    const table = canvas(page).getByRole("table", { name: "Recent events" });
+    await expect(table.getByRole("row")).toHaveCount(7);
+    await canvas(page).getByRole("searchbox", { name: "Filter events…" }).fill("dubai");
+    await expect(table.getByRole("row")).toHaveCount(3);
+    await canvas(page).getByRole("searchbox", { name: "Filter events…" }).fill("zzz");
+    await expect(canvas(page).getByText("No matching events")).toBeVisible();
+    await canvas(page).getByRole("button", { name: "Clear filters" }).click();
+    await expect(table.getByRole("row")).toHaveCount(7);
+    await table.getByRole("button", { name: "Actions: evt_9821" }).click();
+    await page.getByRole("menuitem", { name: "Copy event ID" }).click();
+    await expect(page.getByText("Event ID copied")).toBeVisible();
+  });
+
+  test("booking: category, time slot, and guest email validation work", async ({ page }) => {
+    await open(page, "/en/create?scene=booking");
+    await canvas(page).getByRole("radio", { name: "System audit" }).click();
+    await expect(canvas(page).locator("dl")).toContainText("$240");
+    await canvas(page).getByRole("button", { name: "15:00" }).click();
+    await expect(canvas(page).locator("dl")).toContainText("15:00");
+    const email = canvas(page).locator('input[type="email"]');
+    await email.fill("bad");
+    await canvas(page).getByRole("button", { name: "Confirm reservation" }).click();
+    await expect(canvas(page).getByText("Enter a valid email address.")).toBeVisible();
+    await email.fill("omar@northwind.io");
+    await canvas(page).getByRole("button", { name: "Confirm reservation" }).click();
+    await expect(page.getByText("Session booked")).toBeVisible();
+  });
+
+  test("finance: card switches, reveals number, freezes, and filters activity", async ({
+    page,
+  }) => {
+    await open(page, "/en/create?scene=finance");
+    await expect(canvas(page).getByText("•••• •••• •••• 4821")).toBeVisible();
+    await canvas(page).getByRole("button", { name: "Reveal number" }).click();
+    await expect(canvas(page).getByText("4532 8910 3304 4821")).toBeVisible();
+    await canvas(page).getByRole("switch", { name: "Freeze card" }).click();
+    await expect(canvas(page).getByText("Frozen")).toBeVisible();
+    await canvas(page).getByRole("radio", { name: "Incoming" }).click();
+    await expect(canvas(page).getByText("Stripe Payout")).toBeVisible();
+    await expect(canvas(page).getByText("Vercel Enterprise")).toHaveCount(0);
+  });
+
+  test("launch: gates update readiness, flags toggle, and publish asks first", async ({ page }) => {
+    await open(page, "/en/create?scene=launch");
+    await expect(canvas(page).getByText("3/4")).toBeVisible();
+    await canvas(page).getByText("Canary error rate below 0.05%").click();
+    await expect(canvas(page).getByText("4/4")).toBeVisible();
+    await canvas(page).getByRole("button", { name: "Publish release" }).click();
+    await expect(
+      canvas(page).getByRole("group", { name: "Publish v2.4.0 to production?" }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(canvas(page).getByRole("button", { name: "Publish release" })).toBeVisible();
   });
 
   test("every screen is Arabic when the direction is right to left, and fits a phone", async ({
     page,
   }) => {
-    for (const id of ["dashboard", "settings", "signin", "inbox", "billing"]) {
+    for (const id of ["assistant", "analytics", "booking", "finance", "launch"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await open(page, `/en/create?scene=${id}&dir=rtl`);
       await expect(canvas(page)).toHaveAttribute("lang", "ar");
-      const text = await canvas(page).innerText();
-      // No English word is left on the screen, apart from names of things that are not translated.
+      const text = await canvas(page).evaluate((el) => {
+        const clone = el.cloneNode(true) as HTMLElement;
+        clone.querySelectorAll("pre, code").forEach((n) => n.remove());
+        return clone.innerText;
+      });
+      // No English word is left on the screen, apart from filenames, emails, and keyboard keys.
       expect(
-        (text.replace(/\S+@\S+|\S+\.pdf/g, "").match(/\b[A-Za-z]{4,}\b/g) ?? []).filter(
-          (word) => !/^(GitHub|Google)$/.test(word),
-        ),
+        (
+          text.replace(/\S+@\S+|\S+\.(?:css|ts|tsx|pdf)/g, "").match(/\b[A-Za-z]{4,}\b/g) ?? []
+        ).filter((word) => !/^(Ctrl|Shift|Enter)$/.test(word)),
         id,
       ).toEqual([]);
       await page.setViewportSize({ width: 375, height: 812 });
@@ -961,14 +938,18 @@ test.describe("Arabic", () => {
     expect(first!.x).toBeGreaterThan(last!.x);
     await expect(canvas(page)).toHaveAttribute("dir", "rtl");
     await expect(canvas(page)).toHaveAttribute("lang", "ar");
-    await expect(canvas(page).getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
-    await expect(scene(page, "لوحة التحكم")).toBeChecked();
+    await expect(
+      canvas(page).getByRole("heading", { name: "فحص تباين الألوان العربية" }),
+    ).toBeVisible();
+    await expect(scene(page, "استوديو الذكاء")).toBeChecked();
     await expect(controls(page).getByText("الاتجاه")).toHaveCount(0);
     // The direction switch shows the English screen, and the page stays Arabic.
     await frameSwitch(page, /اتجاه المعاينة/, "من اليسار إلى اليمين").click();
     await expect(canvas(page)).toHaveAttribute("dir", "ltr");
     await expect(canvas(page)).toHaveAttribute("lang", "en");
-    await expect(canvas(page).getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(
+      canvas(page).getByRole("heading", { name: "Audit RTL contrast tokens" }),
+    ).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     expect(new URL(page.url()).searchParams.get("dir")).toBe("ltr");
   });

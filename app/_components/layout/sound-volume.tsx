@@ -20,11 +20,13 @@ export function SoundVolume({ locale }: { locale: Locale }) {
   const reduced = useReduced();
   const note = reduced ? m.soundReduced : enabled ? null : m.soundNote;
   return (
-    <fieldset className="setting">
-      <legend>
-        <Icon icon={VolumeHighIcon} className="size-3.5" />
-        {m.soundVolume}
-      </legend>
+    <section className="cp-group">
+      <div className="cp-label">
+        <h3>
+          <Icon icon={VolumeHighIcon} size={14} />
+          {m.soundVolume}
+        </h3>
+      </div>
       <Slider
         aria-label={m.soundVolume}
         min={0}
@@ -37,6 +39,6 @@ export function SoundVolume({ locale }: { locale: Locale }) {
         }
       />
       {note ? <p className="settings-note">{note}</p> : null}
-    </fieldset>
+    </section>
   );
 }

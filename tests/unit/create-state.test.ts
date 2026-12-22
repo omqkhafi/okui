@@ -116,9 +116,15 @@ describe("the address of the page", () => {
 
   test("the screen is in the address after the code, and a default or a wrong one adds nothing", () => {
     const look = cleanLook({ ...DEFAULT_SETTINGS, accent: "rose" });
-    const query = viewToQuery({ look, mode: "dark", dir: null, device: "tablet", scene: "inbox" });
-    expect(new URLSearchParams(query).get("scene")).toBe("inbox");
-    expect(queryToView(query)).toMatchObject({ scene: "inbox", mode: "dark", device: "tablet" });
+    const query = viewToQuery({
+      look,
+      mode: "dark",
+      dir: null,
+      device: "tablet",
+      scene: "finance",
+    });
+    expect(new URLSearchParams(query).get("scene")).toBe("finance");
+    expect(queryToView(query)).toMatchObject({ scene: "finance", mode: "dark", device: "tablet" });
     for (const scene of SCENES) {
       expect(queryToView(`?scene=${scene}`).scene).toBe(scene);
     }
