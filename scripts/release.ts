@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // The checks and release notes of .github/workflows/release.yml.
 //
-//   RELEASE_VERSION=X.Y.Z bun scripts/release.ts check   refuses the release, or passes (needs GH_TOKEN)
+//   RELEASE_VERSION=X.Y.Z bun scripts/release.ts check   refuses the release, or passes and says whether a full
+//                                                        run is still needed (needs GH_TOKEN)
 //   RELEASE_VERSION=X.Y.Z bun scripts/release.ts notes   prints the GitHub Release body
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { localePath } from "../app/_lib/locale";
@@ -57,17 +58,25 @@ export function releaseNotes(entry: string): string {
     });
 }
 
-export type CiRun = { status: string; conclusion: string | null; run_number: number };
+export type CiRun = {
+  event: string;
+  status: string;
+  conclusion: string | null;
+  run_number: number;
+};
 
-/** Why the CI runs of the commit do not allow a release, or `null`. The newest run decides. */
-export function ciProblem(runs: readonly CiRun[]): string | null {
-  const newest = runs.toSorted((a, b) => b.run_number - a.run_number)[0];
-  if (!newest) return "CI has no push run on main for this commit.";
-  if (newest.status !== "completed")
-    return "CI is still running on this commit. Release after it is green.";
-  if (newest.conclusion !== "success")
-    return `CI on this commit ended with ${newest.conclusion}. Fix it or re-run the failed jobs.`;
-  return null;
+/** The events whose ci.yml run holds everything: the nightly run and a run by hand (see scripts/ci/plan.ts). */
+const FULL_EVENTS = ["schedule", "workflow_dispatch"];
+
+/**
+ * Whether the runs of a commit already prove it: the newest finished full run passed. A push or pull request
+ * run proves nothing, and a run still going is not waited for.
+ */
+export function provenByFullRun(runs: readonly CiRun[]): boolean {
+  const newest = runs
+    .filter((run) => FULL_EVENTS.includes(run.event) && run.status === "completed")
+    .toSorted((a, b) => b.run_number - a.run_number)[0];
+  return newest?.conclusion === "success";
 }
 
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -96,17 +105,23 @@ async function check(version: string): Promise<void> {
   if (tag.exitCode !== 0) throw new Error(`git ls-remote failed: ${tag.stderr.toString()}`);
   if (tag.stdout.toString().trim()) throw new Error(`Tag v${version} already exists.`);
 
-  const query = `head_sha=${env("GITHUB_SHA")}&branch=main&event=push`;
+  const query = `head_sha=${env("GITHUB_SHA")}&branch=main&per_page=100`;
   const url = `${env("GITHUB_API_URL")}/repos/${env("GITHUB_REPOSITORY")}/actions/workflows/ci.yml/runs?${query}`;
   const response = await fetch(url, {
     headers: { authorization: `Bearer ${env("GH_TOKEN")}`, accept: "application/vnd.github+json" },
   });
   if (!response.ok) throw new Error(`Reading the CI runs returned ${response.status}.`);
   const { workflow_runs } = (await response.json()) as { workflow_runs: CiRun[] };
-  const ci = ciProblem(workflow_runs);
-  if (ci) throw new Error(ci);
+  const proven = provenByFullRun(workflow_runs);
+  appendFileSync(env("GITHUB_OUTPUT"), `proven=${proven}\n`);
 
-  console.log(`v${version} can be released from ${env("GITHUB_SHA")}.`);
+  console.log(
+    `v${version} can be released from ${env("GITHUB_SHA")}: ${
+      proven
+        ? "a full CI run already passed on it."
+        : "after the full CI run of this workflow passes."
+    }`,
+  );
 }
 
 if (import.meta.main) {

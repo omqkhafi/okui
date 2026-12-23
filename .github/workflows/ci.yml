@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Nightly, on main: the full run, so a skipped group on a PR cannot hide a break for long.
+  # Release calls this file for the full run of the commit it releases.
+  workflow_call:
+  # Nightly, on main: the full run, so a skipped spec on a PR cannot hide a break for long.
   schedule:
     - cron: "23 1 * * *"
 
@@ -19,9 +21,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Plans which e2e and hosts groups this change needs, from the changed files (scripts/ci/plan.ts, groups in
-  # scripts/ci/groups.ts). Skipping is allow-listed: a path no rule matches runs everything, and so do push to
-  # main, manual and nightly runs and a diff that cannot be computed. The reasoning is in the job summary.
+  # Plans which e2e specs, axe pages and hosts this change needs, from the changed files (scripts/ci/plan.ts,
+  # data in scripts/ci/groups.ts). A push to main runs `verify` alone. A manual run, a nightly run, the run
+  # Release calls and a diff that cannot be computed run everything. The reasoning is in the job summary.
   changes:
     name: changes
     runs-on: ubuntu-latest
@@ -72,7 +74,7 @@ jobs:
 
   # Not a required check: generates real Next hosts, installs the registry items into each and builds them. One
   # group per matrix entry, each running a subset with OKUI_HOSTS_ONLY. The matrix comes from `changes`, which
-  # reads the groups in scripts/ci/groups.ts; this job runs only when the plan holds at least one hosts group.
+  # reads the groups in scripts/ci/groups.ts; this job runs only when the change can alter what gets installed.
   # `tests/unit/ci-groups.test.ts` checks that every host and probe of `tests/hosts/lib/hosts.ts` is in exactly
   # one group. No assertion compares one host with another, so any split is valid.
   hosts-group:
@@ -121,13 +123,12 @@ jobs:
           test "$CHANGES" = "success"
           if [ "$PLANNED" = "true" ]; then test "$GROUPS_RESULT" = "success"; else test "$GROUPS_RESULT" = "skipped"; fi
 
-  # axe and browser flows against the production build, in English and Arabic. One group, or one shard of a
-  # group, per matrix entry, each running `playwright test <its files> [--shard=i/N]` (the config decides the
-  # browsers per file). The matrix comes from `changes`, which reads the groups, their spec files, shards and
-  # `dev` flag from scripts/ci/groups.ts; this job runs only when the plan holds at least one e2e group.
-  # `dev: "on"` starts the dev web server (port 3100). `tests/unit/ci-groups.test.ts` checks that every
-  # tests/e2e/*.e2e.ts is in exactly one group, or it never runs, that every shard of a group is planned and
-  # that `dev` matches the specs that use that port. The `e2e` job below is the one stable check name.
+  # axe and browser flows against the production build, in English and Arabic. Each matrix entry runs
+  # `playwright test <its files> [--shard=i/N]` (the config decides the browsers per file). The matrix comes
+  # from `changes`: on a pull request the picked specs packed into jobs, with the docs pages axe checks in
+  # OKUI_A11Y_PAGES; in a full run the groups of scripts/ci/groups.ts. `dev: "on"` starts the dev web server
+  # (port 3100). `tests/unit/ci-groups.test.ts` checks that every tests/e2e/*.e2e.ts is in exactly one group,
+  # or it never runs in a full run. The `e2e` job below is the one stable check name.
   e2e-group:
     name: e2e (${{ matrix.label }})
     needs: changes
@@ -183,6 +184,7 @@ jobs:
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-results/${{ matrix.id }}.json
           OKUI_E2E_DEV_SERVER: ${{ matrix.dev }}
+          OKUI_A11Y_PAGES: ${{ matrix.pages }}
       # Per-group counts and time per spec file (retries included), for reading the timing of a run.
       - if: always() && hashFiles('e2e-results/*.json') != ''
         run: bun scripts/ci/e2e-summary.ts "${{ matrix.label }}" "e2e-results/${{ matrix.id }}.json"

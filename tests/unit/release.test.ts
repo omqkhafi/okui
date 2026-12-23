@@ -10,7 +10,12 @@ import {
   deployProblem,
   pageShowsVersion,
 } from "../../scripts/deploy-ref";
-import { changelogEntry, ciProblem, releaseNotes, versionProblem } from "../../scripts/release";
+import {
+  changelogEntry,
+  provenByFullRun,
+  releaseNotes,
+  versionProblem,
+} from "../../scripts/release";
 
 const root = join(import.meta.dir, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -77,18 +82,52 @@ describe("releaseNotes", () => {
   });
 });
 
-describe("ciProblem", () => {
-  const run = (run_number: number, conclusion: string | null) => ({
+describe("provenByFullRun", () => {
+  const run = (run_number: number, conclusion: string | null, event = "schedule") => ({
     run_number,
     conclusion,
+    event,
     status: conclusion === null ? "in_progress" : "completed",
   });
 
-  test("the newest run must be green", () => {
-    expect(ciProblem([run(1, "failure"), run(2, "success")])).toBeNull();
-    expect(ciProblem([run(1, "success"), run(2, "failure")])).toContain("failure");
-    expect(ciProblem([run(1, null)])).toContain("still running");
-    expect(ciProblem([])).toContain("no push run");
+  test("a passed nightly or manual run proves the commit", () => {
+    expect(provenByFullRun([run(1, "success")])).toBe(true);
+    expect(provenByFullRun([run(1, "success", "workflow_dispatch")])).toBe(true);
+    // A run still going does not take the proof away.
+    expect(provenByFullRun([run(1, "success"), run(2, null)])).toBe(true);
+  });
+
+  test("a push or pull request run proves nothing: it does not run everything", () => {
+    expect(provenByFullRun([run(1, "success", "push")])).toBe(false);
+    expect(provenByFullRun([run(1, "success", "pull_request")])).toBe(false);
+  });
+
+  test("the newest finished full run decides", () => {
+    expect(provenByFullRun([run(1, "failure"), run(2, "success")])).toBe(true);
+    expect(provenByFullRun([run(1, "success"), run(2, "failure")])).toBe(false);
+    expect(provenByFullRun([run(1, "cancelled")])).toBe(false);
+    expect(provenByFullRun([])).toBe(false);
+  });
+});
+
+describe("the release workflow", () => {
+  type Job = { uses?: string; if?: string; needs?: string | string[] };
+  const { jobs } = Bun.YAML.parse(read(".github/workflows/release.yml")) as {
+    jobs: Record<string, Job>;
+  };
+  const ci = Bun.YAML.parse(read(".github/workflows/ci.yml")) as { on: Record<string, unknown> };
+
+  test("reuses ci.yml for the full run, only when no run has proven the commit", () => {
+    expect(Object.keys(ci.on)).toContain("workflow_call");
+    expect(jobs.full?.uses).toBe("./.github/workflows/ci.yml");
+    expect(jobs.full?.if).toBe("needs.check.outputs.proven == 'false'");
+  });
+
+  test("tags only after the full run passed, or was proven before", () => {
+    expect(jobs.release?.needs).toEqual(["check", "full"]);
+    expect(jobs.release?.if?.replace(/\s+/g, " ")).toBe(
+      "!cancelled() && needs.check.result == 'success' && (needs.full.result == 'success' || (needs.full.result == 'skipped' && needs.check.outputs.proven == 'true'))",
+    );
   });
 });
 

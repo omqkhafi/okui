@@ -3,14 +3,16 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { E2E_GROUPS, HOSTS_GROUPS, specFile } from "../../scripts/ci/groups";
+import { E2E_GROUPS, HOSTS_GROUPS, SPEC_SECONDS, specFile } from "../../scripts/ci/groups";
 import { outputs, planEverything } from "../../scripts/ci/plan";
+import { diskTree } from "../../scripts/ci/repo";
 import { HOSTS, INITS, PROBES } from "../hosts/lib/hosts";
 
 // The CI jobs `e2e` and `hosts` run groups that `scripts/ci/plan.ts` picks from `scripts/ci/groups.ts`. A spec
 // or host in no group would silently never run in CI, so this test reads the data and the real workflow file
 // and checks them against what is on disk.
 const root = join(import.meta.dir, "..", "..");
+const everything = () => outputs(planEverything("test"), diskTree(root, null));
 type Job = {
   name?: string;
   if?: string;
@@ -58,6 +60,16 @@ describe("e2e groups in scripts/ci/groups.ts", () => {
     expect(coverage(specs, listed)).toEqual([]);
   });
 
+  test("every spec but a11y has a time the planner can pack by, and no time is left over", () => {
+    expect(specs.filter((spec) => spec !== "a11y").toSorted()).toEqual(
+      Object.keys(SPEC_SECONDS).toSorted(),
+    );
+  });
+
+  test("the a11y page list reaches the spec", () => {
+    expect(workflowText).toContain("OKUI_A11Y_PAGES: ${{ matrix.pages }}");
+  });
+
   test("every spec a group lists exists", () => {
     const missing = listed.flat().filter((spec) => !specs.includes(spec));
     expect(missing.map((spec) => `${specFile(spec)} does not exist`)).toEqual([]);
@@ -65,7 +77,7 @@ describe("e2e groups in scripts/ci/groups.ts", () => {
 
   test("a sharded group is one job per shard, all of them, with unique ids and labels", () => {
     type Entry = { id: string; label: string; files: string; shard: string };
-    const jobs = JSON.parse(outputs(planEverything("test")).e2e!).include as Entry[];
+    const jobs = JSON.parse(everything().e2e!).include as Entry[];
     expect(new Set(jobs.map((job) => job.id)).size).toBe(jobs.length);
     expect(new Set(jobs.map((job) => job.label)).size).toBe(jobs.length);
     for (const group of E2E_GROUPS) {
@@ -129,11 +141,12 @@ describe("hosts groups in scripts/ci/groups.ts", () => {
 describe("the workflow in .github/workflows/ci.yml", () => {
   const { jobs } = workflow;
 
-  test("it runs on pull requests, pushes to main, by hand and nightly", () => {
+  test("it runs on pull requests, pushes to main, by hand, nightly and for Release", () => {
     expect(Object.keys(workflow.on).sort()).toEqual([
       "pull_request",
       "push",
       "schedule",
+      "workflow_call",
       "workflow_dispatch",
     ]);
   });
@@ -169,7 +182,7 @@ describe("the workflow in .github/workflows/ci.yml", () => {
   });
 
   test("`changes` exposes exactly what the planner prints", () => {
-    const printed = Object.keys(outputs(planEverything("test"))).sort();
+    const printed = Object.keys(everything()).sort();
     expect(Object.keys(jobs.changes?.outputs ?? {}).sort()).toEqual(printed);
     for (const key of printed) {
       expect(jobs.changes?.outputs?.[key]).toBe(`\${{ steps.plan.outputs.${key} }}`);
@@ -177,7 +190,7 @@ describe("the workflow in .github/workflows/ci.yml", () => {
   });
 
   test("every matrix field a group job reads is in what the planner emits", () => {
-    const planned = outputs(planEverything("test"));
+    const planned = everything();
     for (const [job, matrix] of [
       ["e2e-group", "e2e"],
       ["hosts-group", "hosts"],
