@@ -1,0 +1,66 @@
+name: Release
+
+# Run by hand, on main, with the version package.json already says. It refuses the release before anything
+# is created unless that version has a changelog entry in both languages, its tag is free and CI is green
+# on the commit. Then it creates the tag v<version> and a GitHub Release with the English entry as its body.
+# deploy-vercel.yml runs after it and publishes that commit.
+#
+# CI is read, not repeated: the push run of ci.yml on main runs everything (verify, the build, every e2e
+# group and every install host), which is more than `verify` and `build` here would prove.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, X.Y.Z. package.json on main must already say it.
+        required: true
+        type: string
+
+# One release at a time; a second run waits.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun scripts/release.ts check
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+
+  release:
+    name: tag and release
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: bun scripts/release.ts notes > "$RUNNER_TEMP/notes.md"
+      # One call creates the tag at this commit and the release.
+      - env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"

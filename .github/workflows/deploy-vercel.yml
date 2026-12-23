@@ -1,0 +1,65 @@
+name: Deploy site
+
+# Production deploys only released tags. vercel.json turns off Vercel's Git deployments for main (pull
+# requests still get previews), and the Vercel project's production branch is `release`. This workflow only
+# moves that branch; Vercel builds it. The first run creates the branch.
+#
+# It runs after a successful Release, on the commit Release tagged, or by hand with a v* tag (a redeploy or
+# a rollback). Either way the tag must be v plus the package.json version at that commit, X.Y.Z. Then it
+# waits, up to 12 minutes, for the production home page to show that version.
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to deploy, v plus the package version
+        required: true
+        type: string
+
+concurrency:
+  group: deploy-vercel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: production
+    # Only our own Release, started by hand on main: never a same-named workflow of a fork's pull request.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      # Full history and tags, to read package.json at any released commit. The credential stays for the push.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - id: ref
+        run: bun scripts/deploy-ref.ts
+        env:
+          DEPLOY_EVENT: ${{ github.event_name }}
+          DEPLOY_TAG: ${{ inputs.tag }}
+          DEPLOY_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      - name: Move the release branch
+        env:
+          SHA: ${{ steps.ref.outputs.sha }}
+        run: git push --force origin "$SHA:refs/heads/release"
+      - name: Wait for production to show the version
+        run: bun scripts/deploy-ref.ts --confirm
+        env:
+          DEPLOY_VERSION: ${{ steps.ref.outputs.version }}

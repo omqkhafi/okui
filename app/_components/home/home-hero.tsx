@@ -68,7 +68,7 @@ export function HomeHero({
     <div className="hero-stage">
       <div className="hero-pattern" aria-hidden="true" />
       <div className="hero-copy" lang={lang} dir={dir}>
-        <p className="hero-eyebrow ok-text">
+        <p className="hero-eyebrow ok-text" data-okui-version={version}>
           <span className="hero-eyebrow-dot" aria-hidden="true" />
           {eyebrow}
         </p>
