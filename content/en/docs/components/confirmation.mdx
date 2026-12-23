@@ -87,6 +87,7 @@ The model asks to delete files. Allow it and the question folds into a line whil
 - The title is an `alert` while asking, so it is announced when it appears. Once answered it is a plain line.
 - Allow, Always allow and Deny are buttons with visible names, in that order in the page.
 - It does not take focus by itself. If a call blocks the whole turn, move focus to Allow yourself when it appears.
+- When Allow or Deny is pressed from the keyboard, the focus stays: it moves to the line that keeps the answer, and after Revoke to the next permission.
 - The list of grants is a section named by its title. Each button says "Revoke" and, for a screen reader, which tool; a status then says "Revoked: read_file" or "All permissions revoked".
 - The state is never told by color alone: an answer says "Allowed" or "Denied" in words.
 

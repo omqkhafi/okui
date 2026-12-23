@@ -54,7 +54,7 @@ export default function RadioContextPlanExample() {
             <Field
               key={item.value}
               orientation="horizontal"
-              className="relative rounded-xl border border-border p-4 has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:ring-1 has-data-checked:ring-primary"
+              className="relative rounded-(--ok-radius-surface) bg-(--ok-fill-1) p-4 ok-edge-contrast ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-data-checked:bg-(--ok-fill-2)"
             >
               <RadioItem value={item.value} />
               <FieldContent>

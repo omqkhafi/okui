@@ -87,6 +87,7 @@ An answered question keeps the question and, under it, the labels of the choices
 - Choosing Other moves focus to the field that opens, named "Your answer". Leaving it empty keeps Send answer off.
 - The buttons are real buttons, off until there is an answer, and Skip is there only when you handle it.
 - With `instant`, every choice is a real button with `aria-keyshortcuts` and carries `data-agent-confirm`, so an agent that drives the page does not choose for the person. A polite status says "You chose Merge now" and, after Undo, "Answer undone". The countdown on Undo is not announced each second.
+- When the answer is sent the focus moves to the line that keeps it, so the keyboard stays in its place.
 - An answered question is plain text in its place, with the answer under the question, so it reads in order in the history.
 
 ## RTL {/* #rtl */}

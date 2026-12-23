@@ -82,8 +82,8 @@ export default function AssistantScene({ c }: { c: C }) {
                 <Icon icon={SparklesIcon} size={15} />
               </span>
               <div className="leading-tight">
-                <p className="text-sm font-semibold tracking-tight">{c.brand}</p>
-                <p className="text-[11px] text-muted-foreground">{c.workspace}</p>
+                <p className="ok-text text-sm font-semibold tracking-tight">{c.brand}</p>
+                <p className="text-xs text-muted-foreground">{c.workspace}</p>
               </div>
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function AssistantScene({ c }: { c: C }) {
           </Button>
 
           <div className="flex flex-col gap-1.5">
-            <p className="px-2 text-[11px] font-medium text-muted-foreground">{c.threadsTitle}</p>
+            <p className="px-2 text-xs font-medium text-muted-foreground">{c.threadsTitle}</p>
             <nav aria-label={c.brand} className="flex flex-col gap-1">
               {c.threads.map((t) => {
                 const active = t.id === threadId;
@@ -127,7 +127,7 @@ export default function AssistantScene({ c }: { c: C }) {
                       />
                       <span className="truncate">{t.title}</span>
                     </span>
-                    <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
+                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
                       {t.time}
                     </span>
                   </button>
@@ -137,7 +137,7 @@ export default function AssistantScene({ c }: { c: C }) {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <p className="px-2 text-[11px] font-medium text-muted-foreground">{c.contextTitle}</p>
+            <p className="px-2 text-xs font-medium text-muted-foreground">{c.contextTitle}</p>
             <div className="flex flex-col gap-1">
               {c.files.map((f) => (
                 <div
@@ -150,7 +150,7 @@ export default function AssistantScene({ c }: { c: C }) {
                       {f.name}
                     </span>
                   </span>
-                  <span className="shrink-0 text-[10px] tabular-nums">{f.lines}</span>
+                  <span className="shrink-0 text-xs tabular-nums">{f.lines}</span>
                 </div>
               ))}
             </div>
@@ -186,7 +186,7 @@ export default function AssistantScene({ c }: { c: C }) {
                 ))}
               </MenuContent>
             </Menu>
-            <h2 className="text-base font-semibold tracking-tight">
+            <h2 className="ok-text text-base font-semibold tracking-tight">
               {c.threads.find((t) => t.id === threadId)?.title ?? c.brand}
             </h2>
           </div>

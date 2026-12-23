@@ -42,6 +42,18 @@ describe("LineChart on the server", () => {
       </MessagesProvider>,
     );
 
+  test("a decorative chart is a picture: inert, with no summary, hint, status or table", () => {
+    expect(html("en")).toContain(en.chartKeyboardHint);
+    const out = renderToStaticMarkup(
+      <LineChart decorative data={data}>
+        <Line dataKey="visits" />
+      </LineChart>,
+    );
+    expect(out).toMatch(/<div[^>]*data-slot="chart"[^>]*\sinert=""/);
+    expect(out).not.toContain("sr-only");
+    expect(html("en")).not.toContain("inert");
+  });
+
   test("the chart is transparent by default, and surface puts it on a raised panel", () => {
     const off = html("en");
     expect(off).not.toContain("--ok-surface-raised");

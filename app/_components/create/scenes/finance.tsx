@@ -240,7 +240,7 @@ export default function FinanceScene({ c, lang }: { c: C; lang: "en" | "ar" }) {
                         <p className="truncate text-xs font-semibold">{item.name}</p>
                         <p
                           className={cn(
-                            "truncate text-[11px]",
+                            "truncate text-xs",
                             active ? "opacity-75" : "text-muted-foreground",
                           )}
                         >
