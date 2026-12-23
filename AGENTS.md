@@ -59,7 +59,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
 ### CI runs what a change affects
 
-`verify` runs on every event. `e2e` and `hosts` are split into groups, one job per group, named by content (`e2e (button, badge-animated)`, `hosts (shadcn-radix, fresh)`), and a first job `changes` plans which groups run:
+`verify` runs on every event. `e2e` and `hosts` are split into groups, one job per group, named by content (`e2e (avatar, badge, loader)`, `hosts (shadcn-radix, fresh, init-shadcn)`). An e2e group with `shards` runs as that many jobs, each with Playwright `--shard=i/N` and named with its number (`e2e (a11y 1/8)`), and a first job `changes` plans which groups run:
 
 - On a pull request it diffs the merge commit Actions checks out against its first parent (the base) with plain git, no API and no token, and `scripts/ci/plan.ts` turns the file list into groups. The job summary of `changes` prints each changed file, the rule that matched and the groups it runs; read it to see why a group was skipped. Run it locally with `bun scripts/ci/plan.ts --base origin/main` or `bun scripts/ci/plan.ts <file>...`.
 - Skipping is allow-listed. A path no rule matches runs everything, and so do `push` to main, `workflow_dispatch`, the nightly `schedule` (main only) and a diff that cannot be computed. Nothing on main is skipped, and runs on main are never cancelled; runs on a PR ref are cancelled by the next push.
@@ -73,7 +73,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
   - Everything: `.github/workflows/`, `scripts/ci/`, and every path no rule matches (`Dockerfile`, `.github/CODEOWNERS`, `tests/support/`, lint and format configs, a new top-level file or folder).
 - The gates `verify`, `e2e` and `hosts` keep their names and report on every run. `e2e` and `hosts` pass when every planned group passed or nothing was planned, and fail on a failed or cancelled group or when `changes` failed. Required checks are set in the repository rulesets, not here.
 
-The groups are data in `scripts/ci/groups.ts`: labels, spec files, hosts and the `dev` flag, read by the planner, the workflow (the matrices are `fromJSON` of the plan) and the tests. To add things:
+The groups are data in `scripts/ci/groups.ts`: labels, spec files, shards, hosts and the `dev` flag, read by the planner, the workflow (the matrices are `fromJSON` of the plan) and the tests. To add things:
 
 - A new `tests/e2e/*.e2e.ts`: add it to one group in `E2E_GROUPS`. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it.
 - A new host in `tests/hosts/lib/hosts.ts`: add it to one group in `HOSTS_GROUPS`.

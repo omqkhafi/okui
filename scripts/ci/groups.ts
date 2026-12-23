@@ -31,17 +31,16 @@ export type HostsGroup = {
  * another, so any split is valid.
  */
 export const E2E_GROUPS: readonly E2eGroup[] = [
-  // a11y: no CI time for the 704 tests it has now. Shards 1 to 4 of 8 took 164, 212, 278 and 251 s wall on a
-  // 2 worker container (PR #100); shards 5 to 8 were not measured.
+  // a11y: the test step of the 8 shards took 171, 275, 311, 310, 168, 249, 251 and 315 s (run 51365169628)
   { id: "a11y", label: "a11y", dev: "off", shards: 8, specs: ["a11y"] },
-  // line-chart, area-chart, bar-chart: no CI time (70 tests)
+  // line-chart, area-chart, bar-chart: test step 404 s, 70 tests with five retried (run 51365169628)
   {
     id: "xy-charts",
     label: "line-chart, area-chart, bar-chart",
     dev: "off",
     specs: ["line-chart", "area-chart", "bar-chart"],
   },
-  // pie-chart, radar-chart, sankey-chart: no CI time (63 tests)
+  // pie-chart, radar-chart, sankey-chart: test step 161 s, 63 tests (run 51365169628)
   {
     id: "pie-radar-sankey-charts",
     label: "pie-chart, radar-chart, sankey-chart",

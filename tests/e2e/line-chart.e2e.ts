@@ -141,13 +141,23 @@ for (const locale of ["en", "ar"] as const) {
       await expect(chart.locator("[data-slot=chart-line]")).toHaveCount(1);
       await expect(chart.locator("table thead th")).toHaveText([t.visits]);
     });
+  });
 
-    // A test for each theme: axe over every chart of the page takes most of one test's time.
+  // Outside the group above: the theme is stored before the one load, where a test of that group would
+  // load this page a second time, which takes a large part of a test's time. A test for each theme for
+  // the same reason.
+  test.describe(`line chart (${locale}), axe`, () => {
     for (const theme of ["light", "dark"] as const) {
       test(`it has no axe violations (${theme})`, async ({ page }) => {
         await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
         await open(page, t.url);
-        const results = await new AxeBuilder({ page }).include("[data-slot=chart]").analyze();
+        await expect(page.locator("html")).toHaveClass(theme === "dark" ? /dark/ : /^$/);
+        // Legacy mode, as in `a11y.e2e.ts`: the default passes every result through a second page,
+        // which doubles the time on the large chart pages.
+        const results = await new AxeBuilder({ page })
+          .setLegacyMode(true)
+          .include("[data-slot=chart]")
+          .analyze();
         expect(results.violations).toEqual([]);
       });
     }
