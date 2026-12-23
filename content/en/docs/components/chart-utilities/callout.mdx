@@ -60,26 +60,26 @@ On an axis of categories `x` is the category itself. A callout works on the line
 
 <PropsTable>
 
-| Prop              | Type                                                                                         | Default                          | Description                                               |
-| ----------------- | -------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------- |
-| `x`               | `Date \| number \| string`                                                                   | none                             | The x value of the point: a date, a number or a category. |
-| `label`           | `string`                                                                                     | none                             | The text of the label.                                    |
-| `dataKey`         | `string`                                                                                     | none                             | The series the point is on. Hidden with it.               |
-| `y`               | `number`                                                                                     | the value of `dataKey`           | The y value of the point.                                 |
-| `yAxisId`         | `string`                                                                                     | `"start"`                        | The y axis it is read on.                                 |
-| `direction`       | `"up-start" \| "up-end" \| "down-start" \| "down-end" \| "up" \| "down" \| "start" \| "end"` | `"up-start"`                     | Where the label sits. Start and end follow the page.      |
-| `flip`            | `boolean`                                                                                    | `true`                           | Turns sideways when the label would leave the plot.       |
-| `length`          | `number`                                                                                     | `28`                             | The length of the leader in pixels.                       |
-| `shelf`           | `number`                                                                                     | `0`                              | A level stretch before the label, in pixels.              |
-| `marker`          | `"square" \| "circle" \| "diamond" \| "none"`                                                | `"square"`                       | The shape on the point.                                   |
-| `markerSize`      | `number`                                                                                     | `7`                              | The size of the marker in pixels.                         |
-| `filled`          | `boolean`                                                                                    | `false`                          | Fills the marker with its color.                          |
-| `color`           | `string`                                                                                     | `var(--foreground)`              | The color of the marker, the leader and the label.        |
-| `labelColor`      | `string`                                                                                     | `color`                          | The color of the label alone.                             |
-| `fontSize`        | `number`                                                                                     | `11`                             | The size of the label.                                    |
-| `fontFamily`      | `string`                                                                                     | `var(--font-mono)`, or monospace | The font of the label.                                    |
-| `strokeDasharray` | `string`                                                                                     | none                             | A dash pattern for the leader.                            |
-| `className`       | `string`                                                                                     | none                             | Classes for the group.                                    |
+| Prop              | Type                                                                                         | Default                                  | Description                                               |
+| ----------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------- |
+| `x`               | `Date \| number \| string`                                                                   | none                                     | The x value of the point: a date, a number or a category. |
+| `label`           | `string`                                                                                     | none                                     | The text of the label.                                    |
+| `dataKey`         | `string`                                                                                     | none                                     | The series the point is on. Hidden with it.               |
+| `y`               | `number`                                                                                     | the value of `dataKey`                   | The y value of the point.                                 |
+| `yAxisId`         | `string`                                                                                     | `"start"`                                | The y axis it is read on.                                 |
+| `direction`       | `"up-start" \| "up-end" \| "down-start" \| "down-end" \| "up" \| "down" \| "start" \| "end"` | `"up-start"`                             | Where the label sits. Start and end follow the page.      |
+| `flip`            | `boolean`                                                                                    | `true`                                   | Turns sideways when the label would leave the plot.       |
+| `length`          | `number`                                                                                     | `28`                                     | The length of the leader in pixels.                       |
+| `shelf`           | `number`                                                                                     | `0`                                      | A level stretch before the label, in pixels.              |
+| `marker`          | `"square" \| "circle" \| "diamond" \| "none"`                                                | `"square"`                               | The shape on the point.                                   |
+| `markerSize`      | `number`                                                                                     | `7`                                      | The size of the marker in pixels.                         |
+| `filled`          | `boolean`                                                                                    | `false`                                  | Fills the marker with its color.                          |
+| `color`           | `string`                                                                                     | `var(--foreground)`                      | The color of the marker, the leader and the label.        |
+| `labelColor`      | `string`                                                                                     | `color`                                  | The color of the label alone.                             |
+| `fontSize`        | `number`                                                                                     | `11`                                     | The size of the label.                                    |
+| `fontFamily`      | `string`                                                                                     | `var(--font-mono)`; the page font in RTL | The font of the label.                                    |
+| `strokeDasharray` | `string`                                                                                     | none                                     | A dash pattern for the leader.                            |
+| `className`       | `string`                                                                                     | none                                     | Classes for the group.                                    |
 
 </PropsTable>
 

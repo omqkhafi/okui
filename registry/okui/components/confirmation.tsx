@@ -5,6 +5,8 @@ import * as React from "react";
 
 import { Button } from "@/components/okui/button";
 import { Icon } from "@/components/okui/icon";
+import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { useKeepFocus } from "@/hooks/okui/use-keep-focus";
 import { useMessages } from "@/hooks/okui/use-messages";
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { CloseCircleIcon } from "@/lib/okui/icons/close-circle";
@@ -88,12 +90,15 @@ function Confirmation({
   scope,
   disabled,
   className,
+  ref,
   ...props
 }: ConfirmationProps) {
   const messages = useMessages();
   const copy = messages.confirmation;
   const id = React.useId();
   const asking = state === "requested";
+  // Allow and Deny go when it is answered, so the line that keeps the answer takes the focus.
+  const root = useComposedRefs(ref, useKeepFocus(asking));
   const phrase =
     state === "approved" ? copy.approved : state === "denied" ? copy.denied : copy.requested;
   const written = title ?? (
@@ -110,10 +115,12 @@ function Confirmation({
     const ok = state === "approved";
     return (
       <div
+        ref={root}
         data-slot="confirmation"
         data-state={state}
         className={cn(
           "ok-text flex min-w-0 items-center gap-2 text-sm leading-6 text-muted-foreground",
+          "rounded-(--ok-radius-control) ok-focus-ring",
           className,
         )}
         {...props}
@@ -138,13 +145,14 @@ function Confirmation({
   const approve = destructive ? "destructive" : "default";
   return (
     <div
+      ref={root}
       role="group"
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       data-slot="confirmation"
       data-state={state}
       data-variant={variant}
-      className={cn("flex min-w-0 flex-col gap-3 text-sm", PANEL[variant], className)}
+      className={cn("flex min-w-0 flex-col gap-3 text-sm ok-focus-ring", PANEL[variant], className)}
       {...props}
     >
       <div className="flex min-w-0 items-start gap-2">
@@ -236,17 +244,26 @@ function ConfirmationGrants({
   onRevokeAll,
   title,
   className,
+  ref,
   ...props
 }: ConfirmationGrantsProps) {
   const messages = useMessages();
   const copy = messages.confirmation;
   const id = React.useId();
   const [note, setNote] = React.useState("");
+  // A revoked row takes its button with it: the focus goes to the row now in its place, or the list.
+  const at = React.useRef(0);
+  const kept = useKeepFocus(grants.length, (section) => {
+    const buttons = section.querySelectorAll<HTMLElement>('[data-action="revoke"]');
+    return buttons[Math.min(at.current, buttons.length - 1)];
+  });
+  const root = useComposedRefs(ref, kept);
   return (
     <section
+      ref={root}
       aria-labelledby={`${id}-title`}
       data-slot="confirmation-grants"
-      className={cn("flex min-w-0 flex-col gap-2 text-sm", className)}
+      className={cn("flex min-w-0 flex-col gap-2 text-sm ok-focus-ring", className)}
       {...props}
     >
       <span role="status" className="sr-only">
@@ -278,7 +295,7 @@ function ConfirmationGrants({
         </p>
       ) : (
         <ul className="flex flex-col gap-1">
-          {grants.map((grant) => (
+          {grants.map((grant, index) => (
             <li
               key={grant.id}
               data-slot="confirmation-grant"
@@ -301,6 +318,7 @@ function ConfirmationGrants({
                 agentConfirm={false}
                 data-action="revoke"
                 onClick={() => {
+                  at.current = index;
                   setNote(copy.revoked(grant.name));
                   onRevoke?.(grant);
                 }}

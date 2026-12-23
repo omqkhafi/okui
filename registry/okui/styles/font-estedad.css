@@ -30,6 +30,12 @@
    A lang attribute on a subtree picks again (a Latin word in an Arabic page, lang="en", is drawn by
    "Estedad"). One baseline serves a whole line, so a word of the other script inside it sits on that
    same baseline. Content that is only figures takes "Estedad" through ok-figures.
+   Tabular figures. The font's own `tnum` figures are drawn in a box of 0.74em, a quarter wider than a
+   figure, so a number in `tabular-nums` looked letterspaced. In estedad-latin.woff2 the box is the
+   widest figure (0.601em at weight 400, 0.56em to 0.675em over the axis) and each figure sits in it as
+   it does in its own; no drawing is changed. A new copy of the file from upstream needs the same trim:
+   tests/e2e/estedad.e2e.ts measures it. The Arabic-Indic figures keep the upstream box, which the
+   widest of them fills.
    Scripts Estedad does not draw (Cyrillic, Greek, Hebrew, CJK, Devanagari) falls back to a system
    font on the baseline of the family above.
    The browser rounds, so a value that looks close can measure the same: change them with

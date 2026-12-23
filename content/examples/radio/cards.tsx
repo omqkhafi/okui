@@ -8,8 +8,8 @@ const plans = [
   { value: "team", title: "Team", text: "For a group." },
 ];
 
-// The Field is the card. The label stretches over it, so the whole card is the target, and the
-// card takes its border from the radio inside it through `has-data-checked`.
+// The Field is the card. The label stretches over it, so the whole card is the target. The dot says
+// which one is chosen, and `has-data-checked` puts that card one step of the fill deeper.
 export default function RadioCardsExample() {
   const outcome = useOutcome(); // @outcome
   return (
@@ -23,7 +23,7 @@ export default function RadioCardsExample() {
         <Field
           key={plan.value}
           orientation="horizontal"
-          className="relative rounded-xl border border-border p-4 has-data-checked:border-primary has-data-checked:bg-primary/5 has-data-checked:ring-1 has-data-checked:ring-primary"
+          className="relative rounded-(--ok-radius-surface) bg-(--ok-fill-1) p-4 ok-edge-contrast ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-data-checked:bg-(--ok-fill-2)"
         >
           <RadioItem value={plan.value} />
           <FieldContent className="gap-0">

@@ -315,6 +315,7 @@ type ChartCalloutProps = {
   labelColor?: string;
   /** It is 11 by default. */
   fontSize?: number;
+  /** The monospaced face in a page read from left to right, and the font of the page in one read from right to left: a monospaced face has no Arabic letters. */
   fontFamily?: string;
   strokeDasharray?: string;
   className?: string;
@@ -341,7 +342,7 @@ function ChartCallout({
   color = "var(--foreground)",
   labelColor,
   fontSize = 11,
-  fontFamily = "var(--font-mono, ui-monospace, monospace)",
+  fontFamily,
   strokeDasharray,
   className,
 }: ChartCalloutProps) {
@@ -443,7 +444,9 @@ function ChartCallout({
             direction={rtl ? "rtl" : "ltr"}
             fill={labelColor ?? color}
             fontSize={fontSize}
-            fontFamily={fontFamily}
+            fontFamily={
+              fontFamily ?? (rtl ? undefined : "var(--font-mono, ui-monospace, monospace)")
+            }
           >
             {label}
           </text>
