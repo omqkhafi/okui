@@ -200,12 +200,23 @@ function Segments<S extends DateInputSegmentData>({
   Segment,
 }: {
   segments: S[];
-  Segment: React.ComponentType<{ segment: S; className?: string }>;
+  Segment: React.ComponentType<{
+    segment: S;
+    className?: string;
+    suppressHydrationWarning?: boolean;
+  }>;
 }) {
   return (
     <span dir="ltr" className="flex items-center">
       {segments.map((segment) => (
-        <Segment key={segment.key} segment={segment} className={DATE_SEGMENT} />
+        // The separators of a locale come from the runtime's Intl data, and a server and a browser
+        // can hold different data, so the text may differ at hydration.
+        <Segment
+          key={segment.key}
+          segment={segment}
+          className={DATE_SEGMENT}
+          suppressHydrationWarning
+        />
       ))}
     </span>
   );

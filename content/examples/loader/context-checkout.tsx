@@ -52,28 +52,32 @@ export default function LoaderContextCheckoutExample() {
             Apply
           </Button>
         </div>
-        <dl className="flex flex-col gap-2 text-sm" aria-busy={applying}>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Subtotal</dt>
-            <dd className="tabular-nums">SAR 284.00</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Shipping</dt>
-            <dd className="tabular-nums">SAR 15.00</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Discount</dt>
-            <dd className="flex items-center gap-2 tabular-nums">
-              {applying ? <Loader size="sm" delay={200} label="Applying the code" /> : null}
-              {applied ? "-SAR 28.40" : "None"}
-            </dd>
-          </div>
+        <div className="flex flex-col gap-2 text-sm" aria-busy={applying}>
+          <dl className="flex flex-col gap-2">
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Subtotal</dt>
+              <dd className="tabular-nums">SAR 284.00</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Shipping</dt>
+              <dd className="tabular-nums">SAR 15.00</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Discount</dt>
+              <dd className="flex items-center gap-2 tabular-nums">
+                {applying ? <Loader size="sm" delay={200} label="Applying the code" /> : null}
+                {applied ? "-SAR 28.40" : "None"}
+              </dd>
+            </div>
+          </dl>
           <Separator />
-          <div className="flex justify-between font-medium">
-            <dt>Total</dt>
-            <dd className="tabular-nums">{applied ? "SAR 270.60" : "SAR 299.00"}</dd>
-          </div>
-        </dl>
+          <dl>
+            <div className="flex justify-between font-medium">
+              <dt>Total</dt>
+              <dd className="tabular-nums">{applied ? "SAR 270.60" : "SAR 299.00"}</dd>
+            </div>
+          </dl>
+        </div>
       </CardContent>
       <CardFooter>
         <Button

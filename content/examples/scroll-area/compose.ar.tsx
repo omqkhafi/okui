@@ -32,7 +32,7 @@ export default function ScrollAreaComposeExample() {
         <ScrollAreaContent className="flex flex-col gap-6 p-5">
           {sections.map((section) => (
             <section key={section}>
-              <h4 className="mb-1 text-sm font-medium">{section}</h4>
+              <p className="mb-1 text-sm font-medium">{section}</p>
               <p className="text-sm text-muted-foreground">
                 تحتفظ منطقة التمرير بالتمرير الأصلي وترسم أشرطة تتبع السمة. تعمل العجلة واللمس ولوحة
                 المفاتيح والبحث في الصفحة كما تعمل في المتصفح.

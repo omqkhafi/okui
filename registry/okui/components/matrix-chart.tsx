@@ -138,7 +138,7 @@ function MatrixChart({
   // The color of a figure written in the sign's own tone, for the totals and the label.
   const ink = (value: number) =>
     scale === "diverging" && value !== 0
-      ? heatColor(1, value < 0 ? negativeTone : tone, 1.35)
+      ? heatColor(1, value < 0 ? negativeTone : tone, 1.6)
       : undefined;
   const shapeClass = MATRIX_SHAPE[shape];
   const messages = useMessages();
@@ -259,8 +259,10 @@ function MatrixChart({
     }
   }
 
+  // Only the pointer or the focus dims the rest, and only while it is there. A chosen cell keeps its
+  // mark without fading the others: their values have to stay readable.
   const dimmed = (row: string, column: number) =>
-    focus ? focus.row !== row && focus.column !== column : false;
+    hover ? hover.row !== row && hover.column !== column : false;
 
   function enter(cell: MatrixChartCell, element: HTMLElement) {
     setHover(cell);
@@ -327,7 +329,7 @@ function MatrixChart({
                 scope="col"
                 className="w-16 pb-1.5 text-center text-xs font-normal text-muted-foreground"
               >
-                {totalLabel}
+                {totalLabel ?? <span className="sr-only">{messages.chartTotal}</span>}
               </th>
             ) : null}
           </tr>
@@ -434,7 +436,7 @@ function MatrixChart({
               {hasTotal ? (
                 <td className="p-0">
                   <span
-                    data-dim={focus && focus.row !== row.id ? "" : undefined}
+                    data-dim={hover && hover.row !== row.id ? "" : undefined}
                     style={row.total == null ? undefined : { color: ink(row.total) }}
                     className={cn(
                       "flex h-(--ok-row-md) items-center justify-center text-xs font-medium tabular-nums",

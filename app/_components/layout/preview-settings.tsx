@@ -62,7 +62,7 @@ export function PreviewSettingsMenu({
           if (event.target === dialog.current) dialog.current?.close();
         }}
       >
-        <header className="cp-head">
+        <div className="cp-head">
           <div className="cp-title">
             <p className="settings-title">{m.previewControls}</p>
             <p className="settings-note" title={m.previewControlsNote}>
@@ -78,7 +78,7 @@ export function PreviewSettingsMenu({
           >
             <Icon icon={CloseIcon} />
           </button>
-        </header>
+        </div>
         {opened ? (
           <Suspense fallback={null}>
             <Panel locale={locale} actions={actions} />

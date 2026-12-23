@@ -952,6 +952,10 @@ function FileDropzone({
       ? m.replaceFile
       : m.chooseFile;
 
+  // A name given to the zone is added to what the trigger shows, not put in its place: the trigger
+  // can still be asked for by its visible words.
+  const spokenName = ariaLabel ? <span className="sr-only">, {ariaLabel}</span> : null;
+
   const zone = compact ? (
     <FileInputDropzone
       pasteTarget={paste === "document" ? "document" : undefined}
@@ -974,12 +978,12 @@ function FileDropzone({
                 />
               }
               data-dz-trigger=""
-              aria-label={ariaLabel}
               aria-describedby={describedIds}
               aria-invalid={invalid ? true : undefined}
             >
               <SourceIcon source={idleIcon} size={16} data-icon="inline-start" />
               {compactLabel}
+              {spokenName}
             </FileInputTrigger>
             {inlineSingle && !words ? (
               rows(true)
@@ -1012,7 +1016,6 @@ function FileDropzone({
             <FileInputTrigger
               className={cn(TRIGGER_FULL, fullSize.gap)}
               data-dz-trigger=""
-              aria-label={ariaLabel}
               aria-describedby={describedIds}
               aria-invalid={invalid ? true : undefined}
             >
@@ -1039,6 +1042,7 @@ function FileDropzone({
               >
                 {title}
               </span>
+              {spokenName}
             </FileInputTrigger>
             {hint ? (
               <p id={hintId} className={cn("m-0 text-muted-foreground", fullSize.hint)}>

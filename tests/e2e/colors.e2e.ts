@@ -153,13 +153,12 @@ test.describe("the Colors page", () => {
     await open(page, "/en/colors");
     const sky = page.locator("#sky");
     const badge = (n: number) => sky.locator(".colors-readout .colors-badge").nth(n);
-    const background = (n: number) =>
-      badge(n).evaluate((el) => getComputedStyle(el).backgroundColor);
+    const ink = (n: number) => badge(n).evaluate((el) => getComputedStyle(el).color);
     // sky-50 is light: it fails on white and passes on black (AAA). sky-500 is mid: both are lower.
     await swatch(page, "sky-50").hover();
     await expect(badge(0)).toContainText("Fail");
     await expect(badge(1)).toContainText("AAA");
-    const [fail, pass] = [await background(0), await background(1)];
+    const [fail, pass] = [await ink(0), await ink(1)];
     expect(fail).not.toBe(pass);
     // Each badge carries a mark as well as a color, and the hint says what the levels mean.
     await expect(badge(0).locator("svg")).toHaveCount(1);

@@ -6,20 +6,83 @@ import { getPages } from "../../app/_lib/content";
 import { LOCALES, localePath } from "../../app/_lib/locale";
 import { open, openSettings } from "./helpers";
 
-const violations = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations;
+// Two findings are not faults, and only those nodes are left out of their rule:
+// - `landmark-unique` inside an example: a component's page shows the component many times, each
+//   with its default name. The rule still holds for the site around the examples.
+// - `label-content-name-mismatch` on an open tree branch: a `treeitem` is named by its own label and
+//   holds the group of its children, so the text inside it is never all in its name (ARIA tree view).
+const EXPECTED: Record<string, string> = {
+  "landmark-unique": "[data-testid=preview] *, [data-testid=preview]",
+  "label-content-name-mismatch": '[role=treeitem][aria-expanded="true"]',
+};
+
+type Rules = { only?: readonly string[]; except?: readonly string[] };
+
+// A page with some 80,000 elements (40 live heatmaps) is judged in two halves, each in a test of its
+// own, so that each fits the time a test has. Between them every rule runs.
+const LARGE_PAGES = ["/docs/components/heatmap-chart"];
+const SLOW_RULES = ["color-contrast", "avoid-inline-spacing", "region"];
+const PARTS: readonly { name: string; rules: Rules }[] = [
+  { name: ", text rules", rules: { only: SLOW_RULES } },
+  { name: ", other rules", rules: { except: SLOW_RULES } },
+];
+
+async function violations(page: Page, rules: Rules = {}) {
+  // Entrance animations fade text in; the page is judged once they have ended.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      // A scroll-driven animation has no end to wait for, and neither has a loop.
+      .every(
+        (a) =>
+          a.playState !== "running" ||
+          a.timeline !== document.timeline ||
+          a.effect?.getTiming().iterations === Infinity,
+      ),
+  );
+  // Legacy mode runs axe in the page itself. The default also passes every result through a second
+  // page, which doubles the time on the large chart pages and only adds cross-origin frames, and
+  // the site has none.
+  const builder = new AxeBuilder({ page }).setLegacyMode(true);
+  if (rules.only) builder.withRules([...rules.only]);
+  if (rules.except) builder.disableRules([...rules.except]);
+  const found = (await builder.analyze()).violations;
+  const kept = [];
+  for (const violation of found) {
+    const except = EXPECTED[violation.id];
+    if (!except) {
+      kept.push(violation);
+      continue;
+    }
+    const nodes = [];
+    for (const node of violation.nodes) {
+      const selector = node.target.join(" ");
+      const expected = await page.evaluate(
+        ([at, match]) => !!document.querySelector(at!)?.matches(match!),
+        [selector, except],
+      );
+      if (!expected) nodes.push(node);
+    }
+    if (nodes.length > 0) kept.push({ ...violation, nodes });
+  }
+  return kept;
+}
 
 // Every content page, in both languages and both themes, has no axe violations.
 for (const locale of LOCALES) {
   for (const page of getPages(locale)) {
+    const parts = LARGE_PAGES.includes(page.path) ? PARTS : [{ name: "", rules: {} }];
     for (const theme of ["light", "dark"] as const) {
       const url = localePath(locale, page.path);
-      test(`axe: ${url} (${theme})`, async ({ page: browser }) => {
-        await browser.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
-        await open(browser, url);
-        await expect(browser.locator("html")).toHaveClass(theme === "dark" ? /dark/ : /^$/);
-        await expect(browser.locator("h1")).toHaveCount(1);
-        expect(await violations(browser)).toEqual([]);
-      });
+      for (const part of parts) {
+        test(`axe: ${url} (${theme}${part.name})`, async ({ page: browser }) => {
+          await browser.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
+          await open(browser, url);
+          await expect(browser.locator("html")).toHaveClass(theme === "dark" ? /dark/ : /^$/);
+          await expect(browser.locator("h1")).toHaveCount(1);
+          expect(await violations(browser, part.rules)).toEqual([]);
+        });
+      }
     }
   }
 }
@@ -61,12 +124,15 @@ for (const locale of LOCALES) {
     page,
   }) => {
     await open(page, `/${locale}/docs/components/icon`);
-    const preview = page.getByTestId("preview");
+    // The page has several examples: every one of them wears the setting.
+    const previews = page.getByTestId("preview");
+    await expect(previews).not.toHaveCount(0);
     const sheet = await openSettings(page, t.settings);
     await sheet.getByRole("radio", { name: t.rtl, exact: true }).check();
     await sheet.getByRole("radio", { name: t.dark, exact: true }).check();
-    await expect(preview).toHaveAttribute("dir", "rtl");
-    await expect(preview).toHaveClass(/dark/);
+    await expect(previews.and(page.locator('[dir="rtl"].dark'))).toHaveCount(
+      await previews.count(),
+    );
     // The open sheet and the page behind it are both clean.
     expect(await violations(page)).toEqual([]);
     await page.keyboard.press("Escape");

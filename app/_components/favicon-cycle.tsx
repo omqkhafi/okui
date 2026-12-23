@@ -42,18 +42,15 @@ export function FaviconCycle({ intervalMs = 1500 }: { intervalMs?: number }) {
   useEffect(() => {
     let i = 0;
     let cancelled = false;
-    let objectUrl: string | null = null;
     const timers: number[] = [];
 
     const later = (fn: () => void, ms: number) => {
       timers.push(window.setTimeout(fn, ms));
     };
 
-    const paint = (svg: string) => {
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-      setFaviconHref(objectUrl);
-    };
+    // A data address, not a blob one: the browser fetches the icon in its own time, and a blob
+    // revoked by the next frame fails that fetch with a console error on every page.
+    const paint = (svg: string) => setFaviconHref(`data:image/svg+xml,${encodeURIComponent(svg)}`);
 
     const holdMs = Math.max(intervalMs - FAVICON_FADE_MS, 200);
 
@@ -86,7 +83,6 @@ export function FaviconCycle({ intervalMs = 1500 }: { intervalMs?: number }) {
     return () => {
       cancelled = true;
       for (const id of timers) window.clearTimeout(id);
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [intervalMs]);
 

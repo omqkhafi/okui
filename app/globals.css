@@ -5213,6 +5213,13 @@
     grid-template-columns: minmax(0, 1fr);
     min-block-size: calc(100dvh - var(--header-h));
   }
+  /* The words of the page, below the tool: a reading column. */
+  .create-words {
+    box-sizing: border-box;
+    inline-size: min(100%, 48rem);
+    margin-inline: auto;
+    padding: 3rem 1rem;
+  }
   /* The Customize bar is the docked bar of the Colors page (.docked-bar, shared), with the choices
      of the look in one row. Below the bar's breakpoint it is replaced by the sheet the Customize
      button opens, which is the same surface drawn upright. */

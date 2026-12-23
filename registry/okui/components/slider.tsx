@@ -417,6 +417,7 @@ function Slider<Value extends number | number[] = number | number[]>({
       <FormatContext.Provider value={formatting}>
         <SliderPrimitive
           ref={look.rootRef}
+          aria-disabled={disabled || undefined}
           data-size={size}
           data-variant={mode === "default" ? undefined : mode}
           className={cn(ROOT, mode === "default" ? SIZE[size] : LOOK[mode].root[size], className)}

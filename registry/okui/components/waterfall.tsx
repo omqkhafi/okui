@@ -380,6 +380,8 @@ function Waterfall({
                 </WaterfallColumnHeader>
               ))}
               <WaterfallColumnHeader aria-label={timelineLabel ?? text.waterfallTimeline}>
+                {/* The axis is not read and a header needs text of its own. */}
+                <span className="sr-only">{timelineLabel ?? text.waterfallTimeline}</span>
                 <WaterfallAxis maxTicks={maxTicks ?? 5} />
                 {(marks ?? []).map((mark) => (
                   <WaterfallMark key={mark.time} time={mark.time}>

@@ -41,8 +41,8 @@ test.describe("the Create page", () => {
     const header = page.getByRole("banner");
     await expect(header.getByRole("navigation", { name: "Main" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Documentation" })).toHaveCount(0);
-    // There is no sidebar: the page has no complementary region.
-    await expect(page.getByRole("complementary")).toHaveCount(0);
+    // There is no sidebar. The sample screen in the frame draws its own asides; the page has none.
+    await expect(page.locator("aside:not([data-testid=create-canvas] aside)")).toHaveCount(0);
     const [dock, top, box] = await Promise.all([
       controls(page).boundingBox(),
       bar(page).boundingBox(),
@@ -57,7 +57,7 @@ test.describe("the Create page", () => {
     await expect(
       canvas(page).getByRole("heading", { name: "Audit RTL contrast tokens" }),
     ).toBeVisible();
-    await expect(canvas(page).getByRole("table", { name: "Orders" })).toBeVisible();
+    await expect(canvas(page).getByRole("meter", { name: "Execution plan" })).toBeVisible();
   });
 
   test("the bars use the library's small controls, and the Customize bar is one row on a wide window", async ({
@@ -116,11 +116,11 @@ test.describe("the Create page", () => {
       "Variant",
       "Shape",
       "Radius",
-      "Focus ring",
+      "Focus halo",
       "Base color",
       "Accent color",
     ]);
-    // The colors are comboboxes with the chosen name, and the radius shows all four of its steps.
+    // The colors are comboboxes with the chosen name, and the radius shows all five of its steps.
     await expect(dock.getByRole("combobox", { name: "Base color" })).toHaveValue("Neutral");
     const accentField = dock.getByRole("combobox", { name: "Accent color" });
     // The no-accent choice is one word in the field; its long form is the hover hint and the description.
@@ -139,7 +139,7 @@ test.describe("the Create page", () => {
       expect(await accentField.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     }
     const radius = dock.getByRole("radiogroup", { name: "Radius" });
-    await expect(radius.getByRole("radio")).toHaveCount(4);
+    await expect(radius.getByRole("radio")).toHaveCount(5);
     expect(await radius.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     for (const field of [
       dock.getByRole("combobox", { name: "Base color" }),
@@ -395,17 +395,17 @@ test.describe("the Create page", () => {
     );
   });
 
-  test("each choice is the right control: segmented for variant, shape, radius and ring, comboboxes for the colors", async ({
+  test("each choice is the right control: segmented for variant, shape, radius and halo, comboboxes for the colors", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/en/create");
     const panel = controls(page);
     for (const [name, count] of [
-      ["Variant", 3],
-      ["Shape", 3],
-      ["Radius", 4],
-      ["Focus ring", 2],
+      ["Variant", 2],
+      ["Shape", 2],
+      ["Radius", 5],
+      ["Focus halo", 2],
     ] as const) {
       await expect(panel.getByRole("radiogroup", { name }).getByRole("radio")).toHaveCount(count);
     }
@@ -465,7 +465,7 @@ test.describe("the Create page", () => {
     await expect
       .poll(() =>
         canvas(page)
-          .getByRole("button", { name: "Export" })
+          .getByRole("button", { name: "Apply patch" })
           .evaluate((el) => getComputedStyle(el).backgroundColor),
       )
       .toMatch(/^(oklch|rgb|color)/);
@@ -582,7 +582,7 @@ test.describe("the Create page", () => {
     // The sheet in the header changes the site, and not the frame or the page's own look.
     const preset = await code(page).textContent();
     const frameAccent = await canvas(page)
-      .getByRole("button", { name: "Export" })
+      .getByRole("button", { name: "Apply patch" })
       .evaluate((el) => getComputedStyle(el).backgroundColor);
     const sheet = await openSettings(page);
     await sheet.getByRole("radio", { name: "Sharp", exact: true }).check();
@@ -596,7 +596,7 @@ test.describe("the Create page", () => {
     // The frame's accent is its own, so it is the same after the site chose Teal.
     const accent = () =>
       canvas(page)
-        .getByRole("button", { name: "Export" })
+        .getByRole("button", { name: "Apply patch" })
         .evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(await accent()).toBe(frameAccent);
     await page.keyboard.press("Escape");

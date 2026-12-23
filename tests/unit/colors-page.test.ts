@@ -30,6 +30,10 @@ import {
 import { siteRoutes } from "../../app/_lib/routes";
 import { buildSearchIndex } from "../../app/_lib/search-index";
 
+// Getting one page parses every page of its language (some 2.5 MB of MDX each). The content is read
+// here, once for the file, so that cost is not charged to whichever test asks first.
+for (const locale of ["en", "ar"] as const) getPages(locale);
+
 describe("the value of a color in each format", () => {
   test("every format, for every step of every palette, is a non-empty string of its own shape", () => {
     const shapes: Record<(typeof COLOR_FORMATS)[number], RegExp> = {

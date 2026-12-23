@@ -62,6 +62,24 @@ describe("e2e groups in scripts/ci/groups.ts", () => {
     expect(missing.map((spec) => `${specFile(spec)} does not exist`)).toEqual([]);
   });
 
+  test("a sharded group is one job per shard, all of them, with unique ids and labels", () => {
+    type Entry = { id: string; label: string; files: string; shard: string };
+    const jobs = JSON.parse(outputs(planEverything("test")).e2e!).include as Entry[];
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(jobs.length);
+    expect(new Set(jobs.map((job) => job.label)).size).toBe(jobs.length);
+    for (const group of E2E_GROUPS) {
+      const shards = group.shards ?? 1;
+      expect(Number.isInteger(shards) && shards >= 1, group.id).toBe(true);
+      const files = group.specs.map(specFile).join(" ");
+      expect(jobs.filter((job) => job.files === files).map((job) => job.shard)).toEqual(
+        shards === 1
+          ? [""]
+          : Array.from({ length: shards }, (_, i) => `--shard=${i + 1}/${shards}`),
+      );
+    }
+    expect(workflowText).toContain("test:e2e ${{ matrix.files }} ${{ matrix.shard }} ");
+  });
+
   test("the dev server is on exactly in the groups that hold a spec using its port", async () => {
     const problems: string[] = [];
     for (const group of E2E_GROUPS) {

@@ -26,7 +26,7 @@ export default function ScrollAreaEdgesExample() {
             <div className="flex flex-col gap-4 p-4">
               {notes.map((note) => (
                 <article key={note.version}>
-                  <h4 className="text-sm font-medium">{note.version}</h4>
+                  <p className="text-sm font-medium">{note.version}</p>
                   <p className="text-sm text-muted-foreground">{note.text}</p>
                 </article>
               ))}

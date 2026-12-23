@@ -112,19 +112,21 @@ function Citation({
               variant="secondary"
               size="xs"
               agentConfirm={false}
-              aria-label={`${messages.citation.heading(unique.length)}: ${names.join(", ")}`}
               className="h-(--ok-badge-md) max-w-40 gap-1 px-1.5 align-baseline text-xs font-normal"
             />
           }
         >
-          <span aria-hidden className="min-w-0 truncate" dir="auto">
+          <span className="min-w-0 truncate" dir="auto">
             {label ?? first}
           </span>
           {label === undefined && extra > 0 ? (
-            <span aria-hidden className="shrink-0 tabular-nums text-muted-foreground">
+            <span className="shrink-0 tabular-nums text-muted-foreground">
               {messages.citation.more(extra)}
             </span>
           ) : null}
+          <span className="sr-only">
+            , {messages.citation.heading(unique.length)}: {names.join(", ")}
+          </span>
         </PopoverTrigger>
         {/* A Citation sits inside a paragraph, and a popup renders in place, so everything in the card
             is a phrasing element made to look like a block: a div or a heading would break the paragraph. */}

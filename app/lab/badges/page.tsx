@@ -59,7 +59,7 @@ export default function Page() {
             شارة
           </Badge>
           <Badge variant="secondary" size="lg" data-testid="size-lg-ar" lang="ar">
-            شارة كبيرة
+            شارة
           </Badge>
           <Badge variant="secondary" data-testid="caps-default" lang="en">
             HEH

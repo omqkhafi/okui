@@ -1228,6 +1228,8 @@ export type Messages = {
   chartRoleDescription: string;
   /** The caption of the hidden table that holds a chart's data. */
   chartDataTableCaption: string;
+  /** The name of a column of totals that has no heading of its own. */
+  chartTotal: string;
   /** The one line that sums up a chart for a screen reader: what it is, how much it holds and the span it covers. */
   chartSummary: (name: string, series: number, points: number, from: string, to: string) => string;
   /** How to move through a chart with the keyboard. */
@@ -2458,6 +2460,7 @@ export const en: Messages = {
   chartMoreNotes: (count) => `+${count} more`,
   chartRoleDescription: "chart",
   chartDataTableCaption: "The data of this chart",
+  chartTotal: "Total",
   chartSummary: (name, series, points, from, to) =>
     `${name}: ${enCount.format(series)} series, ${enCount.format(points)} ${points === 1 ? "point" : "points"}, from ${from} to ${to}.`,
   chartKeyboardHint:
@@ -3570,6 +3573,7 @@ export const ar: Messages = {
   chartMoreNotes: (count) => `+${count} أخرى`,
   chartRoleDescription: "رسم بياني",
   chartDataTableCaption: "بيانات هذا الرسم البياني",
+  chartTotal: "المجموع",
   chartSummary: (name, series, points, from, to) =>
     `${name}: ${arSeries(series)}، ${arPoints(points)}، من ${from} إلى ${to}.`,
   chartKeyboardHint:

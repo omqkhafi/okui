@@ -146,14 +146,20 @@ for (const locale of ["en", "ar"] as const) {
         if (description)
           description.textContent = `${"Spring campaign, three channels. ".repeat(6)}`;
       });
-      const arrow = end.locator("svg");
-      const word = await rect(end);
-      const mark = await rect(arrow);
+      // The tooltip is still moving to its new size, so every rect is read in the same frame.
+      const { word, mark, card } = await end.evaluate((node) => ({
+        word: node.getBoundingClientRect().toJSON() as DOMRect,
+        mark: node.querySelector("svg")!.getBoundingClientRect().toJSON() as DOMRect,
+        card: node
+          .closest("[data-slot=chart-tooltip]")!
+          .querySelector(":scope > span")!
+          .getBoundingClientRect()
+          .toJSON() as DOMRect,
+      }));
       expect(mark.top).toBeGreaterThanOrEqual(word.top - 1);
       expect(mark.bottom).toBeLessThanOrEqual(word.bottom + 1);
       expect(word.height).toBeLessThan(24);
-      const card = page.locator("[data-slot=chart-tooltip] > span").first();
-      expect((await rect(card)).right).toBeGreaterThanOrEqual(word.right - 0.5);
+      expect(card.right).toBeGreaterThanOrEqual(word.right - 0.5);
     });
 
     test("the legend items are toggles, and turning one off takes its area and column away", async ({

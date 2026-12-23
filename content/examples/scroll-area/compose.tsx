@@ -25,7 +25,7 @@ export default function ScrollAreaComposeExample() {
         <ScrollAreaContent className="flex flex-col gap-6 p-5">
           {sections.map((section) => (
             <section key={section}>
-              <h4 className="mb-1 text-sm font-medium">{section}</h4>
+              <p className="mb-1 text-sm font-medium">{section}</p>
               <p className="text-sm text-muted-foreground">
                 A scroll area keeps native scrolling and draws scrollbars that follow the theme. The
                 wheel, touch, the keyboard and find in page all work as they do in the browser.

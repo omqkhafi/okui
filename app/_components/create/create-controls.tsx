@@ -806,7 +806,7 @@ export function CreatePanel({
 
   return (
     <>
-      <header className="cp-head">
+      <div className="cp-head">
         <div className="cp-title">
           <p className="settings-title">{c.controls}</p>
           <p className="settings-note">{c.controlsNote}</p>
@@ -824,7 +824,7 @@ export function CreatePanel({
             <Icon icon={CloseIcon} />
           </Button>
         ) : null}
-      </header>
+      </div>
 
       <div className="cp-scroll">
         <div className="cp-body">

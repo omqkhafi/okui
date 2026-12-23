@@ -39,7 +39,11 @@ export default function CommandVirtualizedExample() {
       <div
         ref={scroller}
         onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
-        className="overflow-y-auto overscroll-contain"
+        className="ok-focus-ring overflow-y-auto overscroll-contain"
+        // The part that scrolls can be reached by keyboard.
+        tabIndex={0}
+        role="group"
+        aria-label="نتائج الأوامر"
         style={{ height: HEIGHT }}
       >
         <CommandList className="max-h-none overflow-visible">

@@ -241,9 +241,8 @@ function CalendarBody({
                   value={cell.date}
                   className={cn(DAY(glide), day)}
                   suppressHydrationWarning
-                >
-                  {renderDay}
-                </CalendarDay>
+                  {...(renderDay ? { render: namedByContent(renderDay) } : null)}
+                />
               )}
             </CalendarWeeks>
           </CalendarGrid>
@@ -252,6 +251,17 @@ function CalendarBody({
     </div>
   );
 }
+
+// A day with content of its own is named by what it shows, then by its date: a label of the date
+// alone would leave that content unread, and speech input could not pick the day by it.
+const namedByContent =
+  (renderDay: (state: CalendarDayState) => React.ReactNode) =>
+  ({ "aria-label": date, ...props }: React.ComponentProps<"td">, state: CalendarDayState) => (
+    <td {...props}>
+      {renderDay(state)}
+      <span className="sr-only"> {date}</span>
+    </td>
+  );
 
 // The card the calendar sits on: a raised surface, set off by `shadow-md` and no edge (high contrast
 // mode draws one), as round as a surface, with room around the header and the days.

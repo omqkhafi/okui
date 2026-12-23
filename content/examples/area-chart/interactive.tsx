@@ -36,7 +36,7 @@ export default function AreaChartInteractiveExample() {
           onValueChange={(value) => setCurve(value as CurveChoice)}
           aria-label="Curve"
         >
-          <SelectTrigger />
+          <SelectTrigger aria-label="Curve" />
           <SelectContent>
             {CURVES.map((name) => (
               <SelectItem key={name} value={name}>

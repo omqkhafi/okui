@@ -17,7 +17,7 @@ export default function AccordionOverviewExample() {
       className="w-full max-w-md"
     >
       <AccordionItem value="shipping">
-        <AccordionHeader>
+        <AccordionHeader as="h2">
           <AccordionTrigger>ما خيارات الشحن لديكم؟</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>
@@ -26,7 +26,7 @@ export default function AccordionOverviewExample() {
         </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="returns">
-        <AccordionHeader>
+        <AccordionHeader as="h2">
           <AccordionTrigger>ما سياسة الإرجاع؟</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>
@@ -35,7 +35,7 @@ export default function AccordionOverviewExample() {
         </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="support">
-        <AccordionHeader>
+        <AccordionHeader as="h2">
           <AccordionTrigger>كيف أتواصل مع الدعم؟</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>راسلنا بالبريد أو المحادثة. نرد خلال 24 ساعة في أيام العمل.</AccordionPanel>

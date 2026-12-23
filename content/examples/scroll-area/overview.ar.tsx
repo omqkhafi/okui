@@ -8,7 +8,7 @@ export default function ScrollAreaOverviewExample() {
   return (
     <ScrollArea label="الوسوم" surface className="h-72 w-56 max-w-full">
       <div className="p-4">
-        <h4 className="mb-3 text-sm font-medium">الوسوم</h4>
+        <p className="mb-3 text-sm font-medium">الوسوم</p>
         {tags.map((tag) => (
           <div key={tag} className="py-2 text-sm">
             {tag}

@@ -3,7 +3,7 @@ import { Resizable, ResizableHandle, ResizablePanel } from "@/components/okui/re
 function Pane({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="flex h-full flex-col gap-1 p-4">
-      <h3 className="m-0 text-sm font-semibold">{title}</h3>
+      <h2 className="m-0 text-sm font-semibold">{title}</h2>
       {hint ? <p className="m-0 text-muted-foreground">{hint}</p> : null}
     </div>
   );

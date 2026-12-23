@@ -259,13 +259,16 @@ export function SearchDialog({
           <Kbd keys="Enter" size="sm" variant="soft" decorative />
           {m.searchKeyOpen}
         </span>
-        <DialogClose
-          aria-label={m.closeSearch}
-          className="ok-focus-ring -mx-1 inline-flex items-center gap-1.5 rounded-(--ok-radius-control-xs) px-1 py-0.5 text-xs text-muted-foreground hover:text-foreground"
-        >
+        <span className="inline-flex items-center gap-1.5">
+          {/* The key is a hint beside the button: inside it, its text would not be in the name. */}
           <Kbd keys="Escape" size="sm" variant="soft" decorative />
-          <span aria-hidden="true">{m.searchKeyClose}</span>
-        </DialogClose>
+          <DialogClose
+            aria-label={m.closeSearch}
+            className="ok-focus-ring -mx-1 rounded-(--ok-radius-control-xs) px-1 py-0.5 text-xs text-muted-foreground hover:text-foreground"
+          >
+            {m.searchKeyClose}
+          </DialogClose>
+        </span>
         <span aria-hidden="true" className="ms-auto hidden items-center gap-1.5 sm:inline-flex">
           <Kbd keys={SEARCH_SHORTCUT} size="sm" variant="soft" decorative />
           {m.searchKeyToggle}

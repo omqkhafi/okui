@@ -50,7 +50,6 @@ function SoundCard({ name, locale }: { name: SoundName; locale: Locale }) {
       <button
         type="button"
         onClick={press}
-        aria-label={t.play(title)}
         className="ok-focus-ring ok-press ok-hover flex min-w-0 flex-1 flex-col gap-1 rounded-s-(--ok-radius-control) p-3 text-start"
       >
         <span className="flex items-baseline justify-between gap-2">
@@ -66,6 +65,7 @@ function SoundCard({ name, locale }: { name: SoundName; locale: Locale }) {
           dir="ltr"
           className="mt-1 truncate text-start text-xs text-muted-foreground"
         >{`sounds.${name}`}</code>
+        <span className="sr-only">. {t.play(title)}</span>
       </button>
       <CopyButton
         text={`sounds.${name}.play();`}

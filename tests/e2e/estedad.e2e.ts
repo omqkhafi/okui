@@ -1,30 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, test } from "@playwright/test";
 
-import { inkOffset, open } from "./helpers";
+import { open } from "./helpers";
 
-// The words of a control sit in the middle of its box, in the font of the site, in Latin and in
-// Arabic. The last row has marks above and below the letters, which pull the ink away from the middle.
-const ROWS = [
-  { index: 0, limit: 1.25 },
-  { index: 1, limit: 1.25 },
-  { index: 2, limit: 1.25 },
-  { index: 3, limit: 1.5 },
-] as const;
-const CONTROLS = [
-  "button-sm",
-  "button-default",
-  "button-lg",
-  "button-outline",
-  "input",
-  "toggle",
-  "badge",
-  "badge-lg",
-] as const;
+// Estedad is two families of the same files: the language of the element picks "Estedad AR" for
+// Arabic script and "Estedad" for the rest. Where the words sit in a box is held, by their band, in
+// geometry.e2e.ts for every control size.
 
 test.describe("Estedad", () => {
-  test.use({ deviceScaleFactor: 4 });
-
   test("is the font of the page and of every control, and it loads in both scripts", async ({
     page,
   }) => {
@@ -35,9 +18,15 @@ test.describe("Estedad", () => {
     );
     // The Arabic file and the Latin one: each is fetched only when a character of it is drawn.
     expect(loaded.length).toBeGreaterThanOrEqual(2);
-    for (const id of ["button-default-0", "input-1", "toggle-1", "badge-1"]) {
+    for (const [id, first] of [
+      ["button-default-0", "Estedad"],
+      ["input-1", "Estedad AR"],
+      ["toggle-1", "Estedad AR"],
+      ["badge-1", "Estedad AR"],
+    ] as const) {
       const family = await page.getByTestId(id).evaluate((el) => getComputedStyle(el).fontFamily);
-      expect(family.startsWith("Estedad"), id).toBe(true);
+      // Firefox writes the family without its quotes.
+      expect(family.split(",")[0]!.replaceAll('"', ""), id).toBe(first);
     }
   });
 
@@ -47,18 +36,5 @@ test.describe("Estedad", () => {
       .locator('link[rel="preload"][as="font"]')
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
     expect(hrefs).toEqual(["/fonts/estedad-arabic.woff2", "/fonts/estedad-latin.woff2"]);
-  });
-
-  test("the words sit in the middle of buttons, inputs, toggles and badges", async ({ page }) => {
-    await open(page, "/lab/text");
-    await page.evaluate(() => document.fonts.ready);
-    for (const { index, limit } of ROWS) {
-      for (const control of CONTROLS) {
-        const id = `${control}-${index}`;
-        const offset = await inkOffset(page, page.getByTestId(id));
-        expect(Number.isFinite(offset), id).toBe(true);
-        expect(Math.abs(offset), id).toBeLessThanOrEqual(limit);
-      }
-    }
   });
 });

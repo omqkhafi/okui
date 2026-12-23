@@ -52,28 +52,32 @@ export default function LoaderContextCheckoutExample() {
             تطبيق
           </Button>
         </div>
-        <dl className="flex flex-col gap-2 text-sm" aria-busy={applying}>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">المجموع الفرعي</dt>
-            <dd className="tabular-nums">284.00 ر.س</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">الشحن</dt>
-            <dd className="tabular-nums">15.00 ر.س</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">الخصم</dt>
-            <dd className="flex items-center gap-2 tabular-nums">
-              {applying ? <Loader size="sm" delay={200} label="جارٍ تطبيق الرمز" /> : null}
-              {applied ? "-28.40 ر.س" : "لا يوجد"}
-            </dd>
-          </div>
+        <div className="flex flex-col gap-2 text-sm" aria-busy={applying}>
+          <dl className="flex flex-col gap-2">
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">المجموع الفرعي</dt>
+              <dd className="tabular-nums">284.00 ر.س</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">الشحن</dt>
+              <dd className="tabular-nums">15.00 ر.س</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">الخصم</dt>
+              <dd className="flex items-center gap-2 tabular-nums">
+                {applying ? <Loader size="sm" delay={200} label="جارٍ تطبيق الرمز" /> : null}
+                {applied ? "-28.40 ر.س" : "لا يوجد"}
+              </dd>
+            </div>
+          </dl>
           <Separator />
-          <div className="flex justify-between font-medium">
-            <dt>الإجمالي</dt>
-            <dd className="tabular-nums">{applied ? "270.60 ر.س" : "299.00 ر.س"}</dd>
-          </div>
-        </dl>
+          <dl>
+            <div className="flex justify-between font-medium">
+              <dt>الإجمالي</dt>
+              <dd className="tabular-nums">{applied ? "270.60 ر.س" : "299.00 ر.س"}</dd>
+            </div>
+          </dl>
+        </div>
       </CardContent>
       <CardFooter>
         <Button
