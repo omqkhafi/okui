@@ -15,6 +15,7 @@ type Job = {
   name?: string;
   if?: string;
   needs?: string | string[];
+  container?: { image?: string };
   outputs?: Record<string, string>;
   strategy?: { "fail-fast"?: boolean; matrix?: string };
 };
@@ -156,6 +157,15 @@ describe("the workflow in .github/workflows/ci.yml", () => {
       expect(jobs[job]?.strategy?.matrix).toBe(`\${{ fromJSON(needs.changes.outputs.${matrix}) }}`);
       expect(jobs[job]?.strategy?.["fail-fast"]).toBe(false);
     }
+  });
+
+  test("`e2e-group` runs in the Playwright image of the locked @playwright/test version", async () => {
+    const lock = await Bun.file(join(root, "bun.lock")).text();
+    const version = lock.match(/"@playwright\/test@([^"]+)"/)?.[1];
+    expect(version).toBeDefined();
+    expect(jobs["e2e-group"]?.container?.image).toStartWith(
+      `mcr.microsoft.com/playwright:v${version}-`,
+    );
   });
 
   test("`changes` exposes exactly what the planner prints", () => {
