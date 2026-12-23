@@ -73,6 +73,8 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
   - Everything: `.github/workflows/`, `scripts/ci/`, and every path no rule matches (`Dockerfile`, `.github/CODEOWNERS`, `tests/support/`, lint and format configs, a new top-level file or folder).
 - The gates `verify`, `e2e` and `hosts` keep their names and report on every run. `e2e` and `hosts` pass when every planned group passed or nothing was planned, and fail on a failed or cancelled group or when `changes` failed. Required checks are set in the repository rulesets, not here.
 
+The `e2e-group` jobs run inside the official Playwright image (`container:` in `ci.yml`, `mcr.microsoft.com/playwright:v<version>-resolute`), so no browser is downloaded and no system package installed. The tag's version is the `@playwright/test` of `bun.lock`: an upgrade changes both, and `tests/unit/ci-groups.test.ts` fails otherwise. In the image, the job runs as the runner's user (`--user 1001`) with `--ipc=host`; Bun comes from its npm package with `curl` and `tar` (no `unzip` there for `setup-bun`), at the version in `packageManager`; there is no `jq`, so the job summary is `scripts/ci/e2e-summary.ts`. The system fonts are the image's, not the runner's. `hosts` jobs install no browser and run on the runner.
+
 The groups are data in `scripts/ci/groups.ts`: labels, spec files, shards, hosts and the `dev` flag, read by the planner, the workflow (the matrices are `fromJSON` of the plan) and the tests. To add things:
 
 - A new `tests/e2e/*.e2e.ts`: add it to one group in `E2E_GROUPS`. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it.
