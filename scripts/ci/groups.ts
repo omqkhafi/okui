@@ -10,6 +10,8 @@ export type E2eGroup = {
   label: string;
   /** `on` starts the dev web server (port 3100); required exactly when a spec in the group uses that port. */
   dev: "on" | "off";
+  /** Run as this many jobs, each with Playwright `--shard=i/N`; absent means one job. */
+  shards?: number;
   /** Spec names: `button` is `tests/e2e/button.e2e.ts`. */
   specs: readonly string[];
 };
@@ -22,86 +24,96 @@ export type HostsGroup = {
 };
 
 /**
- * Every tests/e2e/*.e2e.ts is in exactly one group, or it never runs. Groups are balanced by summed test time
- * over both browsers, from run 48237729100 (seconds in the comments); no assertion compares one spec with
+ * Every tests/e2e/*.e2e.ts is in exactly one group, or it never runs. A group aims at no more than about five
+ * minutes of test time on 2 workers; one spec that is slower than that is sharded. The comments give summed
+ * test seconds over both browsers from a CI run (51359416647 unless named). "No CI time" means the spec has
+ * only been in a job that was cancelled at its limit (run 51274732296). No assertion compares one spec with
  * another, so any split is valid.
  */
 export const E2E_GROUPS: readonly E2eGroup[] = [
-  // a11y 266, field 96, separator 13, shape 8, estedad 6, tag-input 26, line-chart (not yet timed), area-chart (not yet timed), bar-chart (not yet timed), pie-chart (not yet timed), radar-chart (not yet timed), sankey-chart (not yet timed), create 17, icons, icons-page (not yet timed), aeo (request API only, no browser; not yet timed), table (not yet timed)
+  // a11y: no CI time for the 704 tests it has now. Shards 1 to 4 of 8 took 164, 212, 278 and 251 s wall on a
+  // 2 worker container (PR #100); shards 5 to 8 were not measured.
+  { id: "a11y", label: "a11y", dev: "off", shards: 8, specs: ["a11y"] },
+  // line-chart, area-chart, bar-chart: no CI time (70 tests)
   {
-    id: "a11y-field",
-    label: "a11y, field, aeo",
+    id: "xy-charts",
+    label: "line-chart, area-chart, bar-chart",
     dev: "off",
-    specs: [
-      "a11y",
-      "aeo",
-      "colors",
-      "create",
-      "field",
-      "separator",
-      "shape",
-      "estedad",
-      "icons",
-      "icons-page",
-      "tag-input",
-      "line-chart",
-      "area-chart",
-      "bar-chart",
-      "pie-chart",
-      "slider",
-      "radar-chart",
-      "sankey-chart",
-      "table",
-    ],
+    specs: ["line-chart", "area-chart", "bar-chart"],
   },
-  // radial-chart, ring-chart (not yet timed)
+  // pie-chart, radar-chart, sankey-chart: no CI time (63 tests)
   {
-    id: "polar-charts",
-    label: "radial-chart, ring-chart",
+    id: "pie-radar-sankey-charts",
+    label: "pie-chart, radar-chart, sankey-chart",
     dev: "off",
-    specs: ["radial-chart", "ring-chart"],
+    specs: ["pie-chart", "radar-chart", "sankey-chart"],
   },
-  { id: "funnel-chart", label: "funnel-chart", dev: "off", specs: ["funnel-chart"] },
-  // heatmap-chart (not yet timed)
+  // field 99, aeo 4 (when it had 255 tests; 1735 now), separator 13, shape 8, estedad 9 (run 48992751052),
+  // tag-input 26 (run 48237729100); slider, table: no CI time (12 tests each)
+  {
+    id: "field-aeo",
+    label: "field, aeo, table",
+    dev: "off",
+    specs: ["field", "aeo", "separator", "shape", "estedad", "tag-input", "slider", "table"],
+  },
+  // create 17 (run 48237729100, fewer tests then); colors, icons, icons-page: no CI time (40 tests)
+  {
+    id: "colors-create-icons",
+    label: "colors, create, icons",
+    dev: "off",
+    specs: ["colors", "create", "icons", "icons-page"],
+  },
+  // radial-chart 81, ring-chart 35, choropleth-chart 110
+  {
+    id: "polar-choropleth-charts",
+    label: "radial-chart, ring-chart, choropleth-chart",
+    dev: "off",
+    specs: ["radial-chart", "ring-chart", "choropleth-chart"],
+  },
+  // funnel-chart 61 (run 51340767829), gauge-chart 44, sunburst-chart 74
+  {
+    id: "funnel-gauge-sunburst-charts",
+    label: "funnel-chart, gauge-chart, sunburst-chart",
+    dev: "off",
+    specs: ["funnel-chart", "gauge-chart", "sunburst-chart"],
+  },
+  // chart-utilities 169, gantt-chart 155
+  {
+    id: "chart-utilities-gantt",
+    label: "chart-utilities, gantt-chart",
+    dev: "off",
+    specs: ["chart-utilities", "gantt-chart"],
+  },
+  // heatmap-chart 527 (358 s wall with the build)
   { id: "heatmap-chart", label: "heatmap-chart", dev: "off", specs: ["heatmap-chart"] },
-  // choropleth-chart (not yet timed)
-  { id: "choropleth-chart", label: "choropleth-chart", dev: "off", specs: ["choropleth-chart"] },
-  // sunburst-chart (not yet timed)
-  { id: "sunburst-chart", label: "sunburst-chart", dev: "off", specs: ["sunburst-chart"] },
-  // geometry (not yet timed; Chromium only, a lab page read in eight views), bare-fields (not yet
-  // timed; Chromium only, three tests for each of 24 fields on one lab page)
+  // geometry 295, bare-fields 103; geometry's beforeAll hooks are not in the sum (472 s wall, 760 s in run
+  // 51274732296), so the two are sharded
   {
     id: "geometry",
     label: "geometry, bare-fields",
     dev: "off",
+    shards: 2,
     specs: ["geometry", "bare-fields"],
   },
-  // chart-utilities (not yet timed)
-  { id: "chart-utilities", label: "chart-utilities", dev: "off", specs: ["chart-utilities"] },
-  // gantt-chart (not yet timed)
-  { id: "gantt-chart", label: "gantt-chart", dev: "off", specs: ["gantt-chart"] },
-  // gauge-chart (not yet timed)
-  { id: "gauge-chart", label: "gauge-chart", dev: "off", specs: ["gauge-chart"] },
-  // tooltip 251, avatar 74, badge 47, loader 35
+  // tooltip 321
+  { id: "tooltip", label: "tooltip", dev: "on", specs: ["tooltip"] },
+  // badge 109, avatar 94, loader 62, badge-animated 53, skeleton 25
   {
-    id: "tooltip-avatar",
-    label: "tooltip, avatar",
+    id: "avatar-badge",
+    label: "avatar, badge, loader",
     dev: "on",
-    specs: ["tooltip", "avatar", "badge", "loader"],
+    specs: ["avatar", "badge", "badge-animated", "loader", "skeleton"],
   },
-  // button 325, badge-animated 41, skeleton 25
+  // button 501
+  { id: "button", label: "button", dev: "on", specs: ["button"] },
+  // site 167, input 132 (240 and 200 in run 51274732296)
+  { id: "input-site", label: "input, site", dev: "on", specs: ["input", "site"] },
+  // switch-toggle 123, choice 70, card 37
   {
-    id: "button-badge-animated",
-    label: "button, badge-animated",
+    id: "switch-toggle-choice",
+    label: "switch-toggle, choice, card",
     dev: "on",
-    specs: ["button", "badge-animated", "skeleton"],
-  },
-  // switch-toggle 133, input 105, choice 90, card 46, site 18
-  {
-    id: "switch-toggle-input",
-    label: "switch-toggle, input",
-    dev: "on",
-    specs: ["switch-toggle", "input", "choice", "card", "site"],
+    specs: ["switch-toggle", "choice", "card"],
   },
 ];
 

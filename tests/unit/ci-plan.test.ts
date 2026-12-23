@@ -47,19 +47,19 @@ describe("the plan for changed files", () => {
   test("a tooltip component change: the group of its own spec, all hosts", () => {
     const files = ["registry/okui/components/tooltip.tsx"];
     expect(idsOf(files)).toEqual(groupIdsOf("tooltip"));
-    expect(idsOf(files)).toEqual(["tooltip-avatar"]);
+    expect(idsOf(files)).toEqual(["tooltip"]);
     expect(hostsOf(files)).toEqual(ALL_HOSTS);
   });
 
   test("a button-only diff plans the button group only", () => {
     const files = ["registry/okui/components/button.tsx"];
-    expect(idsOf(files)).toEqual(["button-badge-animated"]);
+    expect(idsOf(files)).toEqual(["button"]);
     expect(hostsOf(files)).toEqual(ALL_HOSTS);
   });
 
   test("a component with no spec of its own keeps a11y, and nothing is added to a component plan", () => {
-    expect(idsOf(["registry/okui/components/accordion.tsx"])).toEqual(["a11y-field"]);
-    expect(idsOf(["registry/okui/components/switch.tsx"])).toEqual(["switch-toggle-input"]);
+    expect(idsOf(["registry/okui/components/accordion.tsx"])).toEqual(["a11y"]);
+    expect(idsOf(["registry/okui/components/switch.tsx"])).toEqual(["switch-toggle-choice"]);
     expect(idsOf(["registry/okui/components/icon.tsx"])).toEqual(groupIdsOf("icons"));
   });
 
@@ -95,7 +95,7 @@ describe("the plan for changed files", () => {
   test("a mixed list is the union", () => {
     expect(
       idsOf(["AGENTS.md", "registry/okui/components/tooltip.tsx", "tests/e2e/avatar.e2e.ts"]),
-    ).toEqual(["tooltip-avatar"]);
+    ).toEqual(["tooltip", "avatar-badge"]);
     expect(idsOf(["AGENTS.md", "app/page.tsx", "registry/okui/components/tooltip.tsx"])).toEqual(
       ALL_E2E,
     );
@@ -170,19 +170,15 @@ describe("the plan for changed files", () => {
   });
 
   test("a changed e2e spec runs its own group only", () => {
-    expect(idsOf(["tests/e2e/button.e2e.ts"])).toEqual(["button-badge-animated"]);
-    expect(idsOf(["tests/e2e/site.e2e.ts"])).toEqual(["switch-toggle-input"]);
+    expect(idsOf(["tests/e2e/button.e2e.ts"])).toEqual(["button"]);
+    expect(idsOf(["tests/e2e/site.e2e.ts"])).toEqual(["input-site"]);
     expect(hostsOf(["tests/e2e/button.e2e.ts"])).toEqual([]);
     // A spec that is in no group would never run: that is a plan for everything, not for nothing.
     expect(idsOf(["tests/e2e/not-in-a-group.e2e.ts"])).toEqual(ALL_E2E);
   });
 
   test("a lab page runs the specs that open it, plus a11y and site", () => {
-    expect(idsOf(["app/lab/tooltip-warning/page.tsx"])).toEqual([
-      "a11y-field",
-      "tooltip-avatar",
-      "switch-toggle-input",
-    ]);
+    expect(idsOf(["app/lab/tooltip-warning/page.tsx"])).toEqual(["a11y", "tooltip", "input-site"]);
     expect(idsOf(["app/lab/avatar-image/route.ts"])).toEqual(idsOf(["app/lab/avatars/page.tsx"]));
     expect(hostsOf(["app/lab/tooltip/page.tsx"])).toEqual([]);
   });
@@ -212,7 +208,7 @@ describe("the plan for changed files", () => {
     const all = outputs(planEverything("test"));
     expect(all["e2e-run"]).toBe("true");
     const e2e = JSON.parse(all.e2e!).include as Record<string, string>[];
-    expect(e2e.map((item) => item.label)).toEqual(E2E_GROUPS.map((group) => group.label));
+    expect(e2e.length).toBe(E2E_GROUPS.reduce((jobs, group) => jobs + (group.shards ?? 1), 0));
     expect(e2e[0]!.files).toBe(E2E_GROUPS[0]!.specs.map(specFile).join(" "));
     const hosts = JSON.parse(all.hosts!).include as Record<string, string>[];
     expect(hosts.map((item) => item.only)).toEqual(
