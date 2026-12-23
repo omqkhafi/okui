@@ -23,7 +23,7 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 | `app/`                                         | The Next.js app (docs site + registry host).                                                                                                              |
 | `content/<locale>/`, `content/examples/`       | The home page (`index.mdx`), the docs as MDX under `docs/` (`en`, `ar`, same structure) and live example TSX files.                                       |
 | `docs/`                                        | Design documents. Do not edit unless the step says so.                                                                                                    |
-| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`); `scripts/ci/` plans CI. Never shipped.                                                                         |
+| `scripts/`, `scripts/ci/`                      | Repo tooling run by Bun (`registry:sync`, the release scripts); `scripts/ci/` plans CI. Never shipped.                                                    |
 | `tests/unit/`, `tests/e2e/`, `tests/hosts/`    | `bun test` suites, Playwright specs (`*.e2e.ts`), install harness (below).                                                                                |
 | `skills/`                                      | Our own agent skills (`okui`, `okui-component`, `okui-showcase`, `perf-review`, `perf-bench`): the source, edited here, installed into the agent folders. |
 | `.agents/skills/`, `.claude/skills/`           | Installed skills, third-party and ours (CLI output, see "Agent skills"). Not edited.                                                                      |
@@ -33,7 +33,7 @@ One Next.js app (App Router, run on Bun) that is both the docs site and the regi
 
 ## Toolchain
 
-Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI or contributor docs. The one exception is the product docs: the install tabs on the docs site show bun, npm, pnpm and yarn for people who use OKUI. That is how they install it, not how this repo is built. Lockfile: `bun.lock`. The Bun version is pinned in `package.json` (`packageManager`), in `.github/workflows/ci.yml` and as the `BUN_VERSION` default in `Dockerfile`; change all three together.
+Bun only: `bun install`, `bun run`, `bunx`. No npm, pnpm or yarn in scripts, CI or contributor docs. The one exception is the product docs: the install tabs on the docs site show bun, npm, pnpm and yarn for people who use OKUI. That is how they install it, not how this repo is built. Lockfile: `bun.lock`. The Bun version is pinned in `package.json` (`packageManager`), in `.github/workflows/ci.yml` and as the `BUN_VERSION` default in `Dockerfile`; change all three together. The release workflows read it from `package.json`.
 
 TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
@@ -232,6 +232,16 @@ The docs site lets a reader change the look at runtime, and the field variant an
 - One theme per PR. Docs and decision lines are part of the step.
 - Size and speed are measured and reported in the PR, never used as a failing gate. What is measured and the budgets are in `PERF.md`; OKUI runs no timing benchmarks until a real problem shows.
 - `.github/workflows/pr-metadata.yml` checks title and type label from the event payload only; it must never check out PR code.
+
+## Releases
+
+Production (`ui.omqkhafi.dev`, Vercel) changes only on a release. A merge to `main` publishes nothing; pull requests still get Vercel previews.
+
+1. In a PR, set `version` in `package.json` (X.Y.Z, no prerelease for now) and add its entry under `## X.Y.Z` in `content/en/docs/changelog.mdx` and `content/ar/docs/changelog.mdx`. Merge it and wait for CI on `main` to pass.
+2. Run the **Release** workflow (`.github/workflows/release.yml`) on `main` with that version. `scripts/release.ts` refuses it, before anything is created, when the version is not `package.json`'s, a changelog entry is missing, the tag `vX.Y.Z` exists, or the push run of CI on that commit is not green (it already ran verify, the build, all e2e and all hosts, so nothing is run again). Then it creates the tag and a GitHub Release with the English entry as its body.
+3. **Deploy site** (`.github/workflows/deploy-vercel.yml`) runs after it: it moves the branch `release`, Vercel's production branch, to the tagged commit, and waits up to 12 minutes for the home page to show the version (the `data-okui-version` attribute of the hero). Run it by hand with a `v*` tag to redeploy or roll back.
+
+Never push to `release` by hand. `vercel.json` turns off Vercel's Git deployments for `main`.
 
 ## Claude Code Cloud
 

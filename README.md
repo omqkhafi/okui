@@ -16,7 +16,7 @@ bun run dev
 
 ## Deploy
 
-The site and the registry are one Next.js app with standalone output. The `Dockerfile` (for Dokploy) builds in three stages with Bun: install, `bun run build` (registry first, then the site), and a slim runtime image.
+The site and the registry are one Next.js app with standalone output. Production (`ui.omqkhafi.dev`) is on Vercel and changes only on a release: see "Releases" in [AGENTS.md](AGENTS.md). The `Dockerfile` (for Dokploy) builds in three stages with Bun: install, `bun run build` (registry first, then the site), and a slim runtime image.
 
 ```bash
 docker build -t okui .
