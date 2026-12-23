@@ -42,7 +42,7 @@ const en = {
     overlays: "Dialogs, drawers, popovers, tooltips, and floating layers.",
     feedback: "Toasts, alerts, skeletons, loaders, and empty states.",
     data: "Tables, badges, avatars, code blocks, timelines, and meters.",
-    charts: "Sixteen composable visualizations with full RTL and accessibility.",
+    charts: "Fifteen composable visualizations with full RTL and accessibility.",
     "ai-chat": "Messages, prompt inputs, markdown, citations, and voice.",
     "ai-agents": "Traces, reasoning, tools, plans, approvals, and diffs.",
     effects: "Ambient motion accents and screen transitions.",
@@ -129,7 +129,6 @@ const en = {
   pagination: "Pages",
   editOnGithub: "Edit on GitHub",
   related: "Related",
-  status: { new: "New", beta: "Beta", stable: "Stable" },
   // Component page
   installation: "Installation",
   preview: "Preview",
@@ -256,7 +255,7 @@ const en = {
     copied: "Copied",
   },
   home: {
-    eyebrow: "{components} components · {icons} icons · Open source",
+    eyebrow: "{components} components · {icons} icons · Open source · v{version}",
     subtitle:
       "UI SDK behavior, flat themes, motion, and full RTL — copied as source into your project.",
     primaryCta: "Explore",
@@ -264,6 +263,7 @@ const en = {
     copyAiPrompt: "Copy AI prompt",
     copiedAiPrompt: "Prompt copied",
     copiedInit: "Copied",
+    initLabel: "Install command",
     viewLabel: "Showcase view",
     featured: "Featured",
     all: "All",
@@ -279,7 +279,7 @@ const en = {
       themesBody:
         "Contrast-safe neutral and tinted palettes, sharp or rounded, shared as one CLI preset.",
       themesCta: "Open studio",
-      iconsTitle: "{count} bilingual icons",
+      iconsTitle: "{count} icons, searchable in Arabic and English",
       iconsBody:
         "Five drawing styles in sharp and rounded families, with automatic RTL mirroring built in.",
       iconsCta: "Browse icons",
@@ -521,7 +521,7 @@ const ar: SiteMessages = {
     overlays: "النوافذ والأدراج والقوائم المنبثقة والتلميحات والطبقات العائمة.",
     feedback: "الإشعارات والتنبيهات والهياكل والمؤشرات والحالات الفارغة.",
     data: "الجداول والشارات والصور الرمزية والشيفرة والخطوط الزمنية والمقاييس.",
-    charts: "ستة عشر مخططًا قابلًا للتركيب بدعم كامل للعربية والوصول.",
+    charts: "خمسة عشر مخططًا قابلًا للتركيب بدعم كامل للعربية والوصول.",
     "ai-chat": "الرسائل وحقل الإرسال وMarkdown والمرفقات والاستشهادات والصوت.",
     "ai-agents": "التتبع والتفكير والأدوات والخطط والموافقات ومراجعة الفروقات.",
     effects: "مؤثرات حركية هادئة وانتقالات مرئية للشاشة.",
@@ -601,7 +601,6 @@ const ar: SiteMessages = {
   pagination: "الصفحات",
   editOnGithub: "حرّر على GitHub",
   related: "ذات صلة",
-  status: { new: "جديد", beta: "تجريبي", stable: "مستقر" },
   installation: "التثبيت",
   preview: "المعاينة",
   code: "الشيفرة",
@@ -717,7 +716,7 @@ const ar: SiteMessages = {
     copied: "نُسخ",
   },
   home: {
-    eyebrow: "{components} مكوّنًا · {icons} أيقونة · مفتوح المصدر",
+    eyebrow: "{components} مكوّنًا · {icons} أيقونة · مفتوح المصدر · v{version}",
     subtitle:
       "سلوك مبني على UI SDK وسمات مسطّحة وحركة ودعم عربي كامل — تُنسخ مصدرًا مباشرة في مشروعك.",
     primaryCta: "استكشف",
@@ -725,6 +724,7 @@ const ar: SiteMessages = {
     copyAiPrompt: "انسخ أمر الذكاء",
     copiedAiPrompt: "نُسخ الأمر",
     copiedInit: "نُسخ",
+    initLabel: "أمر التثبيت",
     viewLabel: "طريقة العرض",
     featured: "المختارة",
     all: "الكل",
@@ -739,7 +739,7 @@ const ar: SiteMessages = {
       themesTitle: "استوديو السمات والإعدادات",
       themesBody: "لوحات محايدة وملوّنة بتباين مضمون، حادّة أو مستديرة، تُشارك كأمر تهيئة واحد.",
       themesCta: "افتح الاستوديو",
-      iconsTitle: "{count} أيقونة متكاملة",
+      iconsTitle: "{count} أيقونة تبحث عنها بالعربية أو الإنجليزية",
       iconsBody:
         "خمسة أنماط رسم بعائلتين حادّة ومستديرة، مع انعكاس تلقائي للكتابة من اليمين إلى اليسار.",
       iconsCta: "تصفّح الأيقونات",

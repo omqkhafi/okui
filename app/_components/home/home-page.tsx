@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { version } from "../../../package.json";
 import { CATEGORIES, getPageByPath, getPages, type Category, type Page } from "../../_lib/content";
 import { readIconCategories } from "../../_lib/icon-set";
 import { pageJsonLd } from "../../_lib/jsonld";
@@ -108,7 +109,12 @@ export function HomePage({ page }: { page: Page }) {
       <SiteFrame locale={locale} current="/">
         <JsonLd data={pageJsonLd(page)} />
         <section className="hero" aria-labelledby="hero-title">
-          <LazyHero locale={locale} componentCount={componentCount} iconCount={iconCount} />
+          <LazyHero
+            locale={locale}
+            version={version}
+            componentCount={componentCount}
+            iconCount={iconCount}
+          />
           <LazyShowcase
             locale={locale}
             items={items}

@@ -20,6 +20,8 @@ const config: NextConfig = {
     // serves it lives under /twin. `Accept: text/markdown` reaches the same route from proxy.ts.
     return {
       beforeFiles: [
+        // The short address of the `init` item, for `shadcn init https://ui.omqkhafi.dev/init`.
+        { source: "/init", destination: "/r/init.json" },
         { source: "/:locale(en|ar).md", destination: "/twin/:locale" },
         { source: "/:locale(en|ar)/:path+.md", destination: "/twin/:locale/:path+" },
       ],
@@ -217,17 +219,13 @@ const config: NextConfig = {
     ];
   },
   async headers() {
-    return [
-      {
-        // The registry is public and read by the shadcn CLI and by browsers on other origins.
-        source: "/r/:path*",
-        headers: [
-          { key: "Access-Control-Allow-Origin", value: "*" },
-          { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
-          { key: "Cache-Control", value: "public, max-age=300, stale-while-revalidate=60" },
-        ],
-      },
+    // The registry is public and read by the shadcn CLI and by browsers on other origins.
+    const registry = [
+      { key: "Access-Control-Allow-Origin", value: "*" },
+      { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" },
+      { key: "Cache-Control", value: "public, max-age=300, stale-while-revalidate=60" },
     ];
+    return ["/r/:path*", "/init"].map((source) => ({ source, headers: registry }));
   },
 };
 

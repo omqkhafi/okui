@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: What changed in OKUI for the people who use it, release by release, starting with the design-system release.
+description: Every release of OKUI, newest first, with what each one ships, starting with 0.1.0, the first release.
 kind: doc
 group: introduction
 order: 9
@@ -11,71 +11,66 @@ related:
   - /docs/installation/presets
 ---
 
-OKUI is v0 and has no version number yet. Nothing is kept for compatibility: when something is replaced, the old form is gone, and this page says what to change.
+## 0.1.0 {/* #0.1.0 */}
 
-## Expanding fields {/* #expanding-fields */}
+Released on 2026-12-23, the first release.
 
-The button that opens into a field is no longer a search component. Wrap [`Input`](/docs/components/input), [`EmailInput`](/docs/components/input/email), [`SearchInput`](/docs/components/input/search), [`UrlInput`](/docs/components/input/url), [`PasswordField`](/docs/components/input/password) or [`Textarea`](/docs/components/textarea) in `ExpandingInput`. `expandFrom` is `auto`, `start`, `center` or `end`, and the default is `auto`. Grouped search results are `items` on SearchInput; a choice is `onResultSelect`. Expanding Search is gone.
+OKUI is 0.x: a minor version may break, and every break is listed here under its release. Nothing is kept for compatibility, and there is no deprecation period.
 
-## Semantic fields {/* #semantic-fields */}
+OKUI is a UI library for the OK (Omq Khafi) family: shadcn-compatible components, Arabic first, with full right-to-left support. It is served as a shadcn registry at [ui.omqkhafi.dev](https://ui.omqkhafi.dev), with [UI SDK](https://ui-sdk.dev) underneath for behavior. You [install](/docs/installation) items as source into your own project; nothing is published to npm.
 
-`Input` is the one-line primitive. Email, search and links are dedicated APIs, and a password with more than the browser gives is `PasswordField`.
+### Foundation {/* #0.1.0-foundation */}
 
-- Use [`EmailInput`](/docs/components/input/email), [`SearchInput`](/docs/components/input/search) and [`UrlInput`](/docs/components/input/url) instead of `Input` with `type="email"`, `type="search"` or `type="url"` and the old specialized props (`domains`, `onSearch`, `protocol`, `openable` and the rest). A native type on Input is the browser field, with no specialized chrome.
-- A fixed email ending is `EmailInput` `suffix`, a string. `Input` `suffix` is decoration and never part of the value.
-- [`PasswordField`](/docs/components/input/password) replaces the old password component. Default mode draws the input and the show button. Compound mode takes `PasswordFieldInput` and the other parts as children. `className` always targets the root.
-- The trigger callback on Input and Textarea is `onTriggerSelect`. Native `onSelect` is the HTML text-selection event again.
-- Install is still `@okui/input`. The free-text options that lived on a Text input page are on the [Input](/docs/components/input) page.
+[Foundation](/docs/foundation) is the layer every item stands on, in one flat style.
 
-## The design system {/* #design-system */}
+- **Tokens** in three tiers: primitives, roles and component tokens. A component reads roles. See [Foundation](/docs/foundation).
+- **Sizes:** six control sizes, `xs` to `2xl`, 24px to 48px high, so a button and a field of one size line up. See [Shape and size](/docs/foundation/shape#sizes).
+- **Type:** a scale of eight steps, `2xs` to `3xl`, each with its own Arabic line height. See [Language and direction](/docs/foundation/language#text).
+- **Fills and surfaces:** fills that are washes of the text color, and five surface levels, in light and dark. See [Themes](/docs/themes) and [Tokens](/docs/themes/tokens).
+- **Status:** one recipe, soft or solid, for neutral, info, success, warning and destructive, shared by [Badge](/docs/components/badge), [Alert](/docs/components/alert), [Announcement Bar](/docs/components/announcement-bar), [Marker](/docs/components/marker) and [Meter](/docs/components/meter).
+- **Shadows and layers:** three shadows for raised, floating and modal surfaces, with rules for what may sit on what. See [Shadows](/docs/foundation/shadows).
+- **Motion:** five durations and three curves, with [reduced motion](/docs/foundation/interaction#accessibility) respected. See [Interaction](/docs/foundation/interaction#motion).
+- **Fonts:** [Estedad](/docs/installation#font) for Arabic and Latin, with the metrics that center text in both.
+- **Also:** [shape presets](/docs/foundation/shape#shapes), optional [sounds](/docs/foundation/sounds) and [accessibility](/docs/foundation/accessibility) guarantees.
 
-One flat style, one set of tokens. Every size, fill, surface, shadow and duration that a component uses is now a named token, and the components read them. If you only install components and never touch their CSS, you get the new look when you install them again. If you read OKUI's tokens in your own CSS, read Removed below first.
+### Components {/* #0.1.0-components */}
 
-### Tokens {/* #tokens */}
+There are 97 components, 15 of them [charts](#0.1.0-charts). Some have further pages for their types and variants, linked here after them. The registry holds them as 135 component items. See [all components](/docs/components).
 
-- A token has one of three tiers: a primitive (a measured value), a role (`--ok-control-*`, `--ok-fill-*`, `--ok-surface-*`) and a component token (`--ok-<component>-*`). A component reads roles, never a color or a length of its own.
-- New roles: `--ok-disabled-opacity` (0.5, the one disabled look), `--ok-z-raised` to `--ok-z-toast` (the layers of the page), `--ok-space-inset-*` and `--ok-space-stack-*` (the space inside a surface and between the things stacked in it), and `--ok-radius-inner` with the `rounded-inner` class for a part set into a rounded surface.
-- A component's own tokens are named after the component. `--ok-btn-*` is `--ok-button-*`, `--ok-ab-*` is `--ok-announcement-bar-*`, `--ok-tl-*` is `--ok-timeline-*`, `--ok-seg-*` is `--ok-segmented-*`, `--table-*` is `--ok-table-*`.
+- **Actions:** [Button](/docs/components/button), [Icon button](/docs/components/button/icon), [Stateful button](/docs/components/button/stateful), [Toggle](/docs/components/button/toggle), [Button Group](/docs/components/button/group), [Split Button](/docs/components/button/split), [Toolbar](/docs/components/button/toolbar), [Float Button](/docs/components/button/float), [Swap Button](/docs/components/button/swap), [Confirm](/docs/components/button/confirm), [Hold Button](/docs/components/button/hold), [Slide Button](/docs/components/button/slide), [Doubt Button](/docs/components/button/doubt), [Reveal Button](/docs/components/button/reveal).
+- **Forms & inputs:** [Input](/docs/components/input), [Input Group](/docs/components/input/group), [Search input](/docs/components/input/search), [Email input](/docs/components/input/email), [URL input](/docs/components/input/url), [Input suggestions](/docs/components/input/suggestions), [Input triggers](/docs/components/input/triggers), [Expanding](/docs/components/input/expanding), [Password field](/docs/components/input/password), [Telephone input](/docs/components/input/telephone), [Number input](/docs/components/input/number), [Scrub input](/docs/components/input/scrub), [Code input](/docs/components/input/code), [Date input](/docs/components/input/date), [Time input](/docs/components/input/time), [Tag Input](/docs/components/input/tag-input), [Textarea](/docs/components/textarea), [Select](/docs/components/select), [Inline Edit](/docs/components/inline-edit), [Rich Text Editor](/docs/components/rich-text-editor), [Field](/docs/components/field), [Label](/docs/components/label), [Checkbox](/docs/components/checkbox), [Radio](/docs/components/radio), [Switch](/docs/components/switch), [Segmented](/docs/components/segmented), [Slider](/docs/components/slider), [Rating](/docs/components/rating).
+- **Pickers & media:** [Date Picker](/docs/components/date-picker), [Calendar](/docs/components/calendar), [Slot Picker](/docs/components/slot-picker), [Color Picker](/docs/components/color-picker), [File Dropzone](/docs/components/file-dropzone), [Image Cropper](/docs/components/image-cropper), [Signature Pad](/docs/components/signature-pad).
+- **Navigation:** [Command](/docs/components/command), [Menu](/docs/components/menu), [Context Menu](/docs/components/menu/context-menu), [Breadcrumb](/docs/components/breadcrumb), [Pagination](/docs/components/pagination), [Tree](/docs/components/tree).
+- **Layout:** [Card](/docs/components/card), [Accordion](/docs/components/accordion), [Collapsible](/docs/components/collapsible), [Carousel](/docs/components/carousel), [Resizable](/docs/components/resizable), [Scroll Area](/docs/components/scroll-area), [Separator](/docs/components/separator).
+- **Overlays:** [Dialog](/docs/components/dialog), [Drawer](/docs/components/drawer), [Popover](/docs/components/popover), [Tooltip](/docs/components/tooltip), [Float](/docs/components/float).
+- **Feedback:** [Toast](/docs/components/toast), [Alert](/docs/components/alert), [Skeleton](/docs/components/skeleton), [Loader](/docs/components/loader), [Empty State](/docs/components/empty-state), [Undo Toast](/docs/components/undo-toast), [Announcement Bar](/docs/components/announcement-bar).
+- **Data & display:** [Badge](/docs/components/badge), [Avatar](/docs/components/avatar), [Icon](/docs/components/icon), [Code](/docs/components/code), [Kbd](/docs/components/kbd), [Table](/docs/components/table), [Data table](/docs/components/table/data-table), [Data grid](/docs/components/table/data-grid), [Tree table](/docs/components/table/tree), [Async table](/docs/components/table/async), [Editable table](/docs/components/table/editable), [Spreadsheet](/docs/components/table/spreadsheet), [Timeline](/docs/components/timeline), [Waterfall](/docs/components/waterfall), [Meter](/docs/components/meter), [Countdown](/docs/components/countdown).
+- **AI chat:** [Chat](/docs/components/chat), [Message](/docs/components/message), [Bubble](/docs/components/bubble), [Prompt Input](/docs/components/prompt-input), [Message Scroller](/docs/components/message-scroller), [Markdown](/docs/components/markdown), [Attachment](/docs/components/attachment), [Suggestions](/docs/components/suggestions), [Model Picker](/docs/components/model-picker), [Citation](/docs/components/citation), [Voice](/docs/components/voice), [Voice Note](/docs/components/voice-note).
+- **AI agents:** [Agent Status](/docs/components/agent-status), [Activity](/docs/components/activity), [Trace](/docs/components/trace), [Reasoning](/docs/components/reasoning), [Tool](/docs/components/tool), [Plan](/docs/components/plan), [Confirmation](/docs/components/confirmation), [Question](/docs/components/question), [Context](/docs/components/context), [Terminal](/docs/components/terminal), [Stack Trace](/docs/components/stack-trace), [Diff Review](/docs/components/diff-review), [Marker](/docs/components/marker).
+- **Effects:** [Marquee](/docs/components/marquee), [Beam](/docs/components/beam), [Wave](/docs/components/wave).
 
-### Sizes {/* #sizes */}
+### Charts {/* #0.1.0-charts */}
 
-- A control has one of six sizes, `xs` to `2xl`, 24px to 48px high. A size is a bundle of tokens (`--ok-control-md`, `-px`, `-gap`, `-icon`, `-text`, `-leading`), so a Button, an Input, a Select and a Segmented of the same size are the same height.
-- Segmented now has six sizes. Badges have four, `sm` to `xl` (`--ok-badge-*`), chips six (`--ok-chip-*`), and the rows of a list, menu, tree or table three, 28, 32 and 36px (`--ok-row-*`).
-- The text in a control, a badge or a row sits in the vertical middle of its box, in Latin and in Arabic, to within half a pixel. The padding nudges that did this by hand are gone.
+15 charts, drawn right to left in Arabic: [Line Chart](/docs/components/line-chart), [Area Chart](/docs/components/area-chart), [Bar Chart](/docs/components/bar-chart), [Pie Chart](/docs/components/pie-chart), [Ring Chart](/docs/components/ring-chart), [Radial Chart](/docs/components/radial-chart), [Radar Chart](/docs/components/radar-chart), [Gauge Chart](/docs/components/gauge-chart), [Funnel Chart](/docs/components/funnel-chart), [Sankey Chart](/docs/components/sankey-chart), [Heatmap Chart](/docs/components/heatmap-chart), [Matrix Chart](/docs/components/matrix-chart), [Sunburst Chart](/docs/components/sunburst-chart), [Choropleth Chart](/docs/components/choropleth-chart), [Gantt Chart](/docs/components/gantt-chart). Their shared parts, such as axes, legends, a brush and reference lines, are in [Chart Utilities](/docs/components/chart-utilities).
 
-### Type {/* #type */}
+### Icons {/* #0.1.0-icons */}
 
-- A type scale of eight steps, `2xs` (11px) to `3xl`, each with a size (`--ok-text-*`), a line height (`--ok-leading-*`) and its own Arabic line height (`--ok-leading-<step>-ar`, 1.75 for every step today, so one can be tuned alone). `text-2xs` is a class now.
-- `ok-text` puts the Arabic line height on an element and, under an Arabic language, zeroes letter spacing and text transform. `ok-step-<step>` sets a size, a line height and the Arabic one together.
+OKUI has its own [icon set](/docs/foundation/icons), partly adapted from [Hugeicons](https://hugeicons.com) (MIT License): 1888 icons in 20 categories, in two [families](/docs/foundation/icons#families), rounded and sharp, and five [styles](/docs/foundation/icons#styles): stroke, twotone, duotone, solid and bulk. Install one icon or a whole group, or browse them all on the [Icons](/icons) page.
 
-### Fills and surfaces {/* #fills */}
+### Themes, presets and Create {/* #0.1.0-themes */}
 
-- A fill is a wash of the text color, so it follows the theme and the mode: `--ok-fill-1` (5%) to `--ok-fill-4` (25%), and `--ok-fill-strong` (45%, 3:1 against its surface, for the box of a check or a radio). Variants are told apart by fill and ink, not by an edge.
-- Five surface levels, from `--ok-surface-sunken` through `-page`, `-raised` and `-float` to `-modal`. A higher level is a lighter one, in light and in dark. A floating or modal surface has a hairline, `--ok-edge-overlay`, clear in light.
-- One recipe for status (neutral, info, success, warning, destructive), soft or solid, for Badge, Alert, Announcement Bar, Marker and Meter. It is built from the roles and the fill steps, with no `color-mix()`.
-- There are no borders. Under more contrast, and in forced colors, an edge comes back (`ok-edge-contrast`).
+- **[Themes](/docs/themes):** nine bases and seventeen accents, in light and dark, or a tint and an accent of your own, with contrast kept.
+- **[Presets](/docs/installation/presets):** shape, radius, field look, focus ring, base and accent in one short code that `init` applies.
+- **[Create](/create):** preview a look and copy its command. Every Tailwind color is on [Colors](/colors).
 
-### Shadows and layers {/* #shadows */}
+### Languages and hooks {/* #0.1.0-languages */}
 
-- A component wears one of three shadows: `shadow-md` for a raised surface (a card, a calendar, a chart panel), `shadow-lg` for what floats (a menu, a popover, a tooltip, a toast) and `shadow-xl` for a modal (a dialog, a drawer). See [Shadows](/docs/foundation/shadows). The other four rungs stay in the scale, for your own elements.
-- Layer rules decide how deep a thing looks: one shadow per stack, nothing with a shadow inside a surface that has one, inside a surface depth is a fill step, and no box in a box in a box.
+- **Messages:** the strings of the components come in Arabic and English, and you can change any of them. See [Messages](/docs/foundation/language#messages).
+- **Hooks** documented with their components include [`useTable`](/docs/components/table/data-table#api-use-table), [`useCountdown`](/docs/components/countdown#api-use-countdown), [`useUndoToast`](/docs/components/undo-toast#api-hook), [`useCollapsible`](/docs/components/collapsible#api-use-collapsible), [`useFloatScroll`](/docs/components/float#api-use-float-scroll), [`useSound`](/docs/foundation/sounds#api-use-sound) and [`useChart`](/docs/components/chart-utilities/use-chart).
 
-### Motion {/* #motion */}
+### For agents and tools {/* #0.1.0-agents */}
 
-- Five base durations, 80, 150, 200, 300 and 500 ms, and three curves (`--ok-ease-out`, `--ok-ease-in-out`, `--ok-ease-drawer`). Every transition reads a use-name that points at a base, such as `--ok-dur-hover` or `--ok-dur-modal`, and no component writes a millisecond. See [Interaction](/docs/foundation/interaction#timing).
-- Under reduced motion every duration is 1ms. `lib/okui/motion.ts` holds the same numbers for JavaScript.
-
-### Fonts {/* #fonts */}
-
-- Estedad is an item of its own, `font-estedad`, with the metrics that center text in every script. `init` installs it, and prints the one step that copies the font files into `public/fonts`.
-- Estedad is two families of the same files, "Estedad" for Latin and "Estedad AR" for Arabic, and the `lang` of an element picks one. Content that is only figures (a date, a number, a phone number) takes `ok-figures`. `--ok-font-heading` follows the script of the text.
-
-### Removed {/* #removed */}
-
-- **The look.** A text field has two looks, `soft` (a fill with no edge, the default) and `bare` (no box), and `focusRing`. The third look and the machinery that chose between three are gone.
-- **Depth.** The `depth` prop is gone from every component, and with it every inset, lit and pressed shadow. A surface is told by its fill and one rung.
-- **Outline.** There is no `outline` variant or border anywhere: not on a field, not on Accordion or Collapsible. Accordion's old default is `bare`. An `outline` that is stored, in a cookie or in code, is refused, not mapped to another look.
-- **Old preset codes.** A preset code has one version. A code of version 2, the one that carried depth, is refused, and the variant table has no `outline`, so a code made before this release may not read. Make it again in [Create](/create).
-- **Deleted tokens and classes.** These tokens, each written `--ok-` and the name: `lit`, `lit-bordered`, `lit-glow`, `lit-top-a`, `shadow-inset`, `shadow-pressed`, `lift-a` and `leading-ar`. And these classes: `shadow-inset`, `shadow-pressed`, `inset-shadow-lit` and `inset-shadow-lit-bordered`. The old names of the component tokens above are gone too. Run [`init`](/docs/installation) or add the item again to take the new foundation.
-- **Trigger Menu and Mention Input.** They are not items of their own. Give a [Textarea](/docs/components/textarea#triggers) or an [Input](/docs/components/input/triggers) a list of `triggers`. A choice is inserted as text by default. Set `insert: "token"` when it must stay a mention with an id, and hold the field with `mentions` and `onMentionsChange`.
-- **Morph Select.** It is not an item of its own. Give a [Select](/docs/components/select#morph) `morph`, with `label` and `items`. The trigger grows into the list.
+- **The [okui skill](https://github.com/omqkhafi/okui/tree/main/skills/okui)** tells a coding agent how to set up and use OKUI in a project.
+- **[`llms.txt`](/llms.txt)** indexes every page and item, and [`llms-full.txt`](/llms-full.txt) holds their full text.
+- **Markdown twins:** add `.md` to the address of any page.
+- **Operable controls:** controls have accessible names, and destructive actions carry `data-agent-confirm`, so an agent asks a person first.

@@ -25,8 +25,9 @@ declare module "vfile" {
 }
 
 // A heading ends with an MDX comment that names its anchor: `## Usage {/* #usage */}`. The id is
-// the same in every locale, so a link to a section survives a language switch.
-const ID_COMMENT = /^\s*\/\*\s*#([a-z][\w-]*)\s*\*\/\s*$/;
+// the same in every locale, so a link to a section survives a language switch. A release in the
+// Changelog is named by its version (`#0.1.0`, `#0.1.0-icons`), so an anchor may start with one.
+const ID_COMMENT = /^\s*\/\*\s*#((?:[a-z]|\d+\.\d+\.\d+)[\w-]*)\s*\*\/\s*$/;
 
 /** Read the anchor off a heading and remove the comment from it. */
 function takeHeadingId(heading: Heading): string | undefined {

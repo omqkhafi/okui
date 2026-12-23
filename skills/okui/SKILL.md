@@ -13,7 +13,7 @@ Facts live in the docs, not here. Read the page before you answer from memory. E
 
 Read `/en/docs/installation.md` and `/en/docs/installation/presets.md`. In short:
 
-- New project, Tailwind CSS v4, no `components.json`: `bunx --bun shadcn@latest init https://ui.omqkhafi.dev/r/init.json`. With a saved look: `init --preset https://ui.omqkhafi.dev/r/preset/<code>.json`. The bare `@okui/init` does not resolve on a fresh project.
+- New project, Tailwind CSS v4, no `components.json`: `bunx --bun shadcn@latest init https://ui.omqkhafi.dev/init`. With a saved look: `init --preset https://ui.omqkhafi.dev/r/preset/<code>.json`. The bare `@okui/init` does not resolve on a fresh project.
 - A project that already ran `shadcn init`: `bunx --bun shadcn@latest registry add "@okui=https://ui.omqkhafi.dev/r/{name}.json"`. Never run `init` over it.
 - An item: `bunx --bun shadcn@latest add @okui/<name>`. Dependencies install with it.
 - Files land in `components/okui/`, `lib/okui/` and `hooks/okui/`. Never `components/ui/`, and import from `@/components/okui/<name>`. If a file went to `components/ui/`, the registry is not `@okui`.
