@@ -305,6 +305,9 @@ test("one chart goes from loading to ready: the label leaves and the chart can b
 test("the brush strip is the control: a handle resizes the range, the selection moves it, the keys step it", async ({
   page,
 }) => {
+  // The page holds some forty running chart animations, and each pointer step waits on them: with
+  // motion the test uses its whole time on a slow runner. The brush answers the same without it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, PAGES.en.url);
   const strip = page.locator("[data-slot=chart-brush-strip]").first();
   await strip.scrollIntoViewIfNeeded();
@@ -351,6 +354,8 @@ test("the brush strip is the control: a handle resizes the range, the selection 
 test("a marker ring goes round every point, and the legend of a profit and loss line dims the other side", async ({
   page,
 }) => {
+  // Without motion, as above: the page is quiet and the dimming is drawn at once.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/en/docs/components/line-chart");
 
   const ringed = page.locator("[data-slot=line-marker-ring]").first();
