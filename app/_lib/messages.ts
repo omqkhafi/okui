@@ -256,7 +256,7 @@ const en = {
     copied: "Copied",
   },
   home: {
-    eyebrow: "{components} components · {icons} icons · Open source",
+    eyebrow: "{components} components · {icons} icons · Open source · v{version}",
     subtitle:
       "UI SDK behavior, flat themes, motion, and full RTL — copied as source into your project.",
     primaryCta: "Explore",
@@ -717,7 +717,7 @@ const ar: SiteMessages = {
     copied: "نُسخ",
   },
   home: {
-    eyebrow: "{components} مكوّنًا · {icons} أيقونة · مفتوح المصدر",
+    eyebrow: "{components} مكوّنًا · {icons} أيقونة · مفتوح المصدر · v{version}",
     subtitle:
       "سلوك مبني على UI SDK وسمات مسطّحة وحركة ودعم عربي كامل — تُنسخ مصدرًا مباشرة في مشروعك.",
     primaryCta: "استكشف",

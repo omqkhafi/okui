@@ -30,7 +30,7 @@ function ChatSpecimen({ lang }: SpecimenProps) {
   const ar = lang === "ar";
   return (
     <div className="sp-surface sp-chat" aria-hidden="true">
-      <div className="sp-chat-user">{ar ? "لخّص تغييرات الإصدار 2.4" : "Summarize release 2.4"}</div>
+      <div className="sp-chat-user">{ar ? "لخّص الإصدار 0.1.0" : "Summarize release 0.1.0"}</div>
       <div className="sp-chat-reply">
         <span className="sp-chat-avatar">
           <svg
@@ -47,8 +47,8 @@ function ChatSpecimen({ lang }: SpecimenProps) {
         <div className="sp-chat-lines">
           <p className="sp-chat-text">
             {ar
-              ? "دعم البحث العربي بدون تشكيل وتحديث تباين التركيز."
-              : "Arabic search without diacritics and 3:1 focus marks."}
+              ? "أول إصدار: العربية أولًا وعلامات تركيز بتباين 3:1."
+              : "The first release: Arabic first and 3:1 focus marks."}
           </p>
           <div className="sp-chat-chips">
             <span className="sp-pill sp-pill-soft" dir="ltr">

@@ -1,6 +1,6 @@
 ---
 title: سجل التغييرات
-description: ما تغيّر في OKUI لمن يستعمله، إصدارًا بعد إصدار، بدءًا من إصدار نظام التصميم.
+description: كل إصدارات OKUI، الأحدث أولًا، وما يقدّمه كل منها، بدءًا من 0.1.0 أول إصدار.
 kind: doc
 group: introduction
 order: 9
@@ -11,71 +11,66 @@ related:
   - /docs/installation/presets
 ---
 
-OKUI في النسخة v0 وليس له رقم إصدار بعد. لا يُحفظ شيء من أجل التوافق: إذا استُبدل شيء ذهبت صورته القديمة، وتقول هذه الصفحة ما عليك تغييره.
+OKUI في سلسلة 0.x: قد يكسر الإصدار الثانوي ما قبله، وكل كسر يُذكر هنا تحت إصداره. لا يُحفظ شيء من أجل التوافق، ولا توجد فترة إهمال.
 
-## الحقول المتمددة {/* #expanding-fields */}
+## 0.1.0 {/* #0.1.0 */}
 
-الزر الذي يفتح حقلًا لم يعد مكوّن بحث. غلّف [`Input`](/docs/components/input) أو [`EmailInput`](/docs/components/input/email) أو [`SearchInput`](/docs/components/input/search) أو [`UrlInput`](/docs/components/input/url) أو [`PasswordField`](/docs/components/input/password) أو [`Textarea`](/docs/components/textarea) بـ `ExpandingInput`. و`expandFrom` هو `auto` أو `start` أو `center` أو `end`، والافتراضي `auto`. ونتائج البحث المجمّعة هي `items` على SearchInput، والاختيار `onResultSelect`. وذهب البحث المتمدد.
+صدر في 23 ديسمبر 2026، وهو أول إصدار.
 
-## الحقول الدلالية {/* #semantic-fields */}
+OKUI مكتبة واجهات لعائلة OK (Omq Khafi): مكوّنات متوافقة مع shadcn، عربية أولًا، وتدعم الكتابة من اليمين إلى اليسار دعمًا كاملًا. تُقدَّم في سجل shadcn على [ui.omqkhafi.dev](https://ui.omqkhafi.dev)، ويقوم سلوكها على [UI SDK](https://ui-sdk.dev). [تثبّت](/docs/installation) العناصر شيفرةً مصدرية في مشروعك، ولا شيء يُنشر على npm.
 
-`Input` هو الحقل الأصلي لسطر واحد. والبريد والبحث والرابط واجهات مخصّصة، وكلمة المرور بما يزيد على المتصفح هي `PasswordField`.
+### الأساس {/* #0.1.0-foundation */}
 
-- استخدم [`EmailInput`](/docs/components/input/email) و[`SearchInput`](/docs/components/input/search) و[`UrlInput`](/docs/components/input/url) بدل `Input` مع `type="email"` أو `type="search"` أو `type="url"` والخصائص المخصّصة القديمة (`domains` و`onSearch` و`protocol` و`openable` وغيرها). والنوع الأصلي على Input هو حقل المتصفح بلا زينة مخصّصة.
-- النهاية الثابتة للبريد هي `suffix` على `EmailInput`، وهي نص. و`suffix` على `Input` للعرض وليس جزءًا من القيمة.
-- [`PasswordField`](/docs/components/input/password) يحل محل مكوّن كلمة المرور القديم. والوضع الافتراضي يرسم الحقل وزر الإظهار. والوضع المركّب يأخذ `PasswordFieldInput` والأجزاء الأخرى أبناءً. و`className` يستهدف الجذر دائمًا.
-- استدعاء المحفِّز على Input وTextarea هو `onTriggerSelect`. وعاد `onSelect` حدث تحديد النص الأصلي في HTML.
-- التثبيت ما زال `@okui/input`. وخيارات النص الحر التي كانت في صفحة حقل النص صارت في صفحة [حقل الإدخال](/docs/components/input).
+[الأساس](/docs/foundation) هو الطبقة التي يقوم عليها كل عنصر، بأسلوب واحد مسطّح.
 
-## نظام التصميم {/* #design-system */}
+- **الرموز** (tokens) في ثلاث طبقات: أولية، وأدوار، ورموز مكوّنات. والمكوّن يقرأ الأدوار. انظر [الأساس](/docs/foundation).
+- **المقاسات:** ستة مقاسات للتحكّم، من `xs` إلى `2xl`، بارتفاع من 24 إلى 48 بكسلًا، فيتساوى الزر والحقل من المقاس نفسه. انظر [الشكل والمقاس](/docs/foundation/shape#sizes).
+- **النص:** سلّم من ثماني درجات، من `2xs` إلى `3xl`، لكل درجة ارتفاع سطر عربي خاص بها. انظر [اللغة والاتجاه](/docs/foundation/language#text).
+- **التعبئات والأسطح:** تعبئات مشتقة من لون النص، وخمسة مستويات للسطح، في الفاتح والداكن. انظر [السمات](/docs/themes) و[الرموز](/docs/themes/tokens).
+- **الحالة:** وصفة واحدة، ناعمة أو صلبة، للمحايد والمعلومة والنجاح والتحذير والخطر، يشترك فيها [Badge](/docs/components/badge) و[Alert](/docs/components/alert) و[Announcement Bar](/docs/components/announcement-bar) و[Marker](/docs/components/marker) و[Meter](/docs/components/meter).
+- **الظلال والطبقات:** ثلاثة ظلال للأسطح المرفوعة والطافية والحوارية، مع قواعد لما يعلو ماذا. انظر [الظلال](/docs/foundation/shadows).
+- **الحركة:** خمس مدد وثلاثة منحنيات، مع احترام [تقليل الحركة](/docs/foundation/interaction#accessibility). انظر [التفاعل](/docs/foundation/interaction#motion).
+- **الخطوط:** [Estedad](/docs/installation#font) للعربية واللاتينية، بمقاييس تجعل النص في وسط صندوقه في الكتابتين.
+- **وأيضًا:** [أشكال جاهزة](/docs/foundation/shape#shapes)، و[أصوات](/docs/foundation/sounds) اختيارية، وضمانات [سهولة الوصول](/docs/foundation/accessibility).
 
-أسلوب واحد مسطّح، ومجموعة واحدة من الرموز. كل مقاس وتعبئة وسطح وظل ومدة يستعملها مكوّن هي الآن رمز مسمّى، والمكوّنات تقرؤها. إن كنت تثبّت المكوّنات ولا تلمس أنماطها فستحصل على الشكل الجديد حين تثبّتها من جديد. وإن كنت تقرأ رموز OKUI في CSS الخاص بك فاقرأ قسم «المحذوف» أدناه أولًا.
+### المكوّنات {/* #0.1.0-components */}
 
-### الرموز {/* #tokens */}
+عدد المكوّنات 97، منها 15 من [المخططات](#0.1.0-charts). ولبعضها صفحات أخرى لأنواعه وصوره، ورابطها هنا بعده. ويحملها السجل في 135 عنصر مكوّن. انظر [كل المكوّنات](/docs/components).
 
-- للرمز ثلاث طبقات: أولي (قيمة مقيسة)، ودور (`--ok-control-*` و`--ok-fill-*` و`--ok-surface-*`)، ورمز مكوّن (`--ok-<component>-*`). يقرأ المكوّن الأدوار، ولا يكتب لونًا ولا طولًا من عنده.
-- أدوار جديدة: `--ok-disabled-opacity` (0.5، مظهر التعطيل الوحيد)، و`--ok-z-raised` إلى `--ok-z-toast` (طبقات الصفحة)، و`--ok-space-inset-*` و`--ok-space-stack-*` (المسافة داخل السطح وبين ما يُرصّ فيه)، و`--ok-radius-inner` مع الصنف `rounded-inner` لجزء مدفون في سطح مستدير.
-- رموز المكوّن تحمل اسمه. صار `--ok-btn-*` هو `--ok-button-*`، و`--ok-ab-*` هو `--ok-announcement-bar-*`، و`--ok-tl-*` هو `--ok-timeline-*`، و`--ok-seg-*` هو `--ok-segmented-*`، و`--table-*` هو `--ok-table-*`.
+- **الإجراءات:** [Button](/docs/components/button)، [Icon button](/docs/components/button/icon)، [Stateful button](/docs/components/button/stateful)، [Toggle](/docs/components/button/toggle)، [Button Group](/docs/components/button/group)، [Split Button](/docs/components/button/split)، [Toolbar](/docs/components/button/toolbar)، [Float Button](/docs/components/button/float)، [Swap Button](/docs/components/button/swap)، [Confirm](/docs/components/button/confirm)، [Hold Button](/docs/components/button/hold)، [Slide Button](/docs/components/button/slide)، [Doubt Button](/docs/components/button/doubt)، [Reveal Button](/docs/components/button/reveal).
+- **النماذج والحقول:** [Input](/docs/components/input)، [Input Group](/docs/components/input/group)، [Search input](/docs/components/input/search)، [Email input](/docs/components/input/email)، [URL input](/docs/components/input/url)، [Input suggestions](/docs/components/input/suggestions)، [Input triggers](/docs/components/input/triggers)، [Expanding](/docs/components/input/expanding)، [Password field](/docs/components/input/password)، [Telephone input](/docs/components/input/telephone)، [Number input](/docs/components/input/number)، [Scrub input](/docs/components/input/scrub)، [Code input](/docs/components/input/code)، [Date input](/docs/components/input/date)، [Time input](/docs/components/input/time)، [Tag Input](/docs/components/input/tag-input)، [Textarea](/docs/components/textarea)، [Select](/docs/components/select)، [Inline Edit](/docs/components/inline-edit)، [Rich Text Editor](/docs/components/rich-text-editor)، [Field](/docs/components/field)، [Label](/docs/components/label)، [Checkbox](/docs/components/checkbox)، [Radio](/docs/components/radio)، [Switch](/docs/components/switch)، [Segmented](/docs/components/segmented)، [Slider](/docs/components/slider)، [Rating](/docs/components/rating).
+- **المنتقيات والوسائط:** [Date Picker](/docs/components/date-picker)، [Calendar](/docs/components/calendar)، [Slot Picker](/docs/components/slot-picker)، [Color Picker](/docs/components/color-picker)، [File Dropzone](/docs/components/file-dropzone)، [Image Cropper](/docs/components/image-cropper)، [Signature Pad](/docs/components/signature-pad).
+- **التنقل:** [Command](/docs/components/command)، [Menu](/docs/components/menu)، [Context Menu](/docs/components/menu/context-menu)، [Breadcrumb](/docs/components/breadcrumb)، [Pagination](/docs/components/pagination)، [Tree](/docs/components/tree).
+- **التخطيط:** [Card](/docs/components/card)، [Accordion](/docs/components/accordion)، [Collapsible](/docs/components/collapsible)، [Carousel](/docs/components/carousel)، [Resizable](/docs/components/resizable)، [Scroll Area](/docs/components/scroll-area)، [Separator](/docs/components/separator).
+- **الطبقات المنبثقة:** [Dialog](/docs/components/dialog)، [Drawer](/docs/components/drawer)، [Popover](/docs/components/popover)، [Tooltip](/docs/components/tooltip)، [Float](/docs/components/float).
+- **التنبيهات والحالة:** [Toast](/docs/components/toast)، [Alert](/docs/components/alert)، [Skeleton](/docs/components/skeleton)، [Loader](/docs/components/loader)، [Empty State](/docs/components/empty-state)، [Undo Toast](/docs/components/undo-toast)، [Announcement Bar](/docs/components/announcement-bar).
+- **البيانات والعرض:** [Badge](/docs/components/badge)، [Avatar](/docs/components/avatar)، [Icon](/docs/components/icon)، [Code](/docs/components/code)، [Kbd](/docs/components/kbd)، [Table](/docs/components/table)، [Data table](/docs/components/table/data-table)، [Data grid](/docs/components/table/data-grid)، [Tree table](/docs/components/table/tree)، [Async table](/docs/components/table/async)، [Editable table](/docs/components/table/editable)، [Spreadsheet](/docs/components/table/spreadsheet)، [Timeline](/docs/components/timeline)، [Waterfall](/docs/components/waterfall)، [Meter](/docs/components/meter)، [Countdown](/docs/components/countdown).
+- **محادثات الذكاء:** [Chat](/docs/components/chat)، [Message](/docs/components/message)، [Bubble](/docs/components/bubble)، [Prompt Input](/docs/components/prompt-input)، [Message Scroller](/docs/components/message-scroller)، [Markdown](/docs/components/markdown)، [Attachment](/docs/components/attachment)، [Suggestions](/docs/components/suggestions)، [Model Picker](/docs/components/model-picker)، [Citation](/docs/components/citation)، [Voice](/docs/components/voice)، [Voice Note](/docs/components/voice-note).
+- **وكلاء الذكاء:** [Agent Status](/docs/components/agent-status)، [Activity](/docs/components/activity)، [Trace](/docs/components/trace)، [Reasoning](/docs/components/reasoning)، [Tool](/docs/components/tool)، [Plan](/docs/components/plan)، [Confirmation](/docs/components/confirmation)، [Question](/docs/components/question)، [Context](/docs/components/context)، [Terminal](/docs/components/terminal)، [Stack Trace](/docs/components/stack-trace)، [Diff Review](/docs/components/diff-review)، [Marker](/docs/components/marker).
+- **المؤثرات:** [Marquee](/docs/components/marquee)، [Beam](/docs/components/beam)، [Wave](/docs/components/wave).
 
-### المقاسات {/* #sizes */}
+### المخططات {/* #0.1.0-charts */}
 
-- للتحكّم ستة مقاسات، من `xs` إلى `2xl`، ارتفاعها من 24 إلى 48 بكسلًا. المقاس حزمة رموز (`--ok-control-md` و`-px` و`-gap` و`-icon` و`-text` و`-leading`)، فيكون الزر والحقل والقائمة المنسدلة والمقسّم من المقاس نفسه بالارتفاع نفسه.
-- صار للمقسّم (Segmented) ستة مقاسات. وللشارات أربعة، من `sm` إلى `xl` (`--ok-badge-*`)، وللرقائق ستة (`--ok-chip-*`)، ولصفوف القائمة والتفرّع والجدول ثلاثة: 28 و32 و36 بكسلًا (`--ok-row-*`).
-- النص في التحكّم والشارة والصف يقف في وسط صندوقه عموديًا، بالحرف اللاتيني وبالعربي، بفارق لا يتجاوز نصف بكسل. وزالت الإزاحات اليدوية التي كانت تفعل ذلك.
+15 مخططًا، تُرسم من اليمين إلى اليسار في العربية: [Line Chart](/docs/components/line-chart)، [Area Chart](/docs/components/area-chart)، [Bar Chart](/docs/components/bar-chart)، [Pie Chart](/docs/components/pie-chart)، [Ring Chart](/docs/components/ring-chart)، [Radial Chart](/docs/components/radial-chart)، [Radar Chart](/docs/components/radar-chart)، [Gauge Chart](/docs/components/gauge-chart)، [Funnel Chart](/docs/components/funnel-chart)، [Sankey Chart](/docs/components/sankey-chart)، [Heatmap Chart](/docs/components/heatmap-chart)، [Matrix Chart](/docs/components/matrix-chart)، [Sunburst Chart](/docs/components/sunburst-chart)، [Choropleth Chart](/docs/components/choropleth-chart)، [Gantt Chart](/docs/components/gantt-chart). وأجزاؤها المشتركة، مثل المحاور ووسيلة الإيضاح وتحديد المدى وخطوط المرجع، في [أدوات المخططات](/docs/components/chart-utilities).
 
-### الخط والنص {/* #type */}
+### الأيقونات {/* #0.1.0-icons */}
 
-- سلّم نص من ثماني درجات، من `2xs` (11 بكسلًا) إلى `3xl`، لكل درجة حجم (`--ok-text-*`) وارتفاع سطر (`--ok-leading-*`) وارتفاع سطر عربي خاص بها (`--ok-leading-<step>-ar`، وهو 1.75 لكل الدرجات اليوم، فيمكن ضبط واحدة وحدها). و`text-2xs` صار صنفًا.
-- يضع `ok-text` ارتفاع السطر العربي على العنصر، ويصفّر تباعد الأحرف وتحويل النص تحت اللغة العربية. ويضبط `ok-step-<step>` الحجم وارتفاع السطر والعربي معًا.
+لـ OKUI [أيقونات](/docs/foundation/icons) من رسمها: 1888 أيقونة في 20 تصنيفًا، في [عائلتين](/docs/foundation/icons#families)، `rounded` و`sharp`، وخمسة [أنماط](/docs/foundation/icons#styles): `stroke` و`twotone` و`duotone` و`solid` و`bulk`. ثبّت أيقونة واحدة أو مجموعة كاملة، أو تصفّحها كلها في صفحة [الأيقونات](/icons).
 
-### التعبئات والأسطح {/* #fills */}
+### السمات والإعدادات الجاهزة و«أنشئ» {/* #0.1.0-themes */}
 
-- التعبئة غسل من لون النص، فتتبع السمة والوضع: من `--ok-fill-1` (5%) إلى `--ok-fill-4` (25%)، و`--ok-fill-strong` (45%، بنسبة 3:1 على سطحها، لمربع خانة الاختيار أو الراديو). وتتمايز الأنواع بالتعبئة والحبر لا بالحافة.
-- خمسة مستويات للسطح: من `--ok-surface-sunken` ثم `-page` و`-raised` و`-float` إلى `-modal`. المستوى الأعلى أفتح، في الفاتح وفي الداكن. وللسطح العائم أو الحواري خط رفيع هو `--ok-edge-overlay`، شفاف في الفاتح.
-- وصفة واحدة للحالة (محايد، معلومة، نجاح، تحذير، خطر)، ناعمة أو صلبة، لـ Badge وAlert وAnnouncement Bar وMarker وMeter. تُبنى من الأدوار ودرجات التعبئة بلا `color-mix()`.
-- لا حدود. وتعود الحافة تحت التباين الأعلى وفي الألوان القسرية (`ok-edge-contrast`).
+- **[السمات](/docs/themes):** تسع قواعد لونية وسبعة عشر لونًا مميّزًا، في الفاتح والداكن، أو صبغة ولون من اختيارك، مع الحفاظ على التباين.
+- **[الإعدادات الجاهزة](/docs/installation/presets):** الشكل واستدارة الزوايا ومظهر الحقول وحلقة التركيز والقاعدة واللون المميّز في رمز قصير واحد يطبّقه `init`.
+- **[أنشئ](/create):** عاين المظهر وانسخ أمره. وكل ألوان Tailwind في صفحة [الألوان](/colors).
 
-### الظلال والطبقات {/* #shadows */}
+### اللغات والخطّافات {/* #0.1.0-languages */}
 
-- يلبس المكوّن واحدًا من ثلاثة ظلال: `shadow-md` للسطح المرفوع (بطاقة، تقويم، لوحة مخطط)، و`shadow-lg` لما يطفو (قائمة، نافذة منبثقة، تلميح، توست)، و`shadow-xl` للحواري (نافذة، درج). انظر [الظلال](/docs/foundation/shadows). وتبقى الرتب الأربع الأخرى في السلّم لعناصرك أنت.
-- قواعد الطبقات تقرر كم يبدو الشيء عميقًا: ظل واحد لكل رصّة، ولا ظل داخل سطح له ظل، وداخل السطح العمق درجة تعبئة، ولا صندوق في صندوق في صندوق.
+- **الرسائل:** نصوص المكوّنات بالعربية والإنجليزية، ولك أن تغيّر أيًّا منها. انظر [الرسائل](/docs/foundation/language#messages).
+- **الخطّافات** (hooks) الموثّقة مع مكوّناتها منها [`useTable`](/docs/components/table/data-table#api-use-table) و[`useCountdown`](/docs/components/countdown#api-use-countdown) و[`useUndoToast`](/docs/components/undo-toast#api-hook) و[`useCollapsible`](/docs/components/collapsible#api-use-collapsible) و[`useFloatScroll`](/docs/components/float#api-use-float-scroll) و[`useSound`](/docs/foundation/sounds#api-use-sound) و[`useChart`](/docs/components/chart-utilities/use-chart).
 
-### الحركة {/* #motion */}
+### للوكلاء والأدوات {/* #0.1.0-agents */}
 
-- خمس مدد أساسية: 80 و150 و200 و300 و500 مللي ثانية، وثلاثة منحنيات (`--ok-ease-out` و`--ok-ease-in-out` و`--ok-ease-drawer`). كل انتقال يقرأ اسم استعمال يشير إلى أساس، مثل `--ok-dur-hover` أو `--ok-dur-modal`، ولا يكتب مكوّن مللي ثانية. انظر [التفاعل](/docs/foundation/interaction#timing).
-- تحت الحركة المخفَّضة تصير كل مدة 1ms. ويحمل `lib/okui/motion.ts` الأرقام نفسها لحركة JavaScript.
-
-### الخطوط {/* #fonts */}
-
-- Estedad عنصر مستقل هو `font-estedad`، ومعه المقاييس التي تجعل النص في وسط الصندوق في كل كتابة. يثبّته `init` ويطبع الخطوة الوحيدة التي تنسخ ملفات الخط إلى `public/fonts`.
-- Estedad عائلتان من الملفات نفسها: «Estedad» للاتينية و«Estedad AR» للعربية، و`lang` العنصر يختار واحدة. والمحتوى الذي كله أرقام (تاريخ، رقم، هاتف) يأخذ `ok-figures`. ويتبع `--ok-font-heading` كتابة النص.
-
-### المحذوف {/* #removed */}
-
-- **المظهر (look).** للحقل النصي مظهران: `soft` (تعبئة بلا حافة، وهو الافتراضي) و`bare` (بلا صندوق)، مع `focusRing`. ذهب المظهر الثالث والآلية التي كانت تختار بين ثلاثة.
-- **العمق (depth).** ذهبت الخاصية `depth` من كل مكوّن، ومعها كل ظل داخلي ومضيء ومضغوط. يتميز السطح بتعبئته ورتبة واحدة.
-- **الحد (outline).** لا نوع `outline` ولا حد في أي مكان: لا في الحقل ولا في Accordion ولا Collapsible. وصار الافتراضي القديم لـ Accordion هو `bare`. وأي `outline` مخزَّن، في كوكي أو في الشيفرة، يُرفض ولا يُحوَّل إلى مظهر آخر.
-- **رموز الإعدادات القديمة.** لرمز الإعداد إصدار واحد. الرمز من الإصدار 2، الذي كان يحمل العمق، يُرفض، وجدول الأنواع لا فيه `outline`، فقد لا يُقرأ رمز صُنع قبل هذا الإصدار. أعد صنعه في [أنشئ](/create).
-- **رموز وأصناف محذوفة.** هذه الرموز، يُكتب كل منها `--ok-` ثم الاسم: `lit` و`lit-bordered` و`lit-glow` و`lit-top-a` و`shadow-inset` و`shadow-pressed` و`lift-a` و`leading-ar`. وهذه الأصناف: `shadow-inset` و`shadow-pressed` و`inset-shadow-lit` و`inset-shadow-lit-bordered`. وذهبت الأسماء القديمة لرموز المكوّنات أعلاه. شغّل [`init`](/docs/installation) أو أضف العنصر من جديد لتأخذ الأساس الجديد.
-- **قائمة المحفِّز وحقل الإشارات.** ليسا عنصرين مستقلين. أعطِ [منطقة النص](/docs/components/textarea#triggers) أو [حقل الإدخال](/docs/components/input/triggers) قائمة `triggers`. ويُدرج الاختيار نصًا في الافتراضي. اضبط `insert: "token"` حين يجب أن يبقى إشارة بمعرّف، وامسك الحقل بـ `mentions` و`onMentionsChange`.
-- **الاختيار المتحوِّل.** ليس عنصرًا مستقلًا. أعطِ [قائمة الاختيار](/docs/components/select#morph) الخاصية `morph` مع `label` و`items`. يتمدد المُشغِّل ليصير القائمة.
+- **[مهارة okui](https://github.com/omqkhafi/okui/tree/main/skills/okui)** تشرح لوكيل البرمجة كيف يُعدّ OKUI ويستعمله في مشروع.
+- **[`llms.txt`](/llms.txt)** فهرس لكل صفحة وعنصر، وفي [`llms-full.txt`](/llms-full.txt) نصها الكامل.
+- **نسخ Markdown:** أضف `.md` إلى عنوان أي صفحة.
+- **تحكّمات يقدر الوكيل على تشغيلها:** لكل تحكّم اسم يقرؤه قارئ الشاشة، والإجراءات المدمّرة تحمل `data-agent-confirm` ليسأل الوكيل شخصًا أولًا.

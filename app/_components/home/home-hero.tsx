@@ -37,10 +37,12 @@ function buildAiPrompt(lang: Locale): string {
 /** Compact, pure-CSS hero inspired by editorial galleries: fast first paint, zero canvas loops. */
 export function HomeHero({
   locale,
+  version,
   componentCount,
   iconCount,
 }: {
   locale: Locale;
+  version: string;
   componentCount: number;
   iconCount: number;
 }) {
@@ -51,6 +53,7 @@ export function HomeHero({
   const [promptCopied, setPromptCopied] = useState(false);
 
   const eyebrow = h.eyebrow
+    .replace("{version}", version)
     .replace("{components}", String(componentCount))
     .replace("{icons}", iconCount.toLocaleString("en-US"));
 

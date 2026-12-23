@@ -210,6 +210,15 @@ describe("MDX pipeline", () => {
     ]);
   });
 
+  test("a release heading may be named by its version", () => {
+    const { headings } = parseBody(
+      "## 0.1.0 {/* #0.1.0 */}\n\n### Icons {/* #0.1.0-icons */}\n",
+      "x.mdx",
+      options,
+    );
+    expect(headings.map((heading) => heading.id)).toEqual(["0.1.0", "0.1.0-icons"]);
+  });
+
   test("a heading without an anchor, a duplicate and a second h1 fail the build", () => {
     expect(() => parseBody("## Usage\n", "x.mdx", options)).toThrow(/needs/);
     expect(() => parseBody("## A {/* #a */}\n\n## B {/* #a */}\n", "x.mdx", options)).toThrow(
