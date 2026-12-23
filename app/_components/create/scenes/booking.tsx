@@ -75,7 +75,7 @@ export default function BookingScene({ c, lang }: { c: C; lang: "en" | "ar" }) {
       <div className="mx-auto flex max-w-5xl flex-col gap-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-semibold tracking-tight">{c.title}</h2>
+            <h2 className="ok-text text-xl font-semibold tracking-tight">{c.title}</h2>
             <p className="text-sm text-muted-foreground">{c.subtitle}</p>
           </div>
           <Segmented

@@ -52,7 +52,7 @@ export default function LaunchScene({ c }: { c: C }) {
               </span>
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-lg font-semibold tracking-tight">{c.title}</h2>
+                  <h2 className="ok-text text-lg font-semibold tracking-tight">{c.title}</h2>
                   <Badge variant="secondary" className="font-mono tabular-nums">
                     {c.version}
                   </Badge>
@@ -122,7 +122,7 @@ export default function LaunchScene({ c }: { c: C }) {
                     >
                       {gate.label}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">{gate.detail}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{gate.detail}</p>
                   </div>
                 </label>
               );
@@ -210,7 +210,7 @@ export default function LaunchScene({ c }: { c: C }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="text-xs font-semibold">{step.title}</p>
-                    <span className="text-[11px] text-muted-foreground tabular-nums" dir="ltr">
+                    <span className="text-xs text-muted-foreground tabular-nums" dir="ltr">
                       {step.time}
                     </span>
                   </div>

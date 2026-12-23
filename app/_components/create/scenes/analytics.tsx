@@ -133,7 +133,7 @@ export default function AnalyticsScene({ c }: { c: C }) {
           </span>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold tracking-tight">{c.title}</h2>
+              <h2 className="ok-text text-lg font-semibold tracking-tight">{c.title}</h2>
               <Badge variant="success" className="gap-1.5">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                 {c.uptime}
@@ -340,7 +340,7 @@ export default function AnalyticsScene({ c }: { c: C }) {
                 </svg>
                 <div className="-mt-9 text-center">
                   <p className="text-3xl font-bold tracking-tight tabular-nums">{healthScore}</p>
-                  <p className="text-[11px] text-muted-foreground">{c.scoreLabel}</p>
+                  <p className="text-xs text-muted-foreground">{c.scoreLabel}</p>
                 </div>
               </div>
             </div>
@@ -481,7 +481,7 @@ export default function AnalyticsScene({ c }: { c: C }) {
                           </td>
                           <td className="px-3 py-2.5">
                             <p className="text-xs font-semibold">{row.label}</p>
-                            <p className="text-[11px] text-muted-foreground tabular-nums" dir="ltr">
+                            <p className="text-xs text-muted-foreground tabular-nums" dir="ltr">
                               {row.id}
                             </p>
                           </td>

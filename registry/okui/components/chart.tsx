@@ -502,12 +502,19 @@ type ChartProps = {
   onSelectionChange?: (range: { from: number; to: number } | null) => void;
   /** Called when the active point changes: its index in the data, or `null`. */
   onActiveChange?: (index: number | null) => void;
+  /**
+   * For a picture of a value that is written beside it, as in a row of a table or inside a button. It
+   * is not a tab stop, does not answer the pointer, and is hidden from a screen reader, so it needs no
+   * name. Off by default.
+   */
+  decorative?: boolean;
   className?: string;
   style?: React.CSSProperties;
   children?: React.ReactNode;
 } & (
   | { "aria-label": string; "aria-labelledby"?: string }
   | { "aria-labelledby": string; "aria-label"?: string }
+  | { decorative: true; "aria-label"?: string; "aria-labelledby"?: string }
 );
 
 // The series reveal as a clip that opens from the start edge to the end edge. The clip leaves 12px of
@@ -563,6 +570,7 @@ function Chart(props: ChartProps) {
     selectable = false,
     onSelectionChange,
     onActiveChange,
+    decorative = false,
     className,
     style,
     children,
@@ -1206,6 +1214,8 @@ function Chart(props: ChartProps) {
         data-slot="chart"
         dir={dirProp === "auto" ? undefined : dirProp}
         aria-busy={loading || undefined}
+        data-decorative={decorative || undefined}
+        inert={decorative || undefined}
         className={cn(
           "ok-text relative flex w-full min-w-0 flex-col gap-3",
           surface ? CHART_SURFACE : "text-foreground",
@@ -1265,7 +1275,7 @@ function Chart(props: ChartProps) {
               </g>
             </svg>
           ) : null}
-          {showPlot ? (
+          {showPlot && !decorative ? (
             <div
               ref={overlayRef}
               data-slot="chart-plot"
@@ -1300,17 +1310,21 @@ function Chart(props: ChartProps) {
           <PlaceholderLabel text={placeholder} />
         </div>
         <div ref={slotRefs["legend-bottom"]} className="empty:hidden" />
-        {/* Dates are written by the runtime's own locale data, which the server and the browser can differ on. */}
-        <p id={summaryId} className="sr-only" suppressHydrationWarning>
-          {summary}
-        </p>
-        <p id={hintId} className="sr-only">
-          {messages.chartKeyboardHint}
-        </p>
-        <div role="status" aria-live="polite" className="sr-only">
-          {announcement}
-        </div>
-        {ready ? <DataTable /> : null}
+        {decorative ? null : (
+          <>
+            {/* Dates are written by the runtime's own locale data, which the server and the browser can differ on. */}
+            <p id={summaryId} className="sr-only" suppressHydrationWarning>
+              {summary}
+            </p>
+            <p id={hintId} className="sr-only">
+              {messages.chartKeyboardHint}
+            </p>
+            <div role="status" aria-live="polite" className="sr-only">
+              {announcement}
+            </div>
+            {ready ? <DataTable /> : null}
+          </>
+        )}
         {children}
       </div>
     </ChartContext.Provider>

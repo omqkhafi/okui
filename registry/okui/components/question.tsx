@@ -9,6 +9,8 @@ import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/
 import { Icon } from "@/components/okui/icon";
 import { Radio, RadioItem } from "@/components/okui/radio";
 import { Textarea } from "@/components/okui/textarea";
+import { useComposedRefs } from "@/hooks/okui/use-composed-refs";
+import { useKeepFocus } from "@/hooks/okui/use-keep-focus";
 import { useLocale, useMessages } from "@/hooks/okui/use-messages";
 import { AlertCircleIcon } from "@/lib/okui/icons/alert-circle";
 import { AlertIcon } from "@/lib/okui/icons/alert";
@@ -166,6 +168,7 @@ function Question({
   undoSeconds,
   className,
   onKeyDown,
+  ref,
   ...props
 }: QuestionProps) {
   const messages = useMessages();
@@ -210,6 +213,9 @@ function Question({
     seen.current = true;
   }, [otherOn, free]);
 
+  // The button that sent the answer goes with the question, and Undo goes when its time is up.
+  const root = useComposedRefs(ref, useKeepFocus(`${state}:${left === 0}`));
+
   if (state !== "asking") {
     const ok = state === "answered";
     const chosen = (answer?.values ?? []).map(
@@ -228,9 +234,11 @@ function Question({
       <>
         {status}
         <div
+          ref={root}
           data-slot="question"
           data-state={state}
           className={cn(
+            "rounded-(--ok-radius-control) ok-focus-ring",
             "ok-text flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 text-sm leading-6 text-muted-foreground",
             className,
           )}
@@ -391,13 +399,18 @@ function Question({
     <>
       {status}
       <div
+        ref={root}
         role="group"
         aria-labelledby={labelled}
         aria-describedby={description ? `${id}-description` : undefined}
         data-slot="question"
         data-state={state}
         data-variant={variant}
-        className={cn("flex min-w-0 flex-col gap-3 text-sm", PANEL[variant], className)}
+        className={cn(
+          "flex min-w-0 flex-col gap-3 text-sm ok-focus-ring",
+          PANEL[variant],
+          className,
+        )}
         onKeyDown={keys}
         {...props}
       >

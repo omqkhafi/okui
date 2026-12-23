@@ -842,6 +842,12 @@ describe("registry items", () => {
     );
   });
 
+  test("the hook that keeps the focus ships with the foundation, for Confirmation and Question", () => {
+    expect(byName["foundation"]?.files?.map((file) => file.target)).toContain(
+      "hooks/okui/use-keep-focus.ts",
+    );
+  });
+
   test("package.json pins UI SDK and motion exactly", async () => {
     const pkg = await Bun.file(`${root}/package.json`).json();
     for (const name of ["@ui-sdk/react", "@ui-sdk/core", "motion"]) {

@@ -87,6 +87,30 @@ for (const locale of LOCALES) {
   }
 }
 
+// The button that answers goes away with the question, and the focus must not go with it.
+test("answering a Confirmation from the keyboard moves the focus to the line that keeps it", async ({
+  page,
+}) => {
+  await open(page, "/en/docs/components/confirmation");
+  const allow = page.getByRole("button", { name: "Allow", exact: true }).first();
+  await allow.focus();
+  await page.keyboard.press("Enter");
+  const line = page.locator('[data-slot="confirmation"][data-state="approved"]').first();
+  await expect(line).toBeFocused();
+});
+
+test("sending the answer of a Question from the keyboard moves the focus to its line", async ({
+  page,
+}) => {
+  await open(page, "/en/docs/components/question");
+  const example = page.locator(".stage-canvas").first();
+  await example.getByRole("radio").first().focus();
+  await page.keyboard.press("Space");
+  await example.getByRole("button", { name: "Send answer" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(example.locator('[data-slot="question"][data-state="answered"]')).toBeFocused();
+});
+
 for (const locale of LOCALES) {
   const t =
     locale === "en"

@@ -37,4 +37,31 @@ test.describe("Estedad", () => {
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
     expect(hrefs).toEqual(["/fonts/estedad-arabic.woff2", "/fonts/estedad-latin.woff2"]);
   });
+
+  test("tabular figures share one width, no wider than the widest figure", async ({ page }) => {
+    await open(page, "/lab/text");
+    await page.evaluate(() => document.fonts.ready);
+    for (const weight of [400, 600, 700]) {
+      const { tabular, proportional } = await page.evaluate((fontWeight) => {
+        const span = document.createElement("span");
+        span.style.cssText = `position:absolute;font:${fontWeight} 200px Estedad`;
+        document.body.append(span);
+        const widths = (numeric: string) => {
+          span.style.fontVariantNumeric = numeric;
+          return [..."0123456789"].map((figure) => {
+            span.textContent = figure.repeat(5);
+            return span.getBoundingClientRect().width / 5;
+          });
+        };
+        const result = {
+          tabular: widths("tabular-nums"),
+          proportional: widths("proportional-nums"),
+        };
+        span.remove();
+        return result;
+      }, weight);
+      const widest = Math.max(...proportional);
+      for (const width of tabular) expect(Math.abs(width - widest)).toBeLessThan(widest * 0.02);
+    }
+  });
 });

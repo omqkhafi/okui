@@ -220,7 +220,8 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "flex items-center px-(--ok-card-spacing) py-[calc(var(--ok-card-spacing)*0.66)] [.border-t]:pt-(--ok-card-spacing)",
         "bg-(--ok-fill-1) group-data-[variant=bare]/card:bg-transparent",
-        "last:rounded-b-(--ok-card-radius)",
+        // At the end it also goes to the bottom, so a card stretched by its row leaves no strip under the band.
+        "last:mt-auto last:rounded-b-(--ok-card-radius)",
         className,
       )}
       {...props}

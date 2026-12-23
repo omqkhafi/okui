@@ -36,6 +36,7 @@ import ExampleReferencePattern from "./reference-pattern.ar";
 import ExampleSelection from "./selection.ar";
 import ExampleSky from "./sky.ar";
 import ExampleSparkline from "./sparkline.ar";
+import ExampleSparklineRows from "./sparkline-rows.ar";
 import ExampleSurface from "./surface.ar";
 import ExampleTheme from "./theme.ar";
 import ExampleTrend from "./trend.ar";
@@ -81,6 +82,7 @@ export const examples = {
   selection: ExampleSelection,
   sky: ExampleSky,
   sparkline: ExampleSparkline,
+  "sparkline-rows": ExampleSparklineRows,
   surface: ExampleSurface,
   theme: ExampleTheme,
   trend: ExampleTrend,
