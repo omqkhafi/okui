@@ -121,12 +121,13 @@ jobs:
           test "$CHANGES" = "success"
           if [ "$PLANNED" = "true" ]; then test "$GROUPS_RESULT" = "success"; else test "$GROUPS_RESULT" = "skipped"; fi
 
-  # axe and browser flows against the production build, in English and Arabic. One group per matrix entry, each
-  # running `playwright test <its files>` (the config decides the browsers per file). The matrix comes from
-  # `changes`, which reads the groups, their spec files and their `dev` flag from scripts/ci/groups.ts; this job
-  # runs only when the plan holds at least one e2e group. `dev: "on"` starts the dev web server (port 3100).
-  # `tests/unit/ci-groups.test.ts` checks that every tests/e2e/*.e2e.ts is in exactly one group, or it never
-  # runs, and that `dev` matches the specs that use that port. The `e2e` job below is the one stable check name.
+  # axe and browser flows against the production build, in English and Arabic. One group, or one shard of a
+  # group, per matrix entry, each running `playwright test <its files> [--shard=i/N]` (the config decides the
+  # browsers per file). The matrix comes from `changes`, which reads the groups, their spec files, shards and
+  # `dev` flag from scripts/ci/groups.ts; this job runs only when the plan holds at least one e2e group.
+  # `dev: "on"` starts the dev web server (port 3100). `tests/unit/ci-groups.test.ts` checks that every
+  # tests/e2e/*.e2e.ts is in exactly one group, or it never runs, that every shard of a group is planned and
+  # that `dev` matches the specs that use that port. The `e2e` job below is the one stable check name.
   e2e-group:
     name: e2e (${{ matrix.label }})
     needs: changes
@@ -172,7 +173,7 @@ jobs:
           restore-keys: next-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
       # The e2e specs fetch /r/*.json, which is served from the built registry.
       - run: bun run registry:build
-      - run: bun run test:e2e ${{ matrix.files }} --reporter=github,json
+      - run: bun run test:e2e ${{ matrix.files }} ${{ matrix.shard }} --reporter=github,json
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-results/${{ matrix.id }}.json
           OKUI_E2E_DEV_SERVER: ${{ matrix.dev }}
