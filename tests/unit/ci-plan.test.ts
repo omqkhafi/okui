@@ -4,303 +4,520 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { getPages } from "../../app/_lib/content";
 import {
-  ALWAYS_SPECS,
   COMPONENT_SPECS,
   E2E_GROUPS,
   HOSTS_GROUPS,
+  JOB_SECONDS,
   LAB_SPECS,
+  SMOKE,
+  SPEC_SECONDS,
   specFile,
 } from "../../scripts/ci/groups";
 import {
   changedFilesOfMerge,
   diffFiles,
+  e2eJobs,
   outputs,
+  pack,
+  planEvent,
   planEverything,
   planFiles,
+  ruleOf,
   summary,
 } from "../../scripts/ci/plan";
+import { componentUsers, diskTree, docPages, git, type Tree } from "../../scripts/ci/repo";
 import { root, walk } from "./helpers/files";
 
-const ALL_E2E = E2E_GROUPS.map((group) => group.id);
-const ALL_HOSTS = HOSTS_GROUPS.map((group) => group.label);
-const idsOf = (files: string[]) => planFiles(files).e2e.map((group) => group.id);
-const hostsOf = (files: string[]) => planFiles(files).hosts.map((group) => group.label);
-const groupIdsOf = (...specs: string[]) =>
-  E2E_GROUPS.filter((group) => group.specs.some((spec) => specs.includes(spec))).map(
-    (group) => group.id,
+const real = diskTree(root, null);
+
+/** The repository with some files changed: `head` is the change, `base` what the files were before it. */
+function changed(head: Record<string, string> = {}, base: Record<string, string> = {}): Tree {
+  return {
+    files: real.files,
+    read: (path) => head[path] ?? real.read(path),
+    readBase: (path) => base[path] ?? real.read(path),
+  };
+}
+const plan = (files: string[], tree: Tree = changed()) => planFiles(files, tree);
+const specs = (files: string[], tree?: Tree) => plan(files, tree).specs;
+const pages = (files: string[], tree?: Tree) => plan(files, tree).pages;
+const hosts = (files: string[], tree?: Tree) => plan(files, tree).hosts.length;
+const sorted = (list: readonly string[]) => list.toSorted();
+
+/** A JSON file of the repository with a change applied to it. */
+const edited = <T>(path: string, edit: (data: T) => void) => {
+  const data = JSON.parse(real.read(path)!) as T;
+  edit(data);
+  return JSON.stringify(data, null, 2);
+};
+
+const BADGE = "/docs/components/badge";
+
+describe("a one-component pull request", () => {
+  const files = [
+    "registry/okui/components/badge.tsx",
+    "content/en/docs/components/badge.mdx",
+    "content/ar/docs/components/badge.mdx",
+    "content/examples/badge/variants.tsx",
+    "content/examples/badge/variants.ar.tsx",
+    "content/examples/badge/index.ts",
+    "content/en/docs/changelog.mdx",
+    "content/ar/docs/changelog.mdx",
+    "registry.json",
+  ];
+  const registry = edited<{ items: { name: string; description?: string }[] }>(
+    "registry.json",
+    (data) => {
+      data.items.find((item) => item.name === "badge")!.description = "Edited.";
+    },
   );
 
-describe("the plan for changed files", () => {
-  test("next.config.ts only: all e2e, no hosts", () => {
-    expect(idsOf(["next.config.ts"])).toEqual(ALL_E2E);
-    expect(hostsOf(["next.config.ts"])).toEqual([]);
+  test("runs that component's own spec and axe on that component's page, and nothing else", () => {
+    const tree = changed({ "registry.json": registry });
+    expect(specs(files, tree)).toEqual(["badge"]);
+    expect(pages(files, tree)).toEqual([BADGE]);
+    expect(hosts(files, tree)).toBe(0);
+    const jobs = e2eJobs(plan(files, tree), tree);
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({
+      files: "tests/e2e/badge.e2e.ts tests/e2e/a11y.e2e.ts",
+      pages: BADGE,
+      shard: "",
+    });
   });
 
-  test("AGENTS.md or docs only: nothing", () => {
-    for (const files of [["AGENTS.md"], ["docs/design.md"], ["AGENTS.md", "docs/a/b.mdx"]]) {
-      expect(idsOf(files)).toEqual([]);
-      expect(hostsOf(files)).toEqual([]);
-    }
+  test("a component with no spec of its own gets axe on its pages, not the whole a11y spec", () => {
+    const files = ["registry/okui/components/accordion.tsx"];
+    expect(specs(files)).toEqual([]);
+    expect(pages(files)).toEqual(["/docs/components/accordion"]);
+    const jobs = e2eJobs(plan(files), changed());
+    expect(jobs.map((job) => [job.files, job.pages])).toEqual([
+      ["tests/e2e/a11y.e2e.ts", "/docs/components/accordion"],
+    ]);
   });
 
-  test("a tooltip component change: the group of its own spec, all hosts", () => {
-    const files = ["registry/okui/components/tooltip.tsx"];
-    expect(idsOf(files)).toEqual(groupIdsOf("tooltip"));
-    expect(idsOf(files)).toEqual(["tooltip"]);
-    expect(hostsOf(files)).toEqual(ALL_HOSTS);
+  test("components that use the changed one are not planned", () => {
+    expect(specs(["registry/okui/components/button.tsx"])).toEqual(["button"]);
+    for (const page of pages(["registry/okui/components/button.tsx"]))
+      expect(page).toStartWith("/docs/components/button");
   });
 
-  test("a button-only diff plans the button group only", () => {
-    const files = ["registry/okui/components/button.tsx"];
-    expect(idsOf(files)).toEqual(["button"]);
-    expect(hostsOf(files)).toEqual(ALL_HOSTS);
-  });
-
-  test("a component with no spec of its own keeps a11y, and nothing is added to a component plan", () => {
-    expect(idsOf(["registry/okui/components/accordion.tsx"])).toEqual(["a11y"]);
-    expect(idsOf(["registry/okui/components/switch.tsx"])).toEqual(["switch-toggle-choice"]);
-    expect(idsOf(["registry/okui/components/icon.tsx"])).toEqual(groupIdsOf("icons"));
-  });
-
-  test("ci.yml, the planner and its data: everything", () => {
-    for (const file of [
-      ".github/workflows/ci.yml",
-      ".github/workflows/pr-metadata.yml",
-      "scripts/ci/plan.ts",
-      "scripts/ci/groups.ts",
-    ]) {
-      expect(idsOf([file])).toEqual(ALL_E2E);
-      expect(hostsOf([file])).toEqual(ALL_HOSTS);
-    }
-  });
-
-  test("an unknown path: everything", () => {
-    for (const file of [
-      "something-new.txt",
-      "Dockerfile",
-      ".github/CODEOWNERS",
-      "tests/support/aeo.ts",
-      "registry/okui/other/x.ts",
-      "registry/okui/components/nested/x.tsx",
-      "public/r/button.json",
-    ]) {
-      const plan = planFiles([file]);
-      expect(plan.rows[0]?.rule, file).toContain("no rule matches");
-      expect(idsOf([file]), file).toEqual(ALL_E2E);
-      expect(hostsOf([file]), file).toEqual(ALL_HOSTS);
-    }
-  });
-
-  test("a mixed list is the union", () => {
-    expect(
-      idsOf(["AGENTS.md", "registry/okui/components/tooltip.tsx", "tests/e2e/avatar.e2e.ts"]),
-    ).toEqual(["tooltip", "avatar-badge"]);
-    expect(idsOf(["AGENTS.md", "app/page.tsx", "registry/okui/components/tooltip.tsx"])).toEqual(
-      ALL_E2E,
+  test("a component with no page of its own checks the pages of the item that installs it", () => {
+    expect(specs(["registry/okui/components/email-input.tsx"])).toEqual(["input"]);
+    expect(pages(["registry/okui/components/email-input.tsx"])).toContain(
+      "/docs/components/input/email",
     );
-    expect(hostsOf(["next.config.ts", "registry/okui/components/tooltip.tsx"])).toEqual(ALL_HOSTS);
-    expect(hostsOf(["next.config.ts", "AGENTS.md"])).toEqual([]);
   });
 
-  test("no changed files plans nothing, and the summary says so", () => {
-    const plan = planFiles([]);
-    expect([plan.e2e, plan.hosts]).toEqual([[], []]);
-    expect(summary(plan)).toContain("Planned from 0 changed files");
+  test("an example runs the specs and axe of the page that shows it, in both languages", () => {
+    for (const file of ["badge/variants.tsx", "badge/variants.ar.tsx"]) {
+      expect(specs([`content/examples/${file}`])).toEqual(["badge"]);
+      expect(pages([`content/examples/${file}`])).toEqual([BADGE]);
+    }
+    expect(specs(["content/examples/button/group-text.tsx"])).toEqual(["button"]);
+    expect(pages(["content/examples/button/group-text.tsx"])).toEqual([
+      "/docs/components/button/group",
+    ]);
+    expect(specs(["content/examples/accordion/overview.tsx"])).toEqual([]);
   });
 
-  const verifyOnly = [
+  test("an example of a foundation page runs site and axe on it", () => {
+    expect(specs(["content/en/docs/foundation/shape.mdx"])).toEqual(["site"]);
+    expect(pages(["content/en/docs/foundation/shape.mdx"])).toEqual(["/docs/foundation/shape"]);
+  });
+
+  test("a new example of an existing page does not plan the folder's other pages", () => {
+    expect(pages(["content/examples/button/index.ts"])).toEqual([]);
+  });
+});
+
+describe("the site's own pages", () => {
+  test("home, changelog alone and foundation pages: site and axe on the changed pages", () => {
+    for (const [file, page] of [
+      ["content/en/index.mdx", "/"],
+      ["content/ar/docs/changelog.mdx", "/docs/changelog"],
+      ["content/en/docs/foundation.mdx", "/docs/foundation"],
+    ] as const) {
+      expect(specs([file]), file).toEqual(["site"]);
+      expect(pages([file]), file).toEqual([page]);
+      expect(hosts([file]), file).toBe(0);
+    }
+  });
+
+  test("layout and search code: site and axe on a few pages", () => {
+    for (const file of [
+      "app/_components/layout/search.tsx",
+      "app/_components/home/home-page.tsx",
+    ]) {
+      expect(specs([file])).toEqual(["site"]);
+      expect(pages([file])).toContain("/");
+    }
+  });
+
+  test.each([
+    ["app/_components/create/create-app.tsx", ["create"]],
+    ["content/en/colors.mdx", ["colors"]],
+    ["app/_components/icons/icons-grid.tsx", ["icons", "icons-page"]],
+    ["app/_lib/markdown.ts", ["aeo"]],
+    ["app/lab/avatar-image/route.ts", ["avatar"]],
+    ["tests/e2e/button.e2e.ts", ["button"]],
+  ])("%s", (file, expected) => {
+    expect(specs([file])).toEqual(expected);
+    expect(hosts([file])).toBe(0);
+  });
+});
+
+describe("lib, hooks and styles, by the import graph", () => {
+  test("a file a few components import runs their specs and axe on their pages", () => {
+    expect(specs(["registry/okui/lib/bar-chart-core.ts"])).toEqual(["bar-chart"]);
+    expect(pages(["registry/okui/lib/bar-chart-core.ts"])).toEqual(["/docs/components/bar-chart"]);
+    expect(specs(["registry/okui/hooks/use-table.tsx"])).toEqual(["table"]);
+    expect(specs(["registry/okui/lib/choice.ts"])).toEqual(["choice", "switch-toggle"]);
+  });
+
+  test.each([
+    "registry/okui/lib/utils.ts",
+    "registry/okui/hooks/use-messages.tsx",
+    "registry/okui/lib/control.ts",
+    "registry/okui/lib/sound.tsx",
+    "registry/okui/styles/foundation.css",
+    "app/_lib/utils.ts",
+    "playwright.config.ts",
+    ".github/workflows/ci.yml",
+    "scripts/ci/plan.ts",
+  ])("the smoke set, and no hosts: %s", (file) => {
+    expect(specs([file])).toEqual(sorted(SMOKE.specs));
+    expect(pages([file])).toEqual(sorted(SMOKE.pages));
+    expect(hosts([file])).toBe(0);
+  });
+
+  test("the smoke set names real specs and pages", () => {
+    const known = docPages(real).map((page) => page.path);
+    expect(SMOKE.specs.filter((spec) => real.read(specFile(spec)) === null)).toEqual([]);
+    expect(SMOKE.pages.filter((page) => !known.includes(page))).toEqual([]);
+  });
+
+  test("a use through another component is not followed", () => {
+    // dialog imports button; a change to a button-only helper must not reach dialog.
+    expect(componentUsers(real)("registry/okui/lib/choice.ts")).toEqual([
+      "checkbox",
+      "radio",
+      "switch",
+    ]);
+  });
+});
+
+describe("registry.json, by item", () => {
+  type Registry = { items: Record<string, unknown>[] };
+  const withItem = (name: string, edit: (item: Record<string, unknown>) => void) =>
+    changed({
+      "registry.json": edited<Registry>("registry.json", (data) => {
+        edit(data.items.find((item) => item.name === name)!);
+      }),
+    });
+
+  test("a changed dependency of an item runs its specs and every host", () => {
+    const tree = withItem("badge", (item) => {
+      item.dependencies = ["motion@0.0.1"];
+    });
+    expect(specs(["registry.json"], tree)).toEqual(["badge"]);
+    expect(pages(["registry.json"], tree)).toEqual([BADGE]);
+    expect(hosts(["registry.json"], tree)).toBe(HOSTS_GROUPS.length);
+  });
+
+  test("a change to words only installs the same thing: no hosts", () => {
+    const tree = withItem("badge", (item) => {
+      item.description = "Edited.";
+    });
+    expect(hosts(["registry.json"], tree)).toBe(0);
+  });
+
+  test("init runs the hosts alone, and a theme the Create and Colors specs", () => {
+    const init = withItem("init", (item) => {
+      item.docs = "x";
+      item.config = {};
+    });
+    expect(specs(["registry.json"], init)).toEqual([]);
+    expect(hosts(["registry.json"], init)).toBe(HOSTS_GROUPS.length);
+    const theme = withItem("theme-zinc", (item) => {
+      item.cssVars = {};
+    });
+    expect(specs(["registry.json"], theme)).toEqual(["colors", "create"]);
+  });
+
+  test("a new item is installed: hosts", () => {
+    const tree = changed({
+      "registry.json": edited<Registry>("registry.json", (data) => {
+        data.items.push({ name: "brand-new", type: "registry:lib", files: [] });
+      }),
+    });
+    expect(hosts(["registry.json"], tree)).toBe(HOSTS_GROUPS.length);
+  });
+});
+
+describe("package.json and bun.lock, by content", () => {
+  type Package = {
+    version: string;
+    scripts: Record<string, string>;
+    dependencies: Record<string, string>;
+    devDependencies: Record<string, string>;
+  };
+  const withPackage = (edit: (data: Package) => void) =>
+    changed({ "package.json": edited("package.json", edit) });
+  const files = ["package.json", "bun.lock"];
+
+  test("version, scripts and metadata run verify alone", () => {
+    const tree = withPackage((data) => {
+      data.version = "9.9.9";
+      data.scripts.dev = "other";
+    });
+    const result = plan(["package.json"], tree);
+    expect([result.specs, result.pages, result.hosts]).toEqual([[], [], []]);
+    expect(e2eJobs(result, tree)).toEqual([]);
+  });
+
+  test("a changed registry build changes what gets installed", () => {
+    const tree = withPackage((data) => {
+      data.scripts["registry:build"] = "other";
+    });
+    expect(hosts(["package.json"], tree)).toBe(HOSTS_GROUPS.length);
+    expect(specs(["package.json"], tree)).toEqual([]);
+  });
+
+  test("a dependency runs the specs of what imports it", () => {
+    const tree = withPackage((data) => {
+      data.dependencies["d3-sankey"] = "0.0.1";
+    });
+    expect(specs(files, tree)).toEqual(["sankey-chart"]);
+    expect(pages(files, tree)).toEqual(["/docs/components/sankey-chart"]);
+  });
+
+  test("a dependency nothing imports runs verify alone", () => {
+    const tree = withPackage((data) => {
+      data.devDependencies.oxlint = "0.0.1";
+    });
+    expect(specs(files, tree)).toEqual([]);
+    expect(hosts(files, tree)).toBe(0);
+  });
+
+  test.each(["next", "react", "motion", "tailwindcss", "@playwright/test", "@ui-sdk/react"])(
+    "a framework dependency runs everything: %s",
+    (name) => {
+      const tree = withPackage((data) => {
+        (name in data.dependencies ? data.dependencies : data.devDependencies)[name] = "0.0.1";
+      });
+      const result = plan(files, tree);
+      expect(result.mode).toBe("full");
+      expect(result.hosts).toEqual([...HOSTS_GROUPS]);
+      expect(e2eJobs(result, tree)).toEqual(e2eJobs(planEverything("test"), tree));
+    },
+  );
+
+  test("a lock refresh of packages no direct dependency moved runs the smoke set", () => {
+    const lock = real
+      .read("bun.lock")!
+      .replace('["yaml@', '["yaml-extra@1.0.0", "", {}, ""],\n    "x": ["yaml@');
+    const tree = changed({
+      "bun.lock": real
+        .read("bun.lock")!
+        .replace(/\["@babel\/parser@[^"]+"/, '["@babel/parser@0.0.1"'),
+    });
+    expect(lock).not.toBe(real.read("bun.lock"));
+    expect(specs(["bun.lock"], tree)).toEqual(sorted(SMOKE.specs));
+  });
+
+  test("an unreadable base runs everything", () => {
+    const tree = { ...changed(), readBase: () => null };
+    expect(plan(["package.json"], tree).mode).toBe("full");
+  });
+});
+
+describe("hosts", () => {
+  test.each(["tests/hosts/lib/hosts.ts", "scripts/icons-registry.ts", "app/_lib/preset-item.ts"])(
+    "run for what changes what gets installed: %s",
+    (file) => {
+      expect(hosts([file])).toBe(HOSTS_GROUPS.length);
+    },
+  );
+
+  test("do not run for a component source edit", () => {
+    for (const name of Object.keys(COMPONENT_SPECS)) {
+      expect(hosts([`registry/okui/components/${name}.tsx`]), name).toBe(0);
+    }
+  });
+});
+
+describe("verify only", () => {
+  test.each([
     "docs/a.md",
     "README.md",
-    "CONTRIBUTING.md",
     "LICENSE",
     "NOTICE",
     "skills/README.md",
     ".agents/skills/shadcn/SKILL.md",
-    ".claude/skills/shadcn",
     "skills-lock.json",
     ".github/PULL_REQUEST_TEMPLATE.md",
-    ".github/ISSUE_TEMPLATE/bug.yml",
     "tests/unit/button.test.tsx",
-    "tests/unit/helpers/files.ts",
-  ];
-  test.each(verifyOnly)("verify only: %s", (file) => {
-    expect(idsOf([file])).toEqual([]);
-    expect(hostsOf([file])).toEqual([]);
-  });
-
-  const hostsAndEverything = [
-    "registry.json",
-    "registry/okui/lib/messages.ts",
-    "registry/okui/hooks/use-messages.tsx",
-    "registry/okui/styles/foundation.css",
-    "scripts/css.ts",
-    "package.json",
-    "bun.lock",
-  ];
-  test.each(hostsAndEverything)("all e2e and all hosts: %s", (file) => {
-    expect(idsOf([file])).toEqual(ALL_E2E);
-    expect(hostsOf([file])).toEqual(ALL_HOSTS);
-  });
-
-  const siteOnly = [
-    "app/page.tsx",
-    "app/_lib/site.ts",
-    "app/lab/layout.tsx",
-    "app/lab/lab.css",
-    "app/lab/brand-new-page/page.tsx",
-    "content/en/index.mdx",
-    "content/examples/button/index.ts",
-    "proxy.ts",
-    "next.config.ts",
-    "playwright.config.ts",
-    "tsconfig.json",
-    "postcss.config.mjs",
-    "public/favicon.ico",
-    "tests/e2e/helpers.ts",
-  ];
-  test.each(siteOnly)("all e2e, no hosts: %s", (file) => {
-    expect(idsOf([file])).toEqual(ALL_E2E);
-    expect(hostsOf([file])).toEqual([]);
-  });
-
-  test("hosts harness files run all hosts and no e2e", () => {
-    expect(idsOf(["tests/hosts/lib/hosts.ts"])).toEqual([]);
-    expect(hostsOf(["tests/hosts/hosts.test.ts"])).toEqual(ALL_HOSTS);
-  });
-
-  test("a changed e2e spec runs its own group only", () => {
-    expect(idsOf(["tests/e2e/button.e2e.ts"])).toEqual(["button"]);
-    expect(idsOf(["tests/e2e/site.e2e.ts"])).toEqual(["input-site"]);
-    expect(hostsOf(["tests/e2e/button.e2e.ts"])).toEqual([]);
-    // A spec that is in no group would never run: that is a plan for everything, not for nothing.
-    expect(idsOf(["tests/e2e/not-in-a-group.e2e.ts"])).toEqual(ALL_E2E);
-  });
-
-  test("a lab page runs the specs that open it, plus a11y and site", () => {
-    expect(idsOf(["app/lab/tooltip-warning/page.tsx"])).toEqual(["a11y", "tooltip", "input-site"]);
-    expect(idsOf(["app/lab/avatar-image/route.ts"])).toEqual(idsOf(["app/lab/avatars/page.tsx"]));
-    expect(hostsOf(["app/lab/tooltip/page.tsx"])).toEqual([]);
-  });
-
-  test("a component with no entry in the map runs every e2e group", () => {
-    expect(idsOf(["registry/okui/components/brand-new.tsx"])).toEqual(ALL_E2E);
-    expect(hostsOf(["registry/okui/components/brand-new.tsx"])).toEqual(ALL_HOSTS);
-  });
-
-  test("the summary names each file, its rule and what it runs", () => {
-    const text = summary(
-      planFiles(["registry/okui/components/tooltip.tsx", "AGENTS.md", "weird.bin"]),
-    );
-    expect(text).toContain("| `registry/okui/components/tooltip.tsx` | registry component |");
-    expect(text).toContain("| `AGENTS.md` | root markdown | none | none |");
-    expect(text).toContain("| `weird.bin` | no rule matches (runs everything) | all | all |");
-    expect(summary(planEverything("the event is push"))).toContain(
-      "Everything runs: the event is push.",
-    );
-  });
-
-  test("the outputs hold a matrix per group and a flag that is true only when something is planned", () => {
-    const none = outputs(planFiles(["AGENTS.md"]));
-    expect(none["e2e-run"]).toBe("false");
-    expect(none["hosts-run"]).toBe("false");
-    expect(JSON.parse(none.e2e!)).toEqual({ include: [] });
-    const all = outputs(planEverything("test"));
-    expect(all["e2e-run"]).toBe("true");
-    const e2e = JSON.parse(all.e2e!).include as Record<string, string>[];
-    expect(e2e.length).toBe(E2E_GROUPS.reduce((jobs, group) => jobs + (group.shards ?? 1), 0));
-    expect(e2e[0]!.files).toBe(E2E_GROUPS[0]!.specs.map(specFile).join(" "));
-    const hosts = JSON.parse(all.hosts!).include as Record<string, string>[];
-    expect(hosts.map((item) => item.only)).toEqual(
-      HOSTS_GROUPS.map((group) => group.hosts.join(",")),
-    );
+    "scripts/release.ts",
+    "scripts/registry-sync.ts",
+    "vercel.json",
+  ])("%s", (file) => {
+    const result = plan([file]);
+    expect([result.specs, result.pages, result.hosts]).toEqual([[], [], []]);
   });
 });
 
-describe("the maps in scripts/ci/groups.ts match the repository", () => {
-  const specs = readdirSync(join(root, "tests/e2e"))
+describe("every tracked file matches a rule", () => {
+  // A path no rule matches would be planned by guess. The PR that adds such a path adds its rule.
+  test("git ls-files", () => {
+    const files = git(root, "ls-files", "-z")!.split("\0").filter(Boolean);
+    expect(files.length).toBeGreaterThan(1000);
+    expect(files.filter((file) => ruleOf(file, real) === null)).toEqual([]);
+  });
+
+  test("an unknown path has no rule, and runs the smoke set with a note", () => {
+    for (const file of ["something-new.txt", "scripts/new-tool.ts", "registry/okui/other/x.ts"]) {
+      expect(ruleOf(file, real), file).toBeNull();
+      expect(plan([file]).rows[0]?.rule).toContain("no rule matches");
+      expect(specs([file])).toEqual(sorted(SMOKE.specs));
+    }
+  });
+});
+
+describe("events", () => {
+  test("a push to main runs verify alone", () => {
+    const { plan: result, tree } = planEvent("push", root);
+    expect(result.mode).toBe("verify");
+    expect(outputs(result, tree)).toMatchObject({ "e2e-run": "false", "hosts-run": "false" });
+  });
+
+  test.each(["schedule", "workflow_dispatch"])("%s runs everything", (event) => {
+    const { plan: result, tree } = planEvent(event, root);
+    expect(result.mode).toBe("full");
+    const jobs = e2eJobs(result, tree);
+    expect(jobs).toHaveLength(E2E_GROUPS.reduce((sum, group) => sum + (group.shards ?? 1), 0));
+    expect(jobs.every((job) => job.pages === "")).toBe(true);
+    expect(result.hosts).toEqual([...HOSTS_GROUPS]);
+  });
+});
+
+describe("packing", () => {
+  const off = () => false;
+
+  test("small specs and pages share a job, and no job holds more than the limit", () => {
+    const jobs = pack(Object.keys(SPEC_SECONDS), ["/docs/components/badge"], off);
+    const files = jobs.flatMap((job) => job.files.split(" "));
+    for (const spec of Object.keys(SPEC_SECONDS)) expect(files).toContain(specFile(spec));
+    for (const job of jobs.filter((job) => !job.shard)) {
+      const seconds = job.files
+        .split(" ")
+        .map((file) => file.slice("tests/e2e/".length, -".e2e.ts".length))
+        .reduce((sum, spec) => sum + (SPEC_SECONDS[spec] ?? 0), 0);
+      expect(seconds, job.label).toBeLessThanOrEqual(JOB_SECONDS);
+    }
+    expect(jobs.length).toBeLessThan(E2E_GROUPS.length);
+  });
+
+  test("geometry keeps two shards, and the whole a11y spec keeps its own", () => {
+    expect(pack(["geometry"], [], off).map((job) => job.shard)).toEqual([
+      "--shard=1/2",
+      "--shard=2/2",
+    ]);
+    const jobs = pack(["a11y"], [BADGE], off);
+    expect(jobs).toHaveLength(8);
+    expect(jobs.every((job) => job.pages === "")).toBe(true);
+  });
+
+  test("a job starts the dev server when one of its specs uses it", () => {
+    expect(pack(["badge"], [], (spec) => spec === "badge")[0]!.dev).toBe("on");
+    expect(pack(["table"], [], off)[0]!.dev).toBe("off");
+  });
+
+  test("job ids and labels are unique", () => {
+    const jobs = pack(Object.keys(SPEC_SECONDS), SMOKE.pages, off);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(jobs.length);
+    expect(new Set(jobs.map((job) => job.label)).size).toBe(jobs.length);
+  });
+});
+
+describe("the summary and outputs", () => {
+  test("name each file, its rule and what it runs", () => {
+    const tree = changed();
+    const text = summary(plan(["registry/okui/components/tooltip.tsx", "AGENTS.md"], tree), tree);
+    expect(text).toContain(
+      "| `registry/okui/components/tooltip.tsx` | registry component | tooltip; ",
+    );
+    expect(text).toContain("| `AGENTS.md` | root markdown | none | none |");
+    expect(summary(planEverything("the event is schedule"), tree)).toContain(
+      "Everything runs: the event is schedule.",
+    );
+  });
+
+  test("the flags are true only when something is planned", () => {
+    const tree = changed();
+    const none = outputs(plan(["AGENTS.md"], tree), tree);
+    expect([none["e2e-run"], none["hosts-run"]]).toEqual(["false", "false"]);
+    expect(JSON.parse(none.e2e!)).toEqual({ include: [] });
+  });
+});
+
+describe("the data matches the repository", () => {
+  const specNames = readdirSync(join(root, "tests/e2e"))
     .filter((name) => name.endsWith(".e2e.ts"))
     .map((name) => name.replace(/\.e2e\.ts$/, ""));
   const components = readdirSync(join(root, "registry/okui/components")).map((name) =>
     name.replace(/\.tsx$/, ""),
   );
-  const pages = readdirSync(join(root, "app/lab"), { withFileTypes: true })
+  const labPages = readdirSync(join(root, "app/lab"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name);
 
-  test("every spec a map names exists, and a map names no component or page that is gone", () => {
-    const named = [
-      ...ALWAYS_SPECS,
-      ...Object.values(COMPONENT_SPECS).flat(),
-      ...Object.values(LAB_SPECS).flat(),
-    ];
-    expect(named.filter((spec) => !specs.includes(spec))).toEqual([]);
-    expect(Object.keys(COMPONENT_SPECS).filter((name) => !components.includes(name))).toEqual([]);
-    expect(Object.keys(LAB_SPECS).filter((name) => !pages.includes(name))).toEqual([]);
+  test("the planner reads the docs pages as the site does", () => {
+    const mine = docPages(real).map((page) => [page.path, page.kind, page.item]);
+    const theirs = getPages("en").map((page) => [page.path, page.kind, page.item ?? null]);
+    expect(mine.toSorted()).toEqual(theirs.toSorted());
   });
 
-  test("every component file is mapped to at least one spec", () => {
+  test("every spec a map names exists, and a map names no component or page that is gone", () => {
+    const named = [...Object.values(COMPONENT_SPECS).flat(), ...Object.values(LAB_SPECS).flat()];
+    expect(named.filter((spec) => !specNames.includes(spec))).toEqual([]);
+    expect(Object.keys(COMPONENT_SPECS).filter((name) => !components.includes(name))).toEqual([]);
+    expect(Object.keys(LAB_SPECS).filter((name) => !labPages.includes(name))).toEqual([]);
+  });
+
+  test("every component is mapped, and has a spec or a docs page", () => {
     expect(components.filter((name) => COMPONENT_SPECS[name] === undefined)).toEqual([]);
-    for (const [name, value] of Object.entries(COMPONENT_SPECS)) {
-      expect(value.length > 0, name).toBe(true);
-    }
+    expect(
+      components.filter((name) => {
+        const file = `registry/okui/components/${name}.tsx`;
+        return plan([file]).rows[0]!.effect.smoke;
+      }),
+    ).toEqual([]);
   });
 
   test("a component with a spec of its own name is mapped to that spec only", () => {
-    for (const name of components.filter((component) => specs.includes(component))) {
+    for (const name of components.filter((component) => specNames.includes(component))) {
       expect(COMPONENT_SPECS[name], name).toEqual([name]);
     }
   });
 
-  test("a component plan holds the groups of its mapped specs and no more", () => {
-    for (const name of components) {
-      expect(idsOf([`registry/okui/components/${name}.tsx`]), name).toEqual(
-        groupIdsOf(...COMPONENT_SPECS[name]!),
-      );
-    }
-  });
-
   test("every lab page is mapped to specs", () => {
-    expect(pages.filter((name) => (LAB_SPECS[name]?.length ?? 0) === 0)).toEqual([]);
-  });
-
-  test("every e2e spec is reachable: a change to it plans its own group", () => {
-    for (const spec of specs) {
-      const group = E2E_GROUPS.find((candidate) => candidate.specs.includes(spec));
-      expect(group, spec).toBeDefined();
-      expect(idsOf([specFile(spec)]), spec).toContain(group!.id);
-    }
-  });
-
-  test("every group the plans can emit is a group of the data", () => {
-    const files = [
-      ...specs.map(specFile),
-      ...components.map((name) => `registry/okui/components/${name}.tsx`),
-      ...pages.map((name) => `app/lab/${name}/page.tsx`),
-      "app/page.tsx",
-      "unknown.file",
-    ];
-    for (const file of files) {
-      const plan = planFiles([file]);
-      for (const group of plan.e2e) expect(E2E_GROUPS).toContain(group);
-      for (const group of plan.hosts) expect(HOSTS_GROUPS).toContain(group);
-    }
+    expect(labPages.filter((name) => (LAB_SPECS[name]?.length ?? 0) === 0)).toEqual([]);
   });
 
   // The lab page map is written by hand from what a spec opens, so this derives it from the sources: a spec
-  // opens a lab page by URL, and a page may fetch from another. A spec the map does not know fails here,
-  // instead of a skipped group hiding a regression.
+  // opens a lab page by URL, and a page may fetch from another.
   const read = (file: string) => readFileSync(file, "utf8");
   const source = (path: string) => walk(join(root, path)).filter((file) => /\.tsx?$/.test(file));
   const specSources = Object.fromEntries(
-    specs.map((spec) => [spec, read(join(root, specFile(spec)))]),
+    specNames.map((spec) => [spec, read(join(root, specFile(spec)))]),
   );
   const opens = (spec: string, route: string) =>
     new RegExp(`${route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9-])`).test(
       specSources[spec]!,
     );
-
-  // Pages a lab page fetches from another, like the avatar picture route.
   const fetched = (page: string) =>
     new Set(
       source(`app/lab/${page}`).flatMap((file) =>
@@ -309,14 +526,13 @@ describe("the maps in scripts/ci/groups.ts match the repository", () => {
     );
 
   test("LAB_SPECS holds every spec that opens a page, or a page that fetches from it", () => {
-    const opening = (page: string) => specs.filter((spec) => opens(spec, `/lab/${page}`));
+    const opening = (page: string) => specNames.filter((spec) => opens(spec, `/lab/${page}`));
     const problems: string[] = [];
-    for (const page of pages) {
+    for (const page of labPages) {
       const expected = new Set(opening(page));
-      for (const other of pages) {
+      for (const other of labPages) {
         if (fetched(other).has(page)) for (const spec of opening(other)) expected.add(spec);
       }
-      // A route that is only reached through a fixture is keyed by hand; its pages' specs must be in it.
       for (const spec of expected) {
         if (!LAB_SPECS[page]?.includes(spec)) problems.push(`${page} is opened by ${spec}`);
       }
@@ -334,8 +550,8 @@ describe("the changed files of a pull request", () => {
     ) => void,
   ) {
     const dir = mkdtempSync(join(tmpdir(), "okui-ci-plan-"));
-    const git = (...args: string[]) => {
-      const run = Bun.spawnSync(
+    const run = (...args: string[]) => {
+      const result = Bun.spawnSync(
         [
           "git",
           "-c",
@@ -348,16 +564,17 @@ describe("the changed files of a pull request", () => {
         ],
         { cwd: dir, stdout: "pipe", stderr: "pipe" },
       );
-      if (run.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${run.stderr.toString()}`);
-      return run.stdout.toString();
+      if (result.exitCode !== 0)
+        throw new Error(`git ${args.join(" ")}: ${result.stderr.toString()}`);
+      return result.stdout.toString();
     };
     const write = (path: string, text = path) => {
       Bun.spawnSync(["mkdir", "-p", join(dir, path, "..")]);
       writeFileSync(join(dir, path), text);
     };
-    git("init", "-q", "-b", "main");
+    run("init", "-q", "-b", "main");
     try {
-      setup(git, write);
+      setup(run, write);
     } catch (error) {
       rmSync(dir, { recursive: true, force: true });
       throw error;
@@ -366,22 +583,22 @@ describe("the changed files of a pull request", () => {
   }
 
   test("is the PR's own files, even when the base moved on, and a rename shows both paths", () => {
-    const { dir, done } = repo((git, write) => {
+    const { dir, done } = repo((run, write) => {
       write("a.txt");
       write("old.txt");
-      git("add", "-A");
-      git("commit", "-qm", "base");
-      git("checkout", "-qb", "pr");
+      run("add", "-A");
+      run("commit", "-qm", "base");
+      run("checkout", "-qb", "pr");
       write("app/new.tsx");
-      git("mv", "old.txt", "new.txt");
-      git("rm", "-q", "a.txt");
-      git("add", "-A");
-      git("commit", "-qm", "pr");
-      git("checkout", "-q", "main");
+      run("mv", "old.txt", "new.txt");
+      run("rm", "-q", "a.txt");
+      run("add", "-A");
+      run("commit", "-qm", "pr");
+      run("checkout", "-q", "main");
       write("on-main-only.txt");
-      git("add", "-A");
-      git("commit", "-qm", "main moved");
-      git("merge", "--no-ff", "-qm", "merge", "pr");
+      run("add", "-A");
+      run("commit", "-qm", "main moved");
+      run("merge", "--no-ff", "-qm", "merge", "pr");
     });
     try {
       expect(changedFilesOfMerge(dir)?.sort()).toEqual([
@@ -396,15 +613,16 @@ describe("the changed files of a pull request", () => {
   });
 
   test("is null when HEAD is not a merge commit, so the caller plans everything", () => {
-    const { dir, done } = repo((git, write) => {
+    const { dir, done } = repo((run, write) => {
       write("a.txt");
-      git("add", "-A");
-      git("commit", "-qm", "only");
+      run("add", "-A");
+      run("commit", "-qm", "only");
     });
     try {
       expect(changedFilesOfMerge(dir)).toBeNull();
       expect(diffFiles(dir, "no-such-ref", "HEAD")).toBeNull();
       expect(changedFilesOfMerge(join(dir, "missing"))).toBeNull();
+      expect(planEvent("pull_request", dir).plan.mode).toBe("full");
     } finally {
       done();
     }

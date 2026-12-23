@@ -47,7 +47,7 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 | `bun run format:check`   | oxfmt `--check`                                                                                                                                                 | `verify`                                                   |
 | `bun run test`           | `bun test ./tests/unit`                                                                                                                                         | `verify`                                                   |
 | `bun run test:hosts`     | Install harness: generates Next hosts, installs the items, builds them; CI runs one group of hosts per job                                                      | CI jobs `hosts (<hosts>)`, gated by `hosts` (not required) |
-| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); CI runs one group of spec files per job                                                          | CI jobs `e2e (<files>)`, gated by `e2e` (not required)     |
+| `bun run test:e2e`       | Playwright with axe (builds and starts the production server); a PR runs only the specs its change needs                                                        | CI jobs `e2e (<specs>)`, gated by `e2e` (not required)     |
 | `bun run report:js`      | Gzip size of the scripts each built page loads (run after `build`)                                                                                              | humans                                                     |
 | `bun run report:size`    | Size report of `PERF.md` (run after `registry:build`; `--base <ref>` compares)                                                                                  | humans, a step of CI job `verify` (report only)            |
 | `bun run registry:sync`  | Copies the foundation CSS into `registry.json`, pins its dependencies to `package.json`, and writes every theme item and `theme-neutral.css` from the generator | humans, after editing a style or the generator             |
@@ -59,30 +59,44 @@ TypeScript strict, oxlint, oxfmt, `bun test`, Playwright with axe.
 
 ### CI runs what a change affects
 
-`verify` runs on every event. `e2e` and `hosts` are split into groups, one job per group, named by content (`e2e (avatar, badge, loader)`, `hosts (shadcn-radix, fresh, init-shadcn)`). An e2e group with `shards` runs as that many jobs, each with Playwright `--shard=i/N` and named with its number (`e2e (a11y 1/8)`), and a first job `changes` plans which groups run:
+| Run                                                      | What runs                                              |
+| -------------------------------------------------------- | ------------------------------------------------------ |
+| Pull request                                             | `verify`, plus the specs, axe pages and hosts it needs |
+| Push to `main`                                           | `verify` only                                          |
+| Nightly on `main`, by hand, and Release (before the tag) | everything: every e2e group and every host             |
+| Pull request that changes a framework dependency         | everything                                             |
 
-- On a pull request it diffs the merge commit Actions checks out against its first parent (the base) with plain git, no API and no token, and `scripts/ci/plan.ts` turns the file list into groups. The job summary of `changes` prints each changed file, the rule that matched and the groups it runs; read it to see why a group was skipped. Run it locally with `bun scripts/ci/plan.ts --base origin/main` or `bun scripts/ci/plan.ts <file>...`.
-- Skipping is allow-listed. A path no rule matches runs everything, and so do `push` to main, `workflow_dispatch`, the nightly `schedule` (main only) and a diff that cannot be computed. Nothing on main is skipped, and runs on main are never cancelled; runs on a PR ref are cancelled by the next push.
-- The rules are `RULES` in `scripts/ci/plan.ts`; the first match wins, and a PR's plan is the union over its files:
-  - `verify` only: `docs/`, root `*.md`, `LICENSE`, `NOTICE`, `skills/`, `.agents/`, `.claude/`, `skills-lock.json`, issue and PR templates, `tests/unit/`. No e2e spec, host or build reads them.
-  - All hosts and all e2e: `registry.json`, `scripts/` (except `scripts/ci/`), `package.json`, `bun.lock`, and the shared registry files `registry/okui/{lib,hooks,styles}/`.
-  - All hosts, narrowed e2e: `registry/okui/components/<name>.tsx` runs the specs of that component only (`COMPONENT_SPECS`): the spec with its name, or the specs that exist to test it. A component with no spec of its own keeps `a11y`. No `a11y` or `site` is added. A break in a component that uses it is caught by the full run on `push` to main and the nightly run, not by the PR.
-  - All hosts, no e2e: `tests/hosts/`.
-  - All e2e, no hosts: `app/` (except a lab page), `content/`, `proxy.ts`, `next.config.ts`, `playwright.config.ts`, tsconfig and postcss files, `public/` (except `public/r`), `tests/e2e/helpers.ts` and other non-spec files in `tests/e2e/`.
-  - Narrowed e2e, no hosts: `app/lab/<page>/` runs the specs that open the page (`LAB_SPECS`), plus `a11y` and `site`; a changed `tests/e2e/<name>.e2e.ts` runs its own group only.
-  - Everything: `.github/workflows/`, `scripts/ci/`, and every path no rule matches (`Dockerfile`, `.github/CODEOWNERS`, `tests/support/`, lint and format configs, a new top-level file or folder).
-- The gates `verify`, `e2e` and `hosts` keep their names and report on every run. `e2e` and `hosts` pass when every planned group passed or nothing was planned, and fail on a failed or cancelled group or when `changes` failed. Required checks are set in the repository rulesets, not here.
+A framework dependency is `next`, `react`, `react-dom`, `playwright`, `@playwright/test`, `tailwindcss`, `@tailwindcss/*`, `motion` or `@ui-sdk/*`. So a break outside what a PR picked shows up the next night, or at the latest when a release is asked for.
+
+The job `changes` plans a PR with `scripts/ci/plan.ts`. It diffs the merge commit Actions checks out against its first parent (the base) with plain git, no API and no token, and reads files of both sides. Its job summary lists each changed file, the rule that matched and what it runs, and the jobs; read it to see why something was skipped. Run it locally with `bun scripts/ci/plan.ts --base origin/main` or `bun scripts/ci/plan.ts <file>...`. It must run without `bun install`, so it imports no package.
+
+A PR's plan is the union over its files. The rules are `RULES` in `scripts/ci/plan.ts`; the first match wins:
+
+- **A component** (`registry/okui/components/<name>.tsx`): its own specs (`COMPONENT_SPECS`) and axe on its docs pages, both languages and themes. Components that use it are not planned. No hosts: hosts install every item into one project, and the nightly and release runs do that.
+- **Docs pages and examples:** a component page or an example runs the specs of the page's item and axe on that page (an example, on the pages that show it). The home page, foundation and other docs pages run `site` and axe on them; the Create, Colors and Icons pages their own specs. The changelog runs `site` and axe on it when it changes alone, and nothing beside a component change.
+- **`registry/okui/lib` and `hooks`:** read from the import graph. Used by at most 10 components (`WIDE_USE`): their specs and pages. Used by more, or by none: the smoke set.
+- **The smoke set** (`SMOKE` in `scripts/ci/groups.ts`, which says why each is in it): one spec per family, `geometry`, and axe on a few pages. It also runs for `styles/`, the workflows, `scripts/ci/`, test and build config, and e2e helpers.
+- **`registry.json`:** compared item by item. A changed item runs its components; hosts run only when what `shadcn add` installs changes (files, dependencies, registry dependencies, CSS, a new or removed item), not its words.
+- **`package.json` and `bun.lock`:** compared by content. Version, scripts and metadata: `verify`. A dependency: what imports it. A framework one: everything. A lock change that moves no direct dependency: the smoke set.
+- **Hosts** otherwise run only for `tests/hosts/`, the registry build (`scripts/icons-*.ts`, the `registry:build` script) and the init item (`app/_lib/preset-item.ts`).
+- **`scripts/`:** only what reads the script. **`verify` only:** `docs/`, root `*.md`, agent skills, `.github/` outside `workflows/`, `tests/unit/`, lint and deploy config.
+
+Every tracked file matches a rule: `tests/unit/ci-plan.test.ts` fails on one that does not, so the PR that adds a new kind of path adds its rule (and a fixture). Confirm what reads it first.
+
+A PR's specs are packed into as few jobs as hold them, at most `JOB_SECONDS` of recorded test time each (`SPEC_SECONDS`, `PAGE_SECONDS`), named by content (`e2e (badge, axe /docs/components/badge)`). `geometry` keeps two shards, and the whole a11y spec its eight. The a11y spec takes its pages from `OKUI_A11Y_PAGES` (locale-free paths, space-separated); unset, it runs every test. The full run uses `E2E_GROUPS` as they are, one job per group or shard (`e2e (a11y 1/8)`).
+
+The gates `verify`, `e2e` and `hosts` keep their names and report on every run. `e2e` and `hosts` pass when every planned job passed or nothing was planned, and fail on a failed or cancelled job or when `changes` failed. Required checks are set in the repository rulesets, not here.
 
 The `e2e-group` jobs run inside the official Playwright image (`container:` in `ci.yml`, `mcr.microsoft.com/playwright:v<version>-resolute`), so no browser is downloaded and no system package installed. The tag's version is the `@playwright/test` of `bun.lock`: an upgrade changes both, and `tests/unit/ci-groups.test.ts` fails otherwise. In the image, the job runs as the runner's user (`--user 1001`) with `--ipc=host`; Bun comes from its npm package with `curl` and `tar` (no `unzip` there for `setup-bun`), at the version in `packageManager`; there is no `jq`, so the job summary is `scripts/ci/e2e-summary.ts`. The system fonts are the image's, not the runner's. `hosts` jobs install no browser and run on the runner.
 
-The groups are data in `scripts/ci/groups.ts`: labels, spec files, shards, hosts and the `dev` flag, read by the planner, the workflow (the matrices are `fromJSON` of the plan) and the tests. To add things:
+The data is in `scripts/ci/groups.ts`, read by the planner and the tests. To add things:
 
-- A new `tests/e2e/*.e2e.ts`: add it to one group in `E2E_GROUPS`. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it.
+- A new `tests/e2e/*.e2e.ts`: add it to one group in `E2E_GROUPS` and give it a time in `SPEC_SECONDS`. A group that holds a spec using the dev server (port 3100) sets `dev: "on"`; the others set `"off"`, which sets `OKUI_E2E_DEV_SERVER=off` so Playwright does not start it.
 - A new host in `tests/hosts/lib/hosts.ts`: add it to one group in `HOSTS_GROUPS`.
-- A new component file in `registry/okui/components/`: add it to `COMPONENT_SPECS` with its own specs (the spec with its name, or the specs that exist to test it) or `a11y` when it has none; there is no `"all"`. A new lab page in `app/lab/<page>/`: add it to `LAB_SPECS` with the specs that open it (an unmapped page runs all e2e).
-- A new path that should skip checks: add a rule to `RULES` and a fixture to `tests/unit/ci-plan.test.ts`. Confirm first that no spec, host or build reads it.
+- A new component file in `registry/okui/components/`: add it to `COMPONENT_SPECS` with its own specs (the spec with its name, or the specs that exist to test it), or `[]` when it has none; it then needs a docs page axe can check. A new lab page in `app/lab/<page>/`: add it to `LAB_SPECS` with the specs that open it.
+- A new slow docs page: give it a time in `PAGE_SECONDS`.
 
-`tests/unit/ci-groups.test.ts` and `tests/unit/ci-plan.test.ts` (part of `verify`) fail when a spec or host is in no group or in two, when `dev` does not match the specs that use port 3100, when a component or lab page is unmapped, when a mapped spec does not exist, when a component with a spec of its own name is not mapped to it, when a lab page map misses a spec that opens the page (derived from the spec sources), and on the planner fixtures.
+`tests/unit/ci-groups.test.ts` and `tests/unit/ci-plan.test.ts` (part of `verify`) fail when a spec or host is in no group or in two, a spec has no time, `dev` does not match the specs that use port 3100, a component or lab page is unmapped, a mapped spec does not exist, a component with a spec of its own name is not mapped to it, a lab page map misses a spec that opens the page, the planner reads a docs page differently from the site, a tracked file matches no rule, and on the planner fixtures.
 
 Run `bun run verify` before every push. Tool scripts use `bun --bun` so they run on the Bun runtime, not Node. If a tool only works on Node, say so in the PR and propose the fallback; do not switch silently.
 
@@ -237,8 +251,8 @@ The docs site lets a reader change the look at runtime, and the field variant an
 
 Production (`ui.omqkhafi.dev`, Vercel) changes only on a release. A merge to `main` publishes nothing; pull requests still get Vercel previews.
 
-1. In a PR, set `version` in `package.json` (X.Y.Z, no prerelease for now) and add its entry under `## X.Y.Z` in `content/en/docs/changelog.mdx` and `content/ar/docs/changelog.mdx`. Merge it and wait for CI on `main` to pass.
-2. Run the **Release** workflow (`.github/workflows/release.yml`) on `main` with that version. `scripts/release.ts` refuses it, before anything is created, when the version is not `package.json`'s, a changelog entry is missing, the tag `vX.Y.Z` exists, or the push run of CI on that commit is not green (it already ran verify, the build, all e2e and all hosts, so nothing is run again). Then it creates the tag and a GitHub Release with the English entry as its body.
+1. In a PR, set `version` in `package.json` (X.Y.Z, no prerelease for now) and add its entry under `## X.Y.Z` in `content/en/docs/changelog.mdx` and `content/ar/docs/changelog.mdx`. Merge it.
+2. Run the **Release** workflow (`.github/workflows/release.yml`) on `main` with that version. `scripts/release.ts` refuses it, before anything is created, when the version is not `package.json`'s, a changelog entry is missing, or the tag `vX.Y.Z` exists. It then needs a successful full run of CI on that exact commit (verify, the build, all e2e, all hosts): if the newest finished nightly or manual run on it passed, that counts; otherwise Release calls `ci.yml` itself and waits. Only then it creates the tag and a GitHub Release with the English entry as its body.
 3. **Deploy site** (`.github/workflows/deploy-vercel.yml`) runs after it: it moves the branch `release`, Vercel's production branch, to the tagged commit, and waits up to 12 minutes for the home page to show the version (the `data-okui-version` attribute of the hero). Run it by hand with a `v*` tag to redeploy or roll back.
 
 Never push to `release` by hand. `vercel.json` turns off Vercel's Git deployments for `main`.

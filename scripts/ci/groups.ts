@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// The one place that says how CI is split. `scripts/ci/plan.ts` turns a list of changed files into groups
-// from this data, the workflow runs the groups it is given as matrices, and `tests/unit/ci-groups.test.ts`
-// and `tests/unit/ci-plan.test.ts` check it against what is on disk. Nothing here runs anything.
+// The data of the CI plan. `scripts/ci/plan.ts` turns a list of changed files into specs, axe pages and
+// hosts from it, the workflow runs what it is given as matrices, and `tests/unit/ci-groups.test.ts` and
+// `tests/unit/ci-plan.test.ts` check it against what is on disk. Nothing here runs anything.
 
 export type E2eGroup = {
   /** Artifact and results name. */
@@ -24,6 +24,9 @@ export type HostsGroup = {
 };
 
 /**
+ * The jobs of the full run (nightly, by hand, before a release, and for a framework dependency). A pull
+ * request does not use them: it packs the specs it picked into jobs by `SPEC_SECONDS`.
+ *
  * Every tests/e2e/*.e2e.ts is in exactly one group, or it never runs. A group aims at no more than about five
  * minutes of test time on 2 workers; one spec that is slower than that is sharded. The comments give summed
  * test seconds over both browsers from a CI run (51359416647 unless named). "No CI time" means the spec has
@@ -135,32 +138,32 @@ export const specFile = (spec: string) => `tests/e2e/${spec}.e2e.ts`;
 
 /**
  * The specs that test each component: its own (`button` -> `button`), or the specs that exist to test it
- * (`switch` -> `switch-toggle`, a chart part -> its chart's spec, the table family -> `table`). A change to
- * `registry/okui/components/<name>.tsx` runs the groups of these specs and nothing else. A component with
- * no spec of its own keeps `a11y`, its only coverage. Components that use it are not planned: the full run
- * on push to main and the nightly run catch a break there. A component with no entry fails
- * `tests/unit/ci-plan.test.ts`, and so does a component with a spec of its own name that is not mapped to it.
+ * (`switch` -> `switch-toggle`, a chart part -> its chart's spec, the table family -> `table`). A component
+ * with none has an empty list. A change to a component runs these specs, and axe on the component's docs
+ * pages (both languages, both themes), and nothing else. Components that use it are not planned: the full
+ * run catches a break there. A component with no entry fails `tests/unit/ci-plan.test.ts`, and so does one
+ * with a spec of its own name that is not mapped to it, and one with neither a spec nor a docs page.
  */
 export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
-  accordion: ["a11y"],
-  activity: ["a11y"],
-  "agent-status": ["a11y"],
-  alert: ["a11y"],
-  "announcement-bar": ["a11y"],
+  accordion: [],
+  activity: [],
+  "agent-status": [],
+  alert: [],
+  "announcement-bar": [],
   "area-chart": ["area-chart"],
   "async-table": ["table"],
-  attachment: ["a11y"],
+  attachment: [],
   avatar: ["avatar"],
   badge: ["badge"],
   "badge-animated": ["badge-animated"],
   "bar-chart": ["bar-chart"],
-  beam: ["a11y"],
-  breadcrumb: ["a11y"],
-  bubble: ["a11y"],
+  beam: [],
+  breadcrumb: [],
+  bubble: [],
   button: ["button"],
-  calendar: ["a11y"],
+  calendar: [],
   card: ["card"],
-  carousel: ["a11y"],
+  carousel: [],
   chart: ["chart-utilities"],
   "chart-annotations": ["chart-utilities"],
   "chart-background": ["chart-utilities"],
@@ -187,36 +190,36 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
   "choropleth-chart-layers": ["choropleth-chart"],
   "choropleth-chart-marker": ["choropleth-chart"],
   "choropleth-chart-tooltip": ["choropleth-chart"],
-  citation: ["a11y"],
-  code: ["a11y"],
-  "code-command": ["a11y"],
-  "code-input": ["a11y"],
-  collapsible: ["a11y"],
-  "color-picker": ["a11y", "bare-fields"],
-  command: ["a11y"],
-  "confirm-button": ["a11y"],
-  confirmation: ["a11y"],
-  context: ["a11y"],
-  countdown: ["a11y"],
-  "countdown-animated": ["a11y"],
+  citation: [],
+  code: [],
+  "code-command": [],
+  "code-input": [],
+  collapsible: [],
+  "color-picker": ["bare-fields"],
+  command: [],
+  "confirm-button": [],
+  confirmation: [],
+  context: [],
+  countdown: [],
+  "countdown-animated": [],
   "data-grid": ["table"],
   "data-table": ["table"],
-  "date-input": ["a11y", "bare-fields"],
-  "date-picker": ["a11y", "bare-fields"],
-  dialog: ["a11y", "geometry"],
-  "diff-review": ["a11y"],
-  "doubt-button": ["a11y"],
-  drawer: ["a11y", "geometry"],
+  "date-input": ["bare-fields"],
+  "date-picker": ["bare-fields"],
+  dialog: ["geometry"],
+  "diff-review": [],
+  "doubt-button": [],
+  drawer: ["geometry"],
   "editable-table": ["table"],
-  "empty-state": ["a11y"],
+  "empty-state": [],
   "email-input": ["input"],
-  "input-expand": ["a11y", "bare-fields"],
+  "input-expand": ["bare-fields"],
   "search-items": ["input"],
   field: ["field"],
-  "field-triggers": ["a11y", "bare-fields"],
-  "file-dropzone": ["a11y"],
-  float: ["a11y"],
-  "float-button": ["a11y"],
+  "field-triggers": ["bare-fields"],
+  "file-dropzone": [],
+  float: [],
+  "float-button": [],
   "funnel-chart": ["funnel-chart"],
   "gantt-chart": ["gantt-chart"],
   "gantt-chart-axis": ["gantt-chart"],
@@ -234,99 +237,98 @@ export const COMPONENT_SPECS: Readonly<Record<string, readonly string[]>> = {
   "heatmap-chart-days": ["heatmap-chart"],
   "heatmap-chart-legend": ["heatmap-chart"],
   "heatmap-chart-tooltip": ["heatmap-chart"],
-  "hold-button": ["a11y"],
+  "hold-button": [],
   icon: ["icons"],
-  "image-cropper": ["a11y"],
-  "inline-edit": ["a11y", "bare-fields"],
+  "image-cropper": [],
+  "inline-edit": ["bare-fields"],
   input: ["input"],
   "input-context": ["input"],
   "input-control": ["input"],
   "input-group": ["input"],
   "input-suggest": ["input"],
-  kbd: ["a11y"],
-  label: ["a11y"],
+  kbd: [],
+  label: [],
   "line-chart": ["line-chart"],
   loader: ["loader"],
-  markdown: ["a11y"],
-  marker: ["a11y"],
-  marquee: ["a11y"],
-  "matrix-chart": ["a11y"],
-  "mention-input": ["a11y", "bare-fields"],
-  menu: ["a11y"],
-  "context-menu": ["a11y"],
-  message: ["a11y"],
-  "message-scroller": ["a11y"],
-  meter: ["a11y"],
-  "model-picker": ["a11y"],
-  "morph-select": ["a11y"],
-  "number-input": ["a11y", "bare-fields"],
-  pagination: ["a11y"],
-  "password-field": ["a11y", "bare-fields"],
-  "phone-input": ["a11y", "bare-fields"],
+  markdown: [],
+  marker: [],
+  marquee: [],
+  "matrix-chart": [],
+  "mention-input": ["bare-fields"],
+  menu: [],
+  "context-menu": [],
+  message: [],
+  "message-scroller": [],
+  meter: [],
+  "model-picker": [],
+  "morph-select": [],
+  "number-input": ["bare-fields"],
+  pagination: [],
+  "password-field": ["bare-fields"],
+  "phone-input": ["bare-fields"],
   "pie-chart": ["pie-chart"],
-  plan: ["a11y"],
+  plan: [],
   "polar-stat": ["ring-chart", "radial-chart", "gauge-chart"],
-  popover: ["a11y", "geometry"],
-  "prompt-input": ["a11y"],
-  question: ["a11y"],
+  popover: ["geometry"],
+  "prompt-input": [],
+  question: [],
   "radar-chart": ["radar-chart"],
   "radial-chart": ["radial-chart"],
   radio: ["choice"],
-  rating: ["a11y"],
-  reasoning: ["a11y"],
-  resizable: ["a11y"],
-  "reveal-button": ["a11y"],
-  "rich-text-editor": ["a11y", "bare-fields"],
+  rating: [],
+  reasoning: [],
+  resizable: [],
+  "reveal-button": [],
+  "rich-text-editor": ["bare-fields"],
   "ring-chart": ["ring-chart"],
   "sankey-chart": ["sankey-chart"],
-  "scroll-area": ["a11y"],
+  "scroll-area": [],
   "search-input": ["input"],
-  "scrub-input": ["a11y", "bare-fields"],
-  segmented: ["a11y"],
-  select: ["a11y", "bare-fields"],
+  "scrub-input": ["bare-fields"],
+  segmented: [],
+  select: ["bare-fields"],
   separator: ["separator"],
-  "signature-pad": ["a11y"],
+  "signature-pad": [],
   skeleton: ["skeleton"],
-  "skeleton-region": ["a11y"],
-  "slide-button": ["a11y"],
+  "skeleton-region": [],
+  "slide-button": [],
   slider: ["slider"],
   "slider-strip": ["slider"],
   "slider-styles": ["slider"],
-  "slot-picker": ["a11y"],
-  "split-button": ["a11y"],
+  "slot-picker": [],
+  "split-button": [],
   spreadsheet: ["table"],
-  "stack-trace": ["a11y"],
-  suggestions: ["a11y"],
+  "stack-trace": [],
+  suggestions: [],
   "sunburst-chart": ["sunburst-chart"],
-  "swap-button": ["a11y"],
+  "swap-button": [],
   switch: ["switch-toggle"],
   table: ["table"],
   "table-tools": ["table"],
   "tag-input": ["tag-input"],
-  terminal: ["a11y"],
+  terminal: [],
   textarea: ["input"],
-  timeline: ["a11y"],
-  toast: ["a11y", "geometry"],
+  timeline: [],
+  toast: ["geometry"],
   toggle: ["switch-toggle"],
-  tool: ["a11y"],
-  toolbar: ["a11y"],
+  tool: [],
+  toolbar: [],
   tooltip: ["tooltip"],
-  trace: ["a11y"],
-  tree: ["a11y"],
+  trace: [],
+  tree: [],
   "tree-table": ["table"],
-  "trigger-menu": ["a11y"],
-  "undo-toast": ["a11y", "geometry"],
+  "trigger-menu": [],
+  "undo-toast": ["geometry"],
   "url-input": ["input"],
-  voice: ["a11y"],
-  "voice-note": ["a11y"],
-  waterfall: ["a11y"],
-  wave: ["a11y"],
+  voice: [],
+  "voice-note": [],
+  waterfall: [],
+  wave: [],
 };
 
 /**
  * Which specs open each lab page (`app/lab/<page>`), including the routes a page serves to its fixtures. A
- * change under `app/lab/<page>/` runs the groups of these specs, plus the groups of `ALWAYS_SPECS`. A page
- * with no entry runs every group.
+ * change under `app/lab/<page>/` runs these specs. A page with no entry runs the smoke set.
  */
 export const LAB_SPECS: Readonly<Record<string, readonly string[]>> = {
   "avatar-image": ["avatar"],
@@ -355,7 +357,92 @@ export const LAB_SPECS: Readonly<Record<string, readonly string[]>> = {
 };
 
 /**
- * The specs that run with every narrowed lab-page plan (a component plan does not add them): `a11y` checks
- * every docs page, which shows every component, and `site` is the site's own behavior.
+ * Summed test seconds of each spec over its browsers, retries included: the mean of the CI runs 51399515974
+ * and 51446589729. The planner packs the specs a pull request needs into jobs by these. `a11y` is not here:
+ * it is planned page by page (`PAGE_SECONDS`), or whole in its own sharded group. Refresh a number from the
+ * job summaries when a spec's time changes much; a spec with no number fails `tests/unit/ci-groups.test.ts`.
  */
-export const ALWAYS_SPECS: readonly string[] = ["a11y", "site"];
+export const SPEC_SECONDS: Readonly<Record<string, number>> = {
+  aeo: 74,
+  "area-chart": 87,
+  avatar: 64,
+  badge: 66,
+  "badge-animated": 46,
+  "bar-chart": 127,
+  "bare-fields": 101,
+  button: 581,
+  card: 52,
+  "chart-utilities": 202,
+  choice: 95,
+  "choropleth-chart": 125,
+  colors: 26,
+  create: 92,
+  estedad: 6,
+  field: 105,
+  "funnel-chart": 79,
+  "gantt-chart": 157,
+  "gauge-chart": 53,
+  geometry: 296,
+  "heatmap-chart": 410,
+  icons: 2,
+  "icons-page": 20,
+  input: 170,
+  "line-chart": 196,
+  loader: 40,
+  "pie-chart": 57,
+  "radar-chart": 75,
+  "radial-chart": 76,
+  "ring-chart": 35,
+  "sankey-chart": 52,
+  separator: 17,
+  shape: 9,
+  site: 202,
+  skeleton: 24,
+  slider: 43,
+  "sunburst-chart": 87,
+  "switch-toggle": 155,
+  table: 17,
+  "tag-input": 16,
+  tooltip: 279,
+};
+
+/** Summed seconds of the four axe tests of one docs page (two languages, two themes); the slow pages. */
+export const PAGE_SECONDS: Readonly<Record<string, number>> = {
+  "/docs/components/heatmap-chart": 150,
+  "/docs/components/line-chart": 105,
+  "/docs/components/bar-chart": 55,
+  "/docs/components/area-chart": 52,
+  "/docs/components/select": 46,
+  "/docs/components/radial-chart": 42,
+  "/docs/components/slider": 40,
+};
+export const DEFAULT_PAGE_SECONDS = 14;
+
+/** The most summed test seconds a job of a pull request holds: about five minutes on 2 workers. */
+export const JOB_SECONDS = 600;
+
+/**
+ * A lib or hook file that more components than this import is shared by the library, and runs the smoke set
+ * instead of their specs. The counts fall into two clumps: 9 or fewer (one family: the input, gantt and
+ * table cores) and 11 or more (search, inset, then the chart, motion, control and message files).
+ */
+export const WIDE_USE = 10;
+
+/**
+ * What runs when a change reaches too far to name its specs: a shared lib or hook, a style, the CI itself,
+ * a build or test config. One spec per family that has one (actions `button`, forms `input`, layout `card`,
+ * overlays `tooltip`, feedback `badge`, data `table`, charts `line-chart`), `geometry` (boxes and text of
+ * every control), and axe on the home page and one page for each family with no spec of its own (pickers,
+ * navigation, dialogs, AI chat, AI agents). The nightly run and the run before a release cover the rest.
+ */
+export const SMOKE: { specs: readonly string[]; pages: readonly string[] } = {
+  specs: ["button", "input", "card", "tooltip", "badge", "table", "line-chart", "geometry"],
+  pages: [
+    "/",
+    "/docs/components/date-picker",
+    "/docs/components/menu",
+    "/docs/components/dialog",
+    "/docs/components/message",
+    "/docs/components/tool",
+  ],
+};
