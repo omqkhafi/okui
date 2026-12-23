@@ -74,8 +74,8 @@ const EXPECTED: Record<Lang, Record<string, string>> = {
   en: {
     missing: "This field is required",
     short: "Enter at least 10 characters",
-    // An Input of type url words its own error (`invalidUrl`), not the table's `typeMismatch.url`.
-    url: "Enter a valid link",
+    // A plain Input of type url takes the table's `typeMismatch.url`; `UrlInput` words its own.
+    url: "Enter a valid URL",
     pattern: "Match the requested format",
     patternTitle: "Match the requested format: three capital letters",
     under: "Value must be 18 or more",
@@ -88,7 +88,7 @@ const EXPECTED: Record<Lang, Record<string, string>> = {
   ar: {
     missing: "هذا الحقل مطلوب",
     short: "أدخل 10 أحرف على الأقل",
-    url: "أدخل رابطًا صالحًا",
+    url: "أدخل رابطًا صحيحًا",
     pattern: "اتبع الصيغة المطلوبة",
     patternTitle: "اتبع الصيغة المطلوبة: three capital letters",
     under: "يجب ألا تقل القيمة عن 18",

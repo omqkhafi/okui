@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, test } from "@playwright/test";
 
+import { open } from "./helpers";
+
 const LAB = "/lab/table";
 
 for (const lang of ["en", "ar"] as const) {
   test.describe(`table family, ${lang}`, () => {
     test.beforeEach(async ({ page }) => {
-      await page.goto(`${LAB}?lang=${lang}`);
+      // A click before the page hydrates does nothing, so wait for it.
+      await open(page, `${LAB}?lang=${lang}`);
       await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     });
 
@@ -14,14 +17,15 @@ for (const lang of ["en", "ar"] as const) {
       const grid = page.getByTestId("data-grid").getByRole("grid");
       const cell = (row: number, col: number) =>
         grid.locator(`tbody tr[aria-rowindex="${row + 1}"] [aria-colindex="${col}"]`);
-      await cell(1, 2).click();
-      await expect(cell(1, 2)).toBeFocused();
+      // Columns 1 and 2 are the row numbers and the selection; the name is the third.
+      await cell(1, 3).click();
+      await expect(cell(1, 3)).toBeFocused();
       await expect(grid.locator('[tabindex="0"]')).toHaveCount(1);
       // Toward the end of the row is the right arrow in one direction and the left in the other.
       await page.keyboard.press(lang === "ar" ? "ArrowLeft" : "ArrowRight");
-      await expect(cell(1, 3)).toBeFocused();
+      await expect(cell(1, 4)).toBeFocused();
       await page.keyboard.press("ArrowDown");
-      await expect(cell(2, 3)).toBeFocused();
+      await expect(cell(2, 4)).toBeFocused();
     });
 
     test("a long grid draws only what is in view", async ({ page }) => {
@@ -35,7 +39,7 @@ for (const lang of ["en", "ar"] as const) {
 
     test("an edit is written, and undo takes it back", async ({ page }) => {
       const grid = page.getByTestId("data-grid").getByRole("grid");
-      const cell = grid.locator('tbody tr[aria-rowindex="2"] [aria-colindex="2"]');
+      const cell = grid.locator('tbody tr[aria-rowindex="2"] [aria-colindex="3"]');
       const before = await cell.innerText();
       await cell.click();
       await page.keyboard.press("Enter");

@@ -17,7 +17,14 @@ export default function EmptyStatePresetsExample() {
       {PRESETS.map((preset) => (
         <div key={preset} className="flex flex-col gap-2">
           <code className="text-xs text-muted-foreground">preset="{preset}"</code>
-          <EmptyState preset={preset} size="sm" variant="soft" live="off" className="flex-1" />
+          <EmptyState
+            preset={preset}
+            titleAs="h2"
+            size="sm"
+            variant="soft"
+            live="off"
+            className="flex-1"
+          />
         </div>
       ))}
     </div>

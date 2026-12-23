@@ -278,6 +278,7 @@ export function PreviewStage({
               <button
                 type="button"
                 className="stage-tool ok-focus-ring ok-press"
+                data-stage-reload=""
                 aria-label={m.reloadExample}
                 title={m.reloadExample}
                 onClick={() => {

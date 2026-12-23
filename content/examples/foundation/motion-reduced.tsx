@@ -34,7 +34,7 @@ export default function FoundationMotionReducedExample() {
       <div className="flex min-h-20 items-center justify-center rounded-(--ok-radius-surface) bg-muted/50 p-4">
         <div
           role="status"
-          className="w-full rounded-(--ok-radius-surface) bg-popover p-3.5 text-sm text-popover-foreground shadow-lg"
+          className="w-full rounded-(--ok-radius-surface) bg-popover p-3.5 text-sm text-popover-foreground"
           style={{
             opacity: open ? 1 : 0,
             scale: open || !full ? "1" : "var(--ok-popup-scale)",

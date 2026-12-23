@@ -166,7 +166,7 @@ const LINE_SIZE: Record<Size, string> = {
 // A mention is a soft fill of its tone with the tone as ink, the recipe every status uses (lib/tone.ts),
 // so it keeps its contrast in both modes. It sits in the text: as high as one line of its own text
 // (so it never makes the line taller), its corners the field's less the room around it. Selected, it
-// steps one fill deeper and takes an outline in its tone; one that did not resolve has a dashed one.
+// steps one fill deeper (not in a `soft` field, see `CHIP_FILL`) and takes an outline in its tone; one that did not resolve has a dashed one.
 const CHIP = [
   "mx-px inline-flex h-(--ok-mention-input-chip) max-w-full items-center gap-1 align-baseline [unicode-bidi:isolate]",
   "px-1.5 font-medium whitespace-nowrap",
@@ -174,6 +174,15 @@ const CHIP = [
   "data-selected:bg-(--ok-fill-3) data-selected:outline-2 data-selected:outline-solid data-selected:outline-(--ok-mention-input-tone)",
   "data-pending:opacity-(--ok-disabled-opacity) data-unresolved:outline-1 data-unresolved:-outline-offset-1 data-unresolved:outline-dashed data-unresolved:outline-(--ok-mention-input-tone)",
 ].join(" ");
+
+// A `soft` field is itself a fill, and a second wash on it takes the tone under 4.5:1 (info in light:
+// 4.02). So the mention sits on the raised surface there, which is opaque, so the field's hover and
+// focus steps do not change the contrast either. Selected, the outline alone says it. A read-only
+// field and a `bare` one have no fill, and keep the recipe's.
+const CHIP_FILL: Record<FieldVariant, string> = {
+  soft: "bg-(--ok-surface-raised) data-selected:bg-(--ok-surface-raised) in-data-readonly:bg-(--ok-fill-1)",
+  bare: "",
+};
 
 const TONE: Record<Tone, string> = {
   neutral: `${RECIPE.neutral.soft} [--ok-mention-input-tone:var(--foreground)]`,
@@ -461,7 +470,13 @@ function MentionInput({
         const trigger = triggerOf(token.type);
         return (
           <TokenInputToken
-            className={cn(CHIP, CHIP_BOX, chip.text, TONE[trigger?.tone ?? "info"])}
+            className={cn(
+              CHIP,
+              CHIP_BOX,
+              chip.text,
+              TONE[trigger?.tone ?? "info"],
+              CHIP_FILL[variant],
+            )}
             data-trigger={trigger?.char ?? NO_TRIGGER}
           >
             <span className="min-w-0 truncate">

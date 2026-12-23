@@ -69,7 +69,7 @@ function Frame({
       className={cn(
         FRAME,
         "font-mono",
-        frame.internal ? "text-muted-foreground/70" : "text-foreground",
+        frame.internal ? "text-muted-foreground" : "text-foreground",
       )}
     >
       {frame.fn ? <span className="min-w-0 break-all">{frame.fn}</span> : null}

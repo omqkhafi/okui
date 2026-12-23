@@ -1,6 +1,6 @@
 import { RichTextEditor } from "@/components/okui/rich-text-editor";
 
-const START = `# ملاحظات الإصدار
+const START = `## ملاحظات الإصدار
 
 يصدر الإصدار 2.4 يوم **الخميس**. حدّد أي نص لتنسّقه، أو اكتب \`/\` في سطر فارغ لإدراج كتلة.
 

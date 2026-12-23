@@ -217,17 +217,27 @@ export function summary(plan: Plan): string {
   return `${lines.join("\n")}\n`;
 }
 
+/** The matrix entries of a group: one, or one per shard. `shard` is the Playwright argument, or empty. */
+function e2eJobs(group: E2eGroup) {
+  const shards = group.shards ?? 1;
+  return Array.from({ length: shards }, (_, index) => {
+    const part = `${index + 1}/${shards}`;
+    return {
+      id: shards === 1 ? group.id : `${group.id}-${index + 1}`,
+      label: shards === 1 ? group.label : `${group.label} ${part}`,
+      dev: group.dev,
+      files: group.specs.map(specFile).join(" "),
+      shard: shards === 1 ? "" : `--shard=${part}`,
+    };
+  });
+}
+
 /** The matrices and run flags the workflow reads, as `GITHUB_OUTPUT` lines. */
 export function outputs(plan: Plan): Record<string, string> {
   return {
     "e2e-run": String(plan.e2e.length > 0),
     e2e: JSON.stringify({
-      include: plan.e2e.map((group) => ({
-        id: group.id,
-        label: group.label,
-        dev: group.dev,
-        files: group.specs.map(specFile).join(" "),
-      })),
+      include: plan.e2e.flatMap(e2eJobs),
     }),
     "hosts-run": String(plan.hosts.length > 0),
     hosts: JSON.stringify({

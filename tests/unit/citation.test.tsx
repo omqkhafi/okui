@@ -26,9 +26,13 @@ describe("Citation", () => {
 
   test("is named for a screen reader with the count and every site", () => {
     const out = html(<Citation sources={THREE} />);
-    expect(out).toContain(`aria-label="${en.citation.heading(3)}: nature.com, who.int, bbc.co.uk"`);
+    // The name is the button's own text, so it holds what is shown and then the count and the sites.
+    const text = (markup: string) => markup.replaceAll("<!-- -->", "");
+    expect(text(out)).toContain(
+      `<span class="sr-only">, ${en.citation.heading(3)}: nature.com, who.int, bbc.co.uk</span>`,
+    );
     const one = html(<Citation sources={ONE} />);
-    expect(one).toContain(`aria-label="${en.citation.heading(1)}: example.com"`);
+    expect(text(one)).toContain(`, ${en.citation.heading(1)}: example.com</span>`);
   });
 
   test("says how many more there are, once an address twice is listed once", () => {
@@ -49,8 +53,9 @@ describe("Citation", () => {
     expect(html(<Citation sources={[]} />)).toBe("");
   });
 
-  test("the visible name is not read twice", () => {
-    expect(html(<Citation sources={ONE} />)).toMatch(
+  test("the visible name is part of the accessible name", () => {
+    expect(html(<Citation sources={ONE} />)).not.toContain("aria-label=");
+    expect(html(<Citation sources={ONE} />)).not.toMatch(
       /<span[^>]*aria-hidden="true"[^>]*>example\.com/,
     );
   });

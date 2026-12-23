@@ -185,10 +185,25 @@ function numberLines(hunk: DiffHunk) {
   return numbers;
 }
 
-function HunkLines({ hunk, label }: { hunk: DiffHunk; label: { add: string; remove: string } }) {
+function HunkLines({
+  hunk,
+  label,
+  name,
+}: {
+  hunk: DiffHunk;
+  label: { add: string; remove: string };
+  name: string;
+}) {
   const numbers = numberLines(hunk);
+  // Long lines scroll sideways, so the block can be reached by keyboard.
   return (
-    <div dir="ltr" className="overflow-x-auto py-1 font-mono text-xs leading-5">
+    <div
+      dir="ltr"
+      role="group"
+      aria-label={name}
+      tabIndex={0}
+      className="ok-focus-ring overflow-x-auto py-1 font-mono text-xs leading-5"
+    >
       {hunk.lines.map((line, index) => (
         <div
           key={index}
@@ -456,7 +471,11 @@ function DiffReview({
                     </span>
                   </div>
                   <div className={cn(decision === "reject" && "opacity-(--ok-disabled-opacity)")}>
-                    <HunkLines hunk={hunk} label={{ add: copy.added, remove: copy.removed }} />
+                    <HunkLines
+                      hunk={hunk}
+                      label={{ add: copy.added, remove: copy.removed }}
+                      name={file.path}
+                    />
                   </div>
                 </div>
               );

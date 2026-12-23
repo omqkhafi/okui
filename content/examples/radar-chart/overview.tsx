@@ -69,7 +69,7 @@ export default function RadarChartOverviewExample() {
         ))}
       </RadarChart>
       <div className="flex min-w-56 flex-col gap-1">
-        <h3 className="mb-1 text-sm font-semibold text-foreground">Campaign Performance</h3>
+        <h2 className="mb-1 text-sm font-semibold text-foreground">Campaign Performance</h2>
         {data.map((item, index) => (
           <Button
             key={item.label}

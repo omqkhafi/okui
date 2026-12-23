@@ -129,7 +129,7 @@ function lineSet(lines: readonly CodeLineRange[] | undefined) {
 // A line outside the focus: dimmed and slightly blurred, back in full while the pointer is over the
 // block or something in it has the focus. A reader who asked for more contrast sees every line.
 const DIM =
-  "transition-[opacity,filter] duration-(--ok-dur-base) motion-reduce:transition-none data-dimmed:opacity-(--ok-disabled-opacity) data-dimmed:blur-[1.5px] group-hover/code:data-dimmed:opacity-100 group-hover/code:data-dimmed:blur-none group-focus-within/code:data-dimmed:opacity-100 group-focus-within/code:data-dimmed:blur-none contrast-more:data-dimmed:opacity-100 contrast-more:data-dimmed:blur-none forced-colors:data-dimmed:opacity-100 forced-colors:data-dimmed:blur-none";
+  "transition-[opacity,filter] duration-(--ok-dur-base) motion-reduce:transition-none data-dimmed:opacity-85 data-dimmed:blur-[1.5px] group-hover/code:data-dimmed:opacity-100 group-hover/code:data-dimmed:blur-none group-focus-within/code:data-dimmed:opacity-100 group-focus-within/code:data-dimmed:blur-none contrast-more:data-dimmed:opacity-100 contrast-more:data-dimmed:blur-none forced-colors:data-dimmed:opacity-100 forced-colors:data-dimmed:blur-none";
 
 type LineKind = "added" | "removed" | "marked" | "command" | undefined;
 
