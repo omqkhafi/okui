@@ -176,6 +176,8 @@ test("reduced motion shows the lines at once", async ({ browser }) => {
 });
 
 test("a drag across a selectable chart selects a range, and Escape clears it", async ({ page }) => {
+  // Pointer steps wait on the page's running animations; selection does not depend on them.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, PAGES.en.url);
   const chart = page.getByRole("group", { name: "Traffic selection", exact: true });
   await chart.scrollIntoViewIfNeeded();

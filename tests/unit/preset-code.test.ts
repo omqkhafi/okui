@@ -161,7 +161,7 @@ describe("the command", () => {
     expect(presetCommand("10003k")).toBe(
       "bunx --bun shadcn@latest init --preset https://ui.omqkhafi.dev/r/preset/10003k.json",
     );
-    expect(INIT_URL).toBe("https://ui.omqkhafi.dev/r/init.json");
+    expect(INIT_URL).toBe("https://ui.omqkhafi.dev/init");
   });
 
   test("extractCode finds the code in a code, a URL or the whole command", () => {

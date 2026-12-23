@@ -9,6 +9,58 @@ const header = (page: Page) => page.getByRole("banner");
 const cliPanel = (page: Page) => page.getByRole("group", { name: /^(CLI|سطر الأوامر)$/ });
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
 
+// The hero shows the command it copies, on one line, at every width and in both directions.
+test.describe("home install command", () => {
+  const command = "bunx --bun shadcn@latest init https://ui.omqkhafi.dev/init";
+  for (const [locale, label, copy] of [
+    ["en", "Install command", /^Copy$/],
+    ["ar", "أمر التثبيت", /^نسخ$/],
+  ] as const) {
+    for (const width of [1440, 390]) {
+      test(`${locale} at ${width}: one line, Copy beside it, and it copies what it shows`, async ({
+        page,
+        context,
+      }) => {
+        await context.grantPermissions(CLEAR_CLIPBOARD_PERMISSIONS);
+        await page.setViewportSize({ width, height: 844 });
+        await open(page, `/${locale}`);
+        const box = page.getByRole("group", { name: label, exact: true });
+        await expect(box).toHaveText(command);
+        const button = page.locator(".hero-cli").getByRole("button", { name: copy });
+        const [text, chip] = [(await box.boundingBox())!, (await button.boundingBox())!];
+        expect(text.height).toBeLessThan(50);
+        // One block: the command and the actions under it have the same two edges.
+        const [cli, actions] = [
+          (await page.locator(".hero-cli").boundingBox())!,
+          (await page.locator(".hero-actions").boundingBox())!,
+        ];
+        expect(Math.abs(cli.x - actions.x)).toBeLessThan(1);
+        expect(Math.abs(cli.width - actions.width)).toBeLessThan(1);
+        expect(chip.x).toBeGreaterThanOrEqual(text.x + text.width);
+        expect(chip.y).toBeGreaterThanOrEqual(text.y);
+        expect(chip.y + chip.height).toBeLessThanOrEqual(text.y + text.height);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        await button.click();
+        await expect.poll(() => clipboard(page)).toBe(command);
+      });
+    }
+  }
+
+  test("a command wider than its box fades at the hidden edge and scrolls by keyboard", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/en");
+    const box = page.getByRole("group", { name: "Install command", exact: true });
+    await expect(box).toHaveAttribute("data-fade-end", "");
+    await expect(box).not.toHaveAttribute("data-fade-start");
+    await box.focus();
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowRight");
+    await expect(box).toHaveAttribute("data-fade-start", "");
+  });
+});
+
 test.describe("language", () => {
   test("the docs live under /docs, the header links to them, and the old addresses redirect", async ({
     page,

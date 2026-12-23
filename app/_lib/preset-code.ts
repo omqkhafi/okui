@@ -261,8 +261,11 @@ export function presetUrl(code: string, base: string = SITE_URL): string {
   return `${base}/r/preset/${code}.json`;
 }
 
-/** The static item of the default preset, for a project that wants no choices of its own. */
-export const INIT_URL = `${SITE_URL}/r/init.json`;
+/**
+ * The static item of the default preset, for a project that wants no choices of its own. A short
+ * address of `/r/init.json` (next.config.ts).
+ */
+export const INIT_URL = `${SITE_URL}/init`;
 
 export const INIT_COMMAND = "bunx --bun shadcn@latest init";
 

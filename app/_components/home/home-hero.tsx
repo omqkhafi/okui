@@ -5,11 +5,11 @@ import { useState } from "react";
 
 import { CheckIcon } from "@/lib/okui/icons/check";
 import { ChevronRightIcon } from "@/lib/okui/icons/chevron-right";
-import { CopyIcon } from "@/lib/okui/icons/copy";
 import { SparklesIcon } from "@/lib/okui/icons/sparkles";
 
 import { localePath, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
+import { INIT_COMMAND as INIT, INIT_URL } from "../../_lib/preset-code";
 import {
   INSTALL_COMMAND,
   REGISTRY_NAME,
@@ -19,9 +19,10 @@ import {
 } from "../../_lib/site";
 import { IntentLink as Link } from "../layout/intent-link";
 import { Icon } from "../site-icon";
+import { HeroCommand } from "./hero-command";
 import { useHomeLang } from "./home-lang";
 
-const INIT_COMMAND = `${SHADCN_RUN} init ${SITE_URL}/r/init.json`;
+const INIT_COMMAND = `${INIT} ${INIT_URL}`;
 
 function buildAiPrompt(lang: Locale): string {
   return [
@@ -49,20 +50,12 @@ export function HomeHero({
   const { lang, dir } = useHomeLang(locale);
   const site = siteMessages[lang];
   const h = site.home;
-  const [copied, setCopied] = useState(false);
   const [promptCopied, setPromptCopied] = useState(false);
 
   const eyebrow = h.eyebrow
     .replace("{version}", version)
     .replace("{components}", String(componentCount))
     .replace("{icons}", iconCount.toLocaleString("en-US"));
-
-  const copyInit = () => {
-    void navigator.clipboard.writeText(INIT_COMMAND).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    });
-  };
 
   const copyPrompt = () => {
     void navigator.clipboard.writeText(buildAiPrompt(lang)).then(() => {
@@ -83,46 +76,38 @@ export function HomeHero({
           {site.heroTitle} <span className="hero-title-tail">{site.heroTitleTail}</span>
         </h1>
         <p className="hero-subtitle ok-text">{h.subtitle}</p>
-        <div className="hero-actions">
-          <Link
-            href={localePath(lang, "/docs/components")}
-            className="hero-cta-primary ok-focus-ring ok-press"
-          >
-            <span>{h.primaryCta}</span>
-            <Icon icon={ChevronRightIcon} size={16} />
-          </Link>
-          <button
-            type="button"
-            className="hero-cta-cli ok-focus-ring ok-press"
-            title={INIT_COMMAND}
-            onClick={copyInit}
-          >
-            <span className="hero-cli-text" dir="ltr">
-              <span className="hero-cli-prompt" aria-hidden="true">
-                $
-              </span>{" "}
-              {INIT_COMMAND}
-            </span>
-            <span className="hero-cli-badge">
-              <Icon icon={copied ? CheckIcon : CopyIcon} size={14} />
-              <span>{copied ? h.copiedInit : site.copy}</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className="hero-cta-quiet ok-focus-ring ok-press"
-            data-copied={promptCopied ? "" : undefined}
-            onClick={copyPrompt}
-          >
-            <Icon icon={promptCopied ? CheckIcon : SparklesIcon} size={15} />
-            <span>{promptCopied ? h.copiedAiPrompt : h.copyAiPrompt}</span>
-          </button>
-          <Link
-            href={localePath(lang, "/create")}
-            className="hero-cta-quiet ok-focus-ring ok-press"
-          >
-            {h.secondaryCta}
-          </Link>
+        {/* One block: the command sets the width, and the actions share it. */}
+        <div className="hero-dock">
+          <HeroCommand
+            command={INIT_COMMAND}
+            label={h.initLabel}
+            copyLabel={site.copy}
+            copiedLabel={h.copiedInit}
+          />
+          <div className="hero-actions">
+            <Link
+              href={localePath(lang, "/docs/components")}
+              className="hero-cta-primary ok-focus-ring ok-press"
+            >
+              <span>{h.primaryCta}</span>
+              <Icon icon={ChevronRightIcon} size={16} />
+            </Link>
+            <Link
+              href={localePath(lang, "/create")}
+              className="hero-cta-quiet ok-focus-ring ok-press"
+            >
+              {h.secondaryCta}
+            </Link>
+            <button
+              type="button"
+              className="hero-cta-quiet ok-focus-ring ok-press"
+              data-copied={promptCopied ? "" : undefined}
+              onClick={copyPrompt}
+            >
+              <Icon icon={promptCopied ? CheckIcon : SparklesIcon} size={15} />
+              <span>{promptCopied ? h.copiedAiPrompt : h.copyAiPrompt}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
