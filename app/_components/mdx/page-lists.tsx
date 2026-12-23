@@ -6,7 +6,6 @@ import { localePath, type Locale } from "../../_lib/locale";
 import { siteMessages } from "../../_lib/messages";
 import { getReadingOrder } from "../../_lib/nav";
 import { plannedItems } from "../../_lib/planned";
-import { StatusBadge } from "../status-badge";
 
 function PageCards({
   pages,
@@ -23,10 +22,7 @@ function PageCards({
         {pages.map((page) => (
           <li key={page.path}>
             <Link href={localePath(locale, page.path)} className="related-card ok-focus-ring">
-              <span className="related-card-title">
-                {page.title}
-                {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
-              </span>
+              <span className="related-card-title">{page.title}</span>
               <span className="related-card-text">
                 <span>{page.description}</span>
               </span>
@@ -41,10 +37,7 @@ function PageCards({
       {pages.map((page) => (
         <li key={page.path}>
           <Link href={localePath(locale, page.path)} className="card ok-focus-ring ok-hover">
-            <span className="card-title">
-              {page.title}
-              {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
-            </span>
+            <span className="card-title">{page.title}</span>
             <span className="card-text">{page.description}</span>
           </Link>
         </li>

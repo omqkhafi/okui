@@ -13,7 +13,7 @@ import { FileList } from "../../app/_components/mdx/file-list";
 import { PlannedList } from "../../app/_components/mdx/page-lists";
 import { NAV_ICONS } from "../../app/_lib/nav-icons";
 import { iconItem, iconOfItem } from "../../app/_lib/icon-items";
-import { getPages, CATEGORIES, GROUPS, KINDS, STATUSES, type Page } from "../../app/_lib/content";
+import { getPages, CATEGORIES, GROUPS, KINDS, type Page } from "../../app/_lib/content";
 import { exampleFile, examplePath, EXAMPLES_ROOT } from "../../app/_lib/examples";
 import { lightScopeCss } from "../../app/_lib/light-scope";
 import { LOCALES, localePath, preferredLocale, switchLocalePath } from "../../app/_lib/locale";
@@ -129,15 +129,7 @@ describe("content", () => {
       expect(b.headings).toEqual(a.headings);
       expect(b.code).toEqual(a.code);
       expect(b.components).toEqual(a.components);
-      for (const key of [
-        "kind",
-        "group",
-        "order",
-        "status",
-        "item",
-        "example",
-        "related",
-      ] as const) {
+      for (const key of ["kind", "group", "order", "item", "example", "related"] as const) {
         expect(twin[key]).toEqual(page[key]);
       }
     });
@@ -145,7 +137,6 @@ describe("content", () => {
     test(`${page.path}: frontmatter and heading order are valid`, () => {
       expect(GROUPS).toContain(page.group);
       expect(KINDS).toContain(page.kind);
-      if (page.status) expect(STATUSES).toContain(page.status);
       if (page.kind === "component" && page.group === "components")
         expect(CATEGORIES).toContain(page.category!);
       // The template renders the only h1; the body starts at h2 and never skips a level.

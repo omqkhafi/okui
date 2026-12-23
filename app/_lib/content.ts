@@ -29,8 +29,6 @@ export const CATEGORIES = [
   "effects",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
-export const STATUSES = ["new", "beta", "stable"] as const;
-export type Status = (typeof STATUSES)[number];
 // `app` is a page the site draws itself (the Create page), listed by everything that lists pages
 // but not in the sidebar; its Markdown is the description the twin and llms.txt carry.
 export const KINDS = ["home", "doc", "component", "index", "app"] as const;
@@ -53,7 +51,6 @@ export type Page = {
   order: number;
   /** The sub-group of a component page in the sidebar. */
   category?: Category;
-  status?: Status;
   /** Locale-free path of the page this one belongs under. The sidebar lists it below that page. */
   parent?: string;
   /** Registry item the page installs. Component pages need one. */
@@ -121,7 +118,6 @@ function loadPage(locale: Locale, file: string): Page {
     order: typeof meta.order === "number" ? meta.order : 100,
     category:
       meta.category === undefined ? undefined : oneOf(meta.category, CATEGORIES, file, "category"),
-    status: meta.status === undefined ? undefined : oneOf(meta.status, STATUSES, file, "status"),
     parent: typeof meta.parent === "string" ? meta.parent : undefined,
     item,
     example,

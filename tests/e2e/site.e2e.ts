@@ -143,18 +143,6 @@ test.describe("layout", () => {
     await expect(nav.getByRole("link", { name: /^Button/ })).toBeVisible();
   });
 
-  test("the sidebar badges only `new` pages, while the page header keeps showing Beta", async ({
-    page,
-  }) => {
-    await open(page, "/en/docs/components/button");
-    // Every page is Beta for now, so a mark on every row said nothing.
-    await expect(page.locator(".docs-sidebar .badge")).toHaveCount(0);
-    await expect(page.locator(".page-title .badge")).toHaveText("Beta");
-    await open(page, "/ar/docs/components/button");
-    await expect(page.locator(".docs-sidebar .badge")).toHaveCount(0);
-    await expect(page.locator(".page-title .badge")).toHaveText("تجريبي");
-  });
-
   test("a reload keeps the open page in view in the sidebar, before and after hydration", async ({
     page,
   }) => {

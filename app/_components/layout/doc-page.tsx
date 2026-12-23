@@ -17,7 +17,6 @@ import { CONTROL_ICON } from "../control";
 import { CopyButton } from "../copy-button";
 import { JsonLd } from "../json-ld";
 import { PageContent } from "../mdx/page-content";
-import { StatusBadge } from "../status-badge";
 import { ScrollKeeper } from "./scroll-keeper";
 import { SidebarNav } from "./sidebar";
 import { SiteFrame } from "./site-frame";
@@ -43,7 +42,6 @@ export function DocPage({ page }: { page: Page }) {
             <div className="page-heading">
               <div className="page-title">
                 <h1 className="ok-text">{page.title}</h1>
-                {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
               </div>
               <p className="page-lead">{page.description}</p>
             </div>

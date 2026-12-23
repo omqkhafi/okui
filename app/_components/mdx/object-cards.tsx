@@ -15,7 +15,6 @@ import { VolumeHighIcon } from "@/lib/okui/icons/volume-high";
 import { getPageByPath, type Page } from "../../_lib/content";
 import { localePath, type Locale } from "../../_lib/locale";
 import { IntentLink as Link } from "../layout/intent-link";
-import { StatusBadge } from "../status-badge";
 
 // The icon of each page below Foundation. Pages below another page have no icon in the sidebar
 // (see nav-icons.ts), so the cards of the Foundation page carry their own.
@@ -57,7 +56,6 @@ export function ObjectCards({ to, locale }: { to: string; locale: Locale }) {
                   </span>
                 ) : null}
                 {page.nav ?? page.title}
-                {page.status ? <StatusBadge locale={locale} status={page.status} /> : null}
               </span>
               <span className="related-card-text">
                 <span>{page.description}</span>

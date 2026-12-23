@@ -129,7 +129,6 @@ const en = {
   pagination: "Pages",
   editOnGithub: "Edit on GitHub",
   related: "Related",
-  status: { new: "New", beta: "Beta", stable: "Stable" },
   // Component page
   installation: "Installation",
   preview: "Preview",
@@ -279,7 +278,7 @@ const en = {
       themesBody:
         "Contrast-safe neutral and tinted palettes, sharp or rounded, shared as one CLI preset.",
       themesCta: "Open studio",
-      iconsTitle: "{count} bilingual icons",
+      iconsTitle: "{count} icons, searchable in Arabic and English",
       iconsBody:
         "Five drawing styles in sharp and rounded families, with automatic RTL mirroring built in.",
       iconsCta: "Browse icons",
@@ -601,7 +600,6 @@ const ar: SiteMessages = {
   pagination: "الصفحات",
   editOnGithub: "حرّر على GitHub",
   related: "ذات صلة",
-  status: { new: "جديد", beta: "تجريبي", stable: "مستقر" },
   installation: "التثبيت",
   preview: "المعاينة",
   code: "الشيفرة",
@@ -739,7 +737,7 @@ const ar: SiteMessages = {
       themesTitle: "استوديو السمات والإعدادات",
       themesBody: "لوحات محايدة وملوّنة بتباين مضمون، حادّة أو مستديرة، تُشارك كأمر تهيئة واحد.",
       themesCta: "افتح الاستوديو",
-      iconsTitle: "{count} أيقونة متكاملة",
+      iconsTitle: "{count} أيقونة تبحث عنها بالعربية أو الإنجليزية",
       iconsBody:
         "خمسة أنماط رسم بعائلتين حادّة ومستديرة، مع انعكاس تلقائي للكتابة من اليمين إلى اليسار.",
       iconsCta: "تصفّح الأيقونات",

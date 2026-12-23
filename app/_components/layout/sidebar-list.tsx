@@ -27,7 +27,6 @@ export type SidebarPage = {
   /** The names the filter reads: the title and the shorter sidebar name. */
   terms: string[];
   icon?: ReactNode;
-  status?: { id: string; label: string };
   category?: { id: string; label: string };
   children: SidebarPage[];
 };
@@ -69,11 +68,6 @@ function PageItem({
           {page.icon}
           {page.label}
         </span>
-        {page.status ? (
-          <span className="badge" data-status={page.status.id}>
-            {page.status.label}
-          </span>
-        ) : null}
       </Link>
       {hit.children.length > 0 ? (
         <ul className="sidebar-children">

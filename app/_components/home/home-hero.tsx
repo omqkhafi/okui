@@ -101,7 +101,7 @@ export function HomeHero({
               <span className="hero-cli-prompt" aria-hidden="true">
                 $
               </span>{" "}
-              shadcn init @okui
+              {INIT_COMMAND}
             </span>
             <span className="hero-cli-badge">
               <Icon icon={copied ? CheckIcon : CopyIcon} size={14} />

@@ -4,7 +4,7 @@ A UI library for the OK (Omq Khafi) family: shadcn-compatible components, Arabic
 
 OKUI is consumed through a shadcn registry served at `ui.omqkhafi.dev`. Nothing is published to npm. This repository is the docs site and the registry source.
 
-Version 0.1.0. OKUI is 0.x: a minor release may break, and every break is listed in the [Changelog](https://ui.omqkhafi.dev/en/docs/changelog) for its release.
+OKUI 0.1.0 has 97 components (15 of them charts) and 1888 icons; set up a project with `bunx --bun shadcn@latest init https://ui.omqkhafi.dev/r/init.json`, and read the docs at [ui.omqkhafi.dev](https://ui.omqkhafi.dev).
 
 ## Develop
 

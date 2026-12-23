@@ -539,25 +539,6 @@
     color: var(--muted-foreground);
     vertical-align: middle;
   }
-  /* A status is a faint tint and a hairline, not a filled pill that outshouts the page. Each has
-     one hue, and the colors follow the light and dark page. */
-  .badge[data-status] {
-    border-color: oklch(0.6 0.14 var(--badge-hue) / 0.35);
-    background: oklch(0.6 0.14 var(--badge-hue) / 0.12);
-    color: oklch(0.4 0.12 var(--badge-hue));
-  }
-  .dark .badge[data-status] {
-    color: oklch(0.86 0.13 var(--badge-hue));
-  }
-  .badge[data-status="new"] {
-    --badge-hue: 155;
-  }
-  .badge[data-status="beta"] {
-    --badge-hue: 75;
-  }
-  .badge[data-status="stable"] {
-    --badge-hue: 250;
-  }
 
   /* ---------- Mobile drawer (a native dialog) ---------- */
   .drawer {
@@ -906,8 +887,7 @@
     cursor: not-allowed;
     opacity: 0.62;
   }
-  .sidebar-soon .badge,
-  .sidebar-group li > a .badge {
+  .sidebar-soon .badge {
     margin-inline-start: 0.5rem;
   }
 
@@ -1047,9 +1027,6 @@
     font-weight: 650;
     line-height: 1.15;
     letter-spacing: -0.02em;
-  }
-  .page-title .badge {
-    margin-inline-start: 0;
   }
   .page-header .page-lead {
     max-inline-size: none !important;
@@ -2336,7 +2313,14 @@
     background: color-mix(in oklab, var(--primary) 88%, var(--background));
   }
   .hero-cta-cli {
+    /* The whole command is shown, so on a narrow screen it wraps inside the button. */
+    flex-wrap: wrap;
+    block-size: auto;
+    min-block-size: 2.875rem;
+    max-inline-size: 100%;
+    padding-block: 0.5rem;
     padding-inline: 1rem 0.5rem;
+    white-space: normal;
     background: var(--card);
     color: var(--foreground);
     box-shadow: var(--shadow-md);
@@ -2345,6 +2329,9 @@
     background: color-mix(in oklab, var(--foreground) 5%, var(--card));
   }
   .hero-cli-text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     color: var(--muted-foreground);
@@ -2354,6 +2341,8 @@
   }
   .hero-cli-badge {
     display: inline-flex;
+    flex: none;
+    white-space: nowrap;
     align-items: center;
     gap: 0.3125rem;
     padding: 0.3125rem 0.625rem;
