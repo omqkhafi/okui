@@ -1056,11 +1056,14 @@ test.describe("the stored look on the first paint", () => {
           // Popups mount when the app runs, in any look; what is visible must already match.
           // A clear button is absent until the client sees that the field has text, and an example's
           // reload button until the client sees that it has changed (a lazy part arriving counts).
+          // A mention's chip is a React portal into its host, which no server can draw: UI SDK
+          // writes the host and the label, and the chip arrives when the app runs. The host is
+          // compared, what is inside it is not, and the labels are checked on their own below.
           .filter(
             (el) =>
               !el.closest(
-                "[data-presentation], [role=listbox], [role=menu], [role=dialog], [data-slot=input-clear], [data-stage-reload]",
-              ),
+                "[data-presentation], [role=listbox], [role=menu], [role=dialog], [data-slot=trigger-menu-content], [data-slot=input-clear], [data-stage-reload]",
+              ) && !el.parentElement?.closest("[data-slot=token-input-host]"),
           )
           .map(
             (el) =>
@@ -1073,6 +1076,12 @@ test.describe("the stored look on the first paint", () => {
           .join("\n"),
       );
     });
+
+  // What each mention reads as, without the trigger character and the kind a screen reader hears.
+  const mentions = (page: Page) =>
+    page
+      .locator("[data-slot=token-input-host] > span:first-child")
+      .evaluateAll((spans) => spans.map((el) => el.textContent!.replace(/^[@#/]/, "")));
 
   async function seed(page: Page, name: keyof typeof LOOKS) {
     const { cookie, settings } = LOOKS[name];
@@ -1101,6 +1110,7 @@ test.describe("the stored look on the first paint", () => {
         const first = page.locator(".stage-canvas > *").first();
         if (await first.count()) await expect(first).toBeVisible();
         const drawn = await snapshot(page);
+        const drawnMentions = await mentions(page);
         await blocked.close();
 
         // The default look draws other classes: the page really changed.
@@ -1119,6 +1129,8 @@ test.describe("the stored look on the first paint", () => {
         await livePage.goto(path);
         await expect(livePage.locator("html")).toHaveAttribute("data-pv-ready", "");
         const hydrated = await snapshot(livePage);
+        expect(await mentions(livePage), `${path} mentions`).toEqual(drawnMentions);
+        if (path.endsWith("/textarea")) expect(drawnMentions).toContain("Maya Chen");
         await live.close();
         expect(hydrated.length).toBe(drawn.length);
         hydrated.forEach((html, i) => {

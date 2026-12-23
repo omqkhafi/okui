@@ -170,13 +170,38 @@ test.describe("badge: text and typography", () => {
       // Ink counts descenders, so the two Arabic badges hold the same word and only the size differs.
       ["size-default-ar", 1.5],
       ["size-lg-ar", 1.5],
-      ["size-default-ar-marks", 1.5],
     ] as const;
     for (const [testId, limit] of cases) {
       const offset = await inkOffset(page, badge(page, testId));
       expect(Number.isFinite(offset), testId).toBe(true);
       expect(Math.abs(offset), testId).toBeLessThanOrEqual(limit + MEASURE_NOISE);
     }
+  });
+
+  // A word with marks and a descender (مُكتمِل) is not judged by its ink, which counts both: the rule
+  // is the optical band (docs/design-system.md, "Where text is centered"), the baseline and 0.655em
+  // above it, within 0.5px and one layout unit. Marks must not move the baseline either.
+  test("marks and descenders leave the band of an Arabic badge in the middle", async ({ page }) => {
+    await fixtures(page);
+    const bandOf = (testId: string) =>
+      badge(page, testId).evaluate((el) => {
+        // A badge is a flex box, so the probe sits in a run of text to find its baseline.
+        const text = el.textContent!;
+        const run = document.createElement("span");
+        const probe = document.createElement("span");
+        probe.style.cssText = "display:inline-block;vertical-align:baseline";
+        run.append(text, probe);
+        el.replaceChildren(run);
+        const box = el.getBoundingClientRect();
+        const baseline = probe.getBoundingClientRect().bottom - box.top;
+        el.textContent = text;
+        const size = Number.parseFloat(getComputedStyle(el).fontSize);
+        return { baseline, offset: baseline - (0.655 * size) / 2 - box.height / 2 };
+      });
+    const plain = await bandOf("size-default-ar");
+    const marked = await bandOf("size-default-ar-marks");
+    expect(marked.baseline).toBeCloseTo(plain.baseline, 1);
+    expect(Math.abs(marked.offset)).toBeLessThanOrEqual(0.5 + 1 / 64);
   });
 
   test("both scripts stay centered in an Arabic page", async ({ page }) => {
