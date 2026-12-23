@@ -357,7 +357,8 @@ function BubbleQuote({ author, render, className, children, ...props }: BubbleQu
     mergeProps(
       {
         "data-slot": "bubble-quote",
-        "aria-label": fallbackLabel,
+        // A description, not a name: the quote's own words are its name.
+        "aria-description": fallbackLabel,
         className: cn(
           "relative flex min-w-0 flex-col gap-0.5 ps-2.5 text-start",
           "before:pointer-events-none before:absolute before:inset-y-0.5 before:start-0 before:w-0.5 before:rounded-(--ok-radius-full) before:bg-current before:opacity-35",

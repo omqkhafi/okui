@@ -696,7 +696,7 @@ export const PasswordFieldToggle = mark(function PasswordFieldToggle({
   const part = PART[step];
   const selection = React.useRef<[number, number] | null>(null);
   return (
-    <span className={part.tokens}>
+    <span className={cn("flex", part.tokens)}>
       <Button
         type="button"
         variant="ghost"
@@ -854,7 +854,7 @@ export const PasswordFieldGenerate = mark(function PasswordFieldGenerate({
   const part = PART[step];
   const inactive = Boolean((disabled ?? ctx.disabled) || ctx.readOnly);
   return (
-    <span className={part.tokens}>
+    <span className={cn("flex", part.tokens)}>
       <Button
         type="button"
         variant="ghost"
@@ -894,7 +894,7 @@ export const PasswordFieldCopy = mark(function PasswordFieldCopy({
   const step = fieldStep(ctx.size);
   const part = PART[step];
   return (
-    <span className={part.tokens}>
+    <span className={cn("flex", part.tokens)}>
       <Button
         type="button"
         variant="ghost"

@@ -881,6 +881,7 @@ function InlineEdit({
       data-activation={activationMode}
       data-readonly={readOnly ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
+      aria-disabled={disabled || undefined}
       {...rest}
       onBlur={onRootBlur}
       style={{

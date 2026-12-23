@@ -387,7 +387,8 @@ describe("SignaturePad on the server", () => {
     expect(disabled).toContain('tabindex="-1"');
     expect(disabled).toContain('aria-disabled="true"');
     const readOnly = server(<SignaturePad readOnly />);
-    expect(readOnly).toContain('aria-readonly="true"');
+    // The pad is an image to assistive technology, a role that takes no aria-readonly.
+    expect(readOnly).not.toContain("aria-readonly");
     expect(readOnly).toContain("data-readonly");
   });
 

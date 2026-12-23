@@ -142,14 +142,15 @@ for (const locale of ["en", "ar"] as const) {
       await expect(chart.locator("table thead th")).toHaveText([t.visits]);
     });
 
-    test("it has no axe violations, in both themes", async ({ page }) => {
-      for (const theme of ["light", "dark"] as const) {
+    // A test for each theme: axe over every chart of the page takes most of one test's time.
+    for (const theme of ["light", "dark"] as const) {
+      test(`it has no axe violations (${theme})`, async ({ page }) => {
         await page.addInitScript((value) => localStorage.setItem("ok-theme", value), theme);
         await open(page, t.url);
         const results = await new AxeBuilder({ page }).include("[data-slot=chart]").analyze();
         expect(results.violations).toEqual([]);
-      }
-    });
+      });
+    }
   });
 }
 
@@ -256,6 +257,19 @@ test("new data tweens the chart: it is not remounted and the entrance does not p
 test("one chart goes from loading to ready: the label leaves and the chart can be used", async ({
   page,
 }) => {
+  // The page also draws a particle line with WebGL. Without a GPU that is software rendering, and
+  // releasing its context once it leaves the view blocks the page for tens of seconds. It has no part
+  // here, so it gets no WebGL and shows its plain line.
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      options?: unknown,
+    ) {
+      return type === "webgl" ? null : original.call(this, type, options);
+    } as typeof original;
+  });
   await open(page, PAGES.en.url);
   // The label leaves while the chart is ready, so the chart is marked once, by it, and found by the mark.
   await page

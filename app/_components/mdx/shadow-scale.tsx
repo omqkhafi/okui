@@ -35,17 +35,20 @@ const RUNG_CLASS: Record<ShadowRung, string> = {
 function Scope({
   mode,
   label,
+  name,
   children,
 }: {
   mode: "light" | "dark";
   label: string;
+  /** What the section is called: the page has two pairs, so the mode alone is not enough. */
+  name: string;
   children: ReactNode;
 }) {
   return (
     <section
       className={`${mode} flex flex-col gap-4 overflow-hidden rounded-(--ok-radius-surface-lg) bg-background px-5 pt-5 pb-12 text-foreground shadow-md`}
       data-ok-scope=""
-      aria-label={label}
+      aria-label={name}
     >
       <p className="m-0 text-xs font-medium text-muted-foreground" aria-hidden="true">
         {label}
@@ -67,10 +70,10 @@ function Panels({
   const t = SHADOW_PAGE[locale];
   return (
     <div role="group" aria-label={region} className="not-prose my-6 grid gap-4 lg:grid-cols-2">
-      <Scope mode="light" label={t.light}>
+      <Scope mode="light" label={t.light} name={`${region}, ${t.light}`}>
         {children}
       </Scope>
-      <Scope mode="dark" label={t.dark}>
+      <Scope mode="dark" label={t.dark} name={`${region}, ${t.dark}`}>
         {children}
       </Scope>
     </div>

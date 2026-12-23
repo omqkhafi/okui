@@ -331,7 +331,7 @@ describe("heat ramp", () => {
 
   test("the accent tone mixes the ring color of the theme into the background, and stops short", () => {
     expect(heatColor(1, "accent")).toContain(
-      "color-mix(in oklab, var(--background), var(--ring) 80.0%)",
+      "color-mix(in oklab, var(--background), var(--ring) 76.0%)",
     );
     expect(heatColor(0, "accent")).toContain("var(--ring) 0.0%");
     expect(heatColor(0.5, "accent", 1.35)).toContain("var(--foreground)");

@@ -1,6 +1,6 @@
 import { RichTextEditor } from "@/components/okui/rich-text-editor";
 
-const START = `# Release notes
+const START = `## Release notes
 
 Version 2.4 ships **Thursday**. Select any text to format it, or type \`/\` on an empty line for blocks.
 

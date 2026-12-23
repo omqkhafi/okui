@@ -25,7 +25,7 @@ const SOURCE: Record<
   Exclude<HeatTone, "neutral" | "teal" | "rose">,
   { token: string; share: number }
 > = {
-  accent: { token: "--ring", share: 80 },
+  accent: { token: "--ring", share: 76 },
   success: { token: "--success", share: 70 },
   info: { token: "--info", share: 70 },
   warning: { token: "--warning", share: 70 },
@@ -40,13 +40,13 @@ const SOURCE: Record<
 function heatColor(level: number, tone: HeatTone, reach = 1): string {
   const share = Math.max(0, Math.min(1, level));
   if (tone === "neutral") {
-    const lightness = `calc(l + (0.5 + 0.15 * l - l) * ${(share * reach).toFixed(3)})`;
+    const lightness = `calc(l + (0.49 + 0.15 * l - l) * ${(share * reach).toFixed(3)})`;
     return `oklch(from var(--background) ${lightness} 0 0)`;
   }
   if (tone === "teal" || tone === "rose") {
     // A fixed hue at the lightness of the ramp, with the chroma growing along it, so the two hues
     // carry the same weight at every step.
-    const lightness = `calc(l + (0.5 + 0.15 * l - l) * ${(share * reach).toFixed(3)})`;
+    const lightness = `calc(l + (0.49 + 0.15 * l - l) * ${(share * reach).toFixed(3)})`;
     const chroma = (0.05 + (reach > 1 ? 0.095 : 0.075) * share).toFixed(3);
     return `oklch(from var(--background) ${lightness} ${chroma} ${HUE[tone]})`;
   }

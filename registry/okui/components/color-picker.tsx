@@ -1181,7 +1181,8 @@ function ColorPicker({
             ref={trigger}
             style={held === null ? undefined : { width: held }}
             disabled={disabled}
-            aria-label={name}
+            // The swatch shows the value, so the name holds it too.
+            aria-label={`${name}, ${shown}`}
             className={cn(
               TRIGGER,
               FIELD_BOX[variant],

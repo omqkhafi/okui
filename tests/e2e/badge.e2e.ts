@@ -167,6 +167,7 @@ test.describe("badge: text and typography", () => {
       ["caps-lg", 1],
       ["size-default", 1],
       // Arabic shares the Latin baseline, so its body sits about 1.4px below the middle of a short badge.
+      // Ink counts descenders, so the two Arabic badges hold the same word and only the size differs.
       ["size-default-ar", 1.5],
       ["size-lg-ar", 1.5],
       ["size-default-ar-marks", 1.5],

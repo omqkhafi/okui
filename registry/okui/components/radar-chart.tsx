@@ -824,6 +824,9 @@ export function RadarGrid({
 
   const labelDelay = gridLabelDelay(levels, gridStagger);
 
+  // `animate` is part of each animated element's key below: the server render and hydration do not
+  // know of reduced motion, and an enter already running does not stop when `animate` turns off,
+  // so the element mounts again at its final place.
   return (
     <g className={className}>
       {/* Concentric grid rings */}
@@ -833,7 +836,7 @@ export function RadarGrid({
           <m.g
             animate={{ scale: 1, opacity: 1 }}
             initial={animate ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
-            key={`grid-${i}-${motionReplayKey}`}
+            key={`grid-${i}-${motionReplayKey}-${animate}`}
             style={{ transformOrigin: "0px 0px" }}
             transition={
               animate
@@ -857,7 +860,7 @@ export function RadarGrid({
           <m.g
             animate={{ opacity: 1 }}
             initial={animate ? { opacity: 0 } : { opacity: 1 }}
-            key={`level-label-${i}-${motionReplayKey}`}
+            key={`level-label-${i}-${motionReplayKey}-${animate}`}
             transition={
               animate
                 ? transitionWithDelay(
@@ -918,7 +921,7 @@ export function RadarAxis({
           <m.line
             animate={{ x2: targetX, y2: targetY }}
             initial={animate ? { x2: 0, y2: 0 } : { x2: targetX, y2: targetY }}
-            key={`axis-${metric.key}`}
+            key={`axis-${metric.key}-${animate}`}
             stroke={stroke}
             strokeOpacity={strokeOpacity}
             strokeWidth={1}
@@ -975,7 +978,7 @@ export function RadarLabels({
           <m.g
             animate={{ opacity: 1, x, y }}
             initial={animate ? { opacity: 0, x: 0, y: 0 } : { opacity: 1, x, y }}
-            key={`label-${metric.key}`}
+            key={`label-${metric.key}-${animate}`}
             transition={{
               opacity: {
                 duration: GRID_ANGLE_LABEL_FADE_S,

@@ -477,6 +477,8 @@ function ScrubInput({
   const unitText = typeof unit === "string" || typeof unit === "number" ? ` ${unit}` : "";
   const text = value === null ? undefined : `${written.format(value)}${unitText}`;
   const share = track ? fraction(value, min, max) : 0;
+  // What sits on the track's deeper fill takes full ink: the quiet ink is under 4.5:1 there.
+  const ink = track ? "text-foreground" : "text-muted-foreground";
 
   return (
     <>
@@ -539,7 +541,8 @@ function ScrubInput({
             data-slot="scrub-input-handle"
             data-scrubbing={scrubbing ? "" : undefined}
             className={cn(
-              "ok-text relative z-(--ok-z-raised) flex h-full shrink-0 items-center pe-(--ok-scrub-input-gap) font-medium text-muted-foreground transition-colors select-none [&_svg:not([class*='size-'])]:size-(--ok-scrub-input-icon)",
+              "ok-text relative z-(--ok-z-raised) flex h-full shrink-0 items-center pe-(--ok-scrub-input-gap) font-medium transition-colors select-none [&_svg:not([class*='size-'])]:size-(--ok-scrub-input-icon)",
+              ink,
               // A bare field has no side padding at the edge.
               variant === "bare" ? "ps-0" : "ps-(--ok-scrub-input-px)",
               onHandle
@@ -554,7 +557,10 @@ function ScrubInput({
         {prefix !== undefined && prefix !== null ? (
           <span
             data-slot="scrub-input-prefix"
-            className="ok-text relative z-(--ok-z-raised) flex shrink-0 items-center ps-(--ok-scrub-input-gap) text-muted-foreground"
+            className={cn(
+              "ok-text relative z-(--ok-z-raised) flex shrink-0 items-center ps-(--ok-scrub-input-gap)",
+              ink,
+            )}
           >
             {prefix}
           </span>
@@ -611,7 +617,8 @@ function ScrubInput({
           <span
             data-slot="scrub-input-unit"
             className={cn(
-              "ok-text relative z-(--ok-z-raised) flex shrink-0 items-center text-muted-foreground select-none",
+              "ok-text relative z-(--ok-z-raised) flex shrink-0 items-center select-none",
+              ink,
               variant === "bare" ? "pe-0" : "pe-(--ok-scrub-input-px)",
             )}
           >

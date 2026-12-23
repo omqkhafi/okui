@@ -75,7 +75,11 @@ test.describe("the Icons page", () => {
     await openIcons(page, "/en/icons");
     await cell(page, "arrow-up").hover();
     await expect(page.getByRole("tooltip")).toHaveText("arrow-up");
-    await cell(page, "arrow-down").focus();
+    // The keys open a tooltip, a focus() from script does not: walk to the next cell with an arrow.
+    await page.mouse.move(0, 0);
+    await expect(page.getByRole("tooltip")).toBeHidden();
+    await cell(page, "arrow-up").focus();
+    await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("tooltip")).toHaveText("arrow-down");
     // The shapes and styles are icons, named the same way, and the search says how many it holds.
     await page.getByRole("radio", { name: "Solid" }).hover();

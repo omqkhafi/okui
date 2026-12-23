@@ -641,7 +641,6 @@ export function SignaturePad({
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
         aria-disabled={disabled || undefined}
-        aria-readonly={readOnly || undefined}
         data-empty={empty ? "" : undefined}
         data-readonly={readOnly ? "" : undefined}
         data-disabled={disabled ? "" : undefined}

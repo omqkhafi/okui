@@ -178,10 +178,20 @@ function Textarea(all: TextareaProps) {
     menuController,
     minRows,
     maxRows,
+    onFocus,
     ...props
   } = all;
   const { variant, focusRing } = useFieldLook({ variant: ownVariant, focusRing: ownRing });
   const composed = useComposedRefs(ref, warnWhenUnnamed);
+  // React writes `defaultValue = ""` on every re-render of an uncontrolled textarea. Until something
+  // else has set the value, that empties the text Firefox is still composing (an input method).
+  // Writing the value once from script makes it the field's own, and costs nothing: it is unchanged.
+  const keepText = (event: React.FocusEvent<HTMLTextAreaElement>) => {
+    const field = event.currentTarget;
+    const current = field.value;
+    field.value = current;
+    onFocus?.(event);
+  };
   const { px, text } = controlSize(STEP[size]);
   if (triggers && triggers.length > 0) {
     return (
@@ -190,6 +200,7 @@ function Textarea(all: TextareaProps) {
           <TextareaPrimitive
             dir={dir}
             ref={composed}
+            onFocus={keepText}
             data-variant={variant}
             autoResize={autoResize}
             className={cn(
@@ -209,6 +220,7 @@ function Textarea(all: TextareaProps) {
       >
         <TriggeredTextarea
           {...props}
+          onFocus={onFocus}
           ref={composed}
           dir={dir}
           triggers={triggers}
@@ -260,6 +272,7 @@ function Textarea(all: TextareaProps) {
   return (
     <TextareaPrimitive
       ref={composed}
+      onFocus={keepText}
       dir={dir}
       data-variant={variant}
       autoResize={autoResize}

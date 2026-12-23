@@ -17,7 +17,7 @@ export default function AccordionOverviewExample() {
       className="w-full max-w-md"
     >
       <AccordionItem value="shipping">
-        <AccordionHeader>
+        <AccordionHeader as="h2">
           <AccordionTrigger>What are your shipping options?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>
@@ -26,7 +26,7 @@ export default function AccordionOverviewExample() {
         </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="returns">
-        <AccordionHeader>
+        <AccordionHeader as="h2">
           <AccordionTrigger>What is your return policy?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>
@@ -35,7 +35,7 @@ export default function AccordionOverviewExample() {
         </AccordionPanel>
       </AccordionItem>
       <AccordionItem value="support">
-        <AccordionHeader>
+        <AccordionHeader as="h2">
           <AccordionTrigger>How can I reach support?</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>

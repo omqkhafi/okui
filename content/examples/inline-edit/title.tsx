@@ -4,7 +4,7 @@ export default function InlineEditTitleExample() {
   return (
     <div className="flex w-96 max-w-full flex-col gap-1">
       <InlineEdit
-        as="h1"
+        as="h2"
         label="Project name"
         variant="bare"
         size="xl"

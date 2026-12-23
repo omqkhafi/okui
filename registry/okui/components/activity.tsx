@@ -176,7 +176,6 @@ function Activity({
                   size="sm"
                   pressed={shown.has(kind)}
                   onPressedChange={(on) => toggle(kind, on)}
-                  aria-label={copy.kinds[kind]}
                   data-kind={kind}
                   className="gap-1.5"
                 >

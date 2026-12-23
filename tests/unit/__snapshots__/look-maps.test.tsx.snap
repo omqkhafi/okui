@@ -592,13 +592,13 @@ exports[`every look map renders the same classes in each look and size date pick
   "bare": {
     "box": "ok-text ok-shake text-foreground bg-transparent outline-none forced-colors:border ok-bare-autofill has-[[aria-invalid=true],[data-invalid]]:text-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] w-60",
     "classes": 80,
-    "hash": "ba39a79758512731",
+    "hash": "9c7d1a30988945e3",
     "popup": "group/popup ok-popup ok-text z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto whitespace-normal text-popover-foreground data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
   "soft": {
     "box": "ok-text ok-shake text-foreground outline-transparent rounded-(--ok-radius-control) bg-(--ok-fill-2) forced-colors:border transition-[background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) hover:bg-(--ok-fill-3) has-[[data-valid]]:bg-success/10 has-[[data-valid]]:hover:bg-success/15 has-[[aria-invalid=true],[data-invalid]]:bg-destructive/12 has-[[aria-invalid=true],[data-invalid]]:hover:bg-destructive/16 has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] has-[[data-readonly]]:bg-transparent has-[[data-readonly]]:hover:bg-transparent has-[input:disabled,textarea:disabled]:opacity-50 has-[input:disabled,textarea:disabled]:pointer-events-none relative inline-flex min-w-0 items-center [--ok-date-picker-field:var(--ok-control-md)] [--ok-date-picker-button:var(--ok-control-xs)] [--ok-date-picker-px:var(--ok-control-md-px)] [--ok-date-picker-icon:var(--ok-control-md-icon)] h-(--ok-control-md) gap-(--ok-control-md-gap) text-(length:--ok-control-md-text) leading-(--ok-control-md-leading) px-(--ok-control-md-px) [--ok-mark:var(--ok-field-mark,var(--ok-ring-color))] contrast-more:[--ok-mark:var(--ok-field-mark,color-mix(in_oklab,var(--ok-ring-color)_var(--ok-mark-share,15%),var(--foreground)))] has-[[data-type]:focus-visible]:outline-solid has-[[data-type]:focus-visible]:outline-1 has-[[data-type]:focus-visible]:outline-offset-2 has-[[data-type]:focus-visible]:outline-(--ok-mark) has-[[data-type]:focus-visible]:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_9%)] contrast-more:has-[[data-type]:focus-visible]:outline-2 w-60",
     "classes": 80,
-    "hash": "ee599a6fa21490fd",
+    "hash": "5e5addd267cad9ec",
     "popup": "group/popup ok-popup ok-text z-(--ok-z-popup) pointer-events-auto m-0 max-h-(--available-height) max-w-[calc(100vw-1rem)] overflow-auto whitespace-normal text-popover-foreground data-[presentation=sheet]:ok-edge-contrast data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-none data-[presentation=sheet]:rounded-(--ok-radius-surface) data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:bg-(--ok-surface-float) data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] data-[presentation=sheet]:shadow-lg [--ok-popup-duration:var(--ok-dur-modal)] [--ok-popup-scale:1] [--ok-popup-slide:0px] data-[presentation=popover]:overflow-visible data-ending-style:opacity-0 [--m-bs:0px] [--m-be:0px] [--m-is:0px] [--m-ie:0px] [--m-r:var(--ok-radius-surface)] [&:is([data-starting-style],[data-ending-style])]:[--m-r:var(--ok-radius-control)] [&:is([data-starting-style],[data-ending-style])]:[--m-ie:max(0px,calc(100%-var(--anchor-width)))] [&:is([data-starting-style],[data-ending-style])]:[--m-be:max(0px,calc(100%-var(--anchor-height)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-is:max(0px,calc(100%-var(--anchor-width)))] [&[data-align=end]:is([data-starting-style],[data-ending-style])]:[--m-ie:0px] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-bs:max(0px,calc(100%-var(--anchor-height)))] [&[data-side=top]:is([data-starting-style],[data-ending-style])]:[--m-be:0px]",
   },
 }
@@ -1193,13 +1193,13 @@ exports[`every look map renders the same classes in each look and size file drop
 {
   "bare": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-md) text-center gap-1.5",
-    "classes": 6,
-    "hash": "c5a2279be584cf03",
+    "classes": 7,
+    "hash": "36e7d55dd24ef069",
   },
   "soft": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-md) text-center gap-1.5",
-    "classes": 6,
-    "hash": "cd5284cd11dc25cb",
+    "classes": 7,
+    "hash": "3950957bba9b86c1",
   },
 }
 `;
@@ -1208,13 +1208,13 @@ exports[`every look map renders the same classes in each look and size file drop
 {
   "bare": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-lg) text-center gap-2",
-    "classes": 6,
-    "hash": "5c48a3e4cd990ce3",
+    "classes": 7,
+    "hash": "a4e6334a256f2fe1",
   },
   "soft": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-(--ok-space-inset-lg) text-center gap-2",
-    "classes": 6,
-    "hash": "cc6a186b0df66c65",
+    "classes": 7,
+    "hash": "9513069502f7fe8e",
   },
 }
 `;
@@ -1223,13 +1223,13 @@ exports[`every look map renders the same classes in each look and size file drop
 {
   "bare": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-[calc(var(--ok-space-inset-xl)*1.25)] text-center gap-3",
-    "classes": 6,
-    "hash": "4b11166231121d50",
+    "classes": 7,
+    "hash": "914cc2477e1f91bd",
   },
   "soft": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) flex-col items-center justify-center rounded-(--ok-radius-surface) p-[calc(var(--ok-space-inset-xl)*1.25)] text-center gap-3",
-    "classes": 6,
-    "hash": "fa1ca7c0daf254fa",
+    "classes": 7,
+    "hash": "e65b98801543db43",
   },
 }
 `;
@@ -1238,13 +1238,13 @@ exports[`every look map renders the same classes in each look and size file drop
 {
   "bare": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-0.75 pe-3",
-    "classes": 6,
-    "hash": "c6bb18b978b91aa3",
+    "classes": 7,
+    "hash": "0caf1e5566b933ba",
   },
   "soft": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-sm) flex-row items-center gap-3 rounded-(--ok-radius-control-sm) p-0.75 pe-3",
-    "classes": 6,
-    "hash": "4478d06b3074a5a8",
+    "classes": 7,
+    "hash": "26e14a8282e912f1",
   },
 }
 `;
@@ -1253,13 +1253,13 @@ exports[`every look map renders the same classes in each look and size file drop
 {
   "bare": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-0.75 pe-3",
-    "classes": 6,
-    "hash": "f6468271d26f3cfc",
+    "classes": 7,
+    "hash": "4f737340b8f998ea",
   },
   "soft": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-md) flex-row items-center gap-3 rounded-(--ok-radius-control) p-0.75 pe-3",
-    "classes": 6,
-    "hash": "96d7cbb294e95994",
+    "classes": 7,
+    "hash": "b341c1a50c289ea9",
   },
 }
 `;
@@ -1268,13 +1268,13 @@ exports[`every look map renders the same classes in each look and size file drop
 {
   "bare": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-transparent ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-0.75 pe-3",
-    "classes": 6,
-    "hash": "ef00d2608d48572e",
+    "classes": 7,
+    "hash": "73fb312fe103bdcb",
   },
   "soft": {
     "box": "group/dz ok-text relative isolate flex w-full min-w-0 border text-foreground outline-transparent select-none [--ok-edge:var(--border-strong,var(--border))] transition-[border-color,background-color,outline-color] duration-(--ok-dur-hover) ease-(--ok-ease-out) data-disabled:cursor-not-allowed data-disabled:opacity-50 has-[[aria-invalid=true],[data-invalid]]:border-destructive has-[[aria-invalid=true],[data-invalid]]:[--ok-ring-color:var(--destructive)] has-[[aria-invalid=true],[data-invalid]]:[--ok-mark-share:100%] data-drag-accept:border-solid data-drag-accept:border-foreground data-drag-accept:bg-foreground/10 data-drag-reject:border-solid data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 border-dashed border-transparent bg-muted data-filled:bg-muted ok-hover [--ok-hover-overlay:var(--ok-hover-quiet)] [--ok-press-overlay:var(--ok-press-quiet)] has-[[data-dz-trigger]:focus-visible]:border-solid has-[[data-dz-trigger]:focus-visible]:border-(--ok-ring-color) min-h-(--ok-control-lg) flex-row items-center gap-3 rounded-(--ok-radius-control-lg) p-0.75 pe-3",
-    "classes": 6,
-    "hash": "7543c84a90d46fe8",
+    "classes": 7,
+    "hash": "2738baa51d6b2e7c",
   },
 }
 `;
@@ -2541,12 +2541,12 @@ exports[`every look map renders the same classes in each look and size calendar 
   "bare": {
     "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) bg-card p-(--ok-space-inset-md) text-card-foreground shadow-md forced-colors:border",
     "classes": 60,
-    "hash": "e6c4bcb395bf8216",
+    "hash": "eb5fc9954f0542f8",
   },
   "soft": {
     "box": "ok-text w-full min-w-80 rounded-(--ok-radius-surface-lg) bg-card p-(--ok-space-inset-md) text-card-foreground shadow-md forced-colors:border",
     "classes": 60,
-    "hash": "e6c4bcb395bf8216",
+    "hash": "eb5fc9954f0542f8",
   },
 }
 `;

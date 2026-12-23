@@ -1054,11 +1054,12 @@ test.describe("the stored look on the first paint", () => {
       ].map((root) =>
         [root, ...root.querySelectorAll("*")]
           // Popups mount when the app runs, in any look; what is visible must already match.
-          // A clear button is absent until the client sees that the field has text.
+          // A clear button is absent until the client sees that the field has text, and an example's
+          // reload button until the client sees that it has changed (a lazy part arriving counts).
           .filter(
             (el) =>
               !el.closest(
-                "[data-presentation], [role=listbox], [role=menu], [role=dialog], [data-slot=input-clear]",
+                "[data-presentation], [role=listbox], [role=menu], [role=dialog], [data-slot=input-clear], [data-stage-reload]",
               ),
           )
           .map(

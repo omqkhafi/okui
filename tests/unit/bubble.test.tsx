@@ -208,7 +208,7 @@ describe("BubbleQuote and BubbleMeta", () => {
       </Bubble>,
     );
     expect(out).toContain("<button");
-    expect(out).toContain(`aria-label="${en.bubble.replyTo("Omar")}"`);
+    expect(out).toContain(`aria-description="${en.bubble.replyTo("Omar")}"`);
     expect(out).toContain("Omar");
     expect(out).toContain("Original message");
   });

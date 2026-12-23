@@ -639,7 +639,9 @@ describe("FileDropzone on the server", () => {
     );
     const trigger = slot(html, "file-input-trigger")!;
     expect(trigger.startsWith("<button")).toBe(true);
-    expect(trigger).toContain('aria-label="Files"');
+    // The zone's name follows the visible words, so the trigger can be asked for by either.
+    expect(trigger).not.toContain("aria-label=");
+    expect(html).toMatch(/<span class="sr-only">, (<!-- -->)?Files<\/span>/);
     const hint = /<p id="([^"]+)"[^>]*>([^<]*)<\/p>/.exec(html)!;
     expect(trigger).toContain(`aria-describedby="${hint[1]}"`);
     expect(hint[2]).toBe("Accepts images and PDF · Up to 5 MB each · Up to 3 files");

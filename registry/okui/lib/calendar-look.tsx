@@ -40,7 +40,7 @@ const SIZE: Record<CalendarSize, { day: string; row: string; head: string; heade
 // by reading the source.
 const MARKS = [
   "data-today:font-semibold data-today:after:absolute data-today:after:inset-x-0 data-today:after:bottom-1 data-today:after:mx-auto data-today:after:size-1 data-today:after:rounded-full data-today:after:bg-current",
-  "data-outside:text-muted-foreground/50",
+  "data-outside:text-muted-foreground",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent",
 ].join(" ");
 

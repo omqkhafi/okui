@@ -1321,7 +1321,8 @@ function ToolView(props: ToolViewProps) {
         <Menu>
           <ToolbarButton
             render={<MenuTrigger />}
-            aria-label={label}
+            // The name starts with what the button shows, so it can be asked for by that.
+            aria-label={`${text.blocks[state?.block ?? "paragraph"]}, ${label}`}
             disabled={off}
             className="min-w-28 justify-between gap-2"
           >
