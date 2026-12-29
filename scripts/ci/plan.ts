@@ -589,6 +589,12 @@ export function e2eJobs(plan: Plan, tree: Tree): E2eJob[] {
   );
 }
 
+/**
+ * Two or more e2e jobs share the build of the `site-build` job. A single job builds for itself: a job before it
+ * would only add a wait.
+ */
+export const sharesBuild = (jobs: readonly E2eJob[]) => jobs.length > 1;
+
 const list = (names: readonly string[], most: number) =>
   names.length <= most
     ? names.join(", ")
@@ -621,6 +627,7 @@ export function summary(plan: Plan, tree: Tree): string {
     "- verify: always",
     `- e2e: ${jobs.length === 0 ? "none" : `${jobs.length} job${jobs.length === 1 ? "" : "s"}`}`,
     ...(plan.mode === "selected" ? jobs.map((job) => `  - ${job.label}`) : []),
+    `- site build for e2e: ${jobs.length === 0 ? "none" : sharesBuild(jobs) ? "one, shared by the e2e jobs" : "in the e2e job"}`,
     `- hosts: ${plan.hosts.length === 0 ? "none" : "all"}`,
   );
   if (plan.rows.length > 0) {
@@ -640,6 +647,7 @@ export function outputs(plan: Plan, tree: Tree): Record<string, string> {
   return {
     "e2e-run": String(jobs.length > 0),
     e2e: JSON.stringify({ include: jobs }),
+    "site-build-run": String(sharesBuild(jobs)),
     "hosts-run": String(plan.hosts.length > 0),
     hosts: JSON.stringify({
       include: plan.hosts.map((group) => ({ label: group.label, only: group.hosts.join(",") })),
