@@ -1,8 +1,26 @@
 // SPDX-License-Identifier: Apache-2.0
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { defineConfig, devices } from "@playwright/test";
 
 const port = 3000;
 const devPort = 3100;
+
+// `OKUI_E2E_PREBUILT=on`: the build is already here (in CI, from the `site-build` job), so only start it. When
+// it is not here, stop: building without a word would hide that the shared build did not arrive.
+const prebuilt = process.env.OKUI_E2E_PREBUILT === "on";
+if (prebuilt) {
+  const missing = [".next/BUILD_ID", "public/r/registry.json"].filter(
+    (file) => !existsSync(join(import.meta.dirname, file)),
+  );
+  if (missing.length > 0) {
+    throw new Error(
+      `OKUI_E2E_PREBUILT=on, but there is no site build here (missing ${missing.join(" and ")}). ` +
+        "Run `bun run build` first, or unset OKUI_E2E_PREBUILT to let Playwright build the site.",
+    );
+  }
+}
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -52,7 +70,7 @@ export default defineConfig({
   // on first request, which made the dev server too slow for the clicks the specs make.
   webServer: [
     {
-      command: `bun --bun next build && bun --bun next start --port ${port}`,
+      command: `${prebuilt ? "" : "bun --bun next build && "}bun --bun next start --port ${port}`,
       url: `http://localhost:${port}/en`,
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,

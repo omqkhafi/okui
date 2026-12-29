@@ -31,6 +31,7 @@ jobs:
     outputs:
       e2e: ${{ steps.plan.outputs.e2e }}
       e2e-run: ${{ steps.plan.outputs.e2e-run }}
+      site-build-run: ${{ steps.plan.outputs.site-build-run }}
       hosts: ${{ steps.plan.outputs.hosts }}
       hosts-run: ${{ steps.plan.outputs.hosts-run }}
     steps:
@@ -123,40 +124,38 @@ jobs:
           test "$CHANGES" = "success"
           if [ "$PLANNED" = "true" ]; then test "$GROUPS_RESULT" = "success"; else test "$GROUPS_RESULT" = "skipped"; fi
 
-  # axe and browser flows against the production build, in English and Arabic. Each matrix entry runs
-  # `playwright test <its files> [--shard=i/N]` (the config decides the browsers per file). The matrix comes
-  # from `changes`: on a pull request the picked specs packed into jobs, with the docs pages axe checks in
-  # OKUI_A11Y_PAGES; in a full run the groups of scripts/ci/groups.ts. `dev: "on"` starts the dev web server
-  # (port 3100). `tests/unit/ci-groups.test.ts` checks that every tests/e2e/*.e2e.ts is in exactly one group,
-  # or it never runs in a full run. The `e2e` job below is the one stable check name.
-  e2e-group:
-    name: e2e (${{ matrix.label }})
+  # The one site build of a run with two or more e2e jobs: the registry and `next build`, handed to every
+  # `e2e-group` job as an artifact. With one e2e job there is nothing to share, so that job builds for itself and
+  # this one is skipped; the planner says which (`site-build-run`). `verify` keeps its own build, because the
+  # required check must not wait for this one. The steps and the container marked with `&` are the ones
+  # `e2e-group` reuses with `*`: a Next build can record absolute paths, so both run in one image and workspace.
+  site-build:
+    name: site-build
     needs: changes
-    if: needs.changes.outputs.e2e-run == 'true'
+    if: needs.changes.outputs.site-build-run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     # The official Playwright image holds the browsers and their system packages, so nothing is installed with
     # apt or downloaded per run. Its version is the `@playwright/test` of bun.lock and its Ubuntu the one of
     # `ubuntu-latest`; `tests/unit/ci-groups.test.ts` fails when the version differs.
-    container:
+    container: &playwright
       image: mcr.microsoft.com/playwright:v1.66.1-resolute
       # The runner's user, which owns the workspace and HOME (Firefox does not start as root in a HOME of
       # another user). `--ipc=host`: Chromium can run out of the container's small shared memory.
       options: --user 1001 --ipc=host
-    defaults:
+    defaults: &bash
       run:
         # A container job's default is `sh`.
         shell: bash
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.changes.outputs.e2e) }}
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       # setup-bun needs `unzip`, which the image does not have, so Bun comes from its npm package, a tar.gz. The
       # version is "packageManager" in package.json.
-      - name: setup bun
+      - &setup-bun
+        name: setup bun
         run: |
           version="$(node -p 'require("./package.json").packageManager.split("@")[1]')"
           mkdir -p "$RUNNER_TEMP/bun"
@@ -166,24 +165,90 @@ jobs:
           echo "$RUNNER_TEMP/bun" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/bun/bun" --version
       # Bun's package cache is content-addressed, so restoring a stale one is safe.
-      - uses: actions/cache@v6
+      - &bun-cache
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-e2e-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
-      # `next build` runs inside the Playwright web server; Next reuses its compiler cache when the sources match.
+      - &install
+        run: bun install --frozen-lockfile
+      # Next reuses its compiler cache when the sources match.
       - uses: actions/cache@v6
-        with:
+        with: &next-cache
           path: .next/cache
           key: next-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('app/**', 'registry/**', 'content/**', 'proxy.ts', 'next.config.ts') }}
           restore-keys: next-e2e-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
-      # The e2e specs fetch /r/*.json, which is served from the built registry.
-      - run: bun run registry:build
+      - run: bun run build
+      # One compressed tar, because the build is thousands of files. Left out: the compiler cache, the
+      # `standalone` copy (`next start` does not read it), and what a dev server or a trace writes. It is
+      # made in the workspace: in a container job the `runner.temp` expression is the host's path.
+      - name: pack the build
+        run: >-
+          tar -I "zstd -3 -T0" -cf site-build.tar.zst
+          --exclude=.next/cache --exclude=.next/standalone --exclude=.next/dev
+          --exclude=.next/trace --exclude=.next/trace-build
+          .next public/r
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-build
+          path: site-build.tar.zst
+          if-no-files-found: error
+          # Already compressed. Only the jobs of this run read it.
+          compression-level: 0
+          retention-days: 1
+          # A re-run of all jobs replaces the build of the attempt before.
+          overwrite: true
+
+  # axe and browser flows against the production build, in English and Arabic. Each matrix entry runs
+  # `playwright test <its files> [--shard=i/N]` (the config decides the browsers per file). The matrix comes
+  # from `changes`: on a pull request the picked specs packed into jobs, with the docs pages axe checks in
+  # OKUI_A11Y_PAGES; in a full run the groups of scripts/ci/groups.ts. `dev: "on"` starts the dev web server
+  # (port 3100), which writes to .next/dev, beside the build and not over it. `tests/unit/ci-groups.test.ts`
+  # checks that every tests/e2e/*.e2e.ts is in exactly one group, or it never runs in a full run. The `e2e` job
+  # below is the one stable check name.
+  e2e-group:
+    name: e2e (${{ matrix.label }})
+    needs: [changes, site-build]
+    # `site-build` is skipped when a single job builds for itself, and a skipped need would skip this job too, so
+    # the condition is spelled out: planned, and the shared build either not planned or done.
+    if: >-
+      !cancelled() && needs.changes.outputs.e2e-run == 'true' &&
+      (needs.changes.outputs.site-build-run != 'true' || needs.site-build.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: *playwright
+    defaults: *bash
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.changes.outputs.e2e) }}
+    steps:
+      - *checkout
+      - *setup-bun
+      - *bun-cache
+      - *install
+      # The build of `site-build`: Playwright only starts it (OKUI_E2E_PREBUILT below).
+      - if: needs.changes.outputs.site-build-run == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: site-build
+      - name: unpack the build
+        if: needs.changes.outputs.site-build-run == 'true'
+        run: |
+          tar -I unzstd -xf site-build.tar.zst
+          rm site-build.tar.zst
+      # The only e2e job of the run builds for itself: `next build` runs inside the Playwright web server, and the
+      # specs fetch /r/*.json, which is served from the built registry.
+      - if: needs.changes.outputs.site-build-run != 'true'
+        uses: actions/cache@v6
+        with: *next-cache
+      - if: needs.changes.outputs.site-build-run != 'true'
+        run: bun run registry:build
       - run: bun run test:e2e ${{ matrix.files }} ${{ matrix.shard }} --reporter=github,json
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-results/${{ matrix.id }}.json
           OKUI_E2E_DEV_SERVER: ${{ matrix.dev }}
+          OKUI_E2E_PREBUILT: ${{ needs.changes.outputs.site-build-run == 'true' && 'on' || 'off' }}
           OKUI_A11Y_PAGES: ${{ matrix.pages }}
       # Per-group counts and time per spec file (retries included), for reading the timing of a run.
       - if: always() && hashFiles('e2e-results/*.json') != ''
@@ -197,19 +262,24 @@ jobs:
           retention-days: 7
 
   # Not a required check (yet): the stable `e2e` name for all browser specs. Passes when every planned group
-  # passed, or when nothing was planned; a failed or cancelled group, or a failed `changes`, fails it.
+  # passed, or when nothing was planned; a failed or cancelled group or `site-build`, or a failed `changes`,
+  # fails it.
   e2e:
     name: e2e
     if: always()
-    needs: [changes, e2e-group]
+    needs: [changes, site-build, e2e-group]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - env:
           CHANGES: ${{ needs.changes.result }}
           PLANNED: ${{ needs.changes.outputs.e2e-run }}
+          BUILD_PLANNED: ${{ needs.changes.outputs.site-build-run }}
+          BUILD_RESULT: ${{ needs.site-build.result }}
           GROUPS_RESULT: ${{ needs.e2e-group.result }}
         run: |
           echo "changes: $CHANGES, planned: $PLANNED, e2e-group: $GROUPS_RESULT"
+          echo "site-build planned: $BUILD_PLANNED, site-build: $BUILD_RESULT"
           test "$CHANGES" = "success"
+          if [ "$BUILD_PLANNED" = "true" ]; then test "$BUILD_RESULT" = "success"; else test "$BUILD_RESULT" = "skipped"; fi
           if [ "$PLANNED" = "true" ]; then test "$GROUPS_RESULT" = "success"; else test "$GROUPS_RESULT" = "skipped"; fi

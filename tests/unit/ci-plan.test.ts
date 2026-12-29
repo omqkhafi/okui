@@ -24,6 +24,7 @@ import {
   planEvent,
   planEverything,
   planFiles,
+  sharesBuild,
   ruleOf,
   summary,
 } from "../../scripts/ci/plan";
@@ -460,6 +461,26 @@ describe("the summary and outputs", () => {
     const none = outputs(plan(["AGENTS.md"], tree), tree);
     expect([none["e2e-run"], none["hosts-run"]]).toEqual(["false", "false"]);
     expect(JSON.parse(none.e2e!)).toEqual({ include: [] });
+  });
+
+  test.each([
+    ["no e2e job", ["AGENTS.md"], 0, "false", "none"],
+    ["one e2e job", ["registry/okui/components/badge.tsx"], 1, "false", "in the e2e job"],
+    ["several", ["scripts/ci/plan.ts"], null, "true", "one, shared by the e2e jobs"],
+  ])("the site build with %s", (_, files, count, run, words) => {
+    const tree = changed();
+    const result = plan(files, tree);
+    const jobs = e2eJobs(result, tree);
+    if (count === null) expect(jobs.length).toBeGreaterThan(1);
+    else expect(jobs).toHaveLength(count);
+    expect(outputs(result, tree)["site-build-run"]).toBe(run);
+    expect(summary(result, tree)).toContain(`- site build for e2e: ${words}\n`);
+  });
+
+  test("two jobs are enough to share a build, and a full run shares one", () => {
+    const [first, second] = pack(["geometry"], [], () => false);
+    expect([[], [first!], [first!, second!]].map(sharesBuild)).toEqual([false, false, true]);
+    expect(outputs(planEverything("test"), changed())["site-build-run"]).toBe("true");
   });
 });
 

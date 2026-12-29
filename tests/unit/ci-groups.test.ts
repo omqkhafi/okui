@@ -18,6 +18,7 @@ type Job = {
   if?: string;
   needs?: string | string[];
   container?: { image?: string };
+  steps?: { uses?: string; run?: string; if?: string; env?: Record<string, string> }[];
   outputs?: Record<string, string>;
   strategy?: { "fail-fast"?: boolean; matrix?: string };
 };
@@ -161,12 +162,18 @@ describe("the workflow in .github/workflows/ci.yml", () => {
 
   test("`changes` is a job of the workflow and the group jobs run from its plan", () => {
     expect(jobs.changes?.name).toBe("changes");
-    for (const [job, flag, matrix] of [
-      ["e2e-group", "e2e-run", "e2e"],
-      ["hosts-group", "hosts-run", "hosts"],
+    for (const [job, needs, condition, matrix] of [
+      [
+        "e2e-group",
+        ["changes", "site-build"],
+        "!cancelled() && needs.changes.outputs.e2e-run == 'true' && " +
+          "(needs.changes.outputs.site-build-run != 'true' || needs.site-build.result == 'success')",
+        "e2e",
+      ],
+      ["hosts-group", "changes", "needs.changes.outputs.hosts-run == 'true'", "hosts"],
     ] as const) {
-      expect(jobs[job]?.needs).toBe("changes");
-      expect(jobs[job]?.if).toBe(`needs.changes.outputs.${flag} == 'true'`);
+      expect(jobs[job]?.needs).toEqual(needs as string | string[]);
+      expect(jobs[job]?.if).toBe(condition);
       expect(jobs[job]?.strategy?.matrix).toBe(`\${{ fromJSON(needs.changes.outputs.${matrix}) }}`);
       expect(jobs[job]?.strategy?.["fail-fast"]).toBe(false);
     }
@@ -179,6 +186,26 @@ describe("the workflow in .github/workflows/ci.yml", () => {
     expect(jobs["e2e-group"]?.container?.image).toStartWith(
       `mcr.microsoft.com/playwright:v${version}-`,
     );
+  });
+
+  test("`site-build` runs when the planner shares a build, in the container of the e2e jobs", () => {
+    const build = jobs["site-build"]!;
+    expect(build.needs).toBe("changes");
+    expect(build.if).toBe("needs.changes.outputs.site-build-run == 'true'");
+    expect(build.container?.image).toBeTruthy();
+    expect(build.container).toEqual(jobs["e2e-group"]!.container!);
+    expect(build.steps?.map((step) => step.run)).toContain("bun run build");
+  });
+
+  test("an e2e job either takes the shared build or makes its own", () => {
+    const steps = jobs["e2e-group"]!.steps!;
+    const shared = "needs.changes.outputs.site-build-run == 'true'";
+    const own = "needs.changes.outputs.site-build-run != 'true'";
+    expect(steps.find((step) => step.uses?.includes("download-artifact"))?.if).toBe(shared);
+    expect(steps.find((step) => step.run === "bun run registry:build")?.if).toBe(own);
+    expect(
+      steps.find((step) => step.run?.startsWith("bun run test:e2e"))?.env?.OKUI_E2E_PREBUILT,
+    ).toBe(`\${{ ${shared} && 'on' || 'off' }}`);
   });
 
   test("`changes` exposes exactly what the planner prints", () => {
@@ -208,14 +235,16 @@ describe("the workflow in .github/workflows/ci.yml", () => {
   });
 
   test("the gate jobs keep their names, need `changes` and every group, and run always", () => {
-    for (const [job, group] of [
-      ["e2e", "e2e-group"],
-      ["hosts", "hosts-group"],
+    for (const [job, needs] of [
+      ["e2e", ["changes", "site-build", "e2e-group"]],
+      ["hosts", ["changes", "hosts-group"]],
     ] as const) {
       expect(jobs[job]?.name).toBe(job);
-      expect(jobs[job]?.needs).toEqual(["changes", group]);
+      expect(jobs[job]?.needs).toEqual([...needs]);
       expect(jobs[job]?.if).toBe("always()");
     }
+    // A failed or cancelled build skips the e2e jobs; the gate reads its result, so that is not a pass.
+    expect(jobs.e2e?.steps?.[0]?.env?.BUILD_RESULT).toBe("${{ needs.site-build.result }}");
     expect(jobs.verify?.name).toBe("verify");
     // `verify` is not planned: it runs on every event.
     expect(jobs.verify?.if).toBeUndefined();
