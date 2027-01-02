@@ -12,7 +12,7 @@
 // key, which a server render does not have, so they are not here: the suggestions of an Input, the
 // country list of a Phone input, the list of a Tag input, the list of a Trigger menu and the list of
 // an expanding SearchInput with items. Their maps are the same constants as the popups that are drawn here.
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, setSystemTime, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactElement } from "react";
@@ -437,6 +437,10 @@ add("empty state", {
 });
 
 describe("every look map renders the same classes in each look and size", () => {
+  // An open Date picker draws the current month, and its class attributes differ from month to month.
+  beforeAll(() => setSystemTime(new Date("2026-12-15T12:00:00Z")));
+  afterAll(() => setSystemTime());
+
   for (const [name, sample] of Object.entries(CASES)) {
     test(name, () => {
       expect(recordCase(sample)).toMatchSnapshot();
