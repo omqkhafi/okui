@@ -24,4 +24,5 @@ COPY --from=build --chown=bun:bun /app/.next/static ./.next/static
 COPY --from=build --chown=bun:bun /app/public ./public
 USER bun
 EXPOSE 3000
-CMD ["bun", "server.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --start-interval=2s CMD ["bun", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+CMD ["bun", "--smol", "server.js"]

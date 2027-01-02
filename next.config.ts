@@ -6,13 +6,15 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   output: "standalone",
-  // Pages read the theme stylesheet, the content and the registry files at build and request time.
+  // Pages read the theme stylesheet, the content, the registry files and the icon set at build and
+  // request time. The home page in a stored look is drawn on request and reads the icon set.
   outputFileTracingIncludes: {
     "/*": [
       "./registry/okui/styles/theme-neutral.css",
       "./registry.json",
       "./registry/okui/**/*",
       "./content/**/*",
+      "./icons/source/**/*",
     ],
   },
   async rewrites() {

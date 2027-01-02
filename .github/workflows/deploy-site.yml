@@ -1,0 +1,98 @@
+# Publishes the docs site from a release. A push to `main` does not run this
+# file.
+#
+# After the Release workflow succeeds, this builds the image of the commit it
+# built, pushes it to GHCR as `:<version>` and `:latest`, and asks Dokploy to
+# run `:latest`. The tag v<package.json version> must point at that commit. A
+# manual run takes a v* tag, for a redeploy or to go back to an older version.
+#
+# The server only pulls and runs the image. It never builds.
+#
+# While the variable DOKPLOY_APP_ID is unset, the image is pushed and nothing
+# is deployed.
+
+name: Deploy site
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to publish, v plus the package version
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy site
+    # Only our own Release, never a same-named workflow of a fork's pull request.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/omqkhafi/okui-site
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - id: ref
+        run: bun scripts/deploy-ref.ts
+        env:
+          DEPLOY_EVENT: ${{ github.event_name }}
+          DEPLOY_TAG: ${{ inputs.tag }}
+          DEPLOY_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      - name: Build and push the image
+        env:
+          SHA: ${{ steps.ref.outputs.sha }}
+          VERSION: ${{ steps.ref.outputs.version }}
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/release"
+          git worktree add --detach "$src" "$SHA"
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --pull \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$SHA" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            -t "$IMAGE:$VERSION" -t "$IMAGE:latest" "$src"
+          docker push "$IMAGE:$VERSION"
+          docker push "$IMAGE:latest"
+      - name: Deploy on Dokploy
+        if: vars.DOKPLOY_APP_ID != ''
+        env:
+          DOKPLOY_URL: ${{ vars.DOKPLOY_URL }}
+          DOKPLOY_APP_ID: ${{ vars.DOKPLOY_APP_ID }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            -X POST "$DOKPLOY_URL/api/application.deploy" \
+            -H "x-api-key: $DOKPLOY_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"applicationId\":\"$DOKPLOY_APP_ID\"}"
+      - name: Wait for production to show the version
+        if: vars.DOKPLOY_APP_ID != ''
+        run: bun scripts/deploy-ref.ts --confirm
+        env:
+          DEPLOY_VERSION: ${{ steps.ref.outputs.version }}
