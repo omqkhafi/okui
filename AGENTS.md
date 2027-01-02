@@ -251,13 +251,13 @@ The docs site lets a reader change the look at runtime, and the field variant an
 
 ## Releases
 
-Production (`ui.omqkhafi.dev`, Vercel) changes only on a release. A merge to `main` publishes nothing; pull requests still get Vercel previews.
+Production (`ui.omqkhafi.dev`) runs on our own server (Hetzner, with Dokploy) from the image `ghcr.io/omqkhafi/okui-site`, and changes only on a release. GitHub Actions builds the image; the server only pulls and runs it. A merge to `main` publishes nothing, and pull requests get no preview.
 
 1. In a PR, set `version` in `package.json` (X.Y.Z, no prerelease for now) and add its entry under `## X.Y.Z` in `content/en/docs/changelog.mdx` and `content/ar/docs/changelog.mdx`. Merge it.
 2. Run the **Release** workflow (`.github/workflows/release.yml`) on `main` with that version. `scripts/release.ts` refuses it, before anything is created, when the version is not `package.json`'s, a changelog entry is missing, or the tag `vX.Y.Z` exists. It then needs a successful full run of CI on that exact commit (verify, the build, all e2e, all hosts): if the newest finished nightly or manual run on it passed, that counts; otherwise Release calls `ci.yml` itself and waits. Only then it creates the tag and a GitHub Release with the English entry as its body.
-3. **Deploy site** (`.github/workflows/deploy-vercel.yml`) runs after it: it moves the branch `release`, Vercel's production branch, to the tagged commit, and waits up to 12 minutes for the home page to show the version (the `data-okui-version` attribute of the hero). Run it by hand with a `v*` tag to redeploy or roll back.
+3. **Deploy site** (`.github/workflows/deploy-site.yml`) runs after it: it builds the image of the tagged commit, pushes it to GHCR as `:<version>` and `:latest`, asks Dokploy to run `:latest`, and waits up to 12 minutes for the home page to show the version (the `data-okui-version` attribute of the hero). Run it by hand with a `v*` tag to redeploy or roll back. While the repository variable `DOKPLOY_APP_ID` is unset, it only pushes the image. The deploy also needs the variable `DOKPLOY_URL` and the secret `DOKPLOY_API_KEY`.
 
-Never push to `release` by hand. `vercel.json` turns off Vercel's Git deployments for `main`.
+No CDN caches pages in front of the site: a page is drawn by the `ok-look` cookie (see "Look on first paint"). Nothing pushes the branch `release` any more. `vercel.json` stays until the Vercel project is deleted: it stops Vercel from building `main`.
 
 ## Claude Code Cloud
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The commit a production deploy may publish, and the check that it went live
-// (.github/workflows/deploy-vercel.yml).
+// (.github/workflows/deploy-site.yml).
 //
 //   bun scripts/deploy-ref.ts            writes sha, tag and version to GITHUB_OUTPUT
 //   bun scripts/deploy-ref.ts --confirm  waits for the production home page to show DEPLOY_VERSION
@@ -9,7 +9,7 @@ import { appendFileSync } from "node:fs";
 import { SITE_URL } from "../app/_lib/site";
 import { isReleaseVersion } from "./release";
 
-/** Twelve minutes: how long a Vercel build may take to show the version. */
+/** Twelve minutes: how long the server may take, after a deploy is asked for, to show the version. */
 export const CONFIRM_BUDGET_MS = 12 * 60 * 1000;
 const CONFIRM_EVERY_MS = 20_000;
 

@@ -4,7 +4,7 @@ name: Release
 # is created unless that version has a changelog entry in both languages and its tag is free. Then it wants
 # a successful full run of ci.yml on the commit (verify, the build, every e2e group and every install host):
 # a nightly or manual run that already passed on it counts, else this workflow calls ci.yml and waits. Then
-# it creates the tag v<version> and a GitHub Release with the English entry as its body. deploy-vercel.yml
+# it creates the tag v<version> and a GitHub Release with the English entry as its body. deploy-site.yml
 # runs after it and publishes that commit.
 
 on:
